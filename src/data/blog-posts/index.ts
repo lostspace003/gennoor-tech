@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'shopify-mobile-security-ai-code-review',
+    title: 'Shopify Mobile Security: How to Review AI-Written Code at Speed',
+    excerpt: 'Learn how Shopify changed mobile security as AI sped up coding, and what managers can copy so review does not become the new bottleneck.',
+    tldr: 'Shopify says faster mobile delivery forced security review to change. Its approach was to map each app’s attack surface, review one risk item at a time, run weekday diff-based checks, and feed incident lessons back into reusable security skills. The management lesson is to redesign review around repeatable controls as code output rises.',
+    author: 'Gennoor Tech',
+    date: '2026-11-29',
+    readTime: '12 min read',
+    category: 'AI Security',
+    tags: ['AI Security', 'AI-Assisted Coding', 'Code Review', 'Mobile Security', 'Vulnerability Management', 'Retail'],
+    hashtags: ['#AISecurity', '#AIAssistedCoding', '#CodeReview', '#MobileSecurity', '#VulnerabilityManagement'],
+    coverColor: '#24302A',
+    icon: '🔒',
+  },
+  {
     slug: 'openai-perplexity-metric-ai-procurement',
     title: 'OpenAI’s Perplexity Score Could Change How Firms Buy AI',
     excerpt: 'Learn why OpenAI’s argument for perplexity, a score that shows how well a model predicts text, could shift AI buying from reactive decisions to more planned reviews of timing, fit, and readiness.',
@@ -1165,6 +1179,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'shopify-mobile-security-ai-code-review': () => import('./content/shopify-mobile-security-ai-code-review'),
   'openai-perplexity-metric-ai-procurement': () => import('./content/openai-perplexity-metric-ai-procurement'),
   'chatgpt-for-sales-pilot-one-team': () => import('./content/chatgpt-for-sales-pilot-one-team'),
   'mcp-security-checklist-enterprises-live-tool-access': () => import('./content/mcp-security-checklist-enterprises-live-tool-access'),
