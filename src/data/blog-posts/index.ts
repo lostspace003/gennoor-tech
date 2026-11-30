@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'copilot-studio-business-processes-managers',
+    title: 'Copilot Studio for Business Processes',
+    excerpt: 'Learn how Microsoft is positioning Copilot Studio to run business processes across apps, approvals, and records, and what that changes for design and governance.',
+    tldr: 'Microsoft used Ignite week to present Copilot Studio as a platform for running business processes across apps, approvals, and records. That changes how managers should think about AI ownership, controls, identity, runtime choices, and cost. The key design pattern is to pair agents for reasoning with workflows for structure, then add governance where business risk is highest.',
+    author: 'Gennoor Tech',
+    date: '2026-11-30',
+    readTime: '8 min read',
+    category: 'Microsoft AI',
+    tags: ['Copilot Studio', 'Microsoft', 'AI Agents', 'Workflow Automation', 'AI Governance', 'AI Operating Model'],
+    hashtags: ['#CopilotStudio', '#MicrosoftAI', '#WorkflowAutomation', '#AIGovernance', '#EnterpriseAI'],
+    coverColor: '#2F3A2E',
+    icon: '⚙️',
+  },
+  {
     slug: 'shopify-mobile-security-ai-code-review',
     title: 'Shopify Mobile Security: How to Review AI-Written Code at Speed',
     excerpt: 'Learn how Shopify changed mobile security as AI sped up coding, and what managers can copy so review does not become the new bottleneck.',
@@ -1179,6 +1193,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'copilot-studio-business-processes-managers': () => import('./content/copilot-studio-business-processes-managers'),
   'shopify-mobile-security-ai-code-review': () => import('./content/shopify-mobile-security-ai-code-review'),
   'openai-perplexity-metric-ai-procurement': () => import('./content/openai-perplexity-metric-ai-procurement'),
   'chatgpt-for-sales-pilot-one-team': () => import('./content/chatgpt-for-sales-pilot-one-team'),
