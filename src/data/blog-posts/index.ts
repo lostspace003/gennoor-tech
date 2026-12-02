@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'aws-greenlight-ai-agent-controls-checklist',
+    title: 'AWS Greenlight Checklist: How to Assess AI Agent Controls',
+    excerpt: 'A practical checklist for managers to assess whether AI agents stay within clear limits, and what AWS Greenlight changes in enterprise buying.',
+    tldr: 'AWS announced Greenlight on December 1 as a preview service for arguing that AI agents will not win important work unless businesses can prove they stay within defined limits. This field guide explains what AWS Greenlight does, where its control model matters, what it still does not answer, and the checklist a manager can use before approving agent automation.',
+    author: 'Gennoor Tech',
+    date: '2026-12-02',
+    readTime: '11 min read',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'AI Governance', 'AI Security', 'Workflow Automation', 'Enterprise AI', 'Cloud Platforms'],
+    hashtags: ['#AWSGreenlight', '#AIAgents', '#AIGovernance', '#WorkflowAutomation', '#EnterpriseAI'],
+    coverColor: '#1F3A2E',
+    icon: '🛡️',
+  },
+  {
     slug: 'copilot-studio-business-processes-managers',
     title: 'Copilot Studio for Business Processes',
     excerpt: 'Learn how Microsoft is positioning Copilot Studio to run business processes across apps, approvals, and records, and what that changes for design and governance.',
@@ -1193,6 +1207,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'aws-greenlight-ai-agent-controls-checklist': () => import('./content/aws-greenlight-ai-agent-controls-checklist'),
   'copilot-studio-business-processes-managers': () => import('./content/copilot-studio-business-processes-managers'),
   'shopify-mobile-security-ai-code-review': () => import('./content/shopify-mobile-security-ai-code-review'),
   'openai-perplexity-metric-ai-procurement': () => import('./content/openai-perplexity-metric-ai-procurement'),
