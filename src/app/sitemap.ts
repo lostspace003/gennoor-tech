@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page('/claude/certifications/architect-foundations', 0.8),
     page('/claude/certifications/architect-professional', 0.8),
     page('/training', 0.9),
+    page('/students', 0.8),
     page('/automation', 0.9),
     page('/automation/hr-intelligence', 0.7),
     page('/studio', 0.9, 'weekly'),

@@ -58,6 +58,7 @@ export default function TrainingPage() {
               <OpenCustomTraining className="st-pill">Ask for custom training</OpenCustomTraining>
               <Link href="/services/training" className="st-link text-[16px]">See the programs ›</Link>
               <Link href="/webinars" className="st-link text-[16px]">Expert sessions ›</Link>
+              <Link href="/students" className="st-link text-[16px]">For students ›</Link>
             </div>
           </div>
           <ol className="grid gap-3" aria-label="How a course is built">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { Loader2 } from 'lucide-react';
 
 /**
@@ -20,6 +20,8 @@ interface FormData {
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
+const TOPICS = ['training', 'automation', 'claude', 'learning-studio', 'student-club', 'other'] as const;
+
 const LABEL = 'block text-[12.5px] font-semibold text-gray-900 mb-1.5';
 const FIELD =
   'w-full box-border font-[inherit] text-[14px] px-3.5 py-[11px] border border-gray-300 rounded-xl bg-raised text-gray-900 placeholder:text-gray-400 outline-none focus:border-primary-600 focus:ring-0 transition-colors';
@@ -34,6 +36,12 @@ export default function ContactForm() {
     message: '',
   });
   const [status, setStatus] = useState<FormStatus>('idle');
+
+  // A link may choose the topic (/contact?topic=student-club). Only a topic of the list below is taken from it.
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get('topic');
+    if (topic && (TOPICS as readonly string[]).includes(topic)) setFormData((prev) => ({ ...prev, service: topic }));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -180,6 +188,7 @@ export default function ContactForm() {
           <option value="automation">Automating a process</option>
           <option value="claude">Claude</option>
           <option value="learning-studio">Learning Studio courses</option>
+          <option value="student-club">A session for our student club or college</option>
           <option value="other">Something else</option>
         </select>
       </div>

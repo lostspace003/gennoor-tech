@@ -30,7 +30,7 @@ function routeCc(service: unknown): string {
   const training = process.env.EMAIL_FROM_TRAINING || 'training@gennoor.com'
   const support = process.env.EMAIL_FROM_SUPPORT || 'support@gennoor.com'
   const s = String(service || '')
-  if (s === 'training') return training
+  if (s === 'training' || s === 'student-club') return training
   if (s === 'learning-studio') return support
   return sales
 }
