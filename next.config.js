@@ -87,6 +87,9 @@ const nextConfig = {
     ]
   },
   output: 'standalone',
+  // The commit a build was made from, so the deploy can tell when the NEW build is the one answering
+  // (src/app/api/cron/blog-refresh). GitHub Actions sets GITHUB_SHA; on this machine it is 'local'.
+  env: { BUILD_COMMIT: process.env.GITHUB_SHA || 'local' },
   // pdfkit MUST stay external: bundling it strips the .afm font data files it
   // reads from disk at runtime (PDF generation then fails at "Helvetica").
   serverExternalPackages: ['applicationinsights', '@azure/data-tables', '@azure/storage-blob', 'pdf-parse', '@azure/identity', '@microsoft/microsoft-graph-client', 'pdfkit'],

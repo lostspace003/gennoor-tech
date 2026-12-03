@@ -20,6 +20,11 @@ export const maxDuration = 300
 export async function POST(req: NextRequest) {
   const secret = process.env.CRM_CRON_SECRET
   if (!secret || req.headers.get('x-cron-secret') !== secret) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  // The deploy names the commit it has just put out. Until that build is the one answering, nothing is refreshed: drawing the
+  // articles again with the build that is about to go would mend nothing (3 December 2026: the old build answered first).
+  const build = process.env.BUILD_COMMIT || 'local'
+  const expect = req.headers.get('x-expect-build')
+  if (expect && expect !== build) return NextResponse.json({ waiting: true, build }, { status: 409 })
   revalidatePath('/resources/blog/[slug]', 'page')
   revalidatePath('/resources/blog')
   const slugs = blogPostsMeta.map(p => p.slug)
@@ -32,5 +37,5 @@ export async function POST(req: NextRequest) {
       }
     }
   })
-  return NextResponse.json({ refreshed: slugs.length })
+  return NextResponse.json({ refreshed: slugs.length, build })
 }
