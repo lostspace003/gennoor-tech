@@ -25,6 +25,9 @@ export async function POST(req: NextRequest) {
   const build = process.env.BUILD_COMMIT || 'local'
   const expect = req.headers.get('x-expect-build')
   if (expect && expect !== build) return NextResponse.json({ waiting: true, build }, { status: 409 })
+  // Every page, not only the articles: on 4 December 2026 /training and /contact also kept the previous build's copy after a
+  // deploy. Each page is drawn again on its next visit; the articles are asked for below so theirs is ready at once.
+  revalidatePath('/', 'layout')
   revalidatePath('/resources/blog/[slug]', 'page')
   revalidatePath('/resources/blog')
   const slugs = blogPostsMeta.map(p => p.slug)

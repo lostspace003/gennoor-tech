@@ -69,6 +69,10 @@ jobs:
           # Stop here rather than ship a site without its pictures
           test -f deploy/public/favicon.ico || { echo "::error::public/ did not land in deploy/public"; exit 1; }
           test ! -e deploy/public/public || { echo "::error::deploy/public/public exists: public/ was copied one level too deep"; exit 1; }
+          # Every file gets the time of now. The server kept its own copy of a page whenever that copy was newer than the
+          # build's (a page the old build had drawn and stored while running), so changed pages and new articles did not
+          # show after a deploy (3 and 4 December 2026). Stamped now, the package is newer than anything already there.
+          find deploy -exec touch {} +
           echo "Deploy package contents:"
           ls -la deploy/.next/ || echo "No .next dir!"
 
