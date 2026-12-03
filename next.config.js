@@ -35,6 +35,8 @@ const nextConfig = {
   async redirects() {
     return [
       // The Claude certification courses moved from standalone HTML apps into the site itself.
+      // The AI Weekend is archived (owner, 4 December 2026: not selling; code in archive/ai-weekend). Old links go home. Not permanent, so it can come back.
+      { source: '/ai-weekend', destination: '/', permanent: false },
       { source: '/claude-certifications', destination: '/claude/certifications', permanent: true },
       { source: '/claude-certifications/prep-hub', destination: '/claude/certifications', permanent: true },
       { source: '/claude-certifications/:slug', destination: '/claude/certifications/:slug', permanent: true },

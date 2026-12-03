@@ -45,7 +45,6 @@ import {
   // Misc
   Phone,
   Rocket,
-  Zap,
 } from 'lucide-react'
 
 import type { LucideIcon } from 'lucide-react'
@@ -81,7 +80,6 @@ export interface PortalNavSection {
  */
 export const portalNav: PortalNavSection[] = [
   { name: 'Home', href: '/', icon: Home },
-  { name: 'AI Weekend', href: '/ai-weekend', icon: Zap, badge: 'Live' },
   {
     name: 'Learning Studio',
     href: '/studio',
@@ -122,7 +120,6 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/claude/certifications/architect-foundations': 'Architect – Foundations',
   '/claude/certifications/architect-professional': 'Architect – Professional',
   '/training': 'Training',
-  '/ai-weekend': 'AI Weekend',
   '/automation': 'Automation',
   '/automation/hr-intelligence': 'HR Intelligence',
   '/services/training': 'Training programs',

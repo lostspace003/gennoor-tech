@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Award, BookOpen, CalendarDays, FlaskConical, GraduationCap, Mic, School, Users } from 'lucide-react'
+import { Award, BadgeCheck, BookOpen, FlaskConical, GraduationCap, Mic, School, Users } from 'lucide-react'
 import { pageMeta } from '@/lib/seo'
 import Ground from '@/components/stage/Ground'
 import { Ico } from '@/components/stage/Ico'
@@ -22,7 +22,7 @@ const PATH = [
 const OFFER = [
   { icon: GraduationCap, tone: 'blue', title: 'Certification courses', body: 'Microsoft, Google, AWS and Claude: the skills employers ask for, and the exam that shows it.', href: '/studio', cta: 'See the courses' },
   { icon: FlaskConical, tone: 'violet', title: 'Real projects', body: 'Build an AI agent or an app you can show in an interview, step by step.', href: '/studio', cta: 'Open the Learning Studio' },
-  { icon: CalendarDays, tone: 'green', title: 'The AI Weekend', body: 'Live online with an industry expert, the last weekend of every month, Saturday & Sunday.', href: '/ai-weekend', cta: 'About the AI Weekend' },
+  { icon: BadgeCheck, tone: 'claude', title: 'Claude certification prep', body: 'Prepare for the Claude certifications, from the foundations to the professional level.', href: '/claude/certifications', cta: 'See the certifications' },
 ] as const
 
 /** For the people who run a club or a department. */

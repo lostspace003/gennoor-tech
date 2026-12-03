@@ -3,7 +3,6 @@ import {
   Presentation, Sparkles, Users, Video, Workflow, Zap, BarChart3, Bot, Cloud,
 } from 'lucide-react'
 import type { OgCard } from '@/lib/og-card'
-import { DEMO_WORD, WEEKEND } from '@/data/ai-weekend'
 
 /**
  * The share picture of each fixed page: what a link to it shows on LinkedIn, WhatsApp or X.
@@ -20,14 +19,6 @@ export const OG_PAGES: Record<string, OgCard> = {
     foot: 'gennoor.com',
     icon: Sparkles, tone: 'blue',
     beside: [{ icon: GraduationCap, tone: 'violet' }, { icon: Workflow, tone: 'cyan' }],
-  },
-  'ai-weekend': {
-    kicker: 'The last weekend of every month, Saturday & Sunday',
-    title: `${WEEKEND.name}: ${WEEKEND.tagline.charAt(0).toLowerCase()}${WEEKEND.tagline.slice(1)}`,
-    line: `Live online with an industry expert. ${DEMO_WORD.charAt(0).toUpperCase()}${DEMO_WORD.slice(1)} demos built live, and the kit to repeat them yourself.`,
-    foot: 'gennoor.com/ai-weekend',
-    icon: Zap, tone: 'gold',
-    beside: [{ icon: Bot, tone: 'green' }, { icon: Hammer, tone: 'violet' }],
   },
   training: {
     kicker: 'Training for organizations',
