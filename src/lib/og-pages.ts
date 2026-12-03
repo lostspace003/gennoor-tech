@@ -37,6 +37,14 @@ export const OG_PAGES: Record<string, OgCard> = {
     icon: GraduationCap, tone: 'violet',
     beside: [{ icon: 'spark', tone: 'claude' }, { icon: Users, tone: 'blue' }],
   },
+  students: {
+    kicker: 'For students of IT, AI and ML',
+    title: 'AI skills for students',
+    line: 'Certification courses, hands-on labs and real projects, for you and your club.',
+    foot: 'gennoor.com/students',
+    icon: GraduationCap, tone: 'blue',
+    beside: [{ icon: FlaskConical, tone: 'violet' }, { icon: Users, tone: 'cyan' }],
+  },
   automation: {
     kicker: 'Automation we build',
     title: 'AI automation, one process at a time',
