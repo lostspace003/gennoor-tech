@@ -40,6 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
+/*
+ * A post must never stay "not found" once it exists (December 2026: four articles the daily blog had
+ * shared on LinkedIn answered 404 for days). The server kept a stored "not found" copy of each address,
+ * made while the post was not yet in the build it was running, and a deploy does not remove old files.
+ * So: an address that is not a post is never drawn and stored (only the posts listed below exist), and
+ * every stored copy is drawn again at most an hour after it goes stale, which also mends any bad copy.
+ */
+export const dynamicParams = false
+export const revalidate = 3600
+
 export function generateStaticParams() {
   return blogPostsMeta.map(post => ({ slug: post.slug }))
 }
