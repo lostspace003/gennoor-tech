@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'gemini-4-live-work-adoption-paths',
+    title: 'Gemini 4 Live for Work: Which Adoption Path Fits Best',
+    excerpt: 'Compare Google’s new live AI options for meetings, support, and operations, and see when to use built-in tools, APIs, or wait for business rollout.',
+    tldr: 'Google’s Gemini 4 Live and Gemini 4 Live Translate make live voice and multilingual AI more practical for work. The main business choice is how to adopt them: use Google’s built-in products, integrate through Google’s live application programming interface, or wait for Gemini for business, based on effort, control, and commercial clarity.',
+    author: 'Gennoor Tech',
+    date: '2026-12-03',
+    readTime: '11 min read',
+    category: 'AI Tools',
+    tags: ['Enterprise AI', 'AI Strategy', 'Cloud Platforms', 'Future of Work', 'AI Integration', 'Google Workspace'],
+    hashtags: ['#Gemini4Live', '#LiveTranslationAI', '#EnterpriseAI', '#GoogleWorkspace', '#MultilingualOperations'],
+    coverColor: '#2F2A1F',
+    icon: '🎙️',
+  },
+  {
     slug: 'aws-greenlight-ai-agent-controls-checklist',
     title: 'AWS Greenlight Checklist: How to Assess AI Agent Controls',
     excerpt: 'A practical checklist for managers to assess whether AI agents stay within clear limits, and what AWS Greenlight changes in enterprise buying.',
@@ -1207,6 +1221,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'gemini-4-live-work-adoption-paths': () => import('./content/gemini-4-live-work-adoption-paths'),
   'aws-greenlight-ai-agent-controls-checklist': () => import('./content/aws-greenlight-ai-agent-controls-checklist'),
   'copilot-studio-business-processes-managers': () => import('./content/copilot-studio-business-processes-managers'),
   'shopify-mobile-security-ai-code-review': () => import('./content/shopify-mobile-security-ai-code-review'),
