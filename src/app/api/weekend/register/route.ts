@@ -16,11 +16,16 @@ export const dynamic = 'force-dynamic'
 const ADMIN = process.env.EMAIL_ADMIN || 'admin@gennoor.com'
 const FROM = process.env.EMAIL_FROM_WEBINAR || 'webinar@gennoor.com'
 
+const WEEKEND_ARCHIVED = true
+
 /**
  * Public: reserve a seat on the next AI Weekend. Payment is collected separately.
  * A coupon code (`coupon`) lowers the fee; one that takes 100 percent off confirms the seat at once, with no payment.
  */
 export async function POST(req: Request) {
+  // The AI Weekend is archived (owner, 4 December 2026): no new seats. The payment webhook stays, so a payment
+  // already under way still completes. Remove this line to open registrations again (archive/ai-weekend/README.md).
+  if (WEEKEND_ARCHIVED) return NextResponse.json({ error: 'The AI Weekend is not running at the moment.' }, { status: 410 })
   try {
     if (!rateLimit(`weekend-register:${clientIp(req.headers)}`, 6, 10 * 60_000)) {
       return NextResponse.json({ error: 'Too many attempts. Please try again in a few minutes.' }, { status: 429 })

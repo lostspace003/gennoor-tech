@@ -88,7 +88,8 @@ export async function pipelineTick(deps: PipelineDeps): Promise<string[]> {
 
     // 3. Live -> shared on LinkedIn, company page first, then your profile
     if (p.stage === 'live') {
-      if (!p.shareToLinkedIn) { await deps.update(id, d => { d.pipeline!.stage = 'done' }); continue }
+      // An article the daily blog wrote is never shared, even one submitted before 4 December 2026 with sharing on (owner).
+      if (!p.shareToLinkedIn || draft.auto) { await deps.update(id, d => { d.pipeline!.stage = 'done' }); continue }
       const ready = await deps.linkedinReady()
       for (const t of TARGETS) {
         if ((draft.shared || {})[t]) continue

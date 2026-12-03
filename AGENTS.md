@@ -33,13 +33,14 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 3. **Never on `main`.** Branch, pull request, squash merge, then make the local folder identical to GitHub.
 4. **Say what was not checked.** In the pull request and to the owner. Never claim more than was done.
 5. **What is written for the public is plain and true.** No prices in the films, the presentation or the
-   catalogue, and none on a page except where someone pays (the AI Weekend, a Learning Studio course).
-   Courses are never called "free". No customer names. Only what exists or has been agreed. The AI Weekend
-   is "the last weekend of every month, Saturday & Sunday". The Claude Partner line is used word for word.
-   The AI Weekend is about AI, not one product: its seven parts are written once, in `src/data/ai-weekend.ts`.
+   catalogue, and none on a page except where someone pays (a Learning Studio course).
+   Courses are never called "free", and nothing else is either (owner, 4 December 2026: "nothing free"). No customer
+   names. Only what exists or has been agreed. The Claude Partner line is used word for word.
+   **The AI Weekend is archived** (owner, 4 December 2026: "That is not selling"): it is not on the website and is not
+   offered. Its page is kept in `archive/ai-weekend` (the README there says how to bring it back).
    Nobody is named as the trainer: "an industry expert". The catalogue lists only what we really offer.
    **One price, in the visitor's own money.** Rupees in India, dollars everywhere else, never both on a
-   page (owner, 14 November 2026). The AI Weekend is ₹499 or $9.99; a course is ₹849 or $19.99, and that is
+   page (owner, 14 November 2026). A course is ₹849 or $19.99, and that is
    the price paid, with the regular price crossed out beside it. Where a visitor is, is read from their
    device (`src/lib/money.ts`, `useIndia`); a price is drawn only once that is known. An email to many people
    names no amount.
@@ -61,8 +62,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
-   The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between. LinkedIn: two
-   posts a day, published without asking. The daily blog publishes what it writes; nothing waits for an email.
+   The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
+   **No automatic LinkedIn posts** (owner, 4 December 2026: the posts were not reaching anyone). The autopilot, the Claude
+   video series and the film campaign do not run (`src/lib/heartbeat.ts`), and the daily blog is for the website only: it
+   publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still goes out.
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).
 

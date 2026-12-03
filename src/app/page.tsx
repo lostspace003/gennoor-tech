@@ -9,9 +9,7 @@ import CourseCarousel from '@/components/home/CourseCarousel'
 import { allCards } from '@/lib/catalogue'
 import WalkthroughVideo from '@/components/WalkthroughVideo'
 import CertPromoButton from '@/components/home/CertPromoButton'
-import WeekendStrip from '@/components/home/WeekendStrip'
 import FilmPlayer from '@/components/home/FilmPlayer'
-import WeekendFilm from '@/components/home/WeekendFilm'
 import films from '@/data/films.json'
 import Ground from '@/components/stage/Ground'
 import Reveal from '@/components/stage/Reveal'
@@ -63,9 +61,6 @@ export default async function HomePage() {
       <PersonJsonLd />
       <CertPromoButton />
 
-      {/* ===== The AI Weekend, first thing on the page ===== */}
-      <WeekendStrip />
-
       {/* ===== Hero: what we do, as a film. The film is the centre of the page; the words beside it are few. ===== */}
       <Ground glow="blue" mx={70} my={45} className="px-4 sm:px-6 pt-6 lg:pt-9 pb-9 lg:pb-12">
         <div className="max-w-[1180px] mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-11 items-center">
@@ -88,9 +83,6 @@ export default async function HomePage() {
           </div>
         </div>
       </Ground>
-
-      {/* ===== The AI Weekend, with its own film ===== */}
-      <WeekendFilm />
 
       {/* ===== What is in every course: the five things the film names ===== */}
       <section className="px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="in-a-course">

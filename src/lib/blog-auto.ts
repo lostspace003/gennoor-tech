@@ -198,7 +198,8 @@ export async function blogAutoTick(d: AutoDeps, opts: { force?: boolean } = {}):
           const still = selfTalk(await d.text(run.draftId))
           if (still) { s.log.push({ at: iso(now), msg: `"${run.topic?.title}" still mentions its own drafting ("${still.slice(0, 100)}") and is published as written` }); s.log = s.log.slice(-100) }
         }
-        await d.submit(run.draftId, { autoMerge: cfg.autoMerge, shareToLinkedIn: cfg.shareToLinkedIn })
+        // The daily blog is for the website only: it is never shared to LinkedIn (owner, 4 December 2026).
+        await d.submit(run.draftId, { autoMerge: cfg.autoMerge, shareToLinkedIn: false })
         run.status = 'submitted'; run.reason = undefined; run.at = iso(d.now())
         s.history.push({ at: iso(now), title: run.topic?.title || '', format: run.topic?.format }); s.history = s.history.slice(-200)
         s.log.push({ at: iso(now), msg: `Published "${run.topic?.title}" through the pipeline` }); s.log = s.log.slice(-100)
