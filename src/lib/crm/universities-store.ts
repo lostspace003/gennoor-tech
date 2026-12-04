@@ -4,6 +4,7 @@ import { UNIVERSITY_SEED, MASTER_EMAIL } from '@/data/university-partnership'
 import { CAMPAIGNS, campaignByKey, type Campaign, type CampaignKey } from '@/data/partnership-campaigns'
 import { getLeads } from './store'
 import { HOURLY_SEND_LIMIT, sentInLastHour } from './replies'
+import { withoutWeekend } from './no-weekend'
 import { FORM_KEY, draftFromMaster, shortDraft, universityFromSeed, type UniActivity, type UniDoc, type University } from './universities-types'
 
 // The University Partnership campaign lives in one file of the storage account, apart from the leads
@@ -31,7 +32,7 @@ async function seedOf(campaign: Campaign) {
 async function seedDoc(c: CampaignKey): Promise<UniDoc> {
   const campaign = campaignByKey(c) as Campaign
   const { seed, master } = await seedOf(campaign)
-  return { version: 2, universities: seed.map((s) => ({ ...universityFromSeed(s, master, new Date().toISOString(), campaign.audience), formKey: newFormKey() })), unmatched: [] }
+  return { version: 3, universities: seed.map((s) => ({ ...universityFromSeed(s, master, new Date().toISOString(), campaign.audience), formKey: newFormKey() })), unmatched: [] }
 }
 
 async function readAll(c: CampaignKey): Promise<{ doc: UniDoc; etag?: string; fresh: boolean }> {
@@ -70,10 +71,11 @@ export async function getUniversities(c: CampaignKey = 'universities'): Promise<
   if (fresh) {
     try { await writeAll(c, doc) } catch (e: any) { if (e?.statusCode !== 409 && e?.statusCode !== 412) throw e; return (await readAll(c)).doc }
   }
-  if (doc.version !== 2 || doc.universities.some((u) => !u.formKey || !FORM_KEY.test(u.formKey))) {
+  if (doc.version !== 3 || doc.universities.some((u) => !u.formKey || !FORM_KEY.test(u.formKey))) {
     return mutateUniversities((d) => {
       for (const u of d.universities) if (!u.formKey || !FORM_KEY.test(u.formKey)) u.formKey = newFormKey()
-      if (d.version !== 2) { if (c === 'universities') shortenUnsentDrafts(d); d.version = 2 }
+      if (!d.version || d.version < 2) { if (c === 'universities') shortenUnsentDrafts(d); d.version = 2 }
+      if (d.version === 2) { dropWeekend(d); d.version = 3 }
       return d
     }, c)
   }
@@ -90,6 +92,20 @@ function shortenUnsentDrafts(d: UniDoc) {
     if (!seed || u.emails.length) continue
     const asWritten = seed.draft ? seed.draft.body : draftFromMaster(seed, MASTER_EMAIL).body
     if (u.draft.body.replace(/\r\n?/g, '\n').trim() === asWritten.replace(/\r\n?/g, '\n').trim()) u.draft = { ...u.draft, body: shortDraft(seed, MASTER_EMAIL).body }
+  }
+}
+
+/**
+ * Once (version 3, 4 December 2026): the AI Weekend is archived and nothing is called free, so a pitch that offered
+ * a "Campus AI Weekend" or "48 free AI Essentials" says what we do offer (./no-weekend.ts). An email that has gone
+ * is never changed: only the draft of a university nobody has written to yet, and the notes about what to offer.
+ */
+function dropWeekend(d: UniDoc) {
+  for (const u of d.universities) {
+    u.offering = withoutWeekend(u.offering || '')
+    u.hook = withoutWeekend(u.hook || '')
+    if (u.emails.length || !u.draft) continue
+    u.draft = { ...u.draft, subject: withoutWeekend(u.draft.subject), body: withoutWeekend(u.draft.body), ...(u.draft.pitch ? { pitch: withoutWeekend(u.draft.pitch) } : {}) }
   }
 }
 

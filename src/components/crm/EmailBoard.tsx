@@ -12,6 +12,7 @@ import { needsAnswer } from '@/lib/crm/replies'
 import { sendHint, sendState, seriesRecord, span, type SendState } from '@/lib/crm/delivery'
 import { shortName } from '@/lib/crm/users'
 import { api, formatDateTime, timeAgo, Spinner } from './shared'
+import { WEEKEND_ARCHIVED } from '@/data/ai-weekend'
 
 /**
  * The Emails tab of one lead, as a board (owner, 14 November 2026: "I'll drag into the canvas and then I'll
@@ -150,7 +151,7 @@ export default function EmailBoard(p: Props) {
     if (stagedOnce.current || !p.stageFirst || !canWork || !lead.email) return
     stagedOnce.current = true
     const [a, b] = p.stageFirst.split(':')
-    if (a === 'weekend' && b) setStaged({ campaign: 'weekend', id: b }), setCampaign('weekend')
+    if (a === 'weekend' && b && !WEEKEND_ARCHIVED) setStaged({ campaign: 'weekend', id: b }), setCampaign('weekend')
     else if (stepById(a) && !sentIds.includes(a)) setStaged({ campaign: 'series', id: a })
   }, [p.stageFirst, canWork, lead.email]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -229,14 +230,14 @@ export default function EmailBoard(p: Props) {
   return (
     <div className="p-3 sm:p-5 max-w-6xl space-y-3">
       {/* The lead's emails at a glance; each tile is also a way in */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div className={`grid grid-cols-2 ${WEEKEND_ARCHIVED ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-2`}>
         <Tile on={campaign === 'series'} onClick={() => setCampaign('series')} label="Email series" icon={Mail}
           value={`${gone} of ${SEQUENCE.length} sent`}
           sub={progress.stopped ? 'stopped' : progress.finished ? 'all sent' : progress.next ? (progress.due ? `email ${stepNumber(progress.next.id)} is due now` : `email ${stepNumber(progress.next.id)} due in ${progress.daysUntil} day${progress.daysUntil === 1 ? '' : 's'}`) : ''}
           warn={onWay ? `${onWay} on its way` : unsure ? `${unsure} not confirmed` : ''} />
-        <Tile on={campaign === 'weekend'} onClick={() => setCampaign('weekend')} label="AI Weekend" icon={CalendarDays}
+        {!WEEKEND_ARCHIVED && <Tile on={campaign === 'weekend'} onClick={() => setCampaign('weekend')} label="AI Weekend" icon={CalendarDays}
           value={weekend ? `${hadWeekend} of ${weekend.emails.length} sent` : '…'}
-          sub={weekend ? (weekend.registered ? 'registered for this weekend' : weekend.cohort.label) : weekendNote ? 'could not load' : ''} />
+          sub={weekend ? (weekend.registered ? 'registered for this weekend' : weekend.cohort.label) : weekendNote ? 'could not load' : ''} />}
         <Tile on={show === 'replies'} onClick={() => setShow(show === 'replies' ? 'all' : 'replies')} label="Replies" icon={Inbox}
           value={`${inbound.length}`}
           sub={waiting ? '' : lead.reply ? `last one ${timeAgo(lead.reply.at).toLowerCase()}` : 'none yet'}
@@ -249,11 +250,11 @@ export default function EmailBoard(p: Props) {
       <div className="grid grid-cols-1 lg:grid-cols-[330px_1fr] gap-4 lg:gap-5 items-start">
         {/* ---------------- left: the emails that can go ---------------- */}
         <div className="space-y-2.5 min-w-0">
-          <div className="flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 text-sm">
+          {!WEEKEND_ARCHIVED && <div className="flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 text-sm">
             {([['series', 'Email series'], ['weekend', 'AI Weekend']] as const).map(([id, label]) => (
               <button key={id} onClick={() => setCampaign(id)} className={`flex-1 px-3 py-1.5 rounded-md font-medium ${campaign === id ? 'bg-raised text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}>{label}</button>
             ))}
-          </div>
+          </div>}
 
           {!lead.email ? (
             <p className="text-xs bg-amber-50 border border-amber-200 text-amber-800 rounded-lg px-3 py-2">This lead has no email address. Add one on the Details tab, or reach them on the LinkedIn tab.</p>

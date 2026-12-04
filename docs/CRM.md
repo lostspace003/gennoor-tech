@@ -182,6 +182,10 @@ or print real leads.
 
 ## 9. The AI Weekend's own campaign
 
+**Archived since 4 December 2026** (owner: "That is not selling"). `WEEKEND_ARCHIVED` in `src/data/ai-weekend.ts`
+stops every campaign email below from being sent, and the CRM shows no AI Weekend tile, tab or tracker columns.
+What already went stays on each lead. What follows is how it worked, for the day it comes back.
+
 The AI Weekend is not part of the nine-email series. It has its own emails on its own page (Admin centre,
 AI Weekend, Emails; `src/lib/weekend-emails.ts`, `src/app/api/admin/weekend/route.ts`), in two lists:
 

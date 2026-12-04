@@ -44,7 +44,7 @@ export const UNI_AREAS = [
   { id: 'claude', label: 'Anthropic Claude training and certifications (CCAS-F, CCDV-F, CCAR-F, CCAR-P, Claude Code)' },
   { id: 'capstones', label: 'Project-based Agentic AI capstone programs for students' },
   { id: 'lms', label: 'A white-label university LMS (cloud or on-premises, with a built-in AI assistant)' },
-  { id: 'faculty', label: 'Faculty Development Programs or campus AI Weekend bootcamps' },
+  { id: 'faculty', label: 'Faculty Development Programs or campus AI workshops' },
   { id: 'literacy', label: 'Campus-wide AI literacy (48 one-hour interactive AI Essentials courses)' },
 ] as const
 export const UNI_AREA_IDS: string[] = UNI_AREAS.map((a) => a.id)
@@ -141,8 +141,8 @@ export interface University extends Omit<SeedUniversity, 'draft'> {
   updatedAt: string
 }
 export interface UniDoc {
-  /** 2 since the first emails were made short (27 November 2026). */
-  version: 1 | 2
+  /** 2 since the first emails were made short (27 November 2026); 3 since the AI Weekend and "free" left the pitches (4 December 2026). */
+  version: 1 | 2 | 3
   universities: University[]
   /** Answers that came through the general link: a person attaches each to its university. */
   unmatched: UniFormAnswer[]

@@ -5,7 +5,7 @@ Goes with:   1 - What we do (presentation for client calls).pptx
 Same story:  1 - What we do (website and LinkedIn, wide 16x9).mp4
 
 This script is for anyone who presents Gennoor Tech to a client. You do not need a
-technical background. For each of the 15 slides it gives you:
+technical background. For each of the 14 slides it gives you:
 
    THE SLIDE SHOWS   what the client is looking at
    SAY               words you can say as they are
@@ -296,39 +296,12 @@ BLUE BUTTON   opens our automation page.
 
 
 ------------------------------------------------------------------------------------
-SLIDE 13    THE AI WEEKEND
+SLIDE 13    BEYOND THIS DECK
 ------------------------------------------------------------------------------------
 
 THE SLIDE SHOWS
-   "The AI Weekend. Build with AI in one weekend." The last weekend of every month,
-   Saturday and Sunday, live online. And what is built on each of the two days.
-
-SAY
-   "For people who want to see it for themselves, there is the AI Weekend. It is on the
-   last weekend of every month, Saturday and Sunday, live online. On Saturday we start
-   with how AI works and set it up to know your work, turn a messy sheet into a weekly
-   report, make a picture, a short video and a voice track with AI, and connect AI to
-   your files and tools. On Sunday we automate one task, build a first agent, and then a
-   small team of agents. Seven working demos, built step by step in front of you, and
-   you get the complete kit afterwards to repeat them."
-
-IN PLAIN WORDS
-   A live online workshop over two mornings. No coding is needed. It is about working
-   with AI in general, not one product: Claude is one of the AI assistants used. An
-   "agent" is an AI helper that is given a goal and does the steps itself. The "kit" is
-   the notes, the prompts, the files and the guides.
-   Do not say a date or a fee from memory. The page shows both: gennoor.com/ai-weekend
-
-BLUE BUTTON   opens the AI Weekend page.
-
-
-------------------------------------------------------------------------------------
-SLIDE 14    BEYOND THIS DECK
-------------------------------------------------------------------------------------
-
-THE SLIDE SHOWS
-   Eight buttons around gennoor.com: Learning Studio, AI Essentials, Claude, Training,
-   Automation, AI Weekend, Webinars, Blog.
+   Seven buttons around gennoor.com: Learning Studio, AI Essentials, Claude, Training,
+   Automation, Webinars, Blog.
 
 SAY
    "What you have seen is what we do today. New courses and programmes appear on our
@@ -341,7 +314,7 @@ IN PLAIN WORDS
 
 
 ------------------------------------------------------------------------------------
-SLIDE 15    TRAIN. INNOVATE. BUILD.
+SLIDE 14    TRAIN. INNOVATE. BUILD.
 ------------------------------------------------------------------------------------
 
 THE SLIDE SHOWS
@@ -364,18 +337,17 @@ IN PLAIN WORDS
 IF YOU HAVE ONLY FIVE MINUTES
 ------------------------------------------------------------------------------------
 
-Show these seven slides. To jump to a slide, type its number and press ENTER.
+Show these six slides. To jump to a slide, type its number and press ENTER.
 
    1    Our vision                what we are for
    2    Why we exist              the problem we solve
    3    Inside every course       how every course is built
    8    For your team             training built on their own work
    9    Automation training       their team automates its own work
-   13   The AI Weekend            an easy first step
-   15   Train. Innovate. Build.   the next step
+   14   Train. Innovate. Build.   the next step
 
 For a company with a team to train, slides 8 and 9 matter most.
-For one person who wants to learn, slides 3, 6 and 13 matter most.
+For one person who wants to learn, slides 3 and 6 matter most.
 
 
 ------------------------------------------------------------------------------------
@@ -395,7 +367,7 @@ QUESTIONS CLIENTS ASK, AND A PLAIN ANSWER
 
 "Do our people need to know coding?"
    "It depends on the course. Many of our courses are for people who do not code. The AI
-   Weekend and the AI Essentials courses need no coding."
+   Essentials courses need no coding."
 
 "Will AI replace the person doing the job?"
    "In what we build, a person stays in charge and checks the result. We automate the

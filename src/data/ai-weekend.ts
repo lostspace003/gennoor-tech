@@ -3,6 +3,13 @@
 // the programme can be changed in one place. No server imports: the page, the
 // emails and the admin list all read it.
 
+/**
+ * The AI Weekend is archived (owner, 4 December 2026: "That is not selling"). While this is true nobody can
+ * register, and none of its campaign emails can be sent, from the CRM or from the AI Weekend page. Past
+ * registrations, payments and sent emails stay readable. archive/ai-weekend/README.md says how to bring it back.
+ */
+export const WEEKEND_ARCHIVED = true
+
 export const WEEKEND = {
   name: 'Gennoor AI Weekend',
   /**

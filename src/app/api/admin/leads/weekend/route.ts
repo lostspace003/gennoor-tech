@@ -6,7 +6,7 @@ import { greetingOf } from '@/lib/crm/greeting'
 import { needsAnswer, sendRoom, HOURLY_SEND_LIMIT } from '@/lib/crm/replies'
 import { campaignOrder, hadIt, noteWeekendEmails } from '@/lib/crm/weekend-outreach'
 import { WEEKEND_EMAILS, buildWeekendEmail, closesWords } from '@/lib/weekend-emails'
-import { nextCohort } from '@/data/ai-weekend'
+import { nextCohort, WEEKEND_ARCHIVED } from '@/data/ai-weekend'
 import { getRegistrations, getSettings, saveSettings, type CohortSettings } from '@/lib/weekend'
 import { getEnquiries } from '@/lib/azure-storage'
 import { sendEmail } from '@/lib/email-service'
@@ -79,6 +79,7 @@ export async function POST(req: NextRequest) {
   const user = await requireCrmUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    if (WEEKEND_ARCHIVED) return NextResponse.json({ error: 'The AI Weekend is archived, so its emails are not sent. Nothing was sent.' }, { status: 410 })
     const b = await req.json()
     const info = OUTREACH.find((e) => e.kind === b.kind)
     if (!info) return NextResponse.json({ error: 'Unknown email' }, { status: 400 })

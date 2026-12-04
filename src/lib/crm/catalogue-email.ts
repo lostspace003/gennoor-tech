@@ -17,7 +17,7 @@ export function catalogueBody(firstName: string): string {
 export function catalogueBlockHtml(): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:22px 0 6px">
   <tr><td style="padding:0 0 10px;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#64748b;text-transform:uppercase">What we do, on one page</td></tr>
-  <tr><td style="padding:0"><a href="${CATALOGUE_PDF_URL}" style="text-decoration:none"><img src="${CATALOGUE_IMAGE_URL}" width="560" alt="Gennoor Tech: what we do. Learning Studio, AI Essentials, Claude certification prep, the AI Weekend, training built on your work, Claude automation courses, your own learning platform, a prototype first." style="display:block;width:100%;max-width:560px;height:auto;border:1px solid #e2e8f0;border-radius:12px"/></a></td></tr>
+  <tr><td style="padding:0"><a href="${CATALOGUE_PDF_URL}" style="text-decoration:none"><img src="${CATALOGUE_IMAGE_URL}" width="560" alt="Gennoor Tech: what we do. Learning Studio, AI Essentials, Claude certification prep, training built on your work, Claude automation courses, your own learning platform, a prototype first." style="display:block;width:100%;max-width:560px;height:auto;border:1px solid #e2e8f0;border-radius:12px"/></a></td></tr>
   <tr><td style="padding:10px 0 0;font-family:'Segoe UI',Arial,sans-serif;font-size:14px"><a href="${CATALOGUE_PDF_URL}" style="color:#2563EB;font-weight:700;text-decoration:none">Open the catalogue as a PDF &rarr;</a></td></tr>
 </table>`
 }

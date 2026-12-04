@@ -21,7 +21,7 @@ export const SEED: SeedUniversity[] = [
   "evidence": "Full curriculum autonomy, Skill Development Center, CSE faculty researching Cloud/GenAI/LLMs/MLOps, and Professors of Practice driving industry projects.",
   "offering": "Project-Based Agentic AI Capstones + Microsoft AI-103/AI-500 & Claude Cert Prep",
   "priority": "High",
-  "hook": "Just 2.5 hrs down the Mumbai-Pune Expressway—co-host a Shivajinagar Campus AI Weekend & hybrid capstone mentoring with COEP's Professors of Practice.",
+  "hook": "Just 2.5 hrs down the Mumbai-Pune Expressway—co-host a Shivajinagar Campus AI Workshop & hybrid capstone mentoring with COEP's Professors of Practice.",
   "sourceUrl": "https://www.coeptech.ac.in/departments/computer-science-and-engineering/",
   "contacts": [
    {
@@ -55,7 +55,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for COEP Technological University (COEP Tech) — Complimentary Faculty Evaluation",
-   "body": "Dear Dr. Pradeep K. Deshmukh,\n\nJust 2.5 hrs down the Mumbai-Pune Expressway—co-host a Shivajinagar Campus AI Weekend & hybrid capstone mentoring with COEP's Professors of Practice.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor COEP Technological University (COEP Tech), we see an especially strong fit around Project-Based Agentic AI Capstones + Microsoft AI-103/AI-500 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Pradeep K. Deshmukh,\n\nJust 2.5 hrs down the Mumbai-Pune Expressway—co-host a Shivajinagar Campus AI Workshop & hybrid capstone mentoring with COEP's Professors of Practice.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor COEP Technological University (COEP Tech), we see an especially strong fit around Project-Based Agentic AI Capstones + Microsoft AI-103/AI-500 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "hod.comp@coeptech.ac.in"
    ],
@@ -82,7 +82,7 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "9822477645",
   "evidence": "Premier computing-only autonomous institute; dedicated AI&DS/CE/IT; elite product recruiters (Google, Amazon, Adobe, PhonePe, Fractal; 35.58 LPA peak).",
-  "offering": "Campus AI Weekend + 48 Free AI Essentials -> Azure AI-103/500 & Claude Capstones",
+  "offering": "Campus AI Workshop + 48 AI Essentials -> Azure AI-103/500 & Claude Capstones",
   "priority": "High",
   "hook": "Dr. Kale leads both AI&DS and Placements—bring GENNOOR's Mumbai trainers down the Expressway for an Agentic AI buildathon targeting product-company interviews.",
   "sourceUrl": "https://pict.edu/placement/",
@@ -118,13 +118,13 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for Pune Institute of Computer Technology (PICT) — Complimentary Faculty Evaluation",
-   "body": "Dear Dr. Geetanjali V. Kale,\n\nDr. Kale leads both AI&DS and Placements—bring GENNOOR's Mumbai trainers down the Expressway for an Agentic AI buildathon targeting product-company interviews.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Pune Institute of Computer Technology (PICT), we see an especially strong fit around Campus AI Weekend + 48 Free AI Essentials -> Azure AI-103/500 & Claude Capstones. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Geetanjali V. Kale,\n\nDr. Kale leads both AI&DS and Placements—bring GENNOOR's Mumbai trainers down the Expressway for an Agentic AI buildathon targeting product-company interviews.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Pune Institute of Computer Technology (PICT), we see an especially strong fit around Campus AI Workshop + 48 AI Essentials -> Azure AI-103/500 & Claude Capstones. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "placement@pict.edu"
    ],
    "cc": [],
    "toLabel": "Dr. Geetanjali V. Kale — Training & Placement Officer & HoD, AI & Data Science",
-   "pitch": "Campus AI Weekend + 48 Free AI Essentials -> Azure AI-103/500 & Claude Capstones"
+   "pitch": "Campus AI Workshop + 48 AI Essentials -> Azure AI-103/500 & Claude Capstones"
   }
  },
  {
@@ -206,9 +206,9 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "020-25311300",
   "evidence": "India's premier all-women autonomous engineering college; strong Honors/Minor programs, SPECTRA hackathon, and strong MNC hiring.",
-  "offering": "Campus AI Weekend (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones",
+  "offering": "Campus AI Workshop (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones",
   "priority": "High",
-  "hook": "Build on CCOEW's SPECTRA hackathon with an on-campus Women-in-AI Weekend in Karvenagar and hybrid capstone mentoring for Honors cohorts.",
+  "hook": "Build on CCOEW's SPECTRA hackathon with an on-campus Women-in-AI Workshop in Karvenagar and hybrid capstone mentoring for Honors cohorts.",
   "sourceUrl": "https://cumminscollege.org/academics/departments/computer-engineering/",
   "contacts": [
    {
@@ -242,7 +242,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for MKSSS's Cummins College of Engg for Women (CCOEW) — Complimentary Faculty Evaluation",
-   "body": "Dear Dr. Mrs. Sandhya Arora,\n\nBuild on CCOEW's SPECTRA hackathon with an on-campus Women-in-AI Weekend in Karvenagar and hybrid capstone mentoring for Honors cohorts.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor MKSSS's Cummins College of Engg for Women (CCOEW), we see an especially strong fit around Campus AI Weekend (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Mrs. Sandhya Arora,\n\nBuild on CCOEW's SPECTRA hackathon with an on-campus Women-in-AI Workshop in Karvenagar and hybrid capstone mentoring for Honors cohorts.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor MKSSS's Cummins College of Engg for Women (CCOEW), we see an especially strong fit around Campus AI Workshop (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "sandhya.arora@cumminscollege.in"
    ],
@@ -250,7 +250,7 @@ export const SEED: SeedUniversity[] = [
     "madhuri.khambete@cumminscollege.in"
    ],
    "toLabel": "Dr. Mrs. Sandhya Arora — Professor & HoD, Computer Engineering",
-   "pitch": "Campus AI Weekend (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones"
+   "pitch": "Campus AI Workshop (Women-in-AI Edition) + Azure/Claude Certs & Honors Agentic Capstones"
   }
  },
  {
@@ -332,9 +332,9 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "8055739221",
   "evidence": "Massive 7,000+ computing student scale & 150+ faculty; CIAP actively welcomes industry-academia skilling; recruiters include NVIDIA, Persistent, Siemens.",
-  "offering": "Enterprise White-Label LMS (7,000+ Students) + 48 Free AI Essentials + Azure/Claude Certs",
+  "offering": "Enterprise White-Label LMS (7,000+ Students) + 48 AI Essentials + Azure/Claude Certs",
   "priority": "High",
-  "hook": "Combine a branded AI LMS for 7,000+ students with high-visibility on-campus AI Weekends in Kothrud led by GENNOOR's 13 Mumbai MCTs.",
+  "hook": "Combine a branded AI LMS for 7,000+ students with high-visibility on-campus AI Workshops in Kothrud led by GENNOOR's 13 Mumbai MCTs.",
   "sourceUrl": "https://mitwpu.edu.in/placements",
   "contacts": [
    {
@@ -368,13 +368,13 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for MIT World Peace University (MIT-WPU) — Complimentary Faculty Evaluation",
-   "body": "Dear Sanjeeb Biswal,\n\nCombine a branded AI LMS for 7,000+ students with high-visibility on-campus AI Weekends in Kothrud led by GENNOOR's 13 Mumbai MCTs.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor MIT World Peace University (MIT-WPU), we see an especially strong fit around Enterprise White-Label LMS (7,000+ Students) + 48 Free AI Essentials + Azure/Claude Certs. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Sanjeeb Biswal,\n\nCombine a branded AI LMS for 7,000+ students with high-visibility on-campus AI Workshops in Kothrud led by GENNOOR's 13 Mumbai MCTs.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor MIT World Peace University (MIT-WPU), we see an especially strong fit around Enterprise White-Label LMS (7,000+ Students) + 48 AI Essentials + Azure/Claude Certs. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "sanjeeb.biswal@mitwpu.edu.in"
    ],
    "cc": [],
    "toLabel": "Sanjeeb Biswal — CIAP Lead, Engineering & Computer Sciences (Director: manas.mohanty@mitwpu.edu.in)",
-   "pitch": "Enterprise White-Label LMS (7,000+ Students) + 48 Free AI Essentials + Azure/Claude Certs"
+   "pitch": "Enterprise White-Label LMS (7,000+ Students) + 48 AI Essentials + Azure/Claude Certs"
   }
  },
  {
@@ -458,7 +458,7 @@ export const SEED: SeedUniversity[] = [
   "evidence": "NAAC A+, Autonomous, IBM Software Lab & NVIDIA GPU Center; AI&ML HoD explicitly lists Generative AI and Agentic AI as core departmental focus areas.",
   "offering": "Project-Based Agentic AI Capstones + Online Microsoft AI-103 & Claude Cert Prep",
   "priority": "High",
-  "hook": "Reference Dr. Shende's explicit focus on Generative AI & Agentic AI on ZCOER's page and pitch a zero-cost Campus AI Weekend kick-off.",
+  "hook": "Reference Dr. Shende's explicit focus on Generative AI & Agentic AI on ZCOER's page and pitch a Campus AI Workshop kick-off.",
   "sourceUrl": "https://zcoer.in/from-hod-desk-aiml/",
   "contacts": [
    {
@@ -492,7 +492,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for Zeal College of Engineering & Research (ZCOER) — Complimentary Faculty Evaluation",
-   "body": "Dear Dr. Dipali K. Shende,\n\nReference Dr. Shende's explicit focus on Generative AI & Agentic AI on ZCOER's page and pitch a zero-cost Campus AI Weekend kick-off.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Zeal College of Engineering & Research (ZCOER), we see an especially strong fit around Project-Based Agentic AI Capstones + Online Microsoft AI-103 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Dipali K. Shende,\n\nReference Dr. Shende's explicit focus on Generative AI & Agentic AI on ZCOER's page and pitch a Campus AI Workshop kick-off.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Zeal College of Engineering & Research (ZCOER), we see an especially strong fit around Project-Based Agentic AI Capstones + Online Microsoft AI-103 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "dipali.shende@zealeducation.com"
    ],
@@ -643,9 +643,9 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "Not publicly listed",
   "evidence": "NAAC A++, Autonomous, NBA (4 UG), AICTE IDEA Lab, 250+ placement drives (36 LPA peak; 17-18 LPA Japan offers) & active employability MoUs.",
-  "offering": "Campus AI Weekend + 48 Free AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep",
+  "offering": "Campus AI Workshop + 48 AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep",
   "priority": "High",
-  "hook": "Ravet sits at the Expressway entry to Pune—run an in-person Campus AI Weekend to feed PCCOER's 6th-semester internship & international hiring pipeline.",
+  "hook": "Ravet sits at the Expressway entry to Pune—run an in-person Campus AI Workshop to feed PCCOER's 6th-semester internship & international hiring pipeline.",
   "sourceUrl": "https://www.pccoer.com/computer/hod-desk.php",
   "contacts": [
    {
@@ -679,7 +679,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for Pimpri Chinchwad College of Engg & Research (PCCOER) — Complimentary Faculty Evaluation",
-   "body": "Dear Dr. Vijay Arun Kotkar,\n\nRavet sits at the Expressway entry to Pune—run an in-person Campus AI Weekend to feed PCCOER's 6th-semester internship & international hiring pipeline.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Pimpri Chinchwad College of Engg & Research (PCCOER), we see an especially strong fit around Campus AI Weekend + 48 Free AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Vijay Arun Kotkar,\n\nRavet sits at the Expressway entry to Pune—run an in-person Campus AI Workshop to feed PCCOER's 6th-semester internship & international hiring pipeline.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Pimpri Chinchwad College of Engg & Research (PCCOER), we see an especially strong fit around Campus AI Workshop + 48 AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "vijay.kotkar@pccoer.in"
    ],
@@ -687,7 +687,7 @@ export const SEED: SeedUniversity[] = [
     "rupali.kawale@pccoer.in"
    ],
    "toLabel": "Dr. Vijay Arun Kotkar — Associate Professor & Head, Computer Engineering",
-   "pitch": "Campus AI Weekend + 48 Free AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep"
+   "pitch": "Campus AI Workshop + 48 AI Essentials -> Azure/AI-103/Copilot & Claude Cert Prep"
   }
  },
  {
@@ -767,7 +767,7 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "9823091852",
   "evidence": "Autonomous with a dedicated Dean AI role, B.Tech AI&DS, 350+ recruiters (27 LPA peak, 8.16 LPA avg), and 6-12 month industry internships.",
-  "offering": "Campus AI Weekend + 48 Free AI Essentials + Online Azure/AI-103 & Claude Cert Prep",
+  "offering": "Campus AI Workshop + 48 AI Essentials + Online Azure/AI-103 & Claude Cert Prep",
   "priority": "High",
   "hook": "Located near Somatne Phata right off the Mumbai-Pune Expressway—pitch Dean AI & Mr. Sidhu on verifiable Microsoft/Claude certs before 6-12 month internships.",
   "sourceUrl": "https://www.indiraicem.ac.in/placement/",
@@ -803,13 +803,13 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Hands-On Microsoft AI & Anthropic Claude Partnership for Indira College of Engineering & Management (ICEM) — Complimentary Faculty Evaluation",
-   "body": "Dear Mr. J. S. Sidhu,\n\nLocated near Somatne Phata right off the Mumbai-Pune Expressway—pitch Dean AI & Mr. Sidhu on verifiable Microsoft/Claude certs before 6-12 month internships.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Indira College of Engineering & Management (ICEM), we see an especially strong fit around Campus AI Weekend + 48 Free AI Essentials + Online Azure/AI-103 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Mr. J. S. Sidhu,\n\nLocated near Somatne Phata right off the Mumbai-Pune Expressway—pitch Dean AI & Mr. Sidhu on verifiable Microsoft/Claude certs before 6-12 month internships.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, Microsoft ANZ, EY, King Saud University, and Taibah University).\n\nFor Indira College of Engineering & Management (ICEM), we see an especially strong fit around Campus AI Workshop + 48 AI Essentials + Online Azure/AI-103 & Claude Cert Prep. Rather than passive slides, every GENNOOR program is built around hands-on labs, production deployments, an in-lesson AI assistant, and measurable certification outcomes.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two faculty or academic representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "js.sidhu@indiraicem.ac.in"
    ],
    "cc": [],
    "toLabel": "Mr. J. S. Sidhu — Director - Placement & Corporate Relations",
-   "pitch": "Campus AI Weekend + 48 Free AI Essentials + Online Azure/AI-103 & Claude Cert Prep"
+   "pitch": "Campus AI Workshop + 48 AI Essentials + Online Azure/AI-103 & Claude Cert Prep"
   }
  },
  {
@@ -943,7 +943,7 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "020-27653054",
   "evidence": "Autonomous AI&DS syllabus active (180 AI&DS + 180 IT intake), AI/ML/Cloud CoEs, weekly employability modules & strong tech/Japan placements.",
-  "offering": "Autonomous Elective Alignment (AI-103/Fabric/Claude) + Campus AI Weekend",
+  "offering": "Autonomous Elective Alignment (AI-103/Fabric/Claude) + Campus AI Workshop",
   "priority": "Medium",
   "hook": "Right off the Akurdi/Nigdi Expressway exit—ideal for weekend hands-on Azure/Claude labs and live capstone evaluations.",
   "sourceUrl": "http://www.dypcoeakurdi.ac.in/artificial-intelligence-and-data-science/from-hods-deskai",
@@ -1047,9 +1047,9 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "9922672679",
   "evidence": "NBA/NAAC-accredited PCMC engineering campus with dedicated Computer Engineering & AI&DS departments and centralized corporate placement cell.",
-  "offering": "48 Free AI Essentials Lead-In + Hybrid Placement Bootcamps (Azure/Claude)",
+  "offering": "48 AI Essentials Lead-In + Hybrid Placement Bootcamps (Azure/Claude)",
   "priority": "Medium",
-  "hook": "Seed 48 free AI Essentials courses through CCR&P to boost placement readiness across DIT Pimpri's Computer & AI&DS cohorts.",
+  "hook": "Seed 48 AI Essentials courses through CCR&P to boost placement readiness across DIT Pimpri's Computer & AI&DS cohorts.",
   "sourceUrl": "https://engg.dypvp.edu.in/from-the-desk-of-tpo.aspx",
   "contacts": [
    {
@@ -1137,9 +1137,9 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "+91 7030781009",
   "evidence": "Twice NAAC A, Autonomous, active SIH/hackathon culture, and BE AI&DS batch landed 26-30 LPA Japan offers.",
-  "offering": "Project-Based Agentic AI Capstones + Campus AI Weekend & 48 Free AI Essentials",
+  "offering": "Project-Based Agentic AI Capstones + Campus AI Workshop & 48 AI Essentials",
   "priority": "Medium",
-  "hook": "Congratulate PVGCOET on its 26-30 LPA Japan AI&DS offers and offer a Mumbai-led Campus AI Weekend to replicate outcomes across CE & IT.",
+  "hook": "Congratulate PVGCOET on its 26-30 LPA Japan AI&DS offers and offer a Mumbai-led Campus AI Workshop to replicate outcomes across CE & IT.",
   "sourceUrl": "https://www.pvgcoet.ac.in/about/",
   "contacts": [
    {
@@ -1189,7 +1189,7 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "020-24354705",
   "evidence": "NAAC A+, NBA, 180 CE + 120 IT seats; Principal chairs centralized SCDC across 10 Sinhgad engineering colleges (1,650+ placed/year).",
-  "offering": "White-Label Branded LMS + Campus AI Weekend & 48 Free AI Essentials (10-College Scale)",
+  "offering": "White-Label Branded LMS + Campus AI Workshop & 48 AI Essentials (10-College Scale)",
   "priority": "Medium",
   "hook": "Position a SCOE Vadgaon pilot as a scalable blueprint across all 10 Sinhgad colleges under Dr. Lokhande's centralized Career Development Centre.",
   "sourceUrl": "https://cms.sinhgad.edu/sinhgad_engineering_institutes/vadgaon_scoe/about/principals_desk.aspx",
@@ -1229,5 +1229,5 @@ export const SEED: SeedUniversity[] = [
 
 export const MASTER: MasterEmail = {
  "subject": "Exploring an AI & Cloud Skilling Partnership with [Institution Name] (Complimentary Faculty Course Evaluation)",
- "body": "Dear [Title & Last Name],\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network.\n\n[Insert 1-sentence institution-specific personalization hook from the Outreach Playbook tab.]\n\nAcross our work with higher-education and enterprise organizations — including King Saud University, Taibah University, MCIT Saudi Arabia, Government of Bahrain, Bank of Tanzania, Microsoft ANZ, EY, and Tech Mahindra — we help institutions move students beyond slides into hands-on production deployment:\n\n1. Online Certification & Applied AI Training: Microsoft Azure, AI Agents (AI-103 / AI-500), Microsoft Fabric, Copilot, Power Platform, and Anthropic Claude certifications (CCAS-F, CCDV-F, CCAR-F, CCAR-P, Claude Code).\n2. Project-Based Agentic AI Capstones: Portfolio-ready builds where students architect and deploy real multi-agent AI & cloud systems.\n3. White-Label Branded University LMS: Your institution's own branded learning platform (cloud or on-premises) with labs, quizzes, an in-lesson AI assistant, and a trainer-staffed doubt desk.\n4. Campus AI Weekend & 48 Free AI Essentials: Live weekend hands-on buildathons and 1-hour cross-campus AI literacy courses.\n\nTo let your faculty evaluate our quality before any commercial discussion, we offer complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you or a colleague from [Department Name] be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com"
+ "body": "Dear [Title & Last Name],\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network.\n\n[Insert 1-sentence institution-specific personalization hook from the Outreach Playbook tab.]\n\nAcross our work with higher-education and enterprise organizations — including King Saud University, Taibah University, MCIT Saudi Arabia, Government of Bahrain, Bank of Tanzania, Microsoft ANZ, EY, and Tech Mahindra — we help institutions move students beyond slides into hands-on production deployment:\n\n1. Online Certification & Applied AI Training: Microsoft Azure, AI Agents (AI-103 / AI-500), Microsoft Fabric, Copilot, Power Platform, and Anthropic Claude certifications (CCAS-F, CCDV-F, CCAR-F, CCAR-P, Claude Code).\n2. Project-Based Agentic AI Capstones: Portfolio-ready builds where students architect and deploy real multi-agent AI & cloud systems.\n3. White-Label Branded University LMS: Your institution's own branded learning platform (cloud or on-premises) with labs, quizzes, an in-lesson AI assistant, and a trainer-staffed doubt desk.\n4. Campus AI Workshop & 48 AI Essentials: Live weekend hands-on buildathons and 1-hour cross-campus AI literacy courses.\n\nTo let your faculty evaluate our quality before any commercial discussion, we offer complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two representatives. Simply select single or multiple courses using this short Google Form: {{FORM_URL}} — and we will email your complimentary full access details within 24 hours.\n\nWould you or a colleague from [Department Name] be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com"
 }

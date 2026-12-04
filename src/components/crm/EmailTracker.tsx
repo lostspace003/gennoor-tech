@@ -8,7 +8,10 @@ import type { EmailRecord, Lead } from '@/lib/crm/types'
 import { SEQUENCE, isOpen, sequenceProgress, stepNumber } from '@/lib/crm/sequence'
 import { needsAnswer } from '@/lib/crm/replies'
 import { sendHint, sendState, seriesRecord, type SendState } from '@/lib/crm/delivery'
-import { CAMPAIGN_OUTREACH, nextCohort } from '@/data/ai-weekend'
+import { CAMPAIGN_OUTREACH as ALL_OUTREACH, nextCohort, WEEKEND_ARCHIVED } from '@/data/ai-weekend'
+
+// The AI Weekend is archived (owner, 4 December 2026): its campaign columns are not shown.
+const CAMPAIGN_OUTREACH = WEEKEND_ARCHIVED ? [] : ALL_OUTREACH
 import { shortName } from '@/lib/crm/users'
 import { useCrm } from './CrmContext'
 import SendStepModal from './SendStep'
@@ -161,7 +164,7 @@ export default function EmailTracker() {
             <tr className="text-[11px]">
               <th className="sticky left-0 z-10 bg-gray-50 text-left px-3 pt-2 font-medium" rowSpan={2}>Lead</th>
               <th className="px-1 pt-2 font-semibold text-gray-700 text-center border-l border-gray-200" colSpan={SEQUENCE.length}>Email series</th>
-              <th className="px-1 pt-2 font-semibold text-gray-700 text-center border-l border-gray-200" colSpan={CAMPAIGN_OUTREACH.length} title={`For the weekend of ${cohort.label}`}>AI Weekend · {cohort.monthName}</th>
+              {CAMPAIGN_OUTREACH.length > 0 && <th className="px-1 pt-2 font-semibold text-gray-700 text-center border-l border-gray-200" colSpan={CAMPAIGN_OUTREACH.length} title={`For the weekend of ${cohort.label}`}>AI Weekend · {cohort.monthName}</th>}
               <th className="text-left px-3 pt-2 font-medium border-l border-gray-200" rowSpan={2}>Last email</th>
             </tr>
             <tr className="text-[10.5px]">
