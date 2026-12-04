@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'microsoft-foundry-agent-feedback-loop',
+    title: 'Microsoft Foundry Agent Feedback Loop: A Manager\'s Guide',
+    excerpt: 'Learn how to run Microsoft Foundry’s post-deployment agent loop: capture traces, find recurring failures, test fixes, and decide what to ship next.',
+    tldr: 'Microsoft’s latest Foundry updates focus on improving AI agents after deployment, not just building them. The practical loop is to capture traces, define what good looks like, find recurring failures, test candidate fixes with Agent Optimizer, and compare them with the live version before release. For managers, the main shift is operational: going live becomes the start of ongoing quality work.',
+    author: 'Gennoor Tech',
+    date: '2026-12-04',
+    readTime: '10 min read',
+    category: 'Microsoft AI',
+    tags: ['Microsoft', 'Azure AI Foundry', 'AI Agents', 'Production AI', 'AI Evaluation', 'AI Operations'],
+    hashtags: ['#MicrosoftFoundry', '#AIAgents', '#AIEvaluation', '#AzureAI'],
+    coverColor: '#2B2F36',
+    icon: '🔄',
+  },
+  {
     slug: 'gemini-4-live-work-adoption-paths',
     title: 'Gemini 4 Live for Work: Which Adoption Path Fits Best',
     excerpt: 'Compare Google’s new live AI options for meetings, support, and operations, and see when to use built-in tools, APIs, or wait for business rollout.',
@@ -1221,6 +1235,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'microsoft-foundry-agent-feedback-loop': () => import('./content/microsoft-foundry-agent-feedback-loop'),
   'gemini-4-live-work-adoption-paths': () => import('./content/gemini-4-live-work-adoption-paths'),
   'aws-greenlight-ai-agent-controls-checklist': () => import('./content/aws-greenlight-ai-agent-controls-checklist'),
   'copilot-studio-business-processes-managers': () => import('./content/copilot-studio-business-processes-managers'),
