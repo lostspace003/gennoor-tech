@@ -82,7 +82,7 @@ export const SEED: SeedUniversity[] = [
   "evidence": "Manages learning platforms, emerging-tech faculty/student programs, and state government skilling projects across Kerala's engineering and degree colleges.",
   "offering": "White-Label Branded LMS (AI Assistant) + 13-MCT Azure AI/Claude Faculty & Student Tracks",
   "priority": "High",
-  "hook": "Highlight GENNOOR's ministry & university delivery (MCIT Saudi Arabia, King Saud Univ) and offer 48 free 1-hour AI Essentials courses as a zero-cost pilot for Kerala colleges.",
+  "hook": "Highlight GENNOOR's ministry & university delivery (MCIT Saudi Arabia, King Saud Univ) and offer 48 1-hour AI Essentials courses as a pilot for Kerala colleges.",
   "sourceUrl": "https://ictkerala.org/en/team/",
   "contacts": [
    {
@@ -116,7 +116,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Microsoft AI & Anthropic Claude Enablement for ICT Academy of Kerala (ICTAK) — Complimentary Evaluation Access",
-   "body": "Dear Muraleedharan Manningal,\n\nHighlight GENNOOR's ministry & university delivery (MCIT Saudi Arabia, King Saud Univ) and offer 48 free 1-hour AI Essentials courses as a zero-cost pilot for Kerala colleges.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, EY, Microsoft ANZ, MCIT Saudi Arabia, Government of Bahrain, and Bank of Tanzania).\n\nFor ICT Academy of Kerala (ICTAK), we see an especially strong fit around White-Label Branded LMS (AI Assistant) + 13-MCT Azure AI/Claude Faculty & Student Tracks. Every program is built around hands-on labs, production deployment, an in-lesson AI assistant, and ~60% less live classroom downtime.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two leaders on your team. Simply select single or multiple courses here: {{FORM_URL}} — and we will email your full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Muraleedharan Manningal,\n\nHighlight GENNOOR's ministry & university delivery (MCIT Saudi Arabia, King Saud Univ) and offer 48 1-hour AI Essentials courses as a pilot for Kerala colleges.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, EY, Microsoft ANZ, MCIT Saudi Arabia, Government of Bahrain, and Bank of Tanzania).\n\nFor ICT Academy of Kerala (ICTAK), we see an especially strong fit around White-Label Branded LMS (AI Assistant) + 13-MCT Azure AI/Claude Faculty & Student Tracks. Every program is built around hands-on labs, production deployment, an in-lesson AI assistant, and ~60% less live classroom downtime.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two leaders on your team. Simply select single or multiple courses here: {{FORM_URL}} — and we will email your full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "info@ictkerala.org"
    ],
@@ -369,7 +369,7 @@ export const SEED: SeedUniversity[] = [
   "emailStatus": "Verified Direct",
   "phone": "080-29522222",
   "evidence": "KDEM 'Beyond Bengaluru' builds AI/cyber talent across Mysuru, Mangaluru & Hubballi for mid-sized GCCs; KSDC empanels CMKKY training providers on KPPP.",
-  "offering": "KDEM Tier-2 Cluster AI Weekend & Agentic Capstones + KSDC CMKKY Training Partner Empanelment",
+  "offering": "KDEM Tier-2 Cluster AI Workshop & Agentic Capstones + KSDC CMKKY Training Partner Empanelment",
   "priority": "High",
   "hook": "Connect GENNOOR's enterprise-grade cloud/AI delivery (MCIT Saudi Arabia, EY) to KDEM's mission of supplying certified Microsoft/Claude talent for 100+ Beyond Bengaluru GCCs.",
   "sourceUrl": "https://nationalskillsnetwork.in/bengaluru-skill-summit-2026-concludes/",
@@ -405,7 +405,7 @@ export const SEED: SeedUniversity[] = [
   ],
   "draft": {
    "subject": "Microsoft AI & Anthropic Claude Enablement for KDEM & KSDC (Karnataka) — Complimentary Evaluation Access",
-   "body": "Dear Dr. Ravi M. Tirlapur, KAS,\n\nConnect GENNOOR's enterprise-grade cloud/AI delivery (MCIT Saudi Arabia, EY) to KDEM's mission of supplying certified Microsoft/Claude talent for 100+ Beyond Bengaluru GCCs.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, EY, Microsoft ANZ, MCIT Saudi Arabia, Government of Bahrain, and Bank of Tanzania).\n\nFor KDEM & KSDC (Karnataka), we see an especially strong fit around KDEM Tier-2 Cluster AI Weekend & Agentic Capstones + KSDC CMKKY Training Partner Empanelment. Every program is built around hands-on labs, production deployment, an in-lesson AI assistant, and ~60% less live classroom downtime.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two leaders on your team. Simply select single or multiple courses here: {{FORM_URL}} — and we will email your full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
+   "body": "Dear Dr. Ravi M. Tirlapur, KAS,\n\nConnect GENNOOR's enterprise-grade cloud/AI delivery (MCIT Saudi Arabia, EY) to KDEM's mission of supplying certified Microsoft/Claude talent for 100+ Beyond Bengaluru GCCs.\n\nI am reaching out from GENNOOR TECH PRIVATE LIMITED (https://gennoor.com), a Mumbai-based AI, Cloud, and technology training partner led by 13 Microsoft Certified Trainers (MCTs) and officially Certified in the Anthropic Claude Partner Network (with prior delivery for Tech Mahindra, EY, Microsoft ANZ, MCIT Saudi Arabia, Government of Bahrain, and Bank of Tanzania).\n\nFor KDEM & KSDC (Karnataka), we see an especially strong fit around KDEM Tier-2 Cluster AI Workshop & Agentic Capstones + KSDC CMKKY Training Partner Empanelment. Every program is built around hands-on labs, production deployment, an in-lesson AI assistant, and ~60% less live classroom downtime.\n\nBefore any commercial discussion, we would be glad to provide complimentary full access to one or multiple certification and project courses from our Learning Studio (https://gennoor.com/studio) for up to two leaders on your team. Simply select single or multiple courses here: {{FORM_URL}} — and we will email your full access details within 24 hours.\n\nWould you be open to evaluating a course or connecting for a brief 20-minute call next week?\n\nWarm regards,\nJalal Khan\nFounder & Principal Trainer | Microsoft Certified Trainer (27 Microsoft & 4 Claude Certifications)\nGENNOOR TECH PRIVATE LIMITED | https://gennoor.com | contact@gennoor.com",
    "to": [
     "md.ksdc@karnataka.gov.in"
    ],
@@ -413,7 +413,7 @@ export const SEED: SeedUniversity[] = [
     "gm.admin@karnatakadigital.in"
    ],
    "toLabel": "Dr. Ravi M. Tirlapur, KAS — Managing Director, KSDC & KVTSDC",
-   "pitch": "KDEM Tier-2 Cluster AI Weekend & Agentic Capstones + KSDC CMKKY Training Partner Empanelment"
+   "pitch": "KDEM Tier-2 Cluster AI Workshop & Agentic Capstones + KSDC CMKKY Training Partner Empanelment"
   }
  },
  {

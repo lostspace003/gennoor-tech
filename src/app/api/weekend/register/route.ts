@@ -3,7 +3,7 @@ import { rateLimit, clientIp } from '@/lib/rate-limit'
 import { sendEmail } from '@/lib/email-service'
 import { escapeHtml } from '@/lib/escape-html'
 import { emailShell, emailTitle, emailDetails, emailSteps, emailButton, emailContact } from '@/lib/crm/email-theme'
-import { WEEKEND, nextCohort, closedNote, timeLabel, weekendFee } from '@/data/ai-weekend'
+import { WEEKEND, WEEKEND_ARCHIVED, nextCohort, closedNote, timeLabel, weekendFee } from '@/data/ai-weekend'
 import { money } from '@/lib/money'
 import { mutateRegistrations, newRegistrationId, getSettings, getRegistrations, type WeekendRegistration } from '@/lib/weekend'
 import { buildWeekendEmail } from '@/lib/weekend-emails'
@@ -16,7 +16,6 @@ export const dynamic = 'force-dynamic'
 const ADMIN = process.env.EMAIL_ADMIN || 'admin@gennoor.com'
 const FROM = process.env.EMAIL_FROM_WEBINAR || 'webinar@gennoor.com'
 
-const WEEKEND_ARCHIVED = true
 
 /**
  * Public: reserve a seat on the next AI Weekend. Payment is collected separately.
@@ -24,7 +23,7 @@ const WEEKEND_ARCHIVED = true
  */
 export async function POST(req: Request) {
   // The AI Weekend is archived (owner, 4 December 2026): no new seats. The payment webhook stays, so a payment
-  // already under way still completes. Remove this line to open registrations again (archive/ai-weekend/README.md).
+  // already under way still completes. Set WEEKEND_ARCHIVED to false in src/data/ai-weekend.ts to open registrations again (archive/ai-weekend/README.md).
   if (WEEKEND_ARCHIVED) return NextResponse.json({ error: 'The AI Weekend is not running at the moment.' }, { status: 410 })
   try {
     if (!rateLimit(`weekend-register:${clientIp(req.headers)}`, 6, 10 * 60_000)) {

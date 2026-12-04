@@ -300,34 +300,8 @@ overview.push({
     ${go('How automation works', '/automation', { b: 4 })}`,
 })
 
-// ------------------------------------------------------------------ 13. the AI Weekend
-const WK = [
-  // Seven parts over the two days, as in src/data/ai-weekend.ts. About AI, not one product.
-  ['Day 1 &middot; Saturday', 'From how AI works to your own tools', ['Your context file', 'A weekly report in minutes', 'Pictures, video and sound', 'Skills and connectors'], 'blue'],
-  ['Day 2 &middot; Sunday', 'Automate a task, then build agents', ['One task automated', 'Your first agent', 'A team of agents'], 'gold'],
-]
-const dayCard = ([day, title, builds, tone], k, b) => `<div class="abs card" data-b="${b}" data-o="${k}" style="left:${84 + k * 568}px;top:314px;width:544px;height:290px;padding:22px 28px">
-    <div class="row" style="gap:16px">${ico(k ? 'bot' : 'file-text', 56, tone)}<div><div class="tiny" style="color:${k ? 'var(--gold)' : 'var(--blue2)'}">${day}</div><div class="h3" style="margin-top:7px;font-size:23px">${title}</div></div></div>
-    <div class="seq" data-delay="${0.5 + k * 0.5}" data-gap=".22" style="margin-top:16px">${builds.map((t) => `<div class="row" style="padding:9px 0;border-top:1px solid rgba(255,255,255,.09);font:500 17px/1.2 var(--body)"><span class="tick" style="${k ? 'background:var(--gold)' : ''}"></span>${t}</div>`).join('')}</div></div>`
-const bolt = (size) => `<div style="position:relative;width:${size}px;height:${size}px"><div data-loop="pulse" data-per="2.2" style="position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,70,.6),transparent 70%)"></div>${ico('zap', size, 'gold', 'round')}</div>`
-overview.push({
-  id: 'weekend', title: 'The AI Weekend',
-  notes: `On the last weekend of every month there is the ${D.weekend.name}: two live sessions, Saturday and Sunday, and seven working demos, built step by step in front of you: from how AI works to a team of agents, with the complete kit afterwards. Each day runs ${D.weekend.time}, online. The page shows the next dates.`,
-  cues: [['o11', { 1: 'Two', 2: 'Seven' }]],
-  bg: ground(GLOW.gold, { mx: 40, my: 50 }),
-  fg: `
-    <div class="abs" data-b="0" data-fx="pop" data-pad="60" style="left:84px;top:96px">${bolt(112)}</div>
-    <div class="abs kicker" data-b="0" data-o="1" data-fx="fade" style="left:228px;top:106px">Live &middot; every month</div>
-    <div class="abs h1 nowrap" data-b="0" data-o="2" style="left:226px;top:130px;font-size:66px">The AI Weekend</div>
-    <div class="abs p" data-b="0" data-o="3" style="left:228px;top:218px;font-size:23px">Build with AI in one weekend.</div>
-    ${WK.map((d, k) => dayCard(d, k, k + 1)).join('')}
-    <div class="abs card lit" data-b="0" data-o="5" data-fx="right" data-href="${SITE}/ai-weekend" data-alt="The AI Weekend: the last weekend of every month, Saturday and Sunday, live online" style="left:856px;top:104px;width:340px;padding:20px 24px">
-      <div class="tiny" style="color:var(--gold)">Every month</div><div class="h3" style="margin-top:9px;font-size:26px">The last weekend</div><div class="small" style="margin-top:6px;font-size:15.5px">Saturday &amp; Sunday &middot; live online</div></div>
-    ${go('Reserve a seat', '/ai-weekend', { b: 3, cls: 'gold' })}`,
-})
-
 // ------------------------------------------------------------------ 14. beyond this deck (presentation only)
-const PLACES = [['play', 'blue', 'Learning Studio', '/studio'], ['sparkles', 'violet', 'AI Essentials', '/ai-academy'], ['award', 'claude', 'Claude', '/claude'], ['users', 'blue', 'Training', '/training'], ['workflow', 'green', 'Automation', '/automation'], ['zap', 'gold', 'AI Weekend', '/ai-weekend'], ['video', 'rose', 'Webinars', '/webinars'], ['book-open', 'violet', 'Blog', '/resources/blog']]
+const PLACES = [['play', 'blue', 'Learning Studio', '/studio'], ['sparkles', 'violet', 'AI Essentials', '/ai-academy'], ['award', 'claude', 'Claude', '/claude'], ['users', 'blue', 'Training', '/training'], ['workflow', 'green', 'Automation', '/automation'], ['video', 'rose', 'Webinars', '/webinars'], ['book-open', 'violet', 'Blog', '/resources/blog']]
 overview.push({
   id: 'site', title: 'Beyond this deck', film: false,
   notes: 'What you have seen is today. New courses and programmes appear on the website first, and every part of what we do has its own page there. Each of these opens that page.',
@@ -336,7 +310,7 @@ overview.push({
     <div class="abs" data-b="0" data-o="3" data-fx="fade" data-pad="0" data-spin="3" style="left:${640 - 172}px;top:${400 - 172}px">${ring(152, 44, { speed: 3, dot: 2.6 })}</div>
     <div class="abs center" data-b="0" data-o="4" data-fx="pop" style="left:540px;top:354px;width:200px">${mark(74)}<div class="h3" style="margin-top:8px;font-size:18px">gennoor.com</div></div>
     ${PLACES.map(([i, t, name, path], k) => {
-      const a = (-90 + k * 45) * Math.PI / 180, x = 640 + 400 * Math.cos(a) - 122, y = 400 + 196 * Math.sin(a) - 36
+      const a = (-90 + k * 360 / PLACES.length) * Math.PI / 180, x = 640 + 400 * Math.cos(a) - 122, y = 400 + 196 * Math.sin(a) - 36
       return `<div class="abs card row" data-b="1" data-o="${k}" data-fx="pop" data-href="${SITE}${path}" data-alt="${name}: gennoor.com${path}" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:244px;height:72px;padding:0 14px;gap:14px;border-radius:20px">${ico(i, 46, t)}<div><div class="h3" style="font-size:18px">${name}</div><div class="small" style="font-size:13px;color:var(--blue2);margin-top:2px">${path} &rarr;</div></div></div>`
     }).join('')}`,
 })

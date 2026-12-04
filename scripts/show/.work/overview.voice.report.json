@@ -1,10 +1,5 @@
 {
  "film": "overview",
- "lines": 14,
- "recorded_now": 1,
- "retakes": 0,
- "stray_cut": 0,
- "hd": true,
- "hd_error": null,
- "imperfect": []
+ "lines": 13,
+ "recorded_now": 0
 }

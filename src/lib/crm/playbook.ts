@@ -71,7 +71,7 @@ export const BRIDGES: { when: string; say: string }[] = [
   { when: 'They want their own platform', say: 'We can set up a learning platform for your organization, with your courses and your people only, and an assistant and a question board built in.' },
   { when: 'They ask about Claude', say: 'Gennoor is Certified in the Claude Partner Network. We run Claude training for teams, prepare people for the Claude certifications, and automate one process at a time.' },
   { when: 'Nobody helps after the training', say: 'After the training, learners post their doubts on the platform and a trainer answers, online or at your premises for the harder ones.' },
-  { when: 'A small first step', say: 'We run a live AI Weekend on the last weekend of every month. It is a low-cost way for a few of your people to see how we teach.' },
+  { when: 'A small first step', say: 'Start with one course on our Learning Studio for a few of your people. They see how we teach, with labs, quizzes and a certificate, before you decide on anything bigger.' },
 ]
 
 export const OBJECTIONS: { they: string; you: string }[] = [

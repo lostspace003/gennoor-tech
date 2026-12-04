@@ -35,4 +35,4 @@ them on the text; check each one before you share). Download from Canva as "PDF 
 Only what we really offer. No prices, no customer names, nothing called "free", nobody named as the trainer
 ("an industry expert"). The Claude Partner line, "Gennoor is Certified in the Claude Partner Network.", word for
 word on its cream card, the badge never recoloured. "About 60% less classroom time" is always our aim, never a
-promise. The AI Weekend is "the last weekend of every month, Saturday & Sunday".
+promise. The AI Weekend is archived (owner, 4 December 2026) and is not in the catalogue.

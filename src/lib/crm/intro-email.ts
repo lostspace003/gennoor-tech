@@ -35,8 +35,7 @@ export function introBlocksHtml(): string {
     <td valign="middle" style="padding:0 16px 0 6px;font-family:${FONT};font-size:13.5px;font-weight:600;color:#141413">${CPN_LINE}</td></tr></table></td></tr></table>`
   const ready = rows(row('offer-studio', 'Learning Studio', '7 video courses with labs, quizzes and a certificate.', `${SITE}/studio`)
     + row('offer-essentials', 'AI Essentials', '48 interactive courses, about an hour each, for every role.', `${SITE}/ai-academy`)
-    + row('offer-claude-certs', 'Claude certification prep', 'A guide and a practice exam for all 4 Claude certifications.', `${SITE}/claude/certifications`)
-    + row('offer-weekend', 'Gennoor AI Weekend', 'The last weekend of every month, Saturday &amp; Sunday: seven working demos, live.', `${SITE}/ai-weekend`))
+    + row('offer-claude-certs', 'Claude certification prep', 'A guide and a practice exam for all 4 Claude certifications.', `${SITE}/claude/certifications`))
   const built = rows(row('offer-training', 'Training built on your work', 'Your tools, your files, your examples. Online or at your office.', `${SITE}/training`)
     + row('offer-automation', 'Claude automation courses', '16 courses, each on one job a team does every week.', `${SITE}/claude`)
     + row('offer-platform', 'Your own learning platform', 'Your courses and your name on it, in the cloud or on your premises.', `${SITE}/contact`)

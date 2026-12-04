@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireCrmUser } from '@/lib/crm/access'
 import { getRegistrations, mutateRegistrations, getSettings, saveSettings, type PaymentState, type CohortSettings } from '@/lib/weekend'
-import { WEEKEND, nextCohort, cohortById } from '@/data/ai-weekend'
+import { WEEKEND_ARCHIVED, WEEKEND, nextCohort, cohortById } from '@/data/ai-weekend'
 import { WEEKEND_EMAILS, CAMPAIGN_KINDS, buildWeekendEmail, type WeekendEmailKind } from '@/lib/weekend-emails'
 import { sendEmail } from '@/lib/email-service'
 import { getLeads } from '@/lib/crm/store'
@@ -132,6 +132,8 @@ export async function POST(req: NextRequest) {
     if (!cohort) return NextResponse.json({ error: 'Unknown weekend' }, { status: 400 })
     const info = WEEKEND_EMAILS.find((e) => e.kind === b.kind)
     if (!info) return NextResponse.json({ error: 'Unknown email' }, { status: 400 })
+    // Archived: the campaign emails that invite people are not sent any more (owner, 4 December 2026)
+    if (WEEKEND_ARCHIVED && info.outreach) return NextResponse.json({ error: 'The AI Weekend is archived, so its campaign emails are not sent. Nothing was sent.' }, { status: 410 })
     const onlyNew = b.onlyNew !== false
     const settings = (await getSettings())[cohort.id] || {}
     const online = razorpayConfigured()
