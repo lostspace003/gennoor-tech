@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'enterprise-ai-governance-gap',
+    title: 'Enterprise AI Governance Gap: What Managers Need to Fix',
+    excerpt: 'Learn why enterprise AI demand is rising faster than governance, and how controls, budgets, identity, and workflow design shape safe rollout.',
+    tldr: 'Enterprise demand for frontier AI is rising, but many firms are slower at building the controls needed to use it safely at scale. This explainer shows how agents, routing, identity, connectors, approvals, and cost controls shape rollout decisions, operating models, and budget ownership.',
+    author: 'Gennoor Tech',
+    date: '2026-12-05',
+    readTime: '8 min read',
+    category: 'AI Strategy',
+    tags: ['Enterprise AI', 'AI Governance', 'AI Strategy', 'AI Operating Model', 'AI Agents'],
+    hashtags: ['#EnterpriseAI', '#AIGovernance', '#AIAgents', '#AIOperatingModel', '#FinOps'],
+    coverColor: '#2E2A24',
+    icon: '⚖️',
+  },
+  {
     slug: 'microsoft-foundry-agent-feedback-loop',
     title: 'Microsoft Foundry Agent Feedback Loop: A Manager\'s Guide',
     excerpt: 'Learn how to run Microsoft Foundry’s post-deployment agent loop: capture traces, find recurring failures, test fixes, and decide what to ship next.',
@@ -1235,6 +1249,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'enterprise-ai-governance-gap': () => import('./content/enterprise-ai-governance-gap'),
   'microsoft-foundry-agent-feedback-loop': () => import('./content/microsoft-foundry-agent-feedback-loop'),
   'gemini-4-live-work-adoption-paths': () => import('./content/gemini-4-live-work-adoption-paths'),
   'aws-greenlight-ai-agent-controls-checklist': () => import('./content/aws-greenlight-ai-agent-controls-checklist'),
