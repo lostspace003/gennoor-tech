@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'post-quantum-migration-checklist-encryption',
+    title: 'Post-Quantum Migration Checklist After New Encryption Warnings',
+    excerpt: 'New encryption warnings do not signal an immediate public crisis, but they do make post-quantum planning a current management task. Here is how to inventory exposure, question suppliers, and prioritize upgrades without needing deep technical knowledge.',
+    tldr: 'New encryption warnings do not signal an immediate public crisis, but they do make post-quantum planning a current management task. Start with an inventory of where cryptography is used, prioritize internet-facing and hard-to-update systems, question suppliers about migration paths, and avoid purchases that create future hardware replacement risk.',
+    author: 'Gennoor Tech',
+    date: '2026-12-06',
+    readTime: '9 min read',
+    category: 'AI Security',
+    tags: ['AI Security', 'Risk Management', 'Compliance', 'Enterprise Architecture', 'Vendor Risk Management', 'Cybersecurity Strategy'],
+    hashtags: ['#PostQuantumCryptography', '#EncryptionRisk', '#CyberRiskManagement', '#VendorRisk', '#TLSMigration'],
+    coverColor: '#1F3A2E',
+    icon: '🔐',
+  },
+  {
     slug: 'enterprise-ai-governance-gap',
     title: 'Enterprise AI Governance Gap: What Managers Need to Fix',
     excerpt: 'Learn why enterprise AI demand is rising faster than governance, and how controls, budgets, identity, and workflow design shape safe rollout.',
@@ -1249,6 +1263,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'post-quantum-migration-checklist-encryption': () => import('./content/post-quantum-migration-checklist-encryption'),
   'enterprise-ai-governance-gap': () => import('./content/enterprise-ai-governance-gap'),
   'microsoft-foundry-agent-feedback-loop': () => import('./content/microsoft-foundry-agent-feedback-loop'),
   'gemini-4-live-work-adoption-paths': () => import('./content/gemini-4-live-work-adoption-paths'),
