@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'shopify-shopping-data-ai-product-options-webmcp',
+    title: 'Shopify AI Shopping Agents: Better Results Start With Better Structure',
+    excerpt: 'Shopify’s recent AI shopping work shows a practical lesson for managers: clean product data and safe web tools matter more than chasing a bigger model.',
+    tldr: 'Shopify’s recent work on product option standardization and WebMCP points to two foundations for AI shopping agents: clean catalog data and controlled website actions. Shopify said it used large language models to help reconcile merchant product options across its catalog, and it exposed structured browser tools so agents can act more reliably than with brittle browser automation. For managers, the practical lesson is to fix messy data and interfaces before expecting better AI outcomes.',
+    author: 'Gennoor Tech',
+    date: '2026-12-07',
+    readTime: '9 min read',
+    category: 'Retail AI',
+    tags: ['Retail', 'AI Agents', 'Agentic Commerce', 'MCP', 'E-commerce', 'AI Strategy'],
+    hashtags: ['#RetailAI', '#AgenticCommerce', '#WebMCP', '#EcommerceAI', '#ProductData'],
+    coverColor: '#2B1F1A',
+    icon: '🛒',
+  },
+  {
     slug: 'post-quantum-migration-checklist-encryption',
     title: 'Post-Quantum Migration Checklist After New Encryption Warnings',
     excerpt: 'New encryption warnings do not signal an immediate public crisis, but they do make post-quantum planning a current management task. Here is how to inventory exposure, question suppliers, and prioritize upgrades without needing deep technical knowledge.',
@@ -1263,6 +1277,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'shopify-shopping-data-ai-product-options-webmcp': () => import('./content/shopify-shopping-data-ai-product-options-webmcp'),
   'post-quantum-migration-checklist-encryption': () => import('./content/post-quantum-migration-checklist-encryption'),
   'enterprise-ai-governance-gap': () => import('./content/enterprise-ai-governance-gap'),
   'microsoft-foundry-agent-feedback-loop': () => import('./content/microsoft-foundry-agent-feedback-loop'),
