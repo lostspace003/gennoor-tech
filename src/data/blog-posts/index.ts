@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'eu-ai-act-ban-check-tools',
+    title: 'EU AI Act Ban Check: How to Review Tools Now',
+    excerpt: 'Learn how to review products, employee tools and vendor features against the EU AI Act’s new prohibited AI ban and document decisions clearly.',
+    tldr: 'A new EU AI Act prohibition started applying on 2 December 2026. Managers should now review products, employee tools and vendor features for prohibited use cases, especially systems that generate non-consensual intimate content. This guide shows how to scope the review, flag red-risk tools, contain exposure, and document decisions clearly.',
+    author: 'Gennoor Tech',
+    date: '2026-12-08',
+    readTime: '10 min read',
+    category: 'Legal AI',
+    tags: ['Compliance', 'AI Governance', 'Risk Management', 'Responsible AI', 'Vendor Risk Management', 'Enterprise AI'],
+    hashtags: ['#EUAIAct', '#AICompliance', '#AIGovernance', '#ResponsibleAI', '#VendorRisk'],
+    coverColor: '#3A1F24',
+    icon: '⚠️',
+  },
+  {
     slug: 'shopify-shopping-data-ai-product-options-webmcp',
     title: 'Shopify AI Shopping Agents: Better Results Start With Better Structure',
     excerpt: 'Shopify’s recent AI shopping work shows a practical lesson for managers: clean product data and safe web tools matter more than chasing a bigger model.',
@@ -1277,6 +1291,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'eu-ai-act-ban-check-tools': () => import('./content/eu-ai-act-ban-check-tools'),
   'shopify-shopping-data-ai-product-options-webmcp': () => import('./content/shopify-shopping-data-ai-product-options-webmcp'),
   'post-quantum-migration-checklist-encryption': () => import('./content/post-quantum-migration-checklist-encryption'),
   'enterprise-ai-governance-gap': () => import('./content/enterprise-ai-governance-gap'),
