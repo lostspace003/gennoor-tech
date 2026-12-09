@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'openai-aws-on-premises-enterprise-paths',
+    title: 'OpenAI on AWS On-Premises: Which Enterprise Path Fits',
+    excerpt: 'Compare public chat, Bedrock in AWS, on-premises AI Factories, and managed agents to choose the right mix of control, security, cost, and effort.',
+    tldr: 'Enterprises now have several ways to use OpenAI models with AWS. For managers, the decision is mainly about deployment boundary: public cloud for speed, Bedrock in AWS for application integration and platform control, on-premises through AWS AI Factories for stricter security and data-location needs, and managed agents for longer workflows.',
+    author: 'Gennoor Tech',
+    date: '2026-12-09',
+    readTime: '10 min read',
+    category: 'AI Architecture',
+    tags: ['Enterprise AI', 'Cloud Platforms', 'AI Security', 'Deployment', 'AI Procurement', 'Regulated Industries'],
+    hashtags: ['#OpenAI', '#AmazonBedrock', '#AWSAIFactories', '#EnterpriseAI', '#AISecurity'],
+    coverColor: '#1F3A2E',
+    icon: '🔐',
+  },
+  {
     slug: 'eu-ai-act-ban-check-tools',
     title: 'EU AI Act Ban Check: How to Review Tools Now',
     excerpt: 'Learn how to review products, employee tools and vendor features against the EU AI Act’s new prohibited AI ban and document decisions clearly.',
@@ -1291,6 +1305,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'openai-aws-on-premises-enterprise-paths': () => import('./content/openai-aws-on-premises-enterprise-paths'),
   'eu-ai-act-ban-check-tools': () => import('./content/eu-ai-act-ban-check-tools'),
   'shopify-shopping-data-ai-product-options-webmcp': () => import('./content/shopify-shopping-data-ai-product-options-webmcp'),
   'post-quantum-migration-checklist-encryption': () => import('./content/post-quantum-migration-checklist-encryption'),
