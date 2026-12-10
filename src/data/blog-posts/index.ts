@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'aws-ai-cost-governance-budget-checklist',
+    title: 'AWS AI cost governance budget checklist',
+    excerpt: 'Learn how AWS now shows Bedrock, AWS Quick, and Kiro spend in one billing view, and how to set AI budgets and alerts before usage expands.',
+    tldr: 'AWS has added AI cost governance to AWS Billing and Cost Management, bringing Bedrock, AWS Quick, and Kiro spend into one dashboard with budget alerts. For managers, the practical shift is clear: AI usage is now a cost line that needs ownership, thresholds, and regular review before pilots become wider operations.',
+    author: 'Gennoor Tech',
+    date: '2026-12-10',
+    readTime: '10 min read',
+    category: 'AI Strategy',
+    tags: ['AI Governance', 'Cloud Financial Management', 'Cloud Platforms', 'Cost Optimization', 'Enterprise AI', 'Cloud AI'],
+    hashtags: ['#AWSCostGovernance', '#CloudFinancialManagement', '#EnterpriseAI', '#CloudCostControl', '#AIGovernance'],
+    coverColor: '#2F241F',
+    icon: '💰',
+  },
+  {
     slug: 'openai-aws-on-premises-enterprise-paths',
     title: 'OpenAI on AWS On-Premises: Which Enterprise Path Fits',
     excerpt: 'Compare public chat, Bedrock in AWS, on-premises AI Factories, and managed agents to choose the right mix of control, security, cost, and effort.',
@@ -1305,6 +1319,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'aws-ai-cost-governance-budget-checklist': () => import('./content/aws-ai-cost-governance-budget-checklist'),
   'openai-aws-on-premises-enterprise-paths': () => import('./content/openai-aws-on-premises-enterprise-paths'),
   'eu-ai-act-ban-check-tools': () => import('./content/eu-ai-act-ban-check-tools'),
   'shopify-shopping-data-ai-product-options-webmcp': () => import('./content/shopify-shopping-data-ai-product-options-webmcp'),
