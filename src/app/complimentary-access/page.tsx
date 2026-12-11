@@ -12,8 +12,17 @@ export const metadata = pageMeta({
   path: '/complimentary-access',
 })
 
-export default async function ComplimentaryAccessPage() {
+const QUESTIONS = [
+  { q: 'Is there anything to pay?', a: 'No. Complimentary access opens the whole course: every lesson, lab and quiz. You are not asked for a card.' },
+  { q: 'How long until I get my code?', a: 'Our team looks at each request and usually replies by email within one working day, with a code for each course you chose.' },
+  { q: 'Can I see a course before I ask?', a: 'Yes. Every course has preview lessons you can watch without signing in. Open any course from the Learning Studio to see what is inside.' },
+]
+
+export default async function ComplimentaryAccessPage({ searchParams }: { searchParams: Promise<{ course?: string | string[] }> }) {
   const courses = await courseChoices().catch(() => [])
+  // A course page links here with `?course=<slug>`: that course is chosen already, only if it is on the live list.
+  const asked = (await searchParams).course
+  const first = typeof asked === 'string' && courses.some((c) => c.slug === asked) ? asked : undefined
   const steps = [
     { icon: BookOpen, title: 'Choose up to two courses', body: 'Open any course first to see what is inside.' },
     { icon: MailCheck, title: 'We look at your request', body: 'Usually within one working day.' },
@@ -23,9 +32,9 @@ export default async function ComplimentaryAccessPage() {
     <div className="mx-auto max-w-[1120px] px-4 sm:px-6 py-10 lg:py-14">
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] items-start">
         <div>
-          <p className="st-kicker">Learning Studio</p>
-          <h1 className="display-section mt-2 text-gray-900">Complimentary access</h1>
-          <p className="lede mt-3 text-gray-600">Try a Learning Studio course in full before you decide anything. Tell us who you are and which courses you would like, and we email you a code for each.</p>
+          <p className="st-kicker">Complimentary access</p>
+          <h1 className="display-section mt-2 text-gray-900">Try a full course before you spend anything</h1>
+          <p className="lede mt-3 text-gray-600">Choose up to two Learning Studio courses and tell us where to send the codes. We email you a code for each course.</p>
           <ul className="mt-6 space-y-4">
             {steps.map((s) => (
               <li key={s.title} className="flex gap-3">
@@ -35,8 +44,19 @@ export default async function ComplimentaryAccessPage() {
             ))}
           </ul>
         </div>
-        <ComplimentaryForm courses={courses} />
+        <ComplimentaryForm courses={courses} initial={first} />
       </div>
+      <section className="mt-12 max-w-3xl" aria-labelledby="ca-questions">
+        <h2 id="ca-questions" className="text-[22px] font-bold text-gray-900">Questions</h2>
+        <dl className="mt-4 grid gap-5">
+          {QUESTIONS.map((x) => (
+            <div key={x.q}>
+              <dt className="font-semibold text-gray-900">{x.q}</dt>
+              <dd className="mt-1 text-[15px] text-gray-600">{x.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   )
 }

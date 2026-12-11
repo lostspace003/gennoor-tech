@@ -232,7 +232,7 @@ const PreviewContext = createContext<{ open: (id: string, title: string) => void
 /** Wraps the course's lessons. A preview lesson opens in a player on the page; nobody is asked to sign in. */
 export function PreviewProvider({ slug, previews, children }: { slug: string; previews: PreviewItem[]; children: React.ReactNode }) {
   const [open, setOpen] = useState<{ id: string; title: string } | null>(null)
-  const invite = useComplimentaryPopup()
+  const invite = useComplimentaryPopup(slug)
   return (
     <PreviewContext.Provider value={{ open: (id, title) => setOpen({ id, title }), all: previews }}>
       {children}

@@ -8,9 +8,9 @@ const field = 'w-full rounded-lg border border-gray-300 bg-raised px-3 py-2.5 te
 const label = 'block text-sm font-medium text-gray-900 mb-1.5'
 
 /** The request for complimentary access: who, where, up to two courses. Sent to /api/complimentary. */
-export default function ComplimentaryForm({ courses }: { courses: PickerCourse[] }) {
+export default function ComplimentaryForm({ courses, initial }: { courses: PickerCourse[]; initial?: string }) {
   const [f, setF] = useState({ name: '', title: '', email: '', org: '', place: '', notes: '', website: '' })
-  const [chosen, setChosen] = useState<string[]>([])
+  const [chosen, setChosen] = useState<string[]>(initial ? [initial] : [])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -40,10 +40,10 @@ export default function ComplimentaryForm({ courses }: { courses: PickerCourse[]
     <form onSubmit={submit} className="rounded-2xl border border-gray-200 bg-raised p-5 sm:p-7 grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label className={label} htmlFor="ca-name">Full name</label><input id="ca-name" required maxLength={120} value={f.name} onChange={set('name')} className={field} /></div>
-        <div><label className={label} htmlFor="ca-title">Designation</label><input id="ca-title" maxLength={120} value={f.title} onChange={set('title')} className={field} /></div>
-        <div><label className={label} htmlFor="ca-email">Work email</label><input id="ca-email" type="email" required maxLength={254} value={f.email} onChange={set('email')} className={field} /></div>
+        <div><label className={label} htmlFor="ca-title">Designation (optional)</label><input id="ca-title" maxLength={120} value={f.title} onChange={set('title')} className={field} /></div>
+        <div><label className={label} htmlFor="ca-email">Email</label><input id="ca-email" type="email" required maxLength={254} value={f.email} onChange={set('email')} className={field} /></div>
         <div><label className={label} htmlFor="ca-org">Organisation or university</label><input id="ca-org" required maxLength={160} value={f.org} onChange={set('org')} className={field} /></div>
-        <div className="sm:col-span-2"><label className={label} htmlFor="ca-place">Country and city</label><input id="ca-place" maxLength={120} value={f.place} onChange={set('place')} className={field} /></div>
+        <div className="sm:col-span-2"><label className={label} htmlFor="ca-place">Country and city (optional)</label><input id="ca-place" maxLength={120} value={f.place} onChange={set('place')} className={field} /></div>
       </div>
       <CoursePicker courses={courses} value={chosen} onChange={setChosen} fieldClass={field} />
       <div><label className={label} htmlFor="ca-notes">Anything we should know? (optional)</label><textarea id="ca-notes" rows={3} maxLength={1500} value={f.notes} onChange={set('notes')} className={field} /></div>
@@ -51,7 +51,7 @@ export default function ComplimentaryForm({ courses }: { courses: PickerCourse[]
       {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 sm:justify-between">
         <p className="text-xs text-gray-600 max-w-sm">We use these details only to give you the access and to write to you about it.</p>
-        <button type="submit" disabled={busy} className="st-pill inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Request access</button>
+        <button type="submit" disabled={busy} className="st-pill inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Send my request</button>
       </div>
     </form>
   )

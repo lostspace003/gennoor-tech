@@ -12,34 +12,37 @@ import { Ico } from '@/components/stage/Ico'
 const SEEN = 'gennoor.complimentary.popup'
 const MESSAGE = 'Want complimentary access to the Learning Studio?'
 
+/** The request page, with this course already chosen when there is one (`?course=`, checked against the live list there). */
+const requestHref = (course?: string) => course ? `/complimentary-access?course=${encodeURIComponent(course)}` : '/complimentary-access'
+
 /** The tile on the course page. */
-export function ComplimentaryTile() {
+export function ComplimentaryTile({ course }: { course?: string } = {}) {
   return (
     <section className="st-card flex flex-col sm:flex-row sm:items-center gap-4 justify-between px-5 py-5" aria-label="Complimentary access">
       <div className="flex gap-3 items-start">
         <Ico icon={KeyRound} tone="blue" size={40} />
         <div>
           <h2 className="text-[17px] font-bold text-gray-900">{MESSAGE}</h2>
-          <p className="mt-0.5 text-sm text-gray-600">Choose up to two courses and try them in full. We email you a code for each.</p>
+          <p className="mt-0.5 text-sm text-gray-600">Choose up to two courses and try them in full, with nothing to pay. We email you a code for each, usually within one working day.</p>
         </div>
       </div>
-      <Link href="/complimentary-access" className="st-pill st-ghost st-sm whitespace-nowrap self-start sm:self-center">Click here</Link>
+      <Link href={requestHref(course)} className="st-pill st-ghost st-sm whitespace-nowrap self-start sm:self-center">Ask for access</Link>
     </section>
   )
 }
 
 /** The pop-up after a preview closes: once per browser session. Call `offer()` when the preview closes. */
-export function useComplimentaryPopup() {
+export function useComplimentaryPopup(course?: string) {
   const [show, setShow] = useState(false)
   const offer = () => {
     try { if (sessionStorage.getItem(SEEN)) return; sessionStorage.setItem(SEEN, '1') } catch { /* no storage: show it */ }
     setShow(true)
   }
-  const popup = show ? <ComplimentaryPopup onClose={() => setShow(false)} /> : null
+  const popup = show ? <ComplimentaryPopup course={course} onClose={() => setShow(false)} /> : null
   return { offer, popup }
 }
 
-function ComplimentaryPopup({ onClose }: { onClose: () => void }) {
+function ComplimentaryPopup({ course, onClose }: { course?: string; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -52,7 +55,7 @@ function ComplimentaryPopup({ onClose }: { onClose: () => void }) {
         <div className="flex justify-center"><Ico icon={KeyRound} tone="blue" size={44} /></div>
         <h2 className="mt-3 text-lg font-bold text-gray-900">{MESSAGE}</h2>
         <p className="mt-1.5 text-sm text-gray-600">Choose up to two courses and try them in full, with nothing to pay. We email you a code for each.</p>
-        <Link href="/complimentary-access" className="st-pill mt-5 inline-flex" onClick={onClose}>Click here</Link>
+        <Link href={requestHref(course)} className="st-pill mt-5 inline-flex" onClick={onClose}>Ask for access</Link>
       </div>
     </div>
   )
