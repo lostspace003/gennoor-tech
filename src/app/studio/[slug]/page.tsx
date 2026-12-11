@@ -153,6 +153,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
                 </div>
                 <CouponBox className="mt-3" />
                 <p className="mt-2.5 text-[13px] text-gray-500">One payment. Every lesson, lab and quiz, and a certificate. Previews need no sign-in.</p>
+                <p className="mt-2 text-[13px] text-gray-600">New to the Learning Studio? <Link href={`/complimentary-access?course=${encodeURIComponent(slug)}`} className="font-semibold text-gray-900 underline underline-offset-4 hover:text-primary-600">Ask for complimentary access to this course</Link></p>
               </div>
               ) : (
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -276,6 +277,8 @@ export default async function LabsCoursePage({ params }: PageProps) {
               </div>
             )}
           </section>
+
+          {!enrolled && <ComplimentaryTile course={slug} />}
 
           <section>
             <h2 className="font-heading text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">About this course</h2>
