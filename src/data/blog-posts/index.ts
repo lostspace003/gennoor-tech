@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'google-gemini-agent-300-connectors-work',
+    title: 'Google Gemini Agent: What 300+ Connectors Mean at Work',
+    excerpt: 'Learn how Google’s Gemini agent works across business tools, what 300+ connectors change, and the main controls managers should evaluate early.',
+    tldr: 'Google is rolling out Gemini as a general-purpose work agent, not just a chatbot. The key change is that it can connect to business systems, carry context across tools, and complete multi-step work. For managers, the main issues are permissions, approvals, monitoring, and connector coverage, along with whether one agent can operate safely across existing software without forcing a full suite standardization.',
+    author: 'Gennoor Tech',
+    date: '2026-12-11',
+    readTime: '11 min read',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'Enterprise AI', 'AI Integration', 'MCP', 'AI Governance', 'Google Workspace'],
+    hashtags: ['#GoogleGemini', '#AIAgents', '#EnterpriseAI', '#MCP', '#AIGovernance'],
+    coverColor: '#24312B',
+    icon: '🔗',
+  },
+  {
     slug: 'aws-ai-cost-governance-budget-checklist',
     title: 'AWS AI cost governance budget checklist',
     excerpt: 'Learn how AWS now shows Bedrock, AWS Quick, and Kiro spend in one billing view, and how to set AI budgets and alerts before usage expands.',
@@ -1319,6 +1333,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'google-gemini-agent-300-connectors-work': () => import('./content/google-gemini-agent-300-connectors-work'),
   'aws-ai-cost-governance-budget-checklist': () => import('./content/aws-ai-cost-governance-budget-checklist'),
   'openai-aws-on-premises-enterprise-paths': () => import('./content/openai-aws-on-premises-enterprise-paths'),
   'eu-ai-act-ban-check-tools': () => import('./content/eu-ai-act-ban-check-tools'),
