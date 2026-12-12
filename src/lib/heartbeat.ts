@@ -8,11 +8,14 @@ import { jobsTick } from '@/lib/linkedin-queue'
 import { blogScheduleTick, socialScheduleTick } from '@/lib/scheduled-publish'
 import { replyTick } from '@/lib/crm/reply-sync'
 import { weeklyEmailTick } from '@/lib/newsletter-live'
+import { tick } from '@/lib/autopilot/engine'
+import { liveDeps } from '@/lib/autopilot/live'
+import { commentsTick } from '@/lib/linkedin-comments'
 
 let running = false
 
 /**
- * One heartbeat drives: posts and blogs you scheduled by hand, the blog publishing flow (merge, live, and a LinkedIn share only when
+ * One heartbeat drives: the LinkedIn autopilot and the comments on our posts, posts and blogs you scheduled by hand, the blog publishing flow (merge, live, and a LinkedIn share only when
  * someone ticked it by hand), the daily blog (website only), replies from leads, and the weekly email of new posts.
  * Used by the cron route and by the in-app timer, so both do exactly the same work. A run already going is not doubled.
  */
@@ -25,9 +28,14 @@ export async function runHeartbeat(): Promise<void> {
     }
     // Replies from leads: a reply moves the lead to Talking and a "stop" stops the emails, whether or not anyone has the CRM open
     await run('crm-replies', () => replyTick())
-    // No automatic LinkedIn posts (owner, 4 December 2026: "hardly anyone is reaching out ... that auto post can be removed").
-    // The autopilot, the Claude video series and the film campaign no longer run; their code and admin pages are kept.
-    // To bring one back, put its line here again: tick(liveDeps()), videoSeriesTick(), campaignTick().
+    // The autopilot is back (owner, 12 December 2026: "automatic post is required ... it should be viral, relevant to the
+    // new content ... for the news that is happening every day"): a post on the day's top AI story and one on the day's news
+    // subject (agents, machine learning, industries, ethics, rules). The big switch on the Autopilot page still decides.
+    // The Claude video series and the film campaign stay off (owner, 4 December 2026); to bring one back, put its line
+    // here again: videoSeriesTick(), campaignTick().
+    await run('autopilot', () => tick(liveDeps()))
+    // Comments on our LinkedIn posts: read new ones and draft replies. Nothing is posted until someone presses Approve.
+    await run('linkedin-comments', () => commentsTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))
     await run('social-scheduled', () => socialScheduleTick())
     await run('blog-scheduled', () => blogScheduleTick())

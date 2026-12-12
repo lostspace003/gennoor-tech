@@ -63,9 +63,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
    The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
-   **No automatic LinkedIn posts** (owner, 4 December 2026: the posts were not reaching anyone). The autopilot, the Claude
-   video series and the film campaign do not run (`src/lib/heartbeat.ts`), and the daily blog is for the website only: it
-   publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still goes out.
+   **The autopilot is back** (owner, 12 December 2026: daily posts on the AI news, see `docs/LINKEDIN.md`, section 6).
+   The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
+   website only: it publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still
+   goes out. Replies to comments are drafted, and posted only when a person presses Approve.
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).
 
@@ -101,3 +102,13 @@ One file: `src/lib/crm/users.ts`. `ADMIN_USERS` open the admin centre and the CR
 people who work leads only (they are taken to the CRM if they open `/admin`, and the admin centre's
 addresses refuse them). A new colleague needs a Microsoft 365 account first, then a line in that file,
 then a merge. Add their name for email signatures in `src/lib/crm/team.ts`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

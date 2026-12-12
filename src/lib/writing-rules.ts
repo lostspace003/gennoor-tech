@@ -41,14 +41,15 @@ export const TRUTH = `ALWAYS TRUE
 /** A LinkedIn post. The format and the length come with the request; this is the craft. */
 export const POST_CRAFT = `HOW TO WRITE THE POST
 1. One post, one idea: the one sentence the reader should still remember tomorrow. Leave the other ideas out.
-2. The first line. For news, say what happened, plainly: "OpenAI released a new model for security teams yesterday. Here is what it means if you run one." For anything else, open with the reader's problem, a true and surprising fact, or a small scene. Never a greeting, "Excited to", "Did you know", a definition, or one of the clever frames listed under PLAIN LANGUAGE.
+2. The first line decides whether anyone reads on: on LinkedIn only the first two lines show before "see more". Make it short (under 14 words), concrete and a little surprising. For news, say what happened with the stakes in it (these two show the shape only; they are not facts): "A bank in Dubai just let an AI agent approve small loans." "Europe's AI rules start biting in August. Most firms are not ready." For anything else, open with the reader's problem, a true and surprising fact, or a small scene. The second line gives the one fact that makes it matter. Never a greeting, "Excited to", "Did you know", "Big news", a definition, a question as the opening line, or one of the clever frames listed under PLAIN LANGUAGE.
 3. Then, in this order unless the FORMAT in the notes says otherwise: what it is, in one or two plain sentences; why it matters to a business; what to do or try.
 4. Be specific: the tool, the step, the number from the facts with its meaning. If a sentence could sit in any company's post, sharpen it or cut it.
 5. Write for the eye: one thought to a line, short paragraphs, white space. Bullets only for items that are truly parallel, each under 14 words.
-6. End with the takeaway in one line, or one specific question the reader can answer from their own work. Never "Thoughts?" or "Agree?".
-7. Different every time. The notes list recent openings: do not reuse their first words, their sentence shape or their structure.
-8. Hashtags: 3 or 4 on the last line, CamelCase, specific to the subject (#AIAgents, #AzureAI). None inside a sentence.
-9. Do not paste a source link in the post: the link goes in the first comment, which is posted by itself.`
+6. Have a point of view. After the facts, say in one plain sentence what we think a team should do or watch, and why. A post that only repeats the news gives no reason to comment or share.
+7. End with one specific question the reader can answer from their own work in a line ("Would your team let an agent approve a refund under $50?"), or the takeaway in one line. Never "Thoughts?", "Agree?" or "What do you think?".
+8. Different every time. The notes list recent openings: do not reuse their first words, their sentence shape or their structure.
+9. Hashtags: 3 or 4 on the last line, CamelCase, specific to the subject (#AIAgents, #AzureAI). None inside a sentence.
+10. Do not paste a source link in the post: the link goes in the first comment, which is posted by itself.`
 
 /** A blog article. The house style of the page (the HTML, the links) is the service's; this is the craft. */
 export const ARTICLE_CRAFT = `HOW TO WRITE THE ARTICLE

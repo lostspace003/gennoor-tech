@@ -56,15 +56,17 @@ ok('safeJson() output reads back', (() => { try { return typeof JSON.parse(body)
 ok('safeJson() leaves whole letters alone', JSON.parse(safeJson({ t: `${bold} 💡` })).t === `${bold} 💡`)
 ok('wellFormed() is the identity on ordinary text', wellFormed('Ordinary text, ₹499, café') === 'Ordinary text, ₹499, café')
 
-// ---- 6. The day's streams: the top story first, the debate for the poll, the rest taking turns
+// ---- 6. The day's streams: the top story first, the debate for the poll, then the day's news subjects
 const DAY = [{ kind: 'post' }, { kind: 'poll' }, { kind: 'post' }, { kind: 'post' }]
 const week = ['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21'].map((d) => pillarsFor(d, DAY)) // Sunday to Saturday
 ok('every day opens with the top story and polls on the debate', week.every((p) => p[0] === 'top-story' && p[1] === 'debate'))
 ok('every stream named for a slot exists and has formats that exist', week.flat().every((k) => { const p = pillarOf(k); return !!p && p.formats.every((f) => !!formatOf(POST_FORMATS, f)) }))
 ok('the afternoon and evening posts are not the same two streams every day', new Set(week.map((p) => `${p[2]}+${p[3]}`)).size >= 3, [...new Set(week.map((p) => `${p[2]}+${p[3]}`))].join(', '))
-ok('Microsoft, the core, appears on at least five days of seven', week.filter((p) => p.includes('microsoft')).length >= 5)
+ok('each of the five news subjects comes up every week (owner, 12 December 2026)', ['agents', 'ml-research', 'industries', 'ethics', 'governance'].every((k) => week.some((p) => p.includes(k))))
+ok('with two posts a day, the second post is always one of the five news subjects', ['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21'].map((d) => pillarsFor(d, [{ kind: 'post' }, { kind: 'post' }])).every((p) => p[0] === 'top-story' && ['agents', 'ml-research', 'industries', 'ethics', 'governance'].includes(p[1])))
 ok('a day with five slots still gets a stream for each', pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]).every(Boolean))
-ok('only the top story is a news stream', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story')
+ok('the news streams are the top story and the five subjects', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance', PILLARS.filter((p) => p.news).map((p) => p.key).join())
+ok('a news subject drops a story older than five days', freshEnough({ date: '2026-11-09' }, pillarOf('governance'), '2026-11-13') && !freshEnough({ date: '2026-11-07' }, pillarOf('governance'), '2026-11-13'))
 
 // ---- 7. Old news is dropped
 const top = pillarOf('top-story'), useCase = pillarOf('use-case')
