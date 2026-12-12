@@ -45,7 +45,7 @@ const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 export default function TrainingPage() {
   const programs = getAllPrograms().map(p => ({ slug: p.slug, title: p.title, duration: p.duration, level: p.level, description: p.description, category: p.category }))
   return (
-    <main>
+    <div>
       {/* ===== Top: the sentence, and the three steps every team course goes through ===== */}
       <Ground glow="deep" mx={60} my={44} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-9 lg:gap-12 items-center">
@@ -69,7 +69,7 @@ export default function TrainingPage() {
                   <h2 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900">{b.title}</h2>
                   <p className="text-[15px] leading-[1.5] text-gray-600 mt-1">{b.body}</p>
                 </div>
-                <span className="st-num absolute right-5 top-3.5 !text-[34px]" aria-hidden="true">0{i + 1}</span>
+                <span className="st-num absolute right-5 top-3.5 !text-[28px] sm:!text-[34px]" aria-hidden="true">0{i + 1}</span>
               </li>
             ))}
           </ol>
@@ -97,7 +97,7 @@ export default function TrainingPage() {
           <h2 id="what-we-teach" className="display-section">What we teach.</h2>
           <div className="grid md:grid-cols-3 gap-4 mt-8">
             {TOPICS.map(t => (
-              <Link key={t.title} href={t.href} className="st-card group flex flex-col p-6">
+              <Link key={t.title} href={t.href} className="st-card group flex flex-col p-5 sm:p-6">
                 {t.icon ? <Ico icon={t.icon} tone={t.tone} size={44} /> : <SparkIco size={44} />}
                 <h3 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{t.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2 flex-1">{t.body}</p>
@@ -114,10 +114,10 @@ export default function TrainingPage() {
           <h2 id="any-size" className="display-section">For any size of team.</h2>
           <div className="grid md:grid-cols-2 gap-4 mt-8">
             {AUDIENCES.map(a => (
-              <div key={a.title} className="st-card flex items-start gap-5 p-6">
+              <div key={a.title} className="st-card flex items-start gap-5 p-5 sm:p-6">
                 <Ico icon={a.icon} tone={a.tone} size={44} />
                 <div>
-                  <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900">{a.title}</h3>
+                  <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900">{a.title}</h3>
                   <p className="text-[15.5px] leading-[1.55] text-gray-600 mt-1.5">{a.body}</p>
                 </div>
               </div>
@@ -152,6 +152,6 @@ export default function TrainingPage() {
         <p className="lede mt-3.5 max-w-[480px] mx-auto">Video courses with labs and quizzes in the Learning Studio.</p>
         <div className="mt-8"><Link href="/studio" className="st-pill">Open the Learning Studio</Link></div>
       </section>
-    </main>
+    </div>
   )
 }

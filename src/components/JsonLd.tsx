@@ -7,11 +7,17 @@ import { credentials } from '@/data/credentials'
  */
 const ldJson = (data: unknown): string => JSON.stringify(data).replace(/</g, '\\u003c')
 
+/** One name for the company and one for the site, so every other piece of data can point at them instead of repeating them. */
+const ORG_ID = 'https://gennoor.com/#organization'
+const SITE_ID = 'https://gennoor.com/#website'
+
 export function OrganizationJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: 'Gennoor Tech',
+    legalName: 'Gennoor Tech Private Limited',
     url: 'https://gennoor.com',
     logo: 'https://gennoor.com/media/logos/gennoor-tech-icon-white_180x180_apple-touch-icon.png',
     description: 'Gennoor Tech trains organizations to work with AI and Claude, and builds the automations they use. Certified in the Claude Partner Network. Based in Mumbai, India.',
@@ -103,13 +109,12 @@ export function WebSiteJsonLd() {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': SITE_ID,
     name: 'Gennoor Tech',
     url: 'https://gennoor.com',
     description: 'AI training and automation, with Claude. Mumbai, India.',
-    publisher: {
-      '@type': 'Organization',
-      name: 'Gennoor Tech',
-    },
+    inLanguage: 'en',
+    publisher: { '@id': ORG_ID },
   }
 
   return (
@@ -385,5 +390,47 @@ export function LmsCourseJsonLd({ c }: { c: CourseSeo }) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(g) }} />
       ))}
     </>
+  )
+}
+
+/**
+ * A film of ours, so a search engine can show it as a video result: its name, what it says, its picture, its length
+ * and when it was first published. Only for a film that plays on the page where this is written.
+ */
+export function VideoJsonLd({ name, description, thumbnail, contentPath, seconds, uploaded, pagePath }: {
+  name: string
+  description: string
+  /** From the slash: '/videos/x-poster.jpg' */
+  thumbnail: string
+  /** From the slash: '/videos/x.mp4' */
+  contentPath: string
+  seconds: number
+  /** When the film was first put on the site, as an ISO date */
+  uploaded: string
+  /** The page it plays on, from the slash */
+  pagePath: string
+}) {
+  const abs = (p: string) => (p.startsWith('http') ? p : `https://gennoor.com${p}`)
+  const s = Math.max(1, Math.round(seconds))
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description: description.length > 300 ? `${description.slice(0, 297).replace(/\s+\S*$/, '')}…` : description,
+    thumbnailUrl: [abs(thumbnail)],
+    contentUrl: abs(contentPath),
+    uploadDate: uploaded,
+    duration: `PT${Math.floor(s / 60)}M${s % 60}S`,
+    inLanguage: 'en',
+    isFamilyFriendly: true,
+    url: abs(pagePath),
+    publisher: { '@id': ORG_ID },
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: ldJson(data) }}
+    />
   )
 }

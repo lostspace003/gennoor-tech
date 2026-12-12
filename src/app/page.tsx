@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { pageMeta } from '@/lib/seo'
 import { siteConfig } from '@/lib/site-config'
 import { Award, BotMessageSquare, Ear, FlaskConical, KeyRound, ListChecks, PencilRuler, Play, Presentation, Rocket, Sparkles, Workflow } from 'lucide-react'
-import { PersonJsonLd } from '@/components/JsonLd'
+import { PersonJsonLd, VideoJsonLd } from '@/components/JsonLd'
 import { ClaudePartnerInline } from '@/components/ClaudePartner'
 import CourseCarousel from '@/components/home/CourseCarousel'
 import { allCards } from '@/lib/catalogue'
@@ -19,9 +19,12 @@ import { Ring } from '@/components/stage/Ring'
 // Preview links are signed for 2 hours; rebuild the page well inside that.
 export const revalidate = 1800
 
+// The title leads with what people search for (AI training, Claude courses, certification) and ends with the
+// name; the tagline alone ("Practical AI and cloud knowledge") named nothing a search would match.
 export const metadata: Metadata = pageMeta({
-  title: `${siteConfig.name} - ${siteConfig.tagline}`,
+  title: `AI Training, Claude Courses and Certification | ${siteConfig.name}`,
   absoluteTitle: true,
+  shareTitle: `${siteConfig.name}: ${siteConfig.tagline}`,
   description: siteConfig.description,
   path: '/',
   image: 'site',
@@ -59,6 +62,9 @@ export default async function HomePage() {
   return (
     <>
       <PersonJsonLd />
+      {/* The two films on this page, for video results in search. The dates are when each was first put on the site. */}
+      <VideoJsonLd name={`Gennoor Tech: ${films.overview.title}`} description={films.overview.transcript} thumbnail={films.overview.poster} contentPath={films.overview.src} seconds={Number(films.overview.seconds)} uploaded="2026-11-12" pagePath="/" />
+      <VideoJsonLd name="How to use the Gennoor Learning Studio" description="A walkthrough of the Gennoor Learning Studio, from the first click to the first lesson: finding a course, asking questions and starting to learn." thumbnail="/videos/learning-studio-walkthrough-poster.jpg" contentPath="/videos/learning-studio-walkthrough.mp4" seconds={532} uploaded="2026-10-24" pagePath="/" />
       <CertPromoButton />
 
       {/* ===== Hero: what we do, as a film. The film is the centre of the page; the words beside it are few. ===== */}
@@ -66,7 +72,7 @@ export default async function HomePage() {
         <div className="max-w-[1180px] mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-11 items-center">
           <div className="text-center lg:text-left">
             <div className="st-fade flex justify-center lg:justify-start"><ClaudePartnerInline /></div>
-            <h1 className="st-rise display-hero mt-6 !text-[clamp(38px,4.4vw,62px)]" style={turn(1)}>
+            <h1 className="st-rise display-hero mt-6 !text-[clamp(30px,4.4vw,62px)]" style={turn(1)}>
               Learn what the job actually asks for.
             </h1>
             <p className="st-rise text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-gray-600 max-w-[520px] mx-auto lg:mx-0 mt-4" style={turn(2)}>
@@ -93,7 +99,7 @@ export default async function HomePage() {
           </div>
           <Reveal as="ul" className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             {IN_A_COURSE.map((f, i) => (
-              <li key={f.title} className="st-rise st-card p-4 sm:p-5" style={turn(i)}>
+              <li key={f.title} className="st-rise st-card p-4 sm:p-5 max-md:last:col-span-2" style={turn(i)}>
                 <Ico icon={f.icon} tone={f.tone} size={40} />
                 <h3 className="text-[16.5px] font-semibold leading-snug text-gray-900 mt-4">{f.title}</h3>
                 <p className="text-[14px] leading-[1.45] text-gray-500 mt-1.5">{f.body}</p>
@@ -117,7 +123,7 @@ export default async function HomePage() {
 
       {/* ===== Complimentary access: a quiet band, not a pop-up (owner, 27 November 2026) ===== */}
       <section className="px-4 sm:px-6 py-8 lg:py-10" aria-labelledby="complimentary">
-        <div className="mx-auto max-w-[1180px] st-card flex flex-col md:flex-row md:items-center gap-5 justify-between px-6 py-6">
+        <div className="mx-auto max-w-[1180px] st-card flex flex-col md:flex-row md:items-center gap-5 justify-between px-5 py-5 sm:px-6 sm:py-6">
           <div className="flex gap-4 items-start">
             <Ico icon={KeyRound} tone="blue" size={44} />
             <div>
@@ -153,16 +159,16 @@ export default async function HomePage() {
         <div className="relative max-w-[1180px] mx-auto">
           <div className="max-w-[860px] mx-auto text-center">
             <p className="st-kicker">Our vision</p>
-            <h2 id="vision" className="mt-5 text-[clamp(30px,4.2vw,54px)] font-bold leading-[1.1] tracking-[-0.03em] text-gray-900">
+            <h2 id="vision" className="mt-5 text-[clamp(24px,4.2vw,54px)] font-bold leading-[1.1] tracking-[-0.03em] text-gray-900">
               A world where anyone can learn the skills that work asks for,{' '}
               <span className="st-grad st-serif text-[1.16em] whitespace-nowrap">and prove them.</span>
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-4 mt-10 lg:mt-12">
             {WAYS.map(w => (
-              <Link key={w.title} href={w.href} className="st-card group flex flex-col p-6">
+              <Link key={w.title} href={w.href} className="st-card group flex flex-col p-5 sm:p-6">
                 <Ico icon={w.icon} tone={w.tone} size={44} />
-                <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{w.title}</h3>
+                <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{w.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2 flex-1">{w.body}</p>
                 <span className="st-link text-[14.5px] mt-5">{w.link} ›</span>
               </Link>
@@ -185,10 +191,10 @@ export default async function HomePage() {
           </div>
           <ol className="grid md:grid-cols-3 gap-4 mt-8">
             {FOR_A_TEAM.map((s, i) => (
-              <li key={s.title} className="st-card relative p-6">
+              <li key={s.title} className="st-card relative p-5 sm:p-6">
                 <span className="st-num absolute right-5 top-4" aria-hidden="true">0{i + 1}</span>
                 <Ico icon={s.icon} tone={s.tone} size={44} />
-                <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{s.title}</h3>
+                <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{s.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2">{s.body}</p>
               </li>
             ))}

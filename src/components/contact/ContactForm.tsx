@@ -79,7 +79,7 @@ export default function ContactForm() {
     return (
       <div className="text-center py-12">
         <div className="text-[44px] font-bold text-green-600 mb-3">✓</div>
-        <h3 className="text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-2">
+        <h3 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-2">
           Message sent.
         </h3>
         <p className="text-[14.5px] text-gray-500 mb-6">

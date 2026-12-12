@@ -71,7 +71,7 @@ const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 export default function ClaudePage() {
   return (
-    <main>
+    <div>
       {/* ===== Top: the name, and the partnership in the approved words ===== */}
       <Ground glow="claude" mx={62} my={42} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-9 lg:gap-12 items-center">
@@ -93,7 +93,7 @@ export default function ClaudePage() {
               <img src="/cpn/cpn-certified-vertical.svg" alt="Claude Partner Network - Certified" width={134} className="h-auto rounded-[8px]" />
             </a>
             <div className="text-center sm:text-left">
-              <h2 className="text-[21px] font-bold tracking-[-0.02em] text-gray-900">Claude Partner Network</h2>
+              <h2 className="text-[19px] sm:text-[21px] font-bold tracking-[-0.02em] text-gray-900">Claude Partner Network</h2>
               <p className="text-[16.5px] font-semibold text-gray-900 mt-2.5">{TIER_LINE}</p>
               <p className="text-[14px] leading-[1.6] text-gray-600 mt-2.5">{BOILERPLATE}</p>
             </div>
@@ -136,7 +136,7 @@ export default function ClaudePage() {
           <h2 id="claude-what" className="display-section">What we do with Claude.</h2>
           <div className="grid md:grid-cols-3 gap-4 mt-8">
             {WHAT.map(w => (
-              <Link key={w.title} href={w.href} className="st-card group flex flex-col p-6">
+              <Link key={w.title} href={w.href} className="st-card group flex flex-col p-5 sm:p-6">
                 <Ico icon={w.icon} tone={w.tone} size={44} />
                 <h3 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{w.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2 flex-1">{w.body}</p>
@@ -176,6 +176,6 @@ export default function ClaudePage() {
           <Link href="/training" className="st-link text-[16px]">Training for teams ›</Link>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

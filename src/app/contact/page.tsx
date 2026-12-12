@@ -31,7 +31,7 @@ export default function ContactPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
 
-      <main className="min-h-screen bg-surface">
+      <div className="min-h-screen bg-surface">
         <section className="hero-backdrop px-8 pt-8 lg:pt-10 pb-10 text-center">
           <h1 className="display-hero max-w-[820px] mx-auto">Let&rsquo;s talk.</h1>
           <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.45] text-gray-500 max-w-[560px] mx-auto mt-6">
@@ -74,7 +74,7 @@ export default function ContactPage() {
           </div>
           <BookingCalendar />
         </section>
-      </main>
+      </div>
     </>
   )
 }

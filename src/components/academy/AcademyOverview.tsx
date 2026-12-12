@@ -49,7 +49,7 @@ export default function AcademyOverview() {
           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-gray-400 mb-4">
             The Academy at a glance
           </p>
-          <h2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.1] tracking-[-0.025em] font-bold text-white max-w-[760px] mx-auto">
+          <h2 className="text-[clamp(24px,3.6vw,44px)] leading-[1.1] tracking-[-0.025em] font-bold text-white max-w-[760px] mx-auto">
             One academy. A complete path from first concept to shipped system.
           </h2>
           <p className="text-[17px] leading-[1.5] text-gray-400 max-w-[620px] mx-auto mt-5">
@@ -63,7 +63,7 @@ export default function AcademyOverview() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-[18px] overflow-hidden mb-8">
           {stats.map(s => (
             <div key={s.label} className="bg-gray-900 px-6 py-7 text-center">
-              <p className="text-[34px] font-bold tracking-[-0.02em] text-white leading-none">{s.value}</p>
+              <p className="text-[28px] sm:text-[34px] font-bold tracking-[-0.02em] text-white leading-none">{s.value}</p>
               <p className="text-[12.5px] text-gray-400 mt-2">{s.label}</p>
             </div>
           ))}

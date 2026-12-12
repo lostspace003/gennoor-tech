@@ -83,7 +83,7 @@ export default function CertificationPreparationPage() {
   }
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-10 lg:py-10 overflow-hidden">
         <div className="absolute inset-0 bg-surface"></div>
@@ -385,6 +385,6 @@ export default function CertificationPreparationPage() {
           )}
         </>
       )}
-    </main>
+    </div>
   )
 }

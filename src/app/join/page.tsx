@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function JoinPage() {
   return (
-    <main className="bg-surface">
+    <div className="bg-surface">
       <section className="hero-backdrop px-6 pt-8 lg:pt-10 pb-10 text-center">
         <h1 className="display-hero max-w-[820px] mx-auto">Join Gennoor.</h1>
         <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.5] text-gray-500 max-w-[600px] mx-auto mt-6">
@@ -23,6 +23,6 @@ export default function JoinPage() {
           <JoinForm />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

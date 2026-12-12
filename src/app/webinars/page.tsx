@@ -32,11 +32,11 @@ export default function WebinarsPage() {
   const upcomingWebinars = getPublicWebinars()
 
   return (
-    <main className="min-h-screen bg-raised">
+    <div className="min-h-screen bg-raised">
       {/* ===== Hero ===== */}
       <section className="px-8 pt-8 lg:pt-10 pb-8 text-center">
         <WebinarIllustration className="w-[72px] h-[72px] mx-auto mb-5" />
-        <h1 className="text-[clamp(40px,4.8vw,64px)] leading-[1.06] tracking-[-0.03em] font-bold text-gray-900">
+        <h1 className="text-[clamp(32px,4.8vw,64px)] leading-[1.06] tracking-[-0.03em] font-bold text-gray-900">
           Learn live.
         </h1>
         <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.45] text-gray-500 max-w-[560px] mx-auto mt-5">
@@ -47,12 +47,12 @@ export default function WebinarsPage() {
       {/* ===== Expert sessions ===== */}
       <section className="px-6 pb-10 lg:pb-12">
         <div className="max-w-[1080px] mx-auto">
-          <h2 className="text-[clamp(28px,3vw,40px)] font-bold tracking-[-0.02em] text-gray-900 text-center">Expert sessions.</h2>
+          <h2 className="text-[clamp(24px,3vw,40px)] font-bold tracking-[-0.02em] text-gray-900 text-center">Expert sessions.</h2>
           <p className="text-[17px] text-gray-500 text-center mt-3 max-w-[520px] mx-auto">Talks and workshops we have delivered.</p>
           <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-10 lg:gap-14 items-center mt-8">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-600">Workshop · 6 October 2026 · Mumbai</p>
-              <h3 className="font-heading text-[26px] font-bold tracking-[-0.02em] text-gray-900 mt-3 leading-tight">From Campus to Career: AI skills for engineers</h3>
+              <h3 className="font-heading text-[21px] sm:text-[26px] font-bold tracking-[-0.02em] text-gray-900 mt-3 leading-tight">From Campus to Career: AI skills for engineers</h3>
               <p className="text-[15px] text-gray-500 mt-3">For the Department of CSE (AI &amp; ML), Anjuman-I-Islam&apos;s M. H. Saboo Siddik College of Engineering.</p>
               <ul className="mt-6 space-y-2.5">
                 {SABOO_TOPICS.map(t => (
@@ -71,7 +71,7 @@ export default function WebinarsPage() {
             <img src="/assets/workshop-claude-productivity.jpg" alt="The opening slide of the workshop: Claude for Productivity, a hands-on workshop" width={1040} height={620} loading="lazy" className="w-full sm:w-[300px] shrink-0 rounded-xl border border-gray-200 object-cover aspect-[1040/620]" />
             <span className="min-w-0 flex-1 basis-[300px]">
               <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-600">Workshop · May 2026 · Online</span>
-              <span className="block font-heading text-[22px] font-bold tracking-[-0.02em] text-gray-900 mt-2 leading-tight">Claude for Productivity</span>
+              <span className="block font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mt-2 leading-tight">Claude for Productivity</span>
               <span className="block text-[15px] text-gray-500 mt-2">Eight hands-on modules, from the basics of Claude Cowork to Excel, PowerPoint and Chrome. Four hours; 73 people registered and 32 attended.</span>
               <span className="st-link mt-3 inline-block text-[15px]">See the recap and the recording</span>
             </span>
@@ -82,7 +82,7 @@ export default function WebinarsPage() {
       {/* ===== Schedule ===== */}
       <section className="bg-gray-50 px-8 py-10 pb-14">
         <div className="max-w-[920px] mx-auto">
-          <h2 className="text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-5">Upcoming</h2>
+          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-5">Upcoming</h2>
 
           {upcomingWebinars.length > 0 ? (
             <div className="flex flex-col gap-3">
@@ -93,7 +93,7 @@ export default function WebinarsPage() {
                 >
                   <div className="text-center bg-gray-50 rounded-xl py-2.5">
                     <div className="text-[11px] font-semibold uppercase text-gray-400">{s.month}</div>
-                    <div className="text-[22px] font-bold tracking-[-0.02em] text-gray-900">{s.day}</div>
+                    <div className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900">{s.day}</div>
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
@@ -146,7 +146,7 @@ export default function WebinarsPage() {
           {/* Past sessions — appears once recordings are published */}
           {pastWebinars.length > 0 && (
             <>
-              <h2 className="text-[22px] font-bold tracking-[-0.01em] text-gray-900 mt-8 mb-5">
+              <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900 mt-8 mb-5">
                 Past sessions
               </h2>
               <div className="bg-raised border border-gray-200 rounded-2xl overflow-hidden">
@@ -177,7 +177,7 @@ export default function WebinarsPage() {
             </>
           )}
 
-          <h2 className="text-[22px] font-bold tracking-[-0.01em] text-gray-900 mt-8 mb-5">
+          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900 mt-8 mb-5">
             In the meantime
           </h2>
           <div className="bg-raised border border-gray-200 rounded-2xl overflow-hidden">
@@ -216,6 +216,6 @@ export default function WebinarsPage() {
       {registering && (
         <WebinarRegisterModal webinar={registering} onClose={() => setRegistering(null)} />
       )}
-    </main>
+    </div>
   )
 }

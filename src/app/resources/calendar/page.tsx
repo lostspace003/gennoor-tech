@@ -4,7 +4,7 @@ import BookingCalendar from '@/components/booking/BookingCalendar'
 
 export const metadata: Metadata = pageMeta({
   title: 'Book a discovery call',
-  description: 'Book a free 30-minute consultation with a Gennoor Tech expert. Pick a date and time that works for you.',
+  description: 'Book a 30-minute call with a Gennoor Tech expert about AI training, certification preparation or automation for your team. Pick a time that suits you.',
   path: '/resources/calendar',
   image: 'call',
 })

@@ -20,7 +20,7 @@ export default function SignInGate({
   const [open, setOpen] = useState(true)
 
   return (
-    <main className="min-h-[70vh] flex items-center justify-center px-6 py-24 bg-surface">
+    <div className="min-h-[70vh] flex items-center justify-center px-6 py-24 bg-surface">
       <div className="max-w-md text-center">
         <div className="w-14 h-14 rounded-full bg-primary-50 flex items-center justify-center mx-auto mb-5">
           <Lock className="w-6 h-6 text-primary-600" />
@@ -45,6 +45,6 @@ export default function SignInGate({
         title="Sign in to Learning Studio"
         subtitle="One account for every course."
       />
-    </main>
+    </div>
   )
 }

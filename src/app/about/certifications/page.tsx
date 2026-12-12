@@ -32,7 +32,7 @@ export default function CredentialsPage() {
   ]
 
   return (
-    <main className="bg-surface">
+    <div className="bg-surface">
       <section className="hero-backdrop px-6 pt-8 lg:pt-10 pb-8 text-center">
         <h1 className="display-hero max-w-[820px] mx-auto">The credentials behind the courses.</h1>
         <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.5] text-gray-500 max-w-[640px] mx-auto mt-6">
@@ -48,7 +48,7 @@ export default function CredentialsPage() {
         <dl className="max-w-[900px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map(s => (
             <div key={s.label} className="rounded-[18px] bg-gray-50 px-5 py-6 text-center">
-              <dt className="font-heading text-[34px] font-bold tracking-[-0.02em] text-gray-900 tabular-nums">{s.value}</dt>
+              <dt className="font-heading text-[28px] sm:text-[34px] font-bold tracking-[-0.02em] text-gray-900 tabular-nums">{s.value}</dt>
               <dd className="text-[13.5px] text-gray-500 mt-1 leading-snug">{s.label}</dd>
             </div>
           ))}
@@ -91,6 +91,6 @@ export default function CredentialsPage() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }

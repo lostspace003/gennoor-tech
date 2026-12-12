@@ -30,7 +30,7 @@ export default function JoinForm() {
     return (
       <div className="text-center py-12">
         <div className="text-[44px] font-bold text-green-600 mb-3">✓</div>
-        <h3 className="text-[22px] font-bold text-gray-900 mb-2">Application sent.</h3>
+        <h3 className="text-[20px] sm:text-[22px] font-bold text-gray-900 mb-2">Application sent.</h3>
         <p className="text-[14.5px] text-gray-500">We have sent a confirmation to your email. If there is a fit, we will write to you.</p>
       </div>
     )

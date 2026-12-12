@@ -129,10 +129,9 @@ export default function GennoorLogo({ variant = "horizontal" }: LogoProps) {
       {d.name && (
         <text
           x={d.name.x} y={d.name.y} textAnchor={d.name.anchor as any}
-          fontFamily="'Plus Jakarta Sans',Helvetica,Arial,sans-serif"
           fontSize={d.name.size} fontWeight="700"
           letterSpacing="0.5"
-          style={{ opacity: 0, animation: 'gt-slide .7s ease-out 2.1s forwards' }}
+          style={{ fontFamily: "var(--font-sans),'Plus Jakarta Sans',Helvetica,Arial,sans-serif", opacity: 0, animation: 'gt-slide .7s ease-out 2.1s forwards' }}
         >
           <tspan fill="#2D3748">Ge</tspan>
           <tspan fill="#2563EB">nn</tspan>
@@ -144,9 +143,8 @@ export default function GennoorLogo({ variant = "horizontal" }: LogoProps) {
       {d.tag && (
         <text
           x={d.tag.x} y={d.tag.y} textAnchor={d.tag.anchor as any}
-          fontFamily="'Sora',Helvetica,Arial,sans-serif"
           fontSize={d.tag.size} fontWeight="700" fill={tagColor}
-          letterSpacing="3" style={{ opacity: 0, fontVariant: 'small-caps', animation: 'gt-fade .7s ease-out 2.6s forwards' }}
+          letterSpacing="3" style={{ fontFamily: "var(--font-display),'Sora',Helvetica,Arial,sans-serif", opacity: 0, fontVariant: 'small-caps', animation: 'gt-fade .7s ease-out 2.6s forwards' }}
         >
           train. innovate. build.
         </text>

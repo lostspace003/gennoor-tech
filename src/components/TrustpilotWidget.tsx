@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Script from 'next/script'
 import { Star, ExternalLink } from 'lucide-react'
 
 const trustpilotReviews = [
@@ -43,8 +44,15 @@ export default function TrustpilotWidget() {
     }
   }, [])
 
+  // Trustpilot's script is loaded here, by the one component that uses it, once the page is idle. It used to be in
+  // the head of every page of the site, where it cost every visitor a request to another server for nothing.
+  const loaded = () => {
+    if (ref.current && (window as any).Trustpilot) (window as any).Trustpilot.loadFromElement(ref.current, true)
+  }
+
   return (
     <section className="py-10 lg:py-10">
+      <Script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="lazyOnload" onLoad={loaded} />
       <div className="max-w-4xl mx-auto">
         <div className="bg-raised rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
           {/* Green header bar */}

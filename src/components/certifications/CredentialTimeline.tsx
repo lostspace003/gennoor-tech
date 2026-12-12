@@ -53,7 +53,7 @@ export default function CredentialTimeline({ items }: { items: Credential[] }) {
           <li key={year} className="relative pl-8">
             <span aria-hidden className="absolute -left-[7px] top-2 w-3.5 h-3.5 rounded-full bg-primary-600 ring-4 ring-white" />
             <div className="flex items-baseline gap-3">
-              <h3 className="font-heading text-[22px] font-bold tracking-[-0.01em] text-gray-900">{year}</h3>
+              <h3 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900">{year}</h3>
               <span className="text-[13px] text-gray-400 tabular-nums">{list.length} earned</span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">

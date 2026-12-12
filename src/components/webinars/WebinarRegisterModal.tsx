@@ -63,7 +63,7 @@ export default function WebinarRegisterModal({
         {status === 'success' ? (
           <div className="text-center py-6">
             <div className="text-[44px] font-bold text-green-600 mb-3">✓</div>
-            <h3 className="text-[20px] font-bold text-gray-900 mb-2">You&rsquo;re registered.</h3>
+            <h3 className="text-[18px] sm:text-[20px] font-bold text-gray-900 mb-2">You&rsquo;re registered.</h3>
             <p className="text-[14px] text-gray-500 mb-6">
               Confirmation sent to your email. The joining link arrives before
               the session.

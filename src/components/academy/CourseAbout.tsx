@@ -19,7 +19,7 @@ const FLOW = [
 const TONES = ['', 't-violet', 't-cyan', 't-green', 't-gold', 't-rose'] as const
 
 function Sub({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-heading text-[23px] font-bold tracking-[-0.015em] text-gray-900 mt-11 mb-5 first:mt-0">{children}</h3>
+  return <h3 className="font-heading text-[21px] sm:text-[23px] font-bold tracking-[-0.015em] text-gray-900 mt-11 mb-5 first:mt-0">{children}</h3>
 }
 
 function Flow() {
@@ -50,7 +50,7 @@ function Tiles({ c }: { c: Counts }) {
       {tiles.map(t => (
         <div key={t.l} className="st-card !rounded-2xl px-4 py-4">
           <span className="block w-6 h-1 rounded-full mb-3" style={{ background: t.color }} />
-          <p className="text-[28px] font-bold tracking-[-0.02em] text-gray-900 tabular-nums leading-none">{t.v}</p>
+          <p className="text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 tabular-nums leading-none">{t.v}</p>
           <p className="text-[13.5px] text-gray-500 mt-2">{t.l}</p>
         </div>
       ))}
@@ -111,7 +111,7 @@ export default function CourseAbout({ blocks, counts, slug }: { blocks: AboutBlo
     <div>
       {blocks.map((b, i) => {
         if (b.t === 'lead') {
-          return <p key={i} className="text-[22px] leading-[1.45] font-semibold tracking-[-0.01em] text-gray-900 mb-6 max-w-[40em]">{b.text}</p>
+          return <p key={i} className="text-[20px] sm:text-[22px] leading-[1.45] font-semibold tracking-[-0.01em] text-gray-900 mb-6 max-w-[40em]">{b.text}</p>
         }
         if (b.t === 'h') {
           heading = b.text

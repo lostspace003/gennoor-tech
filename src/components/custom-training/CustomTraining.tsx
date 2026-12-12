@@ -95,7 +95,7 @@ export default function CustomTraining() {
           <aside className="absolute right-0 top-0 h-full w-full sm:w-[460px] bg-surface shadow-2xl flex flex-col">
             <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-gray-200">
               <div>
-                <h2 id="ct-title" className="font-heading text-[20px] font-bold text-gray-900">Custom training</h2>
+                <h2 id="ct-title" className="font-heading text-[18px] sm:text-[20px] font-bold text-gray-900">Custom training</h2>
                 <p className="text-[13.5px] text-gray-500 mt-1">Tell us what your team needs to learn or build. We will write back with a plan.</p>
               </div>
               <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="p-1.5 -mr-1.5 rounded-lg text-gray-500 hover:bg-gray-100">
@@ -107,7 +107,7 @@ export default function CustomTraining() {
               {status === 'success' ? (
                 <div className="text-center py-14">
                   <div className="text-[44px] font-bold text-green-600 mb-3">✓</div>
-                  <h3 className="text-[20px] font-bold text-gray-900 mb-2">Request sent.</h3>
+                  <h3 className="text-[18px] sm:text-[20px] font-bold text-gray-900 mb-2">Request sent.</h3>
                   <p className="text-[14.5px] text-gray-500">We sent a confirmation to your email. We reply within one business day.</p>
                   <button type="button" onClick={close} className="mt-6 text-sm font-medium text-primary-600 hover:underline">Close</button>
                 </div>

@@ -90,10 +90,10 @@ export function RailLogo({ compact = false }: { compact?: boolean }) {
         <circle cx={110} cy={65} r={6.4} fill="#3d94ff" />
       </svg>
       <div className="min-w-0">
-        <div className={cn('font-heading font-extrabold leading-none tracking-[-0.01em] whitespace-nowrap', compact ? 'text-[17px]' : 'text-[21px]')}>
+        <div className={cn('font-sans font-extrabold leading-none tracking-[-0.01em] whitespace-nowrap', compact ? 'text-[17px]' : 'text-[21px]')}>
           <span className="text-gray-900">Ge</span><span className="text-[#3d94ff]">nn</span><span className="text-[#ffb02e]">oo</span><span className="text-[#3d94ff]">r</span><span className="text-gray-700"> Tech</span>
         </div>
-        <div className={cn('whitespace-nowrap font-bold uppercase tracking-[0.1em] text-gray-500', compact ? 'mt-1 text-[8.5px]' : 'mt-1.5 text-[10.5px]')}>Train. Innovate. Build.</div>
+        <div className={cn('font-heading whitespace-nowrap font-bold uppercase tracking-[0.1em] text-gray-500', compact ? 'mt-1 text-[8.5px]' : 'mt-1.5 text-[10.5px]')}>Train. Innovate. Build.</div>
       </div>
     </Link>
   )

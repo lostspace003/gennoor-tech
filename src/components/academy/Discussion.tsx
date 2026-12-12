@@ -208,7 +208,7 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
         <button type="button" onClick={() => { setOpen(null); loadList() }} className="text-[14px] text-primary-600 hover:underline">‹ All topics</button>
         <article className="mt-4">
           <div className="flex items-center gap-2"><KindBadge kind={t.kind} /></div>
-          <h2 className="font-heading text-[24px] font-bold tracking-[-0.02em] text-gray-900 mt-1">{t.title}</h2>
+          <h2 className="font-heading text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-gray-900 mt-1">{t.title}</h2>
           <div className="mt-3 flex items-center justify-between"><Author p={t} /><span className="inline-flex items-center gap-2"><Like p={t} />{(t.mine || isAdmin) && <button type="button" aria-label="Delete topic" onClick={() => remove(t.id, true)} className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button>}</span></div>
           <div className="mt-3"><Body p={t} big /></div>
           <Choices p={t} canVote={signedIn} onVote={o => vote(t.id, o)} />

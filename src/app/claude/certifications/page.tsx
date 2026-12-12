@@ -25,7 +25,7 @@ const PATHS = [
 
 export default function ClaudeCertificationsPage() {
   return (
-    <main className="bg-raised">
+    <div className="bg-raised">
       {/* ===== Hero: compact, left-anchored ===== */}
       <section className="hero-backdrop px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8 pb-8">
         <div className="max-w-[1080px]">
@@ -58,7 +58,7 @@ export default function ClaudeCertificationsPage() {
       {/* ===== The four courses ===== */}
       <section className="bg-gray-50 px-4 sm:px-6 lg:px-8 py-10 lg:py-8">
         <div className="max-w-[1080px]">
-          <h2 className="font-heading text-[22px] font-bold tracking-[-0.02em] text-gray-900">One course, one story.</h2>
+          <h2 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900">One course, one story.</h2>
           <p className="text-[14.5px] text-gray-500 max-w-[680px] mt-1.5">
             Every course follows a single storyline, so the concepts arrive the way they do at work — as the next
             problem to solve. The first chapters are free; one free sign-in (an email code, no password) unlocks the
@@ -98,7 +98,7 @@ export default function ClaudeCertificationsPage() {
       {/* ===== Beyond the exam ===== */}
       <section className="bg-raised px-4 sm:px-6 lg:px-8 py-10 lg:py-8">
         <div className="max-w-[1080px]">
-          <h2 className="font-heading text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-5">After the badge, the real work.</h2>
+          <h2 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-5">After the badge, the real work.</h2>
           <div className="grid md:grid-cols-3 gap-4">
             {[
               { t: 'Learn by use case', p: 'Claude courses in the Learning Studio, organised by the problems people face at work.', href: '/studio?company=Claude', l: 'Claude courses ›' },
@@ -117,6 +117,6 @@ export default function ClaudeCertificationsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

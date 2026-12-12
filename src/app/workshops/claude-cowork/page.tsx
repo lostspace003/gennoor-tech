@@ -3,11 +3,12 @@ import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { CheckCircle, Clock, Users, Monitor, Star, BarChart3, Trophy, MessageCircle, ArrowRight, Award, Sparkles, Play } from 'lucide-react'
+import YouTubeLite from '@/components/media/YouTubeLite'
 
 export const metadata: Metadata = pageMeta({
   title: 'Claude for Productivity: workshop recap',
   description:
-    'Recap of the free hands-on Claude for Productivity workshop. 73 registered, 32 attended, 8 modules covered, 4.9★ Trustpilot rating. See what was taught and what participants said.',
+    'Recap of the hands-on Claude for Productivity workshop. 73 registered, 32 attended, 8 modules covered, 4.9★ Trustpilot rating. See what was taught and what participants said.',
   shareDescription: '73 registered, 32 attended, 8 hands-on modules, 4.9★ Trustpilot rating. See what participants learned and what they said.',
   keywords: ['Claude workshop', 'Claude Cowork', 'Claude for Productivity', 'AI workshop', 'Gennoor Tech', 'Claude tutorial', 'AI productivity', 'hands-on AI workshop'],
   path: '/workshops/claude-cowork',
@@ -188,13 +189,7 @@ export default function ClaudeCoworkRecapPage() {
             <div className="relative">
               <div className="absolute -inset-1 bg-primary-600 rounded-2xl opacity-20 blur-sm" />
               <div className="relative rounded-xl overflow-hidden shadow-xl ring-1 ring-primary-200 aspect-video">
-                <iframe
-                  src="https://www.youtube.com/embed/LTOjD3kr71U?rel=0"
-                  title="Claude for Productivity — Full Workshop Recording"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full border-0"
-                />
+                <YouTubeLite id="LTOjD3kr71U" title="Claude for Productivity: the full workshop recording" />
               </div>
             </div>
           </div>

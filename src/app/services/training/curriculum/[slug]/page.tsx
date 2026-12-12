@@ -42,7 +42,7 @@ export default async function CurriculumViewerPage({ params }: Props) {
   const pdfUrl = `/api/content/courses/pdfs/${course.slug}.pdf`
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Top metadata band */}
       <section className="bg-surface border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -130,7 +130,8 @@ export default async function CurriculumViewerPage({ params }: Props) {
             <iframe
               src={pdfUrl}
               title={`${course.title} — curriculum PDF`}
-              className="w-full h-[800px] border-0"
+              className="w-full h-[70vh] min-h-[460px] lg:h-[800px] border-0"
+              loading="lazy"
               aria-label={`Curriculum PDF for ${course.title}`}
             />
             <noscript>
@@ -258,6 +259,6 @@ export default async function CurriculumViewerPage({ params }: Props) {
           </div>
         </section>
       )}
-    </main>
+    </div>
   )
 }
