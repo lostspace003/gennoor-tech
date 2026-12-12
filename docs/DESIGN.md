@@ -188,6 +188,29 @@ in five strong colours. So:
   `scripts/email-art/art.html`). They are seen once, as a picture, not lived in like a page. If they are to
   follow, that is a separate piece of work.
 
+## 3a. Type
+
+The owner (12 December 2026): "Best font for my website", and of the phone view: "the components are not in
+place. Like, it looks bigger." Until that day the site was set in whatever face the visitor's device had
+(system-ui), while the logo, the emails and the films are drawn in two named faces. So:
+
+- **Two faces, the logo's own.** Plus Jakarta Sans for reading text, buttons, menus and card titles (`h3` and
+  smaller); Sora for the large headings (`h1`, `h2`, `display-hero`, `display-section`, `display-card`).
+  The accented phrase (`st-serif`) keeps its serif. The admin centre and the CRM keep Plus Jakarta Sans for
+  their headings too: they are compact, and Sora is wide.
+- **Loaded once, from our own address.** `src/lib/fonts.ts` (next/font): one variable file per face, latin
+  only, `display: swap` with a size-matched fallback, so nothing jumps when it arrives and no visitor's browser
+  asks Google for anything. They reach CSS as `--font-sans` and `--font-display`, and Tailwind as `font-sans`,
+  `font-heading` (or `font-display`). Never load a font any other way, and never add a third.
+- **Sizes grow with the screen, from a phone's to a desktop's.** The display classes and the bare headings
+  are fluid (`clamp(phone, ..., desktop)` in `src/styles/globals.css`): at 390 wide a page heading is about
+  34px, a section heading 26px, a lede 16.5px; at 1366 they are 72, 46 and 19px. A size written on a page
+  for a heading of 20px or more has a phone step (`text-[18px] sm:text-[20px]`, or a `clamp()` whose first
+  value is the phone's). A heading that starts at 32px on a phone fills five lines and pushes everything
+  down: that is what "looks bigger" was.
+- Headings are balanced (`text-wrap: balance`) and reading text avoids a last line of one word
+  (`text-wrap: pretty`). Weights stop at 700 (800 only where a page already used `font-extrabold`).
+
 ## 4. How a page is built
 
 ```
@@ -287,6 +310,11 @@ sideways (a carousel) may hide its own.
   at the top comes first when it is what the page is about (the film).
 - Nothing scrolls sideways except a carousel. Long words and addresses wrap.
 - Anything to tap is at least 40 pixels high.
+- Cards breathe less on a phone: `p-5 sm:p-6`, not `p-6`. A video's control bar is shorter there too
+  (`PlayerBar`), so it covers less of a small picture.
+- A page draws no `<main>` of its own: the root layout already wraps every page in the one `<main>`.
+- A YouTube video is `src/components/media/YouTubeLite.tsx`: its picture and the `st-play` button, with
+  YouTube's player loaded only when pressed.
 - The menu is a drawer behind the three-line button: the same one-level list.
 
 ## 9. The admin centre (paper)
@@ -441,7 +469,7 @@ words. Two things went wrong once, and the rules now cover them:
 
 ## Not to do
 
-- No new colour families, no new fonts, no second icon style. Icons are lucide, on tiles.
+- No new colour families, no font beyond the two in section 3a, no second icon style. Icons are lucide, on tiles.
 - No shine, glow or shadow on an icon, no solid colour square behind one, and no tile larger than the
   sizes in section 3. The tiles are calm on purpose.
 - No tile beside every line of text; no three identical cards where a sentence would do.

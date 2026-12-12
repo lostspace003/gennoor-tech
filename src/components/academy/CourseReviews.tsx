@@ -23,7 +23,7 @@ export default function CourseReviews({ slug, enrolled }: { slug: string; enroll
 
   return (
     <section id="reviews">
-      <h2 className="font-heading text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">Reviews</h2>
+      <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">Reviews</h2>
 
       {summary.count > 0 ? (
         <div className="flex flex-wrap items-center gap-x-10 gap-y-6">

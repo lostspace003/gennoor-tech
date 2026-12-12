@@ -77,7 +77,7 @@ const options = [
 
 export default function NextStepsPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero */}
       <section className="pt-12 pb-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
@@ -85,7 +85,7 @@ export default function NextStepsPage() {
             <Sparkles className="w-3.5 h-3.5" />
             You just finished a course
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
             What's the next move — for <em className="text-amber-600 not-italic">you and your team</em>?
           </h1>
           <p className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
@@ -162,6 +162,6 @@ export default function NextStepsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

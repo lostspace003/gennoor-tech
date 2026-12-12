@@ -34,12 +34,12 @@ export default async function LabsPage() {
     offer: offers[c.slug] ? { percent: offers[c.slug]!.percent, regularUsd: offers[c.slug]!.regular.usd, regularInr: offers[c.slug]!.regular.inr } : undefined,
   }))
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 min-h-screen">
       <AcademyBar section="Certifications & Projects" />
       <section className="max-w-6xl mx-auto px-6 pt-5 lg:pt-6 pb-6 text-center">
         <AcademySwitch active="studio" />
         <p className="mt-6 text-[13px] font-semibold uppercase tracking-[0.14em] text-gray-500">Taught by a Microsoft Certified Trainer</p>
-        <h1 className="font-heading font-bold tracking-[-0.035em] leading-[1.04] text-[clamp(34px,5.4vw,68px)] text-gray-900 max-w-3xl mx-auto mt-3">
+        <h1 className="font-heading font-bold tracking-[-0.035em] leading-[1.04] text-[clamp(32px,5.4vw,68px)] text-gray-900 max-w-3xl mx-auto mt-3">
           Pass your certification by building the real thing.
         </h1>
         <p className="text-[18px] sm:text-[19px] leading-[1.5] text-gray-600 max-w-2xl mx-auto mt-5">
@@ -68,6 +68,6 @@ export default async function LabsPage() {
         </div>
       </section>
       <LabsCatalog courses={courses} custom={await getCustomTaxonomy()} />
-    </main>
+    </div>
   )
 }

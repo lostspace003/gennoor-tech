@@ -41,7 +41,7 @@ export default function PlayerBar({
 }) {
   return (
     <div
-      className={`absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-10 bg-gradient-to-t ${strong ? 'from-black from-40% via-black/80 to-transparent' : 'from-black/80 to-transparent'} text-[#fff] transition-opacity duration-200 [&:has(:focus-visible)]:opacity-100 [&:has(:focus-visible)]:pointer-events-auto ${hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      className={`absolute inset-x-0 bottom-0 px-2 pb-1 pt-6 sm:px-3 sm:pb-2.5 sm:pt-10 bg-gradient-to-t ${strong ? 'from-black from-40% via-black/80 to-transparent' : 'from-black/80 to-transparent'} text-[#fff] transition-opacity duration-200 [&:has(:focus-visible)]:opacity-100 [&:has(:focus-visible)]:pointer-events-auto ${hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
     >
       <input
         type="range"
@@ -55,12 +55,12 @@ export default function PlayerBar({
         onChange={(e) => onSeek(Number(e.target.value))}
         className="block w-full h-1.5 accent-[#2f8bff] cursor-pointer"
       />
-      <div className="flex items-center gap-1 mt-1.5">
+      <div className="flex items-center gap-0.5 sm:gap-1 mt-0.5 sm:mt-1.5">
         <button type="button" aria-label={playing ? 'Pause' : 'Play'} onClick={onToggle} className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/15 transition-colors">
           {playing ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white" />}
         </button>
         <VolumeControl level={level} max={max} muted={muted} onLevel={onLevel} onMuted={onMuted} align="left" />
-        <span className="text-[13px] tabular-nums px-1">{clock(cur)} <span className="text-white/60">/ {clock(dur)}</span></span>
+        <span className="text-[12px] sm:text-[13px] tabular-nums px-1">{clock(cur)} <span className="text-white/60">/ {clock(dur)}</span></span>
         <span className="flex-1" />
         <button type="button" aria-label={full ? 'Exit full screen' : 'Full screen'} onClick={onFull} className="w-9 h-9 rounded-md flex items-center justify-center hover:bg-white/15 transition-colors">
           {full ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}

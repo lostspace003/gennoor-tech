@@ -154,7 +154,7 @@ export function PriceLine({ className = '' }: { className?: string }) {
   if (!was) return null
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${className}`}>
-      <span className="text-[30px] font-bold leading-none tracking-tight text-gray-900 tabular-nums">{now.usd === 0 ? 'Free' : show(now)}</span>
+      <span className="text-[25px] sm:text-[30px] font-bold leading-none tracking-tight text-gray-900 tabular-nums">{now.usd === 0 ? 'Free' : show(now)}</span>
       {was && <s className="text-[17px] text-gray-500 tabular-nums">{show(was)}</s>}
       {b.coupon
         ? <span className="inline-flex items-center gap-1 rounded-full bg-[color:var(--st-chip)] px-2.5 py-[3px] text-[12.5px] font-semibold text-gray-900"><Check className="w-3.5 h-3.5" strokeWidth={3} />{b.coupon.percent}% off with your code</span>
@@ -253,7 +253,7 @@ export function PreviewList() {
     <div id="previews" className="scroll-mt-24 mb-8 st-card st-lit p-5 sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <div>
-          <h3 className="font-heading text-[20px] font-semibold leading-snug tracking-[-0.01em] text-gray-900">Watch {ctx.all.length} preview lessons</h3>
+          <h3 className="font-heading text-[18px] sm:text-[20px] font-semibold leading-snug tracking-[-0.01em] text-gray-900">Watch {ctx.all.length} preview lessons</h3>
           <p className="text-[14px] text-gray-500 mt-0.5">They play right here. No sign-in needed.</p>
         </div>
       </div>

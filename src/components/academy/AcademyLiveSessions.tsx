@@ -38,7 +38,7 @@ export default function AcademyLiveSessions({
           <div className="bg-gray-900 rounded-2xl px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center gap-5">
             <div className="text-center bg-white/10 rounded-xl py-2.5 px-4 shrink-0 self-start sm:self-auto">
               <div className="text-[11px] font-semibold uppercase text-white/60">{next.month}</div>
-              <div className="text-[26px] font-bold tracking-[-0.02em] text-white leading-none mt-0.5">
+              <div className="text-[21px] sm:text-[26px] font-bold tracking-[-0.02em] text-white leading-none mt-0.5">
                 {next.day}
               </div>
             </div>

@@ -196,7 +196,7 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
                           {c.priceUsd ? (
                             <span className="flex items-baseline gap-2">
                               {/* One currency, by where the visitor is; nothing until the browser has said (src/lib/money.ts) */}
-                              <span className="text-[20px] font-bold tracking-tight text-gray-900 tabular-nums">{india === null ? '\u00a0' : india && c.priceInr ? money(c.priceInr, 'INR') : money(c.priceUsd, 'USD')}</span>
+                              <span className="text-[18px] sm:text-[20px] font-bold tracking-tight text-gray-900 tabular-nums">{india === null ? '\u00a0' : india && c.priceInr ? money(c.priceInr, 'INR') : money(c.priceUsd, 'USD')}</span>
                               {c.offer && india !== null && <s className="text-[14px] text-gray-400 tabular-nums">{india && c.offer.regularInr ? money(c.offer.regularInr, 'INR') : money(c.offer.regularUsd, 'USD')}</s>}
                             </span>
                           ) : (

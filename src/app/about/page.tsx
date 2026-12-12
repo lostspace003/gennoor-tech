@@ -38,7 +38,7 @@ const STAND_FOR = [
 
 export default function AboutPage() {
   return (
-    <main className="bg-surface">
+    <div className="bg-surface">
       <section className="hero-backdrop px-6 pt-8 lg:pt-10 pb-8 text-center">
         <h1 className="display-hero max-w-[820px] mx-auto">Gennoor Tech.</h1>
         <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.5] text-gray-500 max-w-[640px] mx-auto mt-6">
@@ -121,6 +121,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -24,10 +24,10 @@ export default async function CommunityPage() {
   }
 
   return (
-    <main className="bg-surface min-h-screen">
+    <div className="bg-surface min-h-screen">
       <AcademyBar section="Community" />
       <div className="max-w-[820px] mx-auto px-6 py-8 lg:py-10">
-        <h1 className="font-heading text-[clamp(28px,3.4vw,40px)] font-bold tracking-[-0.03em] text-gray-900">Community</h1>
+        <h1 className="font-heading text-[clamp(26px,3.4vw,40px)] font-bold tracking-[-0.03em] text-gray-900">Community</h1>
         <p className="text-gray-500 mt-2">Talk with other learners and the Gennoor team about AI, your courses and your projects.</p>
 
         {mine.length > 0 && (
@@ -44,6 +44,6 @@ export default async function CommunityPage() {
           <Discussion scope={COMMUNITY_SCOPE} signedIn={!!learner} emptyText="No topics yet. Start the first one." />
         </div>
       </div>
-    </main>
+    </div>
   )
 }

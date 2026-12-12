@@ -93,9 +93,12 @@ module.exports = {
         inverse: v('inverse'),
       },
       fontFamily: {
-        // Apple system stack — the whole site sets type in the platform's own face.
-        sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        heading: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        // The logo's own two faces, loaded by src/lib/fonts.ts (docs/DESIGN.md, "Type"):
+        // Plus Jakarta Sans for reading and the interface, Sora for the large headings.
+        // The system face stands in until they arrive.
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        heading: ['var(--font-display)', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['var(--font-display)', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

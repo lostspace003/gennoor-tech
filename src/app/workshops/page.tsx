@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { Clock, Users, Monitor, ArrowRight, Lock, Sparkles, CheckCircle, Star } from 'lucide-react'
 
 export const metadata: Metadata = pageMeta({
-  title: 'Workshops: free hands-on AI sessions',
-  description: 'Free, hands-on AI workshops led by Microsoft Certified Trainer Jalal Khan. Join live sessions on Claude, Azure AI, Copilot Studio, and more.',
+  title: 'Hands-on AI workshops: Claude, Azure AI, Copilot',
+  description: 'Hands-on AI workshops taught live by an industry expert: Claude, Azure AI, Copilot Studio and more. See the recaps and join the next session.',
   path: '/workshops',
   image: 'workshops',
 })
@@ -15,7 +15,7 @@ type WorkshopStatus = 'completed' | 'coming_soon' | 'closed'
 const workshops: { title: string; description: string; href: string; status: WorkshopStatus; duration: string; seats: string; topics: number; instructor: string; gradient: string; accent: string }[] = [
   {
     title: 'Claude for Productivity',
-    description: '73 registered, 32 attended, 8 hands-on modules, 4.9★ Trustpilot rating. A successful free workshop on Claude Cowork — from basics to Excel, PowerPoint & Chrome integrations.',
+    description: '73 registered, 32 attended, 8 hands-on modules, 4.9★ Trustpilot rating. A hands-on workshop on Claude Cowork, from the basics to Excel, PowerPoint and Chrome.',
     href: '/workshops/claude-cowork',
     status: 'completed',
     duration: '4h 17m',
@@ -53,7 +53,7 @@ const workshops: { title: string; description: string; href: string; status: Wor
 
 export default function WorkshopsPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Hero */}
       <section className="st-night relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:60px_60px]" />
@@ -186,6 +186,6 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

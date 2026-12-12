@@ -92,7 +92,7 @@ export default function EvaluateForm({ prefill, courses }: { prefill: EvaluatePr
             <div className="mt-6 inline-flex flex-wrap items-center gap-3"><span className="shrink-0 rounded-[12px] bg-[#f0eee6] leading-[0]">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/cpn/cpn-certified-horizontal.svg" width={132} alt="Claude Partner Network - Certified" className="h-auto" /></span><span className="max-w-[210px] text-[13.5px] font-medium leading-[1.4] text-gray-600">{TIER_LINE}</span></div>
           </aside>
 
-          <main className="rounded-2xl border border-gray-200 bg-raised p-5 sm:p-7">
+          <div className="rounded-2xl border border-gray-200 bg-raised p-5 sm:p-7">
             {done ? (
               <div className="py-6 text-center">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-green-200 bg-green-50 text-green-700"><Check className="h-6 w-6" /></span>
@@ -167,7 +167,7 @@ export default function EvaluateForm({ prefill, courses }: { prefill: EvaluatePr
                 </div>
               </form>
             )}
-          </main>
+          </div>
         </div>
 
         <footer className="mt-8 pb-4 text-center text-xs text-gray-600">

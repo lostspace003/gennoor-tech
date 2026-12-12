@@ -11,7 +11,7 @@ export default function ClaudeCourseCarousels({ className = 'bg-surface' }: { cl
         <p className="lede mt-3.5 max-w-[620px] mx-auto text-center">Hands-on training, online or at your destination, with an outline, a promo video and a call with our team.</p>
         {TOC_DOMAINS.map(domain => (
           <div key={domain} className="mt-8">
-            <h3 className="font-heading text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-5">{domain}</h3>
+            <h3 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.01em] text-gray-900 mb-5">{domain}</h3>
             <CourseCarousel cards={claudeCards(domain)} label={`${domain} courses`} />
           </div>
         ))}

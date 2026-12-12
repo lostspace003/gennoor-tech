@@ -102,7 +102,7 @@ export default async function CertificationGuidePage({ params }: Props) {
       ]} />
       <FAQJsonLd faqs={faqs} />
 
-      <main className="min-h-screen pt-12">
+      <div className="min-h-screen pt-12">
         {/* Hero */}
         <section className={`bg-gradient-to-br ${providerColor[cert.provider] || 'from-[#0a62f0] to-[#062a7a]'} py-10 lg:py-10 relative overflow-hidden`}>
           <div className="absolute inset-0 bg-grid-white/10"></div>
@@ -321,7 +321,7 @@ export default async function CertificationGuidePage({ params }: Props) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   )
 }

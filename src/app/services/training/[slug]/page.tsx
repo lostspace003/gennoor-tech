@@ -86,7 +86,7 @@ export default async function TrainingProgramPage({ params }: Props) {
       ]} />
       <FAQJsonLd faqs={faqs} />
 
-      <main className="min-h-screen">
+      <div className="min-h-screen">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-10 lg:py-10">
           <div className="absolute inset-0 bg-gray-50" />
@@ -327,7 +327,7 @@ export default async function TrainingProgramPage({ params }: Props) {
             { label: 'View All Programs', href: '/services/training', variant: 'ghost' },
           ]}
         />
-      </main>
+      </div>
     </>
   )
 }

@@ -11,6 +11,7 @@ import FilmPlayer from '@/components/home/FilmPlayer'
 import PocRequestForm from '@/components/automation/PocRequestForm'
 import { OpenCustomTraining } from '@/components/custom-training/CustomTraining'
 import films from '@/data/films.json'
+import { VideoJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = pageMeta({
   title: 'HR Intelligence: a proof of concept we built',
@@ -72,13 +73,15 @@ const DEPARTMENTS = ['Human Resources', 'Finance', 'Logistics', 'Healthcare', 'E
 
 export default function HrIntelligencePage() {
   return (
-    <main>
+    <div>
+      {/* The film on this page, for video results in search (first put on the site on 24 November 2026) */}
+      <VideoJsonLd name={`${NAME}: a proof of concept`} description={film.transcript} thumbnail={film.poster} contentPath={film.src} seconds={Number(film.seconds)} uploaded="2026-11-24" pagePath="/automation/hr-intelligence" />
       {/* ===== Top: the promise, and the film ===== */}
       <Ground glow="green" mx={66} my={40} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-8 lg:gap-12 items-center">
           <div className="text-center lg:text-left order-2 lg:order-1">
             <p className="st-rise st-kicker" style={turn(1)}>A proof of concept we built</p>
-            <h1 className="st-rise display-hero !text-[clamp(32px,4vw,54px)] mt-2" style={turn(1)}>Ask HR anything. Get an answer you can check.</h1>
+            <h1 className="st-rise display-hero !text-[clamp(28px,4vw,54px)] mt-2" style={turn(1)}>Ask HR anything. Get an answer you can check.</h1>
             <p className="st-rise text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-gray-600 max-w-[520px] mx-auto lg:mx-0 mt-5" style={turn(2)}>
               {NAME}: a team of AI specialists for people operations, working from the company&apos;s own records.
             </p>
@@ -154,7 +157,7 @@ export default function HrIntelligencePage() {
           <p className="lede mt-3.5 max-w-[640px]">A day with an HR business partner: sign in, ask, add a document.</p>
           <Reveal as="ul" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
             {DOES.map((d, i) => (
-              <li key={d.title} className="st-rise st-card p-6" style={turn(i)}>
+              <li key={d.title} className="st-rise st-card p-5 sm:p-6" style={turn(i)}>
                 <Ico icon={d.icon} tone={d.tone} size={42} />
                 <h3 className="text-[18px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{d.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2">{d.body}</p>
@@ -218,7 +221,7 @@ export default function HrIntelligencePage() {
               <div className="flex items-center gap-4">
                 <Ico icon={GraduationCap} tone="blue" size={44} />
                 <div>
-                  <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900">Custom training</h3>
+                  <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900">Custom training</h3>
                   <p className="text-[14.5px] text-gray-600">Your team builds it, live and hands-on.</p>
                 </div>
               </div>
@@ -237,7 +240,7 @@ export default function HrIntelligencePage() {
               <div className="flex items-center gap-4">
                 <Ico icon={Hammer} tone="violet" size={44} />
                 <div>
-                  <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900">A proof of concept</h3>
+                  <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900">A proof of concept</h3>
                   <p className="text-[14.5px] text-gray-600">We build it on your process, so you see it work first.</p>
                 </div>
               </div>
@@ -269,6 +272,6 @@ export default function HrIntelligencePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

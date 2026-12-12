@@ -29,7 +29,7 @@ export default function CourseCard({ course, overallProgress = 0 }: CourseCardPr
             className={`w-full h-full p-6 flex items-end ${course.theme ? '' : 'bg-gray-900'}`}
             style={headerStyle}
           >
-            <span className="text-white font-bold tracking-[-0.01em] text-[22px] leading-tight">{course.shortTitle}</span>
+            <span className="text-white font-bold tracking-[-0.01em] text-[20px] sm:text-[22px] leading-tight">{course.shortTitle}</span>
           </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
@@ -58,7 +58,7 @@ export default function CourseCard({ course, overallProgress = 0 }: CourseCardPr
           </span>
         </div>
 
-        <h3 className="font-bold tracking-[-0.01em] text-[20px] leading-snug text-gray-900 mb-2">{course.title}</h3>
+        <h3 className="font-bold tracking-[-0.01em] text-[18px] sm:text-[20px] leading-snug text-gray-900 mb-2">{course.title}</h3>
 
         <p className="text-gray-600 text-sm leading-relaxed mb-4">{course.description}</p>
 

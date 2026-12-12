@@ -47,7 +47,7 @@ export default async function ComplimentaryAccessPage({ searchParams }: { search
         <ComplimentaryForm courses={courses} initial={first} />
       </div>
       <section className="mt-12 max-w-3xl" aria-labelledby="ca-questions">
-        <h2 id="ca-questions" className="text-[22px] font-bold text-gray-900">Questions</h2>
+        <h2 id="ca-questions" className="text-[20px] sm:text-[22px] font-bold text-gray-900">Questions</h2>
         <dl className="mt-4 grid gap-5">
           {QUESTIONS.map((x) => (
             <div key={x.q}>

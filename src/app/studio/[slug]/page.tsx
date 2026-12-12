@@ -92,7 +92,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
 
   return (
     <Shell>
-    <main className="bg-surface">
+    <div className="bg-surface">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: 'https://gennoor.com' },
@@ -130,7 +130,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-x-14 gap-y-10 items-center mt-8">
             <div>
               <p className="text-[15px] text-gray-500">{card.vendor}, {(KIND_LABEL[card.kind] || card.kind).toLowerCase()}, {card.level.toLowerCase()} level</p>
-              <h1 className="font-heading font-bold tracking-[-0.035em] leading-[1.06] text-[clamp(32px,4.2vw,54px)] mt-3 text-gray-900">
+              <h1 className="font-heading font-bold tracking-[-0.035em] leading-[1.06] text-[clamp(26px,4.2vw,54px)] mt-3 text-gray-900">
                 {course.title}
               </h1>
               <p className="text-[18px] leading-[1.5] text-gray-600 mt-5 max-w-xl">{course.subtitle}</p>
@@ -201,7 +201,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
       <div className="max-w-[1240px] mx-auto px-5 sm:px-6 py-10 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-x-12 gap-y-12">
         <div className="min-w-0 space-y-14">
           <section>
-            <h2 className="font-heading text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">What you will be able to do</h2>
+            <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">What you will be able to do</h2>
             <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
               {course.outcomes.map(o => (
                 <li key={o} className="flex gap-3 text-[15.5px] leading-[1.5] text-gray-700">
@@ -213,7 +213,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
           </section>
 
           <section id="curriculum" className="scroll-mt-24">
-            <h2 className="font-heading text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-2">Curriculum</h2>
+            <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-2">Curriculum</h2>
             <p className="text-gray-500 mb-6">{totalItems} items (lessons and quizzes) across {course.sections.length} modules. {enrolled ? 'Pick any lesson to open it.' : price ? `The ${previews.size} preview lessons are listed first. The rest open when you buy the course.` : 'Pick any lesson to open it. You will sign in first if you have not already.'}</p>
             <PreviewProvider slug={slug} previews={price && !enrolled ? previewList : []}>
             <PreviewList />
@@ -267,7 +267,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
             </OutlineGate>
             </PreviewProvider>
             {price && !enrolled && (
-              <div className="mt-8 st-card st-solid p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-8 st-card st-solid p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="font-heading text-[19px] font-semibold text-gray-900">Get the full course</div>
                   <div className="text-[14px] text-gray-600 mt-1">{course.stats.lectures} video lessons, the labs, {course.stats.quizzes} quizzes and a certificate.</div>
@@ -281,7 +281,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
           {!enrolled && <ComplimentaryTile course={slug} />}
 
           <section>
-            <h2 className="font-heading text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">About this course</h2>
+            <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">About this course</h2>
             {course.about && course.about.length > 0 ? (
               <CourseAbout blocks={course.about} counts={counts} slug={slug} />
             ) : (
@@ -323,7 +323,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
           {course.instructor && <InstructorCredentials slug={slug} instructor={course.instructor} />}
         </aside>
       </div>
-    </main>
+    </div>
     </Shell>
   )
 }

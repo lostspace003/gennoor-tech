@@ -220,7 +220,7 @@ export default function LearnerAccountModal({
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-400 mb-2">
             Learning Studio
           </p>
-          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-gray-900 leading-tight">
+          <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] text-gray-900 leading-tight">
             Your account
           </h2>
           <p className="text-[13px] text-gray-500 mt-1 mb-5 truncate">

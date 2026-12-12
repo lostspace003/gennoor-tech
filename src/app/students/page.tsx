@@ -36,7 +36,7 @@ const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 export default function StudentsPage() {
   return (
-    <main>
+    <div>
       {/* ===== Top: who it is for, and the three steps of a course ===== */}
       <Ground glow="deep" mx={60} my={44} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-9 lg:gap-12 items-center">
@@ -58,7 +58,7 @@ export default function StudentsPage() {
                   <h2 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900">{p.title}</h2>
                   <p className="text-[15px] leading-[1.5] text-gray-600 mt-1">{p.body}</p>
                 </div>
-                <span className="st-num absolute right-5 top-3.5 !text-[34px]" aria-hidden="true">0{i + 1}</span>
+                <span className="st-num absolute right-5 top-3.5 !text-[28px] sm:!text-[34px]" aria-hidden="true">0{i + 1}</span>
               </li>
             ))}
           </ol>
@@ -72,7 +72,7 @@ export default function StudentsPage() {
           <p className="lede mt-3 max-w-[620px]">Watch the preview lessons of any course before you decide.</p>
           <div className="grid md:grid-cols-3 gap-4 mt-8">
             {OFFER.map(o => (
-              <Link key={o.title} href={o.href} className="st-card group flex flex-col p-6">
+              <Link key={o.title} href={o.href} className="st-card group flex flex-col p-5 sm:p-6">
                 <Ico icon={o.icon} tone={o.tone} size={44} />
                 <h3 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{o.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2 flex-1">{o.body}</p>
@@ -95,7 +95,7 @@ export default function StudentsPage() {
           </div>
           <div className="grid md:grid-cols-3 gap-4 mt-8">
             {GROUPS.map(g => (
-              <div key={g.title} className="st-card flex flex-col p-6">
+              <div key={g.title} className="st-card flex flex-col p-5 sm:p-6">
                 <Ico icon={g.icon} tone={g.tone} size={44} />
                 <h3 className="text-[19.5px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{g.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2">{g.body}</p>
@@ -110,6 +110,6 @@ export default function StudentsPage() {
         <p className="lede mt-3.5 max-w-[480px] mx-auto">Pick a certification or a project, and watch the preview lessons first.</p>
         <div className="mt-8"><Link href="/studio" className="st-pill">Open the Learning Studio</Link></div>
       </section>
-    </main>
+    </div>
   )
 }

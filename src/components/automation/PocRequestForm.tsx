@@ -42,7 +42,7 @@ export default function PocRequestForm({ example, topic }: { example?: string; t
     return (
       <div className="text-center py-10" role="status">
         <CheckCircle2 className="w-10 h-10 text-green-700 mx-auto" strokeWidth={1.8} aria-hidden />
-        <h3 className="text-[20px] font-bold text-gray-900 mt-3">Request sent.</h3>
+        <h3 className="text-[18px] sm:text-[20px] font-bold text-gray-900 mt-3">Request sent.</h3>
         <p className="text-[15px] text-gray-600 mt-2 max-w-[380px] mx-auto">We sent a confirmation to your email, and we will write back within one business day.</p>
       </div>
     )

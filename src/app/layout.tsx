@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import '@/styles/globals.css'
 import '@/styles/stage.css'
 import PortalShell from '@/components/portal/PortalShell'
@@ -14,6 +14,7 @@ import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/JsonLd'
 import { siteConfig, BLOB_URL } from '@/lib/site-config'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { shareImage } from '@/lib/seo'
+import { fontVariables } from '@/lib/fonts'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -34,8 +35,13 @@ export const metadata: Metadata = {
     'Mumbai',
     'India',
   ],
+  applicationName: siteConfig.name,
+  category: 'education',
   authors: [{ name: 'Jalal Ahmed Khan' }],
   creator: 'Jalal Ahmed Khan',
+  publisher: siteConfig.name,
+  // A phone would otherwise turn any run of digits on a page (a course code, a year range) into a phone link.
+  formatDetection: { telephone: false, address: false, email: false },
   // A page that does not name its own address gets its own path: no page is left without one.
   alternates: { canonical: './' },
   icons: {
@@ -77,23 +83,30 @@ export const metadata: Metadata = {
   },
 }
 
+/**
+ * The phone's own settings for the page. width=device-width and initial-scale=1 are what make a phone lay the
+ * page out at its real width (Next writes them; they are named here so nobody removes them). Zooming is never
+ * switched off.
+ */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  // The page's own ground in the light look, which every visitor meets first (docs/DESIGN.md, section 1)
+  themeColor: '#ecf0f6',
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         {/* The look of the site (dark or light), put on <html> before anything is drawn */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <OrganizationJsonLd />
         <WebSiteJsonLd />
-        <script
-          type="text/javascript"
-          src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
-          async
-        />
       </head>
       <body className="antialiased">
         <RippleProvider />
@@ -108,9 +121,9 @@ export default function RootLayout({
 
         <div className="relative z-10">
           <PortalShell>
-            <main id="main-content">
+            <div id="main-content">
               {children}
-            </main>
+            </div>
             <Footer />
           </PortalShell>
           <GennoorCare />

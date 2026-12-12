@@ -57,10 +57,10 @@ export default function TrainingPage() {
   const hasFilters = search !== '' || level !== 'all' || track !== 'all'
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* ===== Hero ===== */}
       <section className="bg-surface px-8 pt-8 lg:pt-10 pb-[72px] text-center">
-        <h1 className="text-[clamp(40px,4.8vw,64px)] leading-[1.06] tracking-[-0.03em] font-bold text-gray-900 max-w-[760px] mx-auto">
+        <h1 className="text-[clamp(32px,4.8vw,64px)] leading-[1.06] tracking-[-0.03em] font-bold text-gray-900 max-w-[760px] mx-auto">
           Programs we teach.
         </h1>
         <p className="text-[clamp(18px,1.8vw,22px)] leading-[1.45] text-gray-500 max-w-[620px] mx-auto mt-[22px]">
@@ -277,7 +277,7 @@ export default function TrainingPage() {
           Talk to us
         </Link>
       </section>
-    </main>
+    </div>
   )
 }
 

@@ -204,7 +204,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   )
 
   return (
-    <div className="h-dvh bg-gray-50 flex overflow-hidden">
+    <div data-crm className="h-dvh bg-gray-50 flex overflow-hidden">
       {/* The thin bar at the top while a page of the CRM is opening, and the circle at the pointer while something pressed is still working */}
       <RouteProgress />
       <BusyPointer />

@@ -174,7 +174,7 @@ export default function LearnerAnalytics({ progressRows, statusCounts }: Learner
             </PieChart>
           </ResponsiveContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[26px] font-bold tracking-[-0.02em] text-gray-900 leading-none">
+            <span className="text-[21px] sm:text-[26px] font-bold tracking-[-0.02em] text-gray-900 leading-none">
               {statusCounts.completed}
             </span>
             <span className="text-[11px] text-gray-400 mt-1">completed</span>

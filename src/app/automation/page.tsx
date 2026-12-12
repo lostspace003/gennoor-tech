@@ -56,7 +56,7 @@ const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 export default function AutomationPage() {
   return (
-    <main>
+    <div>
       {/* ===== Top: the sentence, and the picture of one process before and after ===== */}
       <Ground glow="green" mx={66} my={46} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-9 lg:gap-12 items-center">
@@ -134,10 +134,10 @@ export default function AutomationPage() {
           <h2 id="any-size" className="display-section">For any size of team.</h2>
           <div className="grid md:grid-cols-2 gap-4 mt-8">
             {AUDIENCES.map(a => (
-              <div key={a.title} className="st-card flex items-start gap-5 p-6">
+              <div key={a.title} className="st-card flex items-start gap-5 p-5 sm:p-6">
                 <Ico icon={a.icon} tone={a.tone} size={44} />
                 <div>
-                  <h3 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900">{a.title}</h3>
+                  <h3 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900">{a.title}</h3>
                   <p className="text-[15.5px] leading-[1.55] text-gray-600 mt-1.5">{a.body}</p>
                 </div>
               </div>
@@ -152,7 +152,7 @@ export default function AutomationPage() {
           <h2 id="honest" className="display-section">How we keep it honest.</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
             {PRINCIPLES.map(p => (
-              <div key={p.title} className="st-card p-6">
+              <div key={p.title} className="st-card p-5 sm:p-6">
                 <Ico icon={p.icon} tone={p.tone} size={40} />
                 <h3 className="text-[18.5px] font-bold tracking-[-0.01em] text-gray-900 mt-5">{p.title}</h3>
                 <p className="text-[15px] leading-[1.55] text-gray-600 mt-2">{p.body}</p>
@@ -193,6 +193,6 @@ export default function AutomationPage() {
         <p className="lede mt-3.5 max-w-[480px] mx-auto">A few lines are enough. We reply with questions, or tell you honestly if it is not a fit.</p>
         <div className="mt-8"><Link href="/contact" className="st-pill">Contact us</Link></div>
       </section>
-    </main>
+    </div>
   )
 }

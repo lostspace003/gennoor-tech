@@ -81,7 +81,7 @@ export default function CourseDetailClient({ course }: CourseDetailClientProps) 
   )
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50">
       {/* A signed-in learner finishes registering before the course opens.
           Renders nothing for signed-out visitors — the academy stays free. */}
       <ProfileSetupGate />
@@ -325,6 +325,6 @@ export default function CourseDetailClient({ course }: CourseDetailClientProps) 
           onClose={() => setPdfOpen(false)}
         />
       )}
-    </main>
+    </div>
   )
 }

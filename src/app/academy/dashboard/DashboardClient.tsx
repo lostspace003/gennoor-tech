@@ -277,17 +277,17 @@ export default function DashboardClient() {
 
   if (authLoading || loading) {
     return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="inline-flex items-center gap-2 text-gray-500">
           <Loader2 className="w-5 h-5 animate-spin" />
           Loading your dashboard…
         </div>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50">
       <LearnerAuthModal
         isOpen={authOpen}
         onClose={() => setAuthOpen(false)}
@@ -307,7 +307,7 @@ export default function DashboardClient() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-400 mb-2">
                 Learning Studio · Learner dashboard
               </p>
-              <h1 className="text-[30px] font-bold tracking-[-0.02em] text-gray-900">
+              <h1 className="text-[25px] sm:text-[30px] font-bold tracking-[-0.02em] text-gray-900">
                 Welcome back{session?.name ? `, ${session.name.split(' ')[0]}` : ''}.
               </h1>
               <p className="text-sm text-gray-500 mt-1">
@@ -380,7 +380,7 @@ export default function DashboardClient() {
           {/* Resume — the one thing a returning learner came for */}
           {resumeCourses.length > 0 && (
             <section className="mx-auto px-6 lg:px-10 pt-6 max-w-[1040px]">
-              <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Pick up where you left off</h2>
+              <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Pick up where you left off</h2>
               <p className="text-sm text-gray-500 mb-5">{resumeCourses.length === 1 ? 'One course in progress.' : `${resumeCourses.length} courses in progress.`}</p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {resumeCourses.map(s => {
@@ -416,7 +416,7 @@ export default function DashboardClient() {
           {stats.started === 0 && (
             <section className="mx-auto px-6 lg:px-10 pt-6 max-w-[1040px]">
               <div className="bg-raised border border-gray-200 rounded-2xl px-6 py-8 sm:px-8">
-                <h2 className="text-[20px] font-bold tracking-[-0.01em] text-gray-900">Start your first course.</h2>
+                <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[-0.01em] text-gray-900">Start your first course.</h2>
                 <p className="text-[14px] text-gray-500 mt-1.5 leading-[1.55] max-w-[620px]">
                   {courseSummaries.length} interactive courses — narrated slides, chapter quizzes and a
                   certificate at the end. Your progress saves as you go.
@@ -452,7 +452,7 @@ export default function DashboardClient() {
                 { label: 'Minutes invested', value: String(stats.minutes) },
               ].map(s => (
                 <div key={s.label} className="bg-raised border border-gray-200 rounded-2xl px-5 py-4">
-                  <p className="text-[30px] font-bold tracking-[-0.02em] text-gray-900 leading-none">{s.value}</p>
+                  <p className="text-[25px] sm:text-[30px] font-bold tracking-[-0.02em] text-gray-900 leading-none">{s.value}</p>
                   <p className="text-xs text-gray-400 mt-1.5">{s.label}</p>
                 </div>
               ))}
@@ -461,7 +461,7 @@ export default function DashboardClient() {
 
       {/* Live sessions — same event source as /webinars, Academy-filtered */}
       <section className="mx-auto px-6 lg:px-10 pt-10 max-w-[1040px]">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Live sessions</h2>
+        <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Live sessions</h2>
         <p className="text-sm text-gray-500 mb-5">
           Cohort sessions and Q&amp;A clinics you can join live — recordings follow.
         </p>
@@ -473,7 +473,7 @@ export default function DashboardClient() {
 
       {/* Analytics */}
       <section className="mx-auto px-6 lg:px-10 pt-8 max-w-[1040px]">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Your analytics</h2>
+        <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Your analytics</h2>
         <p className="text-sm text-gray-500 mb-5">
           A live view of your learning — updated every time you open a chapter.
         </p>
@@ -483,7 +483,7 @@ export default function DashboardClient() {
       {/* Certificates */}
       {certificates.length > 0 && (
         <section className="mx-auto px-6 lg:px-10 pt-10 max-w-[1040px]">
-          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Your certificates</h2>
+          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Your certificates</h2>
           <p className="text-sm text-gray-500 mb-5">Download the PDF, add to LinkedIn, or share the verification link.</p>
           <div className="grid sm:grid-cols-2 gap-4">
             {certificates.map(c => (
@@ -517,7 +517,7 @@ export default function DashboardClient() {
           progress for attention */}
       {view === 'browse' && (
       <section className="mx-auto px-6 lg:px-10 py-10 max-w-[1040px]">
-        <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">All courses</h2>
+        <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">All courses</h2>
         <p className="text-sm text-gray-500 mb-5">Search the full catalogue, or filter by where you are with each one.</p>
 
         {error && (
@@ -696,13 +696,13 @@ export default function DashboardClient() {
       {/* Profile & security */}
       {isLoggedIn && (
         <section className="mx-auto px-6 lg:px-10 pb-10 max-w-[1040px]">
-          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Profile &amp; security</h2>
+          <h2 className="text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900 mb-1">Profile &amp; security</h2>
           <p className="text-sm text-gray-500 mb-5">
             Your details, your password, your account — all in one place.
           </p>
           <LearnerProfileCard onSignOut={handleSignOut} />
         </section>
       )}
-    </main>
+    </div>
   )
 }

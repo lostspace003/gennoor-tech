@@ -72,7 +72,7 @@ function Respond() {
     </>)
   }
 
-  return <main className="max-w-xl mx-auto px-4 sm:px-6 py-10"><div className={card}>{body}</div></main>
+  return <div className="max-w-xl mx-auto px-4 sm:px-6 py-10"><div className={card}>{body}</div></div>
 }
 
 export default function TechCallRespondPage() {

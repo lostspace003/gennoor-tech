@@ -111,7 +111,14 @@ for the one post featured at the top. The two smaller tiles come from the tags.
 - **Feed** `/resources/blog/feed.xml`: the newest 50 posts.
 - **Structured data** `src/components/JsonLd.tsx`: the organization and the site on every page; the
   article, the course, the event, the questions and answers where they belong. Only what is on the
-  page and true. A post signed by the team has the company as its author, not a person.
+  page and true. A post signed by the team has the company as its author, not a person. The organization
+  and the site each have one `@id` (`https://gennoor.com/#organization`, `#website`) that the rest point at.
+  A film of ours that plays on a page has `VideoJsonLd` there (home page, HR Intelligence): its real length
+  and the day it was first put on the site, so it can show as a video result.
+- **Manifest** `src/app/manifest.ts` (`/manifest.webmanifest`): name, colours and icons.
+- **Speed is part of being found.** Fonts come from `src/lib/fonts.ts` (no request to another server); a
+  third-party script is loaded by the one component that needs it, never in the head of every page (the
+  Trustpilot script was, until December 2026); a YouTube video waits to be pressed (`YouTubeLite`).
 - **A page kept out of search** (a learner's own page, a certificate check) passes `noindex: true`.
 - **One main heading** (`h1`) on every page.
 - **Both addresses answer**: `gennoor.com` and `www.gennoor.com`. Every page names `https://gennoor.com/...`
