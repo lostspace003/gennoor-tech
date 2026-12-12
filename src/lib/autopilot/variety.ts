@@ -10,7 +10,7 @@ export interface Format { key: string; label: string; guide: string }
 
 /** LinkedIn post formats. The research editor tags every idea with one; the planner rotates them. */
 export const POST_FORMATS: Format[] = [
-  { key: 'news-explained', label: 'Today\'s news, explained', guide: 'The story people are talking about today, for a reader who is not technical. Line 1: what happened, in plain words (who did what). Then: what it is, in one or two sentences with every technical word explained. Then two or three short points on why it matters to a business. Then what to do or watch next. 90-160 words.' },
+  { key: 'news-explained', label: 'Today\'s news, explained', guide: 'The story people are talking about today, for a reader who is not technical. Line 1, the hook, under 14 words: what happened, with the surprise or the stakes in it, so a manager stops scrolling. Line 2: the one fact that makes it matter (a number with its meaning, a date, who is affected). Then what it is, in one or two sentences with every technical word explained. Then two or three short points on what it changes for a business. Then our view in one plain sentence: what we think a team should do. End with one specific question readers can answer from their own work. 110-180 words.' },
   { key: 'walkthrough', label: 'Try-it walkthrough', guide: 'Something the reader can try today with the AI tools they already have at work. Open with the time or the trouble it saves, then 3-5 steps a person who does not write code can follow (use → for each step) and the result to expect.' },
   { key: 'use-case', label: 'Real use case', guide: 'How a real company, named in the source, used AI: the problem they had, what they did in plain words, the result the source reports with what was measured, and the lesson for the reader.' },
   { key: 'workflow', label: 'Copyable workflow', guide: 'A prompt, a checklist or a way of working the reader can copy and use today. Show it, then say when it works and when it does not. Ask readers to save it.' },
@@ -48,6 +48,20 @@ export const PILLARS: Pillar[] = [
   // The owner's words (13 November 2026): "The hot news, the cake of the market needs to be found."
   { key: 'top-story', label: 'Today\'s top story', formats: ['news-explained'], maxAgeDays: 3, news: true,
     brief: 'The one or two AI stories most people are talking about in the last 48 hours: a major model or product launch (OpenAI, Anthropic, Google, Microsoft, Meta, Mistral, xAI, NVIDIA, Apple, Amazon), a big deal or funding round, a new law or rule, an outage or a security incident, a widely shared study or number. Look at the front pages: Reuters, Bloomberg, The Verge, TechCrunch, the Economic Times, Mint, the vendors\' own newsrooms, the Hacker News front page, and what is trending on LinkedIn and X. The test: would a manager hear about this at lunch today? Take the biggest stories, not the most technical ones, and never an old story dressed as new.' },
+  // The owner's words (12 December 2026): "post on the viral news ... with respect to AI and agents and machine
+  // learning and different industries and ethics and AI governance ... it should be viral, relevant to the new content".
+  // Five news streams, one of them on each day's second post (see `pillarsFor`). All are news: a story older than
+  // five days is dropped, and the cap of one company a week does not apply.
+  { key: 'agents', label: 'AI agents in the news', formats: ['news-explained', 'news-take', 'contrarian'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s news about AI agents (programs that carry out a task step by step by themselves): a launch, a big company putting agents to work, an agent that went wrong, a study of what agents really do, a fight over who controls them. Any vendor: OpenAI, Anthropic, Google, Microsoft, Salesforce, ServiceNow, Amazon, start-ups. Look at Reuters, The Verge, TechCrunch, The Information, the Economic Times, Mint, the vendors\' newsrooms and what is trending on LinkedIn and X. The test: would a manager forward this to their team today?' },
+  { key: 'ml-research', label: 'Machine learning breakthroughs', formats: ['news-explained', 'number', 'myth-fact'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s machine learning news a non-technical manager would find surprising: a new model and what it can now do, a study or a striking number, a record broken, a cost that fell, a claim that turned out wrong. Look at Reuters, MIT Technology Review, Nature news, The Verge, TechCrunch, Hacker News and the labs\' own blogs (OpenAI, Anthropic, Google DeepMind, Meta AI, Mistral). Explain what changed for a business, never the maths.' },
+  { key: 'industries', label: 'AI across industries', formats: ['news-explained', 'use-case', 'number'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s news of AI changing one industry: banking, insurance, retail, health care, manufacturing, logistics, telecom, energy, education, media, government, law. A named company or regulator doing something new with AI, a deal, a result it reported, a rule for that industry. Spread across India, the Gulf, Europe and the US. Look at Reuters, Bloomberg, the Economic Times, Mint, the FT, Gulf News and industry press. Choose a story a manager in that industry would talk about at lunch.' },
+  { key: 'ethics', label: 'AI ethics and trust', formats: ['news-explained', 'contrarian', 'news-take'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s news about AI and trust: bias found in a system, a deepfake or scam, a privacy complaint, a copyright case, an AI mistake with real consequences, a company pulling back a feature, a debate about jobs, a public statement by a lab or researcher. Report what happened fairly, give both sides, and say what a business should check in its own use of AI. Never take a side in party politics and never name a private person.' },
+  { key: 'governance', label: 'AI rules and governance', formats: ['news-explained', 'news-take', 'number'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s news about the rules for AI: the EU AI Act and its deadlines, India\'s rules and advisories (MeitY), the US states and federal agencies, the UK, the Gulf (UAE, Saudi Arabia), standards such as ISO 42001, a regulator\'s fine or warning, a company\'s new AI policy. Say plainly who must do what and by when, and what a business should do this quarter. Look at Reuters, the regulators\' own pages, the Economic Times, Mint, IAPP and law firms\' alerts.' },
   { key: 'microsoft', label: 'Microsoft and Azure', formats: ['walkthrough', 'workflow', 'news-take', 'myth-fact', 'number', 'use-case'], maxAgeDays: 10,
     brief: 'Microsoft AI at work, the core of the business: Microsoft 365 Copilot, Copilot Studio, Azure AI Foundry, Azure OpenAI, Agent Framework, Fabric, GitHub Copilot, Power Platform AI, and Microsoft AI certifications (AI-102, AI-900 and new ones). Look at the Microsoft 365 and Azure blogs, Microsoft Learn and Tech Community, GitHub changelogs, Ignite and Build sessions, and real customer stories. Favour what a team can use or decide this week, and what a person who does not write code can try.' },
   { key: 'use-case', label: 'Real use case', formats: ['use-case', 'number'], maxAgeDays: 45,
@@ -59,29 +73,34 @@ export const PILLARS: Pillar[] = [
 ]
 export const pillarOf = (key?: string) => PILLARS.find(p => p.key === key)
 
+/** The news stream of each day's second post, Sunday to Saturday: each of the five comes up every week. */
+export const NEWS_DAYS: string[][] = [
+  ['ethics', 'industries'],      // Sunday
+  ['agents', 'governance'],      // Monday
+  ['ml-research', 'industries'], // Tuesday
+  ['industries', 'agents'],      // Wednesday
+  ['governance', 'ethics'],      // Thursday
+  ['agents', 'ml-research'],     // Friday
+  ['industries', 'governance'],  // Saturday
+]
+
 /**
- * The stream of each slot of a day. It changes with the day of the week, so the day does not look the same
- * every day: the first post is always the top story, the poll is always the debate, and the other posts take
- * turns between Microsoft, a real use case and something to try. `today` is the date in the autopilot's own
- * time zone (YYYY-MM-DD).
+ * The stream of each slot of a day. The first post is always the top story; the next posts are the day's news
+ * streams (agents, machine learning, industries, ethics, rules), which change with the day of the week; a poll is
+ * always the debate. `today` is the date in the autopilot's own time zone (YYYY-MM-DD).
+ *
+ * Before 12 December 2026 the later posts took turns between Microsoft, a real use case and something to try.
+ * The owner asked for news on those five subjects every day instead; the other pillars stay for the research
+ * of a day that cannot be filled from the news.
  */
 export function pillarsFor(today: string, slots: { kind: string }[]): string[] {
   const day = new Date(`${today}T12:00:00Z`).getUTCDay() // 0 Sunday ... 6 Saturday
-  const turns: Record<number, string[]> = {
-    0: ['microsoft', 'use-case'],
-    1: ['microsoft', 'hands-on'],
-    2: ['use-case', 'microsoft'],
-    3: ['microsoft', 'hands-on'],
-    4: ['use-case', 'microsoft'],
-    5: ['microsoft', 'hands-on'],
-    6: ['use-case', 'hands-on'],
-  }
-  const rest = [...turns[day], ...['microsoft', 'use-case', 'hands-on'].filter(p => !turns[day].includes(p))]
+  const order = [...NEWS_DAYS[day], ...['agents', 'ml-research', 'industries', 'ethics', 'governance'].filter(p => !NEWS_DAYS[day].includes(p))]
   let posts = 0
   return slots.map(s => {
     if (s.kind === 'poll') return 'debate'
     posts++
-    return posts === 1 ? 'top-story' : rest[(posts - 2) % rest.length]
+    return posts === 1 ? 'top-story' : order[(posts - 2) % order.length]
   })
 }
 

@@ -10,6 +10,12 @@ const API_VERSION = '202609'
 export const MEMBER_SCOPES = 'openid profile w_member_social'
 export const PAGE_APP_SCOPES = 'openid profile w_member_social rw_events r_events w_organization_social rw_organization_admin'
 export const ORG_SCOPES = 'w_organization_social rw_organization_admin'
+/**
+ * The permission that lets the page app read the page's posts and comments (Community Management API). Asked for only by
+ * "Connect page with comments", because asking for a permission the app was not granted makes LinkedIn refuse the whole
+ * login, and the plain "Connect + company page" must keep working.
+ */
+export const PAGE_READ_SCOPE = process.env.LINKEDIN_PAGE_READ_SCOPE || 'r_organization_social'
 
 export interface LinkedInShare { urn: string; as: 'member' | 'organization'; at: string; by: string }
 
@@ -24,6 +30,8 @@ export interface LinkedInState {
   /** Token from the company-page app (Community Management API); separate from the member token. */
   orgAccessToken?: string
   orgExpiresAt?: string
+  /** What the page token may do, as LinkedIn granted it; reading the page's comments needs a read permission. */
+  orgScope?: string
   connectedAt?: string
   /** Token from the advertising app (Lead Sync + Conversions APIs); separate from the posting apps. */
   adsAccessToken?: string
@@ -90,14 +98,15 @@ export function oauthOrigin(req: { headers: { get(name: string): string | null }
 
 export const redirectUri = (origin: string) => `${origin}/api/linkedin/callback`
 
-export function authorizeUrl(origin: string, state: string, withOrg: boolean) {
+export function authorizeUrl(origin: string, state: string, withOrg: boolean, readComments = false) {
+  const base = withOrg ? (pageAppConfigured() ? (process.env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES) : `${MEMBER_SCOPES} ${ORG_SCOPES}`) : MEMBER_SCOPES
   const q = new URLSearchParams({
     response_type: 'code',
     client_id: creds(withOrg).id,
     redirect_uri: redirectUri(origin),
     state,
     // The page app only asks for scopes it has been granted; asking for an unapproved scope fails the whole login.
-    scope: withOrg ? (pageAppConfigured() ? (process.env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES) : `${MEMBER_SCOPES} ${ORG_SCOPES}`) : MEMBER_SCOPES,
+    scope: withOrg && readComments && !base.split(' ').includes(PAGE_READ_SCOPE) ? `${base} ${PAGE_READ_SCOPE}` : base,
   })
   return `https://www.linkedin.com/oauth/v2/authorization?${q}`
 }
@@ -392,4 +401,51 @@ export async function publishVideo(opts: { token: string; author: string; commen
     await new Promise(r => setTimeout(r, 5000))
   }
   return createPost(opts.token, opts.author, opts.commentary, { media: { id: v.video, title: opts.title } })
+}
+
+/**
+ * Replies under a comment, as `actor` (the member or the company page). `parent` is the comment answered and `object` the
+ * post it is on, both built by `commentRef()` in linkedin-comments.ts from checked numbers, never taken as written.
+ * LinkedIn's documentation shows the parent written with the post's activity; a parent written with the post itself is
+ * tried once when LinkedIn refuses the first form.
+ */
+export async function replyToComment(opts: { token: string; actor: string; parents: string[]; object: string; text: string }): Promise<string> {
+  let last = ''
+  for (const parent of opts.parents) {
+    const res = await fetch(`https://api.linkedin.com/rest/socialActions/${encodeURIComponent(parent)}/comments`, {
+      method: 'POST',
+      headers: restHeaders(opts.token),
+      body: JSON.stringify({ actor: opts.actor, object: opts.object, parentComment: parent, message: { text: opts.text } }),
+    })
+    if (res.ok) {
+      const j = await res.json().catch(() => ({}))
+      return String(j.commentUrn || j.id || res.headers.get('x-restli-id') || '')
+    }
+    const body = await res.json().catch(() => ({}))
+    last = body.message || `LinkedIn rejected the reply (${res.status})`
+    // A refusal for a reason other than the shape of the parent will not change with the other form.
+    if (res.status === 401 || res.status === 403 || res.status === 429) break
+  }
+  throw new Error(last || 'LinkedIn rejected the reply.')
+}
+
+/** The page's latest posts (needs the page read permission). Returns their URNs, newest first. */
+export async function listOrgPosts(token: string, orgUrn: string, count = 10): Promise<string[]> {
+  const res = await fetch(`https://api.linkedin.com/rest/posts?author=${encodeURIComponent(orgUrn)}&q=author&count=${count}&sortBy=LAST_MODIFIED`, { headers: { ...restHeaders(token), 'X-RestLi-Method': 'FINDER' } })
+  const j = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(j.message || `LinkedIn would not list the page's posts (${res.status})`)
+  return ((j.elements || []) as any[]).map(e => String(e.id || '')).filter(Boolean)
+}
+
+export interface RawComment { commentUrn: string; actor: string; text: string; at: number; object: string; parentComment?: string }
+
+/** The comments on one post or under one comment (needs a read permission). */
+export async function listCommentsOn(token: string, urn: string): Promise<RawComment[]> {
+  const res = await fetch(`https://api.linkedin.com/rest/socialActions/${encodeURIComponent(urn)}/comments?count=50`, { headers: restHeaders(token) })
+  const j = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(j.message || `LinkedIn would not list the comments (${res.status})`)
+  return ((j.elements || []) as any[]).map(e => ({
+    commentUrn: String(e.commentUrn || e.$URN || ''), actor: String(e.actor || ''), text: String(e.message?.text || ''),
+    at: Number(e.created?.time || 0), object: String(e.object || ''), parentComment: e.parentComment ? String(e.parentComment) : undefined,
+  }))
 }

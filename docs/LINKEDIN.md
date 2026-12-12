@@ -83,7 +83,10 @@ The shape of the short post that carries a blog link is still `HOOK_BULLETS_RULE
 - **The day's streams** come from `pillarsFor()` in `src/lib/autopilot/variety.ts` and change with the day
   of the week. The first post of every day is **the top story**: the AI news people are talking about
   today (a launch, a deal, a new rule, a study), explained plainly. The poll is the day's debate. The
-  other posts take turns between Microsoft, a real use case and something to try today. (The saved
+  other posts follow the day's two news subjects (`NEWS_DAYS`): AI agents, machine learning research, AI in
+  industries, AI ethics, AI governance. Each of the five comes up every week, and a story older than five days
+  is not used. The owner's words (12 December 2026): "viral news ... AI and agents and machine learning and
+  different industries and ethics and AI governance". (The saved
   setting `slotPillars` is no longer read: saved settings win over new defaults, so a release could not
   change it.) The owner's words: "The hot news, the cake of the market needs to be found."
 - **Old news is dropped in code** (`freshEnough()`): the research must give the day a story happened; a
@@ -190,3 +193,24 @@ What holds it now, and must stay:
   ALL OK before any pull request that touches the autopilot, the writing rules or `safe-text.ts`.
 
 When the Autopilot page says "drafting failed", read the words after it, then run the live check above.
+
+## 6. The autopilot is back, and comments are answered from the admin centre (12 December 2026)
+
+The owner's words: "I want to write viral post on the viral news ... I want both of the posts to be controlled
+from ... the admin panel ... see the new post comments ... reply on that", then "complete everything".
+
+- **The autopilot runs again** from the heartbeat (`src/lib/heartbeat.ts`), with the five news subjects above.
+  The video series and the film campaign stay off. Its switch, times and targets are on the Autopilot page; a
+  saved setting there wins over the defaults in code.
+- **How a post opens** is in `POST_CRAFT` (`src/lib/writing-rules.ts`): a first line under 14 words with what is
+  at stake, a point of view, and a closing question that is specific (never "Thoughts?").
+- **Comments** are on the admin page "LinkedIn comments" (`src/app/admin/linkedin-comments/page.tsx`). Two ways in:
+  - *The profile.* LinkedIn does not let an app read the comments on a personal profile ("granted to select
+    developers only"). It does email the owner about each one, with the comment's id. An Outlook.com rule
+    **redirects** those emails to admin@gennoor.com, and the heartbeat reads them (`sweepMail` in
+    `src/lib/linkedin-comments.ts`). The gates are in `docs/SECURITY.md`, "Comments on our LinkedIn posts".
+  - *The page.* With the Community Management API approved, "Connect page with comments" asks LinkedIn for
+    `r_organization_social` (env `LINKEDIN_PAGE_READ_SCOPE` to change it), and the page's own posts are read
+    once an hour (`sweepPage`).
+- Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
+  (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.

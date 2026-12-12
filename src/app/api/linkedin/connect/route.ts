@@ -7,7 +7,7 @@ import { siteUrl } from '@/lib/tech-call-mail'
 
 export const dynamic = 'force-dynamic'
 
-/** Starts the LinkedIn OAuth flow. `?org=1` also asks for the company-page scopes. */
+/** Starts the LinkedIn OAuth flow. `?org=1` also asks for the company-page scopes, and `&comments=1` for reading the page's comments. */
 export async function GET(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)
   if (!authorized) return unauthorizedResponse()
@@ -23,7 +23,9 @@ export async function GET(req: NextRequest) {
   }
   const withOrg = req.nextUrl.searchParams.get('org') === '1'
   const state = `${randomBytes(16).toString('hex')}${withOrg ? '.org' : ''}`
-  const res = NextResponse.redirect(authorizeUrl(oauthOrigin(req, siteUrl()), state, withOrg))
+  // `?org=1&comments=1` also asks for the permission to read the page's comments (Community Management API).
+  const readComments = withOrg && req.nextUrl.searchParams.get('comments') === '1'
+  const res = NextResponse.redirect(authorizeUrl(oauthOrigin(req, siteUrl()), state, withOrg, readComments))
   res.cookies.set('li_state', state, { httpOnly: true, secure: true, sameSite: 'lax', path: '/api/linkedin', maxAge: 600 })
   return res
 }

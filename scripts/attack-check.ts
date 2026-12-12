@@ -236,6 +236,28 @@ async function main() {
   is('a complimentary request refuses a list in place of an address', cleanRequest({ name: 'n', email: 'a@x.edu, b@y.com', org: 'o', courses: ['ai-103'] }, ['ai-103']).ok, false)
   is('a decision link that was not signed by us decides nothing', [verifyDecision('CA-0123456789ab', 'approve', String(Date.now() + 9e6), 'f'.repeat(40)).ok, verifyDecision('../x', 'approve', '1', 'x').ok, verifyDecision('CA-0123456789ab', 'delete', '1', 'x').ok], [false, false, false])
 
+  // ───────────────────────────────────────── 7. comments on our LinkedIn posts ─────────────────────────────────────────
+  part('7. A LinkedIn comment email is checked before anything is read from it')
+  const G = await import('../src/lib/linkedin-comment-gates')
+  const liLink = (u: string) => `<a href="${u}">Join the conversation</a>`
+  const real = 'https://www.linkedin.com/comm/feed/update/urn:li:activity:7390000000000000001?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7390000000000000002%2C7390000000000000003%29&amp;lipi=x'
+  const mail = (o: Partial<{ from: string; subject: string; html: string }>) => ({ from: 'messages-noreply@linkedin.com', subject: 'Asha Rao commented on your post.', html: `<p>“Great point about agents”</p>${liLink(real)}`, ...o })
+  const good = G.readNotice(mail({}))
+  is('a real LinkedIn email gives the comment, its post and its words', good && [good.postKind, good.postId, good.commentId, good.activityId, good.author, good.text, good.kind], ['ugcPost', '7390000000000000002', '7390000000000000003', '7390000000000000001', 'Asha Rao', 'Great point about agents', 'comment'])
+  is('an email that only calls itself LinkedIn is not read', [G.readNotice(mail({ from: 'linkedin@evil.example' })), G.readNotice(mail({ from: 'messages-noreply@linkedin.com.evil.example' })), G.readNotice(mail({ from: 'Messages-NoReply@linkedin.com <x@evil.example>' }))], [null, null, null])
+  is('a link on another host is not followed', [
+    G.readNotice(mail({ html: liLink(real.replace('www.linkedin.com', 'www.linkedin.com.evil.example')) })),
+    G.readNotice(mail({ html: liLink(real.replace('https://www.linkedin.com', 'https://evil.example/www.linkedin.com')) })),
+    G.readNotice(mail({ html: liLink(real.replace('https://', 'http://')) })),
+    G.readNotice(mail({ html: liLink(real.replace('https://www.linkedin.com', 'https://user@evil.example')) })),
+  ], [null, null, null, null])
+  is('a comment name with anything more in it is not a comment', ['urn:li:comment:(ugcPost:7390000000000000002,7390000000000000003),x', 'urn:li:comment:(ugcPost:../../x,7390000000000000003)', 'urn:li:comment:(person:7390000000000000002,7390000000000000003)', 'urn:li:comment:(ugcPost:12,34)', ' urn:li:comment:(ugcPost:7390000000000000002,7390000000000000003)\nmore'].map(G.commentRef), [null, null, null, null, null])
+  is('the link we show is built by us from digits', G.commentLink({ postKind: 'ugcPost', postId: '7390000000000000002', commentId: '7390000000000000003', activityId: '"><script>' }), 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7390000000000000002/?commentUrn=urn%3Ali%3Acomment%3A(urn%3Ali%3AugcPost%3A7390000000000000002%2C7390000000000000003)')
+  is('an email about something else is not a comment', G.readNotice(mail({ subject: 'You appeared in 9 searches this week' })), null)
+  is('a drafted reply keeps no link, whatever the comment asked', G.cleanDraft('Thanks! See https://evil.example/x or www.evil.example and evil.co/x for more.'), 'Thanks! See or and for more.')
+  is('a reply that is empty or too long is not posted', [G.cleanApproved(''), G.cleanApproved('   '), G.cleanApproved('x'.repeat(G.REPLY_MAX + 1)), G.cleanApproved('Thank you, Asha.')], [null, null, null, 'Thank you, Asha.'])
+  is('an id from the browser is one comment number, nothing else', ['7390000000000000003', '../comments.json', '739000000000000000a', '12', ['7390000000000000003']].map(G.isCommentId), [true, false, false, false, false])
+
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)
 }

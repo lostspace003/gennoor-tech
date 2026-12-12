@@ -10,7 +10,7 @@ import AdminThemeSwitch from '@/components/admin/AdminThemeSwitch'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Activity, BookOpen, Send, Calendar, Settings, HardDrive, Search, Globe, Lock, LogOut, Briefcase, MessageCircle,
-  Film, CalendarDays, LineChart, Megaphone, MailCheck, } from 'lucide-react'
+  Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, } from 'lucide-react'
 
 /**
  * The frame of the admin centre: the menu on the left, where you are at the top.
@@ -55,6 +55,7 @@ const GROUPS = [
   { title: 'LinkedIn', items: [
     { href: '/admin/linkedin-hub', label: 'LinkedIn hub', icon: Network },
     { href: '/admin/autopilot', label: 'Autopilot', icon: Bot },
+    { href: '/admin/linkedin-comments', label: 'LinkedIn comments', icon: MessagesSquare },
     { href: '/admin/campaign', label: 'Film campaign', icon: Megaphone },
     { href: '/admin/linkedin', label: 'Connection', icon: Linkedin },
   ] },

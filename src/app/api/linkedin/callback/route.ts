@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
     if (forPage) {
       // Page app: keep the member connection as is, add the page token and page.
       const org = await fetchAdminOrg(token.access_token)
-      await saveLinkedInState({ ...prev, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgUrn: org?.urn || prev.orgUrn, orgName: org?.name || prev.orgName })
+      await saveLinkedInState({ ...prev, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgScope: token.scope || '', orgUrn: org?.urn || prev.orgUrn, orgName: org?.name || prev.orgName })
     } else {
       const member = await fetchMember(token.access_token)
       const org = (token.scope || '').includes('w_organization_social') ? await fetchAdminOrg(token.access_token) : null
@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
         scope: token.scope,
         memberUrn: member.urn,
         memberName: member.name,
-        ...(org ? { orgUrn: org.urn, orgName: org.name, orgAccessToken: token.access_token, orgExpiresAt: expiresAt } : {}),
+        ...(org ? { orgUrn: org.urn, orgName: org.name, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgScope: token.scope || '' } : {}),
         connectedAt: new Date().toISOString(),
       })
     }

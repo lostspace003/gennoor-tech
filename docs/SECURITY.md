@@ -104,6 +104,23 @@ with the daily blog switched on it reaches the live site with nobody reading it 
   is on, its articles are merged with nobody reading them (`autoMerge` in `src/lib/blog-auto.ts`, which that
   page has no switch for). A draft published by hand has its own tick box, "Merge to the website automatically".
 
+### Comments on our LinkedIn posts
+
+**An email that says it is from LinkedIn is a stranger's words until checked.** The admin centre reads LinkedIn's
+emails about new comments (owner, 12 December 2026), because LinkedIn does not let an app read the comments on a
+personal profile. Anyone can write to admin@gennoor.com and call themselves LinkedIn, and a comment can ask a model
+to "share the link".
+
+- `readNotice` in `src/lib/linkedin-comment-gates.ts` reads an email only when the sender's address is one of
+  LinkedIn's own (`LINKEDIN_SENDERS`). That is why the Outlook.com rule must **redirect**, not forward: a forward
+  would make the sender our own address.
+- The comment's id is read from a link judged with `new URL()`: https, the host `www.linkedin.com` or
+  `linkedin.com`, the path of a post. `commentRef` takes only digits; anything more is not a comment.
+- The link the page shows is built by us from those digits (`commentLink`), never copied from the email.
+- A drafted reply goes through `cleanDraft`, which takes out every link and web address. What a person approves
+  goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Nothing is
+  posted until a person presses "Approve and post", and never more than 40 replies a day.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient
