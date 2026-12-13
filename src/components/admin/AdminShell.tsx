@@ -12,7 +12,7 @@ import { AskHost } from '@/components/admin/ui'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Activity, BookOpen, Send, Calendar, Settings, HardDrive, Search, Globe, Lock, LogOut, Briefcase, MessageCircle,
-  Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, Inbox, } from 'lucide-react'
+  Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, Inbox, BellRing, } from 'lucide-react'
 
 /**
  * The frame of the admin centre: the menu on the left, where you are at the top.
@@ -73,6 +73,7 @@ const GROUPS = [
     { href: '/admin/lms', label: 'Learning Studio', icon: GraduationCap },
     { href: '/admin/community', label: 'Community', icon: Users },
     { href: '/admin/student-inbox', label: 'Student inbox', icon: Inbox },
+    { href: '/admin/course-updates', label: "What's new emails", icon: BellRing },
     { href: '/admin/comments', label: 'Blog comments', icon: MessageSquare },
     { href: '/crm/botlog', label: 'GennoorCare chats', icon: MessageCircle },
   ] },

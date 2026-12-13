@@ -71,7 +71,7 @@ ok('with two posts a day, any other AI news that deserves attention has two days
 ok('with three posts a day, every day has the open stream', week.every((p) => p.includes('ai-news')), week.map((p) => p[3]).join(', '))
 ok('a day with five slots takes a subject not yet used that day', (() => { const p = pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]); return p[2] === 'agents' && p[3] === 'ai-news' && p[4] === 'ml-research' })())
 ok('a day with five slots still gets a stream for each', pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]).every(Boolean))
-ok('the news streams are the top story, the five subjects, the open stream and the weekly plan\'s market', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news,market', PILLARS.filter((p) => p.news).map((p) => p.key).join())
+ok('the news streams are the top story, the five subjects, the open stream, the weekly plan\'s market and the course watch', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news,market,course-watch', PILLARS.filter((p) => p.news).map((p) => p.key).join())
 ok('a news subject drops a story older than five days', freshEnough({ date: '2026-11-09' }, pillarOf('governance'), '2026-11-13') && !freshEnough({ date: '2026-11-07' }, pillarOf('governance'), '2026-11-13'))
 ok('the open stream drops old news too, and a story with no date', !freshEnough({ date: '2026-11-07' }, pillarOf('ai-news'), '2026-11-13') && !freshEnough({}, pillarOf('ai-news'), '2026-11-13'))
 

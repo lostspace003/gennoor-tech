@@ -79,7 +79,7 @@ export async function confirmSignUp(email: string, source: string): Promise<'add
 }
 
 /** How many more emails the site as a whole can still send this hour. */
-async function siteRoom(): Promise<number> {
+export async function siteRoom(): Promise<number> {
   const since = Date.now() - 3_600_000
   const lastHour = (await getEmailLogs(1)).filter((r) => r.status === 'sent' && new Date(r.createdAt).getTime() >= since).length
   return Math.max(0, SITE_HOURLY_CEILING - lastHour)

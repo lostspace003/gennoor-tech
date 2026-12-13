@@ -127,6 +127,8 @@ export const DEFAULT_CONFIG: Config = {
 export interface TopicIdea {
   title: string; angle: string; hook?: string; vendor?: string; heat?: number; why?: string; format?: string; pillar?: string; company?: string
   date?: string
+  /** For a course-watch finding: the exact title of our course it concerns. */
+  course?: string
   facts?: string[]
   terms?: { term: string; plain: string }[]
   /** What nobody has said yet, for an article to state plainly ("Microsoft has not said when ..."). */

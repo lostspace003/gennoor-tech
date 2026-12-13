@@ -21,6 +21,8 @@ import { cleanRecord, recordProblems, RECORD_LIMITS } from '../src/lib/autopilot
 import { count, isPostUrn, pageStats, parseUdemyStats } from '../src/lib/autopilot/reach'
 import { udemyUrl } from '../src/lib/autopilot/discover'
 import { createHash } from 'crypto'
+import { nextBatch, noteProblems, recipients, updateEmail } from '../src/lib/course-updates'
+import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/student-inbox-email'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 
 let bad = 0
@@ -322,6 +324,44 @@ async function main() {
   is('both doors of the inbox address start with verifyAdmin; keys and actions are from our lists', [(inboxSrc.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /KEY\.test\(key\) \|\| !ACTIONS\.includes/.test(inboxSrc)], [2, true])
   const liveSrc = readFileSync(join(process.cwd(), 'src/lib/student-inbox-live.ts'), 'utf8')
   is('the hourly check never posts: only an approved "post" writes to Udemy or the Studio', [(liveSrc.match(/postUdemyReply\(|addPost\(/g) || []).length, /if \(action === 'post'\)[\s\S]*postUdemyReply\([\s\S]*addPost\(/.test(liveSrc), /export async function inboxTick[\s\S]*?\n\}/.exec(liveSrc)?.[0].match(/postUdemyReply|addPost/) ?? null], [2, true, null])
+
+  // ─── Approving a reply from the email (owner: "send an email and I can approve, and then it goes directly on Udemy")
+  part('10b. Student inbox email: the Approve button (api/inbox-approve)')
+  const savedSecret = process.env.AUTOPILOT_ACTION_SECRET
+  process.env.AUTOPILOT_ACTION_SECRET = 'made-up-secret-for-the-check'
+  const T0 = Date.parse('2026-12-13T08:00:00Z')
+  const apLink = new URL(approveUrl('udemy-question:991', 'The reply as emailed.', T0, 'https://www.gennoor.com')!)
+  const P = Object.fromEntries(apLink.searchParams) as { k: string; h: string; e: string; t: string }
+  is('the link is signed for one item and the exact words of its reply, and works for 72 hours', [apLink.pathname, verifyApproval(P, T0 + 3_600_000).ok, verifyApproval(P, T0 + 73 * 3_600_000).ok, P.h === replyHash('The reply as emailed.')], ['/api/inbox-approve', true, false, true])
+  is('changing the item, the words or the expiry breaks the signature', [verifyApproval({ ...P, k: 'udemy-question:992' }, T0).ok, verifyApproval({ ...P, h: replyHash('Other words.') }, T0).ok, verifyApproval({ ...P, e: String(Number(P.e) + 86_400_000) }, T0).ok, verifyApproval({ ...P, t: P.t.replace(/^./, c => (c === 'a' ? 'b' : 'a')) }, T0).ok], [false, false, false, false])
+  delete process.env.AUTOPILOT_ACTION_SECRET; const ns = [process.env.NEXTAUTH_SECRET, process.env.AUTH_SECRET]; delete process.env.NEXTAUTH_SECRET; delete process.env.AUTH_SECRET
+  is('with no secret set there is no button, and no link is accepted', [approveUrl('udemy-question:991', 'x', T0), verifyApproval(P, T0).ok], [null, false])
+  process.env.AUTOPILOT_ACTION_SECRET = 'made-up-secret-for-the-check'
+  const q1 = { key: 'udemy-question:991', source: 'udemy-question' as const, course: 'AI-102 <b>tests</b>', courseRef: '77', ref: '991', who: 'Asha K.', title: 'Why <script>alert(1)</script>', body: '<img src=x onerror=alert(1)>', at: '2026-12-12T10:00:00Z', status: 'drafted' as const, draft: 'Use "C" & see <a href=//evil>x</a>' }
+  const m1 = inboxEmail(q1, T0, 'https://www.gennoor.com')
+  const rv = inboxEmail({ ...q1, key: 'udemy-review:5', source: 'udemy-review', rating: 4 }, T0, 'https://www.gennoor.com')
+  is('what a student wrote and the draft are escaped in the email; a question has the button, a review only the words to paste', [/<script|<img|<a href=\/\/evil/i.test(m1.html), m1.html.includes('/api/inbox-approve?'), rv.html.includes('/api/inbox-approve?'), /paste/i.test(rv.html), /[\r\n]/.test(m1.subject)], [false, true, false, true, false])
+  const ia = readFileSync(join(process.cwd(), 'src/app/api/inbox-approve/route.ts'), 'utf8')
+  const getPart = ia.slice(ia.indexOf('export async function GET'), ia.indexOf('export async function POST'))
+  is('opening the link only shows the reply; only pressing the button (a POST) posts, and both doors check the signature first', [/approveFromEmail|actOnItem/.test(getPart), /const v = verifyApproval\(q\)\s*\n\s*if \(!v\.ok\)/.test(getPart), /export async function POST[\s\S]*const v = verifyApproval\(q\)\s*\n\s*if \(!v\.ok\)[\s\S]*approveFromEmail/.test(ia)], [false, true, true])
+  const live2 = readFileSync(join(process.cwd(), 'src/lib/student-inbox-live.ts'), 'utf8')
+  const afe = /export async function approveFromEmail[\s\S]*?\n\}/.exec(live2)?.[0] || ''
+  is('the button posts only the words that were emailed, never twice, and never a review', [/replyHash\(it\.draft\) !== hash/.test(afe), /status === 'posted'/.test(afe), /endsWith\('review'\)/.test(afe)], [true, true, true])
+  if (savedSecret === undefined) delete process.env.AUTOPILOT_ACTION_SECRET; else process.env.AUTOPILOT_ACTION_SECRET = savedSecret
+  if (ns[0] !== undefined) process.env.NEXTAUTH_SECRET = ns[0]; if (ns[1] !== undefined) process.env.AUTH_SECRET = ns[1]
+
+  // ─── "What's new in this course": an email to many students
+  part('11. What\'s new emails: who gets one, what it may say (api/admin/course-updates)')
+  is('a note never says "free", names no amount, links only to our own site, has no emoji', [noteProblems('New lab added. It is free.').length, noteProblems('Now ₹499 only').length, noteProblems('See https://evil.example/x').length, noteProblems('See https://www.gennoor.com/studio/ai-103').length, noteProblems('New lab 🎉').length, noteProblems('').length], [1, 1, 1, 0, 1, 1])
+  is('it goes only to real addresses enrolled in the course, once each, never to anyone who unsubscribed', recipients(['A@x.com', 'a@x.com ', 'b@y.com', 'not-an-address', 'c@z.com'], ['B@Y.COM']), ['a@x.com', 'c@z.com'])
+  const upd = { id: 'u1', slug: 'ai-103', course: 'AI-103 <script>', changes: '', note: 'New lab.\n<img src=x onerror=alert(1)>', status: 'sending' as const, createdAt: '', queue: ['a@x.com', 'b@x.com', 'c@x.com', 'd@x.com'], sent: ['a@x.com'], failed: ['b@x.com'] }
+  is('a few at a time, within the hour\'s room, never twice', [nextBatch(upd, 10, 6), nextBatch(upd, 1, 6), nextBatch(upd, 0, 6)], [['c@x.com', 'd@x.com'], ['c@x.com'], []])
+  const ue = updateEmail(upd, 'https://www.gennoor.com/api/unsubscribe?email=a%40x.com&token=t')
+  is('the email escapes the note and the course name, and carries the unsubscribe link', [/<script|<img src=x|onerror=alert/i.test(ue.html.replace(/&lt;img src=x onerror=alert\(1\)&gt;/g, '')), ue.html.includes('/api/unsubscribe?email=a%40x.com'), /[\r\n]/.test(ue.subject)], [false, true, false])
+  const cuRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/course-updates/route.ts'), 'utf8')
+  const cuLive = readFileSync(join(process.cwd(), 'src/lib/course-updates-live.ts'), 'utf8')
+  is('both doors start with verifyAdmin; a course and a note are named by our own shapes', [(cuRoute.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /SLUG\.test\(slug\)/.test(cuRoute), /ID\.test\(id\)/.test(cuRoute)], [2, true, true])
+  is('only an approved note is sent: the queue is filled by approveUpdate alone, and the heartbeat sends only a note that is sending', [(cuLive.match(/u\.queue = /g) || []).length, /export async function approveUpdate[\s\S]*?u\.queue = recipients/.test(cuLive), /find\(x => x\.status === 'sending'\)/.test(cuLive), /outs\.has\(email\)/.test(cuLive)], [1, true, true, true])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

@@ -73,9 +73,9 @@ Rules:
 ${ctx.avoidVendors?.length && !pillar?.news ? `- These companies have had enough coverage this week; avoid them unless the story is unmissable: ${ctx.avoidVendors.join(', ')}.\n` : ''}${ctx.recentFormats?.length ? `- Recently used formats (favour the others): ${ctx.recentFormats.join(', ')}.\n` : ''}- Do not repeat or re-angle these recent topics, even in different words: ${recent.slice(-60).join(' | ') || 'none'}.
 - Only include sources you actually found.
 - Do not put the format name in the title (no "Myth vs fact:" prefixes).
-Formats (use the key):
+${ctx.courses?.length ? `The courses (use the exact title in "course"; an idea that concerns none of them is left out):\n${ctx.courses.map(c => `- ${c}`).join('\n')}\n` : ''}Formats (use the key):
 ${formats.map(f => `- ${f.key}: ${f.guide}`).join('\n')}
-Reply with JSON only: {"ideas":[{"title": string (<=110 chars, plain words), "date": "YYYY-MM-DD", "format": string (one key above), "angle": string (what happened and why it matters to a business, 1-2 plain sentences), "hook": string (a draft opening line, plain words), "company": string (the organisation the story is about: for a use case the company that did it, e.g. "Wayfair", not the AI vendor it used; for a launch the vendor; "none" for a general debate), "vendor": string (the main AI vendor or product involved, or "none"), "heat": number 1-10 (how many people are talking about it and would share it), "why": string, "facts": [string], "terms": [{"term": string, "plain": string}], "sources":[{"title": string, "url": string}]}]}`
+Reply with JSON only: {"ideas":[{"title": string (<=110 chars, plain words), "date": "YYYY-MM-DD", "format": string (one key above), "angle": string (what happened and why it matters to a business, 1-2 plain sentences), "hook": string (a draft opening line, plain words), "company": string (the organisation the story is about: for a use case the company that did it, e.g. "Wayfair", not the AI vendor it used; for a launch the vendor; "none" for a general debate), "vendor": string (the main AI vendor or product involved, or "none"), "heat": number 1-10 (how many people are talking about it and would share it), "why": string, "facts": [string],${ctx.courses?.length ? ' "course": string (the exact title of the course above it concerns),' : ''} "terms": [{"term": string, "plain": string}], "sources":[{"title": string, "url": string}]}]}`
   // Several ideas with sources need far more room than a short answer; a cut-off JSON reply would read as "no topics".
   const res = await retry(() => webGroundedCompletion(instructions, `Today is ${date}. Find the topics.`, 9000), sleep)
   const parsed = parseJson<{ ideas?: TopicIdea[] }>(res.text)
@@ -96,7 +96,10 @@ Reply with JSON only: {"ideas":[{"title": string (<=110 chars, plain words), "da
     }
     const facts = Array.isArray(i.facts) ? i.facts.map(f => String(f).replace(/\s+/g, ' ').trim()).filter(f => f.length > 12).slice(0, 10) : []
     const terms = Array.isArray(i.terms) ? i.terms.filter(t => t && t.term && t.plain).map(t => ({ term: String(t.term).slice(0, 60), plain: String(t.plain).slice(0, 160) })).slice(0, 5) : []
-    ideas.push({ ...i, facts, terms, sources: kept.length ? kept : [...known.values()].slice(0, 2) })
+    // A course-watch finding must name one of our courses exactly, and carry a source the search really found.
+    const course = ctx.courses?.length ? ctx.courses.find(c => c === String(i.course || '').trim()) : undefined
+    if (ctx.courses?.length && (!course || !kept.length)) continue
+    ideas.push({ ...i, course, facts, terms, sources: kept.length ? kept : [...known.values()].slice(0, 2) })
   }
   // An idea that happened too long ago for its stream is not news: it is dropped here, whatever the model called it.
   const stale = ideas.filter(i => !freshEnough(i, pillar, date, maxAge))

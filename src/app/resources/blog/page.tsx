@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
 import { BlogIllustration } from '@/components/illustrations/Illustrations'
-import { blogPostsMeta, blogCategories } from '@/data/blog-posts'
+import { blogPostsMeta } from '@/data/blog-posts'
 import BlogListClient from './BlogListClient'
 
 export const metadata: Metadata = pageMeta({
@@ -34,7 +34,7 @@ export default function BlogPage() {
       </header>
 
       {/* Interactive content — client component for filters/sort */}
-      <BlogListClient posts={sortedPosts} categories={blogCategories} />
+      <BlogListClient posts={sortedPosts} />
 
       {/* Hidden SEO content — full article list for crawlers */}
       <noscript>

@@ -78,6 +78,9 @@ export default function StudentInboxPage() {
   const [source, setSource] = useState<'all' | InboxSource>('all')
   const [course, setCourse] = useState('all')
   const [q, setQ] = useState('')
+  // From the email's "Edit it first": this one item, until "Show all" is pressed
+  const [only, setOnly] = useState('')
+  useEffect(() => { const k = new URLSearchParams(window.location.search).get('key'); if (k && k.length <= 140) { setOnly(k); setView('all') } }, [])
   const load = async () => {
     const r = await fetch('/api/admin/student-inbox').catch(() => null)
     if (!r || !r.ok) { setError('Could not read the inbox.'); return }
@@ -94,12 +97,12 @@ export default function StudentInboxPage() {
   const items = data?.items || []
   const courses = useMemo(() => [...new Set(items.map(i => i.course))].sort(), [items])
   const waiting = (i: InboxItem) => i.status === 'new' || i.status === 'drafted' || i.status === 'failed'
-  const shown = items.filter(i => (view === 'all' || (view === 'waiting' ? waiting(i) : !waiting(i))) && (source === 'all' || i.source === source) && (course === 'all' || i.course === course) && (!q || `${i.title} ${i.body} ${i.who}`.toLowerCase().includes(q.toLowerCase())))
+  const shown = only ? items.filter(i => i.key === only) : items.filter(i => (view === 'all' || (view === 'waiting' ? waiting(i) : !waiting(i))) && (source === 'all' || i.source === source) && (course === 'all' || i.course === course) && (!q || `${i.title} ${i.body} ${i.who}`.toLowerCase().includes(q.toLowerCase())))
   const replace = (it: InboxItem) => setData(d => d && { ...d, items: d.items.map(x => (x.key === it.key ? it : x)) })
   const n = (f: (i: InboxItem) => boolean) => items.filter(f).length
   return (
     <AdminPage title="Student inbox" description="Questions and reviews from students on Udemy and the Learning Studio, each with a drafted reply. Nothing is posted until you approve it."
-      info="Checked every hour. A Udemy question's reply is posted to Udemy's Q&A, a Studio question's in the course discussion as the Gennoor team. Udemy has no way to answer a review from here, so its reply is copied for you to paste. Udemy's direct messages cannot be read by the site."
+      info="Checked every hour. A Udemy question's reply is posted to Udemy's Q&A, a Studio question's in the course discussion as the Gennoor team. Each new item is also emailed to you: a question with an Approve button, a review with the reply to paste. A review is not answered from here, so its reply is copied for you to paste. Udemy's direct messages cannot be read by the site."
       actions={<button type="button" className={btn} onClick={check} disabled={busy}><RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} />{busy ? 'Checking…' : 'Check now'}</button>}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Segmented ariaLabel="Show" value={view} onChange={setView} options={[{ key: 'waiting' as const, label: `Waiting (${n(waiting)})` }, { key: 'done' as const, label: 'Done' }, { key: 'all' as const, label: 'All' }]} />
@@ -107,6 +110,7 @@ export default function StudentInboxPage() {
         <select aria-label="Course" value={course} onChange={e => setCourse(e.target.value)} className={`${field} !w-auto max-w-[16rem] pr-9`}><option value="all">Every course</option>{courses.map(c => <option key={c} value={c}>{c}</option>)}</select>
         <input type="search" aria-label="Search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" className={`${field} !w-auto min-w-[10rem]`} />
       </div>
+      {only && <Notice tone="info" className="mb-3" onClose={() => setOnly('')}>Showing the one item from your email. Close this to see the whole inbox.</Notice>}
       {error && <Notice tone="error" className="mb-3">{error}</Notice>}
       {data?.udemy && !data.udemy.ok && <Notice tone="warning" className="mb-3">Udemy was not read at the last check: {data.udemy.note}</Notice>}
       {!data ? <Loading rows={4} label="Reading the inbox" /> : !shown.length

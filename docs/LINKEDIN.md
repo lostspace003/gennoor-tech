@@ -299,8 +299,17 @@ who already work with AI, in plain text, and short.
   the next time on LinkedIn. And the comment can be a blog link"). When a news post of the plan is due, it first takes
   the newest of our articles of the last 14 days that no post has used (`blog` in the catalogue, `blogSubject`): the
   post is written in the owner's voice from the article's summary and takeaways, "what I would do about it" as for
-  every news post, and the article's address is its first comment. With no such article, the news post finds the story
-  of the day as before. So the rule of news at most one post in three holds for these too.
+  every news post, and the article's address is its first comment. With no such article, the news post looks for what
+  changed for one of our courses (next point), and only then finds the story of the day. So the rule of news at most
+  one post in three holds for these too.
+- **What changed for our courses is a news post too** (owner, 13 December 2026: "if this can also be used to generate
+  some post, if there is something really good"). The `course-watch` stream searches primary sources only, for the
+  courses in the catalogue: an exam's skills-measured outline, a new or retired exam, a release or retirement in a
+  product a course teaches, a security notice for a tool a course uses. A finding is used only if it names one of our
+  courses by its exact title and carries a source the search really found; the post is tied to that course ("This
+  matters to people taking my course ..."), the source is its first comment, and it ends on a question. The news brief
+  in `writing-rules.ts` says how: the tension first, one thing to do this week, never a claim of work that is not in
+  the record (no "I updated the lab" unless My record says so).
 - **What the daily blog writes about, and how** (same day: "The blog should be relevant, what people want to learn,
   what people want to search"). The research looks first for what managers, AI and Microsoft professionals and students
   are trying to learn and searching for this week, then for the big story. `ARTICLE_CRAFT` in

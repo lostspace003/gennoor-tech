@@ -378,8 +378,37 @@ async function week() {
   if (news) {
     h.w.now = new Date(Date.parse(news.at) - 3 * 3600_000); await tick(h.d)
     const n = Object.values(h.store.s.days).flatMap(x => x.slots).find(x => x.id === news.id)!
-    ok('a news post gets a story on its day and passes', h.w.research === 1 && !!n.topic && n.status === 'ready', `${n.status} ${n.reason || ''}`)
-  } else ok('a news post is in the first week', false)
+    // Two searches: what changed for our courses (nothing here), then the top story
+    ok('a news post gets a story on its day and passes', h.w.research === 2 && !!n.topic && !n.topic.course && n.status === 'ready', `${h.w.research} ${n.status} ${n.reason || ''}`)
+  }
+
+  // A change for one of our courses, from a primary source, comes before the top story, tied to the course
+  h = harness()
+  const asked: { pillars?: string[]; courses?: string[] }[] = []
+  const courseTitle = CAT.courses[0].title
+  const WATCH = { title: 'The exam outline changes on 20 January', angle: 'The skills measured change.', date: '2026-12-12', course: courseTitle, facts: ['Microsoft updated the skills measured for the exam on 20 January (Microsoft Learn).'], sources: [{ title: 'Microsoft Learn', url: 'https://learn.microsoft.com/credentials/' }] }
+  h.d.research = async ctx => { asked.push({ pillars: ctx.pillars, courses: ctx.courses }); h.w.research++; return ctx.pillars?.includes('course-watch') ? [WATCH, { ...WATCH, title: 'About a course we do not teach', course: 'Some other course' }] : [] }
+  await tick(h.d)
+  const cw = Object.values(h.store.s.days).flatMap(x => x.slots).find(x => x.postType === 'news')
+  if (cw) {
+    h.w.now = new Date(Date.parse(cw.at) - 3 * 3600_000); await tick(h.d)
+    const n = Object.values(h.store.s.days).flatMap(x => x.slots).find(x => x.id === cw.id)!
+    ok('the course watch is asked first, with the titles of our courses', asked[0]?.pillars?.join() === 'course-watch' && !!asked[0]?.courses?.includes(courseTitle), JSON.stringify(asked[0]))
+    ok('a change for one of our courses becomes the news post, tied to the course, with no link of ours (the source is the first comment), ending on a question', n.topic?.title === WATCH.title && n.subject?.facts?.some(f => f.includes(courseTitle)) === true && !n.subject?.link && n.ending === 'question' && n.status === 'ready' && asked.length === 1, `${n.status} ${n.topic?.title} ${asked.length}`)
+  }
+  {
+    // A finding for a course we do not teach, or without a source, is not used
+    const h3 = harness()
+    h3.d.research = async ctx => { h3.w.research++; return ctx.pillars?.includes('course-watch') ? [{ ...WATCH, course: 'Some other course' }, { ...WATCH, sources: [] }] : [{ title: 'A bank lets an agent approve small loans', angle: 'x', date: '2026-12-13', facts: ['A bank let an AI agent approve small loans (Reuters).'], sources: [{ title: 'Reuters', url: 'https://example.com/r' }] }] }
+    await tick(h3.d)
+    const s3 = Object.values(h3.store.s.days).flatMap(x => x.slots).find(x => x.postType === 'news')
+    if (s3) {
+      h3.w.now = new Date(Date.parse(s3.at) - 3 * 3600_000); await tick(h3.d)
+      const n3 = Object.values(h3.store.s.days).flatMap(x => x.slots).find(x => x.id === s3.id)!
+      ok('a finding for a course we do not teach, or with no source, is left out; the top story is used', n3.topic?.title === 'A bank lets an agent approve small loans' && !n3.subject, `${n3.topic?.title}`)
+    }
+  }
+  ok('a news post is in the first week', !!news)
 
   // The old daily plan is still there for anyone who switches back.
   h = harness(); h.store.s.config.plan = 'daily'

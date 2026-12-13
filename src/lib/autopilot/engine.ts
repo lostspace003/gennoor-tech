@@ -11,7 +11,7 @@ export interface Deps {
   now(): Date
   load(): Promise<State>
   save(s: State): Promise<void>
-  research(ctx: { date: string; weekend: boolean; cfg: Config; recent: string[]; avoidVendors?: string[]; recentFormats?: string[]; pillars?: string[] }): Promise<TopicIdea[]>
+  research(ctx: { date: string; weekend: boolean; cfg: Config; recent: string[]; avoidVendors?: string[]; recentFormats?: string[]; pillars?: string[]; courses?: string[] }): Promise<TopicIdea[]>
   generate(ctx: { slot: Slot; cfg: Config; notes: string[]; recentHooks?: string[] }): Promise<{ draftId: string; text: string; verdict: 'pass' | 'revise'; notes: string[]; variant?: string; angle?: string }>
   /** null when the draft was deleted. publishedAs lists targets it was already posted to (by hand or by us). */
   draft(id: string): Promise<{ text: string; publishedAs: TargetKey[] } | null>
@@ -270,16 +270,38 @@ export async function planWeek(d: Deps, s: State, now: Date): Promise<number> {
 }
 
 /** A news slot gets its story on the day, from today's top stories, never one already posted. */
-async function newsFor(d: Deps, s: State, slot: Slot, now: Date): Promise<boolean> {
+async function newsFor(d: Deps, s: State, slot: Slot, now: Date, cat: Catalogue | null = null): Promise<boolean> {
   const cfg = s.config
   const past = [...s.history.filter(h => Date.parse(h.at) > now.getTime() - 30 * 86_400_000), ...(d.pastPosts ? await d.pastPosts().catch(() => []) : [])]
-  const ideas = await freshIdeas(await d.research({ date: slot.date, weekend: slot.weekend, cfg, recent: past.map(h => h.title), pillars: ['top-story'] }), past, d.embed, now)
+  const recent = past.map(h => h.title)
+  // First what changed for the courses we teach (an exam's skills, a retired exam, a release, a security notice), found
+  // in primary sources and tied to the course; then today's top story (owner, 13 December 2026: the course-update
+  // findings "can also be used to generate some post, if there is something really good").
+  const courses = courseTitles(cat)
+  if (courses.length) {
+    const watch = await d.research({ date: slot.date, weekend: slot.weekend, cfg, recent, pillars: ['course-watch'], courses }).catch(() => [] as TopicIdea[])
+    const fresh = await freshIdeas(watch.filter(i => i.course && courses.includes(i.course) && i.facts?.length && i.sources.length), past, d.embed, now)
+    const hit = fresh[0]
+    if (hit) {
+      slot.topic = hit
+      // Tied to the course, with no link of its own: the first comment is the source
+      slot.subject = { key: `watch-${slot.id}`, title: hit.title, facts: [`This matters to people taking my course "${hit.course}".`] }
+      slot.ending = 'question'
+      const h = s.history.find(x => x.slotId === slot.id); if (h) { h.title = hit.title; h.angle = hit.angle }
+      return true
+    }
+  }
+  const ideas = await freshIdeas(await d.research({ date: slot.date, weekend: slot.weekend, cfg, recent, pillars: ['top-story'] }), past, d.embed, now)
   const idea = ideas.find(i => i.facts?.length) || ideas[0]
   if (!idea) return false
   slot.topic = idea
   const h = s.history.find(x => x.slotId === slot.id); if (h) { h.title = idea.title; h.angle = idea.angle }
   return true
 }
+
+/** The titles of the courses we teach, as the catalogue knows them (Studio and Udemy). */
+export const courseTitles = (cat: Catalogue | null): string[] =>
+  [...new Set([...(cat?.courses || []), ...(cat?.pageCourse || [])].map(c => c.title.trim()).filter(t => t && t.length < 120))].slice(0, 30)
 
 export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<string[]> {
   const out: string[] = []
@@ -391,7 +413,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           }
         }
         if (slot.postType === 'news' && !slot.topic && !slot.subject) {
-          const found = await newsFor(d, s, slot, now).catch((e: any) => { slot.reason = `no news story yet: ${String(e?.message || e).slice(0, 160)}`; return false })
+          const found = await newsFor(d, s, slot, now, catalogue).catch((e: any) => { slot.reason = `no news story yet: ${String(e?.message || e).slice(0, 160)}`; return false })
           if (!found) {
             slot.status = 'planned'; slot.genAttempts++
             if (slot.genAttempts >= 3) { slot.status = 'skipped'; slot.reason = 'no fresh news story worth posting today' }

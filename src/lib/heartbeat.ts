@@ -13,6 +13,7 @@ import { liveDeps } from '@/lib/autopilot/live'
 import { commentsTick } from '@/lib/linkedin-comments'
 import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
 import { inboxTick } from '@/lib/student-inbox-live'
+import { courseUpdatesTick } from '@/lib/course-updates-live'
 
 let running = false
 
@@ -40,6 +41,8 @@ export async function runHeartbeat(): Promise<void> {
     await run('reach', () => snapshotReachDaily())
     // Once an hour: what students wrote on Udemy and the Studio, with drafted replies. Nothing is posted from here.
     await run('student-inbox', () => inboxTick())
+    // An approved "what's new" note goes to the course's students a few at a time (nothing goes without approval)
+    await run('course-updates', () => courseUpdatesTick())
     // Comments on our LinkedIn posts: read new ones and draft replies. Nothing is posted until someone presses Approve.
     await run('linkedin-comments', () => commentsTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))

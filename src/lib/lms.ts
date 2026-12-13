@@ -283,6 +283,14 @@ export async function getEnrollments(email: string): Promise<Record<string, stri
   return out
 }
 
+/** Everyone enrolled in one course (their addresses). For the "what's new" email of that course only. */
+export async function enrolledIn(slug: string): Promise<string[]> {
+  await ensure('LmsEnrollments')
+  const out: string[] = []
+  for await (const e of table('LmsEnrollments').listEntities({ queryOptions: { filter: `RowKey eq '${String(slug).replace(/'/g, "''")}'` } })) out.push(String(e.partitionKey))
+  return out
+}
+
 export async function isEnrolled(email: string, slug: string): Promise<boolean> {
   await ensure('LmsEnrollments')
   try {
