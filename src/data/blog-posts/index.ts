@@ -637,10 +637,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
   },
   {
     slug: 'agentic-ai-production-lessons',
-    title: 'Agentic AI in Production: 5 Hard-Won Lessons from Enterprise Deployments',
+    title: 'Agentic AI in Production: 5 Hard-Won Lessons',
     featured: 'spotlight',
-    excerpt: 'After deploying agentic systems across banking, insurance, and manufacturing — here are the lessons that documentation does not teach you.',
-    tldr: 'The five hardest lessons from deploying AI agents in production: always add human-in-the-loop for high-stakes decisions, implement cost guardrails from day one, design for graceful failure, log everything, and test with adversarial inputs.',
+    excerpt: 'Five lessons for taking an AI agent from demo to production: guardrails first, people in the loop, observability, cost controls built into the design, and new ways to test.',
+    tldr: 'Five lessons for running AI agents in production: start with deterministic guardrails and a narrow scope, keep a person in the loop for high-stakes decisions, make observability non-negotiable, build cost controls into the architecture, and test the agent\'s behaviour with a real model, not only the code.',
     author: 'Gennoor Tech',
     date: '2026-02-12',
     readTime: '12 min read',
