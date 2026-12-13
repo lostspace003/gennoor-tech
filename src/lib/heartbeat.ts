@@ -12,6 +12,7 @@ import { tick } from '@/lib/autopilot/engine'
 import { liveDeps } from '@/lib/autopilot/live'
 import { commentsTick } from '@/lib/linkedin-comments'
 import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
+import { inboxTick } from '@/lib/student-inbox-live'
 
 let running = false
 
@@ -37,6 +38,8 @@ export async function runHeartbeat(): Promise<void> {
     await run('autopilot', () => tick(liveDeps()))
     // Once a day, only reading: the page's followers and the Udemy students, for the line over time on Autopilot analysis.
     await run('reach', () => snapshotReachDaily())
+    // Once an hour: what students wrote on Udemy and the Studio, with drafted replies. Nothing is posted from here.
+    await run('student-inbox', () => inboxTick())
     // Comments on our LinkedIn posts: read new ones and draft replies. Nothing is posted until someone presses Approve.
     await run('linkedin-comments', () => commentsTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))

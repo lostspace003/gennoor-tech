@@ -20,6 +20,8 @@ import { cleanArticleHtml, articleHref, oneLine, referenceUrl } from '../src/lib
 import { cleanRecord, recordProblems, RECORD_LIMITS } from '../src/lib/autopilot/record'
 import { count, isPostUrn, pageStats, parseUdemyStats } from '../src/lib/autopilot/reach'
 import { udemyUrl } from '../src/lib/autopilot/discover'
+import { createHash } from 'crypto'
+import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -293,6 +295,33 @@ async function main() {
   is('Udemy: digits for an id, no markup, a link only to udemy.com, odd counts are nothing, the next page only on Udemy', [ud.courses.length, ud.courses[0].id, ud.courses[0].title, ud.courses[0].url, ud.courses[0].students, ud.courses[0].rating, ud.next], [1, '12', 'b AI /b course', null, null, null, null])
   const anaSrc = readFileSync(join(process.cwd(), 'src/app/api/admin/autopilot/analysis/route.ts'), 'utf8')
   is('the analysis address starts with verifyAdmin', /const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/.test(anaSrc), true)
+
+  // ───────────────────────────────────────── The student inbox ─────────────────────────────────────────
+  part('10. Student inbox: what students write on Udemy and the Studio, and the replies (api/admin/student-inbox)')
+  const qs = parseUdemyQuestions({ results: [
+    { id: '991', course: { id: '77', title: 'AI-900<script>' }, title: '<b>How</b> do I\u0007 pass?', body: '<p>Help <img src=x onerror=alert(1)></p>', user: { display_name: 'Asha Rao Kumar' }, created: '2026-12-12T10:00:00Z' },
+    { id: '../x', course: { id: '77' } }, { id: '992', course: { id: 'abc' } }, { id: '993', course: { id: '77' }, is_instructor_replied: true },
+  ], next: 'https://evil.example/instructor-api/v1/taught-courses/questions/?page=2' })
+  is('Udemy questions: digits for ids, no markup, a short name, answered ones left out, the next page only on Udemy', [qs.items.length, qs.items[0]?.key, /[<>]/.test(qs.items[0]?.title + qs.items[0]?.body), qs.items[0]?.who, qs.next], [1, 'udemy-question:991', false, 'Asha K.', null])
+  is('Udemy reviews: only with words and not already answered', parseUdemyReviews({ results: [{ id: '5', course: { id: '7' }, content: 'Great', rating: 5 }, { id: '6', course: { id: '7' }, content: '' }, { id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }).items.map(i => i.key), ['udemy-review:5'])
+  is('a reply may link only to gennoor.com or udemy.com, and never says "free"', [cleanReply('See https://evil.example/x').problems.length, cleanReply('See www.gennoor.com.evil.io/x').problems.length, cleanReply('See https://www.gennoor.com/studio and udemy.com/course/x/').problems.length, cleanReply('It is free').problems.length, cleanReply('   ').problems.length], [1, 1, 0, 1, 1])
+  const sent: { url: string; body: string }[] = []
+  await postUdemyReply('t', '77', '991', 'Use <script>alert(1)</script> & see\n\nlesson 3', (async (url: string, init?: RequestInit) => { sent.push({ url, body: String(init?.body) }); return new Response('{}', { status: 201 }) }) as unknown as typeof fetch)
+  let replyRefused = 0
+  for (const [c, q] of [['../77', '991'], ['77', '991/../../x']]) { try { await postUdemyReply('t', c, q, 'x', (async () => new Response('{}')) as unknown as typeof fetch) } catch { replyRefused++ } }
+  is('a reply goes to Udemy escaped, to an address built from digits only', [sent[0]?.url, sent[0]?.body.includes('<script>'), sent[0]?.body.includes('&lt;script&gt;'), replyRefused], ['https://www.udemy.com/instructor-api/v1/courses/77/questions/991/replies/', false, true, 2])
+  const st = studioItems([
+    { id: 't1', scope: 'ai-103', parentId: '', title: 'Lab 3 fails', body: 'Error at step 2', author: 'Ravi Shah', isTeam: false, createdAt: '2026-12-12', hidden: false, kind: 'topic' },
+    { id: 't2', scope: 'ai-103', parentId: '', title: 'Answered', body: 'x', author: 'A B', isTeam: false, createdAt: '2026-12-11', hidden: false, kind: 'topic' },
+    { id: 'r1', scope: 'ai-103', parentId: 't2', title: '', body: 'y', author: 'Gennoor team', isTeam: true, createdAt: '2026-12-11', hidden: false, kind: 'topic' },
+    { id: 't3', scope: '../x', parentId: '', title: 'bad', body: 'x', author: 'A', isTeam: false, createdAt: '', hidden: false, kind: 'topic' },
+  ], [{ id: 'asha@example.com', slug: 'ai-103', name: 'Asha Rao', rating: 4, text: 'Good labs', updatedAt: '2026-12-10', hidden: false }], { 'ai-103': 'AI-103' }, (x: string) => createHash('sha256').update(x).digest('hex'))
+  is('Studio: questions the team has not answered, reviews with words; a learner\'s address is never in a key', [st.map(i => i.source).join(','), st.some(i => i.key.includes('@') || i.ref.includes('@')), st[0]?.who], ['studio-thread,studio-review', false, 'Ravi S.'])
+  is('a new check keeps what was already drafted or answered', mergeInbox({ items: [{ ...qs.items[0], status: 'posted', draft: 'done' }] }, [qs.items[0]]).store.items[0].status, 'posted')
+  const inboxSrc = readFileSync(join(process.cwd(), 'src/app/api/admin/student-inbox/route.ts'), 'utf8')
+  is('both doors of the inbox address start with verifyAdmin; keys and actions are from our lists', [(inboxSrc.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /KEY\.test\(key\) \|\| !ACTIONS\.includes/.test(inboxSrc)], [2, true])
+  const liveSrc = readFileSync(join(process.cwd(), 'src/lib/student-inbox-live.ts'), 'utf8')
+  is('the hourly check never posts: only an approved "post" writes to Udemy or the Studio', [(liveSrc.match(/postUdemyReply\(|addPost\(/g) || []).length, /if \(action === 'post'\)[\s\S]*postUdemyReply\([\s\S]*addPost\(/.test(liveSrc), /export async function inboxTick[\s\S]*?\n\}/.exec(liveSrc)?.[0].match(/postUdemyReply|addPost/) ?? null], [2, true, null])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

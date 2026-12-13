@@ -79,8 +79,6 @@ export const post: BlogPost = {
 <p>Many managers have the same practical question. If Google answers more directly, what happens to website traffic? Google has said it designs these experiences to show prominent clickable links. It also says it continues to work on how websites are highlighted.</p>
 <p>That does not remove uncertainty. Teams still need to monitor their own data closely. But it does mean the issue should be managed as an operating decision, not treated as background noise.</p>
 <p>A useful starting point is to ask the website team three simple questions. First, does the site answer the longer and more specific questions customers now ask? Second, is the site being monitored in Search Console as Google adds more insight into AI-related performance? Third, has the business made an explicit decision about participation in Google’s AI search features?</p>
-<p>If your team is reviewing broader planning questions, our guide on <a href="/resources/blog/ai-strategy-for-managers">AI strategy for managers</a> can help frame the discussion.</p>
-
 <h2>What this means for content strategy</h2>
 <p>Content strategy needs to move beyond short keyword targeting alone. That does not mean keyword research becomes useless. It means it is no longer enough by itself.</p>
 <p>If users ask fuller questions, the best content will often be content that solves a real decision or problem. That may include product pages with clearer detail, help pages written in plain language, comparison pages, buying guides, troubleshooting guides, and answers to common follow-up questions.</p>

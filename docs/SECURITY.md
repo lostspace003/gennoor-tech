@@ -139,6 +139,19 @@ goes into a request only when it matches `urn:li:share:<digits>` or `urn:li:ugcP
 kept from the answers, a Udemy link is kept only for a udemy.com course page, and a Udemy title loses markup and
 control characters. `npx tsx scripts/attack-check.ts`, part 9.
 
+### What students write, and the replies (Student inbox)
+
+The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour
+and drafts a reply to each. Only ADMIN_USERS may use it (`verifyAdmin` on both doors of `/api/admin/student-inbox`).
+What a student wrote is a stranger's words: `parseUdemyQuestions`, `parseUdemyReviews` and `studioItems` in
+`src/lib/student-inbox.ts` keep ids only as digits (Udemy) or our own shapes (Studio), take out markup and control
+characters, cut to length, shorten a name to a first name and an initial, and never put a learner's email address in a
+key. An item is acted on only by a key that matches our pattern and an action from our list. A drafted or edited
+reply goes through `cleanReply`: a link only to gennoor.com or udemy.com (read with `new URL()`, judged by its host),
+never the word "free", not empty, cut to length. The hourly check never posts. A reply goes out only when a person
+presses "Approve and post" and confirms; to Udemy it is escaped and sent to an address built from digits only.
+Reviews are never posted from here: the reply is copied and pasted by hand. `npx tsx scripts/attack-check.ts`, part 10.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient

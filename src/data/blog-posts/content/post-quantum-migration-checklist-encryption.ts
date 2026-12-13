@@ -190,8 +190,6 @@ export const post: BlogPost = {
 
 <p>That list is the basis for later decisions on budget, architecture, renewals, and vendor pressure. The organizations that handle this well will not be the ones that know the most mathematics. They will be the ones that know their environment, ask suppliers better questions, and make better buying decisions earlier.</p>
 
-<p>For related guidance on planning security upgrades and vendor readiness, see <a href="/resources/blog/tls-migration-checklist">our TLS migration checklist</a> and <a href="/resources/blog/vendor-risk-security-questionnaire">our vendor security questionnaire guide</a>.</p>
-
 <p>If your team needs a plain-language way to build that capability, Gennoor Tech’s <a href="/services/training">training programs</a> help managers and delivery teams turn security and AI changes into clear operating steps.</p>
 `,
     author: 'Gennoor Tech',

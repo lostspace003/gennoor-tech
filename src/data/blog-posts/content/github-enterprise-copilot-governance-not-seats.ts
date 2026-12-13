@@ -51,7 +51,7 @@ export const post: BlogPost = {
 
 <p>That is also why managed settings and enforceable administration matter so much. Whether or not a specific packaging statement is confirmed exactly as first drafted, the enterprise challenge is the same: broader availability without operational controls creates fragmented adoption and uneven risk.</p>
 
-<p>This is the operating model Gennoor recommends. It is an editorial framing for leaders managing AI-assisted development at scale, not a claim about undocumented vendor behavior. For related guidance on putting AI into controlled delivery workflows, see <a href="/resources/blog/enterprise-ai-governance-operating-model">our enterprise AI governance operating model guide</a>.</p>
+<p>This is the operating model Gennoor recommends. It is an editorial framing for leaders managing AI-assisted development at scale, not a claim about undocumented vendor behavior.</p>
 
 <h2>Why the governance question matters more than the packaging headline</h2>
 

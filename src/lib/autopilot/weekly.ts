@@ -18,6 +18,11 @@ export interface Catalogue {
   pageNew: Subject[]
   /** What the owner still has to give (asked by email once a week). */
   missing: string[]
+  /**
+   * Articles of our blog that went live lately, newest first. A news post of the plan takes one not yet posted before
+   * looking for a story of the day, so the post and the article share a topic and the article is the first comment.
+   */
+  blog?: Subject[]
   /** What is new in the owner's work right now (a course just out or on the way, a recent certification): an angle. */
   recentWork?: string[]
 }
@@ -142,3 +147,6 @@ export function textSimilarity(a: string, b: string): number {
 export const TEXT_REPEAT = 0.4
 /** The recent post that the new one repeats in its wording, or null. */
 export const repeatsPost = (text: string, recent: string[]) => recent.find(r => r && textSimilarity(text, r) >= TEXT_REPEAT) ?? null
+
+/** The newest blog article that no post of the plan has used yet, if any. */
+export const blogSubject = (c: Catalogue | null, used: string[]): Subject | null => (c?.blog || []).find(b => !used.includes(b.key)) || null

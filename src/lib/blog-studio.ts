@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto'
 import { knownEmoji } from '@/lib/blog-icon'
 import { blogPostsMeta } from '@/data/blog-posts'
-import { cleanArticleHtml, oneLine, referenceUrl } from '@/lib/article-html'
+import { cleanArticleHtml, oneLine, realSiteLinks, referenceUrl } from '@/lib/article-html'
 import { readBlob, writeBlob, foundry, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
 
 // Blog studio: the agent drafts a post in the blog's exact file format, an editor reviews and edits it here,
@@ -98,7 +98,7 @@ export function tidyReferences(list: unknown): BlogMeta['references'] {
 export async function createBlogDraft(topic: string, agent: { body?: string; meta?: Partial<BlogMeta>; review?: BlogDraft['review'] }, trace: BlogDraft['trace']): Promise<BlogDraft> {
   const m = agent.meta || {}
   // The model's HTML never reaches a draft as written: only the tags an article is made of (src/lib/article-html.ts)
-  const body = cleanArticleHtml((agent.body || '').trim())
+  const body = realSiteLinks(cleanArticleHtml((agent.body || '').trim()), blogPostsMeta.map(p => p.slug)).html
   const taken = new Set([...blogPostsMeta.map(p => p.slug), ...(await listBlogDrafts()).map(d => d.meta.slug)])
   let slug = slugify(m.slug || m.title || topic) || 'new-post', n = 2
   while (taken.has(slug)) slug = `${slugify(m.slug || m.title || topic).slice(0, 64)}-${n++}`
@@ -142,7 +142,7 @@ Return JSON only: {${wantBody ? '"body": string (the full revised HTML body),' :
   try { p = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)) } catch { throw new Error('The editor returned something unreadable. Try rephrasing the instruction.') }
   await recordSpend(`blog-${id}`, 'Blog revised', textUsd(json), tokensOf(json))
   return mutateBlogDraft(id, x => {
-    if (wantBody && p.body?.trim()) { x.body = cleanArticleHtml(p.body.trim()); x.meta.readTime = readTimeOf(x.body) }
+    if (wantBody && p.body?.trim()) { x.body = realSiteLinks(cleanArticleHtml(p.body.trim()), blogPostsMeta.map(p => p.slug)).html; x.meta.readTime = readTimeOf(x.body) }
     if (wantMeta && p.meta) {
       const { slug: _s, date: _d, readTime: _r, ...rest } = p.meta
       Object.assign(x.meta, rest)
@@ -163,7 +163,7 @@ const list = (a: string[], pad: string) => `[\n${a.map(x => `${pad}  ${q(x)},`).
 export function contentFile(d: BlogDraft): string {
   const m = d.meta
   // Cleaned again here, whatever is in the draft: this is the last step before the words become a page of the site
-  const body = cleanArticleHtml(d.body).replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')
+  const body = realSiteLinks(cleanArticleHtml(d.body), blogPostsMeta.map(p => p.slug)).html.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${')
   return `import type { BlogPost } from '../index'
 
 export const post: BlogPost = {
