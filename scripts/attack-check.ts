@@ -21,6 +21,7 @@ import { cleanRecord, recordProblems, RECORD_LIMITS } from '../src/lib/autopilot
 import { count, isPostUrn, pageStats, parseUdemyStats } from '../src/lib/autopilot/reach'
 import { udemyUrl } from '../src/lib/autopilot/discover'
 import { createHash } from 'crypto'
+import { nextBatch, noteProblems, recipients, updateEmail } from '../src/lib/course-updates'
 import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/student-inbox-email'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 
@@ -348,6 +349,19 @@ async function main() {
   is('the button posts only the words that were emailed, never twice, and never a review', [/replyHash\(it\.draft\) !== hash/.test(afe), /status === 'posted'/.test(afe), /endsWith\('review'\)/.test(afe)], [true, true, true])
   if (savedSecret === undefined) delete process.env.AUTOPILOT_ACTION_SECRET; else process.env.AUTOPILOT_ACTION_SECRET = savedSecret
   if (ns[0] !== undefined) process.env.NEXTAUTH_SECRET = ns[0]; if (ns[1] !== undefined) process.env.AUTH_SECRET = ns[1]
+
+  // ─── "What's new in this course": an email to many students
+  part('11. What\'s new emails: who gets one, what it may say (api/admin/course-updates)')
+  is('a note never says "free", names no amount, links only to our own site, has no emoji', [noteProblems('New lab added. It is free.').length, noteProblems('Now ₹499 only').length, noteProblems('See https://evil.example/x').length, noteProblems('See https://www.gennoor.com/studio/ai-103').length, noteProblems('New lab 🎉').length, noteProblems('').length], [1, 1, 1, 0, 1, 1])
+  is('it goes only to real addresses enrolled in the course, once each, never to anyone who unsubscribed', recipients(['A@x.com', 'a@x.com ', 'b@y.com', 'not-an-address', 'c@z.com'], ['B@Y.COM']), ['a@x.com', 'c@z.com'])
+  const upd = { id: 'u1', slug: 'ai-103', course: 'AI-103 <script>', changes: '', note: 'New lab.\n<img src=x onerror=alert(1)>', status: 'sending' as const, createdAt: '', queue: ['a@x.com', 'b@x.com', 'c@x.com', 'd@x.com'], sent: ['a@x.com'], failed: ['b@x.com'] }
+  is('a few at a time, within the hour\'s room, never twice', [nextBatch(upd, 10, 6), nextBatch(upd, 1, 6), nextBatch(upd, 0, 6)], [['c@x.com', 'd@x.com'], ['c@x.com'], []])
+  const ue = updateEmail(upd, 'https://www.gennoor.com/api/unsubscribe?email=a%40x.com&token=t')
+  is('the email escapes the note and the course name, and carries the unsubscribe link', [/<script|<img src=x|onerror=alert/i.test(ue.html.replace(/&lt;img src=x onerror=alert\(1\)&gt;/g, '')), ue.html.includes('/api/unsubscribe?email=a%40x.com'), /[\r\n]/.test(ue.subject)], [false, true, false])
+  const cuRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/course-updates/route.ts'), 'utf8')
+  const cuLive = readFileSync(join(process.cwd(), 'src/lib/course-updates-live.ts'), 'utf8')
+  is('both doors start with verifyAdmin; a course and a note are named by our own shapes', [(cuRoute.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /SLUG\.test\(slug\)/.test(cuRoute), /ID\.test\(id\)/.test(cuRoute)], [2, true, true])
+  is('only an approved note is sent: the queue is filled by approveUpdate alone, and the heartbeat sends only a note that is sending', [(cuLive.match(/u\.queue = /g) || []).length, /export async function approveUpdate[\s\S]*?u\.queue = recipients/.test(cuLive), /find\(x => x\.status === 'sending'\)/.test(cuLive), /outs\.has\(email\)/.test(cuLive)], [1, true, true, true])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

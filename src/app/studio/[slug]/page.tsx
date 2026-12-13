@@ -16,6 +16,7 @@ import EnrollButton from '@/components/academy/EnrollButton'
 import PromoPlayer from '@/components/academy/PromoPlayer'
 import CourseAbout from '@/components/academy/CourseAbout'
 import { ComplimentaryTile } from '@/components/academy/ComplimentaryInvite'
+import { notesFor } from '@/lib/course-updates-live'
 import { LessonLine } from '@/components/academy/LessonLine'
 import { moduleLabel } from '@/lib/lms-about'
 import CourseReviews from '@/components/academy/CourseReviews'
@@ -86,6 +87,8 @@ export default async function LabsCoursePage({ params }: PageProps) {
   const counts = { hours: card.hours, lecture: 0, lab: 0, demo: 0, quiz: 0 }
   for (const s of course.sections) for (const i of s.items) counts[kindOf(i)] += 1
   const badge = imageUrl(course, course.badge)
+  // "What's new": the course's latest approved update notes (admin centre, What's new emails)
+  const news = await notesFor(slug, 2).catch(() => [])
   const { summary } = await getReviews(slug).catch(() => ({ summary: { average: 0, count: 0, counts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } } }))
 
   const Shell = ({ children }: { children: React.ReactNode }) => (price ? <CourseBuyProvider slug={slug} price={price} offer={offer}>{children}</CourseBuyProvider> : <>{children}</>)
@@ -279,6 +282,20 @@ export default async function LabsCoursePage({ params }: PageProps) {
           </section>
 
           {!enrolled && <ComplimentaryTile course={slug} />}
+
+          {news.length > 0 && (
+            <section aria-labelledby="whats-new" className="st-card p-5 sm:p-6">
+              <h2 id="whats-new" className="font-heading text-[19px] sm:text-[21px] font-bold tracking-[-0.01em] text-gray-900 mb-3">What&apos;s new in this course</h2>
+              <div className="space-y-5">
+                {news.map((n, i) => (
+                  <div key={i}>
+                    <p className="text-[12.5px] text-gray-500 mb-1.5">{new Date(n.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                    {n.note.split(/\n+/).filter(Boolean).map((l, j) => <p key={j} className="text-[15.5px] leading-[1.65] text-gray-700 mb-1.5">{l}</p>)}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section>
             <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">About this course</h2>

@@ -159,6 +159,17 @@ button is pressed (a POST), so a mail scanner that opens links never posts. Both
 POST posts only if the stored reply still has the emailed words and has not been posted, and never a review. No
 secret set: no button, and no link accepted. What the student wrote is escaped in the email. Part 10b.
 
+### "What's new in this course" emails (admin centre, Learners, What's new emails)
+
+An email to many people. Only ADMIN_USERS may draft or approve one (`verifyAdmin` on both doors of
+`/api/admin/course-updates`); a course is named by a slug of our own shape and a note by an id of ours. Nothing is
+sent until a person presses "Approve and send": that alone fixes the list (`recipients` in
+`src/lib/course-updates.ts`: addresses enrolled in that one course, each once, never anyone in the Unsubscribe
+records), and the heartbeat sends a few each run within the site's hourly limit, checking the Unsubscribe records again
+before each batch. The note goes through `noteProblems` (no "free", no amount, a link only to gennoor.com, no emoji),
+is escaped in the email, and each email carries the person's own unsubscribe link and the one-click headers. A draft
+can be deleted; an approved note is kept as the record of what was sent. Part 11.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient

@@ -33,7 +33,7 @@ export function emailTop(title?: string, line?: string): string {
  * The foot of a light email: who it is from and how to reach us, in dark words on a light ground.
  * `emails` are the addresses to write to (info@ when none is given); `contactHtml` replaces the whole line.
  */
-export function emailFoot(opts?: { name?: string; tagline?: string; emails?: string[]; contactHtml?: string; note?: string; unsubscribeUrl?: string }): string {
+export function emailFoot(opts?: { name?: string; tagline?: string; emails?: string[]; contactHtml?: string; note?: string; unsubscribeUrl?: string; unsubscribeWhy?: string }): string {
   const link = 'color:#2563EB;text-decoration:none'
   const contact = opts?.contactHtml || `${(opts?.emails?.length ? opts.emails : ['info@gennoor.com']).map((e) => `<a href="mailto:${e}" style="${link}">${e}</a>`).join(' · ')} · <a href="${SITE}" style="${link}">www.gennoor.com</a>`
   return `<div style="background:#f5f7fb;border-top:1px solid #e2e8f0;padding:20px 30px 22px;font-family:${FONT}">
@@ -41,7 +41,7 @@ export function emailFoot(opts?: { name?: string; tagline?: string; emails?: str
     <p style="color:#64748b;margin:0 0 8px;font-size:11px;letter-spacing:1.2px">${opts?.tagline || 'TRAIN · INNOVATE · BUILD'}</p>
     <p style="color:#475569;margin:0;font-size:12.5px;line-height:1.6">${contact}</p>
     <p style="color:#64748b;margin:8px 0 0;font-size:11px">${opts?.note || 'Gennoor Tech · Mumbai, India'}</p>
-    ${opts?.unsubscribeUrl ? `<p style="color:#64748b;margin:10px 0 0;font-size:11px;line-height:1.5">You get this once a week because you asked for new posts by email on gennoor.com. <a href="${opts.unsubscribeUrl}" style="color:#475569;text-decoration:underline">Unsubscribe</a></p>` : ''}
+    ${opts?.unsubscribeUrl ? `<p style="color:#64748b;margin:10px 0 0;font-size:11px;line-height:1.5">${escapeHtml(opts.unsubscribeWhy || 'You get this once a week because you asked for new posts by email on gennoor.com.')} <a href="${opts.unsubscribeUrl}" style="color:#475569;text-decoration:underline">Unsubscribe</a></p>` : ''}
   </div>`
 }
 const ICON = (name: string) => `${SITE}/email/icon-${name}.png`
@@ -145,6 +145,8 @@ export function emailShell(
      * Never set on transactional mail (OTP, certificates, booking confirmations).
      */
     unsubscribeUrl?: string
+    /** Why this person gets the email, before "Unsubscribe". The weekly email's words when not given. */
+    unsubscribeWhy?: string
   }
 ): string {
   const sig = opts?.signature
@@ -168,7 +170,7 @@ export function emailShell(
       <tr><td style="padding:32px 30px 30px;color:#374151;font-size:15px;line-height:1.7;font-family:${FONT}">
         ${bodyHtml}
       </td></tr>
-      <tr><td style="padding:0">${emailFoot({ name: displayName, tagline: sig ? 'GENNOOR TECH · TRAIN · INNOVATE · BUILD' : 'TRAIN · INNOVATE · BUILD', contactHtml, unsubscribeUrl: opts?.unsubscribeUrl })}</td></tr>
+      <tr><td style="padding:0">${emailFoot({ name: displayName, tagline: sig ? 'GENNOOR TECH · TRAIN · INNOVATE · BUILD' : 'TRAIN · INNOVATE · BUILD', contactHtml, unsubscribeUrl: opts?.unsubscribeUrl, unsubscribeWhy: opts?.unsubscribeWhy })}</td></tr>
     </table>
   </div>`
 }

@@ -45,6 +45,7 @@ before a pull request.
    | What the owner types in My record for the autopilot (trainings, certifications, upcoming courses, milestones) | `cleanRecord`, then `recordProblems` | `src/lib/autopilot/record.ts` |
    | What LinkedIn and Udemy send back for the Autopilot analysis page (post figures, followers, Udemy courses) | `isPostUrn`, `count`, `pageStats`, `parseUdemyStats` | `src/lib/autopilot/reach.ts` |
    | What students write on Udemy and in the Studio, and a reply to them (Student inbox) | `parseUdemyQuestions`, `parseUdemyReviews`, `studioItems`, `cleanReply` | `src/lib/student-inbox.ts` |
+   | A "what's new" note to a course's students, and who it goes to | `noteProblems`, `recipients`, `nextBatch` | `src/lib/course-updates.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to
    `docs/SECURITY.md`, and use it everywhere.
