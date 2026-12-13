@@ -50,8 +50,7 @@ export const PILLARS: Pillar[] = [
     brief: 'The one or two AI stories most people are talking about in the last 48 hours, on any subject: a major model or product launch (OpenAI, Anthropic, Google, Microsoft, Meta, Mistral, xAI, NVIDIA, Apple, Amazon), a big deal or funding round, a new law or rule, an outage or a security incident, a widely shared study or number. Look at the front pages: Reuters, Bloomberg, The Verge, TechCrunch, the Economic Times, Mint, the vendors\' own newsrooms, the Hacker News front page, and what is trending on LinkedIn and X. The test: would a manager hear about this at lunch today? Take the biggest stories, not the most technical ones, and never an old story dressed as new.' },
   // The owner's words (12 December 2026): "post on the viral news ... with respect to AI and agents and machine
   // learning and different industries and ethics and AI governance ... it should be viral, relevant to the new content".
-  // Five news streams, one of them on each day's second post (see `pillarsFor`); the open stream `ai-news` below
-  // takes the third. All are news: a story older than five days is dropped, and the cap of one company a week does not apply.
+  // Five news streams and the open stream `ai-news` below take turns on each day's second post (see `NEWS_DAYS`). All are news: a story older than five days is dropped, and the cap of one company a week does not apply.
   { key: 'agents', label: 'AI agents in the news', formats: ['news-explained', 'news-take', 'contrarian'], maxAgeDays: 5, news: true,
     brief: 'This week\'s news about AI agents (programs that carry out a task step by step by themselves): a launch, a big company putting agents to work, an agent that went wrong, a study of what agents really do, a fight over who controls them. Any vendor: OpenAI, Anthropic, Google, Microsoft, Salesforce, ServiceNow, Amazon, start-ups. Look at Reuters, The Verge, TechCrunch, The Information, the Economic Times, Mint, the vendors\' newsrooms and what is trending on LinkedIn and X. The test: would a manager forward this to their team today?' },
   { key: 'ml-research', label: 'Machine learning breakthroughs', formats: ['news-explained', 'number', 'myth-fact'], maxAgeDays: 5, news: true,
@@ -63,7 +62,7 @@ export const PILLARS: Pillar[] = [
   { key: 'governance', label: 'AI rules and governance', formats: ['news-explained', 'news-take', 'number'], maxAgeDays: 5, news: true,
     brief: 'This week\'s news about the rules for AI: the EU AI Act and its deadlines, India\'s rules and advisories (MeitY), the US states and federal agencies, the UK, the Gulf (UAE, Saudi Arabia), standards such as ISO 42001, a regulator\'s fine or warning, a company\'s new AI policy. Say plainly who must do what and by when, and what a business should do this quarter. Look at Reuters, the regulators\' own pages, the Economic Times, Mint, IAPP and law firms\' alerts.' },
   // The owner's words (13 December 2026): "not only this agents, ML, industries, ethics, governance but any newe
-  // topics or news on AI that deserves attention". An open stream with no fixed subject, on every day's third post.
+  // topics or news on AI that deserves attention". An open stream with no fixed subject (see `NEWS_DAYS`).
   { key: 'ai-news', label: 'New in AI, any subject', formats: ['news-explained', 'news-take', 'number', 'builder-buzz', 'contrarian'], maxAgeDays: 5, news: true,
     brief: 'This week\'s AI news that deserves attention and is NOT mainly about AI agents, machine learning research, one industry, ethics or rules (those have their own posts). Look wide for what is new: a new kind of product or device, chips, data centres and the power they use, open models and open source, robots, AI in science and medicine, AI for consumers, AI and jobs or skills, AI in schools, a security incident, a new word everyone is suddenly using, a surprising deal, a sharp change in prices, a country\'s big AI plan. Any company, any region. Look at Reuters, Bloomberg, the FT, The Verge, TechCrunch, Wired, MIT Technology Review, the Economic Times, Mint, the Hacker News front page and what is trending on LinkedIn and X. The test: is it new, is it true, and would a manager be glad to hear about it today? Never an old story dressed as new.' },
   { key: 'microsoft', label: 'Microsoft and Azure', formats: ['walkthrough', 'workflow', 'news-take', 'myth-fact', 'number', 'use-case'], maxAgeDays: 10,
@@ -77,25 +76,30 @@ export const PILLARS: Pillar[] = [
 ]
 export const pillarOf = (key?: string) => PILLARS.find(p => p.key === key)
 
-/** The day's two news subjects, Sunday to Saturday: the first takes the second post, and each of the five leads on at least one day a week. */
+/**
+ * The news streams of each day's later posts, Sunday to Saturday: the first takes the second post, the next the
+ * third. The default day has two posts, so the second post's stream is what really runs: each of the five subjects
+ * has a day, and the open stream `ai-news` has two (Wednesday and Saturday); on the other days it takes a third post.
+ */
 export const NEWS_DAYS: string[][] = [
-  ['ethics', 'industries'],      // Sunday
-  ['agents', 'governance'],      // Monday
-  ['ml-research', 'industries'], // Tuesday
-  ['industries', 'agents'],      // Wednesday
-  ['governance', 'ethics'],      // Thursday
-  ['agents', 'ml-research'],     // Friday
-  ['industries', 'governance'],  // Saturday
+  ['ethics', 'ai-news'],      // Sunday
+  ['agents', 'ai-news'],      // Monday
+  ['ml-research', 'ai-news'], // Tuesday
+  ['ai-news', 'agents'],      // Wednesday
+  ['governance', 'ai-news'],  // Thursday
+  ['industries', 'ai-news'],  // Friday
+  ['ai-news', 'industries'],  // Saturday
 ]
 
 /** The five fixed news subjects (owner, 12 December 2026). */
 export const NEWS_SUBJECTS = ['agents', 'ml-research', 'industries', 'ethics', 'governance']
 
+
 /**
- * The stream of each slot of a day. The first post is always the top story; the second is the day's first news
- * subject (agents, machine learning, industries, ethics, rules), which changes with the day of the week; the third
- * is the open stream, any new AI story that deserves attention; any later post takes the day's second subject and
- * then the others. A poll is always the debate. `today` is the date in the autopilot's own time zone (YYYY-MM-DD).
+ * The stream of each slot of a day. The first post is always the top story, on any subject; the later posts follow
+ * `NEWS_DAYS`: one of the five news subjects (agents, machine learning, industries, ethics, rules) or the open stream,
+ * any new AI story that deserves attention; a further post takes the subjects not yet used that day. A poll is
+ * always the debate. `today` is the date in the autopilot's own time zone (YYYY-MM-DD).
  *
  * Before 12 December 2026 the later posts took turns between Microsoft, a real use case and something to try.
  * The owner asked for news on those five subjects every day instead, and on 13 December 2026 for any other AI news
@@ -103,8 +107,7 @@ export const NEWS_SUBJECTS = ['agents', 'ml-research', 'industries', 'ethics', '
  */
 export function pillarsFor(today: string, slots: { kind: string }[]): string[] {
   const day = new Date(`${today}T12:00:00Z`).getUTCDay() // 0 Sunday ... 6 Saturday
-  const [first, second] = NEWS_DAYS[day]
-  const order = [first, 'ai-news', second, ...NEWS_SUBJECTS.filter(p => !NEWS_DAYS[day].includes(p))]
+  const order = [...NEWS_DAYS[day], ...[...NEWS_SUBJECTS, 'ai-news'].filter(p => !NEWS_DAYS[day].includes(p))]
   let posts = 0
   return slots.map(s => {
     if (s.kind === 'poll') return 'debate'
