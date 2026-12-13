@@ -2,15 +2,15 @@ import type { BlogPost } from '../index'
 
 export const post: BlogPost = {
     slug: 'agentic-ai-production-lessons',
-    title: 'Agentic AI in Production: 5 Hard-Won Lessons from Enterprise Deployments',
+    title: 'Agentic AI in Production: 5 Hard-Won Lessons',
     featured: 'spotlight',
-    excerpt: 'After deploying agentic systems across banking, insurance, and manufacturing — here are the lessons that documentation does not teach you.',
-    tldr: 'The five hardest lessons from deploying AI agents in production: always add human-in-the-loop for high-stakes decisions, implement cost guardrails from day one, design for graceful failure, log everything, and test with adversarial inputs.',
+    excerpt: 'Five lessons for taking an AI agent from demo to production: guardrails first, people in the loop, observability, cost controls built into the design, and new ways to test.',
+    tldr: 'Five lessons for running AI agents in production: start with deterministic guardrails and a narrow scope, keep a person in the loop for high-stakes decisions, make observability non-negotiable, build cost controls into the architecture, and test the agent\'s behaviour with a real model, not only the code.',
     keyTakeaways: [
       'Start with deterministic guardrails and narrow scope — open-ended autonomy fails catastrophically in regulated environments.',
       'Design human-in-the-loop as a permanent feature for high-stakes decisions, not a temporary crutch.',
       'Make observability non-negotiable: log every tool call, prompt, response, and decision from day one.',
-      'Implement hard cost guardrails before launch — agents can burn through five-figure budgets over a weekend.',
+      'Implement hard cost guardrails before launch — an agent stuck in a loop with no cap keeps spending until someone notices.',
       'Test with adversarial inputs and edge cases before users do — agents fail in surprising ways under real load.',
     ],
     faqs: [
@@ -20,7 +20,7 @@ export const post: BlogPost = {
       },
       {
         question: 'How much can a misconfigured AI agent cost?',
-        answer: 'We have personally debugged an agent that consumed $10,000 in API calls over a single weekend due to a recursive tool-use loop with no cost cap. Without per-session and per-day budget limits, an agent can easily spend more in a day than the entire pilot was budgeted for.',
+        answer: 'There is no ceiling unless you build one. An agent that calls tools in a loop, retrieves far more data than it needs, or keeps a very long conversation going spends tokens on every step. Without per-session and per-day budget limits, it can spend more in a day than a whole pilot was budgeted for.',
       },
       {
         question: 'When should you use human-in-the-loop versus full automation for AI agents?',
@@ -40,11 +40,9 @@ export const post: BlogPost = {
 
 <p>Building a demo AI agent that works in a controlled environment is straightforward. Getting that agent to work reliably in production, at scale, with real users, while staying within budget and meeting SLAs? That's an entirely different challenge.</p>
 
-<p>Over the past 18 months, we've deployed agentic AI systems across healthcare, financial services, retail, and enterprise IT. We've seen spectacular successes and painful failures. We've debugged agents that cost $10,000 in a weekend, agents that hallucinated confidential data into customer conversations, and agents that ground to a halt under real-world load.</p>
+<p class="blog-updated"><em>Updated 13 December 2026: the examples are now clearly general patterns, not client stories, and the model names reflect GPT-4o's retirement.</em></p>
 
-<p>The good news: every failure taught us something. The patterns of what works—and what doesn't—are now clear. This post distills five hard-won lessons from deploying agentic AI in production, with the real stories of what went wrong and how we fixed it.</p>
-
-<p>If you're planning to deploy AI agents in production, these lessons will save you months of pain and thousands of dollars in mistakes.</p>
+<p>Agents fail in production in a handful of predictable ways: they reach for data they should not use, they make judgment calls nobody checked, nobody can see why they were slow or wrong, they run up costs nobody capped, and tests that passed say little about how they behave with real users. This post takes those five one at a time, with what goes wrong and the pattern that prevents it.</p>
 
 <h2>Lesson 1: Start with Deterministic Guardrails, Not Open-Ended Autonomy</h2>
 
@@ -52,15 +50,11 @@ export const post: BlogPost = {
 
 <p>The promise of agentic AI is autonomy: give the agent a goal, and let it figure out how to achieve it. This works beautifully in demos. It fails catastrophically in production.</p>
 
-<p><strong>Real story:</strong> A financial services client deployed an agent to help customer service reps answer account questions. The agent had access to customer databases, transaction history, and account documents. The goal was simple: answer customer questions accurately.</p>
-
-<p>What happened: A customer asked a complex question about why a transfer was delayed. The agent, trying to be helpful, decided to check internal operations databases it technically had access to but wasn't intended to query. It found information about ongoing fraud investigations (unrelated to this customer) and mentioned "fraud investigation delays" in its response to the customer service rep. The rep, seeing this in the agent's response, mentioned it to the customer. The customer panicked and escalated. Within hours, the company was dealing with a compliance incident.</p>
-
-<p>The agent was doing exactly what it was trained to do: answer questions using available information. But it had no understanding of what information was <em>appropriate</em> to use in what contexts.</p>
+<p><strong>How it typically goes wrong:</strong> an agent that helps service staff answer account questions is given broad read access "so it can be helpful". Asked why a transfer is delayed, it looks in an internal system it can technically reach and repeats something it should never have shared. The agent did what it was built to do, answer with the information available, but nothing told it which information was <em>appropriate</em> for which question.</p>
 
 <h3>What Went Wrong</h3>
 
-<p>The agent had <strong>capability without constraint</strong>. It could access data and take actions, but had no hard rules about what it should or shouldn't do. The team assumed the LLM's "reasoning" would be sufficient to make appropriate decisions. It wasn't.</p>
+<p>The agent has <strong>capability without constraint</strong>. It can access data and take actions, but has no hard rules about what it should or shouldn't do. Relying on the model's "reasoning" to make appropriate decisions is not enough.</p>
 
 <p>LLMs are trained to be helpful, but they have no understanding of business rules, compliance requirements, or organizational policies. They optimize for answering the question, not for following unwritten rules about appropriateness.</p>
 
@@ -76,18 +70,18 @@ export const post: BlogPost = {
 <li><strong>Fail-safe defaults</strong>: When uncertain, the agent should default to "I can't help with that" rather than trying</li>
 </ul>
 
-<p>After implementing guardrails:</p>
+<p>With guardrails in place, the same agent looks like this:</p>
 
 <ul>
-<li>The agent could only access customer data for the specific customer in context</li>
-<li>Any query to operations databases required explicit approval workflow</li>
-<li>Responses were scanned for compliance keywords and flagged for review</li>
-<li>The agent had a defined list of question types it could answer; anything else was escalated to humans</li>
+<li>It can only read data for the customer in context</li>
+<li>Any query to internal operations systems goes through an approval step</li>
+<li>Responses are scanned for sensitive keywords and flagged for review</li>
+<li>It has a defined list of question types it may answer; anything else goes to a person</li>
 </ul>
 
 <h3>Implementation Pattern</h3>
 
-<p>Here's the practical pattern we now use:</p>
+<p>A practical pattern:</p>
 
 <p><strong>Step 1: Define scope explicitly.</strong> Create a written specification of exactly what the agent should do and—critically—what it should NOT do. Make this specification part of the system prompt.</p>
 
@@ -109,43 +103,23 @@ export const post: BlogPost = {
 
 <p>Many teams view human-in-the-loop as a temporary measure—something to remove once the agent is "good enough." This is backwards.</p>
 
-<p><strong>Real story:</strong> A healthcare client built an agent to help schedule patient appointments. The agent could check availability, understand patient preferences, and book appointments. To "maximize efficiency," they deployed it with full autonomy: patients could interact with the agent, and appointments were automatically booked.</p>
-
-<p>What happened: The agent worked well for straightforward cases (book a general checkup next Tuesday). But for complex cases (patient needs a specialist, has complex insurance, requires specific timing), the agent would make suboptimal decisions. Patients would get booked for the wrong specialist, or appointments that conflicted with insurance coverage, or times that didn't actually work given other constraints.</p>
-
-<p>By the time humans intervened (when patients called to complain), fixing the problems was much harder than if a human had been involved upfront. The "efficiency" gain was lost to rework and customer frustration.</p>
+<p><strong>How it typically goes wrong:</strong> a booking agent is given full autonomy to "maximise efficiency". It handles simple requests well, but on complicated ones (the right specialist, the right timing, constraints it cannot see) it makes poor choices, and people only step in after a customer complains, when fixing the mistake costs more than a person checking it first would have.</p>
 
 <h3>What Went Wrong</h3>
 
-<p>The team optimized for <strong>automation rate</strong> instead of <strong>outcome quality</strong>. They assumed that full automation was always better than human-assisted automation. But for complex, high-stakes decisions, human judgment is valuable.</p>
+<p>The mistake is optimizing for <strong>automation rate</strong> instead of <strong>outcome quality</strong>: assuming full automation is always better than automation a person checks. But for complex, high-stakes decisions, human judgment is valuable.</p>
 
-<p>The agent was actually quite good at gathering information and understanding context. But it wasn't good at making nuanced judgment calls about edge cases.</p>
+<p>Agents are often good at gathering information and understanding context, and weaker at nuanced judgment calls on edge cases.</p>
 
 <h3>The Solution: Design Human-in-the-Loop as a Permanent Feature</h3>
 
-<p>The fix was to <strong>embrace human-in-the-loop as a core feature</strong>, not a temporary workaround:</p>
+<p>The fix is to <strong>embrace human-in-the-loop as a core feature</strong>, not a temporary workaround:</p>
 
 <ul>
 <li><strong>Agent handles routine cases fully autonomously</strong>: Simple, straightforward appointments booked without human intervention</li>
 <li><strong>Agent escalates complex cases to humans</strong>: When the agent detects complexity or ambiguity, it gathers information and presents a recommendation to a human scheduler for approval</li>
-<li><strong>Humans focus on high-value work</strong>: Instead of handling every scheduling request, humans only handle the 20% that require judgment</li>
+<li><strong>Humans focus on high-value work</strong>: Instead of handling every request, people handle only the cases that need judgment</li>
 </ul>
-
-<p>After implementing human-in-the-loop:</p>
-
-<ul>
-<li>80% of appointments were fully automated (simple cases)</li>
-<li>20% were agent-assisted: agent did the research, human made the final decision</li>
-<li>Patient satisfaction increased significantly</li>
-<li>Rework decreased by 60%</li>
-<li>Overall efficiency still improved by 3x compared to fully manual</li>
-</ul>
-
-<div class="blog-stats">
-<div class="stat"><span class="stat-value">80%</span><span class="stat-label">Fully Automated (Simple Cases)</span></div>
-<div class="stat"><span class="stat-value">60%</span><span class="stat-label">Less Rework</span></div>
-<div class="stat"><span class="stat-value">3x</span><span class="stat-label">Overall Efficiency Gain</span></div>
-</div>
 
 <h3>Implementation Pattern</h3>
 
@@ -169,21 +143,17 @@ export const post: BlogPost = {
 
 <p>When an agent misbehaves in production, you need to understand why. Without proper observability, debugging AI agents is nearly impossible.</p>
 
-<p><strong>Real story:</strong> An enterprise IT client deployed an agent to answer employee questions about internal systems. The agent worked well in testing, but in production, users started complaining that responses were slow and sometimes incomplete.</p>
-
-<p>The engineering team tried to debug: Was it the LLM? The retrieval system? Network latency? They had no idea. They could see that requests were slow, but they couldn't see <em>where</em> the time was spent or <em>what</em> the agent was doing during that time.</p>
-
-<p>They spent two weeks adding logging after the fact, while the production agent continued to frustrate users.</p>
+<p><strong>How it typically goes wrong:</strong> an internal help agent works in testing, then users report slow and incomplete answers. Was it the model, the retrieval, the network? With only request and error logs, nobody can see <em>where</em> the time went or <em>what</em> the agent did, and logging has to be added after the fact while users wait.</p>
 
 <h3>What Went Wrong</h3>
 
-<p>The team treated the agent like a traditional application, adding basic logging (requests, responses, errors). But agents are fundamentally different: they make multiple LLM calls, query various data sources, use tools, and have complex internal state. Traditional logging doesn't capture this.</p>
+<p>Treating the agent like a traditional application, with basic logging of requests, responses and errors, is not enough. Agents are different: they make multiple LLM calls, query various data sources, use tools, and have complex internal state. Traditional logging doesn't capture this.</p>
 
-<p>Without visibility into the agent's internal reasoning, tool usage, and execution flow, debugging was guesswork.</p>
+<p>Without visibility into the agent's reasoning, tool use and execution flow, debugging is guesswork.</p>
 
 <h3>The Solution: Comprehensive Observability from Day One</h3>
 
-<p>After this incident, we now implement <strong>three layers of observability</strong> for every agent deployment — typically anchored on <a href="https://mlflow.org/docs/latest/genai/eval-monitor/" target="_blank" rel="noopener">MLflow GenAI evaluation</a> and <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a> for regression testing:</p>
+<p>Build <strong>three layers of observability</strong> into every agent — for example with <a href="https://mlflow.org/docs/latest/genai/eval-monitor/" target="_blank" rel="noopener">MLflow GenAI evaluation</a> and <a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noopener">promptfoo</a> for regression testing:</p>
 
 <h4>Layer 1: Distributed Tracing</h4>
 
@@ -250,21 +220,17 @@ export const post: BlogPost = {
 
 <h3>The Problem: Runaway Costs</h3>
 
-<p>LLM costs are variable and can spike unexpectedly. Without architectural controls, agents can easily cost 10-100x more than expected.</p>
+<p>LLM costs are variable and can spike unexpectedly. Without architectural controls, an agent can cost many times more than the estimate from testing.</p>
 
-<p><strong>Real story:</strong> A retail client deployed an agent to help customers find products. The agent could search the product catalog, answer questions, and make recommendations. In testing with synthetic data, costs were reasonable: about $0.05 per conversation.</p>
-
-<p>What happened: In production, some users engaged in very long conversations, asking many questions. Some conversations cost $5-10 in LLM tokens. Worse, the agent was retrieval-heavy: for every user question, it searched the product database and sent all results to the LLM. When users asked broad questions ("show me all shoes"), the agent would retrieve 1000+ products and send them to the LLM, generating massive prompts.</p>
-
-<p>In the first week, the agent cost $8,000 in LLM fees—16x the expected budget.</p>
+<p><strong>How it typically goes wrong:</strong> a product-search agent looks cheap per conversation in testing. In production, some people hold long conversations, and broad questions ("show me all shoes") make it retrieve hundreds of items and send them all to the model in one huge prompt. The cost per conversation climbs far past the estimate, and the monthly bill with it.</p>
 
 <h3>What Went Wrong</h3>
 
-<p>The team optimized for <strong>quality</strong> (give the LLM all available context) without considering <strong>cost</strong>. They assumed prompt engineering alone would control costs. But architectural decisions—how much data to retrieve, how often to call the LLM, how much context to include—dominate cost.</p>
+<p>The mistake is optimizing for <strong>quality</strong> (give the model all available context) without considering <strong>cost</strong>, and assuming prompt engineering alone will control it. But architectural decisions—how much data to retrieve, how often to call the LLM, how much context to include—dominate cost.</p>
 
 <h3>The Solution: Architect for Cost from the Start</h3>
 
-<p>We implemented multiple architectural cost controls:</p>
+<p>The architectural cost controls that matter:</p>
 
 <h4>1. Retrieval Limits and Relevance Ranking</h4>
 
@@ -285,8 +251,8 @@ export const post: BlogPost = {
 <h4>3. Model Tiering</h4>
 
 <ul>
-<li>Use smaller, cheaper models (GPT-4o-mini) for simple questions</li>
-<li>Use larger, more capable models (GPT-4o) only for complex questions requiring reasoning</li>
+<li>Use a smaller, cheaper model for simple questions</li>
+<li>Use a larger, more capable model only for complex questions requiring reasoning</li>
 <li>Classify question complexity first, then route to appropriate model</li>
 </ul>
 
@@ -306,16 +272,7 @@ export const post: BlogPost = {
 <li>Set daily budget alerts and hard caps</li>
 </ul>
 
-<p>After implementing these controls:</p>
-
-<ul>
-<li>Average conversation cost dropped from $2.50 to $0.12 (20x reduction)</li>
-<li>95th percentile conversation cost capped at $0.50 (was previously $10+)</li>
-<li>Total monthly cost dropped from projected $100K+ to $6K</li>
-<li>Quality remained high: user satisfaction scores unchanged</li>
-</ul>
-
-<div class="blog-callout callout-warning"><div class="callout-title">Cost Control Reality Check</div><p>Without architectural cost controls, one retail agent racked up ,000 in one week — 16x budget. After implementing retrieval limits, caching, and model tiering, average cost dropped from .50 to /usr/bin/bash.12 per conversation with no quality loss.</p></div>
+<div class="blog-callout callout-warning"><div class="callout-title">Plan for model retirements too</div><p>When this post was first written, the usual pairing for model tiering was GPT-4o-mini for simple questions and GPT-4o for harder ones. Both are being retired. OpenAI's API shuts down gpt-4o (2024-08-06 and 2024-11-20) and gpt-4o-mini on 14 January 2027 (the 2024-05-13 snapshot already on 23 October 2026). In Azure OpenAI, gpt-4o 2024-05-13 retires on 14 January 2027, and gpt-4o 2024-08-06, 2024-11-20 and gpt-4o-mini on 14 April 2027. Check the retirement pages (<a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI</a>, <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule" target="_blank" rel="noopener">Microsoft Foundry</a>) and re-test your tiers and your evaluations on the replacement before the date.</p></div>
 
 <h3>Implementation Pattern</h3>
 
@@ -341,21 +298,17 @@ export const post: BlogPost = {
 
 <p>Standard software testing relies on deterministic behavior: given input X, expect output Y. But LLM-based agents are non-deterministic: the same input can produce different outputs. Traditional unit tests and integration tests don't work.</p>
 
-<p><strong>Real story:</strong> An insurance client built an agent to help underwriters assess risk for new policies. They wrote extensive unit tests mocking LLM responses, and integration tests with fixed prompts and expected outputs. Tests passed. They deployed to production.</p>
-
-<p>What happened: In production, the agent's behavior diverged significantly from testing. Real user questions were more varied than test cases. The agent sometimes failed to call necessary tools, or called tools in the wrong order, or provided answers that were technically correct but not helpful.</p>
-
-<p>The traditional test suite gave false confidence: it validated that the code worked, but not that the <em>agent</em> worked.</p>
+<p><strong>How it typically goes wrong:</strong> a team tests its agent with mocked model responses and fixed prompts, and everything passes. In production, real questions are far more varied: the agent sometimes skips a tool it needs, calls tools in the wrong order, or gives answers that are correct but not useful. The tests proved the code worked, not that the <em>agent</em> worked.</p>
 
 <h3>What Went Wrong</h3>
 
-<p>The team tested the <strong>code</strong> but not the <strong>agent's reasoning behavior</strong>. Mocking LLM responses tests your error handling and business logic, but doesn't test whether the agent will actually behave correctly when using a real LLM.</p>
+<p>Such tests check the <strong>code</strong> but not the <strong>agent's reasoning behavior</strong>. Mocking LLM responses tests your error handling and business logic, but doesn't test whether the agent will actually behave correctly when using a real LLM.</p>
 
 <p>Agent behavior emerges from the interaction of prompts, tools, and LLM responses—you can't test this with mocks.</p>
 
 <h3>The Solution: Multi-Layered Testing Strategy</h3>
 
-<p>We now use a <strong>four-layer testing approach</strong> for agentic systems:</p>
+<p>Use a <strong>four-layer testing approach</strong> for agentic systems:</p>
 
 <h4>Layer 1: Unit Tests (Traditional)</h4>
 
@@ -413,7 +366,7 @@ export const post: BlogPost = {
 
 <p><strong>Step 1: Build a test scenario library.</strong> Collaborate with domain experts to create 50-100 realistic test scenarios covering the agent's intended use cases. Include happy paths, edge cases, and failure modes.</p>
 
-<p><strong>Step 2: Implement LLM-as-a-judge evaluation.</strong> For each test scenario, define success criteria. Use an LLM (GPT-4o works well) to evaluate whether the agent's response meets the criteria. This is far more robust than exact text matching.</p>
+<p><strong>Step 2: Implement LLM-as-a-judge evaluation.</strong> For each test scenario, define success criteria. Use a capable current model as the judge to evaluate whether the agent's response meets the criteria. This is far more robust than exact text matching.</p>
 
 <p><strong>Step 3: Run behavior tests in CI/CD.</strong> Before deploying, automatically run all test scenarios against the agent and evaluate results. Block deployment if success rate drops below threshold (e.g., 90%).</p>
 
@@ -598,7 +551,6 @@ export const post: BlogPost = {
 <li><strong>Architecture</strong>: Single application handling all agent logic</li>
 <li><strong>State</strong>: In-memory or simple Redis</li>
 <li><strong>Hosting</strong>: Single Azure App Service instance</li>
-<li><strong>Cost</strong>: $100-500/month</li>
 </ul>
 
 <h3>10K-100K Conversations/Month: Horizontal Scaling</h3>
@@ -608,7 +560,6 @@ export const post: BlogPost = {
 <li><strong>State</strong>: Redis cluster for distributed state</li>
 <li><strong>Hosting</strong>: Azure App Service with autoscaling (2-10 instances)</li>
 <li><strong>Caching</strong>: Add CDN for static content, Redis for LLM response caching</li>
-<li><strong>Cost</strong>: $500-5K/month</li>
 </ul>
 
 <h3>100K-1M Conversations/Month: Service Decomposition</h3>
@@ -619,7 +570,6 @@ export const post: BlogPost = {
 <li><strong>Hosting</strong>: Azure Container Apps or AKS with autoscaling</li>
 <li><strong>Caching</strong>: Multi-layer caching (CDN, Redis, Azure OpenAI prompt caching)</li>
 <li><strong>Queuing</strong>: Async processing for non-interactive workflows</li>
-<li><strong>Cost</strong>: $5K-50K/month</li>
 </ul>
 
 <h3>1M+ Conversations/Month: Distributed Architecture</h3>
@@ -630,7 +580,6 @@ export const post: BlogPost = {
 <li><strong>Hosting</strong>: AKS with sophisticated autoscaling and regional distribution</li>
 <li><strong>Caching</strong>: Aggressive multi-layer caching, custom vector caching</li>
 <li><strong>Optimization</strong>: Custom batching, specialized models, extensive caching</li>
-<li><strong>Cost</strong>: $50K-500K/month</li>
 </ul>
 
 <h2>Team Structure for AI Operations</h2>
@@ -669,7 +618,7 @@ export const post: BlogPost = {
 
 <p>Deploying agentic AI in production is fundamentally different from building demos. The five lessons we've covered—deterministic guardrails, human-in-the-loop, observability, cost architecture, and new testing paradigms—are not optional nice-to-haves. They're essential for any production agent deployment.</p>
 
-<p>Every team we've worked with has learned these lessons the hard way at some point. The ones who succeed are the ones who:</p>
+<p>Most teams learn these lessons the hard way at some point. The ones who succeed:</p>
 
 <ul>
 <li>Start with tight constraints and gradually expand autonomy</li>
@@ -683,7 +632,7 @@ export const post: BlogPost = {
 
 <p>The key is treating production AI agents not as experimental research projects, but as <strong>production systems</strong> requiring the same rigor, discipline, and operational excellence as any critical infrastructure.</p>
 
-<p>If you're planning a production AI agent deployment, don't learn these lessons the expensive way. Our <a href="/services/training">AI agent training programs</a> include production readiness workshops where we help you implement these patterns before deployment. Check out our other <a href="/resources/blog">AI engineering guides on the blog</a> for more practical advice on building production AI systems.</p>
+<p>If you're planning a production AI agent deployment, don't learn these lessons the expensive way. See our <a href="/services/training">training for organizations</a>, and the other <a href="/resources/blog">AI engineering guides on the blog</a>.</p>
 `,
     author: 'Gennoor Tech',
     date: '2026-02-12',
