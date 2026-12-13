@@ -22,6 +22,7 @@ import {
   Clock, Zap, BookOpen, TrendingUp, Send, Calendar, GraduationCap,
   Video, CheckCircle, Phone, X, Trash2,
 } from 'lucide-react'
+import { ask } from '@/components/admin/ui'
 
 // ─── Chart Components (Recharts, lazy loaded) ────────────────
 
@@ -292,7 +293,7 @@ export default function AdminDashboard() {
 
   function handleRefresh() { fetchAll(days) }
   async function generateReport() {
-    if (reportState.busy || !window.confirm("Generate today's report and email it to the report recipients now?")) return
+    if (reportState.busy || !(await ask({ title: "Email today's report now?", body: "Today's report is made and emailed to the report recipients.", yes: 'Email it' }))) return
     setReportState({ busy: true })
     try {
       const r = await fetch('/api/admin/daily-report', { method: 'POST' })
@@ -416,7 +417,7 @@ export default function AdminDashboard() {
   }
 
   async function deleteCallRequest(rowKey: string, name: string) {
-    if (!confirm(`Delete the call request from ${name || 'this person'}? This cannot be undone.`)) return
+    if (!(await ask({ title: `Delete the call request from ${name || 'this person'}?`, body: 'It is removed for good.', yes: 'Delete', danger: true }))) return
     setCallRequestsLoading(true)
     try {
       const res = await fetch('/api/admin/call-requests', {
@@ -430,7 +431,7 @@ export default function AdminDashboard() {
 
   async function bulkDeleteCallRequests() {
     if (selectedCallRequests.size === 0) return
-    if (!confirm(`Delete ${selectedCallRequests.size} call request(s)? This cannot be undone.`)) return
+    if (!(await ask({ title: `Delete ${selectedCallRequests.size} call request${selectedCallRequests.size === 1 ? '' : 's'}?`, body: 'They are removed for good.', yes: 'Delete', danger: true }))) return
     setCallRequestsDeleting(true)
     try {
       const res = await fetch('/api/admin/call-requests', {
@@ -1283,7 +1284,7 @@ export default function AdminDashboard() {
                       <Download className="w-3.5 h-3.5" /> Download Report ({selectedBookings.size})
                     </button>
                     <button onClick={async () => {
-                      if (!confirm(`Delete ${selectedBookings.size} booking(s)? This cannot be undone.`)) return
+                      if (!(await ask({ title: `Delete ${selectedBookings.size} booking${selectedBookings.size === 1 ? '' : 's'}?`, body: 'They are removed for good.', yes: 'Delete', danger: true }))) return
                       setBookingDeleting(true)
                       try {
                         const res = await fetch('/api/bookings/appointments', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rowKeys: [...selectedBookings] }) })
