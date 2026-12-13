@@ -3,10 +3,11 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { type BlogPostMeta } from '@/data/blog-posts'
-import { CheckCircle } from 'lucide-react'
+import { CheckCircle, Search, X } from 'lucide-react'
 import { useSubscribe } from '@/hooks/useSubscribe'
 import { FilterBar, Pagination, usePage } from '@/components/academy/CatalogControls'
 import BlogArt from '@/components/blog/BlogArt'
+import { KIND_LABEL, TOPICS, kindOf, matchesSearch, topicOf, type Kind } from '@/lib/blog-topics'
 
 /**
  * Blog list in the Apple idiom, per the redesign handoff: dark featured
@@ -20,11 +21,13 @@ type TimeFilter = 'all' | 'week' | 'month'
 
 interface BlogListClientProps {
   posts: BlogPostMeta[]
-  categories: string[]
 }
 
-export default function BlogListClient({ posts, categories }: BlogListClientProps) {
+export default function BlogListClient({ posts }: BlogListClientProps) {
+  // Seven plain topics instead of 26 categories, guides or news, and a search (src/lib/blog-topics.ts)
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
+  const [kind, setKind] = useState<Kind | 'all'>('all')
+  const [query, setQuery] = useState('')
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest')
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('all')
   // One field and one button; the address is confirmed from the email we send (src/hooks/useSubscribe.ts)
@@ -35,8 +38,10 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
 
     // Category filter
     if (activeCategory) {
-      result = result.filter(p => p.category === activeCategory)
+      result = result.filter(p => topicOf(p) === activeCategory)
     }
+    if (kind !== 'all') result = result.filter(p => kindOf(p) === kind)
+    if (query.trim()) result = result.filter(p => matchesSearch(p, query))
 
     // Time filter
     if (timeFilter !== 'all') {
@@ -58,12 +63,17 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
     })
 
     return result
-  }, [posts, activeCategory, sortOrder, timeFilter])
+  }, [posts, activeCategory, sortOrder, timeFilter, kind, query])
 
-  const hero = filtered.find(p => p.featured === 'hero') || filtered[0]
+  const activeFilters = (activeCategory ? 1 : 0) + (timeFilter !== 'all' ? 1 : 0) + (kind !== 'all' ? 1 : 0)
+  const narrowed = activeFilters > 0 || !!query.trim()
+  // The featured article leads only the whole list; a reader who narrowed it sees just what they asked for.
+  const hero = narrowed ? undefined : filtered.find(p => p.featured === 'hero') || filtered[0]
   const rest = filtered.filter(p => p.slug !== hero?.slug)
-  const pg = usePage(`${activeCategory}|${sortOrder}|${timeFilter}`, rest.length, 9)
-  const activeFilters = (activeCategory ? 1 : 0) + (timeFilter !== 'all' ? 1 : 0)
+  const pg = usePage(`${activeCategory}|${sortOrder}|${timeFilter}|${kind}|${query}`, rest.length, 9)
+  const counts = useMemo(() => Object.fromEntries(TOPICS.map(t => [t.key, posts.filter(p => topicOf(p) === t.key).length])), [posts])
+  const topic = TOPICS.find(t => t.key === activeCategory)
+  const resetAll = () => { setActiveCategory(null); setTimeFilter('all'); setSortOrder('newest'); setKind('all'); setQuery('') }
 
   return (
     <>
@@ -109,20 +119,38 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
       <section className="bg-gray-50 px-8 pt-10 pb-14">
         <div className="max-w-[1080px] mx-auto">
           <div id="catalog-top" />
+          <div className="relative max-w-6xl mx-auto mb-4">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={e => setQuery(e.target.value.slice(0, 100))}
+              placeholder="Search: Copilot, agents, governance..."
+              aria-label="Search the articles"
+              className="w-full h-11 pl-11 pr-11 rounded-full bg-raised border border-gray-200 text-[15px] text-gray-900 placeholder:text-gray-500 focus:outline-none focus:border-primary-600"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery('')} aria-label="Clear the search" className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 grid place-items-center rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100">
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
           <FilterBar
             quickKey="category"
             activeCount={activeFilters}
-            onReset={() => { setActiveCategory(null); setTimeFilter('all'); setSortOrder('newest') }}
+            onReset={resetAll}
             sort="date"
             desc={sortOrder === 'newest'}
             onDirection={() => setSortOrder(o => (o === 'newest' ? 'oldest' : 'newest'))}
             groups={[
-              { key: 'category', label: 'Category', allLabel: 'All', value: activeCategory ?? 'all', onChange: id => setActiveCategory(id === 'all' ? null : id), options: categories.map(c => ({ id: c, label: c })) },
+              { key: 'category', label: 'Topic', allLabel: `All (${posts.length})`, value: activeCategory ?? 'all', onChange: id => setActiveCategory(id === 'all' ? null : id), options: TOPICS.filter(t => counts[t.key]).map(t => ({ id: t.key, label: `${t.label} (${counts[t.key]})` })) },
+              { key: 'kind', label: 'Kind', allLabel: 'Guides and news', value: kind, onChange: id => setKind(id as Kind | 'all'), options: (['guide', 'news'] as Kind[]).map(k => ({ id: k, label: KIND_LABEL[k] })) },
               { key: 'time', label: 'Time range', allLabel: 'All time', value: timeFilter, onChange: id => setTimeFilter(id as TimeFilter), options: [{ id: 'week', label: 'This week' }, { id: 'month', label: 'This month' }] },
             ]}
           />
-          <p className="text-[13px] text-gray-400 mb-5 -mt-4" aria-live="polite">
+          <p className="text-[13px] text-gray-500 mb-5 -mt-4" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+            {topic && <> · Learn it with us: <Link href={topic.course.href} className="st-link text-primary-600 font-semibold">{topic.course.label}</Link></>}
           </p>
 
           {/* Empty state */}
@@ -130,10 +158,10 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
             <div className="text-center py-12">
               <p className="text-lg font-semibold text-gray-900 mb-2">No articles found</p>
               <p className="text-sm text-gray-500 mb-6">
-                Try adjusting your filters or selecting a different time range.
+                Try other words, another topic or all time.
               </p>
               <button
-                onClick={() => { setActiveCategory(null); setTimeFilter('all'); setSortOrder('newest') }}
+                onClick={resetAll}
                 className="pill-secondary"
               >
                 Reset filters
@@ -154,7 +182,7 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
                   <BlogArt post={post} main={44} className="h-[108px] shrink-0 border-b border-gray-200" />
                   <article className="flex flex-col flex-1 px-6 pt-5 pb-6">
                     <div className="text-[10.5px] font-semibold tracking-[0.12em] uppercase text-primary-600 mb-2.5">
-                      {post.category}
+                      {TOPICS.find(t => t.key === topicOf(post))?.label}{kindOf(post) === 'guide' ? ' · Guide' : ''}
                     </div>
                     <h3 className="text-[16.5px] font-bold leading-[1.3] tracking-[-0.01em] mb-2">
                       {post.title}
