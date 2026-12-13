@@ -6,7 +6,11 @@ import { useRouter } from 'next/navigation'
 import GennoorCareTile from '@/components/admin/GennoorCareTile'
 import CrmStatsTile from '@/components/admin/CrmStatsTile'
 import { TimeSlider, LeadLocalTime, InfoTip } from '@/components/crm/shared'
-import { ADMIN_GLOSSARY } from '@/lib/admin-glossary'
+import { ADMIN_GLOSSARY as GLOSSARY_BY_NAME } from '@/lib/admin-glossary'
+
+// The glossary is keyed by the old Title Case names; labels are in sentence case now, so it is read either way.
+const GLOSSARY_LOWER: Record<string, string> = Object.fromEntries(Object.entries(GLOSSARY_BY_NAME).map(([k, v]) => [k.toLowerCase(), v]))
+const ADMIN_GLOSSARY = new Proxy(GLOSSARY_BY_NAME, { get: (t, k: string) => t[k] ?? GLOSSARY_LOWER[String(k).toLowerCase()] }) as Record<string, string>
 import { istInstant, isoToIstParts, leadTimeZone, formatInZone } from '@/lib/crm/timezones'
 import dynamic from 'next/dynamic'
 import {
@@ -18,6 +22,7 @@ import {
   Clock, Zap, BookOpen, TrendingUp, Send, Calendar, GraduationCap,
   Video, CheckCircle, Phone, X, Trash2,
 } from 'lucide-react'
+import { ask } from '@/components/admin/ui'
 
 // ─── Chart Components (Recharts, lazy loaded) ────────────────
 
@@ -288,7 +293,7 @@ export default function AdminDashboard() {
 
   function handleRefresh() { fetchAll(days) }
   async function generateReport() {
-    if (reportState.busy || !window.confirm("Generate today's report and email it to the report recipients now?")) return
+    if (reportState.busy || !(await ask({ title: "Email today's report now?", body: "Today's report is made and emailed to the report recipients.", yes: 'Email it' }))) return
     setReportState({ busy: true })
     try {
       const r = await fetch('/api/admin/daily-report', { method: 'POST' })
@@ -412,7 +417,7 @@ export default function AdminDashboard() {
   }
 
   async function deleteCallRequest(rowKey: string, name: string) {
-    if (!confirm(`Delete the call request from ${name || 'this person'}? This cannot be undone.`)) return
+    if (!(await ask({ title: `Delete the call request from ${name || 'this person'}?`, body: 'It is removed for good.', yes: 'Delete', danger: true }))) return
     setCallRequestsLoading(true)
     try {
       const res = await fetch('/api/admin/call-requests', {
@@ -426,7 +431,7 @@ export default function AdminDashboard() {
 
   async function bulkDeleteCallRequests() {
     if (selectedCallRequests.size === 0) return
-    if (!confirm(`Delete ${selectedCallRequests.size} call request(s)? This cannot be undone.`)) return
+    if (!(await ask({ title: `Delete ${selectedCallRequests.size} call request${selectedCallRequests.size === 1 ? '' : 's'}?`, body: 'They are removed for good.', yes: 'Delete', danger: true }))) return
     setCallRequestsDeleting(true)
     try {
       const res = await fetch('/api/admin/call-requests', {
@@ -658,48 +663,44 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800">
       <MenuBridge activeTab={activeTab} badges={badges} onSelect={selectFromMenu} />
-      {/* Header */}
-      <header className="bg-surface border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-        <div className="w-full px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-y-2 gap-x-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div>
-              <h1 className="text-base font-semibold text-gray-800">Gennoor Admin</h1>
-              <p className="text-xs text-gray-500 break-words">
-                {session?.user?.email || 'Dashboard'} &middot; {setupData?.environment || ''}
-                {lastUpdated && <> &middot; Updated {lastUpdated.toLocaleTimeString()}</>}
-              </p>
-            </div>
+      {/* The dashboard's own controls: the period first, then the report and refresh. The frame above already says where you are. */}
+      <div className="sticky top-0 z-30 bg-gray-50/95 backdrop-blur border-b border-gray-200">
+        <div className="w-full px-4 lg:px-6 py-2.5 flex flex-wrap items-center gap-y-2 gap-x-3">
+          {showPeriod && <>
+          <div role="group" aria-label="Period" className="inline-flex rounded-lg border border-gray-200 bg-gray-100 p-0.5">
+            {[
+              { label: 'Today', days: 0, key: 'today' },
+              { label: 'Yesterday', days: 1, key: 'yesterday' },
+              { label: '7 days', days: 7, key: '7' },
+              { label: '14 days', days: 14, key: '14' },
+              { label: '30 days', days: 30, key: '30' },
+            ].map(f => (
+              <button key={f.key} onClick={() => handleDaysChange(f.days, f.key)} aria-pressed={activeFilter === f.key} className={`px-3 py-1.5 text-[13px] rounded-md whitespace-nowrap transition-colors ${activeFilter === f.key ? 'bg-raised text-gray-900 font-semibold shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}>{f.label}</button>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {showPeriod && <>
-            <div className="flex bg-gray-100 rounded-lg p-0.5">
-              {[
-                { label: 'Today', days: 0, key: 'today' },
-                { label: 'Yesterday', days: 1, key: 'yesterday' },
-                { label: '7d', days: 7, key: '7' },
-                { label: '14d', days: 14, key: '14' },
-                { label: '30d', days: 30, key: '30' },
-              ].map(f => (
-                <button key={f.key} onClick={() => handleDaysChange(f.days, f.key)} className={`px-3.5 py-2 text-[13px] font-medium rounded-md transition-colors ${activeFilter === f.key ? 'bg-primary-600 text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>{f.label}</button>
-              ))}
-            </div>
-            <div className="relative">
-              <input type="date" value={customDate} onChange={e => handleCustomDate(e.target.value)} max={new Date().toISOString().slice(0, 10)} className={`px-2.5 py-1.5 text-xs rounded-md border transition-colors w-[130px] ${activeFilter === 'custom' ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-200 bg-raised text-gray-500 hover:border-gray-300'}`} title="Custom date: show data from this date to today" />
-            </div>
-            </>}
-            <button onClick={() => setAutoRefresh(!autoRefresh)} className={`px-2.5 py-1.5 text-xs rounded-md transition-colors ${autoRefresh ? 'bg-gray-100 text-gray-700' : 'text-gray-400 hover:text-gray-600'}`} title={autoRefresh ? 'Auto-refresh ON (60s)' : 'Auto-refresh OFF'}>
-              <Clock className="w-3.5 h-3.5" />
+          <label className="inline-flex items-center gap-1.5 text-xs text-gray-500">
+            <span className="hidden sm:inline">From</span>
+            <input type="date" value={customDate} onChange={e => handleCustomDate(e.target.value)} max={new Date().toISOString().slice(0, 10)} aria-label="Show from this date to today" className={`h-8 px-2 text-xs rounded-lg border transition-colors w-[132px] ${activeFilter === 'custom' ? 'border-primary-500 bg-primary-50 text-primary-700' : 'border-gray-200 bg-raised text-gray-600 hover:border-gray-400'}`} title="Custom date: show data from this date to today" />
+          </label>
+          </>}
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <span className="hidden md:inline text-xs text-gray-500">
+              {setupData?.environment ? <>{setupData.environment}{lastUpdated && ' · '}</> : null}
+              {lastUpdated && <>Updated {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</>}
+            </span>
+            {reportState.msg && <span role="status" className={`text-xs ${reportState.ok ? 'text-green-700' : 'text-red-700'}`}>{reportState.msg}</span>}
+            <button onClick={() => setAutoRefresh(!autoRefresh)} aria-pressed={autoRefresh} className={`inline-flex items-center gap-1.5 h-8 px-2.5 text-xs rounded-lg border transition-colors ${autoRefresh ? 'border-gray-200 bg-raised text-gray-700' : 'border-transparent text-gray-500 hover:text-gray-800'}`} title={autoRefresh ? 'Refreshes every minute. Press to stop.' : 'Not refreshing by itself. Press to refresh every minute.'}>
+              <Clock className="w-3.5 h-3.5" /><span className="hidden sm:inline">{autoRefresh ? 'Auto' : 'Auto off'}</span>
             </button>
-            <button onClick={generateReport} disabled={reportState.busy} className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-primary-600 hover:bg-primary-700 text-white transition-colors disabled:opacity-60" title="Make today's report and email it with the Excel file">
-              <FileText className="w-3.5 h-3.5" /> {reportState.busy ? 'Generating…' : 'Generate report'}
+            <button onClick={handleRefresh} disabled={loading} aria-label="Refresh now" title="Refresh now" className="inline-flex items-center justify-center h-8 w-8 rounded-lg border border-gray-200 bg-raised text-gray-600 hover:border-gray-400 hover:text-gray-900 disabled:opacity-50"><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /></button>
+            <button onClick={generateReport} disabled={reportState.busy} className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold rounded-lg bg-primary-600 hover:bg-primary-700 text-white transition-colors disabled:opacity-60" title="Make today's report and email it with the Excel file">
+              <FileText className="w-3.5 h-3.5" /> {reportState.busy ? 'Making the report…' : 'Email today\'s report'}
             </button>
-            {reportState.msg && <span role="status" className={`text-xs ${reportState.ok ? 'text-green-600' : 'text-red-600'}`}>{reportState.msg}</span>}
-            <button onClick={handleRefresh} disabled={loading} className="p-2 text-gray-400 hover:text-primary-600 transition-colors"><RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /></button>
           </div>
         </div>
-      </header>
+      </div>
 
-      <div className="w-full px-4 sm:px-5 py-3 overflow-x-hidden">
+      <div className="w-full px-4 lg:px-6 py-4 lg:py-5 overflow-x-hidden">
         <div className="flex flex-col md:flex-row gap-4 md:gap-5">
           {/* Content Area */}
           <div className="flex-1 min-w-0">
@@ -726,16 +727,16 @@ export default function AdminDashboard() {
 
             {/* Key engagement metrics */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-              <StatCard icon={Eye} label="Page Views" value={data.totalViews} color="blue" />
+              <StatCard icon={Eye} label="Page views" value={data.totalViews} color="blue" />
               <StatCard icon={Users} label="Sessions" value={(data as any).totalSessions || 0} color="teal" />
-              <StatCard icon={Clock} label="Avg Duration" value={0} color="amber" subtitle={`${Math.round((data as any).avgSessionDuration || 0)}s`} />
-              <StatCard icon={TrendingUp} label="Pages / Session" value={0} color="purple" subtitle={`${((data as any).avgPagesPerSession || 0).toFixed(1)}`} />
-              <StatCard icon={AlertTriangle} label="Bounce Rate" value={0} color="blue" subtitle={`${((data as any).bounceRate || 0).toFixed(1)}%`} />
+              <StatCard icon={Clock} label="Avg duration" value={0} color="amber" subtitle={`${Math.round((data as any).avgSessionDuration || 0)}s`} />
+              <StatCard icon={TrendingUp} label="Pages / session" value={0} color="purple" subtitle={`${((data as any).avgPagesPerSession || 0).toFixed(1)}`} />
+              <StatCard icon={AlertTriangle} label="Bounce rate" value={0} color="blue" subtitle={`${((data as any).bounceRate || 0).toFixed(1)}%`} />
             </div>
 
             {/* Visitors & server health */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Users} label="New Visitors" value={(data as any).newVisitors || 0} color="teal" />
+              <StatCard icon={Users} label="New visitors" value={(data as any).newVisitors || 0} color="teal" />
               <StatCard icon={RefreshCw} label="Returning" value={(data as any).returningVisitors || 0} color="amber" />
               <StatCard icon={Mail} label="Enquiries" value={data.totalEnquiries} color="purple" />
               <StatCard icon={Calendar} label="Bookings" value={filteredBookings.length} color="blue" />
@@ -743,17 +744,17 @@ export default function AdminDashboard() {
 
             {/* Trends */}
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Daily Page Views" subtitle={getFilterLabel()}>
+              <Panel title="Daily page views" subtitle={getFilterLabel()}>
                 {chartDates.length === 0 ? <Empty /> : <AreaChartComponent data={chartDates} color="#2563eb" />}
               </Panel>
-              <Panel title="Sessions Trend" subtitle={getFilterLabel()}>
+              <Panel title="Sessions trend" subtitle={getFilterLabel()}>
                 {(() => { const sd = (data as any).sessionsByDate; if (!sd || Object.keys(sd).length === 0) return <Empty />; const d = Object.entries(sd).sort().map(([date, val]) => ({ name: new Date(date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), value: val as number })); return <AreaChartComponent data={d} color="#0d9488" /> })()}
               </Panel>
             </div>
 
             {/* Conversion Funnel */}
             {(data as any).conversionFunnel && (data as any).conversionFunnel.length > 0 && (
-              <Panel title="Conversion Funnel" subtitle="Visitor journey from landing to action">
+              <Panel title="Conversion funnel" subtitle="Visitor journey from landing to action">
                 <div className="flex items-end gap-4 justify-center py-4 px-4">
                   {((data as any).conversionFunnel as { step: string; users: number }[]).map((step, i, arr) => {
                     const maxUsers = Math.max(...arr.map(s => s.users), 1)
@@ -778,7 +779,7 @@ export default function AdminDashboard() {
 
             {/* Acquisition + behaviour */}
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Acquisition Channels" subtitle="First touch, per visitor">
+              <Panel title="Acquisition channels" subtitle="First touch, per visitor">
                 {(() => { const ch = (data as any).channels as [string, number][] | undefined; return !ch || ch.length === 0 ? <Empty /> : <BarChartComponent data={ch.map(([name, value]) => ({ name, value }))} color="#0ea5e9" /> })()}
               </Panel>
               <Panel title="Engagement" subtitle="Guide scroll depth, CTA clicks, abandoned forms">
@@ -798,30 +799,30 @@ export default function AdminDashboard() {
 
             {/* Hourly traffic + top pages */}
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Traffic by Hour (UTC)" subtitle="When visitors come">
+              <Panel title="Traffic by hour (UTC)" subtitle="When visitors come">
                 {(() => { const ht = (data as any).hourlyTraffic; if (!ht || ht.length === 0) return <Empty />; return <BarChartComponent data={ht.map((h: any) => ({ name: `${h.hour}:00`, value: h.views }))} color="#8b5cf6" /> })()}
               </Panel>
-              <Panel title="Top Pages" subtitle="Most visited">
+              <Panel title="Top pages" subtitle="Most visited">
                 {data.topPages.length === 0 ? <Empty /> : <BarChartComponent data={data.topPages.slice(0, 10).map(([name, value]) => ({ name: name.length > 25 ? name.slice(0, 25) + '...' : name, value }))} />}
               </Panel>
             </div>
 
             {/* Page performance + landing pages */}
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Page Performance" subtitle="Avg time on page (seconds)">
+              <Panel title="Page performance" subtitle="Avg time on page (seconds)">
                 {(() => { const pp = (data as any).pagePerformance; if (!pp || pp.length === 0) return <Empty text="Not enough data" />; return <BarChartComponent data={pp.slice(0, 10).map((p: any) => ({ name: (p.page || '').length > 25 ? p.page.slice(0, 25) + '...' : p.page, value: Math.round(p.avgTime) }))} color="#0d9488" /> })()}
               </Panel>
-              <Panel title="Top Landing Pages" subtitle="Where visitors enter">
+              <Panel title="Top landing pages" subtitle="Where visitors enter">
                 {(() => { const lp = (data as any).topLandingPages; if (!lp || lp.length === 0) return <Empty />; return <BarChartComponent data={(lp as [string, number][]).slice(0, 8).map(([name, value]) => ({ name: name.length > 25 ? name.slice(0, 25) + '...' : name, value }))} color="#f59e0b" /> })()}
               </Panel>
             </div>
 
             {/* Referrers + enquiry breakdown */}
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Traffic Sources">
+              <Panel title="Traffic sources">
                 {data.topReferrers.length === 0 ? <Empty text="No referral traffic" /> : <PieChartComponent data={data.topReferrers.map(([name, value]) => ({ name, value }))} />}
               </Panel>
-              <Panel title="Enquiry Breakdown">
+              <Panel title="Enquiry breakdown">
                 {Object.keys(data.enquiryByType).length === 0 ? <Empty /> : <PieChartComponent data={Object.entries(data.enquiryByType).map(([name, value]) => ({ name: name.replace(/-/g, ' '), value }))} />}
               </Panel>
             </div>
@@ -832,21 +833,21 @@ export default function AdminDashboard() {
         {activeTab === 'traffic' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Eye} label="Page Views" value={data.totalViews} color="blue" />
+              <StatCard icon={Eye} label="Page views" value={data.totalViews} color="blue" />
               <StatCard icon={Users} label="Countries" tip="How many different countries your visitors came from." value={data.topCountries.length} color="teal" />
               <StatCard icon={MapPin} label="Cities" tip="How many different cities your visitors came from." value={data.topCities.length} color="amber" />
               <StatCard icon={ExternalLink} label="Referrers" tip="How many different websites sent visitors to you." value={data.topReferrers.length} color="purple" />
             </div>
-            <Panel title="Traffic Trend" subtitle={getFilterLabel()}>
+            <Panel title="Traffic trend" subtitle={getFilterLabel()}>
               {chartDates.length === 0 ? <Empty /> : <AreaChartComponent data={chartDates} color="#2563eb" />}
             </Panel>
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Top Countries">{data.topCountries.length === 0 ? <Empty /> : <BarChartComponent data={data.topCountries.map(([name, value]) => ({ name, value }))} color="#0d9488" />}</Panel>
-              <Panel title="Top Cities">{data.topCities.length === 0 ? <Empty /> : <BarChartComponent data={data.topCities.map(([name, value]) => ({ name, value }))} color="#f59e0b" />}</Panel>
+              <Panel title="Top countries">{data.topCountries.length === 0 ? <Empty /> : <BarChartComponent data={data.topCountries.map(([name, value]) => ({ name, value }))} color="#0d9488" />}</Panel>
+              <Panel title="Top cities">{data.topCities.length === 0 ? <Empty /> : <BarChartComponent data={data.topCities.map(([name, value]) => ({ name, value }))} color="#f59e0b" />}</Panel>
             </div>
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Top Pages"><RankedList items={data.topPages} /></Panel>
-              <Panel title="Traffic Sources">{data.topReferrers.length === 0 ? <Empty /> : <PieChartComponent data={data.topReferrers.map(([name, value]) => ({ name, value }))} />}</Panel>
+              <Panel title="Top pages"><RankedList items={data.topPages} /></Panel>
+              <Panel title="Traffic sources">{data.topReferrers.length === 0 ? <Empty /> : <PieChartComponent data={data.topReferrers.map(([name, value]) => ({ name, value }))} />}</Panel>
             </div>
           </div>
         )}
@@ -855,16 +856,16 @@ export default function AdminDashboard() {
         {activeTab === 'enquiries' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Mail} label="Total Enquiries" value={data.totalEnquiries} color="blue" />
+              <StatCard icon={Mail} label="Total enquiries" value={data.totalEnquiries} color="blue" />
               <StatCard icon={BookOpen} label="Training" value={data.enquiryByType['TrainingEnquiry'] || data.enquiryByType['training'] || 0} color="teal" />
               <StatCard icon={FileText} label="Certification" value={data.enquiryByType['CertificationEnquiry'] || data.enquiryByType['certification'] || 0} color="amber" />
-              <StatCard icon={Users} label="Expert Calls" value={data.enquiryByType['ExpertCallBooking'] || data.enquiryByType['expert-call'] || 0} color="purple" />
-              <StatCard icon={Users} label="Cowork Registrations" value={data.enquiryByType['ClaudeCoworkRegistration'] || 0} color="blue" />
+              <StatCard icon={Users} label="Expert calls" value={data.enquiryByType['ExpertCallBooking'] || data.enquiryByType['expert-call'] || 0} color="purple" />
+              <StatCard icon={Users} label="Cowork registrations" value={data.enquiryByType['ClaudeCoworkRegistration'] || 0} color="blue" />
             </div>
-            <Panel title="Enquiry Breakdown">
+            <Panel title="Enquiry breakdown">
               {Object.keys(data.enquiryByType).length === 0 ? <Empty /> : <PieChartComponent data={Object.entries(data.enquiryByType).map(([name, value]) => ({ name: name.replace(/-/g, ' '), value }))} />}
             </Panel>
-            <Panel title="Recent Enquiries" subtitle={`${periodEnquiries.length} · ${periodText}`} action={periodEnquiries.length > 0 ? <ExportButton onClick={() => downloadCSV(periodEnquiries as any, 'enquiries')} /> : undefined}>
+            <Panel title="Recent enquiries" subtitle={`${periodEnquiries.length} · ${periodText}`} action={periodEnquiries.length > 0 ? <ExportButton onClick={() => downloadCSV(periodEnquiries as any, 'enquiries')} /> : undefined}>
               {periodEnquiries.length === 0 ? <Empty text={`No enquiries · ${periodText}`} /> : (
                 <div className="overflow-x-auto max-h-[70vh] overflow-y-auto"><table className="w-full text-sm"><thead><tr className="sticky top-0 bg-gray-50 text-xs uppercase tracking-wide text-gray-500"><th className="text-left px-3 py-2 font-medium">Type</th><th className="text-left px-3 py-2 font-medium">Name</th><th className="text-left px-3 py-2 font-medium">Email</th><th className="text-left px-3 py-2 font-medium">Course</th><th className="text-left px-3 py-2 font-medium">Date</th></tr></thead>
                 <tbody>{periodEnquiries.map((e, i) => (
@@ -879,16 +880,16 @@ export default function AdminDashboard() {
         {activeTab === 'cowork' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Users} label="Total Registrations" tip="People who registered for the Cowork session in the selected dates." value={filteredCoworkRegs.length} color="blue" />
+              <StatCard icon={Users} label="Total registrations" tip="People who registered for the Cowork session in the selected dates." value={filteredCoworkRegs.length} color="blue" />
               <StatCard icon={Globe} label="Countries" tip="How many different countries the Cowork registrations came from." value={filteredCoworkByCountry.length} color="teal" />
               <StatCard icon={Clock} label="Timezones" tip="How many different timezones the Cowork registrants are in. Helps pick a session time." value={filteredCoworkByTz.length} color="amber" />
-              <StatCard icon={Users} label="With Company" tip="Registrations that included a company name. A rough sign of business interest." value={filteredCoworkRegs.filter(r => r.company).length} color="purple" />
+              <StatCard icon={Users} label="With company" tip="Registrations that included a company name. A rough sign of business interest." value={filteredCoworkRegs.filter(r => r.company).length} color="purple" />
             </div>
             <div className="grid lg:grid-cols-2 gap-5">
-              <Panel title="By Country" tip="Where Cowork registrants are located." subtitle={getFilterLabel()}>{filteredCoworkByCountry.length > 0 ? <PieChartComponent data={filteredCoworkByCountry} /> : <Empty text="No registrations yet" />}</Panel>
-              <Panel title="By Timezone" tip="The timezones of Cowork registrants. Helps pick a session time that suits most." subtitle={getFilterLabel()}>{filteredCoworkByTz.length > 0 ? <BarChartComponent data={filteredCoworkByTz.slice(0, 10)} dataKey="value" color="#0d9488" /> : <Empty text="No registrations yet" />}</Panel>
+              <Panel title="By country" tip="Where Cowork registrants are located." subtitle={getFilterLabel()}>{filteredCoworkByCountry.length > 0 ? <PieChartComponent data={filteredCoworkByCountry} /> : <Empty text="No registrations yet" />}</Panel>
+              <Panel title="By timezone" tip="The timezones of Cowork registrants. Helps pick a session time that suits most." subtitle={getFilterLabel()}>{filteredCoworkByTz.length > 0 ? <BarChartComponent data={filteredCoworkByTz.slice(0, 10)} dataKey="value" color="#0d9488" /> : <Empty text="No registrations yet" />}</Panel>
             </div>
-            <Panel title="All Registrations" subtitle={`${filteredCoworkRegs.length} total — ${getFilterLabel()}`} action={filteredCoworkRegs.length > 0 ? <ExportButton onClick={() => downloadCSV(filteredCoworkRegs as any, 'cowork-registrations')} /> : undefined}>
+            <Panel title="All registrations" subtitle={`${filteredCoworkRegs.length} total — ${getFilterLabel()}`} action={filteredCoworkRegs.length > 0 ? <ExportButton onClick={() => downloadCSV(filteredCoworkRegs as any, 'cowork-registrations')} /> : undefined}>
               {filteredCoworkRegs.length === 0 ? <Empty text="No registrations yet" /> : (
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="sticky top-0 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
                   <th className="text-left px-3 py-2 font-medium">Name</th>
@@ -938,26 +939,26 @@ export default function AdminDashboard() {
           return (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Users} label="Total Learners" value={summary.totalLearners} color="blue" />
-              <StatCard icon={BookOpen} label="Active Learners" value={summary.activeLearners} color="teal" />
-              <StatCard icon={CheckCircle} label="With Completions" value={summary.learnersWithCompletion} color="amber" />
-              <StatCard icon={GraduationCap} label="New This Period" value={filteredLearners.length} color="purple" />
+              <StatCard icon={Users} label="Total learners" value={summary.totalLearners} color="blue" />
+              <StatCard icon={BookOpen} label="Active learners" value={summary.activeLearners} color="teal" />
+              <StatCard icon={CheckCircle} label="With completions" value={summary.learnersWithCompletion} color="amber" />
+              <StatCard icon={GraduationCap} label="New this period" value={filteredLearners.length} color="purple" />
             </div>
 
             <div className="grid lg:grid-cols-2 gap-5">
-              <Panel title="Sign-in Method" subtitle={`${summary.totalLearners} total learners`}>
+              <Panel title="Sign-in method" subtitle={`${summary.totalLearners} total learners`}>
                 {providerData.length > 0 ? <PieChartComponent data={providerData} /> : <Empty text="No learners yet" />}
               </Panel>
-              <Panel title="Avg. Progress by Chapter" subtitle="Average completion % per chapter">
+              <Panel title="Avg. progress by chapter" subtitle="Average completion % per chapter">
                 {chapterData.length > 0 ? <BarChartComponent data={chapterData} dataKey="value" color="#0d9488" /> : <Empty text="No progress data yet" />}
               </Panel>
             </div>
 
-            <Panel title="Chapter Completions" subtitle="Number of learners who completed each chapter">
+            <Panel title="Chapter completions" subtitle="Number of learners who completed each chapter">
               {completionData.length > 0 ? <BarChartComponent data={completionData} dataKey="value" color="#2563eb" /> : <Empty text="No completions yet" />}
             </Panel>
 
-            <Panel title="All Learners" subtitle={`${learners.length} registered`} action={learners.length > 0 ? <ExportButton onClick={() => downloadCSV(learners as any, 'academy-learners')} /> : undefined}>
+            <Panel title="All learners" subtitle={`${learners.length} registered`} action={learners.length > 0 ? <ExportButton onClick={() => downloadCSV(learners as any, 'academy-learners')} /> : undefined}>
               {learners.length === 0 ? <Empty text="No learners yet" /> : (
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="sticky top-0 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
                   <th className="text-left px-3 py-2 font-medium">Name</th>
@@ -991,7 +992,7 @@ export default function AdminDashboard() {
             </Panel>
 
             {summary.byCourse.length > 0 && (
-              <Panel title="Course Breakdown" subtitle="Learners and completions per course">
+              <Panel title="Course breakdown" subtitle="Learners and completions per course">
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="sticky top-0 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
                   <th className="text-left px-3 py-2 font-medium">Course</th>
                   <th className="text-left px-3 py-2 font-medium">Learners</th>
@@ -1033,10 +1034,10 @@ export default function AdminDashboard() {
           return (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={Send} label="Total Sent" value={emailLogs?.totalSent || 0} color="teal" />
+              <StatCard icon={Send} label="Total sent" value={emailLogs?.totalSent || 0} color="teal" />
               <StatCard icon={XCircle} label="Failed" value={emailLogs?.totalFailed || 0} color="purple" />
-              <StatCard icon={Users} label="Unique Recipients" value={emailLogs?.uniqueRecipients || 0} color="blue" />
-              <StatCard icon={Mail} label="Total Emails" value={emailLogs?.total || 0} color="amber" />
+              <StatCard icon={Users} label="Unique recipients" value={emailLogs?.uniqueRecipients || 0} color="blue" />
+              <StatCard icon={Mail} label="Total emails" value={emailLogs?.total || 0} color="amber" />
             </div>
 
             {/* Inner filter tabs */}
@@ -1066,7 +1067,7 @@ export default function AdminDashboard() {
 
             {/* Failed emails detail (always visible if there are failures) */}
             {emailFilter === 'all' && failedLogs.length > 0 && (
-              <Panel title="Failed Emails" subtitle={`${failedLogs.length} delivery failure${failedLogs.length !== 1 ? 's' : ''}`}>
+              <Panel title="Failed emails" subtitle={`${failedLogs.length} delivery failure${failedLogs.length !== 1 ? 's' : ''}`}>
                 <div className="space-y-2">
                   {failedLogs.slice(0, 10).map((log, i) => (
                     <div key={i} className="flex items-start gap-3 p-3 bg-red-50 rounded-lg border border-red-100">
@@ -1108,7 +1109,7 @@ export default function AdminDashboard() {
           return (
           <div className="space-y-6 animate-fadeIn">
             <Panel
-              title="Call Requests"
+              title="Call requests"
               subtitle={`${visibleCallRequests.length} of ${callRequests.length} · ${periodText} · from the website "Book a Call" form`}
               action={
                 <div className="flex items-center gap-2 flex-wrap">
@@ -1237,7 +1238,7 @@ export default function AdminDashboard() {
               <StatCard icon={Clock} label="Pending" value={filteredBookings.filter(b => b.status === 'pending').length} color="amber" />
               <StatCard icon={CheckCircle} label="Accepted" value={filteredBookings.filter(b => b.status === 'accepted').length} color="teal" />
               <StatCard icon={XCircle} label="Rejected" value={filteredBookings.filter(b => b.status === 'rejected').length} color="purple" />
-              <StatCard icon={AlertTriangle} label="Change Requested" value={filteredBookings.filter(b => b.status === 'change-requested').length} color="blue" />
+              <StatCard icon={AlertTriangle} label="Change requested" value={filteredBookings.filter(b => b.status === 'change-requested').length} color="blue" />
             </div>
             {filteredBookings.length > 0 && (() => {
               const total = filteredBookings.length
@@ -1259,7 +1260,7 @@ export default function AdminDashboard() {
                 </Panel>
               )
             })()}
-            <Panel title="Booking Requests" subtitle={`${filteredBookings.length} ${bookingStatusFilter === 'all' ? 'total' : bookingStatusFilter} · ${periodText}`} action={
+            <Panel title="Booking requests" subtitle={`${filteredBookings.length} ${bookingStatusFilter === 'all' ? 'total' : bookingStatusFilter} · ${periodText}`} action={
               <div className="flex items-center gap-2 flex-wrap">
                 <select value={bookingStatusFilter} onChange={e => { setBookingStatusFilter(e.target.value); setBookingPage(1) }} className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-lg bg-raised text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-500">
                   <option value="all">All statuses</option>
@@ -1283,7 +1284,7 @@ export default function AdminDashboard() {
                       <Download className="w-3.5 h-3.5" /> Download Report ({selectedBookings.size})
                     </button>
                     <button onClick={async () => {
-                      if (!confirm(`Delete ${selectedBookings.size} booking(s)? This cannot be undone.`)) return
+                      if (!(await ask({ title: `Delete ${selectedBookings.size} booking${selectedBookings.size === 1 ? '' : 's'}?`, body: 'They are removed for good.', yes: 'Delete', danger: true }))) return
                       setBookingDeleting(true)
                       try {
                         const res = await fetch('/api/bookings/appointments', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rowKeys: [...selectedBookings] }) })
@@ -1754,16 +1755,16 @@ export default function AdminDashboard() {
         {activeTab === 'storage' && (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={HardDrive} label="Total Files" value={totalFiles} color="blue" />
-              <StatCard icon={Database} label="Total Size" value={0} color="teal" subtitle={formatBytes(totalSize)} />
+              <StatCard icon={HardDrive} label="Total files" value={totalFiles} color="blue" />
+              <StatCard icon={Database} label="Total size" value={0} color="teal" subtitle={formatBytes(totalSize)} />
               <StatCard icon={Server} label="Containers" value={storageData?.containers.length || 0} color="amber" />
-              <StatCard icon={FileText} label="Recent Uploads" value={filteredBlobs.length} color="purple" />
+              <StatCard icon={FileText} label="Recent uploads" value={filteredBlobs.length} color="purple" />
             </div>
             <div className="grid md:grid-cols-2 gap-5">
-              <Panel title="Storage by Container (KB)">{!storageData?.containers.length ? <Empty /> : <BarChartComponent data={storageData.containers.map(c => ({ name: c.name, value: Math.round(c.totalSizeBytes / 1024) }))} />}</Panel>
-              <Panel title="Files by Container">{!storageData?.containers.length ? <Empty /> : <PieChartComponent data={storageData.containers.map(c => ({ name: c.name, value: c.blobCount }))} />}</Panel>
+              <Panel title="Storage by container (KB)">{!storageData?.containers.length ? <Empty /> : <BarChartComponent data={storageData.containers.map(c => ({ name: c.name, value: Math.round(c.totalSizeBytes / 1024) }))} />}</Panel>
+              <Panel title="Files by container">{!storageData?.containers.length ? <Empty /> : <PieChartComponent data={storageData.containers.map(c => ({ name: c.name, value: c.blobCount }))} />}</Panel>
             </div>
-            <Panel title="Recent Files" subtitle={getFilterLabel()} action={filteredBlobs.length > 0 ? <ExportButton onClick={() => downloadCSV(filteredBlobs as any, 'storage-files')} /> : undefined}>
+            <Panel title="Recent files" subtitle={getFilterLabel()} action={filteredBlobs.length > 0 ? <ExportButton onClick={() => downloadCSV(filteredBlobs as any, 'storage-files')} /> : undefined}>
               {filteredBlobs.length === 0 ? <Empty text="No files found" /> : (
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="sticky top-0 bg-gray-50 text-xs uppercase tracking-wide text-gray-500"><th className="text-left px-3 py-2 font-medium">File</th><th className="text-left px-3 py-2 font-medium">Container</th><th className="text-left px-3 py-2 font-medium">Size</th><th className="text-left px-3 py-2 font-medium">Modified</th></tr></thead>
                 <tbody>{filteredBlobs.map((b, i) => (
@@ -1781,33 +1782,33 @@ export default function AdminDashboard() {
               <Panel title="Application Insights"><div className="text-center py-12"><Activity className="w-12 h-12 text-gray-300 mx-auto mb-3" /><p className="text-gray-500">App Insights not configured or unavailable</p><p className="text-xs text-gray-400 mt-1">Set APPINSIGHTS_APP_ID and APPINSIGHTS_API_KEY in your environment</p></div></Panel>
             ) : (<>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatCard icon={Server} label="Server Requests" value={Math.round(serverRequests)} color="blue" />
-                <StatCard icon={Zap} label="Avg Response (ms)" value={avgResponseTime} color="teal" />
-                <StatCard icon={AlertTriangle} label="Failed Requests" value={Math.round(failedRequests)} color="amber" />
+                <StatCard icon={Server} label="Server requests" value={Math.round(serverRequests)} color="blue" />
+                <StatCard icon={Zap} label="Avg response (ms)" value={avgResponseTime} color="teal" />
+                <StatCard icon={AlertTriangle} label="Failed requests" value={Math.round(failedRequests)} color="amber" />
                 <StatCard icon={Activity} label="Availability %" value={Math.round(availability * 100) / 100} color="purple" />
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Daily Unique Users">{(() => { const d = extractTimeSeriesRows(insightsData.dailyUsers); return d.length ? <AreaChartComponent data={d} color="#2563eb" /> : <Empty /> })()}</Panel>
-                <Panel title="Response Time Trend">{(() => { const d = extractTimeSeriesRows(insightsData.responseTimeTrend); return d.length ? <AreaChartComponent data={d.map(r => ({ ...r, value: Math.round(r.value) }))} color="#f59e0b" /> : <Empty /> })()}</Panel>
+                <Panel title="Daily unique users">{(() => { const d = extractTimeSeriesRows(insightsData.dailyUsers); return d.length ? <AreaChartComponent data={d} color="#2563eb" /> : <Empty /> })()}</Panel>
+                <Panel title="Response time trend">{(() => { const d = extractTimeSeriesRows(insightsData.responseTimeTrend); return d.length ? <AreaChartComponent data={d.map(r => ({ ...r, value: Math.round(r.value) }))} color="#f59e0b" /> : <Empty /> })()}</Panel>
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Peak Traffic Hours">{(() => { const d = extractQueryRows(insightsData?.peakHours); return d.length ? <BarChartComponent data={d.map(r => ({ name: `${r.name}:00`, value: r.value }))} color="#8b5cf6" /> : <Empty /> })()}</Panel>
-                <Panel title="Custom Events">{(() => { const d = extractQueryRows(insightsData?.eventsSummary); return d.length ? <BarChartComponent data={d.slice(0, 10).map(r => ({ ...r, name: r.name.length > 20 ? r.name.slice(0, 20) + '...' : r.name }))} color="#0d9488" /> : <Empty text="No events tracked" /> })()}</Panel>
+                <Panel title="Peak traffic hours">{(() => { const d = extractQueryRows(insightsData?.peakHours); return d.length ? <BarChartComponent data={d.map(r => ({ name: `${r.name}:00`, value: r.value }))} color="#8b5cf6" /> : <Empty /> })()}</Panel>
+                <Panel title="Custom events">{(() => { const d = extractQueryRows(insightsData?.eventsSummary); return d.length ? <BarChartComponent data={d.slice(0, 10).map(r => ({ ...r, name: r.name.length > 20 ? r.name.slice(0, 20) + '...' : r.name }))} color="#0d9488" /> : <Empty text="No events tracked" /> })()}</Panel>
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Device Types">{(() => { const d = extractQueryRows(insightsData?.deviceTypes); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
-                <Panel title="Operating Systems">{(() => { const d = extractQueryRows(insightsData?.operatingSystems); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
+                <Panel title="Device types">{(() => { const d = extractQueryRows(insightsData?.deviceTypes); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
+                <Panel title="Operating systems">{(() => { const d = extractQueryRows(insightsData?.operatingSystems); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Browser Distribution">{(() => { const d = extractQueryRows(insightsData.browsers); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
-                <Panel title="Top Countries (Server)">{(() => { const d = extractQueryRows(insightsData.countries); return d.length ? <BarChartComponent data={d} color="#8b5cf6" /> : <Empty /> })()}</Panel>
+                <Panel title="Browser distribution">{(() => { const d = extractQueryRows(insightsData.browsers); return d.length ? <PieChartComponent data={d} /> : <Empty /> })()}</Panel>
+                <Panel title="Top countries (server)">{(() => { const d = extractQueryRows(insightsData.countries); return d.length ? <BarChartComponent data={d} color="#8b5cf6" /> : <Empty /> })()}</Panel>
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Top Pages (Server)">{(() => { const d = extractQueryRows(insightsData.topPages); return d.length ? <BarChartComponent data={d.map(r => ({ ...r, name: r.name.length > 25 ? r.name.slice(0, 25) + '...' : r.name }))} color="#0d9488" /> : <Empty /> })()}</Panel>
-                <Panel title="Slowest Pages (ms)">{(() => { const d = extractQueryRows(insightsData?.slowestPages); return d.length ? <BarChartComponent data={d.map(r => ({ name: r.name.length > 25 ? r.name.slice(0, 25) + '...' : r.name, value: Math.round(r.value) }))} color="#f59e0b" /> : <Empty /> })()}</Panel>
+                <Panel title="Top pages (server)">{(() => { const d = extractQueryRows(insightsData.topPages); return d.length ? <BarChartComponent data={d.map(r => ({ ...r, name: r.name.length > 25 ? r.name.slice(0, 25) + '...' : r.name }))} color="#0d9488" /> : <Empty /> })()}</Panel>
+                <Panel title="Slowest pages (ms)">{(() => { const d = extractQueryRows(insightsData?.slowestPages); return d.length ? <BarChartComponent data={d.map(r => ({ name: r.name.length > 25 ? r.name.slice(0, 25) + '...' : r.name, value: Math.round(r.value) }))} color="#f59e0b" /> : <Empty /> })()}</Panel>
               </div>
               <div className="grid md:grid-cols-2 gap-5">
-                <Panel title="Error Types">{(() => { const d = extractQueryRows(insightsData.errors); return d.length ? <BarChartComponent data={d.map(r => ({ ...r, name: r.name.length > 20 ? r.name.slice(0, 20) + '...' : r.name }))} color="#ef4444" /> : <Empty text="No errors" /> })()}</Panel>
+                <Panel title="Error types">{(() => { const d = extractQueryRows(insightsData.errors); return d.length ? <BarChartComponent data={d.map(r => ({ ...r, name: r.name.length > 20 ? r.name.slice(0, 20) + '...' : r.name }))} color="#ef4444" /> : <Empty text="No errors" /> })()}</Panel>
                 <Panel title="Failed URLs">{(() => { const d = extractQueryRows(insightsData?.failedUrls); return d.length ? <BarChartComponent data={d.map(r => ({ ...r, name: r.name.length > 25 ? r.name.slice(0, 25) + '...' : r.name }))} color="#ef4444" /> : <Empty text="No failures" /> })()}</Panel>
               </div>
             </>)}
@@ -1816,7 +1817,7 @@ export default function AdminDashboard() {
 
         {/* ─── COMMENTS ──────────────────────────────────── */}
         {activeTab === 'comments' && (
-          <Panel title="Blog Comments" subtitle={`${periodComments.length} of the latest ${data.recentComments.length} · ${periodText} · ${data.activeComments} active / ${data.totalComments} all time`}>
+          <Panel title="Blog comments" subtitle={`${periodComments.length} of the latest ${data.recentComments.length} · ${periodText} · ${data.activeComments} active / ${data.totalComments} all time`}>
             {periodComments.length === 0 ? <Empty text={`No comments · ${periodText}`} /> : (
               <div className="space-y-3">{periodComments.map(c => (
                 <div key={c.rowKey} className={`bg-gray-50 border border-gray-200 rounded-lg p-4 ${c.status === 'hidden' ? 'opacity-40' : ''}`}>
@@ -1846,9 +1847,9 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard icon={FileText} label="Sitemap URLs" value={seoData.sitemapUrls} color="blue" />
-              <StatCard icon={Newspaper} label="Blog Posts" value={seoData.totalBlogPosts} color="teal" />
-              <StatCard icon={Globe} label="Key Pages Up" value={seoData.pagesUp} color="amber" />
-              <StatCard icon={BookOpen} label="Blog Categories" value={seoData.blogCategories.length} color="purple" />
+              <StatCard icon={Newspaper} label="Blog posts" value={seoData.totalBlogPosts} color="teal" />
+              <StatCard icon={Globe} label="Key pages up" value={seoData.pagesUp} color="amber" />
+              <StatCard icon={BookOpen} label="Blog categories" value={seoData.blogCategories.length} color="purple" />
             </div>
             {seoData.checklist.map(section => {
               const passCount = section.items.filter(i => i.status === 'pass').length
@@ -1874,7 +1875,7 @@ export default function AdminDashboard() {
                 </Panel>
               )
             })}
-            <Panel title="Key Pages Health" subtitle="HTTP status of important pages">
+            <Panel title="Key pages health" subtitle="HTTP status of important pages">
               <div className="grid sm:grid-cols-2 gap-2">{seoData.pageChecks.map(page => (
                 <div key={page.path} className="flex items-center gap-3 p-2.5 bg-gray-50 border border-gray-200 rounded-lg">
                   {page.ok ? <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" /> : <XCircle className="w-4 h-4 text-red-600 shrink-0" />}
@@ -1891,9 +1892,9 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard icon={Search} label="Sitemap URLs" value={seoData?.sitemapUrls || 0} color="blue" />
-              <StatCard icon={Globe} label="Google Indexed (90d)" value={gscData?.indexedCount || 0} color="amber" subtitle={!gscData ? 'Loading...' : gscData.configured === false ? 'Not configured' : undefined} />
-              <StatCard icon={Send} label="Last Manual Push" value={indexNowState.result?.submitted || 0} color="teal" />
-              <StatCard icon={Clock} label="Auto Trigger" value={0} color="purple" subtitle="Each main deploy" />
+              <StatCard icon={Globe} label="Google indexed (90d)" value={gscData?.indexedCount || 0} color="amber" subtitle={!gscData ? 'Loading...' : gscData.configured === false ? 'Not configured' : undefined} />
+              <StatCard icon={Send} label="Last manual push" value={indexNowState.result?.submitted || 0} color="teal" />
+              <StatCard icon={Clock} label="Auto trigger" value={0} color="purple" subtitle="Each main deploy" />
             </div>
 
             <Panel title="Automation" subtitle="One GitHub Actions workflow runs both Bing + Google in parallel">
@@ -1909,7 +1910,7 @@ export default function AdminDashboard() {
               </div>
             </Panel>
 
-            <Panel title="Google Coverage" subtitle={gscData?.checkedAt ? `Live from Search Console API — checked ${new Date(gscData.checkedAt).toLocaleString()}` : 'Live from Search Console API'}>
+            <Panel title="Google coverage" subtitle={gscData?.checkedAt ? `Live from Search Console API — checked ${new Date(gscData.checkedAt).toLocaleString()}` : 'Live from Search Console API'}>
               {!gscData ? (
                 <div className="flex items-center gap-3 p-4 bg-gray-50 border border-gray-200 rounded-lg"><RefreshCw className="w-4 h-4 animate-spin text-gray-400" /><p className="text-sm text-gray-500">Loading Google data...</p></div>
               ) : gscData.configured === false ? (
@@ -2003,7 +2004,7 @@ export default function AdminDashboard() {
               )}
             </Panel>
 
-            <Panel title="Search Engine Status" subtitle="Where each engine stands">
+            <Panel title="Search engine status" subtitle="Where each engine stands">
               <div className="space-y-4">
                 <div className="flex items-center gap-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
                   <div className="w-10 h-10 bg-raised border border-amber-300 rounded-lg flex items-center justify-center shrink-0"><Search className="w-5 h-5 text-amber-600" /></div>
@@ -2031,7 +2032,7 @@ export default function AdminDashboard() {
               </div>
             </Panel>
 
-            <Panel title="Manual Push" subtitle="On-demand submit between cron runs">
+            <Panel title="Manual push" subtitle="On-demand submit between cron runs">
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <div className="text-sm text-gray-600">
                   <p>Submits <strong>all {seoData?.sitemapUrls || 0}</strong> URLs from <code className="text-xs px-1.5 py-0.5 bg-gray-100 rounded">/sitemap.xml</code> to IndexNow immediately. Use after publishing time-sensitive content (the cron handles the rest every 4 days).</p>
@@ -2062,7 +2063,7 @@ export default function AdminDashboard() {
               </div>
             </Panel>
 
-            <Panel title="Quick Actions" subtitle="Search engine tools">
+            <Panel title="Quick actions" subtitle="Search engine tools">
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{[
                 { title: 'Google Search Console', description: 'Check indexed pages & request indexing', href: 'https://search.google.com/search-console', icon: Search },
                 { title: 'Bing Webmaster Tools', description: 'Submit URLs & check crawl status', href: 'https://www.bing.com/webmasters', icon: Globe },
@@ -2086,18 +2087,18 @@ export default function AdminDashboard() {
         {activeTab === 'certificates' && (
           <div className="space-y-6 animate-fadeIn">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={GraduationCap} label="Total Issued" value={certData?.summary?.issued || 0} color="blue" />
-              <StatCard icon={Users} label="Unique Learners" value={certData?.summary?.uniqueLearners || 0} color="teal" />
+              <StatCard icon={GraduationCap} label="Total issued" value={certData?.summary?.issued || 0} color="blue" />
+              <StatCard icon={Users} label="Unique learners" value={certData?.summary?.uniqueLearners || 0} color="teal" />
               <StatCard icon={TrendingUp} label="Issued (7d)" value={certData?.summary?.past7 || 0} color="amber" />
               <StatCard icon={XCircle} label="Revoked" value={certData?.summary?.revoked || 0} color="purple" />
             </div>
             <div className="grid lg:grid-cols-2 gap-5">
-              <Panel title="Issuances by Course" subtitle="All time, per course">
+              <Panel title="Issuances by course" subtitle="All time, per course">
                 {(certData?.perCourse || []).length === 0 ? <Empty /> : (
                   <RankedList items={(certData?.perCourse || []).slice(0, 10).map(c => [c.title || c.slug, c.count] as [string, number])} />
                 )}
               </Panel>
-              <Panel title="Recent Issuances" subtitle={`${periodCerts.length} · ${periodText} (of the latest ${certData?.recent?.length || 0})`} action={periodCerts.length > 0 ? <ExportButton onClick={() => downloadCSV(periodCerts as any, 'certificates')} /> : undefined}>
+              <Panel title="Recent issuances" subtitle={`${periodCerts.length} · ${periodText} (of the latest ${certData?.recent?.length || 0})`} action={periodCerts.length > 0 ? <ExportButton onClick={() => downloadCSV(periodCerts as any, 'certificates')} /> : undefined}>
                 {periodCerts.length === 0 ? <Empty text={`No certificates · ${periodText}`} /> : (
                   <div className="max-h-[500px] overflow-y-auto -mx-2 px-2 space-y-2">
                     {periodCerts.map(c => (
@@ -2122,12 +2123,12 @@ export default function AdminDashboard() {
           <div className="space-y-6 animate-fadeIn">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard icon={MessageSquare} label="Reviews" value={feedbackData?.summary?.total || 0} color="blue" />
-              <StatCard icon={CheckCircle} label="Avg Rating" value={feedbackData?.summary?.total ? Math.round((feedbackData.summary.avgRating || 0) * 10) / 10 : 0} color="teal" subtitle={`${feedbackData?.summary?.avgRating || 0}★`} />
-              <StatCard icon={CheckCircle2} label="5★ Reviews" value={feedbackData?.summary?.fiveStar || 0} color="amber" />
+              <StatCard icon={CheckCircle} label="Avg rating" value={feedbackData?.summary?.total ? Math.round((feedbackData.summary.avgRating || 0) * 10) / 10 : 0} color="teal" subtitle={`${feedbackData?.summary?.avgRating || 0}★`} />
+              <StatCard icon={CheckCircle2} label="5★ reviews" value={feedbackData?.summary?.fiveStar || 0} color="amber" />
               <StatCard icon={AlertTriangle} label="Low (1-2★)" value={feedbackData?.summary?.lowRated || 0} color="purple" />
             </div>
             <div className="grid lg:grid-cols-2 gap-5">
-              <Panel title="By Course" subtitle="Avg rating + review count, all time">
+              <Panel title="By course" subtitle="Avg rating + review count, all time">
                 {(feedbackData?.perCourse || []).length === 0 ? <Empty /> : (
                   <div className="space-y-2.5">
                     {(feedbackData?.perCourse || []).slice(0, 12).map(c => (
@@ -2140,7 +2141,7 @@ export default function AdminDashboard() {
                   </div>
                 )}
               </Panel>
-              <Panel title="Recent Reviews" subtitle={`${periodFeedback.length} · ${periodText} (of the latest ${feedbackData?.recent?.length || 0})`}>
+              <Panel title="Recent reviews" subtitle={`${periodFeedback.length} · ${periodText} (of the latest ${feedbackData?.recent?.length || 0})`}>
                 {periodFeedback.length === 0 ? <Empty text={`No reviews · ${periodText}`} /> : (
                   <div className="max-h-[500px] overflow-y-auto -mx-2 px-2 space-y-2">
                     {periodFeedback.map((r, i) => (
@@ -2165,11 +2166,11 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <StatCard icon={Lock} label="Sign-ins" value={periodAuthLog.length} color="blue" />
-              <StatCard icon={Users} label="Unique Admins" value={new Set(periodAuthLog.map(l => l.email)).size} color="teal" />
+              <StatCard icon={Users} label="Unique admins" value={new Set(periodAuthLog.map(l => l.email)).size} color="teal" />
               <StatCard icon={Globe} label="Unique IPs" value={new Set(periodAuthLog.map(l => l.ip)).size} color="amber" />
               <StatCard icon={Clock} label="All recorded" value={authLog.length} color="purple" />
             </div>
-            <Panel title="Admin Sign-in History" subtitle={`${periodAuthLog.length} · ${periodText} (of the latest ${authLog.length})`}>
+            <Panel title="Admin sign-in history" subtitle={`${periodAuthLog.length} · ${periodText} (of the latest ${authLog.length})`}>
               {periodAuthLog.length === 0 ? <Empty text={`No sign-ins · ${periodText}`} /> : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -2238,7 +2239,7 @@ export default function AdminDashboard() {
                 </div>
               )
             })}</div>
-            <Panel title="Quick Links" subtitle="External dashboards and tools">
+            <Panel title="Quick links" subtitle="External dashboards and tools">
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{[
                 { title: 'Google Analytics', description: 'Real-time traffic & behavior', href: 'https://analytics.google.com', icon: BarChart3 },
                 { title: 'Search Console', description: 'Indexing & search performance', href: 'https://search.google.com/search-console', icon: Search },
@@ -2265,27 +2266,25 @@ export default function AdminDashboard() {
 
 // ─── Reusable Components ─────────────────────────────────────
 
-function StatCard({ icon: Icon, label, value, color, subtitle, tip }: { icon: any; label: string; value: number; color: 'blue' | 'teal' | 'amber' | 'purple'; subtitle?: string; tip?: string }) {
-  const colors = { blue: 'bg-primary-100 text-primary-600', teal: 'bg-gray-100 text-gray-600', amber: 'bg-amber-100 text-amber-600', purple: 'bg-gray-100 text-gray-600' }
+function StatCard({ icon: Icon, label, value, subtitle, tip }: { icon: any; label: string; value: number; color?: 'blue' | 'teal' | 'amber' | 'purple'; subtitle?: string; tip?: string }) {
+  // A headline figure: a small label with its icon, the number, nothing else. The number takes no colour (docs/DESIGN.md, section 9).
   return (
-    <div className="admin-card bg-raised border border-gray-200 rounded-xl p-4 shadow-sm">
-      <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${colors[color]}`}><Icon className="w-5 h-5" /></div>
-        <div><p className="text-2xl font-bold text-gray-800">{subtitle || value.toLocaleString()}</p><p className="text-xs text-gray-500 flex items-center gap-1">{label}{(tip || ADMIN_GLOSSARY[label]) && <InfoTip text={tip || ADMIN_GLOSSARY[label]} />}</p></div>
-      </div>
+    <div className="admin-card bg-raised border border-gray-200 rounded-xl px-4 py-3 min-w-0">
+      <p className="text-xs text-gray-500 flex items-center gap-1.5"><Icon className="w-3.5 h-3.5 shrink-0 text-gray-400" strokeWidth={1.8} aria-hidden="true" /><span className="truncate">{label}</span>{(tip || ADMIN_GLOSSARY[label]) && <InfoTip text={tip || ADMIN_GLOSSARY[label]} />}</p>
+      <p className="mt-1 text-2xl font-semibold tracking-tight text-gray-900 break-words">{subtitle || value.toLocaleString()}</p>
     </div>
   )
 }
 
 function Panel({ title, subtitle, children, action, tip }: { title: string; subtitle?: string; children: React.ReactNode; action?: React.ReactNode; tip?: string }) {
   return (
-    <div className="admin-card bg-raised border border-gray-200 rounded-xl p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="min-w-0"><h2 className="text-sm font-semibold text-gray-800 flex items-center gap-1.5">{title}{(tip || ADMIN_GLOSSARY[title]) && <InfoTip text={tip || ADMIN_GLOSSARY[title]} />}</h2>{subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}</div>
+    <section className="admin-card bg-raised border border-gray-200 rounded-xl p-4 lg:p-5 min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+        <div className="min-w-0"><h2 className="text-sm leading-5 font-semibold tracking-normal text-gray-900 flex items-center gap-1.5">{title}{(tip || ADMIN_GLOSSARY[title]) && <InfoTip text={tip || ADMIN_GLOSSARY[title]} />}</h2>{subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}</div>
         {action}
       </div>
       {children}
-    </div>
+    </section>
   )
 }
 
@@ -2301,10 +2300,10 @@ function RankedList({ items }: { items: [string, number][] }) {
   ))}</div>)
 }
 
-function Empty({ text }: { text?: string }) { return <p className="text-gray-400 text-center py-8 text-sm">{text || 'No data yet'}</p> }
-function ExportButton({ onClick }: { onClick: () => void }) { return <button onClick={onClick} className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-gray-100 hover:bg-primary-50 text-gray-600 hover:text-primary-600 border border-gray-200 rounded-lg transition-colors"><Download className="w-3.5 h-3.5" />CSV</button> }
+function Empty({ text }: { text?: string }) { return <p className="text-gray-500 text-center py-8 text-sm">{text || 'Nothing in this period.'}</p> }
+function ExportButton({ onClick }: { onClick: () => void }) { return <button onClick={onClick} className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium bg-raised text-gray-700 hover:text-gray-900 border border-gray-200 hover:border-gray-400 rounded-lg transition-colors"><Download className="w-3.5 h-3.5" />Download CSV</button> }
 function StatusBadge({ status }: { status: string }) {
   const s = status?.toLowerCase() || 'unknown'
   const color = s === 'completed' ? 'bg-green-100 text-green-700' : s === 'pending' || s === 'submitted' ? 'bg-amber-100 text-amber-700' : s === 'error' || s === 'failed' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'
-  return <span className={`px-2 py-0.5 rounded text-xs font-medium capitalize ${color}`}>{status || 'unknown'}</span>
+  return <span className={`px-2 py-0.5 rounded-full text-xs font-medium capitalize whitespace-nowrap ${color}`}>{status || 'unknown'}</span>
 }

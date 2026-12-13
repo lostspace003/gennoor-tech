@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
-import { Check, ChevronDown, ChevronUp, Download, ExternalLink, GripVertical, Loader2, Mail, RefreshCw, Send, Trash2, UserPlus, Users, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, Download, ExternalLink, GripVertical, Loader2, RefreshCw, SearchX, Send, Trash2, UserPlus, Users, X } from 'lucide-react'
+import { AdminPage, EmptyState, Loading, Notice, Segmented, Tile, ask, btn as kitBtn, btnPrimary, field as kitField, label as kitLabel, small } from '@/components/admin/ui'
 import { DateRangeFilter, rangeBounds, type DateRange } from '@/components/crm/shared'
 
 type Kind = 'invite' | 'inside' | 'fit' | 'closing' | 'thanks' | 'payment' | 'reminder' | 'join' | 'kit'
@@ -13,9 +14,9 @@ interface EmailInfo { kind: Kind; title: string; when: string; to: string; group
 interface LeadRow { id: string; name: string; email: string; company: string; dumped?: unknown; sequence?: { stopped?: unknown }; reply?: { kind?: string } }
 interface Data { order: Kind[]; current: string; seats: number; fee: number; cohorts: { id: string; label: string }[]; settings: Record<string, Settings>; emails: EmailInfo[]; inviteLimit: number; online: boolean; testMode: boolean; registrations: Reg[] }
 
-const btn = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40'
-const primary = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40'
-const field = 'w-full text-sm border border-gray-200 rounded-md px-2.5 py-2 bg-raised focus:outline-none focus:border-blue-500'
+const btn = kitBtn
+const primary = btnPrimary
+const field = kitField
 const PAY: Record<Reg['payment'], string> = { pending: 'Not paid yet', paid: 'Paid', refunded: 'Refunded' }
 const SHORT: Record<Kind, string> = { invite: 'Invite', inside: 'Demos', fit: 'For you', closing: 'Closing', thanks: 'Thanks', payment: 'Pay', reminder: 'Reminder', join: 'Link', kit: 'Kit' }
 const NEED_LABEL = { joinUrl: 'Teams joining link', payment: 'How to pay', kitUrl: 'Kit download link' }
@@ -112,7 +113,7 @@ export default function WeekendAdminPage() {
 
   async function send() {
     if (!info) return
-    if (!confirm(`Send "${info.title}" to ${count} ${count === 1 ? 'person' : 'people'}?`)) return
+    if (!(await ask({ title: `Send "${info.title}" to ${count} ${count === 1 ? 'person' : 'people'}?`, body: 'The emails go out as soon as you press Send.', yes: 'Send' }))) return
     const j = await call('POST', { cohort, kind, onlyNew: !again, recipients }, 'send')
     if (!j) return
     setNotice(`Sent to ${j.sent}${j.skipped ? `. ${j.skipped} skipped (already had it, or already registered)` : ''}${j.stopped ? `. ${j.stopped} left out because they asked us to stop` : ''}${j.failed?.length ? `. Failed: ${j.failed.join(', ')}` : ''}`)
@@ -147,7 +148,7 @@ export default function WeekendAdminPage() {
   }
 
   async function remove(reg: Reg) {
-    if (!confirm(`Remove ${reg.name} from this weekend? This cannot be undone.`)) return
+    if (!(await ask({ title: `Remove ${reg.name} from this weekend?`, body: 'Their registration is deleted for good.', yes: 'Remove', danger: true }))) return
     setBusy(reg.id)
     const r = await fetch(`/api/admin/weekend?id=${encodeURIComponent(reg.id)}`, { method: 'DELETE' })
     if (!r.ok) setError((await r.json().catch(() => ({}))).error || 'Could not remove it')
@@ -166,105 +167,92 @@ export default function WeekendAdminPage() {
     XLSX.writeFile(wb, `ai-weekend-${cohort}.xlsx`)
   }
 
+  const paidIn = [`₹${paid.filter((r) => (r.currency || 'INR') === 'INR').reduce((n, r) => n + r.fee, 0).toLocaleString('en-IN')}`, ...(paid.some((r) => r.currency === 'USD') ? [`$${paid.filter((r) => r.currency === 'USD').reduce((n, r) => n + r.fee, 0).toFixed(2)}`] : [])].join(' + ')
+
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-semibold tracking-tight">AI Weekend</h1>
-          {data && (
-            <select value={cohort} onChange={(e) => setCohort(e.target.value)} className="text-sm border border-gray-200 rounded-md px-2.5 py-1.5 bg-raised" aria-label="Which weekend">
-              {data.cohorts.map((c) => <option key={c.id} value={c.id}>{c.label}{c.id === data.current ? ' (open now)' : ''}</option>)}
-            </select>
-          )}
-        </div>
-        <div className="flex items-center gap-2">
-          <a href="/ai-weekend" target="_blank" rel="noreferrer" className={btn}><ExternalLink className="w-3.5 h-3.5" />Public page</a>
-          <button onClick={load} className={btn}><RefreshCw className="w-3.5 h-3.5" />Refresh</button>
-        </div>
-      </div>
-
+    <AdminPage title="AI Weekend" description="Who registered for each weekend, their payments, and the weekend's own emails. Kept apart from the CRM."
+      meta={data ? (
+        <select value={cohort} onChange={(e) => setCohort(e.target.value)} className="h-8 text-[13px] border border-gray-200 rounded-lg px-2.5 bg-raised text-gray-800" aria-label="Which weekend">
+          {data.cohorts.map((c) => <option key={c.id} value={c.id}>{c.label}{c.id === data.current ? ' (open now)' : ''}</option>)}
+        </select>
+      ) : undefined}
+      actions={<>
+        <a href="/ai-weekend" target="_blank" rel="noreferrer" className={btn}><ExternalLink className="w-3.5 h-3.5" />Public page</a>
+        <button onClick={load} className={btn}><RefreshCw className="w-3.5 h-3.5" />Refresh</button>
+      </>}>
       {data && (data.online
-        ? data.testMode && <div className="mb-3 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-sm px-3 py-2">Online payment is in <b>test mode</b>. No real money moves. Switch to the live Razorpay keys when you are ready to take payments.</div>
-        : <div className="mb-3 rounded-md bg-gray-50 border border-gray-200 text-gray-700 text-sm px-3 py-2">Online payment is off because the Razorpay keys are not set. People reserve a seat and you mark them Paid by hand.</div>)}
-      {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
-      {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
+        ? data.testMode && <Notice tone="warning">Online payment is in <b>test mode</b>. No real money moves. Switch to the live Razorpay keys when you are ready to take payments.</Notice>
+        : <Notice tone="info">Online payment is off because the Razorpay keys are not set. People reserve a seat and you mark them Paid by hand.</Notice>)}
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>
 
-      {!data ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : (
+      {!data ? (error ? null : <Loading tiles={4} rows={4} />) : (
         <>
           {/* The weekend in four numbers */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4">
-            {[
-              [`${live.length}`, `of ${data.seats} seats taken`],
-              [`${paid.length}`, 'have paid'],
-              [`${pending.length}`, 'still to pay'],
-              [[`₹${paid.filter((r) => (r.currency || 'INR') === 'INR').reduce((n, r) => n + r.fee, 0).toLocaleString('en-IN')}`, ...(paid.some((r) => r.currency === 'USD') ? [`$${paid.filter((r) => r.currency === 'USD').reduce((n, r) => n + r.fee, 0).toFixed(2)}`] : [])].join(' + '), 'received'],
-            ].map(([big, small]) => (
-              <div key={small} className="rounded-xl border border-gray-200 bg-raised px-4 py-3">
-                <div className="text-2xl font-semibold tracking-tight">{big}</div>
-                <div className="text-xs text-gray-500">{small}</div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+            <Tile label="Seats taken" value={live.length} note={`of ${data.seats}`} />
+            <Tile label="Have paid" value={paid.length} />
+            <Tile label="Still to pay" value={pending.length} />
+            <Tile label="Received" value={paidIn} />
           </div>
 
-          <div className="flex gap-1 border-b border-gray-200 mb-4 text-sm">
-            {([['people', 'People', Users], ['emails', 'Emails', Mail]] as const).map(([id, label, Icon]) => (
-              <button key={id} onClick={() => { setTab(id); setNotice('') }} className={`inline-flex items-center gap-1.5 px-3 py-2 -mb-px border-b-2 ${tab === id ? 'border-gray-800 font-medium' : 'border-transparent text-gray-500 hover:text-gray-800'}`}><Icon className="w-4 h-4" />{label}</button>
-            ))}
+          <div className="mb-4">
+            <Segmented ariaLabel="AI Weekend sections" value={tab} onChange={(t) => { setTab(t); setNotice('') }} options={[{ key: 'people', label: 'People', count: all.length }, { key: 'emails', label: 'Emails' }]} />
           </div>
 
           {tab === 'people' ? (
             <>
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email, company" className="text-sm border border-gray-200 rounded-md px-2.5 py-2 w-64" />
-                <select value={payShown} onChange={(e) => setPayShown(e.target.value as typeof payShown)} aria-label="Payment" className="text-xs border border-gray-200 rounded-md px-2 py-1.5 bg-raised">
+                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email, company" className={`${field} !h-9 !py-0 sm:!w-64`} />
+                <select value={payShown} onChange={(e) => setPayShown(e.target.value as typeof payShown)} aria-label="Payment" className="h-9 text-[13px] border border-gray-200 rounded-lg px-2.5 bg-raised text-gray-800">
                   <option value="all">Every payment state</option>
                   <option value="paid">Paid</option>
                   <option value="pending">Not paid yet</option>
                   <option value="refunded">Refunded</option>
                 </select>
                 <span className="inline-flex flex-wrap items-center gap-1">
-                  <button type="button" onClick={() => setRange(null)} className={`px-2.5 py-1 text-xs rounded-full border ${!range ? 'bg-primary-600 text-white border-primary-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>Any date</button>
+                  <button type="button" onClick={() => setRange(null)} aria-pressed={!range} className={`h-8 px-2.5 text-xs font-medium rounded-lg border ${!range ? 'bg-primary-50 text-primary-700 border-primary-200' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>Any date</button>
                   <DateRangeFilter value={range || { days: -1, from: '', to: '' }} onChange={setRange} />
                 </span>
-                <span className="text-xs text-gray-400">{rows.length === all.length ? `${all.length} registered` : `${rows.length} of ${all.length}`}</span>
+                <span className="text-xs text-gray-500">{rows.length === all.length ? `${all.length} registered` : `${rows.length} of ${all.length}`}</span>
                 <span className="text-xs text-gray-500">{data.online ? 'Online payments are marked Paid by themselves. Change it by hand only for money received another way.' : 'Change Payment to Paid when the fee arrives.'}</span>
                 <button onClick={excel} disabled={!rows.length} className={`${btn} ml-auto`}><Download className="w-3.5 h-3.5" />Download Excel</button>
               </div>
               <div className="rounded-xl border border-gray-200 bg-raised overflow-auto">
                 <table className="w-full text-[13px] min-w-[820px]">
-                  <thead className="bg-gray-50 text-xs text-gray-500">
+                  <thead className="bg-gray-50 text-xs text-gray-600">
                     <tr>{['Person', 'Company', 'Phone', 'Came from', 'Registered', 'Payment', 'Emails sent', ''].map((h) => <th key={h} className="text-left px-3 py-2 font-medium">{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
-                      <tr key={r.id} className="border-t border-gray-100 align-top">
-                        <td className="px-3 py-2"><div className="font-medium text-gray-900">{r.name}</div><a href={`mailto:${r.email}`} className="text-blue-700 hover:underline break-all">{r.email}</a></td>
-                        <td className="px-3 py-2 text-gray-700">{r.company || <span className="text-gray-300">not given</span>}{r.role && <div className="text-xs text-gray-500">{r.role}</div>}</td>
+                      <tr key={r.id} className="border-t border-gray-200 align-top hover:bg-gray-50">
+                        <td className="px-3 py-2"><div className="font-medium text-gray-900">{r.name}</div><a href={`mailto:${r.email}`} className="text-primary-700 hover:underline break-all">{r.email}</a></td>
+                        <td className="px-3 py-2 text-gray-700">{r.company || <span className="text-gray-400">not given</span>}{r.role && <div className="text-xs text-gray-500">{r.role}</div>}</td>
                         <td className="px-3 py-2 whitespace-nowrap"><a href={`tel:${r.phone.replace(/[^\d+]/g, '')}`} className="text-gray-700 hover:underline">{r.phone}</a></td>
                         <td className="px-3 py-2 text-gray-600 break-words max-w-[170px]">{r.source || 'direct'}</td>
                         <td className="px-3 py-2 text-gray-500 whitespace-nowrap">{new Date(r.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</td>
                         <td className="px-3 py-2">
                           <select value={r.payment} disabled={busy === r.id} onChange={(e) => setPayment(r.id, e.target.value as Reg['payment'])} aria-label={`Payment for ${r.name}`}
-                            className={`text-xs rounded-md border px-2 py-1.5 ${r.payment === 'paid' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : r.payment === 'refunded' ? 'border-gray-200 bg-gray-50 text-gray-600' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+                            className={`h-8 text-xs rounded-lg border px-2 ${r.payment === 'paid' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : r.payment === 'refunded' ? 'border-gray-200 bg-gray-50 text-gray-600' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
                             {(Object.keys(PAY) as Reg['payment'][]).map((k) => <option key={k} value={k}>{PAY[k]}</option>)}
                           </select>
-                          {r.paymentId && <div className="mt-1 text-[11px] text-gray-400" title={r.paidAt ? `Paid online ${new Date(r.paidAt).toLocaleString('en-IN')}` : undefined}>online · {r.paymentId}</div>}
+                          {r.paymentId && <div className="mt-1 text-[11px] text-gray-500" title={r.paidAt ? `Paid online ${new Date(r.paidAt).toLocaleString('en-IN')}` : undefined}>online · {r.paymentId}</div>}
                           {r.coupon && <div className="mt-1 text-[11px] text-gray-500">{r.fee === 0 ? 'nothing to pay, ' : ''}code {r.coupon}</div>}
                         </td>
                         <td className="px-3 py-2">
                           <div className="flex flex-wrap gap-1">
                             {(['thanks', 'payment', 'reminder', 'join', 'kit'] as Kind[]).map((k) => r.emails?.[k]
-                              ? <span key={k} title={`Sent ${new Date(r.emails[k]).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`} className="inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700"><Check className="w-3 h-3" />{SHORT[k]}</span>
+                              ? <span key={k} title={`Sent ${new Date(r.emails[k]).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`} className="inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700"><Check className="w-3 h-3" />{SHORT[k]}</span>
                               : null)}
-                            {!Object.keys(r.emails || {}).length && <span className="text-xs text-gray-300">none yet</span>}
+                            {!Object.keys(r.emails || {}).length && <span className="text-xs text-gray-400">none yet</span>}
                           </div>
                         </td>
-                        <td className="px-2 py-2 text-right"><button onClick={() => remove(r)} disabled={busy === r.id} title="Remove this registration" aria-label={`Remove ${r.name}`} className="p-1.5 rounded hover:bg-red-50 text-gray-400 hover:text-red-600 disabled:opacity-40"><Trash2 className="w-3.5 h-3.5" /></button></td>
+                        <td className="px-2 py-2 text-right"><button onClick={() => remove(r)} disabled={busy === r.id} title="Remove this registration" aria-label={`Remove ${r.name}`} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-500 hover:text-red-700 disabled:opacity-40"><Trash2 className="w-3.5 h-3.5" /></button></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                {rows.length === 0 && <div className="p-8 text-sm text-gray-500 text-center">{all.length ? 'Nobody matches that search.' : 'Nobody has registered for this weekend yet. Send the invitation from the Emails tab to start filling it.'}</div>}
+                {rows.length === 0 && (all.length ? <EmptyState icon={SearchX} title="Nobody matches that search." /> : <EmptyState icon={Users} title="Nobody has registered for this weekend yet." hint="Send the invitation from the Emails tab to start filling it." />)}
               </div>
             </>
           ) : (
@@ -272,7 +260,7 @@ export default function WeekendAdminPage() {
               {/* Two lists: the campaign that brings people in (its order can be changed), then the emails of the weekend itself */}
               <div className="space-y-1.5">
                 <div className="px-1 text-xs font-semibold text-gray-700">The campaign</div>
-                <p className="px-1 pb-0.5 text-xs text-gray-400">From &quot;what is it&quot; to &quot;registration closes&quot; to &quot;thank you&quot;. Drag an email, or use its arrows, to change the order.</p>
+                <p className="px-1 pb-0.5 text-xs text-gray-500">From &quot;what is it&quot; to &quot;registration closes&quot; to &quot;thank you&quot;. Drag an email, or use its arrows, to change the order.</p>
                 {order.map((k, i) => {
                   const e = data.emails.find((x) => x.kind === k)
                   if (!e) return null
@@ -281,8 +269,8 @@ export default function WeekendAdminPage() {
                   return (
                     <div key={e.kind} draggable onDragStart={() => { dragging.current = e.kind; setDragged(e.kind) }} onDragEnd={() => { dragging.current = null; setDragged(null) }} onDragOver={(ev) => ev.preventDefault()}
                       onDrop={(ev) => { ev.preventDefault(); const from = dragging.current; dragging.current = null; setDragged(null); if (from) moveEmail(from, e.kind) }}
-                      className={`flex items-stretch rounded-xl border bg-raised ${on ? 'border-gray-800' : 'border-gray-200 hover:border-gray-400'} ${dragged === e.kind ? 'opacity-50' : ''}`}>
-                      <span className="flex items-center pl-1.5 text-gray-300 cursor-grab" aria-hidden="true"><GripVertical className="w-4 h-4" /></span>
+                      className={`flex items-stretch rounded-xl border bg-raised ${on ? 'border-primary-500 ring-1 ring-primary-500' : 'border-gray-200 hover:border-gray-400'} ${dragged === e.kind ? 'opacity-50' : ''}`}>
+                      <span className="flex items-center pl-1.5 text-gray-400 cursor-grab" aria-hidden="true"><GripVertical className="w-4 h-4" /></span>
                       <button onClick={() => { setKind(e.kind); setAgain(false); setNotice(''); setPicking(false) }} className="min-w-0 flex-1 text-left px-2 py-2.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-semibold"><span className="text-gray-400 font-normal mr-1.5">{i + 1}</span>{e.title}</span>
@@ -303,7 +291,7 @@ export default function WeekendAdminPage() {
                   const sentTo = live.filter((r) => r.emails?.[e.kind]).length
                   const on = kind === e.kind
                   return (
-                    <button key={e.kind} onClick={() => { setKind(e.kind); setAgain(false); setNotice(''); setPicking(false) }} className={`w-full text-left rounded-xl border px-3 py-2.5 ${on ? 'border-gray-800 bg-raised' : 'border-gray-200 bg-raised hover:border-gray-400'}`}>
+                    <button key={e.kind} onClick={() => { setKind(e.kind); setAgain(false); setNotice(''); setPicking(false) }} className={`w-full text-left rounded-xl border px-3 py-2.5 ${on ? 'border-primary-500 ring-1 ring-primary-500 bg-raised' : 'border-gray-200 bg-raised hover:border-gray-400'}`}>
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-semibold"><span className="text-gray-400 font-normal mr-1.5">{i + 1}</span>{e.title}</span>
                         <span className="text-[11px] text-gray-500 whitespace-nowrap">sent to {sentTo}</span>
@@ -312,7 +300,7 @@ export default function WeekendAdminPage() {
                     </button>
                   )
                 })}
-                <p className="text-xs text-gray-400 px-1 pt-1">Nothing here goes by itself: you choose who gets an email and press Send. The CRM email series is separate.</p>
+                <p className="text-xs text-gray-500 px-1 pt-1">Nothing here goes by itself: you choose who gets an email and press Send. The CRM email series is separate.</p>
               </div>
 
               {info && (
@@ -322,13 +310,13 @@ export default function WeekendAdminPage() {
 
                     {info.needs && (
                       <div>
-                        <label className="block text-xs font-medium text-gray-700 mb-1">{NEED_LABEL[info.needs]}{kind === 'payment' && data.online ? ' (optional: another way to pay, shown under the Pay now button)' : ''}</label>
+                        <label className={kitLabel}>{NEED_LABEL[info.needs]}{kind === 'payment' && data.online ? ' (optional: another way to pay, shown under the Pay now button)' : ''}</label>
                         {info.needs === 'payment'
                           ? <textarea rows={4} value={draft.payment} onChange={(e) => setDraft({ ...draft, payment: e.target.value })} placeholder={`For example:\nPay ₹${data.fee} by UPI to gennoor@upi\nor use this link: https://…`} className={field} />
                           : <input value={draft[info.needs]} onChange={(e) => setDraft({ ...draft, [info.needs!]: e.target.value })} placeholder="https://…" className={field} />}
                         <div className="flex flex-wrap items-center gap-2 mt-1.5">
                           <button onClick={saveSetting} disabled={!dirty || busy === 'save'} className={btn}>{busy === 'save' ? 'Saving…' : 'Save'}</button>
-                          <span className="text-xs text-gray-400">{NEED_HINT[info.needs]}</span>
+                          <span className="text-xs text-gray-500">{NEED_HINT[info.needs]}</span>
                         </div>
                       </div>
                     )}
@@ -336,12 +324,12 @@ export default function WeekendAdminPage() {
                     {outreach && (
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                          <label className="block text-xs font-medium text-gray-700">Who gets it</label>
-                          <button onClick={() => setPicking((v) => !v)} className={btn}><UserPlus className="w-3.5 h-3.5" />Choose from the leads</button>
+                          <label className="block text-xs font-medium text-gray-600">Who gets it</label>
+                          <button onClick={() => setPicking((v) => !v)} className={`${btn} ${small}`}><UserPlus className="w-3.5 h-3.5" />Choose from the leads</button>
                         </div>
                         {picking && <LeadPicker onAdd={addPeople} onClose={() => setPicking(false)} />}
                         <textarea rows={5} value={recipients} onChange={(e) => setRecipients(e.target.value)} placeholder={'One per line. A name is optional.\npriya@example.com\nRahul Mehta, rahul@example.com'} className={`${field} font-mono text-[13px]`} />
-                        <p className="text-xs text-gray-400 mt-1">Up to {data.inviteLimit} at a time (the email service allows the whole site about 100 an hour). Left out by themselves: people already registered for this weekend, people who already had this email, and anyone who asked us to stop. Write only to people who would expect to hear from you.</p>
+                        <p className="text-xs text-gray-500 mt-1">Up to {data.inviteLimit} at a time (the email service allows the whole site about 100 an hour). Left out by themselves: people already registered for this weekend, people who already had this email, and anyone who asked us to stop. Write only to people who would expect to hear from you.</p>
                       </div>
                     )}
 
@@ -354,13 +342,13 @@ export default function WeekendAdminPage() {
                       )}
                       {missing && <span className="text-xs text-amber-700">Add {info.needsLabel} above and save first.</span>}
                       {dirty && <span className="text-xs text-amber-700">Save your change before sending.</span>}
-                      {!missing && !dirty && !count && !outreach && <span className="text-xs text-gray-400">{audience.length ? 'Everyone has had this one.' : 'Nobody to send to yet.'}</span>}
+                      {!missing && !dirty && !count && !outreach && <span className="text-xs text-gray-500">{audience.length ? 'Everyone has had this one.' : 'Nobody to send to yet.'}</span>}
                     </div>
                   </div>
 
                   <div className="rounded-xl border border-gray-200 bg-raised overflow-hidden">
-                    <div className="px-3.5 py-2 border-b border-gray-100">
-                      <div className="text-[11px] text-gray-400">Preview, shown with a sample name</div>
+                    <div className="px-3.5 py-2 border-b border-gray-200">
+                      <div className="text-[11px] text-gray-500">Preview, shown with a sample name</div>
                       <div className="text-sm font-medium truncate">{preview?.subject || '…'}</div>
                     </div>
                     {preview && <iframe title="Email preview" srcDoc={preview.html} sandbox="" className="w-full h-[640px] border-0 bg-gray-100" />}
@@ -371,7 +359,7 @@ export default function WeekendAdminPage() {
           )}
         </>
       )}
-    </div>
+    </AdminPage>
   )
 }
 
@@ -400,12 +388,12 @@ function LeadPicker({ onAdd, onClose }: { onAdd: (lines: string[]) => void; onCl
         <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Search name, company, email" aria-label="Search the leads" className="text-sm border border-gray-200 rounded-md px-2.5 py-1.5 bg-raised flex-1 min-w-[180px]" />
         <button onClick={() => setPicked(new Set([...picked, ...shown.map((l) => l.id)]))} disabled={!shown.length} className={btn}>Tick the {shown.length} shown</button>
         <button onClick={() => setPicked(new Set())} disabled={!picked.size} className={btn}>Untick all</button>
-        <button onClick={onClose} aria-label="Close the list of leads" className="p-1.5 rounded text-gray-400 hover:text-gray-900"><X className="w-4 h-4" /></button>
+        <button onClick={onClose} aria-label="Close the list of leads" className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100"><X className="w-4 h-4" /></button>
       </div>
       {failed ? <div className="text-sm text-red-700 px-1">Could not load the leads. Close this and try again.</div>
-        : !leads ? <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+        : !leads ? <Loader2 className="w-4 h-4 animate-spin text-gray-500" />
         : (
-          <div className="max-h-64 overflow-auto rounded-md border border-gray-200 bg-raised divide-y divide-gray-100">
+          <div className="max-h-64 overflow-auto rounded-lg border border-gray-200 bg-raised divide-y divide-gray-200">
             {shown.slice(0, 400).map((l) => (
               <label key={l.id} className="flex items-start gap-2 px-2.5 py-1.5 text-[13px] cursor-pointer hover:bg-gray-50">
                 <input type="checkbox" className="mt-0.5" checked={picked.has(l.id)} onChange={() => toggle(l.id)} />
@@ -417,7 +405,7 @@ function LeadPicker({ onAdd, onClose }: { onAdd: (lines: string[]) => void; onCl
         )}
       <div className="flex flex-wrap items-center gap-2">
         <button onClick={() => onAdd(usable.filter((l) => picked.has(l.id)).map((l) => `${(l.name || '').replace(/[,;<>\n]/g, ' ').trim()}, ${l.email.trim()}`))} disabled={!picked.size} className={primary}>Add {picked.size} to the list</button>
-        <span className="text-xs text-gray-400">{shown.length > 400 ? `Showing the first 400 of ${shown.length}: search to narrow it. ` : ''}{leftOut > 0 ? `${leftOut} not offered: archived, no email address, or their emails were stopped.` : ''}</span>
+        <span className="text-xs text-gray-500">{shown.length > 400 ? `Showing the first 400 of ${shown.length}: search to narrow it. ` : ''}{leftOut > 0 ? `${leftOut} not offered: archived, no email address, or their emails were stopped.` : ''}</span>
       </div>
     </div>
   )

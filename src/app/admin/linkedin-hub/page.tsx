@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Check, Mail, Loader2, RefreshCw, Newspaper, Users, MessageSquare, Building2, Briefcase, UserCircle, History, Home, ExternalLink, ShieldCheck, ChevronLeft, ChevronDown, Search } from 'lucide-react'
+import { Loading, Notice, btn as kitBtn, btnPrimary, field as kitField } from '@/components/admin/ui'
 import InfoTip from '@/components/admin/InfoTip'
 import ProspectTable from '@/components/admin/ProspectTable'
 import ProspectingPanel from '@/components/admin/ProspectingPanel'
@@ -20,9 +21,9 @@ interface Status {
 interface Result { tool: string; args: Record<string, any>; data: any; ok: boolean; cached?: boolean; at: number; ms?: number }
 
 const ICONS: Record<Tab, any> = { overview: Home, feed: Newspaper, people: Users, inbox: MessageSquare, companies: Building2, jobs: Briefcase, me: UserCircle, prospecting: Mail, activity: History }
-const field = 'w-full text-sm border border-gray-200 rounded-md px-2.5 py-1.5 focus:outline-none focus:border-blue-500 bg-raised'
-const btn = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40'
-const primary = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40'
+const field = kitField
+const btn = kitBtn
+const primary = btnPrimary
 const pretty = (k: string) => k.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
 
 /** Maps a LinkedIn link found in a result to the follow-up lookups or actions the hub can run for it. */
@@ -301,11 +302,11 @@ export default function LinkedInHubPage() {
   const limits = st ? [{ label: 'Lookups', used: st.usage.reads, cap: st.usage.readCap }, ...st.caps.filter(c => ['connect_with_person', 'send_message'].includes(c.tool)).map(c => ({ label: c.tool === 'send_message' ? 'Messages' : 'Connection requests', used: c.used, cap: c.cap }))] : []
 
   return (
-    <div className="w-full p-4 lg:p-5">
+    <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
       {/* One line: what this is, whether it is working, how much of today is used */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-semibold tracking-tight">LinkedIn hub</h1>
+          <h1 className="text-[20px] leading-7 font-semibold tracking-tight text-gray-900">LinkedIn hub</h1>
           {st && <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs ${good ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}><i className={`w-1.5 h-1.5 rounded-full ${good ? 'bg-emerald-500' : 'bg-amber-500'}`} />{statusText}</span>}
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -317,7 +318,7 @@ export default function LinkedInHubPage() {
         </div>
       </div>
 
-      {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
 
       {/* Something is wrong: say so once, on every tab, with what to do */}
       {st && svc !== 'checking' && (!ready || (!sessionOk && !unknown)) && (
@@ -332,17 +333,17 @@ export default function LinkedInHubPage() {
 
       <div className="flex gap-1 overflow-x-auto border-b border-gray-200 mb-4 text-sm">
         {TAB_ORDER.map(t => { const I = ICONS[t]; return (
-          <button key={t} onClick={() => go(t)} className={`inline-flex items-center gap-1.5 px-3 py-2 -mb-px border-b-2 whitespace-nowrap ${tab === t ? 'border-gray-800 font-medium' : 'border-transparent text-gray-500 hover:text-gray-800'}`}><I className="w-4 h-4" />{TAB_LABEL[t]}</button>
+          <button key={t} onClick={() => go(t)} className={`inline-flex items-center gap-1.5 px-3 py-2 -mb-px border-b-2 whitespace-nowrap ${tab === t ? 'border-primary-600 text-gray-900 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-800'}`}><I className="w-4 h-4" />{TAB_LABEL[t]}</button>
         ) })}
       </div>
 
-      {!st ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : tab === 'overview' ? (
+      {!st ? (error ? null : <Loading rows={3} />) : tab === 'overview' ? (
         <div className="w-full space-y-5">
           {/* The one thing most visits are for */}
-          <form onSubmit={e => { e.preventDefault(); if (quickText.trim()) run(quickDef.tool, { keywords: quickText.trim() }) }} className="rounded-xl border border-gray-200 bg-raised shadow-sm p-4">
+          <form onSubmit={e => { e.preventDefault(); if (quickText.trim()) run(quickDef.tool, { keywords: quickText.trim() }) }} className="rounded-xl border border-gray-200 bg-raised p-4">
             <div className="text-sm font-semibold mb-2.5">Search LinkedIn</div>
             <div className="flex flex-wrap gap-1.5 mb-2.5">
-              {QUICK.map(x => <button type="button" key={x.key} onClick={() => setQuick(x.key)} className={`px-3 py-1.5 text-[13px] rounded-full border ${quick === x.key ? 'bg-gray-800 text-white border-gray-800' : 'border-gray-200 bg-raised hover:border-gray-400'}`}>{x.label}</button>)}
+              {QUICK.map(x => <button type="button" key={x.key} onClick={() => setQuick(x.key)} className={`px-3 py-1.5 text-[13px] rounded-full border ${quick === x.key ? 'bg-primary-50 text-primary-700 border-primary-300 font-semibold' : 'border-gray-200 bg-raised text-gray-700 hover:border-gray-400'}`}>{x.label}</button>)}
             </div>
             <div className="flex flex-wrap gap-2">
               <div className="relative flex-1 min-w-[220px]"><Search className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" /><input value={quickText} onChange={e => setQuickText(e.target.value)} placeholder={quickDef.placeholder} className={`${field} pl-9 py-2`} /></div>
@@ -385,14 +386,14 @@ export default function LinkedInHubPage() {
       ) : tab === 'prospecting' ? (
         <ProspectingPanel />
       ) : tab === 'activity' ? (
-        <div className="rounded-xl border border-gray-200 bg-raised shadow-sm overflow-hidden">
+        <div className="rounded-xl border border-gray-200 bg-raised overflow-hidden">
           <div className="p-2.5 border-b border-gray-100 flex flex-wrap items-center gap-x-3 gap-y-2">
             <input value={aQ} onChange={e => { setAQ(e.target.value); setAPage(0) }} placeholder="Search history" className="text-[13px] border border-gray-200 rounded-md px-2.5 py-1.5 w-48 focus:outline-none focus:border-blue-500" />
             <span className="inline-flex flex-wrap items-center gap-1">
               <button type="button" onClick={() => { setARange(null); setAPage(0) }} className={`px-2.5 py-1 text-xs rounded-full border ${!aRange ? 'bg-primary-600 text-white border-primary-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>All time</button>
               <DateRangeFilter value={aRange || { days: -1, from: '', to: '' }} onChange={r => { setARange(r); setAPage(0) }} />
             </span>
-            <span className="flex gap-1 ml-auto">{(['all', 'ok', 'fail'] as const).map(k => <button key={k} onClick={() => { setARes(k); setAPage(0) }} className={`text-xs px-2 py-1 rounded-md border ${aRes === k ? 'bg-gray-800 text-white border-gray-800' : 'border-gray-200 text-gray-600 hover:border-gray-400'}`}>{k === 'all' ? 'All' : k === 'ok' ? 'Worked' : 'Failed'}</button>)}</span>
+            <span className="flex gap-1 ml-auto">{(['all', 'ok', 'fail'] as const).map(k => <button key={k} onClick={() => { setARes(k); setAPage(0) }} className={`text-xs px-2 py-1 rounded-md border ${aRes === k ? 'bg-primary-50 text-primary-700 border-primary-300 font-semibold' : 'border-gray-200 text-gray-600 hover:border-gray-400'}`}>{k === 'all' ? 'All' : k === 'ok' ? 'Worked' : 'Failed'}</button>)}</span>
           </div>
           <div className="max-h-[60vh] overflow-auto"><table className="w-full text-[13px]">
             <thead className="sticky top-0 bg-gray-50 text-xs text-gray-500"><tr><th className="text-left px-3 py-1.5 font-medium">When</th><th className="text-left px-3 py-1.5 font-medium">What</th><th className="text-left px-3 py-1.5 font-medium">From</th><th className="text-right px-3 py-1.5 font-medium">Result</th></tr></thead>
@@ -402,7 +403,7 @@ export default function LinkedInHubPage() {
         </div>
       ) : (
         <SplitPane id="hub-tools" initial={340}
-          left={<div className="rounded-xl border border-gray-200 bg-raised shadow-sm overflow-hidden">
+          left={<div className="rounded-xl border border-gray-200 bg-raised overflow-hidden">
             {/* 1. choose what to do */}
             <div className="p-2 border-b border-gray-100">
               <div className="px-1.5 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-gray-400">Look up</div>
@@ -426,7 +427,7 @@ export default function LinkedInHubPage() {
           right={<div className="min-w-0">
             {stack.length > 1 && <button onClick={() => setStack(s => s.slice(0, -1))} className={`${btn} mb-2`}><ChevronLeft className="w-3.5 h-3.5" />Back to the previous result</button>}
             {!latest ? <div className="rounded-xl border border-dashed border-gray-300 bg-raised/50 text-sm text-gray-500 p-10 text-center">{busy ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : <>Choose what to look up on the left.<br />Results appear here.</>}</div> : (
-              <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3">
+              <div className="rounded-xl border border-gray-200 bg-raised p-3">
                 <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
                   <span className="text-sm font-semibold">{TOOLS.find(t => t.name === latest.tool)?.label}</span>
                   {latest.cached && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-xs" title="Shown from a copy saved in the last 10 minutes, so it did not use a lookup">saved copy</span>}

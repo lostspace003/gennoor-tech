@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
-import { MessageSquare, RefreshCw, Search, Loader2, Inbox, Eye, EyeOff } from 'lucide-react'
+import { MessageSquare, RefreshCw, Eye, EyeOff } from 'lucide-react'
+import { AdminPage, EmptyState, Loading, Notice, Pill, Segmented, btn, btnPrimary, small } from '@/components/admin/ui'
 
 interface Comment {
   partitionKey: string
@@ -21,7 +22,6 @@ export default function AdminCommentsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState<'all' | 'approved' | 'hidden'>('all')
-  const [searchSlug, setSearchSlug] = useState('')
   const [actionLoading, setActionLoading] = useState<string | null>(null)
 
   // Auth comes from the admin session cookie — the /admin middleware already
@@ -74,11 +74,10 @@ export default function AdminCommentsPage() {
 
   const filtered = comments.filter(c => {
     if (filter !== 'all' && c.status !== filter) return false
-    if (searchSlug && !c.partitionKey.toLowerCase().includes(searchSlug.toLowerCase())) return false
     return true
   })
 
-  const v = useListView(filtered, { date: c => c.timestamp, text: c => `${c.authorName} ${c.authorEmail} ${c.content}`, pageSize: 25 })
+  const v = useListView(filtered, { date: c => c.timestamp, text: c => `${c.partitionKey} ${c.authorName} ${c.authorEmail} ${c.content}`, pageSize: 25 })
   const slugGroups = v.rows.reduce<Record<string, Comment[]>>((acc, c) => {
     if (!acc[c.partitionKey]) acc[c.partitionKey] = []
     acc[c.partitionKey].push(c)
@@ -99,67 +98,39 @@ export default function AdminCommentsPage() {
   const count = (st: string) => comments.filter(c => c.status === st).length
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900 flex items-center gap-2"><MessageSquare className="w-5 h-5 text-primary-600" />Comments</h1>
-          <p className="text-xs text-gray-500 mt-0.5">{comments.length} total · {count('approved')} approved · {count('hidden')} hidden</p>
-        </div>
-        <button onClick={() => fetchComments()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-gray-700 text-xs font-medium hover:bg-gray-50 disabled:opacity-50">
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh
-        </button>
+    <AdminPage title="Blog comments" description="Comments readers leave on the blog. A hidden comment stays here and can be shown again."
+      meta={!loading || comments.length ? <span>{comments.length} in all · {count('approved')} shown · {count('hidden')} hidden</span> : null}
+      actions={<button onClick={() => fetchComments()} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button>}>
+      <div className="mb-3">
+        <Segmented ariaLabel="Which comments" value={filter} onChange={setFilter}
+          options={[{ key: 'all', label: 'All', count: comments.length }, { key: 'approved', label: 'Shown', count: count('approved') }, { key: 'hidden', label: 'Hidden', count: count('hidden') }]} />
       </div>
+      <ListToolbar v={v} noun="comment" />
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Search by blog slug..."
-            value={searchSlug}
-            onChange={e => setSearchSlug(e.target.value)}
-            className="w-64 max-w-full border border-gray-300 rounded-md pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-primary-600"
-          />
-        </div>
-        {(['all', 'approved', 'hidden'] as const).map(f => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-3 py-1.5 rounded-md text-xs font-medium border ${filter === f ? 'bg-gray-800 text-white border-gray-800' : 'bg-raised text-gray-700 border-gray-300 hover:bg-gray-50'}`}
-          >
-            {f.charAt(0).toUpperCase() + f.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-3"><ListToolbar v={v} noun="comment" /></div>
-      {error && <div className="mt-3 rounded-md bg-red-100 text-red-800 px-3 py-2 text-xs break-words">{error}</div>}
-
-      <div className="mt-4 space-y-4">
+      <div className="space-y-4">
         {Object.keys(slugGroups).length === 0 ? (
-          <div className="border border-gray-200 rounded-xl bg-raised shadow-sm p-8 text-center text-sm text-gray-500">
-            {loading ? (
-              <span className="inline-flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" />Loading...</span>
-            ) : (
-              <span className="inline-flex flex-col items-center gap-2"><Inbox className="w-6 h-6 text-gray-400" />No comments found</span>
-            )}
-          </div>
+          loading ? <Loading rows={3} /> : (
+            <div className="rounded-xl border border-dashed border-gray-300 bg-raised">
+              <EmptyState icon={MessageSquare} title={comments.length ? 'No comment matches.' : 'No comments yet.'} hint={comments.length ? 'Try another search, or All.' : 'Comments readers leave on an article appear here.'} />
+            </div>
+          )
         ) : (
           Object.entries(slugGroups).map(([slug, slugComments]) => (
-            <section key={slug} className="border border-gray-200 rounded-xl bg-raised shadow-sm">
-              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-100">
-                <h2 className="text-sm font-semibold text-gray-800 break-all">{slug}</h2>
-                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{slugComments.length}</span>
+            <section key={slug} className="border border-gray-200 rounded-xl bg-raised">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-200">
+                <h2 className="text-sm font-semibold tracking-normal text-gray-900 break-all">{slug}</h2>
+                <Pill>{slugComments.length}</Pill>
               </div>
-              <ul className="divide-y divide-gray-100 max-h-[28rem] overflow-y-auto">
+              <ul className="divide-y divide-gray-200 max-h-[28rem] overflow-y-auto">
                 {slugComments.map(c => (
-                  <li key={c.rowKey} className={`p-4 flex flex-wrap items-start justify-between gap-3 ${c.status === 'hidden' ? 'bg-red-100/30 opacity-70' : ''}`}>
-                    <div className="flex-1 min-w-[200px]">
+                  <li key={c.rowKey} className={`px-4 py-3.5 flex flex-wrap items-start justify-between gap-3 ${c.status === 'hidden' ? 'bg-gray-50' : ''}`}>
+                    <div className={`flex-1 min-w-[200px] ${c.status === 'hidden' ? 'opacity-70' : ''}`}>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-sm font-semibold text-gray-900 break-words">{c.authorName}</span>
-                        {c.isAuthorReply && <span className="text-xs font-medium bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">Author</span>}
-                        {c.parentId && <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">Reply</span>}
-                        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${c.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>{c.status}</span>
+                        {c.isAuthorReply && <Pill tone="accent">Author</Pill>}
+                        {c.parentId && <Pill>Reply</Pill>}
+                        {c.status === 'approved' ? <Pill tone="good" dot>Shown</Pill> : <Pill tone="bad" dot>Hidden</Pill>}
                       </div>
                       <p className="text-xs text-gray-500 mt-1 break-all">{c.authorEmail} · {timeAgo(c.timestamp)}</p>
                       <p className="text-sm text-gray-700 mt-1.5 whitespace-pre-wrap break-words leading-relaxed">{c.content}</p>
@@ -167,9 +138,9 @@ export default function AdminCommentsPage() {
                     <button
                       onClick={() => toggleStatus(c)}
                       disabled={actionLoading === c.rowKey}
-                      className={`shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-medium disabled:opacity-50 ${c.status === 'approved' ? 'bg-raised border border-gray-300 text-gray-700 hover:bg-gray-50' : 'bg-gray-800 text-white hover:bg-gray-700'}`}
+                      className={`shrink-0 ${c.status === 'approved' ? btn : btnPrimary} ${small}`}
                     >
-                      {actionLoading === c.rowKey ? '...' : c.status === 'approved' ? (<><EyeOff className="w-3.5 h-3.5" />Hide</>) : (<><Eye className="w-3.5 h-3.5" />Restore</>)}
+                      {actionLoading === c.rowKey ? 'Saving…' : c.status === 'approved' ? (<><EyeOff className="w-3.5 h-3.5" />Hide</>) : (<><Eye className="w-3.5 h-3.5" />Show again</>)}
                     </button>
                   </li>
                 ))}
@@ -178,6 +149,6 @@ export default function AdminCommentsPage() {
           ))
         )}
       </div>
-    </div>
+    </AdminPage>
   )
 }

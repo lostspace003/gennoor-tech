@@ -353,6 +353,18 @@ never says "nothing yet" before the answer has arrived.
   the page you are on is open at first (owner, 19 November 2026); on a desktop the groups are always open.
   A group title is a fold, not a menu: the rows under it are still pages. A new page is one new row in
   `GROUPS`, nothing more.
+- **The admin kit** is `src/components/admin/ui.tsx` (owner, 13 December 2026: "the display the design the
+  flow all needs to be smoother and best and easy"). Every admin page is built from it, so the pages read as
+  one place: `AdminPage` (the margins, the title, one line on what the page is for, the page's own buttons on
+  the right), `Notice` (what happened or what is wrong, one line, closable), `Section` and `card`, `Tile`
+  (a headline number), `Segmented` (tabs and filters, with counts), `Pill` (where a thing stands),
+  `EmptyState` and `Loading` (never a lone spinner, never "nothing here" before the answer), `PowerSwitch`
+  (something that runs by itself: on or paused), and the class names `btn`, `btnPrimary` (the one main
+  action, blue), `btnDanger`, `btnGhost`, `small`, `field`, `label`. A new page starts from these; a change of
+  look is made there, once. Never a dark grey button with a grey hover: it turns pale in the dark look.
+- **Go to.** Ctrl K (⌘K on a Mac), or the search in the top bar, opens a list of every page and every
+  dashboard section to jump to (`src/components/admin/AdminJump.tsx`). It is built from `GROUPS`, so a new
+  row there is found by itself.
 - **Every list can be narrowed.** A list of records has a search and a date filter (`useListView` and
   `ListToolbar` in `src/components/admin/ListControls.tsx`, or `DateRangeFilter` beside the page's own
   filters). On the dashboard the period at the top applies to every section that has dates, and is hidden on
@@ -385,7 +397,8 @@ never says "nothing yet" before the answer has arrived.
   off in anything that is committed.
 - **Asking before doing.** A question to the person is a small window of the page, never the browser's own
   grey pop-up (`prompt`, `confirm`, `alert`): in the CRM, `ask()` from `useCrm()`
-  (`src/components/crm/CrmContext.tsx`). It has a title that names the thing, one or two plain lines on
+  (`src/components/crm/CrmContext.tsx`); in the admin centre, `ask()` and `askFor()` from
+  `src/components/admin/ui.tsx` (`askFor` with `field.mustBe` when a name must be typed to delete). It has a title that names the thing, one or two plain lines on
   what will happen, a field when a reason is wanted, and a red button only for a step that cannot be
   taken back. What happened afterwards is said by `notify()`.
 - **Where things stand, in one row.** The CRM's `StepStrip` (`src/components/crm/shared.tsx`): a count

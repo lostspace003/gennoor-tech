@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
 import { BarChart3, Check, ChevronDown, ChevronRight, Download, Maximize2, Minimize2, RefreshCw, X } from 'lucide-react'
+import { AdminPage, Notice, btn as kitBtn, card as kitCard } from '@/components/admin/ui'
 import type { CourseKind, CourseStat, DayStat, LearnerAnalytics, LearnerStat } from '@/lib/learner-analytics'
 
 /**
@@ -56,21 +57,21 @@ const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`
 const money = (dollars: number, rupees: number) => [dollars ? usd(dollars) : '', rupees ? inr(rupees) : ''].filter(Boolean).join(' + ')
 const priceOf = (c: CourseStat) => (c.price === 'open' ? 'open to all' : c.price ? `${usd(c.price.usd)} or ${inr(c.price.inr)}` : '')
 const none = <span className="text-gray-300">–</span>
-const btn = 'inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40'
-const card = 'rounded-xl border border-gray-200 bg-raised'
-const field = 'text-sm border border-gray-200 rounded-md bg-raised'
+const btn = kitBtn
+const card = kitCard
+const field = 'text-sm border border-gray-200 rounded-lg bg-raised text-gray-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100'
 
 /** A figure. With `onOpen` it is a button: pressing it shows where the figure comes from, as a chart. */
 function Tile({ label, value, note, onOpen }: { label: string; value: string; note?: string; onOpen?: () => void }) {
   const body = (
     <>
-      <div className="flex items-center justify-between gap-2 text-xs text-gray-500">{label}{onOpen && <BarChart3 className="h-3.5 w-3.5 text-gray-400" aria-hidden="true" />}</div>
+      <div className="flex items-center justify-between gap-2 text-xs font-medium text-gray-500">{label}{onOpen && <BarChart3 className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" />}</div>
       <div className="text-2xl font-semibold tracking-tight text-gray-900 mt-0.5 break-words">{value}</div>
-      {note && <div className="text-xs text-gray-400 mt-0.5">{note}</div>}
+      {note && <div className="text-xs text-gray-500 mt-0.5">{note}</div>}
     </>
   )
   return onOpen
-    ? <button type="button" onClick={onOpen} title={`See "${label}" as a chart`} className={`${card} px-4 py-3 min-w-0 text-left hover:border-gray-400`}>{body}</button>
+    ? <button type="button" onClick={onOpen} title={`See "${label}" as a chart`} className={`${card} px-4 py-3 min-w-0 text-left hover:border-primary-300 transition-colors`}>{body}</button>
     : <div className={`${card} px-4 py-3 min-w-0`}>{body}</div>
 }
 
@@ -405,27 +406,21 @@ export default function LearnerAnalyticsPage() {
   )
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900">Learner analytics</h1>
-          <p className="mt-0.5 text-xs text-gray-500">Who is learning what, by course and by student. Showing {period}.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button onClick={load} disabled={loading} className={btn}><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />{loading ? 'Reading…' : 'Refresh'}</button>
-          <button onClick={excel} disabled={!data} className={btn}><Download className="h-3.5 w-3.5" />Download Excel</button>
-        </div>
-      </div>
+    <AdminPage title="Learner analytics" description={`Who is learning what, by course and by student. Showing ${period}.`}
+      actions={<>
+        <button onClick={load} disabled={loading} className={btn}><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />{loading ? 'Reading…' : 'Refresh'}</button>
+        <button onClick={excel} disabled={!data} className={btn}><Download className="h-3.5 w-3.5" />Download Excel</button>
+      </>}>
 
       {/* The period comes first: it scopes everything below it */}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Period">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Period">
         {PRESETS.map(([key, label]) => (
           <button
             key={key}
             type="button"
             onClick={() => { setPreset(key); setRange(presetRange(key)) }}
             aria-pressed={preset === key}
-            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[13px] transition-colors ${preset === key ? 'border-gray-900 bg-gray-900 font-medium text-white' : 'border-gray-200 bg-raised text-gray-700 hover:border-gray-400'}`}
+            className={`inline-flex h-8 items-center gap-1 rounded-lg border px-3 text-[13px] transition-colors ${preset === key ? 'border-primary-300 bg-primary-50 font-semibold text-primary-700' : 'border-gray-200 bg-raised text-gray-700 hover:border-gray-400'}`}
           >
             {preset === key && <Check className="h-3.5 w-3.5" strokeWidth={3} />}{label}
           </button>
@@ -434,15 +429,15 @@ export default function LearnerAnalyticsPage() {
         {/* Your own dates: the two stay together on one line */}
         <span className="inline-flex items-center gap-1.5">
           <label className="inline-flex items-center gap-1.5 text-[13px] text-gray-600">From
-            <input type="date" value={range.from === FIRST_DAY ? '' : range.from} max={range.to} onChange={e => { if (e.target.value) { setPreset('custom'); setRange(r => ({ ...r, from: e.target.value })) } }} className={`${field} px-2 py-1 text-[13px] text-gray-900`} />
+            <input type="date" value={range.from === FIRST_DAY ? '' : range.from} max={range.to} onChange={e => { if (e.target.value) { setPreset('custom'); setRange(r => ({ ...r, from: e.target.value })) } }} className={`${field} h-8 px-2 text-[13px]`} />
           </label>
           <label className="inline-flex items-center gap-1.5 text-[13px] text-gray-600">to
-            <input type="date" value={range.to} min={range.from === FIRST_DAY ? undefined : range.from} max={today()} onChange={e => { if (e.target.value) { setPreset('custom'); setRange(r => ({ ...r, to: e.target.value })) } }} className={`${field} px-2 py-1 text-[13px] text-gray-900`} />
+            <input type="date" value={range.to} min={range.from === FIRST_DAY ? undefined : range.from} max={today()} onChange={e => { if (e.target.value) { setPreset('custom'); setRange(r => ({ ...r, to: e.target.value })) } }} className={`${field} h-8 px-2 text-[13px]`} />
           </label>
         </span>
       </div>
 
-      {error && <div className="mt-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{error}</div>}
+      <Notice tone="error" className="mt-3">{error}</Notice>
 
       {!data && !error && (
         <div className="mt-4" role="status">
@@ -563,7 +558,7 @@ export default function LearnerAnalyticsPage() {
                 </select>
                 {([[several, setSeveral, 'On more than one course'], [activeOnly, setActiveOnly, 'Active in this period']] as const).map(([on, set, label]) => (
                   <button key={label} type="button" aria-pressed={on} onClick={() => set(!on)}
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs transition-colors ${on ? 'border-gray-900 bg-gray-900 font-medium text-white' : 'border-gray-200 bg-raised text-gray-700 hover:border-gray-400'}`}>
+                    className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs transition-colors ${on ? 'border-primary-300 bg-primary-50 font-semibold text-primary-700' : 'border-gray-200 bg-raised text-gray-700 hover:border-gray-400'}`}>
                     {on && <Check className="h-3 w-3" strokeWidth={3} />}{label}
                   </button>
                 ))}
@@ -662,7 +657,7 @@ export default function LearnerAnalyticsPage() {
                   <button type="button" className={btn} disabled={page >= pages - 1} onClick={() => setPage(p => p + 1)}>Next</button>
                 </div>
               )}
-              <p className="mt-2 text-xs text-gray-400">Lessons, Hours and Questions are for the period. Completion is the average over the student&apos;s courses, as of now. Pick a student to see each course.</p>
+              <p className="mt-2 text-xs text-gray-500">Lessons, Hours and Questions are for the period. Completion is the average over the student&apos;s courses, as of now. Pick a student to see each course.</p>
             </>
           )}
 
@@ -672,6 +667,6 @@ export default function LearnerAnalyticsPage() {
           </div>
         </div>
       )}
-    </div>
+    </AdminPage>
   )
 }

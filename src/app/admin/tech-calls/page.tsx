@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Loader2, Video, CalendarClock } from 'lucide-react'
+import { Video, CalendarClock, PhoneCall } from 'lucide-react'
+import { AdminPage, EmptyState, Loading, Notice, Pill, Segmented, ask, btn, btnPrimary, field, small } from '@/components/admin/ui'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
 
 interface Call {
@@ -13,7 +14,8 @@ interface Call {
 
 interface Day { date: string; slots: { time: string; open: boolean }[] }
 
-const BADGE: Record<Call['status'], string> = { pending: 'bg-amber-100 text-amber-800', approved: 'bg-emerald-100 text-emerald-800', declined: 'bg-red-100 text-red-800' }
+const TONE: Record<Call['status'], 'warn' | 'good' | 'bad'> = { pending: 'warn', approved: 'good', declined: 'bad' }
+const SAY: Record<Call['status'], string> = { pending: 'Waiting', approved: 'Approved', declined: 'Declined' }
 
 export default function TechCallsPage() {
   const [calls, setCalls] = useState<Call[] | null>(null)
@@ -34,7 +36,7 @@ export default function TechCallsPage() {
   useEffect(() => { load() }, [load])
 
   const act = async (id: string, action: 'approve' | 'decline') => {
-    if (action === 'decline' && !window.confirm('Decline this request? The visitor is emailed.')) return
+    if (action === 'decline' && !(await ask({ title: 'Decline this request?', body: 'The visitor is emailed to say the call will not go ahead.', yes: 'Decline', danger: true }))) return
     setBusy(id); setError('')
     const r = await fetch('/api/admin/tech-calls', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action }) })
     setBusy('')
@@ -61,34 +63,31 @@ export default function TechCallsPage() {
   const v = useListView(byStatus, { date: c => c.createdAt, text: c => `${c.name} ${c.email} ${c.organization} ${c.country} ${c.course} ${c.note}`, pageSize: 8 })
   const shown = v.rows
 
+  const count = (f: Call['status']) => (calls || []).filter(c => c.status === f).length
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="mb-4">
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900">Tech calls</h1>
-          <p className="text-sm text-gray-500 mt-0.5">Approving a request creates the Microsoft Teams meeting from admin@gennoor.com and emails the confirmation.</p>
-        </div>
-      </div>
-      <div className="flex flex-wrap gap-1 bg-raised rounded-xl p-1 mb-4 border border-gray-200 shadow-sm w-fit">
-        {(['pending', 'approved', 'declined', 'all'] as const).map(f => (
-          <button key={f} onClick={() => setFilter(f)} className={`px-3 py-1.5 text-sm rounded-md capitalize ${filter === f ? 'bg-gray-800 text-white' : 'text-gray-600 hover:bg-gray-50'}`}>
-            {f}{calls ? ` (${f === 'all' ? calls.length : calls.filter(c => c.status === f).length})` : ''}
-          </button>
-        ))}
+    <AdminPage title="Tech calls" description="Approving a request creates the Microsoft Teams meeting from admin@gennoor.com and emails the confirmation.">
+      <div className="mb-3">
+        <Segmented ariaLabel="Which requests" value={filter} onChange={setFilter}
+          options={[
+            { key: 'pending', label: 'Waiting', count: calls ? count('pending') : undefined },
+            { key: 'approved', label: 'Approved', count: calls ? count('approved') : undefined },
+            { key: 'declined', label: 'Declined', count: calls ? count('declined') : undefined },
+            { key: 'all', label: 'All', count: calls?.length },
+          ]} />
       </div>
       <ListToolbar v={v} noun="request" />
-      {error && <p className="text-sm text-red-700 bg-red-100 rounded-md px-3 py-2 mb-4" role="alert">{error}</p>}
-      {!calls ? <Loader2 className="w-5 h-5 animate-spin text-primary-600" /> : shown.length === 0 ? (
-        <p className="text-gray-500 py-10 text-center">Nothing here.</p>
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      {!calls ? <Loading rows={3} /> : shown.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-gray-300 bg-raised"><EmptyState icon={PhoneCall} title={filter === 'pending' ? 'No request is waiting for you.' : 'No request here.'} hint={filter === 'pending' ? 'New requests from the website appear here.' : undefined} /></div>
       ) : (
         <ul className="space-y-3">
           {shown.map(c => (
-            <li key={c.id} className="bg-raised border border-gray-200 rounded-xl shadow-sm p-4">
+            <li key={c.id} className="bg-raised border border-gray-200 rounded-xl p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-semibold text-gray-900 break-words">{c.name}</h2>
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full capitalize ${BADGE[c.status]}`}>{c.status}</span>
+                    <Pill tone={TONE[c.status]} dot>{SAY[c.status]}</Pill>
                   </div>
                   <p className="text-sm text-gray-600">{c.organization} · {c.audience === 'Team' ? `Team of ${c.teamSize}` : 'Individual'} · {c.country}</p>
                 </div>
@@ -97,7 +96,7 @@ export default function TechCallsPage() {
                   <p className="text-gray-500">Their time: {c.whenTheirs}</p>
                 </div>
               </div>
-              <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm mt-3 pt-3 border-t border-gray-100 text-gray-700 break-words">
+              <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm mt-3 pt-3 border-t border-gray-200 text-gray-700 break-words">
                 <div><dt className="inline text-gray-500">Email: </dt><dd className="inline">{c.email} (verified)</dd></div>
                 <div><dt className="inline text-gray-500">Phone: </dt><dd className="inline">{c.phone}</dd></div>
                 <div><dt className="inline text-gray-500">User location: </dt><dd className="inline">{c.userLocation || 'N/A'}</dd></div>
@@ -105,44 +104,44 @@ export default function TechCallsPage() {
                 <div className="sm:col-span-2"><dt className="inline text-gray-500">Course: </dt><dd className="inline">{c.course || 'General'}</dd></div>
                 <div className="sm:col-span-2"><dt className="inline text-gray-500">Looking for: </dt><dd className="inline">{c.note}</dd></div>
               </dl>
-              {c.status === 'approved' && c.teamsUrl && <a href={c.teamsUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 mt-3 text-sm text-primary-600 hover:underline"><Video className="w-4 h-4" />Teams meeting link</a>}
+              {c.status === 'approved' && c.teamsUrl && <a href={c.teamsUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 mt-3 text-sm text-primary-700 hover:underline"><Video className="w-4 h-4" />Teams meeting link</a>}
               {c.proposalStatus && (
-                <p className={`mt-3 text-sm rounded-md px-3 py-2 break-words ${c.proposalStatus === 'awaiting' ? 'bg-amber-100 text-amber-800' : c.proposalStatus === 'accepted' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+                <p className={`mt-3 text-sm rounded-lg border px-3 py-2 break-words ${c.proposalStatus === 'awaiting' ? 'bg-amber-50 border-amber-200 text-amber-900' : c.proposalStatus === 'accepted' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-800'}`}>
                   {c.proposalStatus === 'awaiting' && `Waiting for the visitor to answer: ${c.proposedIst} (their time ${c.proposedTheirs})`}
                   {c.proposalStatus === 'accepted' && 'The visitor confirmed the new time. The updated invite was sent automatically.'}
                   {c.proposalStatus === 'declined' && `The visitor said no to ${c.proposedIst}. The time above is unchanged.`}
                 </p>
               )}
               {(c.status === 'pending' || c.status === 'approved') && askId !== c.id && (
-                <button onClick={() => openAsk(c.id)} className="mt-3 inline-flex items-center gap-1.5 text-sm text-primary-600 hover:underline"><CalendarClock className="w-4 h-4" />Ask the visitor for a different time</button>
+                <button onClick={() => openAsk(c.id)} className={`mt-3 ${btn} ${small}`}><CalendarClock className="w-3.5 h-3.5" />Ask for a different time</button>
               )}
               {askId === c.id && (
-                <div className="mt-3 border border-gray-200 rounded-xl p-3 bg-gray-50 space-y-3">
+                <div className="mt-3 border border-gray-200 rounded-xl p-4 bg-gray-50 space-y-3">
                   <p className="text-sm font-medium text-gray-900">Suggest a new date and time (IST, only open slots are listed)</p>
                   <div className="flex flex-wrap gap-3">
-                    <select value={pDate} onChange={e => { setPDate(e.target.value); setPTime('') }} className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-raised" aria-label="New date">
+                    <select value={pDate} onChange={e => { setPDate(e.target.value); setPTime('') }} className={`${field} !w-auto`} aria-label="New date">
                       <option value="">Date</option>
                       {days.filter(d => d.slots.some(s => s.open)).map(d => <option key={d.date} value={d.date}>{d.date}</option>)}
                     </select>
-                    <select value={pTime} onChange={e => setPTime(e.target.value)} disabled={!pDate} className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-raised" aria-label="New time">
+                    <select value={pTime} onChange={e => setPTime(e.target.value)} disabled={!pDate} className={`${field} !w-auto`} aria-label="New time">
                       <option value="">Time</option>
                       {days.find(d => d.date === pDate)?.slots.filter(s => s.open).map(s => <option key={s.time} value={s.time}>{s.time} IST</option>)}
                     </select>
                   </div>
-                  <textarea value={pMsg} onChange={e => setPMsg(e.target.value)} maxLength={1000} rows={3} placeholder="Short message for the visitor (optional)" className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm bg-raised" />
+                  <textarea value={pMsg} onChange={e => setPMsg(e.target.value)} maxLength={1000} rows={3} placeholder="Short message for the visitor (optional)" className={field} />
                   <div className="flex flex-wrap gap-2">
-                    <button disabled={!pDate || !pTime || busy === c.id} onClick={() => sendAsk(c.id)} className="px-4 py-2 rounded-md bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 disabled:opacity-50">{busy === c.id ? 'Sending…' : 'Send to visitor'}</button>
-                    <button onClick={() => setAskId('')} className="px-4 py-2 rounded-md border border-gray-300 bg-raised text-sm text-gray-700 hover:bg-gray-50">Cancel</button>
+                    <button disabled={!pDate || !pTime || busy === c.id} onClick={() => sendAsk(c.id)} className={btnPrimary}>{busy === c.id ? 'Sending…' : 'Send to the visitor'}</button>
+                    <button onClick={() => setAskId('')} className={btn}>Cancel</button>
                   </div>
                   <p className="text-xs text-gray-500">The visitor gets Yes / No buttons. If they say yes, the Teams invite is created or updated and sent automatically. You do not need to confirm it.</p>
                 </div>
               )}
               {c.status === 'pending' && (
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <button disabled={busy === c.id} onClick={() => act(c.id, 'approve')} className="px-4 py-2 rounded-md bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 disabled:opacity-50">
+                <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-gray-200">
+                  <button disabled={busy === c.id} onClick={() => act(c.id, 'approve')} className={btnPrimary}>
                     {busy === c.id ? 'Working…' : 'Approve and send Teams invite'}
                   </button>
-                  <button disabled={busy === c.id} onClick={() => act(c.id, 'decline')} className="px-4 py-2 rounded-md border border-gray-300 bg-raised text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">Decline</button>
+                  <button disabled={busy === c.id} onClick={() => act(c.id, 'decline')} className={btn}>Decline</button>
                 </div>
               )}
             </li>
@@ -150,6 +149,6 @@ export default function TechCallsPage() {
         </ul>
       )}
       <Pager v={v} />
-    </div>
+    </AdminPage>
   )
 }
