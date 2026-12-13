@@ -151,6 +151,13 @@ reply goes through `cleanReply`: a link only to gennoor.com or udemy.com (read w
 never the word "free", not empty, cut to length. The hourly check never posts. A reply goes out only when a person
 presses "Approve and post" and confirms; to Udemy it is escaped and sent to an address built from digits only.
 Reviews are never posted from here: the reply is copied and pasted by hand. `npx tsx scripts/attack-check.ts`, part 10.
+**Approving from the email** (`/api/inbox-approve`, `src/lib/student-inbox-email.ts`). Each newly drafted item is
+emailed to the owner once (at most 8 a run, only items of the last two weeks). A question's email has an Approve
+button: a link signed (HMAC, the autopilot's secret) for that one item and for the exact words of its reply, that
+expires after 72 hours. Opening it only shows the question, the reply and a button; the reply is posted when that
+button is pressed (a POST), so a mail scanner that opens links never posts. Both doors check the signature first. The
+POST posts only if the stored reply still has the emailed words and has not been posted, and never a review. No
+secret set: no button, and no link accepted. What the student wrote is escaped in the email. Part 10b.
 
 ### Email
 

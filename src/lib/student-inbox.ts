@@ -38,6 +38,8 @@ export interface InboxItem {
   draft?: string
   draftedAt?: string
   postedAt?: string
+  /** When the owner was emailed this item with its drafted reply (once). */
+  emailedAt?: string
   error?: string
 }
 

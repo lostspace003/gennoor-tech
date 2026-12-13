@@ -11,10 +11,25 @@ import {
   UDEMY_QUESTIONS, UDEMY_REVIEWS, cleanReply, draftInstructions, mergeInbox, parseUdemyQuestions, parseUdemyReviews,
   postUdemyReply, readUdemyList, studioItems, type InboxItem, type InboxStore,
 } from '@/lib/student-inbox'
+import { inboxEmail, replyHash } from '@/lib/student-inbox-email'
+import { sendEmail } from '@/lib/email-service'
 
 const FILE = 'inbox/students.json'
 const HOUR = 3_600_000
 const DRAFTS_PER_RUN = 8
+/** At most this many emails a run, so a backlog of old questions does not flood the inbox on the first check. */
+const EMAILS_PER_RUN = 8
+/** Only questions and reviews of the last two weeks are emailed; older ones wait in the Student inbox. */
+const EMAIL_RECENT_MS = 14 * 86_400_000
+
+/** Emails the owner one drafted item: what the student wrote, the reply, and Approve (questions) or Copy (reviews). */
+async function emailOwner(it: InboxItem, now: Date): Promise<boolean> {
+  const { subject, html } = inboxEmail(it, now.getTime())
+  try {
+    await sendEmail({ from: process.env.EMAIL_FROM_INFO || 'info@gennoor.com', to: process.env.EMAIL_ADMIN || 'admin@gennoor.com', subject, html })
+    return true
+  } catch (e) { console.error('[inbox] email to the owner failed', e); return false }
+}
 
 export async function loadInbox(): Promise<InboxStore> {
   try { const b = await readBlob(FILE); return b ? JSON.parse(b.toString('utf-8')) as InboxStore : { items: [] } } catch { return { items: [] } }
@@ -70,8 +85,35 @@ export async function inboxTick(now = new Date(), force = false): Promise<string
     const d = await draftReply(it)
     if (d.text) { it.draft = d.text; it.draftedAt = now.toISOString(); it.status = 'drafted' } else it.error = d.error
   }
+  // Each newly drafted item is emailed once, so it can be approved from the inbox (a question) or pasted (a review).
+  let sent = 0
+  for (const it of store.items.filter(i => i.status === 'drafted' && !i.emailedAt && i.draft)) {
+    if (sent >= EMAILS_PER_RUN) break
+    const at = Date.parse(it.at)
+    if (Number.isFinite(at) && now.getTime() - at > EMAIL_RECENT_MS) { it.emailedAt = 'not emailed: older than two weeks'; continue }
+    if (await emailOwner(it, now)) { it.emailedAt = now.toISOString(); sent++ }
+  }
+  if (sent) out.push(`${sent} emailed for approval`)
   await saveInbox(store)
   return out
+}
+
+/**
+ * The "Approve and post" button of the email. Posts the reply only if it still has the words that were emailed
+ * (`hash`) and has not been posted yet. A review is never posted from here.
+ */
+export async function approveFromEmail(key: string, hash: string): Promise<{ item?: InboxItem; error?: string }> {
+  const it = (await loadInbox()).items.find(i => i.key === key)
+  if (!it) return { error: 'That question is no longer in the Student inbox.' }
+  if (it.source.endsWith('review')) return { error: 'A review is answered by pasting the reply, not from here.' }
+  if (it.status === 'posted') return { error: 'This reply was already posted.' }
+  if (it.status === 'dismissed') return { error: 'This question was set aside in the Student inbox. Open it there to answer.' }
+  if (!it.draft || replyHash(it.draft) !== hash) return { error: 'The reply was changed after this email was sent. Open the Student inbox to post the new words.' }
+  const r = await actOnItem(key, 'post', it.draft)
+  if (r.problems?.length) return { error: r.problems.join(' ') }
+  if (r.error) return { error: r.error }
+  if (r.item?.status !== 'posted') return { error: r.item?.error ? `It could not be posted: ${r.item.error}` : 'It could not be posted.' }
+  return { item: r.item }
 }
 
 export type InboxAction = 'save' | 'post' | 'copied' | 'dismiss' | 'reopen' | 'redraft'
