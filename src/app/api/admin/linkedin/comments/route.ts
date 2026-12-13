@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
-import { commentAction, loadComments, pageCanRead, withLink, REPLIES_A_DAY, type CommentAction } from '@/lib/linkedin-comments'
+import { commentAction, loadComments, pageCanRead, setAutoReplies, withLink, REPLIES_A_DAY, type CommentAction } from '@/lib/linkedin-comments'
 import { getLinkedInState } from '@/lib/linkedin'
 
 export const dynamic = 'force-dynamic'
@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic'
 // Who may call: the admin centre's own people only (verifyAdmin), checked here, since middleware does not cover /api.
 // What arrives: an action from a fixed list, a comment's number (checked to be digits), and for Approve the reply
 // the person wrote (length and hidden characters checked). Nothing here can name a post, a person or an address.
+// The switch for automatic replies takes a true or false, nothing else.
 
 export async function GET(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)
@@ -22,6 +23,7 @@ export async function GET(req: NextRequest) {
       profileConnected: !!(st.accessToken && st.expiresAt && new Date(st.expiresAt) > new Date()),
       pageConnected: !!(st.orgAccessToken && st.orgExpiresAt && new Date(st.orgExpiresAt) > new Date()),
       pageCanRead: pageCanRead(st.orgScope),
+      auto: s.auto || { on: true, since: '' },
     })
   } catch (e) {
     console.error('linkedin comments: load failed', e)
@@ -35,6 +37,13 @@ export async function POST(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)
   if (!authorized) return unauthorizedResponse()
   const b = await req.json().catch(() => ({}))
+  if (b?.action === 'auto') {
+    if (typeof b.on !== 'boolean') return NextResponse.json({ error: 'Say on or off.' }, { status: 400 })
+    try { return NextResponse.json({ ok: true, auto: await setAutoReplies(b.on) }) } catch (e) {
+      console.error('linkedin comments: switch failed', e)
+      return NextResponse.json({ error: 'That did not work. Try again in a minute.' }, { status: 500 })
+    }
+  }
   const action = ACTIONS.find(a => a === b?.action)
   if (!action) return NextResponse.json({ error: 'Unknown action.' }, { status: 400 })
   try {
