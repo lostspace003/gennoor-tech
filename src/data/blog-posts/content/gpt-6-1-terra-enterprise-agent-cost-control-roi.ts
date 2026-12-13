@@ -97,7 +97,7 @@ export const post: BlogPost = {
 
 <p>A lower-cost model can outperform a larger one when the workflow is tightly scoped and the runtime prevents waste. A larger model can still be justified, but usually for tasks with high ambiguity, broad reasoning requirements, or higher business risk. In other words, the right answer is often not “use the best model everywhere.” It is “apply the right model inside the right control structure.”</p>
 
-<p>For enterprise teams already wrestling with runtime control, a related perspective appears in <a href="/resources/blog/building-ai-governance-framework-without-killing-innovation">Building an AI Governance Framework That Does Not Kill Innovation</a>. The key idea is similar: governance works best when it enables safe execution rather than only blocking experimentation.</p>
+<p>For enterprise teams already wrestling with runtime control, a related perspective appears in <a href="/resources/blog/ai-governance-framework-enterprise">Building an AI Governance Framework That Does Not Kill Innovation</a>. The key idea is similar: governance works best when it enables safe execution rather than only blocking experimentation.</p>
 
 <h2>What “computer use” should mean in enterprise terms</h2>
 
@@ -170,7 +170,7 @@ export const post: BlogPost = {
 
 <p>These are not abstract issues. They directly affect completion rate, exception rate, intervention frequency, and cost per successful outcome. That is why production discipline matters more than launch excitement.</p>
 
-<p>For a field-tested perspective, see <a href="/resources/blog/agentic-ai-in-production-5-hard-won-lessons-enterprise-deployments">Agentic AI in Production: 5 Hard-Won Lessons from Enterprise Deployments</a>. The practical pattern is consistent with the Terra discussion: success usually comes from scoping, controls, and operating discipline rather than from model novelty alone.</p>
+<p>For a field-tested perspective, see <a href="/resources/blog/agentic-ai-production-lessons">Agentic AI in Production: 5 Hard-Won Lessons from Enterprise Deployments</a>. The practical pattern is consistent with the Terra discussion: success usually comes from scoping, controls, and operating discipline rather than from model novelty alone.</p>
 
 <h2>What this means for budgets and operating models</h2>
 

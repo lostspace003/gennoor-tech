@@ -8,6 +8,7 @@
  */
 import { tick, planWeek, assignPageReposts, ONE_A_WEEK, type Deps } from '@/lib/autopilot/engine'
 import { forPage } from '@/lib/autopilot/live'
+import { realSiteLinks } from '@/lib/article-html'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { zonedToUtc } from '@/lib/autopilot/time'
@@ -233,6 +234,36 @@ function harness() {
   return { store, w, d }
 }
 
+/** A news post of the plan is written on a blog article of ours that went live lately; the article is its first comment. */
+async function blogCheck() {
+  const BLOG = { key: 'blog-ai-act-checks', title: 'What the EU AI Act asks of your team', link: { label: 'What the EU AI Act asks of your team', url: 'https://gennoor.com/resources/blog/ai-act-checks' }, facts: ['The full article is on the Gennoor Tech blog; its link goes in the first comment.', 'The EU AI Act bans some uses of AI from February 2025.'] }
+  const h = harness()
+  h.d.catalogue = async () => ({ ...CAT, blog: [BLOG] })
+  await tick(h.d)
+  const news = Object.values(h.store.s.days).flatMap(x => x.slots).filter(x => x.stream === 'profile' && x.postType === 'news').sort((a, b) => a.at.localeCompare(b.at))
+  ok('the plan has a news post to give the article to', news.length >= 1, String(news.length))
+  const first = news[0]
+  const before = h.w.research
+  h.w.now = new Date(Date.parse(first.at) - 60 * 60_000); await tick(h.d)
+  const got = Object.values(h.store.s.days).flatMap(x => x.slots).find(x => x.id === first.id)!
+  ok('a news post takes our newest article not yet posted, with its link for the first comment, and searches no story', got.subject?.key === BLOG.key && got.subject?.link?.url === BLOG.link.url && !got.topic && h.w.research === before && got.status === 'ready', `${got.status} ${got.reason || ''} ${got.subject?.key}`)
+  ok('the plan remembers the article, so no later post uses it again', h.store.s.history.some(x => x.slotId === first.id && x.subjectKey === BLOG.key))
+  const h2 = harness()
+  h2.d.catalogue = async () => ({ ...CAT, blog: [BLOG] })
+  await tick(h2.d)
+  h2.store.s.history.push({ at: h2.w.now.toISOString(), title: BLOG.title, subjectKey: BLOG.key })
+  const n2 = Object.values(h2.store.s.days).flatMap(x => x.slots).filter(x => x.stream === 'profile' && x.postType === 'news').sort((a, b) => a.at.localeCompare(b.at))[0]
+  if (n2) { h2.w.now = new Date(Date.parse(n2.at) - 60 * 60_000); await tick(h2.d) }
+  const g2 = n2 && Object.values(h2.store.s.days).flatMap(x => x.slots).find(x => x.id === n2.id)!
+  ok('once the article has had its post, a news post finds the story of the day', !!g2 && !g2.subject && !!g2.topic && h2.w.research > 0, `${g2?.status} ${g2?.subject?.key}`)
+  // The blog writer is never given an address of ours that does not exist
+  const live = ['agentic-ai-production-lessons']
+  const r = realSiteLinks('<p>See <a href="/resources/blog/ai-strategy-for-managers">AI strategy for managers</a>, <a href="/resources/blog/agentic-ai-production-lessons">lessons</a>, <a href="https://gennoor.com/made-up">this</a>, <a href="/services/training">training</a> and <a href="https://www.reuters.com/x">Reuters</a>.</p>', live)
+  ok('a link to a page of ours that does not exist is taken out, its words kept; real ones and sources stay', r.removed.length === 2 && r.html.includes('AI strategy for managers</p>'.slice(0, 24)) && !r.html.includes('ai-strategy-for-managers') && !r.html.includes('made-up') && r.html.includes('/resources/blog/agentic-ai-production-lessons') && r.html.includes('/services/training') && r.html.includes('reuters.com'), r.removed.join(' '))
+  const content = readFileSync(join(process.cwd(), 'src/data/blog-posts/content/google-search-query-growth-ai-search.ts'), 'utf8')
+  ok('the published article that linked a guide never written no longer does', !content.includes('ai-strategy-for-managers'))
+}
+
 async function week() {
   // Udemy, asked with the token, page by page; no token, no question
   const calls: { url: string; auth: string }[] = []
@@ -355,7 +386,7 @@ async function week() {
   ok('switching the plan back to daily plans no weekly posts', (await planWeek(h.d, h.store.s, h.w.now)) === 0)
 }
 
-week().then(reachCheck).then(gateCheck).then(() => {
+week().then(reachCheck).then(gateCheck).then(blogCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })

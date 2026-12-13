@@ -155,7 +155,7 @@ export const post: BlogPost = {
   <li><strong>Regression testing under change:</strong> test when MCP servers evolve, not only in frozen golden-path environments.</li>
 </ul>
 
-<p>These controls also need an operational home. Observability and governance cannot sit outside the agent runtime as after-the-fact reporting only. Teams working through LLM operations concerns should also look at <a href="/resources/blog/mlflow-for-llm-ops-track-evaluate-and-govern-your-ai-models">MLflow for LLM Ops: Track, Evaluate, and Govern Your AI Models</a> alongside their MCP-specific instrumentation plans. The point is not that one tool solves MCP risk, but that tracking, evaluation, and governance disciplines become more important once failures are distributed across planning, execution, and memory rather than isolated in one model response.</p>
+<p>These controls also need an operational home. Observability and governance cannot sit outside the agent runtime as after-the-fact reporting only. Teams working through LLM operations concerns should also look at <a href="/resources/blog/mlflow-llm-ops-tracking-evaluation">MLflow for LLM Ops: Track, Evaluate, and Govern Your AI Models</a> alongside their MCP-specific instrumentation plans. The point is not that one tool solves MCP risk, but that tracking, evaluation, and governance disciplines become more important once failures are distributed across planning, execution, and memory rather than isolated in one model response.</p>
 
 <p>Teams that want production lessons in a broader sense can also review <a href="/resources/blog/agentic-ai-production-lessons">Agentic AI in Production: 5 Hard-Won Lessons from Enterprise Deployments</a>.</p>
 

@@ -134,8 +134,6 @@ export const post: BlogPost = {
 <p>One example helps. A regional support team with frequent English-Hindi calls may start in Google Meet or Google Translate to test demand and user comfort. A field service business that needs spoken guidance inside its own app may be better served by the API route from day one.</p>
 <p>Another example is internal training. If a business needs multilingual spoken coaching for staff and wants to use existing meeting tools, the product route may be enough for an early pilot. If it needs the coaching to sit inside a learning system and respond to a live video feed, the API route becomes more relevant.</p>
 <p>Teams should also separate pilot goals from rollout goals. A pilot is about learning. A rollout is about repeatability, support, and commercial fit. Those are not always the same choice. A product trial may be the fastest way to learn, even if the long-term answer is later an API integration or a business package.</p>
-<p>For managers planning that path, it also helps to align training and adoption early. Our guide to <a href="/resources/blog/enterprise-ai-adoption-roadmap">enterprise AI adoption</a> can help frame pilot goals, ownership, and rollout steps before tools spread across teams.</p>
-
 <h2>What to do next</h2>
 <p>Start with one live workflow, not a company-wide plan. Choose a use case where delay and language are obvious barriers today, such as a multilingual support queue or a recurring cross-border meeting.</p>
 <p>Then decide which of the three routes fits the business. Use Google products directly when effort must stay low. Use the API when the value sits inside an existing process. Wait for Gemini for business when procurement, admin control, or work platform fit matters more than speed.</p>

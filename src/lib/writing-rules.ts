@@ -53,17 +53,20 @@ export const POST_CRAFT = `HOW TO WRITE THE POST
 
 /** A blog article. The house style of the page (the HTML, the links) is the service's; this is the craft. */
 export const ARTICLE_CRAFT = `HOW TO WRITE THE ARTICLE
-1. Decide the one thing the reader should understand or do. Every section serves it.
-2. Open with what happened or what the problem is, in two or three short paragraphs a manager who is not technical can follow. If there is news, say it in the first paragraph: who, what, when.
+1. One reader and one question. Decide who this is for (a manager deciding something, a professional preparing for an exam, a team about to try a tool) and the one question they would type into a search box. Every section answers it.
+2. Open with the reader's problem or what happened, in two or three short paragraphs a manager who is not technical can follow. If there is news, say it in the first paragraph: who, what, when. Never open with a definition, a history or a quote.
 3. Then explain, in the order that suits the FORMAT in the notes: what it is (every term explained), why it matters to a business, what changes, what to be careful about, what to do next. Do not give every article the same headings: "What to do in the next 30 days" and "Bottom line" only where they truly fit.
 4. A heading (h2) is a plain question or statement a reader would say aloud, four to nine words: "What did OpenAI release?", "What it costs to switch". Never "Introduction", "Overview", "Challenges", "Conclusion".
 5. Paragraphs of two to four short sentences. A list where the items are truly parallel. One worked example, clearly marked as an example, where it helps.
-6. Use only the facts in the research notes. Put the source link on the words that state the fact ("Reuters reported that ..." with the link on "Reuters reported"), never in a sentence of its own at the end of a paragraph. Say what is not known as a fact about the world ("Microsoft has not said when the service was fully restored"), never as a fact about what you were given. Never fill a gap with a guess.
+6. Use only the facts in the research notes. Put the source link on the words that state the fact ("Reuters reported that ..." with the link on "Reuters reported"), never in a sentence of its own at the end of a paragraph. Every number and every claim about a company names its source. Say what is not known as a fact about the world ("Microsoft has not said when the service was fully restored"), never as a fact about what you were given. Never fill a gap with a guess.
 7. Make it usable: one checklist or set of questions the reader can take to their team.
-8. Never write about the article itself or about what you were given. No "this article", "this piece", "the sources", "the notes", "the material provided", "the pages reviewed", "the draft", "the reviewer", "revised", "we removed", "could not be verified from". The reader sees only the finished explanation. A claim that cannot be supported is simply left out.
-9. Close with the practical steps, then one or two sentences that sum up. One soft pointer to training, never a sales paragraph.
-10. Length: 1,100 to 1,600 words. Shorter and clear beats longer and padded.
-11. For search: the words a person would type, used naturally in the first paragraph and the headings.`
+8. One first-hand element, only where the notes give it: what we teach about this in our training, or how a team can try it in a hands-on lab. Never invent an experience, a client, a classroom story or a number.
+9. Never write about the article itself or about what you were given. No "this article", "this piece", "the sources", "the notes", "the material provided", "the pages reviewed", "the draft", "the reviewer", "revised", "we removed", "could not be verified from". The reader sees only the finished explanation. A claim that cannot be supported is simply left out.
+10. Close with the practical steps, then one or two sentences that sum up. Then one next step that fits the topic, never a sales paragraph: a Claude topic points to /claude or /claude/certifications, a Microsoft exam to /services/certifications or its guide under /guides, a team's skills to /services/training, a hands-on course to /studio.
+11. Links to our own site: only an article listed as already on the site (/resources/blog/<its slug>) or one of the pages named in rule 10, /resources/blog or /contact. Never make up an address, even one that sounds right.
+12. Length by format: a field guide or how-to 1,200 to 1,600 words, a news explainer or comparison 1,000 to 1,400. Shorter and clear beats longer and padded.
+13. For search: the title is under 60 characters and holds the words a person would type; use them naturally in the first paragraph and in one or two headings. The excerpt is one plain sentence that says what the reader gets.
+14. Never these words: "in today's fast-paced world", "game-changer", "revolutionize", "unlock", "delve", "landscape", "leverage" (say "use"), "seamless", "robust", "cutting-edge", "harness the power".`
 
 /**
  * What a reviewer checks first, before anything else.

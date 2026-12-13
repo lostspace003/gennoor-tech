@@ -2,7 +2,7 @@ import { randomBytes } from 'crypto'
 import { hhmmToMinutes, isWeekend, localParts, zonedToUtc } from './time'
 import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea } from './types'
 import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, vendorCounts, type Embed } from './variety'
-import { addDays, mondayOf, nextEnding, nextPageType, nextProfileType, nextShape, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, repeatsPost, subjectsFor, timesOn, type Catalogue } from './weekly'
+import { addDays, blogSubject, mondayOf, nextEnding, nextPageType, nextProfileType, nextShape, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, repeatsPost, subjectsFor, timesOn, type Catalogue } from './weekly'
 import { postProblems } from '@/lib/writing-rules'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
@@ -380,7 +380,17 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         if (now.getTime() > slotAt + cfg.missedGraceMinutes * 60_000) { slot.status = 'skipped'; slot.reason = 'missed its window before it was ready'; continue }
         slot.status = 'drafting'
         // A news post of the weekly plan finds its story now.
-        if (slot.postType === 'news' && !slot.topic) {
+        // First a blog article of ours that went live lately and no post has used: the post takes its topic and the
+        // article is its first comment ("the comment can be a blog link", owner, 13 December 2026).
+        if (slot.postType === 'news' && !slot.topic && !slot.subject) {
+          const b = blogSubject(catalogue, s.history.map(h => h.subjectKey || '').filter(Boolean))
+          if (b) {
+            slot.subject = { key: b.key, title: b.title, facts: b.facts, link: b.link }
+            const h = s.history.find(x => x.slotId === slot.id)
+            if (h) { h.subjectKey = b.key; h.title = b.title }
+          }
+        }
+        if (slot.postType === 'news' && !slot.topic && !slot.subject) {
           const found = await newsFor(d, s, slot, now).catch((e: any) => { slot.reason = `no news story yet: ${String(e?.message || e).slice(0, 160)}`; return false })
           if (!found) {
             slot.status = 'planned'; slot.genAttempts++

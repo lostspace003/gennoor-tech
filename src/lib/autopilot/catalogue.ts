@@ -2,6 +2,7 @@ import { listAllLmsCourses, type LmsCourse } from '@/lib/lms'
 import { offerOf, priceOf } from '@/lib/lms-access'
 import { readBlob, writeBlob } from '@/lib/social/studio'
 import { credentials } from '@/data/credentials'
+import { blogPostsMeta } from '@/data/blog-posts'
 import { COMPLIMENTARY, FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
 import { cleanRecord, emptyRecord, recordSubjects, type OwnerRecord } from './record'
 import { fetchUdemyCourses, isNew, mergeSeen, type FoundCourse } from './discover'
@@ -106,6 +107,14 @@ export async function liveCatalogue(): Promise<Catalogue> {
     key: `lab-${c.slug}-${l.title}`, title: `${l.title} (${c.title})`, link: { label: c.title, url: `${SITE}/studio/${c.slug}` },
     facts: [`In our course "${c.title}" there is a hands-on lab: "${l.title}".`, l.description ? `In the lab: ${l.description.slice(0, 300)}` : ''].filter(Boolean),
   })))
+  // Our articles of the last 14 days, newest first: a news post of the plan is written on one, the link as first comment.
+  const blog: Subject[] = blogPostsMeta
+    .filter(p => p.date <= today && Date.parse(`${today}T12:00:00Z`) - Date.parse(`${p.date}T12:00:00Z`) <= 14 * 86_400_000)
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6)
+    .map(p => ({
+      key: `blog-${p.slug}`, title: p.title, link: { label: p.title, url: `${SITE}/resources/blog/${p.slug}` },
+      facts: [`The full article, "${p.title}", is on the Gennoor Tech blog; its link goes in the first comment.`, p.excerpt, ...(p.keyTakeaways || []).slice(0, 5)].filter(Boolean).map(f => String(f).slice(0, 400)),
+    }))
   const cat: Catalogue = {
     factSheet: [...FACT_SHEET, ...mine.factSheet],
     // The owner's newest certifications and milestones first, then the record from the transcript, then trainings.
@@ -113,6 +122,7 @@ export async function liveCatalogue(): Promise<Catalogue> {
     // New, then on the way (found, then typed in My record), then the rest.
     courses: await (async () => { const all = await Promise.all(ordered.map(f => subject(f, 'I'))); const n = ordered.filter(f => rank(f) < 2).length; return [...all.slice(0, n), ...mine.courses.filter(c => freshTitles.has(c.title)), ...all.slice(n)] })(),
     partner: PARTNER_SERVICES,
+    blog,
     pageCourse: await Promise.all(ordered.filter(f => f.status === 'available').map(f => subject(f, 'we'))),
     pageLab,
     // The page announces a course that just appeared or is on the way.

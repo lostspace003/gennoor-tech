@@ -104,8 +104,6 @@ export const post: BlogPost = {
 
 <p>There is also an organizational effect. A standardized runtime layer can change which teams need to work together. Platform engineering, security, MLOps, developer experience, and governance teams all become part of the same operating conversation. That is usually healthier than leaving each product team to invent its own agent loop and risk controls.</p>
 
-<p>If your team is building that shared view now, a related planning step is to standardize how use cases are assessed before implementation. We have covered that broader readiness question in <a href="/resources/blog/enterprise-ai-use-case-prioritization">enterprise AI use case prioritization</a>.</p>
-
 <h2>Why governance, security, and auditability are central to this story</h2>
 
 <p>In many enterprise AI programs, governance is still described at the policy-document level rather than the runtime level. But once agents are connected to systems and workflows, governance becomes operational. It needs to be reflected in how execution is reviewed, constrained, and observed.</p>

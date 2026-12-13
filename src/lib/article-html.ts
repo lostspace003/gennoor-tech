@@ -226,3 +226,33 @@ export function referenceUrl(raw: unknown): string | null {
     return (url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password && url.hostname.includes('.') ? url.toString() : null
   } catch { return null }
 }
+
+/**
+ * The pages of our own site an article may link to: an article that is live, and the main pages a reader goes on to.
+ * A writer once linked "AI strategy for managers" and nine other guides that were never written (13 December 2026),
+ * each a dead end. Any other link to our own site is taken out and its words kept, so a guess never reaches a reader.
+ */
+export const ARTICLE_SITE_PAGES = ['/resources/blog', '/services/training', '/services/certifications', '/training', '/studio', '/students',
+  '/claude', '/claude/certifications', '/ai-academy', '/workshops', '/contact', '/about',
+  '/guides/ai-103-azure-ai-engineer', '/guides/ai-102-azure-ai-engineer', '/guides/pl-300-power-bi-analyst', '/guides/ms-4004-copilot-365']
+
+/** Takes out every link to our own site that does not lead to a real page (`slugs`: the articles that are live). */
+export function realSiteLinks(html: string, slugs: Iterable<string>): { html: string; removed: string[] } {
+  const live = new Set(slugs), removed: string[] = []
+  const ok = (href: string) => {
+    let path = href
+    if (/^https?:/i.test(href)) {
+      try { const u = new URL(href); if (!/(^|\.)gennoor\.com$/i.test(u.hostname)) return true; path = u.pathname } catch { return false }
+    } else if (!href.startsWith('/')) return true
+    path = path.replace(/[?#].*$/, '').replace(/\/+$/, '') || '/'
+    const blog = /^\/resources\/blog\/([\w-]+)$/.exec(path)
+    return blog ? live.has(blog[1]) : ARTICLE_SITE_PAGES.includes(path)
+  }
+  const out = html.replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (all, href: string, words: string) => {
+    const h = href.replace(/&amp;/g, '&')
+    if (ok(h)) return all
+    removed.push(h)
+    return words
+  })
+  return { html: out, removed }
+}

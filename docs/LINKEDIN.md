@@ -295,6 +295,23 @@ who already work with AI, in plain text, and short.
     it still does: not tried again, and the owner is emailed;
   - a post for both accounts goes to the profile, and the page reposts it with one line;
   - an article is no longer shared straight to LinkedIn: it reaches LinkedIn through the weekly plan.
+- **An article reaches LinkedIn as a post on its topic** (owner, 13 December 2026: "we can even have a post on that in
+  the next time on LinkedIn. And the comment can be a blog link"). When a news post of the plan is due, it first takes
+  the newest of our articles of the last 14 days that no post has used (`blog` in the catalogue, `blogSubject`): the
+  post is written in the owner's voice from the article's summary and takeaways, "what I would do about it" as for
+  every news post, and the article's address is its first comment. With no such article, the news post finds the story
+  of the day as before. So the rule of news at most one post in three holds for these too.
+- **What the daily blog writes about, and how** (same day: "The blog should be relevant, what people want to learn,
+  what people want to search"). The research looks first for what managers, AI and Microsoft professionals and students
+  are trying to learn and searching for this week, then for the big story. `ARTICLE_CRAFT` in
+  `src/lib/writing-rules.ts`: one reader and one search question; open with the reader's problem; a source named for
+  every number; a first-hand element only where the facts give it, never invented; a next step that fits the topic;
+  a title under 60 characters; a length by format; a list of words never used.
+- **A link to our own site leads to a real page** (`realSiteLinks` in `src/lib/article-html.ts`). Ten published
+  articles linked to guides that were never written ("AI strategy for managers" and nine more): four now point to the
+  real article of the same title, and the sentences that promised the other six are gone. A new article may link only
+  to an article that is live or to the main pages in `ARTICLE_SITE_PAGES`; any other link to our own site is taken out
+  as the draft is saved and again as it is published, its words kept.
 - **The first comment is tried again** (13 December 2026: a page post said "Link in the first comment" and had none).
   LinkedIn sometimes refuses a comment on a post made a moment earlier, so the comment is tried three times in the
   first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all
