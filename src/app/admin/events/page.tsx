@@ -1,8 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import InfoTip from '@/components/admin/InfoTip'
+import { CalendarDays, Sparkles, ImagePlus } from 'lucide-react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
+import { AdminPage, EmptyState, Loading, Notice, Pill, Section, Segmented, ask, btn, btnGhost, btnPrimary, field, label, small } from '@/components/admin/ui'
 
 interface Kind { id: string; label: string; hint: string }
 interface Ev {
@@ -10,8 +11,6 @@ interface Ev {
   teamsJoinUrl?: string; linkedinEventId?: string; hasImage?: boolean; cancelled?: boolean; url: string; registrations: { name: string; email: string; company?: string; at: string }[]
 }
 
-const field = 'w-full rounded-md border border-gray-200 px-3 py-2 text-sm'
-const btn = 'px-3 py-1.5 text-[13px] rounded-md border border-gray-200 bg-raised disabled:opacity-40 hover:border-gray-400 whitespace-nowrap'
 
 export default function EventsPage() {
   const [events, setEvents] = useState<Ev[] | null>(null)
@@ -64,68 +63,85 @@ export default function EventsPage() {
     if (j) { setCover(null); if (!cover) setNotice(j.note || 'Event created with a Teams link. Publish it to LinkedIn next.'); setF({ ...f, idea: '', title: '', description: '' }); load() }
   }
 
+  const upcoming = (events ?? []).filter(e => !e.cancelled && Date.parse(e.startsAt) >= Date.now()).length
   return (
-    <div className="max-w-3xl p-4">
-      <h1 className="text-xl font-semibold tracking-tight mb-3">Events<InfoTip text="Create a webinar or workshop with a Microsoft Teams link. Visitors register on a public page and get the link by email. Then publish it as a LinkedIn Event and announce it." /></h1>
-      {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
-      {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
-      {!graph && <div className="mb-3 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-sm px-3 py-2">Microsoft Graph is not configured, so Teams links cannot be created.</div>}
+    <AdminPage title="Events" width="form"
+      description="Create a webinar or workshop with a Microsoft Teams link, then publish it as a LinkedIn Event and announce it."
+      info="Visitors register on a public page and get the Teams link by email."
+      meta={events && <span>{upcoming} upcoming · {events.length} in all</span>}>
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>
+      {!graph && <Notice tone="warning">Microsoft Graph is not set up, so Teams links cannot be created.</Notice>}
 
-      <div className="rounded-lg border border-gray-200 bg-raised p-3 mb-4 space-y-2">
-        <div className="font-medium text-sm">New event</div>
-        <div className="flex flex-wrap gap-2">
-          {kinds.map(k => (
-            <button key={k.id} type="button" title={k.hint} onClick={() => setF({ ...f, kind: k.id })}
-              className={`px-3 py-1.5 text-[13px] rounded-md border ${f.kind === k.id ? 'bg-gray-800 text-white border-gray-800' : 'bg-raised border-gray-200'}`}>{k.label}</button>
-          ))}
+      <Section title="New event" className="mb-5">
+        <div className="space-y-3">
+          <div>
+            <span className={label}>Kind</span>
+            <Segmented ariaLabel="Kind of event" value={f.kind} onChange={k => setF({ ...f, kind: k })} options={kinds.map(k => ({ key: k.id, label: <span title={k.hint}>{k.label}</span> }))} />
+          </div>
+          <div>
+            <label className={label} htmlFor="ev-idea">Start from a line (optional)</label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input id="ev-idea" className={field} placeholder="For example: hands-on Copilot Studio agents for HR teams" value={f.idea} onChange={e => setF({ ...f, idea: e.target.value })} />
+              <button disabled={!!busy || !f.idea} onClick={draft} className={btn}><Sparkles className="w-3.5 h-3.5" />{busy === 'draft' ? 'Writing…' : 'Write it for me'}</button>
+            </div>
+          </div>
+          <div>
+            <label className={label} htmlFor="ev-title">Title</label>
+            <input id="ev-title" className={field} value={f.title} onChange={e => setF({ ...f, title: e.target.value })} />
+          </div>
+          <div>
+            <label className={label} htmlFor="ev-desc">Description</label>
+            <textarea id="ev-desc" className={field} rows={5} value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label className={label} htmlFor="ev-start">Starts</label><input id="ev-start" type="datetime-local" className={field} value={f.startsAt} onChange={e => setF({ ...f, startsAt: e.target.value })} /></div>
+            <div><label className={label} htmlFor="ev-mins">Minutes</label><input id="ev-mins" type="number" min={15} className={field} value={f.durationMinutes} onChange={e => setF({ ...f, durationMinutes: Number(e.target.value) })} /></div>
+            <div><label className={label} htmlFor="ev-seats">Seats (optional)</label><input id="ev-seats" type="number" min={1} className={field} value={f.capacity} onChange={e => setF({ ...f, capacity: e.target.value })} /></div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <label className={`${btn} cursor-pointer`}><ImagePlus className="w-3.5 h-3.5" /><span className="truncate max-w-[16rem]">{cover ? `Cover: ${cover.name}` : 'Add a cover image (optional)'}</span><input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={e => setCover(e.target.files?.[0] || null)} /></label>
+            <button disabled={!!busy || !f.title || !f.startsAt} onClick={create} className={btnPrimary}>{busy === 'create' ? 'Creating…' : 'Create event with a Teams link'}</button>
+          </div>
         </div>
-        <div className="flex gap-2">
-          <input className={field} placeholder="Describe the event in a line, e.g. hands-on Copilot Studio agents for HR teams" value={f.idea} onChange={e => setF({ ...f, idea: e.target.value })} />
-          <button disabled={!!busy || !f.idea} onClick={draft} className={btn}>{busy === 'draft' ? '…' : 'Agent: write it'}</button>
-        </div>
-        <input className={field} placeholder="Title" value={f.title} onChange={e => setF({ ...f, title: e.target.value })} />
-        <textarea className={field} rows={5} placeholder="Description" value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
-        <div className="flex flex-wrap gap-2">
-          <input type="datetime-local" className={`${field} !w-auto`} value={f.startsAt} onChange={e => setF({ ...f, startsAt: e.target.value })} />
-          <input type="number" min={15} className={`${field} !w-28`} value={f.durationMinutes} onChange={e => setF({ ...f, durationMinutes: Number(e.target.value) })} title="Minutes" />
-          <input type="number" min={1} className={`${field} !w-32`} placeholder="Seats (optional)" value={f.capacity} onChange={e => setF({ ...f, capacity: e.target.value })} />
-        </div>
-        <label className={`${btn} cursor-pointer inline-block`}>{cover ? `Cover image: ${cover.name}` : 'Add your own cover image (optional)'}<input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={e => setCover(e.target.files?.[0] || null)} /></label>
-        <button disabled={!!busy || !f.title || !f.startsAt} onClick={create} className="px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md disabled:opacity-40">{busy === 'create' ? 'Creating…' : 'Create event + Teams link'}</button>
+      </Section>
+
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-gray-600">
+        <span>Post to LinkedIn</span>
+        <input type="datetime-local" aria-label="When the LinkedIn buttons post" className={`${field} !w-auto !py-1.5 !text-xs`} value={at} onChange={e => setAt(e.target.value)} />
+        <span className="text-gray-500">{at ? 'at that time' : 'now, or pick a time'}</span>
+        {at && <button className={`${btnGhost} ${small}`} onClick={() => setAt('')}>Post now instead</button>}
       </div>
-
-      <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-gray-600">Schedule the LinkedIn buttons for<input type="datetime-local" className={`${field} !w-auto`} value={at} onChange={e => setAt(e.target.value)} />{at && <button className="underline" onClick={() => setAt('')}>post now instead</button>}</div>
-      {!events ? <p className="text-sm text-gray-500">Loading the events…</p> : (
+      {!events ? <Loading rows={3} label="Loading the events" /> : (
         <>
         <ListToolbar v={v} noun="event">
-          <span className="inline-flex items-center gap-1">
-            {(['all', 'upcoming', 'past'] as const).map(k => (
-              <button key={k} type="button" onClick={() => setWhenShown(k)} className={`px-2.5 py-1 text-xs rounded-full border ${whenShown === k ? 'bg-primary-600 text-white border-primary-600' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>{k === 'all' ? 'All' : k === 'upcoming' ? 'Upcoming' : 'Past'}</button>
-            ))}
-          </span>
+          <Segmented ariaLabel="When" value={whenShown} onChange={setWhenShown} options={[{ key: 'all', label: 'All' }, { key: 'upcoming', label: 'Upcoming' }, { key: 'past', label: 'Past' }]} />
         </ListToolbar>
-        <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200 bg-raised">
-          {v.rows.length === 0 && <li className="px-3 py-4 text-sm text-gray-500">{events.length ? 'No event matches that search.' : 'No events yet.'}</li>}
+        <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-raised">
+          {v.rows.length === 0 && <li>{events.length ? <EmptyState title="No event matches that search." /> : <EmptyState icon={CalendarDays} title="No events yet." hint="Create the first one above." />}</li>}
           {v.rows.map(e => (
-            <li key={e.id} className="px-3 py-2">
-              <div className="flex items-center gap-2">
+            <li key={e.id} className="px-4 py-3">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13px] font-medium truncate">{e.title}{e.cancelled && <span className="ml-2 text-red-700">cancelled</span>}</div>
-                  <div className="text-xs text-gray-500">{new Date(e.startsAt).toLocaleString()} · {e.kind} · {e.registrations.length}{e.capacity ? `/${e.capacity}` : ''} registered{e.teamsJoinUrl ? ' · Teams link ✓' : ''}{e.hasImage ? ' · image ✓' : ''}{e.linkedinEventId ? ' · on LinkedIn ✓' : ''}</div>
+                  <div className="text-sm font-medium text-gray-900 flex flex-wrap items-center gap-2"><span className="break-words">{e.title}</span>{e.cancelled && <Pill tone="bad">Cancelled</Pill>}{e.linkedinEventId && <Pill tone="accent">On LinkedIn</Pill>}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{new Date(e.startsAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })} · {e.kind} · {e.registrations.length}{e.capacity ? ` of ${e.capacity}` : ''} registered{e.teamsJoinUrl ? ' · Teams link ✓' : ''}{e.hasImage ? ' · cover ✓' : ''}</div>
                 </div>
-                <button className={btn} disabled={!!busy || !!e.linkedinEventId || e.cancelled} onClick={async () => { if (await call('linkedin', { id: e.id, ...when() }, `li-${e.id}`)) { setNotice(at ? 'Scheduled. It goes out at that time.' : 'Published as a LinkedIn Event.'); load() } }}>{busy === `li-${e.id}` ? '…' : 'LinkedIn event'}</button>
-                <button className={btn} disabled={!!busy || e.cancelled} onClick={async () => { const j = await call('announce', { id: e.id, as: 'organization', ...when() }, `an-${e.id}`); if (j) setNotice(at ? 'Announcement scheduled.' : 'Announcement posted to the page.') }}>{busy === `an-${e.id}` ? '…' : 'Announce'}</button>
-                <button className={btn} onClick={() => setOpen(open === e.id ? '' : e.id)}>{open === e.id ? 'Hide' : 'Details'}</button>
+                <div className="flex flex-wrap gap-1.5">
+                  <button className={`${btn} ${small}`} disabled={!!busy || !!e.linkedinEventId || e.cancelled} onClick={async () => { if (await call('linkedin', { id: e.id, ...when() }, `li-${e.id}`)) { setNotice(at ? 'Scheduled. It goes out at that time.' : 'Published as a LinkedIn Event.'); load() } }}>{busy === `li-${e.id}` ? 'Publishing…' : 'LinkedIn event'}</button>
+                  <button className={`${btn} ${small}`} disabled={!!busy || e.cancelled} onClick={async () => { const j = await call('announce', { id: e.id, as: 'organization', ...when() }, `an-${e.id}`); if (j) setNotice(at ? 'Announcement scheduled.' : 'Announcement posted to the page.') }}>{busy === `an-${e.id}` ? 'Posting…' : 'Announce'}</button>
+                  <button className={`${btnGhost} ${small}`} aria-expanded={open === e.id} onClick={() => setOpen(open === e.id ? '' : e.id)}>{open === e.id ? 'Hide' : 'Details'}</button>
+                </div>
               </div>
               {open === e.id && (
-                <div className="mt-2 text-xs space-y-1 text-gray-700">
-                  <div>Registration page: <a className="text-blue-600" href={e.url} target="_blank" rel="noreferrer">{e.url}</a></div>
-                  {e.teamsJoinUrl && <div>Teams link: <a className="text-blue-600" href={e.teamsJoinUrl} target="_blank" rel="noreferrer">open</a></div>}
-                  <div className="max-h-40 overflow-auto">{e.registrations.map(r => <div key={r.email}>{r.name} · {r.email}{r.company ? ` · ${r.company}` : ''}</div>)}</div>
-                  <div className="flex gap-2 pt-1">
-                    <label className={`${btn} cursor-pointer`}>{e.hasImage ? 'Replace image' : 'Upload image'}<input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async ev => { const f2 = ev.target.files?.[0]; ev.target.value = ''; if (f2 && await uploadCover(e.id, f2)) { setNotice('Cover image saved. It is used on the registration page and in LinkedIn posts you publish from now on.'); load() } }} /></label>
-                    {!e.cancelled && <button className={btn} onClick={async () => { if (await call('cancel', { id: e.id })) load() }}>Cancel event</button>}
-                    <button className={btn} onClick={async () => { if (confirm('Delete this event and its registrations?') && await call('delete', { id: e.id })) load() }}>Delete</button>
+                <div className="mt-3 rounded-lg bg-gray-50 p-3 text-xs space-y-1.5 text-gray-700">
+                  <div>Registration page: <a className="text-primary-700 underline break-all" href={e.url} target="_blank" rel="noreferrer">{e.url}</a></div>
+                  {e.teamsJoinUrl && <div>Teams link: <a className="text-primary-700 underline" href={e.teamsJoinUrl} target="_blank" rel="noreferrer">open</a></div>}
+                  <div className="font-medium text-gray-900 pt-1">{e.registrations.length ? `Registered (${e.registrations.length})` : 'Nobody has registered yet.'}</div>
+                  {e.registrations.length > 0 && <div className="max-h-40 overflow-auto space-y-0.5">{e.registrations.map(r => <div key={r.email} className="break-words">{r.name} · {r.email}{r.company ? ` · ${r.company}` : ''}</div>)}</div>}
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    <label className={`${btn} ${small} cursor-pointer`}>{e.hasImage ? 'Replace cover' : 'Upload cover'}<input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async ev => { const f2 = ev.target.files?.[0]; ev.target.value = ''; if (f2 && await uploadCover(e.id, f2)) { setNotice('Cover image saved. It is used on the registration page and in LinkedIn posts you publish from now on.'); load() } }} /></label>
+                    {!e.cancelled && <button className={`${btn} ${small}`} onClick={async () => { if (await ask({ title: `Cancel "${e.title}"?`, body: 'The event is marked cancelled. Its page and registrations stay.', yes: 'Cancel event', no: 'Keep it' }) && await call('cancel', { id: e.id })) load() }}>Cancel event</button>}
+                    <button className={`${btn} ${small} hover:!border-red-300 hover:!text-red-700`} onClick={async () => { if (await ask({ title: `Delete "${e.title}"?`, body: 'The event and its registrations are removed for good.', yes: 'Delete', danger: true }) && await call('delete', { id: e.id })) load() }}>Delete</button>
                   </div>
                 </div>
               )}
@@ -135,6 +151,6 @@ export default function EventsPage() {
         <Pager v={v} />
         </>
       )}
-    </div>
+    </AdminPage>
   )
 }

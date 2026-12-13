@@ -2,8 +2,8 @@
 
 import { useDarkLook } from '@/hooks/useDarkLook'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Loader2, RefreshCw } from 'lucide-react'
-import InfoTip from '@/components/admin/InfoTip'
+import { RefreshCw } from 'lucide-react'
+import { AdminPage, Loading, Notice, Segmented, Tile, btn, btnPrimary, card, field, label } from '@/components/admin/ui'
 
 interface Bucket { key: string; label: string; start: string; end: string; total: number; byGroup: Record<string, number> }
 interface Report { currency: string; usdPerInr: number; cycleDay: number; from: string; to: string; total: number; buckets: Bucket[]; groups: { name: string; total: number }[]; fetchedAt: string }
@@ -86,46 +86,38 @@ export default function CostCentrePage() {
   const max = Math.max(1, ...(data?.buckets || []).map(b => b.total))
   const days = data ? Math.max(1, Math.round((Date.parse(data.to) - Date.parse(data.from)) / 86_400_000) + 1) : 1
   const top = data?.buckets.reduce((a, b) => (b.total > (a?.total ?? -1) ? b : a), undefined as Bucket | undefined)
-  const sel = 'text-sm border border-gray-200 rounded-md px-2.5 py-2 bg-raised focus:outline-none focus:border-gray-500 min-w-[180px]'
+  const sel = `${field} !h-9 !py-0 min-w-[180px]`
   const dirty = range[0] !== applied.range[0] || range[1] !== applied.range[1] || gran !== applied.gran || groupBy !== applied.groupBy
   const apply = () => setApplied({ range, gran, groupBy })
   const reset = () => { setRange(applied.range); setGran(applied.gran); setGroupBy(applied.groupBy); setPreset(Object.entries(presets(cycleDay, today)).find(([, v]) => v[0] === applied.range[0] && v[1] === applied.range[1])?.[0] || 'Custom') }
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h1 className="text-xl font-semibold tracking-tight">Cost centre<InfoTip text={`Azure spend for the whole subscription: website, admin, CRM, AI, email, storage and everything else. Months and quarters follow your Visual Studio billing cycle (starts on day ${cycleDay}), so they match the invoice.`} /></h1>
-        <div className="flex items-center gap-2 text-xs text-gray-500">
-          {data && <span>Updated {new Date(data.fetchedAt).toLocaleTimeString()}</span>}
-          <button onClick={load} disabled={loading} className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40"><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button>
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3 mb-4 flex flex-wrap items-end gap-3">
-        <label className="text-xs text-gray-500">Period<select value={preset} onChange={e => pick(e.target.value)} className={`${sel} block mt-0.5`}>
+    <AdminPage title="Cost centre" description="What Azure costs: the website, admin, CRM, AI, email, storage and everything else."
+      info={`Azure spend for the whole subscription. Months and quarters follow your Visual Studio billing cycle (starts on day ${cycleDay}), so they match the invoice.`}
+      meta={data ? <>Updated {new Date(data.fetchedAt).toLocaleTimeString()}</> : undefined}
+      actions={<button onClick={load} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button>}>
+      <div className={`${card} p-3 lg:p-4 mb-4 flex flex-wrap items-end gap-3`}>
+        <label className="block"><span className={label}>Period</span><select value={preset} onChange={e => pick(e.target.value)} className={sel}>
           {[...Object.keys(presets(cycleDay, today)), 'Custom'].map(p => <option key={p}>{p}</option>)}
         </select></label>
         {preset === 'Custom' && <>
-          <label className="text-xs text-gray-500">From<input type="date" value={range[0]} onChange={e => setRange([e.target.value, range[1]])} className={`${sel} block mt-0.5`} /></label>
-          <label className="text-xs text-gray-500">To<input type="date" value={range[1]} onChange={e => setRange([range[0], e.target.value])} className={`${sel} block mt-0.5`} /></label>
+          <label className="block"><span className={label}>From</span><input type="date" value={range[0]} onChange={e => setRange([e.target.value, range[1]])} className={sel} /></label>
+          <label className="block"><span className={label}>To</span><input type="date" value={range[1]} onChange={e => setRange([range[0], e.target.value])} className={sel} /></label>
         </>}
-        <label className="text-xs text-gray-500">View by<select value={gran} onChange={e => setGran(e.target.value as Gran)} className={`${sel} block mt-0.5`}>{GRANS.map(g => <option key={g.v} value={g.v}>{g.l}</option>)}</select></label>
-        <label className="text-xs text-gray-500">Split by<select value={groupBy} onChange={e => setGroupBy(e.target.value)} className={`${sel} block mt-0.5`}>{GROUPS.map(g => <option key={g.v} value={g.v}>{g.l}</option>)}</select></label>
+        <label className="block"><span className={label}>View by</span><select value={gran} onChange={e => setGran(e.target.value as Gran)} className={sel}>{GRANS.map(g => <option key={g.v} value={g.v}>{g.l}</option>)}</select></label>
+        <label className="block"><span className={label}>Split by</span><select value={groupBy} onChange={e => setGroupBy(e.target.value)} className={sel}>{GROUPS.map(g => <option key={g.v} value={g.v}>{g.l}</option>)}</select></label>
         <div className="flex items-center gap-2">
-          <button onClick={apply} disabled={!dirty || loading} className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40">{loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : null}Apply</button>
-          {dirty && <button onClick={reset} className="px-3 py-2 text-[13px] rounded-md border border-gray-200 bg-raised hover:border-gray-400">Reset</button>}
+          <button onClick={apply} disabled={!dirty || loading} className={btnPrimary}>{loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : null}Apply</button>
+          {dirty && <button onClick={reset} className={btn}>Reset</button>}
           {dirty && <span className="text-xs text-amber-700">Filters changed. Press Apply to update.</span>}
         </div>
         {data?.currency === 'INR' && (
-          <div className="ml-auto flex rounded-md border border-gray-200 overflow-hidden text-xs">
-            <button onClick={() => setUsd(false)} className={`px-3 py-1.5 ${!usd ? 'bg-gray-800 text-white' : 'bg-surface'}`}>₹ INR</button>
-            <button onClick={() => setUsd(true)} className={`px-3 py-1.5 ${usd ? 'bg-gray-800 text-white' : 'bg-surface'}`}>$ USD</button>
-          </div>
+          <Segmented className="ml-auto" ariaLabel="Currency" value={usd ? 'usd' : 'inr'} onChange={k => setUsd(k === 'usd')} options={[{ key: 'inr', label: '₹ INR' }, { key: 'usd', label: '$ USD' }]} />
         )}
       </div>
 
-      {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
-      {loading && !data && <Loader2 className="w-5 h-5 animate-spin text-gray-400" />}
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      {loading && !data && <Loading tiles={4} rows={3} />}
 
       {data && (
         <div className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
@@ -135,18 +127,12 @@ export default function CostCentrePage() {
               { l: 'Average per day', v: money(data.total / days), s: `${days} days` },
               { l: 'Highest period', v: top ? money(top.total) : '—', s: top?.label || '' },
               { l: 'Biggest cost', v: data.groups[0]?.name || '—', s: data.groups[0] ? `${money(data.groups[0].total)} · ${Math.round((data.groups[0].total / Math.max(1, data.total)) * 100)}%` : '' },
-            ].map(c => (
-              <div key={c.l} className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3 min-w-0">
-                <div className="text-xs text-gray-500">{c.l}</div>
-                <div className="text-lg font-semibold truncate" title={c.v}>{c.v}</div>
-                <div className="text-xs text-gray-400 truncate">{c.s}</div>
-              </div>
-            ))}
+            ].map(c => <Tile key={c.l} label={c.l} value={<span className="block truncate" title={c.v}>{c.v}</span>} note={c.s} />)}
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-4 mb-4">
+          <div className={`${card} p-4 lg:p-5 mb-4`}>
             <div className="flex items-end gap-1.5 h-52 overflow-x-auto pb-1">
-              {data.buckets.length === 0 && <div className="text-sm text-gray-400 m-auto">No cost in this period.</div>}
+              {data.buckets.length === 0 && <div className="text-sm text-gray-500 m-auto">No cost in this period.</div>}
               {data.buckets.map(b => (
                 <div key={b.key} className="flex-1 min-w-[28px] max-w-24 h-full flex flex-col justify-end group relative" title={`${b.label}: ${money(b.total)}`}>
                   <div className="text-xs text-gray-500 text-center mb-0.5 truncate">{money(b.total)}</div>
@@ -165,20 +151,20 @@ export default function CostCentrePage() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-gray-200 bg-raised shadow-sm overflow-hidden">
-              <div className="px-3 py-2 text-xs font-semibold border-b border-gray-100">By period</div>
+            <div className={`${card} overflow-hidden`}>
+              <div className="px-4 py-2.5 text-sm font-semibold text-gray-900 border-b border-gray-200">By period</div>
               <div className="max-h-96 overflow-auto">
                 <table className="w-full text-[13px]">
-                  <thead className="sticky top-0 bg-gray-50 text-gray-500 text-xs"><tr><th className="text-left px-3 py-1.5 font-medium">Period</th><th className="text-right px-3 py-1.5 font-medium">Cost</th><th className="text-right px-3 py-1.5 font-medium">vs previous</th></tr></thead>
+                  <thead className="sticky top-0 bg-gray-50 text-gray-600 text-xs"><tr><th className="text-left px-3 py-1.5 font-medium">Period</th><th className="text-right px-3 py-1.5 font-medium">Cost</th><th className="text-right px-3 py-1.5 font-medium">vs previous</th></tr></thead>
                   <tbody>
                     {[...data.buckets].reverse().map((b, i, arr) => {
                       const prev = arr[i + 1]
                       const delta = prev && prev.total > 0 ? ((b.total - prev.total) / prev.total) * 100 : null
                       return (
-                        <tr key={b.key} className="border-t border-gray-100 hover:bg-gray-50">
+                        <tr key={b.key} className="border-t border-gray-200 hover:bg-gray-50">
                           <td className="px-3 py-1.5">{b.label}</td>
                           <td className="px-3 py-1.5 text-right font-medium">{money(b.total)}</td>
-                          <td className={`px-3 py-1.5 text-right text-xs ${delta == null ? 'text-gray-300' : delta > 0 ? 'text-red-600' : 'text-emerald-600'}`}>{delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(0)}%`}</td>
+                          <td className={`px-3 py-1.5 text-right text-xs ${delta == null ? 'text-gray-400' : delta > 0 ? 'text-red-700' : 'text-emerald-700'}`}>{delta == null ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(0)}%`}</td>
                         </tr>
                       )
                     })}
@@ -186,9 +172,9 @@ export default function CostCentrePage() {
                 </table>
               </div>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-raised shadow-sm overflow-hidden">
-              <div className="px-3 py-2 text-xs font-semibold border-b border-gray-100">By {GROUPS.find(g => g.v === groupBy)?.l.toLowerCase()}</div>
-              <ul className="max-h-96 overflow-auto divide-y divide-gray-100">
+            <div className={`${card} overflow-hidden`}>
+              <div className="px-4 py-2.5 text-sm font-semibold text-gray-900 border-b border-gray-200">By {GROUPS.find(g => g.v === groupBy)?.l.toLowerCase()}</div>
+              <ul className="max-h-96 overflow-auto divide-y divide-gray-200">
                 {data.groups.filter(g => g.total > 0.005).map(g => (
                   <li key={g.name} className="px-3 py-1.5">
                     <div className="flex justify-between gap-2 text-[13px]"><span className="truncate" title={g.name}>{g.name}</span><span className="font-medium shrink-0">{money(g.total)}</span></div>
@@ -198,9 +184,9 @@ export default function CostCentrePage() {
               </ul>
             </div>
           </div>
-          <p className="text-xs text-gray-400 mt-3">Source: Azure Cost Management (actual cost, subscription-wide). Billing months run from day {data.cycleDay} to day {data.cycleDay - 1}. Recent days can lag by up to a day. USD uses a fixed rate of {(1 / data.usdPerInr).toFixed(0)} ₹/$ unless you set AZURE_COST_USD_INR.</p>
+          <p className="text-xs text-gray-500 mt-3">Source: Azure Cost Management (actual cost, subscription-wide). Billing months run from day {data.cycleDay} to day {data.cycleDay - 1}. Recent days can lag by up to a day. USD uses a fixed rate of {(1 / data.usdPerInr).toFixed(0)} ₹/$ unless you set AZURE_COST_USD_INR.</p>
         </div>
       )}
-    </div>
+    </AdminPage>
   )
 }

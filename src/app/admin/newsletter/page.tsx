@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CalendarClock, Loader2, MailCheck, RefreshCw, Send, Users } from 'lucide-react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
+import { AdminPage, Loading, Notice, Tile, btn, btnPrimary as primary } from '@/components/admin/ui'
 
 interface Person { email: string; since: string; source: string }
 interface Done { issue: string; slugs: string[]; sent: number; finishedAt: string; note?: string }
@@ -19,8 +20,6 @@ interface Data {
   setUp: boolean
 }
 
-const btn = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40'
-const primary = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40'
 const day = (iso: string) => (iso ? new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: iso.length === 10 ? 'UTC' : 'Asia/Kolkata' }) : '')
 const dayTime = (iso: string) => new Date(iso).toLocaleString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
 
@@ -51,50 +50,30 @@ export default function NewsletterPage() {
     setNotice(`The email service has taken a test for ${j.to}. It goes to you only.`)
   }
 
-  const tile = 'rounded-lg border border-gray-200 bg-raised px-4 py-3'
   return (
-    <div className="p-4 sm:p-6 max-w-6xl space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold text-gray-900">Weekly email</h1>
-          <p className="text-[13px] text-gray-500 mt-0.5 max-w-2xl">
-            Someone types their address into &quot;Get new posts by email&quot; (at the foot of a page, on the blog, on every article) and presses the button in the email we send to confirm it. From then on they get one email a week, on Thursday at 10:00 India time, with the posts of that week. It goes by itself. A week with no new post sends nothing.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button onClick={load} className={btn}><RefreshCw className="w-3.5 h-3.5" /> Refresh</button>
-          <button onClick={test} disabled={busy || !data?.preview} className={primary} title="Sends the next email, as it stands, to you only">
-            {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />} Send me a test
-          </button>
-        </div>
-      </div>
-
-      {error && <p className="text-[13px] bg-red-50 border border-red-200 text-red-700 rounded-lg px-3 py-2">{error}</p>}
-      {notice && <p className="text-[13px] bg-green-50 border border-green-200 text-green-700 rounded-lg px-3 py-2">{notice}</p>}
-      {!data && !error && <p className="text-[13px] text-gray-500 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Loading</p>}
+    <AdminPage title="Weekly email"
+      description="One email a week, on Thursday at 10:00 India time, with that week's new posts, to everyone who confirmed their address. It goes by itself; a week with no new post sends nothing."
+      info="Someone types their address into “Get new posts by email” (at the foot of a page, on the blog, on every article) and presses the button in the email we send to confirm it."
+      actions={<>
+        <button onClick={load} className={btn}><RefreshCw className="w-3.5 h-3.5" /> Refresh</button>
+        <button onClick={test} disabled={busy || !data?.preview} className={primary} title="Sends the next email, as it stands, to you only">
+          {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />} Send me a test
+        </button>
+      </>}>
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>
+      {!data && !error && <Loading tiles={3} rows={3} />}
 
       {data && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className={tile}>
-              <div className="text-[12px] text-gray-500 flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Subscribed now</div>
-              <div className="text-2xl font-semibold text-gray-900 tabular-nums mt-0.5">{data.people.length}</div>
-              <div className="text-[12px] text-gray-500">{data.waitingToConfirm} still to press the button in their email, {data.stopped} asked to stop</div>
-            </div>
-            <div className={tile}>
-              <div className="text-[12px] text-gray-500 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5" /> {data.current ? 'Going out now' : 'Next email'}</div>
-              <div className="text-[15px] font-semibold text-gray-900 mt-1">{data.current ? `${data.current.sent} sent, ${data.current.waiting} waiting` : dayTime(data.upcoming.goesAt)}</div>
-              <div className="text-[12px] text-gray-500">{data.upcoming.posts.length ? `${data.upcoming.posts.length} post${data.upcoming.posts.length === 1 ? '' : 's'} in it so far` : 'No new post for it yet'}</div>
-            </div>
-            <div className={tile}>
-              <div className="text-[12px] text-gray-500 flex items-center gap-1.5"><MailCheck className="w-3.5 h-3.5" /> Last email</div>
-              <div className="text-[15px] font-semibold text-gray-900 mt-1">{data.history[0] ? `${day(data.history[0].issue)}: ${data.history[0].sent ? `sent to ${data.history[0].sent}` : data.history[0].note || 'nothing sent'}` : 'None yet'}</div>
-              <div className="text-[12px] text-gray-500">At most {data.limits.perHour} an hour, so the site&apos;s other emails are never held up</div>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+            <Tile label={<><Users className="w-3.5 h-3.5" /> Subscribed now</>} value={<span className="tabular-nums">{data.people.length}</span>} note={`${data.waitingToConfirm} still to confirm, ${data.stopped} asked to stop`} />
+            <Tile label={<><CalendarClock className="w-3.5 h-3.5" /> {data.current ? 'Going out now' : 'Next email'}</>} value={<span className="text-[15px] leading-6 block">{data.current ? `${data.current.sent} sent, ${data.current.waiting} waiting` : dayTime(data.upcoming.goesAt)}</span>} note={data.upcoming.posts.length ? `${data.upcoming.posts.length} post${data.upcoming.posts.length === 1 ? '' : 's'} in it so far` : 'No new post for it yet'} />
+            <Tile label={<><MailCheck className="w-3.5 h-3.5" /> Last email</>} value={<span className="text-[15px] leading-6 block">{data.history[0] ? `${day(data.history[0].issue)}: ${data.history[0].sent ? `sent to ${data.history[0].sent}` : data.history[0].note || 'nothing sent'}` : 'None yet'}</span>} note={`At most ${data.limits.perHour} an hour, so the site's other emails are never held up`} />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-5">
-            <section className="rounded-lg border border-gray-200 bg-raised overflow-hidden">
+            <section className="rounded-xl border border-gray-200 bg-raised overflow-hidden">
               <div className="px-4 py-2.5 border-b border-gray-200">
                 <h2 className="text-sm font-semibold text-gray-900">The next email, as it stands</h2>
                 <p className="text-[12px] text-gray-500 truncate">{data.preview ? `Subject: ${data.preview.subject}` : 'It is drawn here as soon as a post is published in its week.'}</p>
@@ -105,12 +84,12 @@ export default function NewsletterPage() {
             </section>
 
             <div className="space-y-5 min-w-0">
-              <section className="rounded-lg border border-gray-200 bg-raised">
+              <section className="rounded-xl border border-gray-200 bg-raised">
                 <h2 className="px-4 py-2.5 border-b border-gray-200 text-sm font-semibold text-gray-900">Who gets it ({data.people.length})</h2>
                 {data.people.length === 0 && <p className="px-4 py-4 text-[13px] text-gray-500">Nobody yet. The box is at the foot of the blog and of every article.</p>}
                 {data.people.length > 0 && <div className="px-4 pt-3"><ListToolbar v={vp} noun="subscriber" /></div>}
                 {data.people.length > 0 && vp.rows.length === 0 && <p className="px-4 pb-3 text-[13px] text-gray-500">Nobody matches that search or those dates.</p>}
-                <ul className="divide-y divide-gray-100 max-h-72 overflow-y-auto">
+                <ul className="divide-y divide-gray-200 max-h-72 overflow-y-auto">
                   {vp.rows.map((p) => (
                     <li key={p.email} className="px-4 py-2">
                       <div className="text-[13px] text-gray-900 break-all">{p.email}</div>
@@ -121,12 +100,12 @@ export default function NewsletterPage() {
                 <div className="px-4 pb-3"><Pager v={vp} /></div>
               </section>
 
-              <section className="rounded-lg border border-gray-200 bg-raised">
+              <section className="rounded-xl border border-gray-200 bg-raised">
                 <h2 className="px-4 py-2.5 border-b border-gray-200 text-sm font-semibold text-gray-900">What has gone</h2>
                 {data.history.length === 0 && <p className="px-4 py-4 text-[13px] text-gray-500">Nothing yet. The first email goes on {day(data.upcoming.issue)}.</p>}
                 {data.history.length > 0 && <div className="px-4 pt-3"><ListToolbar v={vh} noun="email" /></div>}
                 {data.history.length > 0 && vh.rows.length === 0 && <p className="px-4 pb-3 text-[13px] text-gray-500">No email went out in those dates.</p>}
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-gray-200">
                   {vh.rows.map((h) => (
                     <li key={h.issue} className="px-4 py-2 flex items-baseline justify-between gap-3">
                       <span className="text-[13px] text-gray-900">{day(h.issue)}</span>
@@ -140,6 +119,6 @@ export default function NewsletterPage() {
           </div>
         </>
       )}
-    </div>
+    </AdminPage>
   )
 }

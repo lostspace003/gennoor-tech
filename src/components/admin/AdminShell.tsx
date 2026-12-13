@@ -7,6 +7,8 @@ import { signOut } from 'next-auth/react'
 import RouteProgress from '@/components/portal/RouteProgress'
 import BusyPointer from '@/components/BusyPointer'
 import AdminThemeSwitch from '@/components/admin/AdminThemeSwitch'
+import AdminJump, { type JumpItem } from '@/components/admin/AdminJump'
+import { AskHost } from '@/components/admin/ui'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Activity, BookOpen, Send, Calendar, Settings, HardDrive, Search, Globe, Lock, LogOut, Briefcase, MessageCircle,
@@ -117,6 +119,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   // hamburger should be collapsable"). Only the group of the page you are on is open at first. On a desktop
   // the groups are always open: the rail is short enough and folds to icons instead.
   const [unfolded, setUnfolded] = useState<Set<string>>(new Set())
+  const [jump, setJump] = useState(false) // the "Go to" window
+  const [mac, setMac] = useState(false)
 
   useEffect(() => { try { setCollapsed(localStorage.getItem('admin-rail') === 'collapsed') } catch { /* default open */ } }, [])
   useEffect(() => { setOpen(false) }, [path])
@@ -126,7 +130,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }, [path])
   const fold = (title: string) => setUnfolded(s => { const n = new Set(s); if (n.has(title)) n.delete(title); else n.add(title); return n })
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+      // Ctrl K (or ⌘ K) opens "Go to" from anywhere in the admin centre
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); setJump(j => !j) }
+    }
+    try { setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) } catch { /* ignore */ }
     const onTab = (e: Event) => setTab(String((e as CustomEvent).detail))
     const onBadges = (e: Event) => setBadges((e as CustomEvent).detail || {})
     window.addEventListener('keydown', onKey); window.addEventListener('admin:tab', onTab); window.addEventListener('admin:badges', onBadges)
@@ -141,6 +150,13 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const toggle = () => setCollapsed(c => { try { localStorage.setItem('admin-rail', c ? 'open' : 'collapsed') } catch { /* ignore */ } return !c })
 
   if (path.startsWith('/admin/login') || path.startsWith('/admin/crm-complete')) return <>{children}</>
+
+  // Every page, then every section of the dashboard, for "Go to"
+  const jumpItems: JumpItem[] = [
+    ...GROUPS.flatMap(g => g.items.map(i => ({ href: i.href, label: i.label, group: g.title, icon: i.icon }))),
+    ...DASH_GROUPS.flatMap(g => g.tabs.map(t => ({ href: `/admin?tab=${t.key}`, label: g.tabs.length > 1 ? `${t.label}` : `Bookings: ${t.label.toLowerCase()}`, group: `Dashboard · ${g.label}`, icon: t.icon }))),
+  ]
+  const jumpKey = mac ? '⌘K' : 'Ctrl K'
 
   const onDash = path === '/admin'
   const current = GROUPS.flatMap(g => g.items).find(i => (i.href === '/admin' ? onDash : path === i.href || path.startsWith(i.href + '/')))
@@ -250,51 +266,63 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <span className="truncate font-semibold">{current.label}</span>
             </span>
           ) : <span className="text-sm font-semibold">Gennoor Admin</span>}
+          <button onClick={() => setJump(true)} aria-label="Go to a page" className="ml-auto w-10 h-10 shrink-0 rounded-lg flex items-center justify-center text-gray-600 hover:bg-gray-100"><Search className="w-[18px] h-[18px]" /></button>
         </header>
 
-        {/* Where you are (on a phone the top bar already says it) */}
-        {current && section && (
-          <div className={`shrink-0 border-b border-gray-200 bg-raised ${onDash ? '' : 'hidden lg:block'}`}>
-            <nav aria-label="Breadcrumb" className={`min-h-10 px-4 lg:px-5 py-2 items-center gap-1.5 text-[13px] text-gray-500 min-w-0 ${onDash ? 'hidden lg:flex' : 'flex'}`}>
-              <span>{section.title}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
-              <span className={`truncate ${onDash ? '' : 'text-gray-900 font-medium'}`}>{current.label}</span>
-              {onDash && <><ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" /><span className="truncate">{dashGroup.label}</span><ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" /><span className="text-gray-900 font-medium truncate">{dashTab.label}</span></>}
-            </nav>
+        {/* Where you are, and "Go to" (on a phone the top bar already says where you are) */}
+        <div className={`shrink-0 border-b border-gray-200 bg-raised ${onDash ? '' : 'hidden lg:block'}`}>
+          <div className={`h-11 px-4 lg:px-6 items-center gap-3 ${onDash ? 'hidden lg:flex' : 'flex'}`}>
+            {current && section ? (
+              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-gray-500 min-w-0">
+                <span className="shrink-0">{section.title}</span>
+                <ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" />
+                <span className={`truncate ${onDash ? '' : 'text-gray-900 font-medium'}`}>{current.label}</span>
+                {onDash && <><ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" /><span className="truncate">{dashGroup.label}</span><ChevronRight className="w-3.5 h-3.5 text-gray-300 shrink-0" /><span className="text-gray-900 font-medium truncate">{dashTab.label}</span></>}
+              </nav>
+            ) : <span className="text-[13px] font-medium text-gray-900">Admin centre</span>}
+            <button type="button" onClick={() => setJump(true)} aria-label="Go to a page" title={`Go to a page (${jumpKey})`}
+              className="ml-auto flex h-8 w-64 max-w-[40%] items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-[13px] text-gray-500 hover:border-gray-400 hover:text-gray-700">
+              <Search className="w-3.5 h-3.5 shrink-0" />
+              <span className="flex-1 truncate text-left">Go to a page…</span>
+              <kbd className="shrink-0 rounded border border-gray-200 bg-raised px-1.5 text-[11px] leading-[18px] text-gray-500">{jumpKey}</kbd>
+            </button>
+          </div>
 
-            {/* The dashboard's own sections: the four kinds, then the sections of the kind that is open */}
-            {onDash && (
-              <div className="px-4 lg:px-5 pt-2.5 lg:pt-0 pb-2.5 space-y-2">
-                <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label="Kinds of dashboard section">
-                  {DASH_GROUPS.map(g => {
-                    const on = g === dashGroup
+          {/* The dashboard's own sections: the four kinds as tabs, then the sections of the kind that is open */}
+          {onDash && (
+            <div className="px-4 lg:px-6">
+              <div className="flex gap-1 overflow-x-auto border-b border-gray-200 -mx-1 px-1" role="tablist" aria-label="Kinds of dashboard section">
+                {DASH_GROUPS.map(g => {
+                  const on = g === dashGroup
+                  return (
+                    <a key={g.key} href={`/admin?tab=${g.tabs[0].key}`} onClick={e => pickTab(e, g.tabs[0].key)} role="tab" aria-selected={on}
+                      className={`-mb-px inline-flex items-center gap-2 px-3 py-2.5 text-[13.5px] whitespace-nowrap border-b-2 transition-colors ${on ? 'border-primary-600 text-gray-900 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-900 hover:border-gray-300'}`}>
+                      <g.icon className={`w-4 h-4 ${on ? 'text-primary-600' : 'text-gray-400'}`} strokeWidth={1.8} />{g.label}<Badge n={badges[g.key]} />
+                    </a>
+                  )
+                })}
+              </div>
+              {dashGroup.tabs.length > 1 && (
+                <div className="flex gap-1.5 overflow-x-auto py-2.5" role="tablist" aria-label={`${dashGroup.label} sections`}>
+                  {dashGroup.tabs.map(tb => {
+                    const on = tb === dashTab
                     return (
-                      <a key={g.key} href={`/admin?tab=${g.tabs[0].key}`} onClick={e => pickTab(e, g.tabs[0].key)} role="tab" aria-selected={on}
-                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-[13.5px] whitespace-nowrap transition-colors ${on ? 'bg-gray-900 text-white font-semibold' : 'text-gray-700 hover:bg-gray-100'}`}>
-                        <g.icon className="w-4 h-4" strokeWidth={1.8} />{g.label}<Badge n={badges[g.key]} />
+                      <a key={tb.key} href={`/admin?tab=${tb.key}`} onClick={e => pickTab(e, tb.key)} role="tab" aria-selected={on}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap border transition-colors ${on ? 'border-primary-600 bg-primary-50 text-primary-700 font-semibold' : 'border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900'}`}>
+                        <tb.icon className="w-3.5 h-3.5" strokeWidth={1.8} />{tb.label}<Badge n={badges[tb.key]} />
                       </a>
                     )
                   })}
                 </div>
-                {dashGroup.tabs.length > 1 && (
-                  <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label={`${dashGroup.label} sections`}>
-                    {dashGroup.tabs.map(tb => {
-                      const on = tb === dashTab
-                      return (
-                        <a key={tb.key} href={`/admin?tab=${tb.key}`} onClick={e => pickTab(e, tb.key)} role="tab" aria-selected={on}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap border transition-colors ${on ? 'border-primary-600 bg-primary-50 text-primary-700 font-semibold' : 'border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-900'}`}>
-                          <tb.icon className="w-3.5 h-3.5" strokeWidth={1.8} />{tb.label}<Badge n={badges[tb.key]} />
-                        </a>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+              )}
+              {dashGroup.tabs.length <= 1 && <div className="h-2" />}
+            </div>
+          )}
+        </div>
         <main key={path} className="flex-1 min-h-0 overflow-y-auto admin-page-in">{children}</main>
       </div>
+      <AdminJump items={jumpItems} open={jump} onClose={() => setJump(false)} />
+      <AskHost />
     </div>
   )
 }
