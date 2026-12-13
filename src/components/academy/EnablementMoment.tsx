@@ -97,11 +97,11 @@ export default function EnablementMoment({ course, relatedCourses }: EnablementM
                 Just want to talk?
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-4 flex-grow">
-                Free 30-minute call. No deck, no pitch. We listen to your situation and tell
+                A 30-minute call. No deck, no pitch. We listen to your situation and tell
                 you honestly what makes sense — even if it isn&apos;t us.
               </p>
               <p className="text-xs text-gray-400 mb-3">
-                Free · no commitment · 30 minutes
+                No commitment · 30 minutes
               </p>
               <div className="inline-flex items-center text-primary-600 font-semibold text-sm group-hover:text-primary-700 transition-colors">
                 <span>Book a call</span>

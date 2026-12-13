@@ -3,7 +3,8 @@
 import { Fragment, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronLeft, ChevronRight, X, Search, PanelLeftOpen } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, Search, PanelLeftOpen, GraduationCap } from 'lucide-react'
+import { openCustomTraining } from '@/components/custom-training/CustomTraining'
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon'
 import { cn } from '@/lib/utils'
 import { portalNav, isItemActive, type PortalNavSection } from '@/lib/portal-nav'
@@ -224,6 +225,15 @@ export default function PortalSidebar({ pinned, collapsed, mobileOpen, onMobileC
         <div className={cn('border-t border-gray-200', showLabels ? 'p-4' : 'p-2')}>
           {showLabels ? (
             <div className="flex flex-col gap-3">
+              {/* On a phone the "Custom training" button at the top right would sit over the page, so it lives here */}
+              <button
+                type="button"
+                onClick={() => { onMobileClose(); openCustomTraining() }}
+                className="lg:hidden flex items-center justify-center gap-2 h-10 rounded-full border border-gray-300 text-[13px] font-semibold text-gray-900 hover:border-primary-600 hover:text-primary-700 transition-colors"
+              >
+                <GraduationCap className="w-4 h-4 text-primary-600" strokeWidth={1.8} />
+                Ask for custom training
+              </button>
               <ThemeSwitch theme={theme} onChange={onTheme} />
               <div className="flex items-center gap-2.5">
                 <WhatsAppLink />

@@ -12,6 +12,11 @@ const FIELD =
   'w-full box-border font-[inherit] text-[14px] px-3.5 py-[11px] border border-gray-300 rounded-xl bg-raised text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-primary-600'
 
 /** `topic` fills in "What should the team learn?" (the visitor can still change it). */
+/** Opens the panel from anywhere (the phone menu uses it). */
+export function openCustomTraining(topic?: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { topic } }))
+}
+
 export function OpenCustomTraining({ children, className, topic }: { children: React.ReactNode; className?: string; topic?: string }) {
   return (
     <button type="button" className={className} onClick={() => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { topic } }))}>
@@ -81,7 +86,7 @@ export default function CustomTraining() {
         <button
           type="button"
           onClick={() => { setTopic(''); setOpen(true) }}
-          className="fixed z-40 top-[calc(var(--portal-topbar-h)+8px)] lg:top-4 right-3 lg:right-5 inline-flex items-center gap-1.5 h-9 pl-3 pr-3.5 rounded-full text-[13px] font-medium text-gray-900 bg-surface/90 backdrop-blur border border-gray-300 shadow-sm hover:border-primary-600 hover:text-primary-700 transition-colors"
+          className="hidden lg:inline-flex fixed z-40 top-4 right-5 items-center gap-1.5 h-9 pl-3 pr-3.5 rounded-full text-[13px] font-medium text-gray-900 bg-surface/90 backdrop-blur border border-gray-300 shadow-sm hover:border-primary-600 hover:text-primary-700 transition-colors"
           aria-label="Ask for custom training"
         >
           <GraduationCap className="w-4 h-4 text-primary-600" strokeWidth={1.8} />

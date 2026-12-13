@@ -145,7 +145,7 @@ export default function ClaudeCoworkRecapPage() {
               </div>
 
               <p className="text-gray-600 text-sm mb-5 leading-relaxed max-w-lg">
-                Free 4-hour hands-on workshop — 73 registered, 32 attended, 8 modules from Cowork basics to Excel, PowerPoint &amp; Chrome integrations.
+                A 4-hour hands-on workshop — 73 registered, 32 attended, 8 modules from Cowork basics to Excel, PowerPoint &amp; Chrome integrations.
               </p>
 
               <div className="flex items-center gap-5 mb-5">
@@ -251,7 +251,7 @@ export default function ClaudeCoworkRecapPage() {
             <div className="flex-1">
               <h3 className="font-semibold text-gray-900 text-sm mb-0.5">Workshop Materials</h3>
               <p className="text-gray-600 text-xs">
-                All lab files, templates, and exercises — available for free.
+                All lab files, templates, and exercises, ready to download.
               </p>
             </div>
             <a
@@ -360,7 +360,7 @@ export default function ClaudeCoworkRecapPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Want to Attend the Next One?</h2>
           <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-            We run free workshops regularly on AI tools and workflows. Be the first to know when the next session drops.
+            We run workshops regularly on AI tools and workflows. Be the first to know when the next session drops.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link

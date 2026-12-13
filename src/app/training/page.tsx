@@ -54,12 +54,16 @@ export default function TrainingPage() {
             <p className="st-rise text-[clamp(17px,1.6vw,21px)] leading-[1.5] text-gray-600 max-w-[520px] mx-auto lg:mx-0 mt-5" style={turn(1)}>
               Live training built around the work your people do.
             </p>
-            <div className="st-rise flex flex-col sm:flex-row flex-wrap gap-x-6 gap-y-4 justify-center lg:justify-start items-center mt-8" style={turn(2)}>
+            <div className="st-rise flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start items-center mt-8" style={turn(2)}>
               <OpenCustomTraining className="st-pill">Ask for custom training</OpenCustomTraining>
               <Link href="/services/training" className="st-link text-[16px]">See the programs ›</Link>
-              <Link href="/webinars" className="st-link text-[16px]">Expert sessions ›</Link>
-              <Link href="/students" className="st-link text-[16px]">For students ›</Link>
             </div>
+            {/* The two other ways in, quieter, on their own line */}
+            <p className="st-rise text-[14.5px] text-gray-500 mt-5" style={turn(3)}>
+              Also: <Link href="/webinars" className="font-semibold text-gray-700 hover:text-primary-700 underline-offset-4 hover:underline">expert sessions</Link>
+              {' · '}
+              <Link href="/students" className="font-semibold text-gray-700 hover:text-primary-700 underline-offset-4 hover:underline">for students</Link>
+            </p>
           </div>
           <ol className="grid gap-3" aria-label="How a course is built">
             {BUILD.map((b, i) => (

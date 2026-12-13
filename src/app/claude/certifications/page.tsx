@@ -61,7 +61,7 @@ export default function ClaudeCertificationsPage() {
           <h2 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900">One course, one story.</h2>
           <p className="text-[14.5px] text-gray-500 max-w-[680px] mt-1.5">
             Every course follows a single storyline, so the concepts arrive the way they do at work — as the next
-            problem to solve. The first chapters are free; one free sign-in (an email code, no password) unlocks the
+            problem to solve. You can read the first chapters straight away; one sign-in (an email code, no password) unlocks the
             rest, saves your progress and exam scores, and works across all of Gennoor.
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-6">
