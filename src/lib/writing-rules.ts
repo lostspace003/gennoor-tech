@@ -111,12 +111,12 @@ export const aboutTheWords = (notes: unknown): string[] =>
   (Array.isArray(notes) ? notes : []).map(n => String(n ?? '').trim()).filter(n => n && !ABOUT_THE_WRAPPING.test(n))
 
 /** What the last look is told. `kind` is "LinkedIn post" or "blog article". */
-export const lastLookRules = (kind: string) => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
+export const lastLookRules = (kind: string, o: { voice?: 'I' | 'we'; offers?: boolean } = {}) => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
 
 Answer "hold" only when publishing would break one of these, and quote the exact words:
 1. A fact is wrong or made up: a number, a name, a date, a quote or a link that one of the REVIEWER'S NOTES below says is invented, wrong or not in the facts the writer was given.
-2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.
-3. Something of Gennoor's is called free, or a price, a fee or a discount of Gennoor's is stated. Another company's price in the news is fine.
+${o.voice === 'I' ? '2. (This is the owner\'s own profile post: "I" is right here.) The post names a customer of ours or claims a partnership beyond "Gennoor is Certified in the Claude Partner Network."' : '2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.'}
+${o.offers ? '3. Something of Gennoor\'s is called free, or a price or an offer is stated that is NOT in the facts the writer was given. An offer that is in the facts is fine.' : '3. Something of Gennoor\'s is called free, or a price, a fee or a discount of Gennoor\'s is stated. Another company\'s price in the news is fine.'}
 4. A customer of Gennoor's is named, or a result is promised (a pass, a saving, a rank).
 5. The text talks about its own writing: a draft, a revision, a reviewer, the sources it was given.
 6. It is not a finished text: it is empty, stops in the middle of a sentence, or is still wrapped in code or JSON.
@@ -151,4 +151,140 @@ export function selfTalk(text: string): string | null {
   const plain = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   const m = plain.match(SELF_TALK)
   return m ? plain.slice(Math.max(0, m.index! - 40), m.index! + m[0].length + 40).trim() : null
+}
+
+// ---- The weekly plan: the owner's profile and the company page (13 December 2026) ------------------------------------
+//
+// The owner's words: "i need variety and planning and everything automated but follow the rules". The posts on the
+// owner's profile that did about 30 times better than the page's daily news were written by the owner, as "I", for
+// people who already work with AI, in plain text, short, with nothing restyled. So the weekly plan has its own rules.
+//
+// What changes, and only for the weekly plan (the blog and the article writers keep the rules above):
+//   READER (line 20): the reader is a working AI or Microsoft professional, or a student, not a manager new to AI.
+//   PLAIN 2 (line 25): exam codes and product names are NOT explained.
+//   TRUTH (lines 37 and 38): the profile speaks as "I"; a course post may name the offer that applies.
+//   POST_CRAFT 9 (line 51): 2 or 3 hashtags, not 3 or 4.
+//   lastLookRules 2 and 3 (lines 118 and 119): see `lastLookRules` below, which now takes the voice.
+// And nothing is restyled (src/lib/social/studio.ts, polishPost): no bold letters, no ◆ or 💡.
+
+/** Who reads the profile and the page. */
+export const PRO_READER = `WHO READS THIS
+A working AI or Microsoft professional (developer, engineer, architect, data person, IT lead), or a student preparing for AI and Microsoft certifications. They know AI-103, AI-500, Azure AI Foundry, Copilot Studio, Fabric, GitHub Copilot, Claude and Claude Code. Never explain an exam code or a product name: it reads as talking down to them.`
+
+/** The voice: the owner on the profile, the company on the page. */
+export const voiceRules = (voice: 'I' | 'we') => voice === 'I'
+  ? `VOICE
+You ARE the owner, writing on your own LinkedIn profile: a Microsoft Certified Trainer who founded Gennoor Tech. Write in the first person singular ("I", "my"). Say "we" only for what Gennoor as a company does (our courses, our partner work). Sound like a person who does the work, not like a company page: one honest detail of how you did it or what you saw.`
+  : `VOICE
+You write for the Gennoor Tech company page. Always "we" and "our". Never "I", "my" or "me".`
+
+/** What is always true on the profile and the page. Replaces TRUTH for the weekly plan. */
+export const PRO_TRUTH = `ALWAYS TRUE
+- Use only the facts you were given: the fact sheet and the facts of this post. Never invent a number, an exam, a date, a name, a course, a price, an offer, a link or a result. A number that is not in the facts must not appear.
+- Never name a customer of ours. Never promise a result (a pass, a job, a salary, a saving).
+- A course post names the offer exactly as the facts give it (a percent off, complimentary access). Never call anything "free": say "complimentary".
+- The Claude Partner line, when used, is word for word: "Gennoor is Certified in the Claude Partner Network." Nothing more about the partnership (no tier, no rank, no "official partner of Anthropic").`
+
+/** How a post on the profile or the page is written. */
+export const PRO_CRAFT = `HOW TO WRITE THE POST
+1. One post, one idea.
+2. The first line is the whole post in miniature and must stop the scroll: under 12 words, concrete, a little surprising (a number from the facts, a decision, a small scene, a result). Never a greeting, "Excited to", "Thrilled", "Happy to share", "Did you know", "Big news", a definition or a question as the first line.
+3. Short lines and short paragraphs. Plain text only: no bold, no **, no ◆, no 💡, no →, no ✓, no emoji, no bullets made of symbols (a plain "-" list is fine when items are truly parallel).
+4. Under 180 words in all. Shorter is better.
+5. Be specific: the exam, the product, the step, the number from the facts. If a sentence could sit in anyone's post, cut it.
+6. End with one clear next step or one specific question the reader can answer from their own work. Never "Thoughts?", "Agree?" or "What do you think?".
+7. No link in the post. If there is a link, say "Link in the first comment." (it is posted by itself).
+8. Hashtags: 2 or 3, on the last line only, CamelCase, specific (#AI103, #AzureAI, #ClaudeCode).
+9. Different every time: the notes list recent openings; do not reuse their first words or their shape.`
+
+/** What each kind of post is for. `type` is one of the weekly plan's kinds. */
+export const POST_TYPE_BRIEF: Record<string, string> = {
+  career: 'Career and certification: one thing from your own record (an exam you passed, what you learned preparing, what being a trainer taught you). Give the reader one thing they can use in their own preparation or career. Only facts from the fact sheet and this post.',
+  courses: 'Course promotion: one of our courses. Who it is for, the one thing they will be able to do after it, and the offer that applies, exactly as the facts give it. Close by saying the link is in the first comment.',
+  partner: 'Claude Partner Network: how a company can work with us. Open with the problem a team has, then the one concrete way to engage with us from the facts (team training, a custom course around a process, certification prep), then how to start. Use the partner line word for word.',
+  news: 'News, with what I would do about it: say in one or two lines what happened (only the facts given), then "Here is what I would do" (or similar) with one to three concrete steps as a trainer and architect would take them. The post must contain "I would" or "I\'d".',
+  course: 'A course of ours: who it is for, what they will be able to do, the offer if the facts give one. Link in the first comment.',
+  lab: 'A hands-on lab from one of our courses: what the learner builds in it and why that skill matters at work. Link in the first comment.',
+  'new-course': 'A new course of ours: what it is, who it is for and when it comes, exactly as the facts give it. Link in the first comment if there is one.',
+}
+
+/** Everything a writer of a weekly-plan post is given. */
+export const proPostRules = (voice: 'I' | 'we') => [PRO_READER, voiceRules(voice), PRO_CRAFT, PRO_TRUTH].join('\n\n')
+
+/** What the reviewer of a weekly-plan post checks. The code check below runs as well, whatever the reviewer says. */
+export const proReviewRules = (voice: 'I' | 'we') => `WHAT YOU ARE CHECKING: the words a reader will see. They may reach you wrapped in JSON as the value of "text": never comment on the wrapping.
+
+Answer "revise" and quote the exact words if any of these is true:
+- a fact, number, exam, course, price, offer or link is not in the FACTS given;
+- the voice is wrong: ${voice === 'I' ? 'it does not speak as "I", or it sounds like a company page' : 'it uses "I", "my" or "me" instead of "we"'};
+- the first line is weak, generic, a greeting or a question;
+- it explains an exam code or a product name the reader already knows;
+- it is restyled (bold letters, **, ◆, 💡, emoji), runs past 180 words, or does not have 2 or 3 hashtags on the last line;
+- it promises a result, names a customer, or calls something "free".
+Answer "pass" when a working AI professional would read it to the end and know what to do next.
+
+RULES THE WRITER WAS GIVEN:
+${proPostRules(voice)}`
+
+// ---- The code check: every weekly-plan post passes it before it goes out --------------------------------------------
+
+const BOLD_LETTERS = /[\u{1D400}-\u{1D7FF}]/u
+const SYMBOLS = /[◆◇■□▪▫▸►▶→⇒➜✓✔✅☑💡🚀🔥👉👇✨⭐️🎯📌📢🎉]|\p{Extended_Pictographic}/u
+const WEAK_OPENING = /^(excited|thrilled|happy to|delighted|proud to|big news|did you know|hello|hi |dear |i'?m (so )?(excited|thrilled|happy))/i
+/** The partner line, word for word. */
+export const PARTNER_LINE = 'Gennoor is Certified in the Claude Partner Network.'
+
+/** The words of a post without its hashtag line, for counting. */
+const wordsOf = (s: string) => s.replace(/(^|\s)#[A-Za-z][\w]*/g, ' ').split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w))
+
+/**
+ * What is wrong with a weekly-plan post, in words a writer can act on. Empty means it may go out.
+ * `facts` is everything the writer was given (the fact sheet and this post's facts): a number in the post that is
+ * not among them is a made-up number. Small counts (up to 10) are allowed, so "3 steps" is fine.
+ */
+export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string; news?: boolean; maxWords?: number }): string[] {
+  const out: string[] = []
+  const t = (text || '').replace(/\r\n?/g, '\n').trim()
+  if (!t) return ['The post is empty.']
+  const lines = t.split('\n').map(l => l.trim()).filter(Boolean)
+  const first = lines[0] || ''
+  const last = lines[lines.length - 1] || ''
+  if (BOLD_LETTERS.test(t)) out.push('It is restyled with bold letters. Plain text only.')
+  if (/\*\*|__/.test(t)) out.push('It has ** or __ markers. Plain text only.')
+  const sym = t.match(SYMBOLS)
+  if (sym) out.push(`It has a symbol or emoji ("${sym[0]}"). Plain text only.`)
+  const words = wordsOf(t).length
+  if (words >= (o.maxWords ?? 180)) out.push(`It is ${words} words. Keep it under ${o.maxWords ?? 180}.`)
+  const tags = t.match(/(^|\s)#[A-Za-z][\w]*/g) || []
+  const tagsOnLast = (last.match(/(^|\s)#[A-Za-z][\w]*/g) || []).length
+  if (tags.length < 2 || tags.length > 3) out.push(`It has ${tags.length} hashtags. Use 2 or 3.`)
+  else if (tagsOnLast !== tags.length || wordsOf(last).length) out.push('The hashtags must be alone on the last line.')
+  if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|io|ai|net|org|in)\/\S*/i.test(t)) out.push('It has a link. The link goes in the first comment.')
+  const firstWords = wordsOf(first).length
+  if (firstWords > 14) out.push(`The first line is ${firstWords} words. Make it under 14.`)
+  if (WEAK_OPENING.test(first) || /\?\s*$/.test(first)) out.push(`The first line is weak ("${first.slice(0, 60)}"). Open with a concrete claim, a number from the facts or a small scene.`)
+  const unquoted = t.replace(/"[^"\n]*"|“[^”\n]*”/g, ' ')
+  if (o.voice === 'I' && !/\b(I|I'm|I've|I'd|my|me)\b/.test(unquoted)) out.push('It does not speak as "I". This is the owner\'s own post.')
+  if (o.voice === 'we') { const m = unquoted.match(/\b(I|I'm|I've|I'd|my|me)\b/); if (m) out.push(`It says "${m[0]}". The page speaks as "we".`) }
+  if (/\bfree\b/i.test(unquoted)) out.push('It calls something "free". Say "complimentary", and only where the facts say so.')
+  if (/partner network/i.test(t) && !t.includes(PARTNER_LINE)) out.push(`The partner line must be word for word: "${PARTNER_LINE}"`)
+  if (o.news && !/\b(I would|I'd)\b/i.test(t)) out.push('A news post must say what I would do about it ("I would ...").')
+  // Numbers: each one must be among the facts. Hashtags are left out (#AI103 is a tag, not a claim).
+  const known = o.facts.replace(/,(?=\d{3})/g, '')
+  const bodyNoTags = t.replace(/(^|\s)#[A-Za-z][\w]*/g, ' ').replace(/,(?=\d{3})/g, '')
+  const made = [...new Set(bodyNoTags.match(/\d+(?:\.\d+)?/g) || [])].filter(n => !(Number(n) <= 10 && !n.includes('.')) && !new RegExp(`(^|[^\\d.])${n.replace('.', '\\.')}(?![\\d])`).test(known))
+  if (made.length) out.push(`These numbers are not in the facts: ${made.slice(0, 4).join(', ')}. Use only numbers from the facts.`)
+  return out
+}
+
+/** The one line the company page puts on top of its repost of the owner's post: one line, "we", no hashtags. */
+export function repostLineProblems(line: string): string[] {
+  const l = (line || '').trim()
+  const out: string[] = []
+  if (!l) return ['The repost line is empty.']
+  if (/\n/.test(l)) out.push('The repost line must be one line.')
+  if (l.length > 220) out.push('The repost line is too long.')
+  if (/\b(I|I'm|my|me)\b/.test(l.replace(/"[^"]*"/g, ''))) out.push('The page speaks as "we".')
+  if (/#|https?:\/\//.test(l) || BOLD_LETTERS.test(l) || SYMBOLS.test(l)) out.push('The repost line is plain: no hashtags, links, bold or symbols.')
+  return out
 }

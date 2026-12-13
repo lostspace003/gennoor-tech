@@ -9,7 +9,9 @@ import { createAgentDraft, createDraft, foundry, getDraft, listDrafts, mutateDra
 import { isTransient, withRetry, type Deps } from './engine'
 import { emptyState, DEFAULT_CONFIG, type Slot, type State, type TargetKey, type TopicIdea } from './types'
 import { BLOG_FORMATS, POST_FORMATS, RESEARCH_SOURCES, buildBrief, firstLine, formatOf, freshEnough, pillarOf } from './variety'
-import { READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, postRules, readLastLook } from '@/lib/writing-rules'
+import { POST_TYPE_BRIEF, READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, postRules, proPostRules, proReviewRules, readLastLook } from '@/lib/writing-rules'
+import { liveCatalogue } from './catalogue'
+import { HOOK_RULES } from './variety'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 
@@ -213,17 +215,66 @@ const MIN_POST = 200
  * question to a model, "would publishing this break a rule that matters?" (the rules: `lastLookRules`). A remark
  * about style is not a reason to hold (owner, 20 November 2026). An answer that cannot be read counts as "hold".
  */
-export async function lastLook(kind: string, text: string, notes: string[], minLength: number): Promise<{ ok: boolean; notes: string[] }> {
+export async function lastLook(kind: string, text: string, notes: string[], minLength: number, slot?: Slot): Promise<{ ok: boolean; notes: string[] }> {
   // What code can see needs no model: a text that is not there, or still wrapped as the writer sent it
   const plain = text.trim()
   if (plain.length <= minLength) return { ok: false, notes: [`The ${kind} is too short to publish (${plain.length} characters).`] }
   if (/^\s*(```|\{\s*"(text|body)"\s*:)/.test(plain)) return { ok: false, notes: [`The ${kind} is still wrapped in code, not plain words.`] }
-  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
+  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind, slot?.stream ? { voice: slot.stream === 'profile' ? 'I' : 'we', offers: ['courses', 'course', 'lab', 'new-course'].includes(slot.postType || '') } : {}), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
   return readLastLook(textOf(j)) || { ok: false, notes: ['The last look could not be read, so this was not published by itself.'] }
+}
+
+/**
+ * What the writer of a weekly-plan post is given: the fact sheet, the subject's facts and, for news, the story.
+ * Kept apart so `scripts/autopilot-live-check.ts` can build the real thing.
+ */
+export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], recentHooks: string[]) {
+  const voice = slot.stream === 'profile' ? 'I' as const : 'we' as const
+  const subject = slot.subject
+  const refs = [
+    `FACT SHEET (${voice === 'I' ? 'about me' : 'about our founder and us'}; use only these):`, ...factSheet.map(f => `- ${f}`),
+    '',
+    subject ? `THIS POST IS ABOUT: ${subject.title}\nFACTS FOR THIS POST (use only these):\n${subject.facts.map(f => `- ${f}`).join('\n')}${subject.link ? `\nLink (it goes in the first comment, never in the post): ${subject.link.url}` : ''}` : '',
+    slot.topic ? `THE NEWS STORY:\n${sourcesText(slot.topic)}` : '',
+  ].filter(x => x !== undefined).join('\n')
+  const brief = buildBrief({ rules: `Kind of post: ${POST_TYPE_BRIEF[slot.postType || ''] || ''}\nPosted on: ${voice === 'I' ? "the owner's own LinkedIn profile" : 'the Gennoor Tech company page'}.`, notes, openings: recentHooks }, BRIEF_MAX)
+  return { voice, topic: subject?.title || slot.topic?.title || '', brief, references: refs }
+}
+
+/** A weekly-plan post: written and reviewed by the website (the agent service is told never to write "I"). */
+async function generateWeekly(ctx: Parameters<Deps['generate']>[0]): ReturnType<Deps['generate']> {
+  const { slot, notes, recentHooks = [] } = ctx
+  const cat = await liveCatalogue()
+  const r = weeklyRequest(slot, cat.factSheet, notes, recentHooks)
+  const input = `Editor's notes:\n${r.brief}\n\nReference material:\n${r.references}`
+  const w = await foundry('/openai/v1/responses', {
+    model: TEXT_MODEL,
+    instructions: `You write one LinkedIn post. Using ONLY the facts supplied, write it.\n\n${proPostRules(r.voice)}\n\n${HOOK_RULES.replace(/:$/, '.')}\n\nReply as JSON only: {"text": string}`,
+    input,
+  })
+  const text = (parseJson<{ text?: string }>(textOf(w))?.text || textOf(w)).trim()
+  const rv = await foundry('/openai/v1/responses', {
+    model: TEXT_MODEL,
+    instructions: `You review a LinkedIn post before it is published.\n\n${proReviewRules(r.voice)}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
+    input: `${input}\n\nTHE POST TO REVIEW:\n${text}`,
+  })
+  const review = parseJson<{ verdict?: string; notes?: string[] }>(textOf(rv))
+  const said = Array.isArray(review?.notes) ? review!.notes!.map(String) : ['The review could not be read.']
+  const trace: TraceStep[] = [
+    { agent: 'writer', label: `Write (${slot.stream}, ${slot.postType})`, output: text.slice(0, 12000), usd: textUsd(w) },
+    { agent: 'reviewer', label: 'Review', output: textOf(rv).slice(0, 4000), usd: textUsd(rv) },
+  ]
+  const link = slot.subject?.link || (slot.topic?.sources[0] ? { label: 'Source', url: slot.topic.sources[0].url } : undefined)
+  const draft = await createAgentDraft(r.topic, { text, review: { verdict: review?.verdict === 'pass' ? 'pass' : 'revise', notes: said } }, trace, [], link ? [link.url] : [], { plain: true, firstLink: link })
+  for (const t of trace) if (t.usd) await recordSpend(draft.id, `Autopilot ${t.label}`, t.usd)
+  const notesOk = aboutTheWords(said)
+  const verdict = (review?.verdict === 'pass' || (said.length > 0 && notesOk.length === 0)) && draft.text.trim().length > 120 ? 'pass' : 'revise'
+  return { draftId: draft.id, text: draft.text, verdict, notes: notesOk }
 }
 
 async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep']): ReturnType<Deps['generate']> {
   const { slot } = ctx
+  if (slot.stream) return generateWeekly(ctx)
   const topic = slot.topic!
   const request = draftRequest(ctx)
   const { brief } = request
@@ -285,13 +336,15 @@ export function liveDeps(): Deps {
       .map(d => ({ at: d.published[0].at, title: d.topic, hook: firstLine(d.publishedText || d.text) })),
     links: linksHtml,
     generate: ctx => generate(ctx, sleep),
-    lastLook: ({ text, notes }) => lastLook('LinkedIn post', text, notes, MIN_POST),
+    lastLook: ({ text, notes, slot }) => lastLook('LinkedIn post', text, notes, slot?.stream ? 120 : MIN_POST, slot),
+    catalogue: liveCatalogue,
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null
     },
     approve: async id => { await mutateDraft(id, x => { if (x.status === 'draft') x.status = 'approved' }) },
-    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary }),
+    // The weekly plan's page repost carries the profile post's address; the old daily plan's never did.
+    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, ...(opts.weekly && opts.reshareOf ? { reshareOf: opts.reshareOf } : {}) }),
     tokens: async () => {
       const s = await getLinkedInState()
       const days = (iso?: string) => (iso ? Math.floor((Date.parse(iso) - Date.now()) / 86_400_000) : -1)

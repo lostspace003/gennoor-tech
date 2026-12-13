@@ -44,6 +44,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    the price paid, with the regular price crossed out beside it. Where a visitor is, is read from their
    device (`src/lib/money.ts`, `useIndia`); a price is drawn only once that is known. An email to many people
    names no amount.
+   **The owner's LinkedIn profile is the one exception** (owner, 13 December 2026): the autopilot's weekly plan writes
+   there as "I", for working AI and Microsoft professionals and students, and a course post may name the offer that
+   applies ("complimentary", never "free"). Its rules are `proPostRules` in `src/lib/writing-rules.ts`, and code checks
+   every such post before it goes out (`postProblems`).
    **The reader is not technical.** Posts, articles and emails are written for a manager who is curious
    about AI and is not a specialist: the point first, every technical word explained, short sentences, no
    clever framing. The rules are in one file, `src/lib/writing-rules.ts`, and every writer and reviewer is
@@ -63,7 +67,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
    The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
-   **The autopilot is back** (owner, 12 December 2026: daily posts on the AI news, see `docs/LINKEDIN.md`, section 6).
+   **The autopilot plans the week** (owner, 13 December 2026, see `docs/LINKEDIN.md`, section 7): 3 or 4 posts a week
+   on the owner's profile, in the owner's voice, which the company page reposts with one line, and 2 or 3 of the page's
+   own. No more daily news on the page.
    The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
    website only: it publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still
    goes out. Replies to comments are drafted, and posted only when a person presses Approve.
@@ -84,6 +90,7 @@ node scripts/contrast-check.mjs --back-office admin/learners crm/queue   # the s
 python scripts/stage-codemod.py --admin                # fixed colours in the admin centre and the CRM (they would not turn dark)
 npx tsx scripts/campaign-check.ts                      # the LinkedIn film campaign: the plan and all its posts
 npx tsx scripts/autopilot-check.ts                     # the autopilot: what it sends is whole and fits, the day's plan, the writing rules (no network)
+npx tsx scripts/autopilot-week-check.ts                # the weekly plan: the kinds take turns, the rules are checked, profile first then the page reposts (no network)
 npx tsx scripts/crm-check.ts                           # the CRM: what a reply does, the Today lists, the hourly limit, has an email really gone (made-up leads)
 npx tsx scripts/daily-report-check.ts <folder>         # the evening report from made-up people: the numbers, the email and the Excel file to look at
 npx tsx scripts/customers-check.ts                     # paid customers: one row a person, their lead marked, the series stopped once (made-up people)

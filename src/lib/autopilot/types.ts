@@ -1,8 +1,27 @@
-// LinkedIn autopilot: plans four posts a day, drafts them ahead, and publishes each at its slot unless you got there first.
+// LinkedIn autopilot: plans the week ahead (the owner's profile first, the company page reposting it, and the page's own
+// posts), drafts each post ahead, checks it against the rules, and publishes it at its time unless you got there first.
 export type Kind = 'post' | 'poll' | 'motion'
 export type TargetKey = 'organization' | 'member'
 
 export interface SlotCfg { time: string; kind: Kind }
+
+/** The kinds of post on the owner's profile, which take turns (see `nextProfileType` in weekly.ts). */
+export type ProfileType = 'career' | 'courses' | 'partner' | 'news'
+/** The kinds of post the company page writes itself. */
+export type PageType = 'course' | 'lab' | 'new-course'
+/** One post time of the week. `dow`: 0 Sunday ... 6 Saturday, in the autopilot's time zone. */
+export interface WeekTime { dow: number; time: string }
+/**
+ * The weekly plan (owner, 13 December 2026). The profile posts 3 or 4 times a week in the owner's voice; the company
+ * page reposts each with one line of its own `repostAfterMinutes` later, and posts 2 or 3 times a week itself.
+ */
+export interface WeekCfg {
+  profile: WeekTime[]
+  page: WeekTime[]
+  repostAfterMinutes: number
+  /** How many days ahead are planned. */
+  aheadDays: number
+}
 export interface Config {
   /** Master switch: the big button on the Autopilot page. On by default; stays as the admin leaves it. */
   enabled: boolean
@@ -41,6 +60,12 @@ export interface Config {
    * the week; this saved list could not be changed by a new release, because the saved settings win over the defaults.
    */
   slotPillars: string[]
+  /**
+   * 'weekly': the weekly plan above (the default from 13 December 2026). 'daily': the old two news posts a day on the
+   * page and the profile. A new field, so a saved older setting cannot hold the old daily news in place.
+   */
+  plan: 'weekly' | 'daily'
+  week: WeekCfg
 }
 
 export const DEFAULT_CONFIG: Config = {
@@ -82,6 +107,15 @@ export const DEFAULT_CONFIG: Config = {
   // Weekday and weekend slots run post, poll, post, post: Microsoft first, a debate for the poll, then a real use
   // case and something hands-on.
   slotPillars: ['microsoft', 'debate', 'use-case', 'hands-on'],
+  plan: 'weekly',
+  week: {
+    // The profile: Monday, Tuesday, Thursday mornings and Saturday (4 a week). The page's own: Wednesday and Friday,
+    // and Sunday when there is a new course to announce (2 or 3 a week). No two posts on one day from one account.
+    profile: [{ dow: 1, time: '08:30' }, { dow: 2, time: '08:30' }, { dow: 4, time: '08:30' }, { dow: 6, time: '09:30' }],
+    page: [{ dow: 3, time: '12:30' }, { dow: 5, time: '12:30' }, { dow: 0, time: '12:00' }],
+    repostAfterMinutes: 90,
+    aheadDays: 7,
+  },
 }
 
 /**
@@ -130,11 +164,17 @@ export interface Slot {
   approved?: boolean
   targets: Partial<Record<TargetKey, TargetState>>
   updatedAt: string
+  /** The weekly plan: whose post this is. 'profile' posts as the owner, then the page reposts it with one line. */
+  stream?: 'profile' | 'page'
+  /** The weekly plan: what kind of post (ProfileType for the profile, PageType for the page). */
+  postType?: ProfileType | PageType
+  /** The weekly plan: what the post is about and the only facts it may use. A news post gets its story on the day. */
+  subject?: { key: string; title: string; facts: string[]; link?: { label: string; url: string } }
 }
 
-export interface DayPlan { date: string; researchedAt?: string; researchAttempts: number; researchError?: string; slots: Slot[]; digestSent?: boolean }
+export interface DayPlan { date: string; weekly?: boolean; researchedAt?: string; researchAttempts: number; researchError?: string; slots: Slot[]; digestSent?: boolean }
 
-export interface HistoryEntry { at: string; title: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
+export interface HistoryEntry { at: string; title: string; postType?: string; subjectKey?: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
 
 export interface State {
   config: Config
@@ -147,6 +187,8 @@ export interface State {
   /** dedupe key -> date it was last alerted, so one problem does not send an email every ten minutes */
   alerted: Record<string, string>
   log: { at: string; msg: string }[]
+  /** The last time the owner was asked by email for what the weekly plan is missing (Udemy links, new courses). */
+  askedAt?: string
 }
 
 export const emptyState = (): State => ({ config: DEFAULT_CONFIG, days: {}, history: [], alerted: {}, log: [] })
