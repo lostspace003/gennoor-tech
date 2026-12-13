@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
+import { Clock, MessagesSquare, Video } from 'lucide-react'
 import BookingCalendar from '@/components/booking/BookingCalendar'
+import Ground from '@/components/stage/Ground'
+import { Ico } from '@/components/stage/Ico'
 
 export const metadata: Metadata = pageMeta({
   title: 'Book a discovery call',
@@ -9,26 +12,35 @@ export const metadata: Metadata = pageMeta({
   image: 'call',
 })
 
+const POINTS = [
+  { icon: Clock, tone: 'blue', text: '30 minutes, at a time you pick' },
+  { icon: MessagesSquare, tone: 'violet', text: 'Training, exam prep or automation' },
+  { icon: Video, tone: 'green', text: 'Online, on Microsoft Teams' },
+] as const
+
+const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
+
 export default function BookingCalendarPage() {
   return (
-    <div className="min-h-screen bg-surface">
-      {/* Hero header */}
-      <section className="relative py-10 lg:py-10 overflow-hidden">
-        <div className="absolute inset-0 bg-surface" />
-        <div className="absolute inset-0" />
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface to-transparent" />
-        <div className="relative container mx-auto px-4 max-w-5xl text-center">
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-gray-900 leading-tight tracking-tight mb-3">
-            Schedule a Discovery Call
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Book a free 30-minute consultation with a Gennoor Tech expert. Pick a date and
-            time that works for you.
+    <div>
+      <Ground glow="blue" mx={70} my={30} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-8 lg:pb-10">
+        <div className="max-w-5xl mx-auto">
+          <h1 className="st-rise display-hero">Book a call</h1>
+          <p className="st-rise lede max-w-[620px] mt-5" style={turn(1)}>
+            Talk to a Gennoor Tech expert about what your team needs. Pick a date and a time that suit you.
           </p>
+          <ul className="st-rise flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-x-7 mt-7" style={turn(2)}>
+            {POINTS.map(p => (
+              <li key={p.text} className="flex items-center gap-3 text-[15px] text-gray-600">
+                <Ico icon={p.icon} tone={p.tone} size={34} />
+                {p.text}
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Ground>
 
-      <div className="container mx-auto px-4 py-10">
+      <div className="px-4 sm:px-6 py-8 lg:py-12">
         <BookingCalendar />
       </div>
     </div>

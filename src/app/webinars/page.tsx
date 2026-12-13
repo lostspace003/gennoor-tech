@@ -112,7 +112,7 @@ export default function WebinarsPage() {
                     onClick={() => setRegistering(s)}
                     className="justify-self-start sm:justify-self-auto col-span-2 sm:col-span-1 text-[12.5px] font-semibold bg-primary-600 hover:bg-primary-500 text-white px-5 py-[9px] rounded-full transition-colors"
                   >
-                    Register free
+                    Register
                   </button>
                 </div>
               ))}
@@ -182,7 +182,7 @@ export default function WebinarsPage() {
           </h2>
           <div className="bg-raised border border-gray-200 rounded-2xl overflow-hidden">
             {[
-              { title: 'Free hands-on workshops', detail: 'Claude Cowork and more — run regularly online.', href: '/workshops', cta: 'See workshops ›' },
+              { title: 'Hands-on workshops', detail: 'Claude Cowork and more — run regularly online.', href: '/workshops', cta: 'See workshops ›' },
               { title: 'Training excerpts and walkthroughs', detail: 'Full video courses with labs, quizzes and certificates.', href: '/studio', cta: 'Open the Learning Studio ›' },
               { title: 'AI Essentials', detail: 'Self-paced courses for executives, functions, and engineers.', href: '/ai-academy', cta: 'Browse AI Essentials ›' },
             ].map((row, i, arr) => (

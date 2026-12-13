@@ -75,7 +75,7 @@ export default function WebinarRegisterModal({
         ) : (
           <>
             <div className="text-[11px] font-semibold tracking-[0.12em] uppercase text-gray-400 mb-1.5">
-              Register free · {webinar.type}
+              Register · {webinar.type}
             </div>
             <h3 className="text-[19px] font-bold text-gray-900 mb-1">{webinar.title}</h3>
             <p className="text-[12.5px] text-gray-400 mb-5">
@@ -124,7 +124,7 @@ export default function WebinarRegisterModal({
                       <Loader2 className="w-4 h-4 animate-spin" /> Registering…
                     </>
                   ) : (
-                    'Register free'
+                    'Register'
                   )}
                 </button>
                 <button

@@ -1,7 +1,11 @@
 import { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import Link from 'next/link'
-import { Clock, Users, Monitor, ArrowRight, Lock, Sparkles, CheckCircle, Star } from 'lucide-react'
+import { Bot, Clock, LayoutGrid, MessagesSquare, Sparkles, Users, Workflow } from 'lucide-react'
+import Ground from '@/components/stage/Ground'
+import Reveal from '@/components/stage/Reveal'
+import { Ico } from '@/components/stage/Ico'
+import { OpenCustomTraining } from '@/components/custom-training/CustomTraining'
 
 export const metadata: Metadata = pageMeta({
   title: 'Hands-on AI workshops: Claude, Azure AI, Copilot',
@@ -10,178 +14,116 @@ export const metadata: Metadata = pageMeta({
   image: 'workshops',
 })
 
-type WorkshopStatus = 'completed' | 'coming_soon' | 'closed'
+/** The workshop that has run. Its numbers are the ones on its recap page. */
+const LAST = {
+  title: 'Claude for Productivity',
+  body: 'A hands-on workshop on Claude Cowork, from the basics to Excel, PowerPoint and Chrome.',
+  href: '/workshops/claude-cowork',
+  facts: [
+    { icon: Clock, label: '4 hours 17 minutes' },
+    { icon: Users, label: '73 registered, 32 attended' },
+    { icon: LayoutGrid, label: '8 hands-on modules' },
+  ],
+}
 
-const workshops: { title: string; description: string; href: string; status: WorkshopStatus; duration: string; seats: string; topics: number; instructor: string; gradient: string; accent: string }[] = [
+/** Workshops we are preparing. No dates until they are set. */
+const NEXT = [
   {
-    title: 'Claude for Productivity',
-    description: '73 registered, 32 attended, 8 hands-on modules, 4.9★ Trustpilot rating. A hands-on workshop on Claude Cowork, from the basics to Excel, PowerPoint and Chrome.',
-    href: '/workshops/claude-cowork',
-    status: 'completed',
-    duration: '4h 17m',
-    seats: '32 attended',
-    topics: 8,
-    instructor: 'Jalal Khan',
-    gradient: 'st-night',
-    accent: '#FFD23F',
-  },
-  {
+    icon: Bot,
+    tone: 'blue',
     title: 'Azure AI Agents Bootcamp',
-    description: 'Build production-ready AI agents using Azure AI Foundry, Semantic Kernel, and LangGraph. From single agents to multi-agent orchestration.',
-    href: '#',
-    status: 'coming_soon',
-    duration: 'TBD',
-    seats: 'TBD',
-    topics: 0,
-    instructor: 'Jalal Khan',
-    gradient: 'st-night',
-    accent: '#60a5fa',
+    body: 'Build AI agents with Azure AI Foundry, Semantic Kernel and LangGraph, from a single agent to several working together.',
   },
   {
+    icon: MessagesSquare,
+    tone: 'violet',
     title: 'Copilot Studio Masterclass',
-    description: 'Build enterprise copilots with Microsoft Copilot Studio — from no-code chatbots to advanced plugins and integrations with M365.',
-    href: '#',
-    status: 'coming_soon',
-    duration: 'TBD',
-    seats: 'TBD',
-    topics: 0,
-    instructor: 'Jalal Khan',
-    gradient: 'st-night',
-    accent: '#c084fc',
+    body: 'Build copilots for your organization with Microsoft Copilot Studio, from simple chat to plugins that work with Microsoft 365.',
   },
-]
+] as const
+
+const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 export default function WorkshopsPage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="st-night relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold text-white/70 mb-6 border border-white/10 bg-white/5">
-              <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-pulse" />
-              Free Workshops — No Cost, No Upsell
-            </div>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight tracking-tight mb-6">
-              Workshops
-            </h1>
-            <p className="text-lg sm:text-xl text-white/50 leading-relaxed max-w-2xl mx-auto">
-              Free, hands-on live sessions on AI tools and workflows.
-            </p>
+    <div>
+      {/* ===== Top ===== */}
+      <Ground glow="violet" mx={70} my={40} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
+        <div className="max-w-[1120px] mx-auto">
+          <h1 className="st-rise display-hero">Workshops</h1>
+          <p className="st-rise lede max-w-[620px] mt-5" style={turn(1)}>
+            Live, hands-on sessions on AI tools and workflows. You build as we go, taught by an industry expert.
+          </p>
+          <div className="st-rise flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center mt-8" style={turn(2)}>
+            <Link href={LAST.href} className="st-pill self-start">See the last workshop</Link>
+            <Link href="/webinars" className="st-link text-[16px]">Upcoming live sessions ›</Link>
+          </div>
+        </div>
+      </Ground>
+
+      {/* ===== The workshop that has run ===== */}
+      <section className="px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="last">
+        <div className="max-w-[1120px] mx-auto">
+          <h2 id="last" className="display-section">The last one.</h2>
+          <Reveal>
+            <Link href={LAST.href} className="st-card st-lit group mt-6 grid md:grid-cols-[auto_minmax(0,1fr)_auto] gap-5 md:gap-7 items-start md:items-center p-5 sm:p-6">
+              <Ico icon={Sparkles} tone="claude" size={44} />
+              <div className="min-w-0">
+                <h3 className="font-heading text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] text-gray-900">{LAST.title}</h3>
+                <p className="text-[15px] leading-[1.6] text-gray-600 mt-1.5 max-w-[620px]">{LAST.body}</p>
+                <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-4">
+                  {LAST.facts.map(f => (
+                    <li key={f.label} className="inline-flex items-center gap-2 text-[14px] text-gray-500">
+                      <f.icon className="w-4 h-4 text-primary-600" aria-hidden />
+                      {f.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span className="st-link text-[15px] whitespace-nowrap">See the recap ›</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Being prepared ===== */}
+      <section className="px-4 sm:px-6 py-10 lg:py-14 bg-gray-50" aria-labelledby="next">
+        <div className="max-w-[1120px] mx-auto">
+          <h2 id="next" className="display-section">Being prepared.</h2>
+          <p className="text-[15.5px] text-gray-600 mt-2 max-w-[620px]">
+            We announce the date of each one on our Webinar &amp; Expert Talks page once it is set.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-5 mt-6">
+            {NEXT.map(w => (
+              <Reveal key={w.title}>
+                <div className="st-card h-full p-5 sm:p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <Ico icon={w.icon} tone={w.tone} size={42} />
+                    <span className="st-chip">In preparation</span>
+                  </div>
+                  <h3 className="font-heading text-[18px] sm:text-[19px] font-bold tracking-[-0.01em] text-gray-900 mt-4">{w.title}</h3>
+                  <p className="text-[15px] leading-[1.6] text-gray-600 mt-1.5">{w.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Workshop Cards */}
-      <section className="py-12 lg:py-14">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {workshops.map((workshop) => (
-                <div
-                  key={workshop.title}
-                  className={`group relative rounded-2xl overflow-hidden transition-all duration-500 glass-card glow-border ${
-                    workshop.status === 'coming_soon' ? 'opacity-75' : ''
-                  }`}
-                >
-                  {/* Gradient Header */}
-                  <div className={`relative h-44 ${workshop.gradient} p-6 flex flex-col justify-between`}>
-                    <div className="flex items-start justify-between">
-                      {(() => {
-                        const status: WorkshopStatus = workshop.status
-                        if (status === 'completed') return (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold bg-green-500/20 text-green-300 rounded-full border border-green-500/30 uppercase tracking-wider">
-                            <CheckCircle className="w-3 h-3" />
-                            Completed
-                          </span>
-                        )
-                        if (status === 'closed') return (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold bg-red-500/20 text-red-300 rounded-full border border-red-500/30 uppercase tracking-wider">
-                            <Lock className="w-3 h-3" />
-                            Registration Closed
-                          </span>
-                        )
-                        return (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold bg-white/10 text-white/70 rounded-full uppercase tracking-wider">
-                            <Sparkles className="w-3 h-3" />
-                            Coming Soon
-                          </span>
-                        )
-                      })()}
-                    </div>
-                    <h3 className="text-white font-heading font-bold text-xl leading-tight">
-                      {workshop.title}
-                    </h3>
-                  </div>
-
-                  {/* Body */}
-                  <div className="p-6">
-                    <p className="text-gray-500 text-sm leading-relaxed mb-4">
-                      {workshop.description}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-3 mb-4">
-                      <div className="flex items-center gap-2 text-xs text-gray-400">
-                        <Clock className="w-3.5 h-3.5 text-primary-500" />
-                        <span>{workshop.duration}</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-gray-400">
-                        <Users className="w-3.5 h-3.5 text-primary-500" />
-                        <span>{workshop.seats} seats</span>
-                      </div>
-                      {workshop.topics > 0 && (
-                        <div className="flex items-center gap-2 text-xs text-gray-400">
-                          <Monitor className="w-3.5 h-3.5 text-primary-500" />
-                          <span>{workshop.topics} live topics</span>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2 mb-5 text-[11px] text-gray-400">
-                      <img
-                        src="/media/assets/jalal-portrait.jpeg"
-                        alt={workshop.instructor}
-                        className="w-5 h-5 rounded-full object-cover object-[50%_20%]"
-                      />
-                      <span>{workshop.instructor} — Microsoft Certified Trainer</span>
-                    </div>
-
-                    <div className="pt-4 border-t border-gray-100/60">
-                      {(() => {
-                        const status: WorkshopStatus = workshop.status
-                        if (status === 'completed') return (
-                          <Link
-                            href={workshop.href}
-                            className="flex items-center justify-between text-sm font-semibold text-green-600 group-hover:text-green-700 transition-colors"
-                          >
-                            <span className="flex items-center gap-1.5">
-                              <Star className="w-3.5 h-3.5 fill-current" />
-                              View Recap — 4.9★
-                            </span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                          </Link>
-                        )
-                        if (status === 'closed') return (
-                          <Link
-                            href={workshop.href}
-                            className="flex items-center justify-between text-sm font-semibold text-primary-600 group-hover:text-primary-700 transition-colors"
-                          >
-                            View Details
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                          </Link>
-                        )
-                        return (
-                          <span className="flex items-center justify-between text-sm font-medium text-gray-400">
-                            Announcement Coming Soon
-                            <Sparkles className="w-4 h-4" />
-                          </span>
-                        )
-                      })()}
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {/* ===== For a team ===== */}
+      <section className="px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="team">
+        <div className="max-w-[1120px] mx-auto">
+          <div className="st-card p-5 sm:p-8 grid md:grid-cols-[auto_minmax(0,1fr)] gap-5 md:gap-7 items-start">
+            <Ico icon={Workflow} tone="green" size={44} />
+            <div>
+              <h2 id="team" className="font-heading text-[22px] sm:text-[26px] font-bold tracking-[-0.02em] text-gray-900">Want a workshop for your team?</h2>
+              <p className="text-[15.5px] leading-[1.6] text-gray-600 mt-2 max-w-[620px]">
+                We run any of these for one team, on your own tools and examples, online or at your office.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center mt-6">
+                <OpenCustomTraining className="st-pill self-start">Ask for a team workshop</OpenCustomTraining>
+                <Link href="/resources/calendar" className="st-link text-[16px]">Or book a call ›</Link>
+              </div>
             </div>
           </div>
         </div>

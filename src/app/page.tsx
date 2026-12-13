@@ -69,10 +69,10 @@ export default async function HomePage() {
 
       {/* ===== Hero: what we do, as a film. The film is the centre of the page; the words beside it are few. ===== */}
       <Ground glow="blue" mx={70} my={45} className="px-4 sm:px-6 pt-6 lg:pt-9 pb-9 lg:pb-12">
-        <div className="max-w-[1180px] mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-11 items-center">
+        <div className="max-w-[1180px] mx-auto grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-8 lg:gap-11 items-center">
           <div className="text-center lg:text-left">
             <div className="st-fade flex justify-center lg:justify-start"><ClaudePartnerInline /></div>
-            <h1 className="st-rise display-hero mt-6 !text-[clamp(30px,4.4vw,62px)]" style={turn(1)}>
+            <h1 className="st-rise display-hero mt-6 !text-[clamp(30px,3.9vw,56px)]" style={turn(1)}>
               Learn what the job actually asks for.
             </h1>
             <p className="st-rise text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-gray-600 max-w-[520px] mx-auto lg:mx-0 mt-4" style={turn(2)}>
@@ -109,32 +109,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ===== How the Learning Studio works ===== */}
-      <section className="bg-gray-50 px-4 sm:px-6 py-10 lg:py-14">
-        <div className="max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] gap-8 lg:gap-11 items-center">
-          <div>
-            <h2 className="display-section">See how the Learning Studio works.</h2>
-            <p className="lede mt-3.5">From the first click to your first lesson, in about nine minutes: find a course, ask questions, and start learning.</p>
-            <div className="mt-7"><Link href="/studio" className="st-pill">Open the Learning Studio</Link></div>
-          </div>
-          <WalkthroughVideo />
-        </div>
-      </section>
-
-      {/* ===== Complimentary access: a quiet band, not a pop-up (owner, 27 November 2026) ===== */}
-      <section className="px-4 sm:px-6 py-8 lg:py-10" aria-labelledby="complimentary">
-        <div className="mx-auto max-w-[1180px] st-card flex flex-col md:flex-row md:items-center gap-5 justify-between px-5 py-5 sm:px-6 sm:py-6">
-          <div className="flex gap-4 items-start">
-            <Ico icon={KeyRound} tone="blue" size={44} />
-            <div>
-              <h2 id="complimentary" className="text-xl font-bold text-gray-900">Complimentary access to the Learning Studio</h2>
-              <p className="mt-1 text-[15px] text-gray-600 max-w-2xl">Choose up to two courses and try them in full before you decide anything. We email you a code for each course.</p>
-            </div>
-          </div>
-          <Link href="/complimentary-access" className="st-pill st-ghost whitespace-nowrap self-start md:self-center">Request access</Link>
-        </div>
-      </section>
-
       {/* ===== Courses: every Studio course plus the Claude courses, added automatically ===== */}
       {catalogue.length > 0 && (
         <section className="px-4 sm:px-6 py-10 lg:py-14">
@@ -150,6 +124,32 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ===== Complimentary access: a quiet band, not a pop-up (owner, 27 November 2026) ===== */}
+      <section className="px-4 sm:px-6 py-8 lg:py-10" aria-labelledby="complimentary">
+        <div className="mx-auto max-w-[1180px] st-card flex flex-col md:flex-row md:items-center gap-5 justify-between px-5 py-5 sm:px-6 sm:py-6">
+          <div className="flex gap-4 items-start">
+            <Ico icon={KeyRound} tone="blue" size={44} />
+            <div>
+              <h2 id="complimentary" className="text-xl font-bold text-gray-900">Complimentary access to the Learning Studio</h2>
+              <p className="mt-1 text-[15px] text-gray-600 max-w-2xl">Choose up to two courses and try them in full before you decide anything. We email you a code for each course.</p>
+            </div>
+          </div>
+          <Link href="/complimentary-access" className="st-pill st-ghost whitespace-nowrap self-start md:self-center">Request access</Link>
+        </div>
+      </section>
+
+      {/* ===== How the Learning Studio works ===== */}
+      <section className="bg-gray-50 px-4 sm:px-6 py-10 lg:py-14">
+        <div className="max-w-[1180px] mx-auto grid lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] gap-8 lg:gap-11 items-center">
+          <div>
+            <h2 className="display-section">See how the Learning Studio works.</h2>
+            <p className="lede mt-3.5">From the first click to your first lesson, in about nine minutes: find a course, ask questions, and start learning.</p>
+            <div className="mt-7"><Link href="/studio" className="st-pill">Open the Learning Studio</Link></div>
+          </div>
+          <WalkthroughVideo />
+        </div>
+      </section>
 
       {/* ===== Vision: the one statement of the page, with the ring from the logo behind it ===== */}
       <Ground glow="violet" my={36} className="px-4 sm:px-6 py-12 lg:py-16" aria-labelledby="vision">

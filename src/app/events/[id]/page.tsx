@@ -43,7 +43,7 @@ export default function EventPage() {
           <p className="text-gray-700">This event is full.</p>
         ) : (
           <form onSubmit={submit} className="space-y-3">
-            <h2 className="font-medium">Register free</h2>
+            <h2 className="font-medium">Register for this session</h2>
             <input className={input} placeholder="Full name" required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
             <input className={input} type="email" placeholder="Work email" required value={f.email} onChange={e => setF({ ...f, email: e.target.value })} />
             <input className={input} placeholder="Company (optional)" value={f.company} onChange={e => setF({ ...f, company: e.target.value })} />

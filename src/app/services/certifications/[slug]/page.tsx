@@ -75,7 +75,7 @@ export default async function CertificationGuidePage({ params }: Props) {
 
   const providerColor: Record<string, string> = {
     Microsoft: 'from-[#0a62f0] to-[#062a7a]',
-    Google: 'from-[#c0392b] to-[#5a1410]',
+    Google: 'from-red-600 to-[#5a1410]',
     AWS: 'from-[#b36b00] to-[#4a2c00]',
     GitHub: 'from-[#2c3550] to-[#0b1124]',
   }
