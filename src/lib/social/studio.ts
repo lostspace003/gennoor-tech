@@ -4,9 +4,10 @@ import { agentFetch, agentServiceConfigured } from '@/lib/social/agent-service'
 import { refSourceUrls, sourceImageFromUrl, withReferences, type Ref } from '@/lib/social/references'
 import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
 import { safeJson } from '@/lib/safe-text'
-import { postRules, shortRules } from '@/lib/writing-rules'
+import { pageRules, postRules, profileRules, shortRules } from '@/lib/writing-rules'
+import { factSheet } from '@/data/linkedin-record'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
-import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE } from '@/lib/linkedin-format'
+import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE, plainForLinkedIn } from '@/lib/linkedin-format'
 
 // Social studio drafts: one JSON blob for the drafts, one blob per generated image.
 // Same blob-store pattern as the rest of the admin tooling.
@@ -49,6 +50,12 @@ export interface Draft {
   art?: Art
   /** Text as last sent to LinkedIn, so edits made after publishing can be detected. */
   publishedText?: string
+  /**
+   * Whose voice this is. "profile": the owner's own profile, plain text in the first person, never restyled
+   * (no bold letters, no ◆, no 💡) and never rewritten out of "I" (owner, 13 December 2026). "page": the company page.
+   * Unset: a post from before, formatted the house way.
+   */
+  voice?: 'profile' | 'page'
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
 }
@@ -187,9 +194,11 @@ ${artBrief(art)}` : '', art,
  * short paragraphs, quiet bullets, at most a light bulb and one plain symbol, and a tidy hashtag line. If the model is
  * unavailable the deterministic formatter still runs, so a post is never left half-formatted.
  */
-export async function polishPost(text: string, spendId = 'format'): Promise<string> {
+export async function polishPost(text: string, spendId = 'format', voice?: Draft['voice']): Promise<string> {
   const plain = (text || '').trim()
   if (!plain) return plain
+  // A profile or page post of the autopilot is never restyled and never rewritten out of "I".
+  if (voice) return plainForLinkedIn(plain)
   try {
     const j = await foundry('/openai/v1/responses', {
       model: TEXT_MODEL,
@@ -205,7 +214,8 @@ export async function polishPost(text: string, spendId = 'format'): Promise<stri
 }
 
 /** The text that actually goes to LinkedIn: always tidied, and given hashtags by the model when it has none. */
-export async function prepareForPublish(text: string, spendId = 'format'): Promise<string> {
+export async function prepareForPublish(text: string, spendId = 'format', voice?: Draft['voice']): Promise<string> {
+  if (voice) return plainForLinkedIn(text)
   return extractHashtags(text).length ? formatForLinkedIn(text) : polishPost(text, spendId)
 }
 
@@ -227,7 +237,7 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
   }
   const json = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `${d.kind === 'poll' ? POLL_WRITER : WRITER}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
+    instructions: `${d.voice === 'profile' ? `You write posts for the founder's own LinkedIn profile.\n\n${profileRules(factSheet())}\n\nReply as JSON only: {"text": string}` : d.voice === 'page' ? `You write posts for the Gennoor Tech company page.\n\n${pageRules()}\n\nReply as JSON only: {"text": string}` : d.kind === 'poll' ? POLL_WRITER : WRITER}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
     input: await withReferences(`Topic: ${d.topic}\n\nCurrent post text:\n${d.text}${d.poll ? `\n\nCurrent poll: ${d.poll.question} | ${d.poll.options.join(' | ')}` : ''}\n\nEditor's instruction: ${instruction}`, d.references),
   })
   const out: string = json.output_text
@@ -235,7 +245,7 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
   let parsed: { text?: string; question?: string; options?: string[] } = {}
   try { parsed = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)) } catch { parsed = { text: out } }
   await recordSpend(id, 'Post revised', textUsd(json), tokensOf(json))
-  const polished = parsed.text?.trim() ? await polishPost(parsed.text.trim(), id) : ''
+  const polished = parsed.text?.trim() ? await polishPost(parsed.text.trim(), id, d.voice) : ''
   return mutateDraft(id, x => {
     if (polished) x.text = polished.slice(0, 3000)
     if (x.kind === 'poll' && x.poll && parsed.question) {
@@ -318,16 +328,17 @@ export async function saveMotion(id: string, r: { gif: string; seconds: number }
 export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },
-  trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [],
+  trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [], opts: { voice?: 'profile' | 'page' } = {},
 ): Promise<Draft> {
   const now = new Date().toISOString()
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
   const d: Draft = {
     id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post',
-    text: await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
+    // A profile or page post of the autopilot keeps its plain text: the house restyling is for the older posts only.
+    text: opts.voice ? plainForLinkedIn(res.text || '') : await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
-    hasImage: false, createdAt: now, updatedAt: now, published: [],
+    hasImage: false, createdAt: now, updatedAt: now, published: [], ...(opts.voice ? { voice: opts.voice } : {}),
     ...(sourceUrls.length ? { sourceUrls } : {}), ...(refs.length ? { references: refs } : {}), trace, ...(res.review ? { review: res.review } : {}),
   }
   await saveDrafts([d, ...(await listDrafts())])

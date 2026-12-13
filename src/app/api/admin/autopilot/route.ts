@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { applyAction, tick, type Action } from '@/lib/autopilot/engine'
 import { liveDeps, loadState, saveState } from '@/lib/autopilot/live'
-import { DEFAULT_CONFIG, type Config, type Kind } from '@/lib/autopilot/types'
+import { DEFAULT_CONFIG, type Config, type Kind, type SlotCfg } from '@/lib/autopilot/types'
 import { hhmmToMinutes } from '@/lib/autopilot/time'
 import { getLinkedInState } from '@/lib/linkedin'
 import { listDrafts } from '@/lib/social/studio'
@@ -16,7 +16,14 @@ const KINDS: Kind[] = ['post', 'poll']
 const ACTIONS: Action[] = ['skip', 'manual', 'resume', 'release', 'retry', 'post-now', 'link', 'remove', 'approve']
 
 const strs = (v: unknown, n: number, max: number) => (Array.isArray(v) ? v : []).map(x => String(x).trim().slice(0, max)).filter(Boolean).slice(0, n)
-const slots = (v: unknown) => (Array.isArray(v) ? v : []).map((s: any) => ({ time: String(s?.time || ''), kind: (s?.kind === 'motion' ? 'post' : s?.kind) as Kind })).filter(s => HHMM.test(s.time) && KINDS.includes(s.kind)).slice(0, 8)
+// Who posts it and on which days of the week (0 Sunday to 6 Saturday) are kept: the plan of 13 December 2026 is built on them.
+const days = (v: unknown) => [...new Set((Array.isArray(v) ? v : []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort()
+const slots = (v: unknown): SlotCfg[] => (Array.isArray(v) ? v : []).map((s: any) => {
+  const out: SlotCfg = { time: String(s?.time || ''), kind: (s?.kind === 'motion' ? 'post' : s?.kind) as Kind, audience: s?.audience === 'page' ? 'page' : 'profile' }
+  const d = days(s?.days)
+  if (d.length) out.days = d
+  return out
+}).filter(s => HHMM.test(s.time) && KINDS.includes(s.kind)).slice(0, 8)
 const tzOk = (tz: string) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true } catch { return false } }
 
 export async function GET(req: NextRequest) {

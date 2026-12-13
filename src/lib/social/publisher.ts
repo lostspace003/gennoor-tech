@@ -1,8 +1,10 @@
 import { getLinkedInState, publishPost, resharePost } from '@/lib/linkedin'
-import { addFirstComment, repostLine } from '@/lib/linkedin-engage'
+import { addFirstComment, pageRepostLine, repostLine } from '@/lib/linkedin-engage'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
 import { getDraft, getImage, getMotion, mutateDraft, prepareForPublish } from '@/lib/social/studio'
 
-const sourceLink = (d: { sourceUrls?: string[] }) => (d.sourceUrls?.[0] ? { label: 'Source', url: d.sourceUrls[0] } : undefined)
+// A page post points at one of our courses; any other post at the source of its facts.
+const sourceLink = (d: { sourceUrls?: string[]; voice?: string }) => (d.sourceUrls?.[0] ? { label: d.voice === 'page' ? 'The course' : 'Source', url: d.sourceUrls[0] } : undefined)
 
 /**
  * Publishes a draft as a NEW post to one target, the same way the Social studio does, and records it on the draft.
@@ -11,7 +13,7 @@ const sourceLink = (d: { sourceUrls?: string[] }) => (d.sourceUrls?.[0] ? { labe
 export async function publishNew(id: string, target: 'member' | 'organization', opts: { commentary?: string; media?: 'gif' | 'still'; reshareOf?: string } = {}): Promise<{ urn: string }> {
   const d = await getDraft(id)
   if (!d) throw new Error('Draft not found.')
-  const text = (await prepareForPublish((opts.commentary || d.text).trim(), id)).trim()
+  const text = (await prepareForPublish((opts.commentary || d.text).trim(), id, d.voice)).trim()
   if (!text) throw new Error('The post is empty.')
   if (d.kind === 'poll' && (!d.poll?.question.trim() || (d.poll?.options.length ?? 0) < 2)) throw new Error('A poll needs a question and at least 2 options.')
 
@@ -21,6 +23,14 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
     ? (s.accessToken && s.expiresAt && new Date(s.expiresAt) > new Date() ? s.accessToken : '')
     : (s.orgAccessToken && s.orgExpiresAt && new Date(s.orgExpiresAt) > new Date() ? s.orgAccessToken : '')
   if (!author || !token) throw new Error(`LinkedIn ${target === 'member' ? 'profile' : 'company page'} is not connected or its token expired.`)
+
+  // The company page reposting the owner's profile post: one line on top, nothing else (owner, 13 December 2026).
+  if (opts.reshareOf && target === 'organization') {
+    const note = plainForLinkedIn(await pageRepostLine(d.text, id), 0)
+    const urn = await resharePost({ token, author, parentUrn: opts.reshareOf, commentary: note })
+    await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true }); x.status = 'published'; x.publishedText = x.text })
+    return { urn }
+  }
 
   // Personal profile reposting the company page post: a short note on top, then the first comment.
   if (opts.reshareOf && target === 'member') {

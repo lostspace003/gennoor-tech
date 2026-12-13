@@ -1,5 +1,6 @@
 import { foundry, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
 import { commentOnPost } from '@/lib/linkedin'
+import { PAGE_REPOST_RULES } from '@/lib/writing-rules'
 
 const MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
 
@@ -9,6 +10,18 @@ async function ask(instructions: string, input: string, spendId: string, label: 
   const j = await foundry('/openai/v1/responses', { model: MODEL, instructions, input })
   await recordSpend(spendId, label, textUsd(j), tokensOf(j))
   return textOf(j)
+}
+
+/**
+ * The one line the company page puts on top of its repost of the owner's profile post (owner, 13 December 2026: the
+ * profile posts first, and the page reposts it with one line). Plain text, the company's voice, never "I".
+ */
+export async function pageRepostLine(post: string, spendId: string): Promise<string> {
+  const fallback = 'Worth a read for anyone building an AI or Microsoft career.'
+  try {
+    const t = (await ask(PAGE_REPOST_RULES, post.slice(0, 2500), spendId, 'Page repost line')).replace(/^["“]|["”]$/g, '').trim()
+    return t.length >= 20 && t.length <= 200 && !/\b(I|my|me)\b/.test(t) && !/#|https?:/.test(t) ? t : fallback
+  } catch { return fallback }
 }
 
 /** The short line the personal profile puts on top of a repost of the company page post: 1-2 sentences, never "I". */

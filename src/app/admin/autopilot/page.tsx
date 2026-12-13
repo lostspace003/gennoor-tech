@@ -8,7 +8,8 @@ import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
 type Kind = 'post' | 'poll' | 'motion'
-interface SlotCfg { time: string; kind: Kind }
+interface SlotCfg { time: string; kind: Kind; audience?: 'profile' | 'page'; days?: number[] }
+const DAY_LETTERS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 interface Config {
   enabled: boolean; mode: 'auto' | 'review'; tz: string; weekdaySlots: SlotCfg[]; weekendSlots: SlotCfg[]; targets: { organization: boolean; member: boolean }
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
@@ -197,10 +198,13 @@ export default function AutopilotPage() {
         <div className="px-4 pb-4 grid lg:grid-cols-2 gap-5 border-t border-gray-100 pt-4">
           {(['weekdaySlots', 'weekendSlots'] as const).map(k => (
             <div key={k}>
-              <div className="text-xs font-semibold mb-1.5">{k === 'weekdaySlots' ? 'Weekday times (Mon to Fri)' : 'Weekend times (Sat and Sun)'}<InfoTip text="When each post goes out, in the time zone below. Four times that catch India's morning and lunch, the Gulf and Europe in the afternoon, and the US East Coast morning." /></div>
+              <div className="text-xs font-semibold mb-1.5">{k === 'weekdaySlots' ? 'Weekday times (Mon to Fri)' : 'Weekend times (Sat and Sun)'}<InfoTip text="When each post goes out, in the time zone below, who posts it and on which days. Your profile posts wait for your approval and the company page reposts them with one line. Company page posts are about a course or a lab, and go out by themselves." /></div>
               <div className="space-y-1.5">{cfg[k].map((s, i) => (
-                <div key={i} className="flex gap-2"><input type="time" value={s.time} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)) })} className={`${field} w-32`} />
-                  <select value={s.kind} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, kind: e.target.value as Kind } : x)) })} className={field}><option value="post">Text post</option><option value="poll">Poll</option></select></div>
+                <div key={i} className="flex flex-wrap items-center gap-2"><input type="time" value={s.time} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)) })} className={`${field.replace('w-full ', '')} w-32`} />
+                  <select value={s.audience ?? 'profile'} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, audience: e.target.value as 'profile' | 'page' } : x)) })} className={`${field.replace('w-full ', '')} w-40`}><option value="profile">Your profile</option><option value="page">Company page</option></select>
+                  <span className="flex items-center gap-1 text-xs text-gray-500">{(k === 'weekdaySlots' ? [1, 2, 3, 4, 5] : [6, 0]).map(d => (
+                    <label key={d} className="flex items-center gap-0.5"><input type="checkbox" checked={!s.days?.length || s.days.includes(d)} onChange={e => { const all = k === 'weekdaySlots' ? [1, 2, 3, 4, 5] : [6, 0]; const cur = s.days?.length ? s.days : all; const next = e.target.checked ? [...cur, d] : cur.filter(x => x !== d); set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, days: next.length ? next.sort() : [d] } : x)) }) }} />{DAY_LETTERS[d]}</label>
+                  ))}</span></div>
               ))}</div>
             </div>
           ))}
@@ -209,8 +213,7 @@ export default function AutopilotPage() {
             <label>Alert email<input value={cfg.alertEmail} onChange={e => set({ alertEmail: e.target.value })} className={field} /></label>
             <label>Research at<input type="time" value={cfg.researchTime} onChange={e => set({ researchTime: e.target.value })} className={field} /></label>
             <label>Morning summary email at<input type="time" value={cfg.digestTime} onChange={e => set({ digestTime: e.target.value })} className={field} /></label>
-            <label>Your profile shares it as<InfoTip text="Repost: your profile reposts the company page post with a short note from you, so the page post gets the reach. Own post: your profile publishes its own version with a different opening line. Either way, every post gets a meaningful first comment from its author." /><select value={cfg.profileMode ?? 'reshare'} onChange={e => set({ profileMode: e.target.value as 'reshare' | 'own' })} className={field}><option value="reshare">Repost of the page post, with a short note</option><option value="own">Its own post</option></select></label>
-            <label>Profile post follows page by (min)<input type="number" value={cfg.staggerMinutes} onChange={e => set({ staggerMinutes: Number(e.target.value) })} className={field} /></label>
+            <label>Page reposts your profile post after (min)<input type="number" value={cfg.staggerMinutes} onChange={e => set({ staggerMinutes: Number(e.target.value) })} className={field} /></label>
             <label>Skip a post if later than (min)<input type="number" value={cfg.missedGraceMinutes} onChange={e => set({ missedGraceMinutes: Number(e.target.value) })} className={field} /></label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.organization} onChange={e => set({ targets: { ...cfg.targets, organization: e.target.checked } })} />Post to the company page</label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.member} onChange={e => set({ targets: { ...cfg.targets, member: e.target.checked } })} />Post to my profile</label>

@@ -19,6 +19,16 @@ export const POST_FORMATS: Format[] = [
   { key: 'number', label: 'One number explained', guide: 'Lead with one striking number from the source. Say what was measured, what it means, what it does not mean, and the decision it should change.' },
   { key: 'myth-fact', label: 'Myth vs fact', guide: 'Three or four common myths about one topic, each followed by the fact, all traceable to the sources.' },
   { key: 'news-take', label: 'News, with a take', guide: 'One fresh release or announcement. Say what it is in one plain line, then what it changes for the reader. At most one of these a day.' },
+  // The owner's own profile (13 December 2026). Written as "I", from the fact sheet, plain text, under 180 words.
+  { key: 'exam-story', label: 'An exam I passed', guide: 'One exam on the fact sheet. Open with the exam and when I passed it. Then what it really tests (from the facts and the course outline given), the one thing that surprised me or that most people get wrong, and how I would prepare in plain steps. End with one line of advice or a specific question. Never claim a score, a study time or a story that is not on the fact sheet. 90-170 words.' },
+  { key: 'exam-path', label: 'Which exam next', guide: 'Advice on a path between exams on the fact sheet: for a student, for a developer, or for someone who holds an older exam (AI-102 holders and the new AI-103). Say which exam first, which next, and why, in three to five short lines. Use only exams on the fact sheet. 90-170 words.' },
+  { key: 'built-course', label: 'A course I built', guide: 'One course I built (on the fact sheet). Open with what building it taught me, not with "I built a course". Then one or two concrete things from inside it (a module, a lab), who it is for, and one line on what the reader can try. The link goes in the first comment. 90-170 words.' },
+  { key: 'study-habit', label: 'How I keep learning', guide: 'One plain lesson about keeping up in AI, backed by a number on the fact sheet (Microsoft Learn hours, modules, exams, years as a Microsoft Certified Trainer). Say the number with what it counts, then the habit behind it in two or three short lines the reader can copy this week. 80-160 words.' },
+  { key: 'news-i-would-do', label: 'News, and what I would do', guide: 'One fresh story for AI and Microsoft professionals. One or two lines: what happened, from the facts. Then "what I would do about it": two or three concrete steps for someone working with these tools or studying for an exam, in my own voice. Never only the news. 90-170 words.' },
+  // The company page's own posts (13 December 2026): a course, a lab, a new course, in the "we" voice.
+  { key: 'course-spotlight', label: 'One of our courses', guide: 'One course of ours, from the facts. First line: what the reader will be able to do. Then what is inside (two or three real module names, in plain words), who it is for, and the level. "Link in the first comment." 70-140 words.' },
+  { key: 'lab-walkthrough', label: 'One lab inside a course', guide: 'One lab from inside one of our courses, from the facts. First line: what the reader builds in it. Then its steps in plain words (three to five, each starting with "- "), and the course it belongs to. "Link in the first comment." 70-140 words.' },
+  { key: 'course-launch', label: 'A new course', guide: 'A course of ours that has just come out, from the facts. First line: it is out, and what it lets the reader do. Then what is inside, who it is for and the level. "Link in the first comment." 70-140 words.' },
 ]
 
 /** Long-form blog formats. */
@@ -43,6 +53,10 @@ export interface Pillar {
   maxAgeDays: number
   /** A stream of news may return to a company it covered this week: the cap on one company a week does not apply. */
   news?: boolean
+  /** Who posts from this stream. Unset: the streams of the old plan (the page's daily news), no longer planned. */
+  audience?: 'profile' | 'page'
+  /** Its ideas come from our own record or catalogue (src/data/linkedin-record.ts), not from a web search. */
+  own?: boolean
 }
 export const PILLARS: Pillar[] = [
   // The owner's words (13 November 2026): "The hot news, the cake of the market needs to be found."
@@ -50,7 +64,7 @@ export const PILLARS: Pillar[] = [
     brief: 'The one or two AI stories most people are talking about in the last 48 hours, on any subject: a major model or product launch (OpenAI, Anthropic, Google, Microsoft, Meta, Mistral, xAI, NVIDIA, Apple, Amazon), a big deal or funding round, a new law or rule, an outage or a security incident, a widely shared study or number. Look at the front pages: Reuters, Bloomberg, The Verge, TechCrunch, the Economic Times, Mint, the vendors\' own newsrooms, the Hacker News front page, and what is trending on LinkedIn and X. The test: would a manager hear about this at lunch today? Take the biggest stories, not the most technical ones, and never an old story dressed as new.' },
   // The owner's words (12 December 2026): "post on the viral news ... with respect to AI and agents and machine
   // learning and different industries and ethics and AI governance ... it should be viral, relevant to the new content".
-  // Five news streams and the open stream `ai-news` below take turns on each day's second post (see `NEWS_DAYS`). All are news: a story older than five days is dropped, and the cap of one company a week does not apply.
+  // Five news streams and the open stream `ai-news` below were the page's daily news until 13 December 2026 (that plan is retired; see `pillarsFor`). All are news: a story older than five days is dropped, and the cap of one company a week does not apply.
   { key: 'agents', label: 'AI agents in the news', formats: ['news-explained', 'news-take', 'contrarian'], maxAgeDays: 5, news: true,
     brief: 'This week\'s news about AI agents (programs that carry out a task step by step by themselves): a launch, a big company putting agents to work, an agent that went wrong, a study of what agents really do, a fight over who controls them. Any vendor: OpenAI, Anthropic, Google, Microsoft, Salesforce, ServiceNow, Amazon, start-ups. Look at Reuters, The Verge, TechCrunch, The Information, the Economic Times, Mint, the vendors\' newsrooms and what is trending on LinkedIn and X. The test: would a manager forward this to their team today?' },
   { key: 'ml-research', label: 'Machine learning breakthroughs', formats: ['news-explained', 'number', 'myth-fact'], maxAgeDays: 5, news: true,
@@ -62,7 +76,7 @@ export const PILLARS: Pillar[] = [
   { key: 'governance', label: 'AI rules and governance', formats: ['news-explained', 'news-take', 'number'], maxAgeDays: 5, news: true,
     brief: 'This week\'s news about the rules for AI: the EU AI Act and its deadlines, India\'s rules and advisories (MeitY), the US states and federal agencies, the UK, the Gulf (UAE, Saudi Arabia), standards such as ISO 42001, a regulator\'s fine or warning, a company\'s new AI policy. Say plainly who must do what and by when, and what a business should do this quarter. Look at Reuters, the regulators\' own pages, the Economic Times, Mint, IAPP and law firms\' alerts.' },
   // The owner's words (13 December 2026): "not only this agents, ML, industries, ethics, governance but any newe
-  // topics or news on AI that deserves attention". An open stream with no fixed subject (see `NEWS_DAYS`).
+  // topics or news on AI that deserves attention". An open stream with no fixed subject.
   { key: 'ai-news', label: 'New in AI, any subject', formats: ['news-explained', 'news-take', 'number', 'builder-buzz', 'contrarian'], maxAgeDays: 5, news: true,
     brief: 'This week\'s AI news that deserves attention and is NOT mainly about AI agents, machine learning research, one industry, ethics or rules (those have their own posts). Look wide for what is new: a new kind of product or device, chips, data centres and the power they use, open models and open source, robots, AI in science and medicine, AI for consumers, AI and jobs or skills, AI in schools, a security incident, a new word everyone is suddenly using, a surprising deal, a sharp change in prices, a country\'s big AI plan. Any company, any region. Look at Reuters, Bloomberg, the FT, The Verge, TechCrunch, Wired, MIT Technology Review, the Economic Times, Mint, the Hacker News front page and what is trending on LinkedIn and X. The test: is it new, is it true, and would a manager be glad to hear about it today? Never an old story dressed as new.' },
   { key: 'microsoft', label: 'Microsoft and Azure', formats: ['walkthrough', 'workflow', 'news-take', 'myth-fact', 'number', 'use-case'], maxAgeDays: 10,
@@ -74,45 +88,68 @@ export const PILLARS: Pillar[] = [
   { key: 'debate', label: 'Debate', formats: ['contrarian', 'myth-fact', 'news-take', 'number'], maxAgeDays: 10,
     brief: 'What people who use AI at work are arguing about: does it really save time, cost against value, build or buy, which assistant to choose, can an AI agent be trusted with real tasks, AI and jobs, AI security incidents, new rules (the EU AI Act, India). Each idea must have two credible sides that a manager could vote on in a poll, with the question put in plain words. Any vendor or none, but not Microsoft.' },
 ]
+// The plan of 13 December 2026. The profile: mostly career and certification posts from the owner's own record, and
+// news at most one post in three, always with "what I would do about it". The page: a course, a lab, a new course.
+PILLARS.push(
+  { key: 'career', label: 'Career and certification', formats: ['exam-story', 'exam-path'], maxAgeDays: 365, audience: 'profile', own: true,
+    brief: 'An exam on the owner\'s record: what it tests, how to prepare, which exam comes next.' },
+  { key: 'learning', label: 'Courses built and learning', formats: ['built-course', 'study-habit'], maxAgeDays: 365, audience: 'profile', own: true,
+    brief: 'A course the owner built, or how the owner keeps learning (the Microsoft Learn numbers, the trainer years).' },
+  { key: 'profile-news', label: 'News, and what I would do', formats: ['news-i-would-do'], maxAgeDays: 5, news: true, audience: 'profile',
+    brief: 'This week\'s news that matters to people who work with Microsoft AI or are studying for a Microsoft or GitHub AI exam: a change to an exam or a certification (retired, renamed, a new exam, new skills measured), a Microsoft Learn or Microsoft AI product change that people who build with it must know (Azure AI Foundry, Copilot Studio, GitHub Copilot, Fabric, Microsoft 365 Copilot), or a big AI launch that changes what these people should learn next. Look at Microsoft Learn (the exam pages and the "what\'s new" pages), the Microsoft Learn blog, Microsoft Tech Community, the Azure and Microsoft 365 blogs, the GitHub changelog, and what AI and Microsoft professionals share on LinkedIn. The test: would a person preparing for AI-102 or working with Azure AI Foundry need to know this today?' },
+  { key: 'course', label: 'One of our courses', formats: ['course-spotlight'], maxAgeDays: 365, audience: 'page', own: true,
+    brief: 'A course of ours: what it covers, who it is for.' },
+  { key: 'lab', label: 'A lab inside a course', formats: ['lab-walkthrough'], maxAgeDays: 365, audience: 'page', own: true,
+    brief: 'One hands-on lab inside one of our Learning Studio courses.' },
+  { key: 'new-course', label: 'A new course', formats: ['course-launch'], maxAgeDays: 30, audience: 'page', own: true,
+    brief: 'A course of ours that has just come out.' },
+)
+
 export const pillarOf = (key?: string) => PILLARS.find(p => p.key === key)
 
 /**
- * The news streams of each day's later posts, Sunday to Saturday: the first takes the second post, the next the
- * third. The default day has two posts, so the second post's stream is what really runs: each of the five subjects
- * has a day, and the open stream `ai-news` has two (Wednesday and Saturday); on the other days it takes a third post.
+ * The stream of the owner's next profile post, from the streams of the last ones (oldest first). Mostly career and
+ * certification, and news at most one post in three (owner, 13 December 2026): news only when none of the last three
+ * was news, so the rhythm is career, career, learning, news, and round again.
  */
-export const NEWS_DAYS: string[][] = [
-  ['ethics', 'ai-news'],      // Sunday
-  ['agents', 'ai-news'],      // Monday
-  ['ml-research', 'ai-news'], // Tuesday
-  ['ai-news', 'agents'],      // Wednesday
-  ['governance', 'ai-news'],  // Thursday
-  ['industries', 'ai-news'],  // Friday
-  ['ai-news', 'industries'],  // Saturday
-]
+export function profilePillar(recent: string[]): string {
+  const last3 = recent.slice(-3)
+  if (last3.length >= 3 && !last3.includes('profile-news')) return 'profile-news'
+  const own = recent.filter(p => p !== 'profile-news')
+  const [a, b] = [own[own.length - 1], own[own.length - 2]]
+  return a === 'career' && b === 'career' ? 'learning' : 'career'
+}
 
-/** The five fixed news subjects (owner, 12 December 2026). */
-export const NEWS_SUBJECTS = ['agents', 'ml-research', 'industries', 'ethics', 'governance']
-
+/** The stream of the page's next own post: a new course when there is one to announce, otherwise a course and a lab in turn. */
+export function pagePillar(recent: string[], newCourse = false): string {
+  if (newCourse) return 'new-course'
+  return recent[recent.length - 1] === 'course' ? 'lab' : 'course'
+}
 
 /**
- * The stream of each slot of a day. The first post is always the top story, on any subject; the later posts follow
- * `NEWS_DAYS`: one of the five news subjects (agents, machine learning, industries, ethics, rules) or the open stream,
- * any new AI story that deserves attention; a further post takes the subjects not yet used that day. A poll is
- * always the debate. `today` is the date in the autopilot's own time zone (YYYY-MM-DD).
+ * The stream of each slot of a day. A profile slot follows `profilePillar()` and a page slot `pagePillar()`, each
+ * continuing from the streams of its own recent posts (`recent`, oldest first) and from the slots before it that day.
+ * A poll is the debate.
  *
- * Before 12 December 2026 the later posts took turns between Microsoft, a real use case and something to try.
- * The owner asked for news on those five subjects every day instead, and on 13 December 2026 for any other AI news
- * that deserves attention too; the other pillars stay for the research of a day that cannot be filled from the news.
+ * Before 13 December 2026 every day opened with the top story and the later posts took one of the news subjects
+ * above, all of them on the company page. The owner stopped the page's daily news: the news streams are kept
+ * only for the research of the profile's news post (`profile-news`) and for the daily blog.
  */
-export function pillarsFor(today: string, slots: { kind: string }[]): string[] {
-  const day = new Date(`${today}T12:00:00Z`).getUTCDay() // 0 Sunday ... 6 Saturday
-  const order = [...NEWS_DAYS[day], ...[...NEWS_SUBJECTS, 'ai-news'].filter(p => !NEWS_DAYS[day].includes(p))]
-  let posts = 0
+export function pillarsFor(today: string, slots: { kind: string; audience?: string }[], recent: { profile?: string[]; page?: string[]; newCourse?: boolean } = {}): string[] {
+  void today
+  const profile = [...(recent.profile || [])], page = [...(recent.page || [])]
+  let announced = false
   return slots.map(s => {
     if (s.kind === 'poll') return 'debate'
-    posts++
-    return posts === 1 ? 'top-story' : order[(posts - 2) % order.length]
+    if (s.audience === 'page') {
+      const p = pagePillar(page, !!recent.newCourse && !announced)
+      if (p === 'new-course') announced = true
+      page.push(p)
+      return p
+    }
+    const p = profilePillar(profile)
+    profile.push(p)
+    return p
   })
 }
 
@@ -277,9 +314,10 @@ export function planSlots(ideas: TopicIdea[], slots: { kind: string }[], o: { la
       const ok = (i: TopicIdea, level: number) => {
         if (used.has(i)) return false
         const v = ideaVendor(i)
-        if (v && vendorsToday.has(v)) return false
+        if (v && !i.own && vendorsToday.has(v)) return false
         // The weekly cap on one company does not hold back the news: if a company is today's story, it is today's story.
-        if (strict && v && !core.includes(v) && !pillarOf(i.pillar)?.news && (o.vendorWeek[v] || 0) >= o.vendorCap) return false
+        // Nor does it hold back our own courses and record: they are about us, not about a company in the news.
+        if (strict && v && !i.own && !core.includes(v) && !pillarOf(i.pillar)?.news && (o.vendorWeek[v] || 0) >= o.vendorCap) return false
         if (slot.kind === 'poll') return true
         const f = i.format || ''
         if (level >= 1 && f && f === prev) return false

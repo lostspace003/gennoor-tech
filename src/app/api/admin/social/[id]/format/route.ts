@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const d = await getDraft(id)
   if (!d) return NextResponse.json({ error: 'Not found.' }, { status: 404 })
   if (!d.text.trim()) return NextResponse.json({ error: 'Write the post first.' }, { status: 400 })
-  const text = await polishPost(d.text, id)
+  const text = await polishPost(d.text, id, d.voice)
   const draft = await mutateDraft(id, x => { x.text = text.slice(0, 3000) })
   return NextResponse.json({ draft })
 }

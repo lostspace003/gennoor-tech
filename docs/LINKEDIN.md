@@ -218,3 +218,50 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. The profile first, the page second (13 December 2026)
+
+The owner's words: the Claude Duet posts on the owner's own profile did about thirty times better than the page's
+daily news. So the autopilot now works like those posts.
+
+**The owner's profile** (`audience: 'profile'` slots):
+
+- **Its own rules** (`PROFILE_READER`, `PROFILE_VOICE`, `PROFILE_CRAFT`, `PROFILE_TRUTH`, `PROFILE_CHECK` in
+  `src/lib/writing-rules.ts`). It speaks as "I". The reader is a working AI or Microsoft professional, or a student.
+  Exam codes and product names are not explained. The rules in section 3 (the manager who is not technical) are
+  for the company's posts, not for the profile.
+- **Only the owner's real record.** The writer is given a short fact sheet (`factSheet()` in
+  `src/data/linkedin-record.ts`), built from `credentials.ts` (the Microsoft Learn transcript), the other
+  certificates and the Learning Studio courses. About the owner it may say only what is there. Trainings
+  delivered are a short hand-written list there (`TRAININGS`), empty until the owner fills it.
+- **No restyling.** Plain text: no bold letters, no ◆, no 💡 (`plainForLinkedIn()` in `src/lib/linkedin-format.ts`;
+  a draft with `voice` set is never put through `polishPost`). Under 180 words, 2 or 3 hashtags.
+  `profileProblems()` checks this in code and sends the post back for a rewrite.
+- **Its own post**, not a repost of the page.
+- **Mostly career and certification.** `profilePillar()` in `src/lib/autopilot/variety.ts` gives the rhythm:
+  an exam, an exam, a course built or a learning habit, then news. News is at most one post in three, and always
+  says "what I would do about it" (format `news-i-would-do`). Only the news is searched on the web. The exam and
+  course ideas come from the record (`src/lib/autopilot/own-ideas.ts`), and an exam rests 45 days after a post.
+- **3 or 4 posts a week** (Monday, Wednesday, Friday at 08:30 and Saturday at 10:00), and **each waits for the
+  owner's approval**, whatever the mode (`needsApproval()` in `src/lib/autopilot/engine.ts`). The approval email
+  comes when the draft is ready. A post approved late goes out at once; one that is never approved never goes out.
+- Written and reviewed **by the website itself** (`writeProfile()` in `src/lib/autopilot/live.ts`), not by the agent
+  service: the service's own instructions forbid "I" in every post, and changing them needs a redeploy.
+
+**The company page:**
+
+- **No more daily news on the page.** The news streams of section 3 are no longer planned (the profile's
+  news post uses one search, `profile-news`).
+- **It reposts the owner's profile post** with one line of its own (`pageRepostLine()` in
+  `src/lib/linkedin-engage.ts`), 90 minutes after that post went out. If the profile post did not go out, the
+  page reposts nothing.
+- **2 posts a week of its own** (Tuesday and Thursday at 13:00), in the "we" voice (`PAGE_CRAFT`): a course, a lab
+  inside a course, or a new course (`pagePillar()`). The course link goes in the first comment. A course counts as
+  new for 30 days once it is added to `NEW_COURSES` in `src/data/linkedin-record.ts`.
+
+**The saved settings moved once.** Saved settings win over the defaults, so `toPlan2()` (engine.ts) put the new
+times in place the first time the state was loaded (`planVersion`). Slots of the old plan that had not gone out
+were skipped. The times, who posts each one and its days can still be changed on the Autopilot page.
+
+**Still to decide (owner):** whether the profile may call something "free". The voucher post did; the house rule
+(section 2, `TRUTH`) forbids it, and the profile follows the house rule until the owner says otherwise.

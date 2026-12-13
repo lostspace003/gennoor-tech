@@ -10,8 +10,13 @@
  */
 import { cut, hasBrokenLetter, safeJson, wellFormed } from '@/lib/safe-text'
 import { toBold as boldText } from '@/lib/linkedin-format'
-import { HOOK_RULES, PILLARS, POST_FORMATS, buildBrief, echoedHook, firstLine, formatOf, freshEnough, pillarOf, pillarsFor } from '@/lib/autopilot/variety'
-import { READER_CHECK, aboutTheWords, articleRules, lastLookInput, lastLookRules, postRules, readLastLook, selfTalk } from '@/lib/writing-rules'
+import { HOOK_RULES, PILLARS, POST_FORMATS, buildBrief, echoedHook, firstLine, formatOf, freshEnough, pagePillar, pillarOf, pillarsFor, profilePillar } from '@/lib/autopilot/variety'
+import { ownIdeas, restingKeys } from '@/lib/autopilot/own-ideas'
+import { applyAction, planDay, slotsFor, tick, toPlan2, type Deps } from '@/lib/autopilot/engine'
+import { DEFAULT_CONFIG, PLAN_VERSION, emptyState, type State, type TopicIdea } from '@/lib/autopilot/types'
+import { RECORD_CODES, factSheet } from '@/data/linkedin-record'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { PROFILE_CHECK, READER_CHECK, aboutTheWords, articleRules, lastLookInput, lastLookRules, pageRules, postRules, profileProblems, profileRules, readLastLook, selfTalk } from '@/lib/writing-rules'
 
 let failed = 0
 const ok = (name: string, pass: boolean, detail = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); if (!pass) failed++ }
@@ -56,24 +61,33 @@ ok('safeJson() output reads back', (() => { try { return typeof JSON.parse(body)
 ok('safeJson() leaves whole letters alone', JSON.parse(safeJson({ t: `${bold} 💡` })).t === `${bold} 💡`)
 ok('wellFormed() is the identity on ordinary text', wellFormed('Ordinary text, ₹499, café') === 'Ordinary text, ₹499, café')
 
-// ---- 6. The day's streams: the top story first, the debate for the poll, then the day's news subjects
-const DAY = [{ kind: 'post' }, { kind: 'poll' }, { kind: 'post' }, { kind: 'post' }]
-const week = ['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21'].map((d) => pillarsFor(d, DAY)) // Sunday to Saturday
-ok('every day opens with the top story and polls on the debate', week.every((p) => p[0] === 'top-story' && p[1] === 'debate'))
-ok('every stream named for a slot exists and has formats that exist', week.flat().every((k) => { const p = pillarOf(k); return !!p && p.formats.every((f) => !!formatOf(POST_FORMATS, f)) }))
-ok('the afternoon and evening posts are not the same two streams every day', new Set(week.map((p) => `${p[2]}+${p[3]}`)).size >= 3, [...new Set(week.map((p) => `${p[2]}+${p[3]}`))].join(', '))
-ok('each of the five news subjects comes up every week (owner, 12 December 2026)', ['agents', 'ml-research', 'industries', 'ethics', 'governance'].every((k) => week.some((p) => p.includes(k))))
-ok('each of the five news subjects leads the second post on at least one day a week', ['agents', 'ml-research', 'industries', 'ethics', 'governance'].every((k) => week.some((p) => p[2] === k)), week.map((p) => p[2]).join(', '))
-const twoPosts = ['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21'].map((d) => pillarsFor(d, [{ kind: 'post' }, { kind: 'post' }]))
-ok('with two posts a day, the second post is a news subject or the open stream', twoPosts.every((p) => p[0] === 'top-story' && ['agents', 'ml-research', 'industries', 'ethics', 'governance', 'ai-news'].includes(p[1])))
-ok('with two posts a day, each of the five subjects still has its day', ['agents', 'ml-research', 'industries', 'ethics', 'governance'].every((k) => twoPosts.some((p) => p[1] === k)), twoPosts.map((p) => p[1]).join(', '))
-ok('with two posts a day, any other AI news that deserves attention has two days a week (owner, 13 December 2026)', twoPosts.filter((p) => p[1] === 'ai-news').length >= 2)
-ok('with three posts a day, every day has the open stream', week.every((p) => p.includes('ai-news')), week.map((p) => p[3]).join(', '))
-ok('a day with five slots takes a subject not yet used that day', (() => { const p = pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]); return p[2] === 'agents' && p[3] === 'ai-news' && p[4] === 'ml-research' })())
-ok('a day with five slots still gets a stream for each', pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]).every(Boolean))
-ok('the news streams are the top story, the five subjects and the open stream', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news', PILLARS.filter((p) => p.news).map((p) => p.key).join())
-ok('a news subject drops a story older than five days', freshEnough({ date: '2026-11-09' }, pillarOf('governance'), '2026-11-13') && !freshEnough({ date: '2026-11-07' }, pillarOf('governance'), '2026-11-13'))
-ok('the open stream drops old news too, and a story with no date', !freshEnough({ date: '2026-11-07' }, pillarOf('ai-news'), '2026-11-13') && !freshEnough({}, pillarOf('ai-news'), '2026-11-13'))
+// ---- 6. The plan of 13 December 2026: the profile first and mostly career, the page's own course posts
+// The owner: "Mostly career and certification posts. News at most one post in three", "3 or 4 posts a week",
+// "Stop the daily news on the page", "2 or 3 posts a week of its own".
+const profileRun: string[] = []
+for (let i = 0; i < 24; i++) profileRun.push(profilePillar(profileRun))
+ok('profile news is at most one post in three, in every run of three', profileRun.every((_, i) => profileRun.slice(i, i + 3).filter((p) => p === 'profile-news').length <= 1), profileRun.slice(0, 8).join(', '))
+ok('profile posts are mostly career and certification: half are exams, three in four are career or courses built', profileRun.filter((p) => p === 'career').length >= profileRun.length / 2 && profileRun.filter((p) => p !== 'profile-news').length >= profileRun.length * 0.75, `${profileRun.filter((p) => p === 'career').length} of ${profileRun.length}`)
+ok('the profile also writes about the courses built, and has news', profileRun.includes('learning') && profileRun.includes('profile-news'))
+ok('the page takes a course and a lab in turn, and a new course first when there is one', pagePillar([]) === 'course' && pagePillar(['course']) === 'lab' && pagePillar(['lab']) === 'course' && pagePillar(['lab'], true) === 'new-course')
+const weekDates = ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19'] // Sunday to Saturday
+const weekPlan = weekDates.map((d) => slotsFor(d, DEFAULT_CONFIG))
+const perWeek = (a: string) => weekPlan.flat().filter((x) => x.audience === a).length
+ok('3 or 4 profile posts a week by default', perWeek('profile') >= 3 && perWeek('profile') <= 4, `${perWeek('profile')}`)
+ok('2 or 3 company page posts of its own a week', perWeek('page') >= 2 && perWeek('page') <= 3, `${perWeek('page')}`)
+ok('no day has the page posting news: every slot is a profile post or a page course post', weekPlan.flat().every((x) => x.audience === 'profile' || x.audience === 'page'))
+ok('the new streams exist, with formats that exist, and say who posts them', ['career', 'learning', 'profile-news', 'course', 'lab', 'new-course'].every((k) => { const p = pillarOf(k); return !!p && !!p.audience && p.formats.every((f) => !!formatOf(POST_FORMATS, f)) }))
+ok('only the profile news is researched on the web; career, learning, courses and labs come from our own record', ['career', 'learning', 'course', 'lab', 'new-course'].every((k) => pillarOf(k)?.own) && !pillarOf('profile-news')?.own)
+ok('a news story for the profile older than five days is dropped', freshEnough({ date: '2026-12-09' }, pillarOf('profile-news'), '2026-12-13') && !freshEnough({ date: '2026-12-07' }, pillarOf('profile-news'), '2026-12-13'))
+ok('the news streams of the old plan are still there for the research', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news,profile-news', PILLARS.filter((p) => p.news).map((p) => p.key).join())
+const nowDec = new Date('2026-12-13T00:00:00Z')
+const career = ownIdeas('career', new Set(), nowDec)
+ok('career ideas are exams on the record, each with a key and facts', career.length > 0 && career.every((i) => i.own && i.key && i.facts?.length && i.facts.every((f) => !/undefined/.test(f))), career.map((i) => i.key).join(', '))
+ok('an exam posted about this month rests', !ownIdeas('career', restingKeys([{ at: '2026-12-01T00:00:00Z', pillar: 'career', key: career[0].key }], nowDec), nowDec).some((i) => i.key === career[0].key))
+ok('every exam named in a career idea is on the record', career.every((i) => (i.facts || []).every((f) => [...f.matchAll(/\b([A-Z]{2,3}-\d{3,4})\b/g)].every((m) => RECORD_CODES.has(m[1])))))
+const courseIdeas = ownIdeas('course', new Set(), nowDec, 20), labIdeas = ownIdeas('lab', new Set(), nowDec, 20)
+ok('page ideas carry the course link for the first comment', [...courseIdeas, ...labIdeas].every((i) => i.sources[0]?.url.startsWith('https://gennoor.com/')), `${courseIdeas.length} courses, ${labIdeas.length} labs`)
+ok('a lab idea names its real steps', labIdeas.length > 0 && labIdeas.every((i) => /Its steps: .+;/.test(i.facts?.[1] || '')))
 
 // ---- 7. Old news is dropped
 const top = pillarOf('top-story'), useCase = pillarOf('use-case')
@@ -130,5 +144,77 @@ const look = lastLookRules('LinkedIn post')
 ok('the last look is told not to judge style, and what does matter', /Do NOT judge style/.test(look) && /called free/.test(look) && /first person singular/.test(look) && /made up/.test(look) && look.length < 6_000, `${look.length}`)
 ok('it is given the reviewer\'s notes and the text', /REVIEWER'S NOTES/.test(lastLookInput('The words.', ['a note'])) && /- a note/.test(lastLookInput('The words.', ['a note'])) && /THE TEXT:\nThe words\./.test(lastLookInput('The words.', ['a note'])))
 
-console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
-process.exit(failed ? 1 : 0)
+// ---- 10. The profile speaks as the owner, from the fact sheet, in plain text (owner, 13 December 2026)
+const facts = factSheet(), forProfile = profileRules(facts)
+ok('the profile writer is given the fact sheet, with the real exams and courses', forProfile.includes("THE OWNER'S REAL RECORD") && /AI-500/.test(forProfile) && /AI-103: Build and Ship AI Agents/.test(forProfile) && /Microsoft Certified Trainer/.test(forProfile))
+ok('the fact sheet is short', facts.length < 4_000 && forProfile.length < 20_000, `${facts.length}, ${forProfile.length}`)
+ok('the profile speaks as "I", to working professionals and students, and does not explain exam names', /Speak as "I"/.test(forProfile) && /working AI or Microsoft professional/.test(forProfile) && /Do not explain those/.test(forProfile) && !/Never the first person singular/.test(forProfile))
+ok('the profile may say about the owner only what is on the fact sheet', /use ONLY the fact sheet/.test(forProfile) && /Trainings delivered/.test(facts))
+ok('the profile rules ask for plain text, under 180 words, 2 or 3 hashtags', /Plain text only/.test(forProfile) && /Under 180 words/.test(forProfile) && /2 or 3 hashtags/.test(forProfile))
+ok('news on the profile always says what I would do about it', /what I would do about it/.test(forProfile) && /what I would do/.test(formatOf(POST_FORMATS, 'news-i-would-do')?.guide || ''))
+ok('"free" is still forbidden on the profile until the owner decides', /Nothing of ours is called "free"/.test(forProfile))
+ok('the profile reviewer does not flag "I" or exam names, and checks the fact sheet', /never flag it/.test(PROFILE_CHECK) && /not on the fact sheet/.test(PROFILE_CHECK) && PROFILE_CHECK.length < 6_000)
+const lookProfile = lastLookRules('LinkedIn post', 'profile')
+ok('the last look on the profile does not hold a post for "I"', !/2\. The author speaks in the first person singular/.test(lookProfile) && /Speaking as "I" is right here/.test(lookProfile) && /first person singular/.test(lastLookRules('LinkedIn post')))
+ok('the page speaks as "we"', /"we"/.test(pageRules()) && /The company speaks as "we"/.test(pageRules()))
+const styled = `${boldText('I passed AI-500 last week.')}\n\n◆ What it tests\n💡 Read the case study twice.\n▪ one\n▪ two\n\n#AI500 #AzureAI #MicrosoftCertified #Extra`
+const plain = plainForLinkedIn(styled)
+ok('a profile post goes out with no bold letters, no ◆, no 💡, and at most 3 hashtags', plain.startsWith('I passed AI-500 last week.') && !/[◆▪💡]/u.test(plain) && plain.endsWith('#AI500 #AzureAI #MicrosoftCertified') && plain.includes('- one') && plain.includes('\nRead the case study twice.'), JSON.stringify(plain))
+ok('plainForLinkedIn() run twice gives the same text', plainForLinkedIn(plain) === plain)
+ok('code sees a long post, the wrong number of hashtags and styled letters', profileProblems(`${'word '.repeat(185)}#AI102 #AzureAI`).length === 1 && profileProblems('Short post.\n\n#One').length === 1 && profileProblems(`${boldText('Hi')} there #AI102 #AzureAI`).length === 1 && profileProblems('Plain and short.\n\n#AI102 #AzureAI').length === 0)
+
+// ---- 11. The saved settings move to the new plan once, and the page's daily news stops
+const old: State = { ...emptyState(), config: { ...DEFAULT_CONFIG, weekdaySlots: [{ time: '08:30', kind: 'post' }, { time: '17:30', kind: 'post' }], weekendSlots: [{ time: '09:30', kind: 'post' }], profileMode: 'reshare', planVersion: undefined, dailyMax: 4 } }
+old.days['2026-12-13'] = { date: '2026-12-13', researchAttempts: 1, slots: [
+  { id: '2026-12-13-1', date: '2026-12-13', at: '2026-12-13T03:00:00Z', kind: 'post', weekend: true, status: 'ready', genAttempts: 0, regens: 0, updatedAt: '', targets: { organization: { status: 'pending', at: '', attempts: 0 }, member: { status: 'pending', at: '', attempts: 0 } } },
+] }
+old.days['2026-12-12'] = { date: '2026-12-12', researchAttempts: 1, slots: [
+  { id: '2026-12-12-1', date: '2026-12-12', at: '2026-12-12T03:00:00Z', kind: 'post', weekend: true, status: 'done', genAttempts: 0, regens: 0, updatedAt: '', targets: { organization: { status: 'done', at: '', attempts: 0 } } },
+] }
+toPlan2(old, new Date('2026-12-13T01:00:00Z'))
+ok('the old times are replaced by the profile and page slots', old.config.planVersion === PLAN_VERSION && old.config.profileMode === 'own' && [...old.config.weekdaySlots, ...old.config.weekendSlots].every((x) => x.audience && x.days?.length))
+ok('today, planned on the old plan and not posted, is planned again', !old.days['2026-12-13'])
+ok('yesterday, already posted, is kept as it was', old.days['2026-12-12']?.slots[0].status === 'done')
+
+// ---- 12. A week run through the engine: approval, the profile first, the page's one-line repost
+const posted: { target: string; reshareOf?: string; at: string }[] = []
+const researched: string[][] = []
+let clock = new Date('2026-12-14T00:00:00Z') // Monday, 05:30 in India
+let state: State = { ...emptyState(), config: { ...DEFAULT_CONFIG } }
+const deps: Deps = {
+  now: () => clock, load: async () => JSON.parse(JSON.stringify(state)), save: async (x) => { state = JSON.parse(JSON.stringify(x)) }, sleep: async () => {},
+  research: async (ctx) => { researched.push(ctx.pillars || []); return (ctx.pillars || []).flatMap((p) => [1, 2, 3].map((n): TopicIdea => ({ title: `A news story ${n} for ${p} on ${ctx.date}`, angle: 'x', pillar: p, format: 'news-i-would-do', date: ctx.date, heat: 5, sources: [{ title: 's', url: 'https://example.com/a' }] }))) },
+  generate: async ({ slot }) => ({ draftId: `d-${slot.id}`, text: slot.audience === 'profile' ? 'I passed AI-500 in October. Here is what it tests.\n\nShort and plain.\n\n#AI500 #AzureAI' : 'We teach this course.\n\n#AzureAI #AIAgents', verdict: 'pass', notes: [] }),
+  draft: async (id) => ({ text: 'x', publishedAs: posted.filter((p) => p.at === id).map((p) => p.target as 'member' | 'organization') }),
+  approve: async () => {}, publish: async (id, target, o) => { posted.push({ target, reshareOf: o.reshareOf, at: id }); return { urn: `urn:li:share:${target}-${id}` } },
+  tokens: async () => ({ member: { ok: true, days: 50 }, organization: { ok: true, days: 50 } }), alert: async () => {},
+}
+const run = async (iso: string) => { clock = new Date(iso); return tick(deps) }
+;(async () => {
+  await run('2026-12-14T00:00:00Z') // Monday 05:30 IST: plan and draft the 08:30 profile post
+  const mon = state.days['2026-12-14']
+  ok('Monday has one profile post, drafted and waiting', mon?.slots.length === 1 && mon.slots[0].audience === 'profile' && mon.slots[0].status === 'ready', JSON.stringify(mon?.slots.map((x) => [x.audience, x.status, x.pillar])))
+  ok('Monday is planned once, not again at the next tick', (await run('2026-12-14T00:15:00Z'), state.history.filter((h) => h.slotId === '2026-12-14-1').length === 1))
+  ok('our own streams need no web search', researched.every((r) => r.every((p) => p === 'profile-news')))
+  await run('2026-12-14T03:05:00Z') // 08:35 IST, past its time
+  ok('a profile post never goes out without the owner\'s approval, even in auto mode', posted.length === 0 && state.config.mode === 'auto')
+  applyAction(state, '2026-12-14-1', 'approve', clock)
+  await run('2026-12-14T03:10:00Z')
+  ok('once approved, the profile posts its own post, not a repost', posted.length === 1 && posted[0].target === 'member' && !posted[0].reshareOf, JSON.stringify(posted))
+  await run('2026-12-14T03:30:00Z')
+  ok('the page waits before reposting', posted.length === 1)
+  await run('2026-12-14T04:45:00Z')
+  ok('then the page reposts the profile post', posted.length === 2 && posted[1].target === 'organization' && posted[1].reshareOf === 'urn:li:share:member-d-2026-12-14-1', JSON.stringify(posted[1]))
+  await run('2026-12-15T00:00:00Z') // Tuesday: the page's own post
+  const tue = state.days['2026-12-15']
+  ok('Tuesday has the page\'s own post about a course, posted by the page only', tue?.slots.length === 1 && tue.slots[0].audience === 'page' && ['course', 'lab', 'new-course'].includes(tue.slots[0].pillar || '') && !tue.slots[0].targets.member, JSON.stringify(tue?.slots.map((x) => [x.pillar, Object.keys(x.targets)])))
+  await run('2026-12-15T07:35:00Z') // 13:05 IST
+  ok('a page post goes out by itself in auto mode, as a post of its own', posted.length === 3 && posted[2].target === 'organization' && !posted[2].reshareOf)
+  for (const d of ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26']) await run(`${d}T00:00:00Z`)
+  const profileSlots = Object.values(state.days).flatMap((d) => d.slots).filter((x) => x.audience === 'profile')
+  const streams = profileSlots.sort((a, b) => a.at.localeCompare(b.at)).map((x) => x.pillar)
+  ok('over two weeks the profile is mostly career, news at most one in three', streams.every((_, i) => streams.slice(i, i + 3).filter((p) => p === 'profile-news').length <= 1) && streams.filter((p) => p === 'career').length >= streams.length / 2, streams.join(', '))
+  ok('nothing was planned on Sunday', !state.days['2026-12-20']?.slots.length)
+  console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
+  process.exit(failed ? 1 : 0)
+})()
