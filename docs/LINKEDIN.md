@@ -82,11 +82,15 @@ The shape of the short post that carries a blog link is still `HOOK_BULLETS_RULE
 
 - **The day's streams** come from `pillarsFor()` in `src/lib/autopilot/variety.ts` and change with the day
   of the week. The first post of every day is **the top story**: the AI news people are talking about
-  today (a launch, a deal, a new rule, a study), explained plainly. The poll is the day's debate. The
-  other posts follow the day's two news subjects (`NEWS_DAYS`): AI agents, machine learning research, AI in
-  industries, AI ethics, AI governance. Each of the five comes up every week, and a story older than five days
-  is not used. The owner's words (12 December 2026): "viral news ... AI and agents and machine learning and
-  different industries and ethics and AI governance". (The saved
+  today, on any subject (a launch, a deal, a new rule, a study), explained plainly. The poll is the day's debate. The
+  second post follows `NEWS_DAYS`: on five days one of the news subjects (AI agents, machine learning research,
+  AI in industries, AI ethics, AI governance), each with its own day; on Wednesday and Saturday the open stream
+  `ai-news`: any new AI story that deserves attention and is not mainly about those five (chips and power, open
+  models, robots, AI in science, consumer AI, jobs and skills, a security incident, a new word everyone uses). A day
+  with a third post gives it the open stream, or a subject on the open stream's days. A story older than five days is
+  not used. The owner's words (12 December 2026): "viral news ... AI and agents and machine learning and different
+  industries and ethics and AI governance", and (13 December 2026): "not only this ... but any newe topics or news on
+  AI that deserves attention". (The saved
   setting `slotPillars` is no longer read: saved settings win over new defaults, so a release could not
   change it.) The owner's words: "The hot news, the cake of the market needs to be found."
 - **Old news is dropped in code** (`freshEnough()`): the research must give the day a story happened; a
