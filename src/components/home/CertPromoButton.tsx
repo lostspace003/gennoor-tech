@@ -70,7 +70,7 @@ export default function CertPromoButton() {
         <span className="max-w-0 group-hover:max-w-[230px] overflow-hidden transition-all duration-300 whitespace-nowrap">
           <span className="pl-3 text-[13.5px] font-semibold text-gray-900">
             Claude Certification Prep
-            <span className="block text-[11px] font-normal text-gray-400">4 exams · free courses ›</span>
+            <span className="block text-[11px] font-normal text-gray-400">4 exams · prep courses ›</span>
           </span>
         </span>
       </Link>

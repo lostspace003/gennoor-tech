@@ -54,16 +54,22 @@ export default async function LabsPage() {
           New here? Try up to two courses in full, with nothing to pay. We email a code for each course, usually within one working day.
         </p>
       </section>
-      <section className="max-w-4xl mx-auto px-6 pb-10">
-        <p className="text-center text-[13px] font-semibold uppercase tracking-[0.14em] text-gray-500 mb-4">How the Learning Studio works</p>
-        <WalkthroughVideo />
-      </section>
-      <section className="max-w-4xl mx-auto px-6 pb-4" aria-label="Who teaches the courses">
-        <div className="st-card flex flex-col sm:flex-row sm:items-center gap-4 px-5 py-5">
-          <Ico icon={BadgeCheck} tone="blue" size={40} />
+      {/* How it works and who teaches it, side by side, so the courses start sooner */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 lg:pb-10" aria-labelledby="how-studio">
+        <div className="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] gap-5 lg:gap-7 items-center">
+          <WalkthroughVideo />
           <div>
-            <h2 className="text-[17px] font-bold text-gray-900">Taught by an industry expert</h2>
-            <p className="mt-0.5 text-sm text-gray-600">A Microsoft Certified Trainer with 16+ active certifications and 14+ years of enterprise experience teaches the courses, and the labs are run on camera.</p>
+            <h2 id="how-studio" className="font-heading text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-gray-900">How the Learning Studio works</h2>
+            <p className="mt-2 text-[15px] leading-[1.6] text-gray-600">
+              Find a course, watch its preview lessons, ask questions and start learning. The film walks through it from the first click.
+            </p>
+            <div className="st-card flex items-start gap-4 px-5 py-5 mt-5" aria-label="Who teaches the courses">
+              <Ico icon={BadgeCheck} tone="blue" size={40} />
+              <div>
+                <h3 className="text-[16.5px] font-bold text-gray-900">Taught by an industry expert</h3>
+                <p className="mt-0.5 text-sm leading-[1.55] text-gray-600">A Microsoft Certified Trainer with 16+ active certifications and 14+ years of enterprise experience teaches the courses, and the labs are run on camera.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

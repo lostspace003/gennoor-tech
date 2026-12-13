@@ -56,7 +56,7 @@ export default function AcademyLiveSessions({
               onClick={() => setRegistering(next)}
               className="shrink-0 self-start sm:self-auto text-[13px] font-semibold bg-raised hover:bg-surface/90 text-gray-900 px-5 py-2.5 rounded-full transition-colors"
             >
-              Register free
+              Register
             </button>
           </div>
 
@@ -81,7 +81,7 @@ export default function AcademyLiveSessions({
                     onClick={() => setRegistering(s)}
                     className="justify-self-start sm:justify-self-auto text-[12.5px] font-semibold text-primary-600 hover:text-primary-500"
                   >
-                    Register free ›
+                    Register ›
                   </button>
                 </div>
               ))}

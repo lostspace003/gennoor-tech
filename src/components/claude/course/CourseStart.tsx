@@ -44,7 +44,7 @@ export default function CourseStart({ cert, chapters, done, lastSeen, introHtml,
             )}
             {exam && <button type="button" className="cc-btn" onClick={() => onGo(exam.id)}><GraduationCap /> Practice exam · {questionCount} questions</button>}
           </div>
-          <p className="free">The first chapters are free to read. One free sign-in (email code, no password) opens the rest, saves your progress and scores, and lets you join the discussion under every exam question.</p>
+          <p className="free">The first chapters are open to read. One sign-in (email code, no password) opens the rest, saves your progress and scores, and lets you join the discussion under every exam question.</p>
         </div>
         <div>
           {trailer && <FlowVideo flow={trailer} eager className="cc-flow-hero" />}

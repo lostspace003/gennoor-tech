@@ -197,11 +197,11 @@ export default function CourseReader({ cert, chapters, questionCount, trailer, v
       ) : locked ? (
         <div className="cc-lock">
           <span className="ic"><Lock size={22} /></span>
-          <h2>Sign in free to continue the course</h2>
-          <p>You have read the free chapters of {cert.name}. One email code (no password) creates your Gennoor account, unlocks every chapter and the practice exam, saves your progress and scores, and lets you join the discussion. The same account works across all of Gennoor.</p>
+          <h2>Sign in to continue the course</h2>
+          <p>You have read the open chapters of {cert.name}. One email code (no password) creates your Gennoor account, unlocks every chapter and the practice exam, saves your progress and scores, and lets you join the discussion. The same account works across all of Gennoor.</p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button type="button" className="cc-btn pri" onClick={() => setAuthOpen(true)}><LogIn /> Sign in or create an account</button>
-            <button type="button" className="cc-btn" onClick={() => navigate(chapters[FREE_CHAPTERS - 1].id)}>Back to the free chapters</button>
+            <button type="button" className="cc-btn" onClick={() => navigate(chapters[FREE_CHAPTERS - 1].id)}>Back to the open chapters</button>
           </div>
         </div>
       ) : !data || !chapter || checking ? (
@@ -241,7 +241,7 @@ export default function CourseReader({ cert, chapters, questionCount, trailer, v
         onClose={() => setAuthOpen(false)}
         onLoginSuccess={() => { setAuthOpen(false); refresh() }}
         title={locked ? 'Unlock the full course' : 'Sign in to Gennoor'}
-        subtitle="One free account for every course, exam score and discussion."
+        subtitle="One account for every course, exam score and discussion."
       />
 
       {toast && (
