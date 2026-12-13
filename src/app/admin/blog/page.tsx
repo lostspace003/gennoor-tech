@@ -2,6 +2,7 @@
 
 import { ResizeGrid } from '@/components/admin/SplitPane'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AdminPage, Loading, Notice, ask, btn as kitBtn, btnPrimary, field as kitField } from '@/components/admin/ui'
 import { Loader2, Sparkles, Check, Save, Trash2, Download, GitPullRequest, Plus, X, Bot, ChevronDown, ExternalLink, Paperclip, Clock } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
 import { cleanArticleHtml } from '@/lib/article-html'
@@ -33,7 +34,7 @@ const labelOf = (d: { status: 'draft' | 'approved' | 'submitted'; pipeline?: { s
 const badgeOf = (d: { status: 'draft' | 'approved' | 'submitted'; pipeline?: { stage: string } }) => (d.pipeline?.stage === 'attention' ? 'bg-amber-100 text-amber-800' : BADGE[d.status])
 interface Auto { config: { enabled: boolean; time: string; perDay: number; autoMerge: boolean; shareToLinkedIn: boolean; maxRevisions: number }; days: { date: string; runs: { n: number; status: string; step: string; topic?: { title: string }; reason?: string; revisions: number }[] }[]; lastTick?: string }
 const CHIPS = ['Tighten it: cut 15% without losing facts', 'Stronger opening paragraph', 'Add a practical example', 'Sharper "what to do next" section', 'Improve the FAQs', 'Make the tone more direct']
-const field = 'w-full text-sm border border-gray-200 rounded-md px-2.5 py-1.5 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-200 bg-raised'
+const field = kitField
 const usd = (n: number) => `$${n < 1 ? n.toFixed(3) : n.toFixed(2)}`
 const words = (html: string) => html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
 
@@ -206,7 +207,7 @@ export default function BlogStudioPage() {
     setTimeout(loadAuto, 4000)
   }
   async function remove() {
-    if (!cur || !confirm('Delete this draft?')) return
+    if (!cur || !(await ask({ title: `Delete the draft "${cur.meta.title || cur.topic}"?`, body: 'It is removed for good.', yes: 'Delete', danger: true }))) return
     await call('delete', `/api/admin/blog/${cur.id}`, { method: 'DELETE' })
     setSel(''); load()
   }
@@ -214,20 +215,18 @@ export default function BlogStudioPage() {
   const addTag = (t: string) => { const v = t.trim(); if (v && cur && !cur.meta.tags.includes(v)) setMeta({ tags: [...cur.meta.tags, v] }); setNewTag('') }
   const suggestions = useMemo(() => tax.tags.filter(t => cur && !cur.meta.tags.includes(t.name)).slice(0, 14), [tax, cur])
   const missing = cur ? [!cur.meta.title.trim() && 'title', !cur.meta.excerpt.trim() && 'excerpt', !cur.meta.tldr.trim() && 'TL;DR', !cur.body.trim() && 'article', !cur.meta.tags.length && 'a tag', !cur.meta.faqs.length && 'an FAQ'].filter(Boolean) as string[] : []
-  const primary = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40'
-  const btn = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md border border-gray-200 bg-raised hover:border-gray-400 disabled:opacity-40'
-  const chip = 'px-2 py-1 text-xs rounded-full border border-gray-200 bg-raised text-gray-700 hover:border-gray-500 hover:text-gray-900 disabled:opacity-40'
+  const primary = btnPrimary
+  const btn = kitBtn
+  const chip = 'h-7 px-2.5 text-xs rounded-full border border-gray-200 bg-raised text-gray-700 hover:border-gray-400 hover:text-gray-900 disabled:opacity-40'
   const step = cur ? (cur.status === 'draft' ? 1 : cur.status === 'approved' ? 2 : 3) : 0
   const isNewCat = !!cur && !tax.categories.some(c => c.name === cur.meta.category)
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex items-center justify-between mb-3">
-        <h1 className="text-xl font-semibold tracking-tight">Blog studio<InfoTip text="An AI team researches, writes, tags and reviews a post in the blog's exact format. You edit everything, approve it, and publishing opens a GitHub pull request; merging it puts the post live." /></h1>
-        <span className="text-xs text-gray-500">{drafts ? `${drafts.length} draft${drafts.length === 1 ? '' : 's'} · ${tax.posts.length} published posts` : ''}</span>
-      </div>
-      {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
-      {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
+    <AdminPage title="Blog studio" description="Give the AI team a topic, edit what it writes, approve it, and publish it to the website."
+      info="An AI team researches, writes, tags and reviews a post in the blog's exact format. You edit everything, approve it, and publishing opens a GitHub pull request; merging it puts the post live."
+      meta={drafts ? `${drafts.length} draft${drafts.length === 1 ? '' : 's'} · ${tax.posts.length} published posts` : undefined}>
+      <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>
 
       <ResizeGrid id="blog-main" initial={270} className="items-start">
         <div className="space-y-3">
@@ -244,7 +243,7 @@ export default function BlogStudioPage() {
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <button onClick={runAutoNow} className={`${btn} !px-2.5 !py-1.5 whitespace-nowrap`}>Write today's now</button>
-                <span className="text-xs text-gray-400">Daily at <input type="time" value={auto.config.time} onChange={e => patchAuto({ time: e.target.value })} className="border border-gray-200 rounded px-1 py-0.5 text-xs bg-raised" /></span>
+                <span className="text-xs text-gray-500">Daily at <input type="time" value={auto.config.time} onChange={e => patchAuto({ time: e.target.value })} className="border border-gray-200 rounded px-1 py-0.5 text-xs bg-raised" /></span>
               </div>
             </div>
           )}
@@ -254,15 +253,15 @@ export default function BlogStudioPage() {
             <div className="text-xs text-gray-500 mb-1 flex items-center gap-1"><Paperclip className="w-3 h-3" />Sources<InfoTip text="Paste news or documentation links, or attach PDFs and notes. The agents only cite URLs that appear in your sources, so add the primary ones." /></div>
             <RefBox refs={refs} busy={busy === 'ref'} url={refUrl} setUrl={setRefUrl} onUrl={() => addRef({ url: refUrl })} onFile={f => addRef({ file: f })} onRemove={id => setRefs(p => p.filter(r => r.id !== id))} />
             <button disabled={topic.trim().length < 3 || !!busy} onClick={runTeam} className={`${primary} w-full justify-center`}><Sparkles className="w-3.5 h-3.5" />{busy === 'team' ? 'Team working…' : 'Write with the AI team'}</button>
-            <div className="text-xs text-gray-400 mt-1.5">Takes about a minute and costs roughly $0.08.</div>
+            <div className="text-xs text-gray-500 mt-1.5">Takes about a minute and costs roughly $0.08.</div>
           </Fold>
-          {!drafts ? <Loader2 className="w-5 h-5 animate-spin text-gray-400" /> : (
+          {!drafts ? (error ? null : <Loading rows={4} />) : (
             <DraftList noun="article" selectedId={sel} onSelect={id => { setSel(id); setRun(null); setNotice(''); setError('') }}
               filters={[{ key: 'draft', label: 'Drafts' }, { key: 'approved', label: 'Approved' }, { key: 'scheduled', label: 'Scheduled' }, { key: 'publishing', label: 'Publishing' }, { key: 'attention', label: 'Needs you' }, { key: 'published', label: 'Published' }]}
               rows={drafts.map((d): DraftRow => ({
                 id: d.id, title: d.meta.title, date: d.createdAt, search: `${d.topic} ${d.meta.tags.join(' ')}`,
                 group: d.pipeline?.stage === 'attention' ? 'attention' : d.status === 'submitted' ? (d.pipeline?.stage === 'done' ? 'published' : 'publishing') : d.scheduled ? 'scheduled' : d.status,
-                badge: d.scheduled && d.status !== 'submitted' ? { label: `scheduled ${new Date(d.scheduled.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`, tone: d.scheduled.failed ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800' } : { label: labelOf(d), tone: badgeOf(d) },
+                badge: d.scheduled && d.status !== 'submitted' ? { label: `scheduled ${new Date(d.scheduled.at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`, tone: d.scheduled.failed ? 'bg-red-100 text-red-800' : 'bg-primary-100 text-primary-800' } : { label: labelOf(d), tone: badgeOf(d) },
                 meta: [d.auto ? 'auto' : '', d.meta.category, new Date(d.createdAt).toLocaleDateString()], right: usd(spend[d.id] || 0),
               }))} />
           )}
@@ -275,7 +274,7 @@ export default function BlogStudioPage() {
             <div className="flex items-center gap-2 text-xs text-gray-500">
               {['Draft & edit', 'Approve', 'Pull request'].map((l, i) => (
                 <div key={l} className="flex items-center gap-2">
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-semibold ${step > i + 1 || (step === 3 && i === 2) ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-gray-800 text-white' : 'bg-gray-200 text-gray-500'}`}>{step > i + 1 ? <Check className="w-3 h-3" /> : i + 1}</span>
+                  <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-semibold ${step > i + 1 || (step === 3 && i === 2) ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-600'}`}>{step > i + 1 ? <Check className="w-3 h-3" /> : i + 1}</span>
                   <span className={step === i + 1 ? 'text-gray-900 font-medium' : ''}>{l}</span>
                   {i < 2 && <span className="w-8 h-px bg-gray-300" />}
                 </div>
@@ -283,21 +282,21 @@ export default function BlogStudioPage() {
             </div>
 
             <ResizeGrid id="blog-post" fixed="second" initial={330} breakpoint={1280} className="items-start">
-              <div className="rounded-xl border border-gray-200 bg-raised shadow-sm overflow-hidden">
+              <div className="rounded-xl border border-gray-200 bg-raised overflow-hidden">
                 <div className="px-4 pt-4">
-                  <input disabled={locked} value={cur.meta.title} onChange={e => setMeta({ title: e.target.value })} className="w-full text-xl font-bold tracking-tight border border-transparent hover:border-gray-200 focus:border-blue-400 focus:outline-none rounded-md px-1.5 py-1 -mx-1.5" />
+                  <input disabled={locked} value={cur.meta.title} onChange={e => setMeta({ title: e.target.value })} className="w-full text-xl font-bold tracking-tight border border-transparent hover:border-gray-200 focus:border-primary-400 focus:outline-none rounded-lg px-1.5 py-1 -mx-1.5" />
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 mt-1">
                     <span className="px-2 py-0.5 rounded-full bg-gray-100">{cur.meta.category}</span><span>{words(cur.body).toLocaleString()} words · {cur.meta.readTime}</span><span>/resources/blog/{cur.meta.slug}</span>
                   </div>
                 </div>
-                <div className="flex gap-1 px-4 mt-3 border-b border-gray-100 text-xs">
+                <div className="flex gap-1 px-4 mt-3 border-b border-gray-200 text-xs">
                   {([['preview', 'Preview'], ['html', 'Edit HTML'], ['qa', 'Takeaways, FAQs & sources']] as const).map(([k, l]) => (
-                    <button key={k} onClick={() => setTab(k)} className={`px-3 py-2 -mb-px border-b-2 ${tab === k ? 'border-gray-800 font-medium' : 'border-transparent text-gray-500 hover:text-gray-800'}`}>{l}</button>
+                    <button key={k} onClick={() => setTab(k)} className={`px-3 py-2 -mb-px border-b-2 ${tab === k ? 'border-primary-600 text-gray-900 font-semibold' : 'border-transparent text-gray-500 hover:text-gray-800'}`}>{l}</button>
                   ))}
                 </div>
                 <div className="p-4 max-h-[70vh] overflow-y-auto">
                   {tab === 'preview' && (
-                    <article className="max-w-2xl text-[15px] leading-7 text-gray-800 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-7 [&_h2]:mb-2 [&_h3]:font-semibold [&_h3]:mt-5 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_a]:text-blue-700 [&_a]:underline [&_strong]:text-gray-900">
+                    <article className="max-w-2xl text-[15px] leading-7 text-gray-800 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-7 [&_h2]:mb-2 [&_h3]:font-semibold [&_h3]:mt-5 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_a]:text-primary-700 [&_a]:underline [&_strong]:text-gray-900">
                       <p className="!mt-0 text-gray-600 border-l-4 border-gray-300 pl-3 italic">{cur.meta.tldr}</p>
                       {/* The preview shows what will be published: the body as the cleaner leaves it (src/lib/article-html.ts) */}
                       <div dangerouslySetInnerHTML={{ __html: cleanArticleHtml(cur.body) }} />
@@ -335,10 +334,10 @@ export default function BlogStudioPage() {
 
               <div className="space-y-3">
                 {!locked && (
-                  <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3">
+                  <div className="rounded-xl border border-gray-200 bg-raised p-3.5">
                     <div className="text-xs font-semibold mb-2 flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-gray-500" />Revise with AI</div>
                     <div className="flex gap-1 mb-2 text-xs">
-                      {([['all', 'Everything'], ['body', 'Article only'], ['meta', 'Summary, FAQs, tags']] as const).map(([k, l]) => <button key={k} onClick={() => setRevPart(k)} className={`px-2 py-1 rounded-md border ${revPart === k ? 'bg-gray-800 text-white border-gray-800' : 'border-gray-200 bg-raised'}`}>{l}</button>)}
+                      {([['all', 'Everything'], ['body', 'Article only'], ['meta', 'Summary, FAQs, tags']] as const).map(([k, l]) => <button key={k} onClick={() => setRevPart(k)} className={`h-7 px-2.5 rounded-lg border ${revPart === k ? 'bg-primary-50 text-primary-700 border-primary-300 font-medium' : 'border-gray-200 bg-raised text-gray-700'}`}>{l}</button>)}
                     </div>
                     <div className="flex flex-wrap gap-1.5 mb-2">{CHIPS.map(c => <button key={c} disabled={!!busy} onClick={() => revise(c)} className={chip}>{c.replace(/:.*/, '')}</button>)}</div>
                     <textarea value={rev} onChange={e => setRev(e.target.value)} rows={3} placeholder="Or say exactly what to change" className={field} />
@@ -346,7 +345,7 @@ export default function BlogStudioPage() {
                   </div>
                 )}
 
-                <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3 space-y-3">
+                <div className="rounded-xl border border-gray-200 bg-raised p-3.5 space-y-3">
                   <div>
                     <div className="text-xs font-semibold mb-1">Category<InfoTip text="Pick one of the site's existing categories, or add a new one. A new category appears on the blog filter once the post is live." /></div>
                     {newCat || isNewCat ? (
@@ -385,7 +384,7 @@ export default function BlogStudioPage() {
                 </div>
 
                 {(cur.review || cur.trace?.length) && (
-                  <details className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3 group" open={cur.review?.verdict === 'revise'}>
+                  <details className="rounded-xl border border-gray-200 bg-raised p-3.5 group" open={cur.review?.verdict === 'revise'}>
                     <summary className="text-xs font-semibold cursor-pointer list-none flex items-center gap-1.5"><Bot className="w-3.5 h-3.5 text-gray-500" />Editorial review{cur.review && <span className={`px-1.5 py-0.5 rounded text-xs ${cur.review.verdict === 'pass' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{cur.review.verdict === 'pass' ? 'passed' : 'changes suggested'}</span>}<ChevronDown className="w-3.5 h-3.5 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
                     {cur.review?.notes?.length ? <ul className="mt-2 space-y-1 text-xs text-gray-700 list-disc pl-4">{cur.review.notes.map((n, i) => <li key={i} className="break-words">{n}</li>)}</ul> : null}
                     {cur.review?.verdict === 'revise' && !locked && <button disabled={!!busy} onClick={() => revise(`Apply the reviewer's notes: ${cur.review!.notes.join(' ')}`)} className={`${btn} mt-2`}><Sparkles className="w-3.5 h-3.5" />Apply reviewer notes</button>}
@@ -393,21 +392,21 @@ export default function BlogStudioPage() {
                   </details>
                 )}
 
-                <div className="rounded-xl border border-gray-200 bg-raised shadow-sm p-3 space-y-2">
+                <div className="rounded-xl border border-gray-200 bg-raised p-3.5 space-y-2">
                   {cur.status !== 'submitted' && missing.length > 0 && <div className="text-xs text-amber-700">Still needed: {missing.join(', ')}.</div>}
                   <div className="flex flex-wrap items-center gap-2">
                     <button disabled={locked || !!busy} onClick={() => save()} className={btn}><Save className="w-3.5 h-3.5" />Save</button>
                     {cur.status === 'draft' && <button disabled={!!busy || missing.length > 0} onClick={() => save('approved')} className={btn}><Check className="w-3.5 h-3.5" />Approve</button>}
                     {cur.status === 'approved' && <button disabled={!!busy} onClick={() => save('draft')} className={btn}>Back to draft</button>}
                     <a href={`/api/admin/blog/${cur.id}/export`} className={btn} title="Download the post as a .ts file"><Download className="w-3.5 h-3.5" />Export</a>
-                    <button disabled={!!busy} onClick={remove} className={`${btn} text-red-700 ml-auto`}><Trash2 className="w-3.5 h-3.5" /></button>
+                    <button disabled={!!busy} onClick={remove} aria-label="Delete this draft" title="Delete this draft" className={`${btn} !text-red-700 hover:!border-red-300 ml-auto`}><Trash2 className="w-3.5 h-3.5" /></button>
                   </div>
                   {cur.status !== 'submitted' && (
                     <div className="space-y-1.5">
                       <label className="flex items-center gap-2 text-xs text-gray-700"><input type="checkbox" checked={autoMerge} onChange={e => setAutoMerge(e.target.checked)} />Merge to the website automatically</label>
                       <label className="flex items-center gap-2 text-xs text-gray-700"><input type="checkbox" checked={shareLi} onChange={e => setShareLi(e.target.checked)} />Share on LinkedIn (company page and my profile) once it is live</label>
                       {cur.scheduled ? (
-                        <div className={`rounded-lg border p-2.5 text-xs ${cur.scheduled.failed ? 'border-red-200 bg-red-50 text-red-800' : 'border-blue-200 bg-blue-50 text-blue-900'}`}>
+                        <div className={`rounded-lg border p-2.5 text-xs ${cur.scheduled.failed ? 'border-red-200 bg-red-50 text-red-800' : 'border-primary-200 bg-primary-50 text-primary-900'}`}>
                           <div className="font-medium">{cur.scheduled.failed ? 'Scheduled publish failed' : `Scheduled for ${new Date(cur.scheduled.at).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}</div>
                           {cur.scheduled.error && <div className="mt-0.5 break-words">{cur.scheduled.error}</div>}
                           <div className="mt-2 flex gap-2">
@@ -417,7 +416,7 @@ export default function BlogStudioPage() {
                         </div>
                       ) : (
                         <>
-                          <label className="block text-xs text-gray-600">Publish at <span className="text-gray-400">(optional, leave empty to publish now)</span>
+                          <label className="block text-xs text-gray-600">Publish at <span className="text-gray-500">(optional, leave empty to publish now)</span>
                             <input type="datetime-local" value={when} min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)} onChange={e => setWhen(e.target.value)} className={`${field} mt-1`} />
                           </label>
                           <button disabled={!!busy || missing.length > 0} onClick={publish} className={`${primary} w-full justify-center`}>{when ? <Clock className="w-3.5 h-3.5" /> : <GitPullRequest className="w-3.5 h-3.5" />}{busy === 'publish' ? (when ? 'Scheduling…' : 'Publishing…') : when ? 'Approve & schedule' : 'Approve & publish'}</button>
@@ -430,7 +429,7 @@ export default function BlogStudioPage() {
                       {([['pr', 'Pull request opened'], ['merged', 'Merged, site deploying'], ['live', 'Live on the website'], ['done', 'Shared on LinkedIn']] as const).map(([k, l], i) => {
                         const order = ['pr', 'merged', 'live', 'done']; const at = cur.pipeline!.stage === 'attention' ? (cur.pipeline!.autoMerge ? 1 : 0) : order.indexOf(cur.pipeline!.stage)
                         const done = i < at || cur.pipeline!.stage === 'done' || (i === 0), now = i === at && cur.pipeline!.stage !== 'done'
-                        return <div key={k} className="flex items-center gap-2 text-xs"><span className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${done && !now ? 'bg-emerald-500 text-white' : now ? 'bg-gray-800 text-white' : 'bg-gray-200 text-gray-400'}`}>{done && !now ? <Check className="w-2.5 h-2.5" /> : now ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : null}</span><span className={now ? 'font-medium text-gray-900' : done ? 'text-gray-700' : 'text-gray-400'}>{l}{k === 'done' && cur.shared ? ` (${[cur.shared.organization && 'page', cur.shared.member && 'profile'].filter(Boolean).join(' + ') || 'none yet'})` : ''}</span></div>
+                        return <div key={k} className="flex items-center gap-2 text-xs"><span className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${done && !now ? 'bg-emerald-500 text-white' : now ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'}`}>{done && !now ? <Check className="w-2.5 h-2.5" /> : now ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : null}</span><span className={now ? 'font-medium text-gray-900' : done ? 'text-gray-700' : 'text-gray-500'}>{l}{k === 'done' && cur.shared ? ` (${[cur.shared.organization && 'page', cur.shared.member && 'profile'].filter(Boolean).join(' + ') || 'none yet'})` : ''}</span></div>
                       })}
                       {cur.pipeline.note && <div className="text-xs text-amber-700 break-words">{cur.pipeline.note}</div>}
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -440,15 +439,15 @@ export default function BlogStudioPage() {
                       </div>
                     </div>
                   )}
-                  {cur.status !== 'submitted' && !githubReady && <div className="text-xs text-gray-400">GitHub isn't connected yet (GITHUB_TOKEN). Until it is, use Export and add the file to the repo by hand.</div>}
+                  {cur.status !== 'submitted' && !githubReady && <div className="text-xs text-gray-500">GitHub isn't connected yet (GITHUB_TOKEN). Until it is, use Export and add the file to the repo by hand.</div>}
                   {cur.pr && <a href={cur.pr.url} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-xs text-gray-600 hover:underline"><GitPullRequest className="w-3.5 h-3.5" />Pull request #{cur.pr.number} on GitHub<ExternalLink className="w-3 h-3" /></a>}
-                  <div className="text-xs text-gray-400">AI cost for this post: {usd(spend[cur.id] || 0)}</div>
+                  <div className="text-xs text-gray-500">AI cost for this post: {usd(spend[cur.id] || 0)}</div>
                 </div>
               </div>
             </ResizeGrid>
           </div>
         )}
       </ResizeGrid>
-    </div>
+    </AdminPage>
   )
 }
