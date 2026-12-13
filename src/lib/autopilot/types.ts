@@ -140,6 +140,9 @@ export interface TargetState {
   urn?: string
   doneAt?: string
   reason?: string
+  /** The first comment (with the link) failed as the post went out; tried again on later checks (engine, 2e). */
+  commentError?: string
+  commentTries?: number
 }
 
 export interface Slot {

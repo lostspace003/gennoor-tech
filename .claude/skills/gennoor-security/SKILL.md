@@ -42,6 +42,8 @@ before a pull request.
    | Data written into a `<script>` tag | `ldJson` | `src/components/JsonLd.tsx` |
    | A value that must be one line | `oneLine` | `src/lib/article-html.ts` |
    | A LinkedIn comment email, a comment's id, a reply to a comment | `readNotice`, `commentRef`, `cleanDraft`, `cleanApproved`, `isCommentId` | `src/lib/linkedin-comment-gates.ts` |
+   | What the owner types in My record for the autopilot (trainings, certifications, upcoming courses, milestones) | `cleanRecord`, then `recordProblems` | `src/lib/autopilot/record.ts` |
+   | What LinkedIn and Udemy send back for the Autopilot analysis page (post figures, followers, Udemy courses) | `isPostUrn`, `count`, `pageStats`, `parseUdemyStats` | `src/lib/autopilot/reach.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to
    `docs/SECURITY.md`, and use it everywhere.

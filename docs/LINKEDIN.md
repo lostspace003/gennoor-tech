@@ -240,8 +240,51 @@ who already work with AI, in plain text, and short.
 - **Only real facts.** The writer is given the fact sheet (`FACT_SHEET` in `src/data/autopilot-record.ts`, read from
   `credentials.ts`) and the facts of that one post. Course facts come from the Learning Studio as it is now, with the
   offer that is switched on, given as a percent, because a post is read in both rupees and dollars. Partner services
-  come from the Claude page. The partner line is used word for word. Trainings delivered stay empty until the owner
-  gives them, and the autopilot asks for them by email once a week.
+  come from the Claude page. The partner line is used word for word.
+- **My record, typed by the owner** (owner, 13 December 2026: "dont i have place where i can enter it myself cleanly in
+  admin panel?", then "build it properly with all important options and easy filters and process"). On the Autopilot
+  page of the admin centre, the section *My record* holds what the site cannot know by itself, as entries of four
+  kinds, each with a title, a date, a topic, an exam code and one more line of detail, and a switch to pause it:
+  - a **training delivered** (no customer's name) is a career post, and lets the "a class I taught" opening be used;
+  - a **certification** (with who issued it) is a line of the fact sheet and a career post, newest first;
+  - a **milestone** (a talk, a number of learners) is a line of the fact sheet and a career post;
+  - an **upcoming course** (Studio or Udemy, with the month it is planned for) is a course post ("I am building")
+    and a page post ("We are building"), until the Studio or Udemy shows a course of the same title.
+  Anything dated in the last 90 days is also "what is new in my work". The list can be narrowed by kind, by in use or
+  paused, and by words, and each entry says when it was last posted and when it is planned next. Every change is
+  saved at once, kept in the store (`autopilot/record.json`) and read from the next check (`loadRecord` in
+  `src/lib/autopilot/catalogue.ts`; `src/lib/autopilot/record.ts`). Each entry has an id of its own, the key the
+  planner uses, so editing the words does not make it "new". Every line becomes a fact the number check accepts.
+  The address (`/api/admin/autopilot/record`) is for ADMIN_USERS only; what it receives is cleaned and refused if it
+  holds a link, the word "free", bold letters or symbols. Until a training is in use, the weekly email asks for one
+  and points to this section.
+- **Autopilot analysis** (admin centre, LinkedIn, Autopilot analysis; owner, 13 December 2026: "can we have a
+  dashbaord view for analysis with simple charts in admin panel? with filters"). Posts per week (posted, planned,
+  not posted), by kind of post, by account, the posts with most comments, how each ended, and the list of posts,
+  with filters for the period, the account, the kind and the status, and an Excel download. It is counted from the
+  autopilot's own plan and the comments the site reads (`src/lib/autopilot/analysis.ts`).
+  **The results beside the plan** (owner, 13 December 2026: "In dashboard, I want everything: impression, how many
+  sales, whatever is possible"): an "At a glance" row (LinkedIn impressions; reactions, comments and reposts; page
+  followers; website sales with rupees and dollars kept apart; website enrolments; Udemy students), the most seen posts,
+  page followers day by day, website enrolments per week, website sales by course, the Udemy courses, and the
+  impressions, reactions and reposts of each post in the list. Filters add the source (LinkedIn, website, Udemy) and the
+  course. LinkedIn and Udemy are only read (`src/lib/autopilot/reach.ts`), at most once an hour unless Refresh is
+  pressed; the page's followers and the Udemy students are also kept once a day from the heartbeat
+  (`autopilot/reach-history.json`). Website sales come from the learner analytics (`src/lib/learner-analytics.ts`).
+  **A figure that cannot be read says "unavailable"**, never 0, and the end of the page lists each with why and what
+  would unlock it: saves (LinkedIn gives them to no app), profile post figures (need LinkedIn's member analytics
+  permission, `r_member_postAnalytics`, on the profile app), profile followers (member profile analytics), and Udemy
+  revenue (the Instructor API has no money). Page figures need the page connected with its admin permission.
+  Profile comments are those LinkedIn emailed about; page comments are counted while the page's comment permission works.
+- **The first comment is tried again** (13 December 2026: a page post said "Link in the first comment" and had none).
+  LinkedIn sometimes refuses a comment on a post made a moment earlier, so the comment is tried three times in the
+  first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all
+  (`commentAgain`). The Autopilot page shows an amber line on a post whose comment is missing, and after the fourth
+  refusal the owner is emailed once.
+- **The page speaks as "we", and the founder's record stays the founder's.** The page's writer gets the owner's
+  facts as "Our founder passed …" (`forPage` in `src/lib/autopilot/live.ts`), is told that exams, certifications,
+  trainings and talks belong to the founder, and code refuses "we passed", "we earned", "we are certified" and the
+  like on the page. The page's first line must be concrete, since it is the only line shown before "…more".
 - **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
   - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
   - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website

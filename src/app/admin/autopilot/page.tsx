@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loader2, Power, Play, SkipForward, Hand, RotateCcw, Send, ExternalLink, Settings2, ChevronDown, FileText, BarChart3, Film, Check } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
+import AutopilotRecord from '@/components/admin/AutopilotRecord'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
@@ -14,7 +15,7 @@ interface Config {
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
 }
-interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string }
+interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string; commentError?: string; commentTries?: number }
 interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string } }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
@@ -103,6 +104,7 @@ export default function AutopilotPage() {
         {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? 'Your profile, then the page reposts it' : 'Company page'} · {s.postType}</div>}
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
+        {(['member', 'organization'] as const).map(t => s.targets[t]?.commentError && <div key={t} className="mt-1 text-xs text-amber-800 break-words">{t === 'organization' ? 'Page' : 'Profile'}: the first comment (with the link) did not go out{(s.targets[t]!.commentTries || 0) >= 4 ? '. Its words were emailed to you to add by hand.' : ', it is tried again on the next checks.'}</div>)}
         <div className="mt-2 flex flex-wrap gap-1.5">
           {(['organization', 'member'] as const).map(t => s.targets[t] && (
             <span key={t} title={s.targets[t]!.reason} className={`text-xs px-1.5 py-0.5 rounded border ${s.targets[t]!.status === 'done' || s.targets[t]!.status === 'manual' ? 'border-emerald-200 text-emerald-700 bg-emerald-50' : s.targets[t]!.status === 'held' || s.targets[t]!.status === 'failed' ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-gray-200 text-gray-600'}`}>
@@ -140,9 +142,9 @@ export default function AutopilotPage() {
 
       <div className={`rounded-xl border p-4 mb-4 shadow-sm ${on ? 'border-emerald-200 bg-emerald-50/50' : 'border-gray-200 bg-raised'}`}>
         <div className="flex flex-wrap items-center gap-3">
-          <button onClick={toggle} disabled={!!busy} className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold ${on ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-gray-800 text-white hover:bg-gray-900'}`}><Power className="w-4 h-4" />{on ? 'Autopilot is ON' : 'Turn autopilot on'}</button>
+          <button onClick={toggle} disabled={!!busy} className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold ${on ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-primary-600 text-white hover:bg-primary-700'}`}><Power className="w-4 h-4" />{on ? 'Autopilot is ON' : 'Turn autopilot on'}</button>
           <div className="flex rounded-md border border-gray-200 overflow-hidden text-xs bg-raised">
-            {([['auto', 'Auto-publish'], ['review', 'Review only']] as const).map(([k, l]) => <button key={k} onClick={() => patch({ mode: k }, k === 'review' ? 'Review-only: drafts are prepared but never published.' : 'Auto-publish on.')} className={`px-3 py-2 ${d.config.mode === k ? 'bg-gray-800 text-white' : 'hover:bg-gray-50'}`}>{l}</button>)}
+            {([['auto', 'Auto-publish'], ['review', 'Review only']] as const).map(([k, l]) => <button key={k} onClick={() => patch({ mode: k }, k === 'review' ? 'Review-only: drafts are prepared but never published.' : 'Auto-publish on.')} className={`px-3 py-2 ${d.config.mode === k ? 'bg-primary-600 text-white' : 'hover:bg-gray-50'}`}>{l}</button>)}
           </div>
           <InfoTip text="Auto-publish posts by itself at each slot. Review only writes the posts and waits, so nothing goes out unless you post it." />
           <div className="ml-auto flex flex-wrap gap-1.5">
@@ -171,7 +173,7 @@ export default function AutopilotPage() {
           <div className="flex flex-wrap gap-1 ml-auto">
             {([['all', 'All'], ['done', 'Posted'], ['held', 'Needs you'], ['skipped', 'Skipped']] as const).map(([k, l]) => {
               const n = later.reduce((a, day) => a + day.slots.filter(sl => k === 'all' || sl.status === k).length, 0)
-              return <button key={k} onClick={() => { setHist(k); setHistPage(0) }} className={`text-xs px-2 py-1 rounded-md border ${hist === k ? 'bg-gray-800 text-white border-gray-800' : 'border-gray-200 text-gray-600 hover:border-gray-400'}`}>{l} <span className={hist === k ? 'text-gray-300' : 'text-gray-400'}>{n}</span></button>
+              return <button key={k} onClick={() => { setHist(k); setHistPage(0) }} className={`text-xs px-2 py-1 rounded-md border ${hist === k ? 'bg-primary-600 text-white border-primary-600' : 'border-gray-200 text-gray-600 hover:border-gray-400'}`}>{l} <span className={hist === k ? 'text-primary-100' : 'text-gray-400'}>{n}</span></button>
             })}
           </div>
         </div>
@@ -193,8 +195,10 @@ export default function AutopilotPage() {
         })()}
       </div>
 
+      <AutopilotRecord />
+
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>
-        <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-400">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
+        <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-500">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
         <div className="px-4 pb-4 grid lg:grid-cols-2 gap-5 border-t border-gray-100 pt-4">
           {(['weekdaySlots', 'weekendSlots'] as const).map(k => (
             <div key={k}>
@@ -225,9 +229,9 @@ export default function AutopilotPage() {
             <label className="block text-xs text-gray-500">Hard stop words: a draft containing any is held for you<InfoTip text="Plain words or word stems, for example 'election' or 'layoff'. Checked on every draft whatever the AI reviewer said." /><textarea rows={3} value={cfg.avoidKeywords.join(', ')} onChange={e => set({ avoidKeywords: e.target.value.split(',') })} className={field} /></label>
           </div>
           <div className="lg:col-span-2 flex items-center gap-2">
-            <button disabled={!dirty || busy === 'save'} onClick={() => patch({ ...cfg, topics: cfg.topics.map(x => x.trim()).filter(Boolean), avoid: cfg.avoid.map(x => x.trim()).filter(Boolean), avoidKeywords: cfg.avoidKeywords.map(x => x.trim()).filter(Boolean) }, 'Settings saved. They apply to the next plan.')} className="px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40">{busy === 'save' ? 'Saving…' : 'Save settings'}</button>
+            <button disabled={!dirty || busy === 'save'} onClick={() => patch({ ...cfg, topics: cfg.topics.map(x => x.trim()).filter(Boolean), avoid: cfg.avoid.map(x => x.trim()).filter(Boolean), avoidKeywords: cfg.avoidKeywords.map(x => x.trim()).filter(Boolean) }, 'Settings saved. They apply to the next plan.')} className="px-3.5 py-2 text-[13px] font-semibold bg-primary-600 text-white rounded-md hover:bg-primary-700 disabled:opacity-40">{busy === 'save' ? 'Saving…' : 'Save settings'}</button>
             {dirty && <button onClick={() => { setCfg(d.config); setDirty(false) }} className={btn}>Discard</button>}
-            <span className="text-xs text-gray-400">Changes apply to plans made after saving; today's slots keep their times.</span>
+            <span className="text-xs text-gray-500">Changes apply to plans made after saving; today's slots keep their times.</span>
           </div>
         </div>
       </details>
@@ -236,7 +240,7 @@ export default function AutopilotPage() {
         <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2">Activity log<ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
         <ul className="px-4 pb-3 text-[13px] text-gray-600 space-y-1 max-h-64 overflow-y-auto border-t border-gray-100 pt-2">
           {d.log.length === 0 && <li className="text-gray-400">Nothing yet.</li>}
-          {d.log.map((l, i) => <li key={i}><span className="text-gray-400">{new Date(l.at).toLocaleString('en-IN', { timeZone: d.config.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span> · {l.msg}</li>)}
+          {d.log.map((l, i) => <li key={i}><span className="text-gray-500">{new Date(l.at).toLocaleString('en-IN', { timeZone: d.config.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span> · {l.msg}</li>)}
         </ul>
       </details>
     </div>

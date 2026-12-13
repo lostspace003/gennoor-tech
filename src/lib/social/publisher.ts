@@ -1,5 +1,5 @@
 import { getLinkedInState, publishPost, resharePost } from '@/lib/linkedin'
-import { addFirstComment, pageRepostLine, repostLine } from '@/lib/linkedin-engage'
+import { addFirstComment, commentWithRetry, pageRepostLine, repostLine } from '@/lib/linkedin-engage'
 import { getDraft, getImage, getMotion, mutateDraft, prepareForPublish, textToPublish } from '@/lib/social/studio'
 import { repostLineProblems } from '@/lib/writing-rules'
 
@@ -9,7 +9,7 @@ const sourceLink = (d: { sourceUrls?: string[]; firstLink?: { label: string; url
  * Publishes a draft as a NEW post to one target, the same way the Social studio does, and records it on the draft.
  * Used by the autopilot. `commentary` overrides the text for this target only (the profile gets a different opening).
  */
-export async function publishNew(id: string, target: 'member' | 'organization', opts: { commentary?: string; media?: 'gif' | 'still'; reshareOf?: string } = {}): Promise<{ urn: string }> {
+export async function publishNew(id: string, target: 'member' | 'organization', opts: { commentary?: string; media?: 'gif' | 'still'; reshareOf?: string } = {}): Promise<{ urn: string; commentError?: string }> {
   const d = await getDraft(id)
   if (!d) throw new Error('Draft not found.')
   const text = (await textToPublish(d, (opts.commentary || d.text).trim(), id)).trim()
@@ -38,7 +38,7 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
     const urn = await resharePost({ token, author, parentUrn: opts.reshareOf, commentary: note })
     const c = await addFirstComment({ token, actor: author, postUrn: urn, post: d.text, spendId: id, link: sourceLink(d), extra: 'This is a repost of the company page post, so the comment should continue the conversation rather than repeat the page comment.' })
     await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true, comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text })
-    return { urn }
+    return { urn, ...(c.error ? { commentError: c.error } : {}) }
   }
 
   // Motion graphics post as an animated GIF by default; AI images as a still; polls and text-only posts carry no media.
@@ -49,5 +49,23 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
   // Every post gets a meaningful first comment from its own author. A failed comment never fails the post.
   const c = await addFirstComment({ token, actor: author, postUrn: urn, post: text, spendId: id, link: sourceLink(d), ...(d.plain ? { voice: target === 'member' ? 'I' as const : 'we' as const } : {}) })
   await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text })
-  return { urn }
+  return { urn, ...(c.error ? { commentError: c.error } : {}) }
+}
+
+/**
+ * Tries the first comment of a post again, with the words already written for it (no new writing, no new cost).
+ * Used by the autopilot when the comment failed as the post went out. Returns the comment, and an error if it failed.
+ */
+export async function commentAgain(id: string, target: 'member' | 'organization', urn: string): Promise<{ text?: string; error?: string }> {
+  const d = await getDraft(id)
+  const p = d?.published.find(x => x.urn === urn && x.as === target)
+  if (!d || !p?.comment) return { error: 'The comment written for this post was not found.' }
+  if (!p.commentError) return { text: p.comment }
+  const s = await getLinkedInState()
+  const author = target === 'member' ? s.memberUrn : s.orgUrn
+  const token = target === 'member' ? s.accessToken : s.orgAccessToken
+  if (!author || !token) return { text: p.comment, error: 'LinkedIn is not connected.' }
+  const r = await commentWithRetry({ token, actor: author, postUrn: urn, text: p.comment }, [5000])
+  await mutateDraft(id, x => { const q = x.published.find(y => y.urn === urn && y.as === target); if (q) q.commentError = r.error })
+  return { text: p.comment, ...r }
 }

@@ -121,6 +121,24 @@ to "share the link".
   goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Nothing is
   posted until a person presses "Approve and post", and never more than 40 replies a day.
 
+### What the owner types for the autopilot
+
+**My record** (admin centre, Autopilot) is words the LinkedIn autopilot is allowed to state as facts in public
+posts. Only ADMIN_USERS may read or change it (`verifyAdmin` on both doors of `/api/admin/autopilot/record`).
+What arrives goes through `cleanRecord` in `src/lib/autopilot/record.ts`: the known fields only, one line each, cut
+to length, at most 80 entries, an id of our own shape (never the one sent, if it is not), a kind, an issuer and a place
+from our lists, an exam that looks like an exam code, a date that is real and, except for a course on the way, not
+in the future. Then `recordProblems` refuses a
+link, the word "free", restyled letters, emoji and symbols (letters are allowed from a list, as everywhere). The
+stored file is cleaned again when read. **What this does not do:** it cannot tell a customer's name from any other
+name, and a line is still given to the writer as a fact; only the admin who types it decides what is true.
+The Autopilot analysis address (`/api/admin/autopilot/analysis`) only reads, for ADMIN_USERS, and takes a period
+checked as dates (at most 400 days). Its Excel download puts a quote before any cell that starts like a formula.
+What it reads from LinkedIn and Udemy for that page (`src/lib/autopilot/reach.ts`) is only ever a GET. A post address
+goes into a request only when it matches `urn:li:share:<digits>` or `urn:li:ugcPost:<digits>`, only whole numbers are
+kept from the answers, a Udemy link is kept only for a udemy.com course page, and a Udemy title loses markup and
+control characters. `npx tsx scripts/attack-check.ts`, part 9.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient

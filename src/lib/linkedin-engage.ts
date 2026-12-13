@@ -37,7 +37,20 @@ export async function addFirstComment(o: { token: string; actor: string; postUrn
   const text = o.link?.url ? `${said}
 
 ${o.voice ? '' : '🔗 '}${o.link.label}: ${o.link.url}` : said
-  try { await commentOnPost({ token: o.token, actor: o.actor, postUrn: o.postUrn, text }); return { text } } catch (e: any) { return { text, error: String(e?.message || e).slice(0, 200) } }
+  return { text, ...(await commentWithRetry({ token: o.token, actor: o.actor, postUrn: o.postUrn, text })) }
+}
+
+/**
+ * Posts a comment, trying again twice: LinkedIn often refuses a comment on a post made a moment ago (owner's page,
+ * 13 December 2026: "Link in the first comment" and no comment four minutes later). Never throws.
+ */
+export async function commentWithRetry(o: { token: string; actor: string; postUrn: string; text: string }, waits = [4000, 10000], sleep = (ms: number) => new Promise(r => setTimeout(r, ms))): Promise<{ error?: string }> {
+  let error = ''
+  for (let i = 0; i <= waits.length; i++) {
+    try { await commentOnPost(o); return {} } catch (e: any) { error = String(e?.message || e).slice(0, 200) }
+    if (i < waits.length) await sleep(waits[i])
+  }
+  return { error }
 }
 
 /**

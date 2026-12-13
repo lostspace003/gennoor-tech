@@ -226,7 +226,8 @@ export default function AdminDashboard() {
   const fetchAll = useCallback(async (numDays: number) => {
     setLoading(true); setError('')
     const ts = numDays <= 1 ? 'PT24H' : numDays <= 2 ? 'P2D' : numDays <= 7 ? 'P7D' : numDays <= 14 ? 'P14D' : `P${numDays}D`
-    const headers = { 'Content-Type': 'application/json' }
+    // These POSTs only READ figures: the header tells BusyPointer not to hold the screen for them.
+    const headers = { 'Content-Type': 'application/json', 'X-Gn-Read': '1' }
     const post = (url: string, extra: any = {}) => fetch(url, { method: 'POST', headers, body: JSON.stringify(extra) })
     const json = async (r: Response) => (r.ok ? r.json() : null)
     // A secondary source failing must never break the page.

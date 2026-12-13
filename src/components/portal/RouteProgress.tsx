@@ -56,6 +56,9 @@ export default function RouteProgress() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      // A press anywhere else takes the ring off the link pressed before (owner, 13 December 2026: circles that
+      // "doesnt go even when i click anywhere"); the bar at the top still shows the page is on its way.
+      if (!a || a !== pressed.current) { pressed.current?.removeAttribute('data-pending'); if (a !== pressed.current) pressed.current = null }
       if (!a || a.target === '_blank' || a.hasAttribute('download')) return
       let url: URL
       try { url = new URL(a.href, window.location.href) } catch { return }

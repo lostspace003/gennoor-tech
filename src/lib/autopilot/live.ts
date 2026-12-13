@@ -4,7 +4,7 @@ import { embedTexts } from '@/lib/crm/embeddings'
 import { sendEmail } from '@/lib/email-service'
 import { getLinkedInState } from '@/lib/linkedin'
 import { agentFetch } from '@/lib/social/agent-service'
-import { publishNew } from '@/lib/social/publisher'
+import { commentAgain, publishNew } from '@/lib/social/publisher'
 import { createAgentDraft, createDraft, foundry, getDraft, listDrafts, mutateDraft, readBlob, recordSpend, textUsd, tokensOf, writeBlob, type TraceStep } from '@/lib/social/studio'
 import { isTransient, withRetry, type Deps } from './engine'
 import { emptyState, DEFAULT_CONFIG, type Slot, type State, type TargetKey, type TopicIdea } from './types'
@@ -229,8 +229,20 @@ export async function lastLook(kind: string, text: string, notes: string[], minL
  * What the writer of a weekly-plan post is given: the fact sheet, the subject's facts and, for news, the story.
  * Kept apart so `scripts/autopilot-live-check.ts` can build the real thing.
  */
-export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], recentHooks: string[], recentWork: string[] = []) {
+/**
+ * For the company page, the owner's own lines are said as our founder's: "I passed AI-500" becomes "Our founder passed
+ * AI-500", so the page never writes "we passed" (owner's page, 13 December 2026).
+ */
+export const forPage = (line: string) => line
+  .replace(/^((?:Recent|New|Coming): )?I am /, '$1Our founder is ').replace(/^((?:Recent|New|Coming): )?I hold /, '$1Our founder holds ')
+  .replace(/^((?:Recent|New|Coming): )?I (passed|earned|built|founded|have|spoke|delivered)\b/, '$1Our founder $2')
+  .replace(/^((?:Recent|New|Coming): )?A training I delivered/, '$1A training our founder delivered')
+  .replace(/\bmy course\b/g, 'our course').replace(/\bI am building\b/g, 'we are building')
+
+export function weeklyRequest(slot: Slot, factSheetIn: string[], notes: string[], recentHooks: string[], recentWorkIn: string[] = []) {
   const voice = slot.stream === 'profile' ? 'I' as const : 'we' as const
+  const factSheet = voice === 'we' ? factSheetIn.map(forPage) : factSheetIn
+  const recentWork = voice === 'we' ? recentWorkIn.map(forPage) : recentWorkIn
   const subject = slot.subject
   const refs = [
     `FACT SHEET (${voice === 'I' ? 'about me' : 'about our founder and us'}; use only these):`, ...factSheet.map(f => `- ${f}`),
@@ -349,6 +361,7 @@ export function liveDeps(): Deps {
     },
     approve: async id => { await mutateDraft(id, x => { if (x.status === 'draft') x.status = 'approved' }) },
     // The weekly plan's page repost carries the profile post's address; the old daily plan's never did.
+    commentAgain: (id, target, urn) => commentAgain(id, target, urn),
     publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, ...(opts.weekly && opts.reshareOf ? { reshareOf: opts.reshareOf } : {}) }),
     tokens: async () => {
       const s = await getLinkedInState()

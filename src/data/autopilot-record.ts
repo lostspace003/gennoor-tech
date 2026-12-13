@@ -10,7 +10,9 @@
  * the owner. An empty list means "the owner has not given this yet": the autopilot does not invent it, it skips that
  * kind of post and asks by email (`missingRecord`).
  *
- * To add something: add a line below, with where it comes from. Nothing private, no customer's name.
+ * The owner adds trainings, new certifications and upcoming courses in the admin centre (Autopilot, My record;
+ * src/lib/autopilot/record.ts), and the catalogue reads them with this file. A line added here is for what the site
+ * already keeps, with where it comes from. Nothing private, no customer's name.
  */
 import { credentials, learnStats, credentialsAsOf } from '@/data/credentials'
 // The tier line, word for word. The same words as TIER_LINE in src/components/ClaudePartner.tsx (scripts/autopilot-week-check.ts checks it).
@@ -53,8 +55,8 @@ export function careerSubjects(): Subject[] {
 }
 
 /**
- * Trainings the owner delivered, in words the owner approves: no customer's name. EMPTY until the owner gives them
- * (the partnership emails name customers, and a customer is never named in a post).
+ * Trainings the owner delivered, in words the owner approves: no customer's name. Kept empty: the owner types them in
+ * My record in the admin centre (the partnership emails name customers, and a customer is never named in a post).
  */
 export const TRAININGS_DELIVERED: string[] = []
 
@@ -82,11 +84,17 @@ export const PARTNER_SERVICES: Subject[] = [
     facts: [TIER_LINE, 'Our Claude courses in the Learning Studio are organised around problems people face at work, by line of work: software, data, documents, customer support, sales, compliance and more.'] },
 ]
 
-/** What the owner still has to give, for the email that asks. `udemy` says whether the Udemy courses could be read. */
-export function missingRecord(udemy: 'ok' | 'no-token' | 'failed' = 'ok'): string[] {
+/** Where the owner types their record in the admin centre (src/lib/autopilot/record.ts). */
+export const RECORD_PLACE = 'Admin centre, Autopilot, My record'
+
+/**
+ * What the owner still has to give, for the email that asks. `udemy` says whether the Udemy courses could be read;
+ * `trainings` is how many trainings the owner has typed in My record.
+ */
+export function missingRecord(udemy: 'ok' | 'no-token' | 'failed' = 'ok', trainings = 0): string[] {
   return [
     udemy === 'no-token' ? 'The Udemy instructor token, so the autopilot can find your Udemy courses itself: make it on Udemy (Instructor, Tools, API) and set it on the website as UDEMY_INSTRUCTOR_TOKEN. Until then, Udemy courses are left out.' : '',
     udemy === 'failed' ? 'Udemy did not answer with the instructor token (it may have expired). The courses found last time are used until it does.' : '',
-    !TRAININGS_DELIVERED.length ? 'Trainings you have delivered, in words you are happy to see in a post (no customer names).' : '',
+    !TRAININGS_DELIVERED.length && !trainings ? `Trainings you have delivered, in words you are happy to see in a post (no customer names). Add them in ${RECORD_PLACE}.` : '',
   ].filter(Boolean)
 }

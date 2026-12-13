@@ -38,7 +38,14 @@ import { useEffect, useRef, useState } from 'react'
  *  - a READING shows the circle for READ_AT_MOST_MS at the longest: by then the page shows what it has, and a
  *    slow background reading must not spin on beside it. A change (a send, a save) shows it until it is done.
  */
-const HOLD_AT_MOST_MS = 20_000
+// (13 December 2026, owner: "i see circles when i click in admin on buttons and that doesnt go even when i click
+// anywhere". A change that took long, an AI draft or a "Check now", kept the circle by the pointer for minutes and
+// the hold swallowed every click for 20 s; the dashboard's figures, read with POST, counted as changes too.)
+// So: the hold lets go after HOLD_AT_MOST_MS; the circle of a change goes after CHANGE_AT_MOST_MS, by which time
+// the page shows its own word or spinner for a long job; a POST that only reads says so with the header
+// "X-Gn-Read: 1" and is treated as a reading; and Escape lets go of everything at once.
+const HOLD_AT_MOST_MS = 6_000
+const CHANGE_AT_MOST_MS = 10_000
 const FOLLOW_AT_MOST_MS = 10_000
 const FOLLOW_WITHIN_MS = 300
 const SHOW_AFTER_MS = 250
@@ -89,12 +96,16 @@ export default function BusyPointer() {
       const shown = ours && (follows || Date.now() - lastAct < CLICK_WINDOW_MS)
       if (!shown) return real(...args)
       const method = String((args[1] as RequestInit | undefined)?.method || (args[0] instanceof Request ? args[0].method : 'GET')).toUpperCase()
-      const change = method !== 'GET' && method !== 'HEAD'
+      const readHeader = (() => { try { return new Headers((args[1] as RequestInit | undefined)?.headers || (args[0] instanceof Request ? args[0].headers : undefined)).get('x-gn-read') === '1' } catch { return false } })()
+      const change = method !== 'GET' && method !== 'HEAD' && !readHeader
       start()
       if (change) {
         hold()
         // Let go a moment after the answer, so the reading the page starts next is caught by the hold
-        try { return await real(...args) } finally { end(); setTimeout(release, FOLLOW_WITHIN_MS) }
+        let ended = false
+        const stop = () => { if (!ended) { ended = true; end() } }
+        const cap = setTimeout(stop, CHANGE_AT_MOST_MS)
+        try { return await real(...args) } finally { clearTimeout(cap); stop(); setTimeout(release, FOLLOW_WITHIN_MS) }
       }
       if (follows) {
         hold()
@@ -114,7 +125,11 @@ export default function BusyPointer() {
     window.addEventListener('pointerdown', acted, true)
     window.addEventListener('keydown', acted, true)
     window.addEventListener('change', acted, true)
+    // Escape: the person wants the screen back. The request goes on; only the circle and the hold go.
+    const letGoAll = (e: KeyboardEvent) => { if (e.key === 'Escape') { writes = 0; active = 0; if (timer) { clearTimeout(timer); timer = null } if (letGo) { clearTimeout(letGo); letGo = null } setHeld(false); setBusy(false) } }
+    window.addEventListener('keydown', letGoAll)
     return () => {
+      window.removeEventListener('keydown', letGoAll)
       window.fetch = real
       window.removeEventListener('route:pending', onRoute)
       window.removeEventListener('pointermove', move)
