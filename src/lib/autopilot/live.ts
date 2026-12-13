@@ -9,7 +9,10 @@ import { createAgentDraft, createDraft, foundry, getDraft, listDrafts, mutateDra
 import { isTransient, withRetry, type Deps } from './engine'
 import { emptyState, DEFAULT_CONFIG, type Slot, type State, type TargetKey, type TopicIdea } from './types'
 import { BLOG_FORMATS, POST_FORMATS, RESEARCH_SOURCES, buildBrief, firstLine, formatOf, freshEnough, pillarOf } from './variety'
-import { READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, postRules, readLastLook } from '@/lib/writing-rules'
+import { PAGE_CHECK, PROFILE_CHECK, READER_CHECK, aboutTheWords, firstPersonSingular, lastLookInput, lastLookRules, pageRules, plainPostProblems, postRules, profileRules, readLastLook } from '@/lib/writing-rules'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { allPromotions, type CoursePromo } from '@/data/course-promotions'
+import { recordFacts, recordText } from './record'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 
@@ -182,24 +185,24 @@ const textOf = (j: any): string => j.output_text || (j.output || []).flatMap((o:
  * The website's own writer and reviewer: two direct model calls with the same rules the agent team is given.
  * Used only when the agent service does not answer.
  */
-export async function writeDirect(topic: string, brief: string, refs: string): Promise<{ result: { text: string; review: { verdict: string; notes: string[] } }; trace: TraceStep[] }> {
+export async function writeDirect(topic: string, brief: string, refs: string, o?: { writer: string; reviewer: string; label?: string }): Promise<{ result: { text: string; review: { verdict: string; notes: string[] } }; trace: TraceStep[] }> {
   const input = `Topic: ${topic}\nEditor's notes: ${brief}\n\nReference material:\n${refs}`
   const w = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `You write LinkedIn posts for Gennoor Tech, an AI training company in India. Using ONLY the facts supplied, write the post. Follow the format and the length the editor's notes ask for (otherwise 80-200 words, short lines).\n\n${postRules()}\n\nReply as JSON only: {"text": string}`,
+    instructions: o?.writer || `You write LinkedIn posts for Gennoor Tech, an AI training company in India. Using ONLY the facts supplied, write the post. Follow the format and the length the editor's notes ask for (otherwise 80-200 words, short lines).\n\n${postRules()}\n\nReply as JSON only: {"text": string}`,
     input,
   })
   const text = (parseJson<{ text?: string }>(textOf(w))?.text || textOf(w)).trim()
   const r = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `You review LinkedIn posts for Gennoor Tech before they are published.\n\n${READER_CHECK}\n\nThen check the post against the rules the writer was given, below: one idea; the first line as the rules ask; every number and name is in the facts supplied; the format and length of the editor's notes; an opening unlike the recent ones in the notes; hashtags present; no first person singular; nothing of ours called free, no price, no customer's name, no promised result.\n\nRULES THE WRITER WAS GIVEN:\n${postRules()}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
+    instructions: o?.reviewer || `You review LinkedIn posts for Gennoor Tech before they are published.\n\n${READER_CHECK}\n\nThen check the post against the rules the writer was given, below: one idea; the first line as the rules ask; every number and name is in the facts supplied; the format and length of the editor's notes; an opening unlike the recent ones in the notes; hashtags present; no first person singular; nothing of ours called free, no price, no customer's name, no promised result.\n\nRULES THE WRITER WAS GIVEN:\n${postRules()}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
     input: `${input}\n\nTHE POST TO REVIEW:\n${text}`,
   })
   const review = parseJson<{ verdict?: string; notes?: string[] }>(textOf(r))
   return {
     result: { text, review: { verdict: review?.verdict === 'pass' ? 'pass' : 'revise', notes: Array.isArray(review?.notes) ? review!.notes!.map(String) : ['The review could not be read.'] } },
     trace: [
-      { agent: 'writer', label: 'Write (by the website: the agent service did not answer)', output: text.slice(0, 12000), usd: textUsd(w) },
+      { agent: 'writer', label: o?.label || 'Write (by the website: the agent service did not answer)', output: text.slice(0, 12000), usd: textUsd(w) },
       { agent: 'reviewer', label: 'Review (by the website)', output: textOf(r).slice(0, 4000), usd: textUsd(r) },
     ],
   }
@@ -213,17 +216,84 @@ const MIN_POST = 200
  * question to a model, "would publishing this break a rule that matters?" (the rules: `lastLookRules`). A remark
  * about style is not a reason to hold (owner, 20 November 2026). An answer that cannot be read counts as "hold".
  */
-export async function lastLook(kind: string, text: string, notes: string[], minLength: number): Promise<{ ok: boolean; notes: string[] }> {
+export async function lastLook(kind: string, text: string, notes: string[], minLength: number, voice: 'company' | 'profile' | 'page' = 'company', offer = false): Promise<{ ok: boolean; notes: string[] }> {
   // What code can see needs no model: a text that is not there, or still wrapped as the writer sent it
   const plain = text.trim()
   if (plain.length <= minLength) return { ok: false, notes: [`The ${kind} is too short to publish (${plain.length} characters).`] }
   if (/^\s*(```|\{\s*"(text|body)"\s*:)/.test(plain)) return { ok: false, notes: [`The ${kind} is still wrapped in code, not plain words.`] }
-  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
+  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind, { voice, offer }), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
   return readLastLook(textOf(j)) || { ok: false, notes: ['The last look could not be read, so this was not published by itself.'] }
+}
+
+// ---- The owner's profile and the company page's own posts (13 December 2026) ----------------------------------------
+
+/** The longest post, in words: the profile "under 180" (owner), the page's own posts a little shorter. */
+export const MAX_WORDS = { member: 180, organization: 150 } as const
+
+/** What a course post is told about its course, and nothing more: the offer is said exactly as given, or not at all. */
+export function promoText(p: CoursePromo, offer?: number): string {
+  const o = typeof offer === 'number' ? p.offers?.[offer] : undefined
+  return [
+    `COURSE FACTS (use only these):`,
+    `- ${p.type === 'lab' ? 'Lab' : 'Course'}: ${p.title}`,
+    `- Where: ${p.where === 'udemy' ? 'on Udemy' : 'on gennoor.com'}`,
+    p.status === 'upcoming' ? `- Not open yet${p.opens ? `: it opens ${p.opens}` : ''}.` : '- Available now.',
+    p.level ? `- Level: ${p.level}` : '',
+    p.forWho ? `- Who it is for: ${p.forWho}` : '',
+    p.outcome ? `- What it gives you: ${p.outcome}` : '',
+    o ? `- THE OFFER, to be said exactly this way and no other: ${o.text}${o.until ? ` (until ${o.until})` : ''}` : '- NO OFFER: say nothing about price, and do not call it free or complimentary.',
+    `- The link goes in the first comment, which is posted by itself: never put it in the post.`,
+  ].filter(Boolean).join('\n')
+}
+
+const PLAIN_NOTES = `Editor's notes for this LinkedIn post:
+- Follow the rules you were given to the letter: the voice, the reader, plain text, the length, the hashtags.
+- The reference material holds the facts for this post. Use nothing else.`
+
+/** Everything the writer and the reviewer of a profile or page post are given. Pure, so the checks can build it. */
+export function plainRequest(slot: Slot, notes: string[], recentHooks: string[], promos: CoursePromo[] = allPromotions()) {
+  const topic = slot.topic!
+  const member = slot.audience === 'member'
+  const promo = slot.promo ? promos.find(p => p.key === slot.promo!.key) : undefined
+  const offer = promo && typeof slot.promo?.offer === 'number' ? promo.offers?.[slot.promo.offer] : undefined
+  const refs = slot.stream === 'news' ? sourcesText(topic)
+    : slot.stream === 'career' ? `THE ITEM OF THE RECORD THIS POST IS ABOUT:\n- ${topic.facts?.[0] || topic.angle}`
+      : promo ? promoText(promo, slot.promo?.offer) : `The course: ${topic.title}`
+  const rules = member ? profileRules(slot.stream || 'career', recordText()) : pageRules()
+  const check = member ? PROFILE_CHECK : PAGE_CHECK
+  const brief = buildBrief({ rules: PLAIN_NOTES, notes, openings: recentHooks }, BRIEF_MAX)
+  const who = member ? 'You write LinkedIn posts for the founder of Gennoor Tech (an AI training company in India), on their own profile, in their own words.' : 'You write LinkedIn posts for the Gennoor Tech company page (an AI training company in India).'
+  const writer = `${who} Using ONLY the facts supplied, write the post.\n\n${rules}\n\nReply as JSON only: {"text": string}`
+  const reviewer = `You review a LinkedIn post before it is published.\n\n${check}\n\nRULES THE WRITER WAS GIVEN:\n${rules}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`
+  // The first link is the course (or the news source, or the record); the second, the page where the offer is asked for.
+  const sourceUrls = slot.stream === 'career' ? [`${SITE}/about/certifications`]
+    : promo ? [promo.url, ...(offer?.url ? [offer.url] : [])] : topic.sources.map(x => x.url).slice(0, 1)
+  return { topic: topic.title, brief, refs, writer, reviewer, sourceUrls, maxWords: MAX_WORDS[member ? 'member' : 'organization'], offer: !!offer }
+}
+const SITE = 'https://gennoor.com'
+
+/**
+ * A profile or page post: written by the website itself, with its own rules. Not by the agent service: that service
+ * is told, whatever the request says, never to write "I" (services/studio-agents/agents.py, BRAND), and the
+ * profile speaks as "I". Code checks what it can see without a model: the length, the restyling, the hashtags and,
+ * on the page, "I".
+ */
+async function generatePlain(ctx: Parameters<Deps['generate']>[0]): ReturnType<Deps['generate']> {
+  const { slot, notes, recentHooks = [] } = ctx
+  const req = plainRequest(slot, notes, recentHooks)
+  const { result, trace } = await writeDirect(req.topic, req.brief, req.refs, { writer: req.writer, reviewer: req.reviewer, label: slot.audience === 'member' ? 'Write (profile, as you)' : 'Write (company page)' })
+  const draft = await createAgentDraft(req.topic, result, trace, [], req.sourceUrls, { plain: true })
+  for (const t of trace) if (t.usd) await recordSpend(draft.id, `Autopilot ${t.label}`, t.usd)
+  const text = plainForLinkedIn(draft.text)
+  const said = aboutTheWords(Array.isArray(result.review?.notes) ? result.review!.notes.map(String) : [])
+  const problems = [...plainPostProblems(text, req.maxWords), ...(slot.audience !== 'member' && firstPersonSingular(text) ? ['The company page speaks as "we": remove "I", "my" and "me".'] : [])]
+  const passed = result.review?.verdict === 'pass' && !problems.length && text.trim().length > 120
+  return { draftId: draft.id, text, verdict: passed ? 'pass' : 'revise', notes: [...problems, ...said].slice(0, 6) }
 }
 
 async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep']): ReturnType<Deps['generate']> {
   const { slot } = ctx
+  if (slot.audience) return generatePlain(ctx)
   const topic = slot.topic!
   const request = draftRequest(ctx)
   const { brief } = request
@@ -285,13 +355,15 @@ export function liveDeps(): Deps {
       .map(d => ({ at: d.published[0].at, title: d.topic, hook: firstLine(d.publishedText || d.text) })),
     links: linksHtml,
     generate: ctx => generate(ctx, sleep),
-    lastLook: ({ text, notes }) => lastLook('LinkedIn post', text, notes, MIN_POST),
+    lastLook: ({ text, notes, slot }) => lastLook('LinkedIn post', text, notes, MIN_POST, slot?.audience === 'member' ? 'profile' : slot?.audience === 'organization' ? 'page' : 'company', !!slot?.promo && typeof slot.promo.offer === 'number'),
+    record: () => recordFacts(),
+    promotions: () => allPromotions(),
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null
     },
     approve: async id => { await mutateDraft(id, x => { if (x.status === 'draft') x.status = 'approved' }) },
-    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary }),
+    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, reshareOf: opts.reshareOf }),
     tokens: async () => {
       const s = await getLinkedInState()
       const days = (iso?: string) => (iso ? Math.floor((Date.parse(iso) - Date.now()) / 86_400_000) : -1)

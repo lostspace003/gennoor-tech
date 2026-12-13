@@ -5,13 +5,23 @@
  *
  *   npx tsx scripts/autopilot-check.ts          must end with ALL OK
  *
- * It reads no secret and calls nothing: it only runs the pure functions the autopilot uses to build what it sends.
+ * It reads no secret and calls nothing: it only runs the pure functions the autopilot uses to build what it sends,
+ * and (section 13) a week of the autopilot itself with made-up writers and a LinkedIn that only records.
  * Run it before every pull request that touches src/lib/autopilot, src/lib/safe-text.ts or the writing rules.
  */
 import { cut, hasBrokenLetter, safeJson, wellFormed } from '@/lib/safe-text'
 import { toBold as boldText } from '@/lib/linkedin-format'
 import { HOOK_RULES, PILLARS, POST_FORMATS, buildBrief, echoedHook, firstLine, formatOf, freshEnough, pillarOf, pillarsFor } from '@/lib/autopilot/variety'
-import { READER_CHECK, aboutTheWords, articleRules, lastLookInput, lastLookRules, postRules, readLastLook, selfTalk } from '@/lib/writing-rules'
+import { PAGE_CHECK, PROFILE_CHECK, READER_CHECK, aboutTheWords, articleRules, firstPersonSingular, lastLookInput, lastLookRules, pageRules, plainPostProblems, postRules, profileRules, readLastLook, selfTalk } from '@/lib/writing-rules'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { dayEntries, newsAllowed, pickPromo, pickRecordFact } from '@/lib/autopilot/variety'
+import { recordFacts, recordText } from '@/lib/autopilot/record'
+import { credentials, learnStats } from '@/data/credentials'
+import { allPromotions, websiteCourses } from '@/data/course-promotions'
+import { applyAction, tick, type Deps } from '@/lib/autopilot/engine'
+import { DEFAULT_CONFIG, emptyState, type Slot, type State, type TargetKey } from '@/lib/autopilot/types'
+import { zonedToUtc } from '@/lib/autopilot/time'
+import { plainRequest, promoText } from '@/lib/autopilot/live'
 
 let failed = 0
 const ok = (name: string, pass: boolean, detail = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); if (!pass) failed++ }
@@ -130,5 +140,123 @@ const look = lastLookRules('LinkedIn post')
 ok('the last look is told not to judge style, and what does matter', /Do NOT judge style/.test(look) && /called free/.test(look) && /first person singular/.test(look) && /made up/.test(look) && look.length < 6_000, `${look.length}`)
 ok('it is given the reviewer\'s notes and the text', /REVIEWER'S NOTES/.test(lastLookInput('The words.', ['a note'])) && /- a note/.test(lastLookInput('The words.', ['a note'])) && /THE TEXT:\nThe words\./.test(lastLookInput('The words.', ['a note'])))
 
-console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
-process.exit(failed ? 1 : 0)
+// ---- 10. The profile and the page (owner, 13 December 2026: the Claude Duet posts did about 30 times better)
+const rec = recordText()
+const prof = profileRules('career', rec)
+ok('the profile speaks as "I" to working professionals and students, and does not explain exam names', /first person: "I"/.test(prof) && /students/.test(prof) && /Never explain an exam code or a product name/.test(prof))
+ok('the profile may use only the record, and the record is given', /Every claim about yourself comes from the RECORD/.test(prof) && prof.includes('AI-500') && prof.includes(`${learnStats.examsPassed} exams passed`))
+ok('every Microsoft and GitHub credential is in the record, with its date', credentials.every((c) => rec.includes(c.code) && rec.includes(String(new Date(`${c.earned}T00:00:00Z`).getUTCFullYear()))), `${recordFacts().length} facts`)
+ok('the profile post is plain text, under 180 words, 2 or 3 hashtags', /Plain text only/.test(prof) && /Under 180 words/.test(prof) && /Two or three hashtags/.test(prof))
+ok('a news post on the profile is "what I would do about it"', /What I would do about it/.test(profileRules('news', rec)))
+ok('the page speaks as "we", never "I", and puts the link in the first comment', /as "we"\. Never "I"/.test(pageRules()) && /first comment/.test(pageRules()))
+ok('the rules for everything else still forbid "free" and a price', /Nothing of ours is called "free"/.test(postRules()))
+ok('a course post may say complimentary or a price only from the offer given', /ONLY when the COURSE facts carry that offer/.test(prof) && /said exactly as given/.test(pageRules()))
+const good = 'I passed AI-500 on 3 October.\n\nIt took six weeks of evenings.\n\nWhich exam are you preparing for next?\n\n#AI500 #MicrosoftCertified'
+ok('a plain post of the right size passes the code checks', plainPostProblems(good, 180).length === 0, plainPostProblems(good, 180).join(' | '))
+ok('bold letters, ◆, 💡, too many words and too many hashtags are each caught', plainPostProblems(`${boldText('I passed')} ◆ 💡 ${'word '.repeat(190)} #A #B #C #D`, 180).length === 4)
+ok('"I" is found outside quotes, and not inside them or in a word', firstPersonSingular('Here is what I would do.') && !firstPersonSingular('Type "I am new here" into the box. Image and AI.'))
+const lookProfile = lastLookRules('LinkedIn post', { voice: 'profile' }), lookOffer = lastLookRules('LinkedIn post', { voice: 'page', offer: true })
+ok('the last look does not hold a profile post for "I"', /first person \("I", "my"\) is correct here/.test(lookProfile) && !/The author speaks in the first person singular/.test(lookProfile))
+ok('the last look lets "complimentary" through on a course post with an offer, and holds a made-up one', /"Complimentary" or the price the writer was given is fine/.test(lookOffer) && /not the offer the writer was given/.test(lookOffer))
+ok('the last look of a company post still holds "I" and "free"', /speaks in the first person singular/.test(lastLookRules('LinkedIn post')) && /called free, or a price/.test(lastLookRules('LinkedIn post')))
+ok('the rules still fit what the service accepts', prof.length < 20_000 && PROFILE_CHECK.length < 6_000 && PAGE_CHECK.length < 6_000, `${prof.length}`)
+
+// ---- 11. No restyling
+const restyled = `${boldText('I passed AI-500.')}\n\n◆ What it took\n▪ 40 hours 💡\n**Key**: practice.\n\n#AI500 #Azure #MicrosoftCertified #Extra`
+const plainOut = plainForLinkedIn(restyled)
+ok('plainForLinkedIn() undoes bold, symbols and emoji, and keeps 3 hashtags', plainOut === 'I passed AI-500.\n\n- What it took\n- 40 hours\nKey: practice.\n\n#AI500 #Azure #MicrosoftCertified', JSON.stringify(plainOut))
+ok('plainForLinkedIn() is the same when run twice', plainForLinkedIn(plainOut) === plainOut)
+
+// ---- 12. The week
+const week2 = [0, 1, 2, 3, 4, 5, 6].map((d) => dayEntries(d, DEFAULT_CONFIG))
+const prof7 = week2.flat().filter((e) => e.audience === 'member'), page7 = week2.flat().filter((e) => e.audience === 'organization')
+ok('the profile has 3 or 4 posts a week, mostly career, at most one news', prof7.length >= 3 && prof7.length <= 4 && prof7.filter((e) => e.stream === 'career').length >= 2 && prof7.filter((e) => e.stream === 'news').length <= 1, prof7.map((e) => e.stream).join(','))
+ok('the page has 2 or 3 posts of its own a week, a course or a lab, and no news', page7.length >= 2 && page7.length <= 3 && page7.every((e) => ['course', 'lab'].includes(e.stream)))
+ok('a switched-off target has no posts', dayEntries(1, { ...DEFAULT_CONFIG, targets: { member: false, organization: true } }).every((e) => e.audience === 'organization'))
+const H = (streams: string[]) => streams.map((st, i) => ({ at: `2026-12-0${i + 1}T00:00:00Z`, audience: 'member' as const, stream: st as 'career' }))
+ok('news is never one post in three or more', !newsAllowed(H([])) && !newsAllowed(H(['career', 'news'])) && !newsAllowed(H(['career', 'career', 'news', 'career'])) && newsAllowed(H(['career', 'career'])) && newsAllowed(H(['news', 'career', 'career', 'career', 'career'])))
+const facts = [{ key: 'a', line: 'A' }, { key: 'b', line: 'B' }, { key: 'c', line: 'C' }]
+ok('a career post takes a fact never used, then the one used longest ago', pickRecordFact(facts, [{ at: '2026-12-01', recordKey: 'a' }])?.key === 'b' && pickRecordFact(facts, [{ at: '2026-12-03', recordKey: 'a' }, { at: '2026-12-01', recordKey: 'b' }, { at: '2026-12-02', recordKey: 'c' }])?.key === 'b')
+const PROMOS = [
+  { key: 'x', type: 'course' as const, status: 'available' as const, offers: [{ kind: 'complimentary' }, { kind: 'paid' }] },
+  { key: 'y', type: 'course' as const, status: 'upcoming' as const },
+  { key: 'z', type: 'course' as const, status: 'available' as const, offers: [{ kind: 'complimentary', until: '2026-01-01' }] },
+]
+ok('an upcoming course comes first', pickPromo(PROMOS, [], 'course', '2026-12-14')?.promo.key === 'y')
+const r1 = pickPromo(PROMOS, [{ at: '1', promo: 'y' }, { at: '2', promo: 'z' }], 'course', '2026-12-14')
+const r2 = pickPromo(PROMOS, [{ at: '1', promo: 'y' }, { at: '2', promo: 'z' }, { at: '3', promo: 'x', offer: r1?.offer }], 'course', '2026-12-14', ['y', 'z'])
+ok('a course\'s offers take turns: sometimes complimentary, sometimes paid', r1?.promo.key === 'x' && r2?.promo.key === 'x' && r1.offer !== r2.offer && [r1.offer, r2.offer].sort().join() === '0,1')
+ok('an offer past its last day is not used', pickPromo([PROMOS[2]], [], 'course', '2026-12-14')?.offer === undefined)
+ok('a lab post takes a course when there is no lab', pickPromo(PROMOS, [], 'lab', '2026-12-14')?.promo.type === 'course')
+ok('nothing to promote is nothing, not a guess', pickPromo([], [], 'course', '2026-12-14') === null)
+ok('every promoted link is on gennoor.com or udemy.com', allPromotions().every((p) => ['gennoor.com', 'www.udemy.com', 'udemy.com'].includes(new URL(p.url).hostname) && (p.offers || []).every((o) => !o.url || ['gennoor.com', 'www.udemy.com', 'udemy.com'].includes(new URL(o.url).hostname))), `${allPromotions().length} courses`)
+ok('a course post with no offer is told to say nothing about price', /NO OFFER: say nothing about price/.test(promoText({ key: 'k', where: 'website', type: 'course', title: 'T', status: 'available', url: 'https://gennoor.com/x' })))
+ok('a course post with an offer is given it word for word', promoText(websiteCourses()[0], 0).includes(websiteCourses()[0].offers![0].text))
+
+// ---- 13. A week of the autopilot, with nothing sent anywhere
+async function simulatedWeek() {
+  const at = (date: string, hhmm: string) => zonedToUtc(date, hhmm, 'Asia/Kolkata')
+  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG } } }
+  const w = { now: at('2026-12-14', '05:10'), published: [] as { id: string; t: TargetKey; reshareOf?: string }[], alerts: [] as string[], gen: 0, slots: [] as Slot[] }
+  const POST = 'I passed AI-500 on 3 October.\n\nIt took six weeks of evenings.\n\nWhich exam are you preparing for next?\n\n#AI500 #MicrosoftCertified'
+  const OPENINGS = ['Six weeks of evenings went into one exam.', 'Our multi-agent course has a new home.', 'Practice tests changed how I study.', 'Students keep asking which certification comes first.', 'Regulators moved faster than expected this month.', 'A lab beats a lecture for agents.', 'Fabric surprised me twice last year.']
+  const d: Deps = {
+    now: () => w.now, load: async () => JSON.parse(JSON.stringify(store.s)), save: async (x) => { store.s = JSON.parse(JSON.stringify(x)) }, sleep: async () => {},
+    research: async () => [{ title: 'A new AI rule', angle: 'a', date: '2026-12-19', sources: [{ title: 's', url: 'https://example.com/s' }] }],
+    generate: async ({ slot }) => { w.gen++; w.slots.push(slot); return { draftId: `d${w.gen}`, text: `${OPENINGS[(w.gen - 1) % OPENINGS.length]}\n\n${POST}`, verdict: 'pass', notes: [] } },
+    draft: async (id) => ({ text: POST, publishedAs: w.published.filter((p) => p.id === id).map((p) => p.t) }),
+    approve: async () => {},
+    publish: async (id, t, o) => { w.published.push({ id, t, reshareOf: o.reshareOf }); return { urn: `urn:li:share:${id}-${t}` } },
+    tokens: async () => ({ organization: { ok: true, days: 30 }, member: { ok: true, days: 30 } }),
+    alert: async (subject) => { w.alerts.push(subject) },
+    record: () => recordFacts(), promotions: () => allPromotions(), links: () => '',
+  }
+  const run = async (date: string, hhmm: string) => { w.now = at(date, hhmm); await tick(d) }
+  const day = (date: string) => store.s.days[date]
+  // A slot planned the old way on Sunday (the page's daily news) is not posted after this change.
+  store.s.days['2026-12-13'] = { date: '2026-12-13', researchAttempts: 1, researchedAt: '2026-12-13T00:00:00Z', slots: [{ id: '2026-12-13-2', date: '2026-12-13', at: at('2026-12-13', '17:00').toISOString(), kind: 'post', weekend: true, status: 'ready', draftId: 'old', approved: true, genAttempts: 0, regens: 0, updatedAt: '', targets: { organization: { status: 'pending', at: at('2026-12-13', '17:00').toISOString(), attempts: 0 } } }] }
+  await run('2026-12-14', '05:10')
+  ok('a slot planned the old way is skipped, not posted', day('2026-12-13').slots[0].status === 'skipped' && !w.published.some((p) => p.id === 'old'))
+  const mon = day('2026-12-14').slots
+  ok('Monday: one profile career post, reposted by the page two hours later', mon.length === 1 && mon[0].audience === 'member' && mon[0].stream === 'career' && !!mon[0].topic?.recordKey && Date.parse(mon[0].targets.organization!.at) - Date.parse(mon[0].targets.member!.at) === 120 * 60_000)
+  ok('the plan is made once a day, not again at the next check', (await (async () => { const id = mon[0].topic?.title; await run('2026-12-14', '05:25'); return day('2026-12-14').slots[0].topic?.title === id })()))
+  await run('2026-12-14', '05:40')
+  ok('the profile post is written ahead and you are asked to approve it', day('2026-12-14').slots[0].status === 'ready' && w.alerts.some((a) => /Approve your profile post/.test(a)))
+  await run('2026-12-14', '08:31')
+  ok('even with auto-publish on, nothing goes out in your name before you approve it', w.published.length === 0)
+  applyAction(store.s, day('2026-12-14').slots[0].id, 'approve', at('2026-12-14', '08:40'))
+  await run('2026-12-14', '08:45')
+  ok('once approved, the profile posts its own post', w.published.length === 1 && w.published[0].t === 'member' && !w.published[0].reshareOf)
+  await run('2026-12-14', '10:50')
+  ok('the page reposts the profile post (a repost, with the profile post as its parent)', w.published.length === 2 && w.published[1].t === 'organization' && w.published[1].reshareOf === 'urn:li:share:d1-member')
+  ok('the slot is done', day('2026-12-14').slots[0].status === 'done')
+  await run('2026-12-15', '05:10'); await run('2026-12-15', '07:10'); await run('2026-12-15', '11:01')
+  const tue = day('2026-12-15').slots
+  ok('Tuesday: the page\'s own course post, as "we", goes out by itself in auto mode', tue.length === 1 && tue[0].audience === 'organization' && tue[0].stream === 'course' && !!tue[0].promo && w.published.some((p) => p.t === 'organization' && p.id === tue[0].draftId && !p.reshareOf))
+  ok('it is not reposted to the profile', !tue[0].targets.member)
+  // Wednesday's profile post is never approved: the page has nothing to repost.
+  await run('2026-12-16', '05:10'); await run('2026-12-16', '07:10'); await run('2026-12-16', '12:00')
+  ok('an unapproved profile post never goes out, and neither does its repost', !w.published.some((p) => p.id === day('2026-12-16').slots[0].draftId))
+  for (const date of ['2026-12-17', '2026-12-18', '2026-12-19']) { await run(date, '05:10'); await run(date, '07:30') }
+  const fri = day('2026-12-18').slots[0], sat = day('2026-12-19').slots[0]
+  ok('Friday: a course post on the profile', fri.audience === 'member' && fri.stream === 'course' && !!fri.promo)
+  ok('Saturday: news on the profile when it is within one post in three', sat.audience === 'member' && sat.stream === 'news' && sat.topic?.title === 'A new AI rule')
+  const req = plainRequest(sat, [], [])
+  ok('what the news writer is given: "what I would do", the record, the story, no "never I"', /What I would do about it/.test(req.writer) && req.writer.includes('AI-500') && req.topic === 'A new AI rule' && req.refs.includes('The story:') && !/Never the first person singular/.test(req.writer))
+  const courseReq = plainRequest(fri, [], [])
+  ok('a course post\'s first comment carries the course\'s own link', courseReq.sourceUrls[0].startsWith('https://gennoor.com/'))
+  // A second news day straight after is a career post instead.
+  store.s.config.profilePlan = [...store.s.config.profilePlan, { day: 0, time: '09:30', stream: 'news' }]
+  await run('2026-12-20', '05:10')
+  ok('news two days running becomes a career post', day('2026-12-20').slots[0].stream === 'career')
+  // A page course day with nothing to promote is held, and you are told what is missing.
+  const s2: State = { ...emptyState(), config: { ...DEFAULT_CONFIG } }; store.s = s2
+  d.promotions = () => []
+  await run('2026-12-15', '05:10')
+  ok('a course day with no course in the list is held and you are told what to add', day('2026-12-15').slots[0].status === 'held' && w.alerts.some((a) => /needs something from you/.test(a)))
+}
+
+simulatedWeek().then(() => {
+  console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
+  process.exit(failed ? 1 : 0)
+}).catch((e) => { console.error(e); process.exit(1) })

@@ -98,6 +98,25 @@ export function formatForLinkedIn(raw: string, opts: FormatOptions = {}): string
   return out
 }
 
+/**
+ * Plain text for the owner's profile and the company page's own posts (owner, 13 December 2026: "No restyling: plain
+ * text, no bold letters or ◆ 💡"). The opposite of `formatForLinkedIn`: bold letters back to plain ones, no
+ * **markers**, no house symbols or emoji, list lines as "- ", and the hashtags on one last line, at most `maxTags`.
+ * Pure and idempotent.
+ */
+export function plainForLinkedIn(raw: string, maxTags = 3): string {
+  let t = toPlain((raw || '').replace(/\r\n?/g, '\n')).replace(/\*\*([^*\n]+?)\*\*/g, '$1').replace(/\*\*/g, '')
+  const tags = extractHashtags(t).slice(0, maxTags)
+  t = t.replace(/(^|[\s(])#[A-Za-z][A-Za-z0-9_]{1,40}/g, (_m, pre: string) => pre)
+  // House marks at the start of a line become a plain list dash; anywhere else they go.
+  t = t.replace(/^[ \t]*[▪▸•◆✓↳→][ \t]*/gm, '- ').replace(/[▪▸◆✓↳]/g, '')
+  t = t.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\uFE0F/g, '')
+  t = t.replace(/^- *$/gm, '').replace(/[ \t]+$/gm, '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim()
+  const line = tags.join(' ')
+  const out = line ? `${t}\n\n${line}` : t
+  return [...out].length > LIMIT ? [...out].slice(0, LIMIT).join('') : out
+}
+
 /** The instructions given to every model that writes a LinkedIn post, so drafts arrive in the same shape. */
 /** Owner's house shape for every LinkedIn post (2026-11-08): problem hook, short bullets, compact, link in the first comment. */
 export const HOOK_BULLETS_RULES = `Shape of every post:

@@ -9,13 +9,17 @@ import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/compone
 
 type Kind = 'post' | 'poll' | 'motion'
 interface SlotCfg { time: string; kind: Kind }
+type Stream = 'career' | 'news' | 'course' | 'lab'
+interface PlanEntry { day: number; time: string; stream: Stream }
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const STREAMS: Record<Stream, string> = { career: 'Career', news: 'News, my view', course: 'Course', lab: 'Lab' }
 interface Config {
   enabled: boolean; mode: 'auto' | 'review'; tz: string; weekdaySlots: SlotCfg[]; weekendSlots: SlotCfg[]; targets: { organization: boolean; member: boolean }
-  profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
+  profileMode?: 'reshare' | 'own'; profilePlan: PlanEntry[]; pagePlan: PlanEntry[]; pageReposts: boolean; pageRepostMinutes: number; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
 }
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string }
-interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>> }
+interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; approved?: boolean; audience?: 'organization' | 'member'; stream?: Stream; regens: number; targets: Partial<Record<'organization' | 'member', Target>> }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
   config: Config; days: Day[]; previews: Record<string, { text: string; hasImage: boolean; motion: boolean; poll?: { question: string; options: string[] }; trace?: { label: string; output: string; usd: number }[] }>
@@ -72,7 +76,7 @@ export default function AutopilotPage() {
   }
   async function toggle() {
     if (!d) return
-    if (!d.config.enabled && !confirm(`Turn the autopilot ON?\n\nIt will research topics, write ${d.config.dailyMax} posts a day and publish them to ${[d.config.targets.organization && 'your company page', d.config.targets.member && 'your profile'].filter(Boolean).join(' and ')} at the times below, without asking you first. Anything you post yourself is skipped. You can switch it off at any time.`)) return
+    if (!d.config.enabled && !confirm(`Turn the autopilot ON?\n\nIt will write ${d.config.profilePlan.length} posts a week for your profile, each one waiting for your approval, and ${d.config.pagePlan.length} a week for the company page${d.config.mode === 'auto' ? ', which go out by themselves' : ''}. Anything you post yourself is skipped. You can switch it off at any time.`)) return
     await patch({ enabled: !d.config.enabled }, d.config.enabled ? 'Autopilot is off. Nothing more will be posted.' : 'Autopilot is on. The next check will plan today.')
   }
   const set = (p: Partial<Config>) => { setCfg(c => (c ? { ...c, ...p } : c)); setDirty(true) }
@@ -95,7 +99,9 @@ export default function AutopilotPage() {
       <div className={`rounded-xl border bg-raised shadow-sm p-3 ${s.status === 'held' ? 'border-amber-300' : 'border-gray-200'}`}>
         <div className="flex items-center gap-2 text-xs">
           <span className="font-semibold text-sm">{time(s.at)}</span>
-          <span className="inline-flex items-center gap-1 text-gray-500"><K className="w-3.5 h-3.5" />{KIND[s.kind].l}</span>
+          {s.audience
+            ? <span className="text-gray-500">{s.audience === 'member' ? 'Your profile' : 'Company page'}{s.stream ? ` · ${STREAMS[s.stream]}` : ''}</span>
+            : <span className="inline-flex items-center gap-1 text-gray-500"><K className="w-3.5 h-3.5" />{KIND[s.kind].l}</span>}
           {s.manual && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 text-xs">you are handling it</span>}
           <span className={`ml-auto px-2 py-0.5 rounded text-xs ${st.tone}`}>{st.label}</span>
         </div>
@@ -103,9 +109,9 @@ export default function AutopilotPage() {
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {(['organization', 'member'] as const).map(t => s.targets[t] && (
+          {(s.audience === 'member' ? (['member', 'organization'] as const) : (['organization', 'member'] as const)).map(t => s.targets[t] && (
             <span key={t} title={s.targets[t]!.reason} className={`text-xs px-1.5 py-0.5 rounded border ${s.targets[t]!.status === 'done' || s.targets[t]!.status === 'manual' ? 'border-emerald-200 text-emerald-700 bg-emerald-50' : s.targets[t]!.status === 'held' || s.targets[t]!.status === 'failed' ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-gray-200 text-gray-600'}`}>
-              {t === 'organization' ? 'Page' : 'Profile'} · {TARGET[s.targets[t]!.status]}{['pending', 'publishing'].includes(s.targets[t]!.status) ? ` ${time(s.targets[t]!.at)}` : ''}
+              {t === 'organization' ? (s.audience === 'member' ? 'Page repost' : 'Page') : 'Profile'} · {TARGET[s.targets[t]!.status]}{['pending', 'publishing'].includes(s.targets[t]!.status) ? ` ${time(s.targets[t]!.at)}` : ''}
             </span>
           ))}
         </div>
@@ -120,6 +126,7 @@ export default function AutopilotPage() {
           {s.draftId && <Link href={`/admin/social?draft=${s.draftId}`} className={btn}><ExternalLink className="w-3 h-3" />Open &amp; edit</Link>}
           {!s.draftId && s.manual && <Link href={`/admin/social?task=${s.id}`} className={btn}><ExternalLink className="w-3 h-3" />Open in Social Studio</Link>}
           {s.draftId && !['done', 'skipped'].includes(s.status) && <button disabled={!!busy} onClick={() => act('post-now', s.id)} className={btn}><Send className="w-3 h-3" />Post now</button>}
+          {s.status === 'ready' && !s.approved && (s.audience === 'member' || d.config.mode === 'review') && <button disabled={!!busy} onClick={() => act('approve', s.id)} className={btn} title="Nothing goes out in your name until you approve it"><Check className="w-3 h-3" />Approve</button>}
           {s.status === 'held' && <button disabled={!!busy} onClick={() => act('release', s.id)} className={btn}><Check className="w-3 h-3" />Release</button>}
           {!['done', 'skipped'].includes(s.status) && !s.manual && <button disabled={!!busy} onClick={() => act('manual', s.id)} className={btn} title="The autopilot will not touch this slot"><Hand className="w-3 h-3" />I'll handle it</button>}
           {s.manual && !s.ownDraft && <button disabled={!!busy} onClick={() => act('resume', s.id)} className={btn}><RotateCcw className="w-3 h-3" />Hand back</button>}
@@ -132,7 +139,7 @@ export default function AutopilotPage() {
   return (
     <div className="w-full p-4 lg:p-5">
       <div className="flex items-center justify-between mb-3">
-        <h1 className="text-xl font-semibold tracking-tight">LinkedIn autopilot<InfoTip text="Researches what the industry is talking about, writes four posts a day across Microsoft, Google, AWS and the wider AI world, and publishes them at audience-friendly times. Anything you post yourself first is skipped automatically." /></h1>
+        <h1 className="text-xl font-semibold tracking-tight">LinkedIn autopilot<InfoTip text="Writes a few posts a week for your profile, in your own voice and from your real record (career and certification posts, your courses, and news at most one post in three), each waiting for your approval. The company page posts a course or a lab of its own and reposts your posts with one line." /></h1>
       </div>
       {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
       {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
@@ -151,7 +158,7 @@ export default function AutopilotPage() {
           </div>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-500">
-          <span>{on ? `${d.config.dailyMax} posts a day, every day · ${d.config.tz}` : 'Nothing is posted while this is off.'}</span>
+          <span>{on ? `Profile ${d.config.profilePlan.length} a week (you approve each) · page ${d.config.pagePlan.length} a week${d.config.pageReposts ? ' plus reposts' : ''} · ${d.config.tz}` : 'Nothing is posted while this is off.'}</span>
           <span>Last check: {d.lastTick ? `${time(d.lastTick)} (${d.lastTickNote || 'idle'})` : 'never'}</span>
           <button disabled={!!busy || !on} onClick={() => act('tick')} className={`${btn} ml-auto`}>{busy === 'tick' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Play className="w-3 h-3" />}Check now</button>
         </div>
@@ -160,7 +167,7 @@ export default function AutopilotPage() {
       <h2 className="text-sm font-semibold mb-2">Today · {dayLabel(todayKey)}</h2>
       {today?.researchError && <div className="mb-2 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3 py-2">Planning problem (attempt {today.researchAttempts} of 4): {today.researchError}</div>}
       {!today || !today.slots.length ? (
-        <div className="rounded-xl border border-dashed border-gray-300 bg-raised/50 text-sm text-gray-500 p-8 text-center mb-4">{on ? `Today's plan is made after ${d.config.researchTime} (${d.config.tz}). The next check will pick it up.` : 'Turn the autopilot on and today\'s four posts will appear here.'}</div>
+        <div className="rounded-xl border border-dashed border-gray-300 bg-raised/50 text-sm text-gray-500 p-8 text-center mb-4">{on ? (today ? 'No post is planned for today.' : `Today's plan is made after ${d.config.researchTime} (${d.config.tz}). The next check will pick it up.`) : 'Turn the autopilot on and today\'s posts will appear here.'}</div>
       ) : <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-3 mb-4">{today.slots.map(s => <SlotCard key={s.id} s={s} />)}</div>}
 
       <div className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4">
@@ -195,13 +202,19 @@ export default function AutopilotPage() {
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>
         <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-400">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
         <div className="px-4 pb-4 grid lg:grid-cols-2 gap-5 border-t border-gray-100 pt-4">
-          {(['weekdaySlots', 'weekendSlots'] as const).map(k => (
+          {(['profilePlan', 'pagePlan'] as const).map(k => (
             <div key={k}>
-              <div className="text-xs font-semibold mb-1.5">{k === 'weekdaySlots' ? 'Weekday times (Mon to Fri)' : 'Weekend times (Sat and Sun)'}<InfoTip text="When each post goes out, in the time zone below. Four times that catch India's morning and lunch, the Gulf and Europe in the afternoon, and the US East Coast morning." /></div>
-              <div className="space-y-1.5">{cfg[k].map((s, i) => (
-                <div key={i} className="flex gap-2"><input type="time" value={s.time} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)) })} className={`${field} w-32`} />
-                  <select value={s.kind} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, kind: e.target.value as Kind } : x)) })} className={field}><option value="post">Text post</option><option value="poll">Poll</option></select></div>
-              ))}</div>
+              <div className="text-xs font-semibold mb-1.5">{k === 'profilePlan' ? 'Your profile, each week' : 'The company page, each week'}<InfoTip text={k === 'profilePlan' ? 'Three or four posts a week, mostly career and certification. A news day becomes a career post when news would be more than one post in three. Each post waits for your approval.' : 'Two or three posts a week of its own, as "we": a course or a lab, the link in the first comment. A lab day takes a course while there is no lab in the list.'} /></div>
+              <div className="space-y-1.5">{cfg[k].map((e, i) => (
+                <div key={i} className="grid grid-cols-2 gap-2 sm:flex">
+                  <select aria-label="Day" value={e.day} onChange={ev => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, day: Number(ev.target.value) } : x)) })} className={`${field} sm:w-32`}>{DAYS.map((n, v) => <option key={v} value={v}>{n}</option>)}</select>
+                  <input aria-label="Time" type="time" value={e.time} onChange={ev => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, time: ev.target.value } : x)) })} className={`${field} sm:w-32`} />
+                  <select aria-label="About" value={e.stream} onChange={ev => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, stream: ev.target.value as Stream } : x)) })} className={field}>{(k === 'profilePlan' ? (['career', 'news', 'course'] as Stream[]) : (['course', 'lab'] as Stream[])).map(v => <option key={v} value={v}>{STREAMS[v]}</option>)}</select>
+                  <button onClick={() => set({ [k]: cfg[k].filter((_, j) => j !== i) })} className={`${btn} justify-center`}>Remove</button>
+                </div>
+              ))}
+              {cfg[k].length < (k === 'profilePlan' ? 4 : 3) && <button onClick={() => set({ [k]: [...cfg[k], { day: 1, time: '08:30', stream: k === 'profilePlan' ? 'career' : 'course' }] })} className={btn}>Add a post</button>}
+              </div>
             </div>
           ))}
           <div className="grid grid-cols-2 gap-3 text-xs text-gray-500">
@@ -209,11 +222,11 @@ export default function AutopilotPage() {
             <label>Alert email<input value={cfg.alertEmail} onChange={e => set({ alertEmail: e.target.value })} className={field} /></label>
             <label>Research at<input type="time" value={cfg.researchTime} onChange={e => set({ researchTime: e.target.value })} className={field} /></label>
             <label>Morning summary email at<input type="time" value={cfg.digestTime} onChange={e => set({ digestTime: e.target.value })} className={field} /></label>
-            <label>Your profile shares it as<InfoTip text="Repost: your profile reposts the company page post with a short note from you, so the page post gets the reach. Own post: your profile publishes its own version with a different opening line. Either way, every post gets a meaningful first comment from its author." /><select value={cfg.profileMode ?? 'reshare'} onChange={e => set({ profileMode: e.target.value as 'reshare' | 'own' })} className={field}><option value="reshare">Repost of the page post, with a short note</option><option value="own">Its own post</option></select></label>
-            <label>Profile post follows page by (min)<input type="number" value={cfg.staggerMinutes} onChange={e => set({ staggerMinutes: Number(e.target.value) })} className={field} /></label>
+            <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.pageReposts} onChange={e => set({ pageReposts: e.target.checked })} />The page reposts your posts</label>
+            <label>Page repost after (min)<input type="number" value={cfg.pageRepostMinutes} onChange={e => set({ pageRepostMinutes: Number(e.target.value) })} className={field} /></label>
             <label>Skip a post if later than (min)<input type="number" value={cfg.missedGraceMinutes} onChange={e => set({ missedGraceMinutes: Number(e.target.value) })} className={field} /></label>
-            <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.organization} onChange={e => set({ targets: { ...cfg.targets, organization: e.target.checked } })} />Post to the company page</label>
-            <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.member} onChange={e => set({ targets: { ...cfg.targets, member: e.target.checked } })} />Post to my profile</label>
+            <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.organization} onChange={e => set({ targets: { ...cfg.targets, organization: e.target.checked } })} />Company page posts</label>
+            <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.member} onChange={e => set({ targets: { ...cfg.targets, member: e.target.checked } })} />Profile posts</label>
           </div>
           <div className="space-y-3">
             <label className="block text-xs text-gray-500">Topic areas (one per line)<textarea rows={7} value={cfg.topics.join('\n')} onChange={e => set({ topics: e.target.value.split('\n') })} className={field} /></label>

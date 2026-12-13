@@ -92,6 +92,123 @@ export const articleRules = () => [READER, PLAIN, ARTICLE_CRAFT, TRUTH].join('\n
 /** The short form, for a model with a small job (a poll's introduction, a repost line, a tidy-up). */
 export const shortRules = () => `Write for a manager who is not technical: everyday words, short sentences, every technical word explained in a few plain words the first time. Say the point first. No clever frame ("X is not a Y story, it is a Z story"), no hype, no filler. Never the first person singular. Nothing of ours is called "free"; no price, no customer's name, no promised result. Only the facts given.`
 
+// ---- The personal profile and the company page (owner, 13 December 2026) ----------------------------------------------
+//
+// The owner's own posts about the Claude Duet did about 30 times better than the page's daily news. They were
+// written as the owner, about real work, for people who do this work, in plain text. So the profile has rules of
+// its own: it speaks as "I", its reader is a working AI or Microsoft professional or a student, an exam code or a
+// product name is not explained, and it may only use the facts of the owner's real record (`src/lib/autopilot/record.ts`).
+// The company page speaks as "we", about a course or a lab. A course post may say an offer is complimentary or
+// state a price, but only an offer the owner put in `src/data/course-promotions.ts`.
+
+/** Who reads the owner's profile. */
+export const PROFILE_READER = `WHO READS THIS
+People who do AI work or are getting there: AI and Microsoft professionals (engineers, consultants, architects, trainers), people preparing for a certification, and students. They know what AI-102, AI-900, Azure, Copilot Studio or Microsoft Fabric are. Never explain an exam code or a product name: that reads as talking down. Explain only a truly new word that most of them would not know yet.`
+
+/** How the profile speaks. */
+export const PROFILE_VOICE = `VOICE
+- You are writing as the owner, in the first person: "I", "my", "me". One person telling peers what they did, what it took and what they learned. Not a company, not a brochure.
+- Specific and honest: the exam, the date, the hours, the mistake, the thing that surprised you. Only from the RECORD and the facts given.
+- Short sentences in everyday words. No hype, no filler, no clever frame ("X is not a Y story"), no "Excited to share", no "Thrilled to announce".
+- A point of view a peer can use: what you would do, what you would skip, what you would study first.`
+
+/** What a profile post looks like. */
+export const PROFILE_CRAFT = `HOW TO WRITE THE POST
+1. Plain text only. No bold letters, no **asterisks**, no symbols such as ◆ ▪ ✓ → 💡, no emoji. Paragraphs of one to three short sentences with a blank line between them. A short list only when the items are truly parallel, each line starting with "- ".
+2. Under 180 words, hashtags included. Shorter is better.
+3. The first line is under 14 words and is about you and something real: "I passed AI-500 on 3 October.", "I have now built two courses on Azure AI agents." No question, no definition, no greeting as the first line.
+4. Then what it took or what happened, then what you learned, then one thing the reader can do with it.
+5. End with one specific question a peer can answer from their own work or study ("Which exam are you preparing for next?"), or one plain takeaway. Never "Thoughts?" or "Agree?".
+6. Two or three hashtags on the last line, CamelCase, specific (#AI103, #MicrosoftCertified, #AzureAI). None inside a sentence.
+7. No link in the post: a link goes in the first comment, which is posted by itself.
+8. Different every time. The notes list recent openings: do not reuse their first words, their shape or their structure.`
+
+/** The streams of the profile, each with its own guide. */
+export const PROFILE_STREAMS: Record<string, string> = {
+  career: 'A CAREER POST about one item of the RECORD: an exam passed, a certification, a training given, a course built, the learning behind it. Say what it was, what it took (time, the hard part, how you prepared), and what a peer should know before they try. One item only.',
+  news: 'A NEWS POST: one story from the facts given, told in two or three sentences, then "What I would do about it": two or three concrete things you would do this week as someone who builds and teaches this, from your own record where it fits. The news is the reason; what you would do is the point.',
+  course: 'A COURSE POST about one of your own courses, from the COURSE facts given: who it is for, what they will be able to do after it, why you built it, and where to find it (the link goes in the first comment). Say the offer exactly as given, no more. If no offer is given, say nothing about price.',
+}
+
+/** What is always true on the profile. */
+export const PROFILE_TRUTH = `ALWAYS TRUE
+- Every claim about yourself comes from the RECORD below, word for word in substance: the exam codes, the dates, the numbers. Never add a certification, a date, an employer, a client, a number of students or a result that is not there. If the RECORD does not say it, do not say it.
+- A story in the news comes only from the facts given. Never invent a number, a quote, a name, a date or a link.
+- Never name a customer. Never promise a result to the reader (a pass, a job, a salary, a rank).
+- A course is called complimentary or given a price ONLY when the COURSE facts carry that offer. Otherwise nothing about price, and nothing is called free.`
+
+/** How the company page speaks. */
+export const PAGE_VOICE = `VOICE AND READER
+- You are writing for the Gennoor Tech company page, as "we". Never "I".
+- The reader is an AI or Microsoft professional, a team lead or a student who wants to learn this work. Exam codes and product names are not explained.
+- One course or one lab per post: what it is, who it is for, what you can do after it, where it is (the link goes in the first comment).
+
+HOW TO WRITE THE POST
+1. Plain text, no bold letters, no symbols such as ◆ ▪ ✓ → 💡, no emoji. Short paragraphs.
+2. Under 150 words. The first line under 14 words, concrete: the course, the lab or what it lets you do.
+3. End with one plain line on where to find it ("The link is in the first comment.") or one specific question.
+4. Two or three CamelCase hashtags on the last line.
+5. No link in the post.
+
+ALWAYS TRUE
+- Only the COURSE facts given: its name, its level, what it covers, where it is. Never invent a learner count, a rating, a date or a result.
+- The offer is said exactly as given (complimentary, a price, a date it ends). If no offer is given, nothing about price, and nothing is called free.
+- Never name a customer, never name a trainer ("an industry expert" if one must be mentioned), never promise a pass.`
+
+/** Everything the writer of a profile post is given. `record` is the fact sheet; `stream` one of PROFILE_STREAMS. */
+export const profileRules = (stream: string, record: string) =>
+  [PROFILE_READER, PROFILE_VOICE, PROFILE_CRAFT, `THIS POST\n${PROFILE_STREAMS[stream] || PROFILE_STREAMS.career}`, PROFILE_TRUTH, `RECORD (the only facts about yourself you may use)\n${record}`].join('\n\n')
+/** Everything the writer of a company page post is given. */
+export const pageRules = () => PAGE_VOICE
+
+/** What the reviewer of a profile post checks first. */
+export const PROFILE_CHECK = `WHAT YOU ARE CHECKING: the words a reader will see, and nothing else. They may reach you wrapped in JSON, as the value of "text". That wrapping is the writer's own and it is correct: never comment on it, never ask for other keys, and read "\\n" as a line break. The JSON shape asked for at the end of these instructions is for YOUR reply only.
+
+This post is written by a person on their own profile, in the first person ("I", "my"): that is correct, never ask to change it. Its readers are AI and Microsoft professionals and students: an exam code or a product name that is not explained is correct.
+
+Answer "revise" and quote the exact words if any of these is true:
+- a claim about the author (an exam, a date, a number, a course, a training) is not in the RECORD or the facts given;
+- a news fact is not in the facts given;
+- it is 180 words or more, or it has bold letters, asterisks, ◆, 💡 or other emoji, or not two or three hashtags;
+- the first line is a question, a greeting, a definition or "Excited to";
+- something is called free or complimentary, or a price is given, that the COURSE facts do not carry;
+- a customer is named, or a result is promised to the reader;
+- the text talks about itself: a draft, a revision, a reviewer, the sources it was given.
+Answer "pass" otherwise. Do not ask for a revision for anything smaller.`
+
+/** What the reviewer of a company page post checks first. */
+export const PAGE_CHECK = `WHAT YOU ARE CHECKING: the words a reader will see, and nothing else. They may reach you wrapped in JSON, as the value of "text". That wrapping is the writer's own and it is correct: never comment on it, never ask for other keys, and read "\\n" as a line break. The JSON shape asked for at the end of these instructions is for YOUR reply only.
+
+This post is the company page speaking as "we" to AI and Microsoft professionals and students: an exam code or a product name that is not explained is correct.
+
+Answer "revise" and quote the exact words if any of these is true:
+- a fact about the course or the lab is not in the COURSE facts given;
+- "I", "my" or "me" is used;
+- it is 150 words or more, or it has bold letters, asterisks, ◆, 💡 or other emoji, or not two or three hashtags;
+- something is called free or complimentary, or a price is given, that the COURSE facts do not carry;
+- a customer or a trainer is named, or a result is promised;
+- the text talks about itself.
+Answer "pass" otherwise.`
+
+/**
+ * What code can see in a profile or page post without a model: the length, the restyling and the hashtags.
+ * `maxWords` is 180 for the profile, 150 for the page. Returns the problems, empty when there are none.
+ */
+export function plainPostProblems(text: string, maxWords: number): string[] {
+  const out: string[] = []
+  const words = text.split(/\s+/).filter(Boolean).length
+  if (words >= maxWords) out.push(`The post has ${words} words; keep it under ${maxWords}, hashtags included.`)
+  // Unicode bold letters (Mathematical Sans-Serif Bold), markdown bold, and the house symbols the page used to add
+  if (/[\u{1D5D4}-\u{1D7FF}]/u.test(text) || /\*\*/.test(text)) out.push('The post has bold letters or **asterisks**: plain text only.')
+  if (/[◆▪✓↳💡]|\p{Extended_Pictographic}/u.test(text)) out.push('The post has symbols or emoji (◆ ▪ ✓ 💡 ...): plain text only.')
+  const tags = (text.match(/(^|\s)#[A-Za-z][A-Za-z0-9_]+/g) || []).length
+  if (tags < 2 || tags > 3) out.push(`The post has ${tags} hashtags; use two or three on the last line.`)
+  return out
+}
+
+/** "I", "my" or "me" outside quotation marks. */
+export const firstPersonSingular = (text: string) => /(^|[^A-Za-z'’])(I|I'm|I’m|I've|I’ve|I'd|I’d|I'll|I’ll|my|me|mine|myself)(?![A-Za-z])/.test(text.replace(/"[^"\n]*"|“[^”\n]*”/g, ' '))
+
 // ---- A remark is not a reason to hold ------------------------------------------------------------------------------------
 //
 // The owner, 20 November 2026, on an email "Autopilot held a post for your review": "Why is autopilot holding post
@@ -110,18 +227,31 @@ const ABOUT_THE_WRAPPING = /\b(reply|response|output|answer)\b[^.]{0,80}\b(JSON|
 export const aboutTheWords = (notes: unknown): string[] =>
   (Array.isArray(notes) ? notes : []).map(n => String(n ?? '').trim()).filter(n => n && !ABOUT_THE_WRAPPING.test(n))
 
-/** What the last look is told. `kind` is "LinkedIn post" or "blog article". */
-export const lastLookRules = (kind: string) => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
+/**
+ * What the last look is told. `kind` is "LinkedIn post" or "blog article". `o.voice` is who speaks: the company
+ * (no "I"), the owner's own profile (where "I" is right) or the company page ("we"). `o.offer` is set on a course
+ * post whose offer the owner gave: then saying "complimentary" or the price given is not a reason to hold.
+ */
+export const lastLookRules = (kind: string, o: { voice?: 'company' | 'profile' | 'page'; offer?: boolean } = {}) => {
+  const voice = o.voice || 'company'
+  const firstPerson = voice === 'profile'
+    ? '2. A claim the author makes about themselves (an exam, a date, a number, a course) that one of the REVIEWER\'S NOTES says is not in the record. The first person ("I", "my") is correct here: it is the author\'s own profile.'
+    : '2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.'
+  const free = o.offer
+    ? '3. Something of Gennoor\'s is called free, or a price or a discount is stated, that one of the REVIEWER\'S NOTES says is not the offer the writer was given. "Complimentary" or the price the writer was given is fine.'
+    : '3. Something of Gennoor\'s is called free, or a price, a fee or a discount of Gennoor\'s is stated. Another company\'s price in the news is fine.'
+  return `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}${voice === 'profile' ? ' on its founder\'s own LinkedIn profile' : ''}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
 
 Answer "hold" only when publishing would break one of these, and quote the exact words:
 1. A fact is wrong or made up: a number, a name, a date, a quote or a link that one of the REVIEWER'S NOTES below says is invented, wrong or not in the facts the writer was given.
-2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.
-3. Something of Gennoor's is called free, or a price, a fee or a discount of Gennoor's is stated. Another company's price in the news is fine.
+${firstPerson}
+${free}
 4. A customer of Gennoor's is named, or a result is promised (a pass, a saving, a rank).
 5. The text talks about its own writing: a draft, a revision, a reviewer, the sources it was given.
 6. It is not a finished text: it is empty, stops in the middle of a sentence, or is still wrapped in code or JSON.
 
 Reply as JSON only: {"verdict": "publish" | "hold", "notes": [string]}. For "publish", notes is empty.`
+}
 
 /** What the last look is given: the reviewer's remaining notes, then the text. */
 export const lastLookInput = (text: string, notes: string[]) =>

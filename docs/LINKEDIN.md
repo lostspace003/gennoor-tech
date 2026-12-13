@@ -218,3 +218,44 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. Profile first: the owner's posts, the page reposts (13 December 2026)
+
+The owner's own posts about the Claude Duet did about 30 times better than the page's daily news. They were written by
+a person, about real work, for people who do this work, in plain text. So the autopilot now works the same way.
+
+**The profile** (`profilePlan` in `src/lib/autopilot/types.ts`, editable on the Autopilot page):
+- 3 or 4 posts a week: Monday and Wednesday a career and certification post, Friday one of the owner's courses,
+  Saturday news. News is at most one post in three (`newsAllowed` in `variety.ts`); a news day over that share, or with
+  no fresh story, becomes a career post. A news post is always "what I would do about it".
+- Its own rules (`PROFILE_*` in `src/lib/writing-rules.ts`): "I"; the reader is a working AI or Microsoft professional or
+  a student; exam codes and product names are not explained; plain text, no bold letters, no ◆ or 💡, under 180 words,
+  2 or 3 hashtags; the link in the first comment.
+- **Only the real record.** `src/lib/autopilot/record.ts` builds the fact sheet from `src/data/credentials.ts`,
+  `src/data/certifications.ts` and the Learning Studio courses. Every claim about the owner must be in it. To add a new
+  exam or a training given, add it there (trainings: `TRAININGS` in that file).
+- **Every profile post waits for the owner's approval**, even with auto-publish on: an email with the draft and an
+  Approve button, or Approve on the Autopilot page. Unapproved, nothing goes out.
+- It publishes its own post. It no longer reposts the page (`profileMode` is not read any more).
+
+**The company page** (`pagePlan`):
+- No more daily news.
+- It reposts each profile post with one line (`pageRepostLine` in `src/lib/linkedin-engage.ts`), `pageRepostMinutes`
+  (120) after it. If the profile post did not go out, nor does the repost.
+- 2 posts a week of its own (Tuesday a course, Thursday a lab, or a course while there is no lab), as "we", plain text,
+  under 150 words. The link goes in the first comment. They go out by themselves in auto mode.
+
+**Course promotion** (`src/data/course-promotions.ts`): the website's courses are read from the code (Learning Studio and
+the Academy). Udemy courses, courses still to come and labs are added there by hand, from the owner, with their real
+links. A course's offers are taken in turn, so a post is sometimes complimentary and sometimes paid. The offer is said
+word for word; a course with no offer is promoted with nothing about price. The "nothing free, no price" rule still
+holds for every other text.
+
+**Who writes them.** The website itself (`generatePlain` in `src/lib/autopilot/live.ts`), not the agent service: the
+service is told never to write "I" (`services/studio-agents/agents.py`, `BRAND`). Code checks the length, the
+restyling, the hashtags and, on the page, "I" (`plainPostProblems`). The post is never restyled: a draft with
+`style: 'plain'` is tidied by `plainForLinkedIn`, in Social Studio too.
+
+**Slots planned before this change** are skipped, not posted.
+
+`npx tsx scripts/autopilot-check.ts` runs a whole made-up week (sections 10 to 13) with nothing sent anywhere.

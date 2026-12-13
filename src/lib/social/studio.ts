@@ -6,7 +6,7 @@ import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
 import { safeJson } from '@/lib/safe-text'
 import { postRules, shortRules } from '@/lib/writing-rules'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
-import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE } from '@/lib/linkedin-format'
+import { extractHashtags, formatForLinkedIn, plainForLinkedIn, LINKEDIN_STYLE_GUIDE } from '@/lib/linkedin-format'
 
 // Social studio drafts: one JSON blob for the drafts, one blob per generated image.
 // Same blob-store pattern as the rest of the admin tooling.
@@ -49,6 +49,11 @@ export interface Draft {
   art?: Art
   /** Text as last sent to LinkedIn, so edits made after publishing can be detected. */
   publishedText?: string
+  /**
+   * 'plain': the owner's profile or the company page's own post (13 December 2026). It is never restyled (no bold
+   * letters, no ◆ or 💡) and never rewritten out of the first person: see `plainForLinkedIn`.
+   */
+  style?: 'plain'
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
 }
@@ -204,8 +209,12 @@ export async function polishPost(text: string, spendId = 'format'): Promise<stri
   }
 }
 
-/** The text that actually goes to LinkedIn: always tidied, and given hashtags by the model when it has none. */
-export async function prepareForPublish(text: string, spendId = 'format'): Promise<string> {
+/**
+ * The text that actually goes to LinkedIn: always tidied, and given hashtags by the model when it has none. A plain
+ * post (`style: 'plain'`) is only tidied as plain text: no model, no bold, no symbols, its own voice kept.
+ */
+export async function prepareForPublish(text: string, spendId = 'format', plain = false): Promise<string> {
+  if (plain) return plainForLinkedIn(text)
   return extractHashtags(text).length ? formatForLinkedIn(text) : polishPost(text, spendId)
 }
 
@@ -227,7 +236,9 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
   }
   const json = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `${d.kind === 'poll' ? POLL_WRITER : WRITER}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
+    instructions: d.style === 'plain'
+      ? `You revise a LinkedIn post that is already written. Apply the editor's instruction and keep everything else: its voice (a post in the first person stays in the first person), every fact, plain text with no bold and no symbols or emoji, under 180 words, two or three hashtags on the last line. Never add a fact, a number, a price or an offer that is not already in the post. Reply as JSON only: {"text": string}`
+      : `${d.kind === 'poll' ? POLL_WRITER : WRITER}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
     input: await withReferences(`Topic: ${d.topic}\n\nCurrent post text:\n${d.text}${d.poll ? `\n\nCurrent poll: ${d.poll.question} | ${d.poll.options.join(' | ')}` : ''}\n\nEditor's instruction: ${instruction}`, d.references),
   })
   const out: string = json.output_text
@@ -235,7 +246,7 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
   let parsed: { text?: string; question?: string; options?: string[] } = {}
   try { parsed = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)) } catch { parsed = { text: out } }
   await recordSpend(id, 'Post revised', textUsd(json), tokensOf(json))
-  const polished = parsed.text?.trim() ? await polishPost(parsed.text.trim(), id) : ''
+  const polished = parsed.text?.trim() ? (d.style === 'plain' ? plainForLinkedIn(parsed.text.trim()) : await polishPost(parsed.text.trim(), id)) : ''
   return mutateDraft(id, x => {
     if (polished) x.text = polished.slice(0, 3000)
     if (x.kind === 'poll' && x.poll && parsed.question) {
@@ -318,13 +329,14 @@ export async function saveMotion(id: string, r: { gif: string; seconds: number }
 export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },
-  trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [],
+  trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [], opts: { plain?: boolean } = {},
 ): Promise<Draft> {
   const now = new Date().toISOString()
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
   const d: Draft = {
-    id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post',
-    text: await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
+    id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post', ...(opts.plain ? { style: 'plain' as const } : {}),
+    // A plain post is kept as written: the house restyling (bold hook, ◆, 💡) and its rewrite out of "I" are not for it.
+    text: opts.plain ? plainForLinkedIn((res.text || '').trim()) : await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
     hasImage: false, createdAt: now, updatedAt: now, published: [],

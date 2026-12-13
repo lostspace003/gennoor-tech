@@ -1,4 +1,4 @@
-import type { TopicIdea } from './types'
+import type { Config, HistoryEntry, PlanEntry, Stream, TargetKey, TopicIdea } from './types'
 import { toPlain } from '@/lib/linkedin-format'
 import { cut } from '@/lib/safe-text'
 
@@ -114,6 +114,66 @@ export function pillarsFor(today: string, slots: { kind: string }[]): string[] {
     posts++
     return posts === 1 ? 'top-story' : order[(posts - 2) % order.length]
   })
+}
+
+// ---- The week of the profile and the page (owner, 13 December 2026) ------------------------------------------------
+
+/** One post of a day: whose it is, when (HH:MM in the autopilot's time zone) and what it is about. */
+export interface DayEntry { audience: TargetKey; time: string; stream: Stream }
+
+/** The posts of one day of the week (0 Sunday ... 6 Saturday), earliest first. A target that is switched off has none. */
+export function dayEntries(dow: number, cfg: Pick<Config, 'profilePlan' | 'pagePlan' | 'targets'>): DayEntry[] {
+  const pick = (plan: PlanEntry[] | undefined, audience: TargetKey) => (cfg.targets[audience] ? (plan || []) : []).filter(e => e.day === dow).map(e => ({ audience, time: e.time, stream: e.stream }))
+  return [...pick(cfg.profilePlan, 'member'), ...pick(cfg.pagePlan, 'organization')].sort((a, b) => a.time.localeCompare(b.time))
+}
+
+/**
+ * May the profile post news now? At most `max` of its posts are news (owner: "news at most one post in three"):
+ * the share is counted over the profile's last posts with this one added, so three in a row can never hold two.
+ */
+export function newsAllowed(history: Pick<HistoryEntry, 'audience' | 'stream'>[], max = 1 / 3, window = 6): boolean {
+  const recent = history.filter(h => h.audience === 'member' && h.stream).slice(-(window - 1))
+  const news = recent.filter(h => h.stream === 'news').length + 1
+  // The last two posts are looked at on their own too: news, career, news is two in three.
+  const lastTwo = recent.slice(-2).filter(h => h.stream === 'news').length + 1
+  return news / (recent.length + 1) <= max + 1e-9 && lastTwo / Math.min(3, recent.length + 1) <= max + 1e-9
+}
+
+/** The news stream of a profile news post: the day's first subject (see `NEWS_DAYS`). */
+export const newsPillarFor = (today: string) => NEWS_DAYS[new Date(`${today}T12:00:00Z`).getUTCDay()][0]
+
+/** The item of the record a career post is about: one never posted about first, else the one posted about longest ago. */
+export function pickRecordFact<T extends { key: string }>(facts: T[], history: Pick<HistoryEntry, 'recordKey' | 'at'>[]): T | null {
+  if (!facts.length) return null
+  const last = new Map<string, string>()
+  for (const h of history) if (h.recordKey && (!last.has(h.recordKey) || last.get(h.recordKey)! < h.at)) last.set(h.recordKey, h.at)
+  const never = facts.find(f => !last.has(f.key))
+  return never || [...facts].sort((a, b) => last.get(a.key)!.localeCompare(last.get(b.key)!))[0]
+}
+
+/**
+ * The course or lab a course post is about, and which of its live offers it carries: the one promoted longest ago
+ * (on either the profile or the page), an upcoming course first among equals; a lab post takes a lab when there is one.
+ * The offers of a course are taken in turn, so it is sometimes complimentary and sometimes paid.
+ * Returns null when there is nothing to promote.
+ */
+export function pickPromo<P extends { key: string; type: 'course' | 'lab'; status: 'available' | 'upcoming'; offers?: { until?: string }[] }>(
+  promos: P[], history: Pick<HistoryEntry, 'promo' | 'offer' | 'at'>[], stream: Stream, today: string, taken: string[] = [],
+): { promo: P; offer?: number } | null {
+  const usable = promos.filter(p => !taken.includes(p.key))
+  const labs = usable.filter(p => p.type === 'lab')
+  const pool = stream === 'lab' && labs.length ? labs : usable.filter(p => p.type === 'course')
+  if (!pool.length) return null
+  const last = (k: string) => history.filter(h => h.promo === k).map(h => h.at).sort().pop() || ''
+  // The course promoted longest ago (or never) first; among those, an upcoming one. So a course that will come is
+  // announced early, and is not promoted every time.
+  const ranked = [...pool].sort((a, b) => last(a.key).localeCompare(last(b.key)) || (a.status === 'upcoming' ? 0 : 1) - (b.status === 'upcoming' ? 0 : 1))
+  const promo = ranked[0]
+  const live = (promo.offers || []).map((o, i) => ({ o, i })).filter(x => !x.o.until || x.o.until >= today)
+  if (!live.length) return { promo }
+  const prev = history.filter(h => h.promo === promo.key && typeof h.offer === 'number').sort((a, b) => a.at.localeCompare(b.at)).pop()?.offer
+  const next = live.find(x => prev === undefined || x.i > prev) || live[0]
+  return { promo, offer: next.i }
 }
 
 /**

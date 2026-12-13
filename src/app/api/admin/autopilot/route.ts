@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { applyAction, tick, type Action } from '@/lib/autopilot/engine'
 import { liveDeps, loadState, saveState } from '@/lib/autopilot/live'
-import { DEFAULT_CONFIG, type Config, type Kind } from '@/lib/autopilot/types'
+import { DEFAULT_CONFIG, type Config, type Kind, type PlanEntry, type Stream } from '@/lib/autopilot/types'
 import { hhmmToMinutes } from '@/lib/autopilot/time'
 import { getLinkedInState } from '@/lib/linkedin'
 import { listDrafts } from '@/lib/social/studio'
@@ -17,6 +17,12 @@ const ACTIONS: Action[] = ['skip', 'manual', 'resume', 'release', 'retry', 'post
 
 const strs = (v: unknown, n: number, max: number) => (Array.isArray(v) ? v : []).map(x => String(x).trim().slice(0, max)).filter(Boolean).slice(0, n)
 const slots = (v: unknown) => (Array.isArray(v) ? v : []).map((s: any) => ({ time: String(s?.time || ''), kind: (s?.kind === 'motion' ? 'post' : s?.kind) as Kind })).filter(s => HHMM.test(s.time) && KINDS.includes(s.kind)).slice(0, 8)
+const STREAMS: Record<'profilePlan' | 'pagePlan', Stream[]> = { profilePlan: ['career', 'news', 'course'], pagePlan: ['course', 'lab'] }
+/** A week's plan: real days, real times, a stream the audience may have; the profile at most 4 a week, the page at most 3 (owner, 13 December 2026). */
+const plan = (v: unknown, k: 'profilePlan' | 'pagePlan'): PlanEntry[] => (Array.isArray(v) ? v : [])
+  .map((e: any) => ({ day: Number(e?.day), time: String(e?.time || ''), stream: e?.stream as Stream }))
+  .filter(e => Number.isInteger(e.day) && e.day >= 0 && e.day <= 6 && HHMM.test(e.time) && STREAMS[k].includes(e.stream))
+  .slice(0, k === 'profilePlan' ? 4 : 3)
 const tzOk = (tz: string) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true } catch { return false } }
 
 export async function GET(req: NextRequest) {
@@ -51,10 +57,12 @@ export async function PATCH(req: NextRequest) {
   if (typeof b.tz === 'string' && tzOk(b.tz)) c.tz = b.tz
   if (b.weekdaySlots) { const v = slots(b.weekdaySlots); if (v.length) c.weekdaySlots = v }
   if (b.weekendSlots) { const v = slots(b.weekendSlots); if (v.length) c.weekendSlots = v }
-  if (b.profileMode === 'reshare' || b.profileMode === 'own') c.profileMode = b.profileMode
+  if (b.profilePlan) c.profilePlan = plan(b.profilePlan, 'profilePlan')
+  if (b.pagePlan) c.pagePlan = plan(b.pagePlan, 'pagePlan')
+  if (typeof b.pageReposts === 'boolean') c.pageReposts = b.pageReposts
   if (b.targets) c.targets = { organization: !!b.targets.organization, member: !!b.targets.member }
   const num = (k: keyof Config, lo: number, hi: number) => { if (b[k] !== undefined && Number.isFinite(Number(b[k]))) (c as any)[k] = Math.min(hi, Math.max(lo, Math.round(Number(b[k])))) }
-  num('staggerMinutes', 0, 480); num('draftLeadMinutes', 60, 720); num('missedGraceMinutes', 30, 480); num('dailyMax', 1, 6); num('minGapMinutes', 30, 360); num('maxRegens', 0, 3); num('companyWeeklyMax', 1, 7)
+  num('staggerMinutes', 0, 480); num('pageRepostMinutes', 15, 720); num('draftLeadMinutes', 60, 720); num('missedGraceMinutes', 30, 480); num('dailyMax', 1, 6); num('minGapMinutes', 30, 360); num('maxRegens', 0, 3); num('companyWeeklyMax', 1, 7)
   if (typeof b.researchTime === 'string' && HHMM.test(b.researchTime)) c.researchTime = b.researchTime
   if (typeof b.digestTime === 'string' && HHMM.test(b.digestTime)) c.digestTime = b.digestTime
   if (Array.isArray(b.topics)) c.topics = strs(b.topics, 20, 200)
@@ -64,7 +72,7 @@ export async function PATCH(req: NextRequest) {
   if (typeof b.alertEmail === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alertEmail)) c.alertEmail = b.alertEmail
   if (!c.topics.length) c.topics = DEFAULT_CONFIG.topics
   // Never allow the research time to fall after the first slot: there would be nothing to draft from.
-  const firstSlot = Math.min(...[...c.weekdaySlots, ...c.weekendSlots].map(x => hhmmToMinutes(x.time)))
+  const firstSlot = Math.min(24 * 60, ...[...c.profilePlan, ...c.pagePlan].map(x => hhmmToMinutes(x.time)))
   if (hhmmToMinutes(c.researchTime) >= firstSlot - 60) return NextResponse.json({ error: 'Research must run at least an hour before the earliest slot.' }, { status: 400 })
   s.config = c
   await saveState(s)
