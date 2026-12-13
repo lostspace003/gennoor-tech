@@ -6,7 +6,7 @@ import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
 import { safeJson } from '@/lib/safe-text'
 import { postRules, shortRules } from '@/lib/writing-rules'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
-import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE } from '@/lib/linkedin-format'
+import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE, plainForLinkedIn } from '@/lib/linkedin-format'
 
 // Social studio drafts: one JSON blob for the drafts, one blob per generated image.
 // Same blob-store pattern as the rest of the admin tooling.
@@ -49,6 +49,13 @@ export interface Draft {
   art?: Art
   /** Text as last sent to LinkedIn, so edits made after publishing can be detected. */
   publishedText?: string
+  /**
+   * The autopilot's weekly plan (owner, 13 December 2026): published exactly as written, plain text, never restyled by
+   * polishPost (no bold letters, no ◆ or 💡, no "I" rewritten away). See `textToPublish`.
+   */
+  plain?: boolean
+  /** The link for the first comment, with its label (a course page, the partner page). Else the first source. */
+  firstLink?: { label: string; url: string }
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
 }
@@ -209,6 +216,11 @@ export async function prepareForPublish(text: string, spendId = 'format'): Promi
   return extractHashtags(text).length ? formatForLinkedIn(text) : polishPost(text, spendId)
 }
 
+/** What a draft publishes: a plain draft (the weekly plan) only loses styling; any other is tidied as before. */
+export async function textToPublish(d: Pick<Draft, 'plain'>, text: string, spendId = 'format'): Promise<string> {
+  return d.plain ? plainForLinkedIn(text) : prepareForPublish(text, spendId)
+}
+
 /** Revision agent: current text + the editor's instruction in, rewritten text out. */
 export async function reviseDraft(id: string, instruction: string, target: 'post' | 'image' = 'post'): Promise<Draft | null> {
   const d = await getDraft(id)
@@ -319,15 +331,17 @@ export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },
   trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [],
+  opts: { plain?: boolean; firstLink?: { label: string; url: string } } = {},
 ): Promise<Draft> {
   const now = new Date().toISOString()
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
   const d: Draft = {
     id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post',
-    text: await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
+    text: opts.plain ? plainForLinkedIn(res.text || '') : await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
     hasImage: false, createdAt: now, updatedAt: now, published: [],
+    ...(opts.plain ? { plain: true } : {}), ...(opts.firstLink ? { firstLink: opts.firstLink } : {}),
     ...(sourceUrls.length ? { sourceUrls } : {}), ...(refs.length ? { references: refs } : {}), trace, ...(res.review ? { review: res.review } : {}),
   }
   await saveDrafts([d, ...(await listDrafts())])

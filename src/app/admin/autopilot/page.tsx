@@ -15,7 +15,7 @@ interface Config {
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
 }
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string }
-interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>> }
+interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string } }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
   config: Config; days: Day[]; previews: Record<string, { text: string; hasImage: boolean; motion: boolean; poll?: { question: string; options: string[] }; trace?: { label: string; output: string; usd: number }[] }>
@@ -99,7 +99,8 @@ export default function AutopilotPage() {
           {s.manual && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 text-xs">you are handling it</span>}
           <span className={`ml-auto px-2 py-0.5 rounded text-xs ${st.tone}`}>{st.label}</span>
         </div>
-        <div className="mt-1.5 text-[13px] font-medium leading-snug">{s.topic?.title}</div>
+        <div className="mt-1.5 text-[13px] font-medium leading-snug">{s.topic?.title || s.subject?.title || (s.postType === 'news' ? 'News, with what I would do (the story is found on the day)' : '')}</div>
+        {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? 'Your profile, then the page reposts it' : 'Company page'} · {s.postType}</div>}
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -116,7 +117,7 @@ export default function AutopilotPage() {
           </div>
         )}
         <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {p?.trace?.length ? <StepLogButton steps={p.trace} title={`Step logs: ${s.topic?.title || 'post'}`} className={btn} /> : null}
+          {p?.trace?.length ? <StepLogButton steps={p.trace} title={`Step logs: ${s.topic?.title || s.subject?.title || 'post'}`} className={btn} /> : null}
           {s.draftId && <Link href={`/admin/social?draft=${s.draftId}`} className={btn}><ExternalLink className="w-3 h-3" />Open &amp; edit</Link>}
           {!s.draftId && s.manual && <Link href={`/admin/social?task=${s.id}`} className={btn}><ExternalLink className="w-3 h-3" />Open in Social Studio</Link>}
           {s.draftId && !['done', 'skipped'].includes(s.status) && <button disabled={!!busy} onClick={() => act('post-now', s.id)} className={btn}><Send className="w-3 h-3" />Post now</button>}

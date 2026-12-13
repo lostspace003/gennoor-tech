@@ -129,3 +129,20 @@ export const LINKEDIN_STYLE_GUIDE = `Format for LinkedIn, which has no rich text
 - Use lines starting with "- " for lists; they become tidy bullet marks. Wrap a key phrase or label in **double asterisks** at most three times.
 - Keep it sober. Use the light bulb 💡 at most once, for the single key insight. For structure prefer plain typographic marks: → for a takeaway, ◆ for a short section label, ✓ for a checklist item. Never any other emoji: no faces, flames, rockets, hands, charts or coloured boxes.
 - Finish with one line of 3 to 5 relevant hashtags in CamelCase (for example #AIAgents #AzureAI).`
+
+/**
+ * The weekly plan's posts (the owner's profile and the company page) go out as written: plain text, no bold letters,
+ * no ◆ or 💡 (owner, 13 December 2026: the plain posts did about 30 times better). This only takes styling OUT: bold
+ * letters back to plain ones, ** markers, symbols and emoji, extra blank lines, and keeps the hashtags (at most
+ * three) alone on the last line. Pure and idempotent.
+ */
+export function plainForLinkedIn(raw: string): string {
+  let t = toPlain((raw || '').replace(/\r\n?/g, '\n'))
+  t = t.replace(/\*\*([^*\n]+)\*\*/g, '$1').replace(/__([^_\n]+)__/g, '$1')
+  const tags = extractHashtags(t).slice(0, 3)
+  t = t.replace(/(^|[\s(])#[A-Za-z][A-Za-z0-9_]{1,40}/g, (_m, pre: string) => pre)
+  t = t.replace(/^[ \t]*[▪▸•◆◇■□►▶✓✔→][ \t]*/gm, '- ')
+  t = t.replace(/[◆◇■□▪▫▸►▶✓✔→⇒➜]/g, '').replace(/\p{Extended_Pictographic}️?/gu, '')
+  t = t.replace(/^[ \t]+|[ \t]+$/gm, '').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim()
+  return tags.length ? `${t}\n\n${tags.join(' ')}` : t
+}

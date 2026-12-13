@@ -218,3 +218,63 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. The weekly plan: the owner's profile first (13 December 2026)
+
+The owner's words: "i need variety and planning and everything automated but follow the rules". The owner's own
+posts about Claude did about 30 times better than the page's daily news. Those posts were written as "I", for people
+who already work with AI, in plain text, and short.
+
+**What runs now** (`Config.plan = 'weekly'`, the default. It is a new setting, so a saved older one cannot keep the daily news running):
+
+| | When | Voice | What |
+|---|---|---|---|
+| The owner's profile | Mon, Tue, Thu 08:30, Sat 09:30 (`Config.week.profile`) | "I" | career and certification, our courses, the Claude Partner Network, news with "what I would do". They take turns |
+| The company page, reposting | 90 minutes after each profile post | "we", one line | the profile post, reposted |
+| The company page, its own | Wed and Fri 12:30, and Sun when a new course is coming (`Config.week.page`) | "we" | a course, a lab, a new course |
+
+- **Planned 7 days ahead** (`planWeek` in `src/lib/autopilot/engine.ts`), and each day's plan is shown on the Autopilot page.
+  The kinds take turns (`nextProfileType` in `src/lib/autopilot/weekly.ts`). No two posts of the same kind come in a row.
+  News is at most one post in any three. Courses and the partner network come up most. A news post finds its story
+  on its day, because news must be fresh.
+- **Only real facts.** The writer is given the fact sheet (`FACT_SHEET` in `src/data/autopilot-record.ts`, read from
+  `credentials.ts`) and the facts of that one post. Course facts come from the Learning Studio as it is now, with the
+  offer that is switched on, given as a percent, because a post is read in both rupees and dollars. Partner services
+  come from the Claude page. The partner line is used word for word. Trainings delivered stay empty until the owner
+  gives them, and the autopilot asks for them by email once a week.
+- **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
+  - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
+  - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website
+    (Udemy, Instructor, Tools, API). Published courses are available and unpublished ones are on the way. Until the token
+    is set, Udemy is left out and the weekly email asks for it. If Udemy fails, the last list found is used. The API
+    has no coupons, so a Udemy post names none.
+  - Each course is remembered with the day it was first seen, in the store, in `autopilot/courses-seen.json`.
+    For 14 days after a course comes out it is "new": it is promoted first, and the page announces it. Courses that
+    were already there the first time a source is read are not called new.
+  - What Udemy sends is untrusted: a link is kept only when it is a udemy.com course page, and titles are cut short.
+- **Every post starts from something current, and none reads the same** (owner, 13 December 2026: not robotic, not the
+  same every time):
+  - *The angle.* As a post is drafted, the `market` stream finds this week's changes for AI and Microsoft professionals:
+    Claude and Azure AI releases, Microsoft exams that are new or retiring, and shifts in hiring. The catalogue adds
+    what is new in the owner's work: a course just out or on the way, and an exam passed in the last 90 days. The
+    writer picks one, links it to the subject where that is true, and says why it matters this week. These facts
+    join the number check.
+  - *The shape.* Openings take turns (`SHAPES` in `weekly.ts`): a tension line, a question, a lesson learned, "what I
+    would do", and a story from a class only when the record holds one. Endings take turns too, and a third of the
+    posts have no call to action.
+  - *No repeats.* A draft whose wording is too close to any post of the last four weeks (`repeatsPost`, 0.4) is
+    written again, and held if it still repeats. The autopilot's own posts and those posted from Social Studio both
+    count.
+- **The rules are checked by code** (`postProblems` in `src/lib/writing-rules.ts`) after the reviewer, and again as
+  the post goes out. A post must be plain text, with no bold letters and no ◆ or 💡. It must be under 180 words, with
+  2 or 3 hashtags alone on the last line. It must have no link (the link goes in the first comment), a strong first
+  line and the right voice. No number may appear that is not in the facts, and nothing may be called "free". A news
+  post must say what I would do. A post that keeps breaking a rule after the rewrites is held, and the last look
+  cannot release it.
+- **Nothing is restyled.** The weekly posts are drafts marked `plain`. `polishPost` and its bold hook and symbols are
+  skipped, and `plainForLinkedIn` only takes styling out.
+- **Written by the website, not the agent service.** The agent service is told never to write "I"
+  (`services/studio-agents/agents.py`), so the weekly posts use the website's own writer and reviewer (`generateWeekly`
+  in `src/lib/autopilot/live.ts`).
+- `npx tsx scripts/autopilot-week-check.ts` checks all of this on made-up data, and must end with ALL OK.
+- To go back to the old daily news: set `plan` to `daily` through the Autopilot API (`PATCH /api/admin/autopilot`).

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { getLinkedInState, publishPost, updatePostText } from '@/lib/linkedin'
 import { parseScheduleAt } from '@/lib/scheduled-publish'
-import { getDraft, getImage, getMotion, mutateDraft, prepareForPublish } from '@/lib/social/studio'
+import { getDraft, getImage, getMotion, mutateDraft, textToPublish } from '@/lib/social/studio'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     try { at = parseScheduleAt(b.scheduleAt) } catch (e: any) { return NextResponse.json({ error: e.message }, { status: 400 }) }
     if (b.mode === 'update') return NextResponse.json({ error: 'Updating a live post cannot be scheduled.' }, { status: 400 })
     const media: 'gif' | 'still' = b.media === 'still' ? 'still' : d.motion ? 'gif' : 'still'
-    const text = await prepareForPublish(d.text, id)
+    const text = await textToPublish(d, d.text, id)
     await mutateDraft(id, x => { x.text = text; x.scheduled = { at: at.toISOString(), as: targets, media, state: 'pending', tries: 0 } })
     return NextResponse.json({ scheduled: { at: at.toISOString(), as: targets } })
   }
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const image = d.kind === 'poll' ? undefined : media === 'gif' && d.motion ? (await getMotion(id)) || undefined : still
 
   // Whatever was typed or generated, what goes to LinkedIn is tidied the same way (and given hashtags if it has none).
-  const text = await prepareForPublish(d.text, id)
+  const text = await textToPublish(d, d.text, id)
   if (text !== d.text) await mutateDraft(id, x => { x.text = text })
   const mode: 'new' | 'update' = b.mode === 'update' ? 'update' : 'new'
   const republish = b.republish === true

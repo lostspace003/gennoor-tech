@@ -11,7 +11,7 @@ const ok = (cond: boolean | undefined, name: string) => { cond ? pass++ : (fail+
 const at = (date: string, hhmm: string) => zonedToUtc(date, hhmm, 'Asia/Kolkata')
 
 function harness(over: Partial<State['config']> = {}) {
-  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG, enabled: true, ...over } } }
+  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG, enabled: true, plan: 'daily', ...over } } }
   const w = { now: at('2026-11-02', '05:10'), published: [] as { id: string; t: TargetKey; text?: string }[], alerts: [] as string[], genCalls: 0, manual: {} as Record<string, TargetKey[]>, deleted: new Set<string>(), pubFail: null as null | ((n: number) => Error | null), pubCalls: 0, verdicts: [] as ('pass' | 'revise')[], text: 'A solid post about agents. '.repeat(20), tokenOk: true, researchFail: 0, ideasExtra: [] as string[] }
   const d: Deps = {
     now: () => w.now,

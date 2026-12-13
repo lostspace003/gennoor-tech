@@ -21,20 +21,33 @@ export async function repostLine(post: string, spendId: string): Promise<string>
 }
 
 /** A first comment that adds something: a practical next step, a question to practitioners, or one useful detail. Never "Great post". */
-export async function firstComment(post: string, spendId: string, extra = ''): Promise<string> {
-  const fallback = 'What is the first place your team would try this? Curious how others are approaching it.'
+export async function firstComment(post: string, spendId: string, extra = '', voice: 'I' | 'we' | 'none' = 'none'): Promise<string> {
+  const fallback = voice === 'I' ? 'If you try this, tell me how it goes.' : 'What is the first place your team would try this? Curious how others are approaching it.'
+  const who = voice === 'I' ? 'Written by the owner in the first person ("I"), for working AI and Microsoft professionals and students: never explain an exam code or a product name.' : voice === 'we' ? 'Written by the company page as "we"; never "I", "my" or "me".' : 'Everyday words, any technical word explained; never the first person singular.'
   try {
-    const t = await ask('Write the FIRST COMMENT for this LinkedIn post, written by its author. It must be meaningful on its own: add one concrete extra detail, a practical next step, or a specific question the reader can answer from their own work. Everyday words, any technical word explained; never the first person singular. 1-3 sentences, under 280 characters, plain text, no hashtags, no emojis, no "great post"-style filler, no repeating the post. Return the comment only.', `${extra ? `${extra}\n\n` : ''}${post.slice(0, 2500)}`, spendId, 'First comment')
+    const t = await ask(`Write the FIRST COMMENT for this LinkedIn post, written by its author. It must be meaningful on its own: add one concrete extra detail from the post, a practical next step, or a specific question the reader can answer from their own work. ${who} Never add a fact, number or offer that is not in the post. 1-3 sentences, under 280 characters, plain text, no hashtags, no emojis, no "great post"-style filler, no repeating the post. Return the comment only.`, `${extra ? `${extra}\n\n` : ''}${post.slice(0, 2500)}`, spendId, 'First comment')
     return t.length >= 25 && t.length <= 600 ? t : fallback
   } catch { return fallback }
 }
 
 /** Posts the first comment. Never throws: a failed comment must not cause the post to be retried (and published twice). */
-export async function addFirstComment(o: { token: string; actor: string; postUrn: string; post: string; spendId: string; extra?: string; link?: { label: string; url: string } }): Promise<{ text: string; error?: string }> {
-  const said = await firstComment(o.post, o.spendId, o.extra)
-  // The reference link lives in the first comment (the post body stays clean).
+export async function addFirstComment(o: { token: string; actor: string; postUrn: string; post: string; spendId: string; extra?: string; link?: { label: string; url: string }; voice?: 'I' | 'we' }): Promise<{ text: string; error?: string }> {
+  const said = await firstComment(o.post, o.spendId, o.extra, o.voice)
+  // The reference link lives in the first comment (the post body stays clean). The weekly plan's comments are plain too.
   const text = o.link?.url ? `${said}
 
-🔗 ${o.link.label}: ${o.link.url}` : said
+${o.voice ? '' : '🔗 '}${o.link.label}: ${o.link.url}` : said
   try { await commentOnPost({ token: o.token, actor: o.actor, postUrn: o.postUrn, text }); return { text } } catch (e: any) { return { text, error: String(e?.message || e).slice(0, 200) } }
+}
+
+/**
+ * The one line the company page puts on top of its repost of the owner's profile post (the weekly plan): "we",
+ * plain, under 200 characters, no hashtags. Checked by `repostLineProblems`; a line that fails is replaced by a plain one.
+ */
+export async function pageRepostLine(post: string, spendId: string, check: (l: string) => string[]): Promise<string> {
+  const fallback = 'Worth reading from our founder.'
+  try {
+    const t = (await ask('Write ONE line the Gennoor Tech company page puts on top of its repost of the founder\'s LinkedIn post. Speak as "we" (never "I", "my", "me"). Under 160 characters, one sentence, specific to the post, plain text: no hashtags, no emojis, no links, no bold, no hype. Use no fact, number or offer that is not in the post. Return the line only.', post.slice(0, 2500), spendId, 'Page repost line')).replace(/\s*\n\s*/g, ' ').replace(/^["“]|["”]$/g, '').trim()
+    return check(t).length ? fallback : t
+  } catch { return fallback }
 }
