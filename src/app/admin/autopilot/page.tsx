@@ -101,7 +101,7 @@ export default function AutopilotPage() {
           <span className={`ml-auto px-2 py-0.5 rounded text-xs ${st.tone}`}>{st.label}</span>
         </div>
         <div className="mt-1.5 text-[13px] font-medium leading-snug">{s.topic?.title || s.subject?.title || (s.postType === 'news' ? 'News, with what I would do (the story is found on the day)' : '')}</div>
-        {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? 'Your profile, then the page reposts it' : 'Company page'} · {s.postType}</div>}
+        {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? (s.targets.organization && s.targets.organization.status !== 'skipped' ? 'Your profile, then the page reposts it (the week\'s one page post)' : 'Your profile') : 'Company page (its own posts have stopped)'} · {s.postType}</div>}
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
         {(['member', 'organization'] as const).map(t => s.targets[t]?.commentError && <div key={t} className="mt-1 text-xs text-amber-800 break-words">{t === 'organization' ? 'Page' : 'Profile'}: the first comment (with the link) did not go out{(s.targets[t]!.commentTries || 0) >= 4 ? '. Its words were emailed to you to add by hand.' : ', it is tried again on the next checks.'}</div>)}

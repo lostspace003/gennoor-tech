@@ -4,7 +4,10 @@ import { createExternalEvent, deleteLinkedInPost, getLinkedInState, publishDocum
 import { getEvent, mutateEvents, eventUrl, type SiteEvent } from '@/lib/events'
 import { renderCarouselPdf, type CarouselPlan } from '@/lib/social/carousel'
 import { foundry, TEXT_MODEL } from '@/lib/social/studio'
-import { formatForLinkedIn } from '@/lib/linkedin-format'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { HELD, ownerFacts, rewriteToRules, voiceOf } from '@/lib/social/rules-gate'
+import { addFirstComment } from '@/lib/linkedin-engage'
+import { proPostRules } from '@/lib/writing-rules'
 import { sendAdminAlert } from '@/lib/blog-publish'
 import { getAsset, putAsset } from '@/lib/assets'
 
@@ -98,15 +101,29 @@ export async function ai(instructions: string, input: string): Promise<string> {
 
 // ---- the actual publish actions (used immediately or by the scheduler) ----
 
+/**
+ * Every LinkedIn post follows the writing rules (owner, 13 December 2026), queued items too: a caption or an
+ * announcement is checked in the voice of where it goes, rewritten if it breaks a rule, and held if it still does.
+ */
+async function toRules(text: string, as: Target, facts: string[], hasLink: boolean, spendId: string): Promise<string> {
+  const r = await rewriteToRules(text, voiceOf(as), [...(await ownerFacts()), ...facts], hasLink, spendId)
+  if (r.problems.length) throw new Error(`${HELD}: ${r.problems.join(' ')}`)
+  return r.text
+}
+
 export async function announceEvent(ev: SiteEvent, as: Target): Promise<{ urn: string; text: string }> {
   const { token, author } = await auth(as)
   const when = new Date(ev.startsAt).toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
-  const text = formatForLinkedIn((await ai(
-    `You write LinkedIn event announcements for Gennoor Tech. ${NO_I} 70-120 words, a strong first line, short paragraphs, the date and time in IST, a call to register free at the link given, and 3-4 CamelCase hashtags at the end. Return only the post text.`,
-    `Title: ${ev.title}\nWhen: ${when} IST, ${ev.durationMinutes} minutes, online on Microsoft Teams\nDetails: ${ev.description}\nRegister: ${eventUrl(ev)}`,
+  const facts = [`Title: ${ev.title}`, `When: ${when} IST, ${ev.durationMinutes} minutes, online on Microsoft Teams`, `Details: ${ev.description}`]
+  const draft = plainForLinkedIn((await ai(
+    `You write one LinkedIn post announcing an online session. Use only the facts given.\n\n${proPostRules(voiceOf(as))}\n\nGive the date and time in IST. The link to register goes in the first comment: say so in one short line. Return only the post text.`,
+    facts.join('\n'),
   )).trim())
+  const text = await toRules(draft, as, facts, true, `event-${ev.id}`)
   const cover = ev.hasImage ? (await getAsset(`events/${ev.id}`))?.data : undefined
-  return { urn: await publishPost({ token, author, commentary: text, image: cover, altText: ev.title }), text }
+  const urn = await publishPost({ token, author, commentary: text, image: cover, altText: ev.title })
+  await addFirstComment({ token, actor: author, postUrn: urn, post: text, spendId: `event-${ev.id}`, link: { label: 'Register', url: eventUrl(ev) }, voice: voiceOf(as) })
+  return { urn, text }
 }
 
 export async function publishEventToLinkedIn(ev: SiteEvent): Promise<{ eventId: string; postUrn: string }> {
@@ -123,13 +140,15 @@ export async function publishEventToLinkedIn(ev: SiteEvent): Promise<{ eventId: 
 
 export async function publishCarousel(plan: CarouselPlan, as: Target): Promise<string> {
   const { token, author } = await auth(as)
-  return publishDocument({ token, author, commentary: String(plan.caption || plan.title).slice(0, 3000), pdf: await renderCarouselPdf(plan), title: plan.title.slice(0, 100) })
+  const caption = await toRules(String(plan.caption || plan.title), as, [plan.title, String(plan.caption || ''), JSON.stringify(plan).slice(0, 6000)], false, 'carousel')
+  return publishDocument({ token, author, commentary: caption.slice(0, 3000), pdf: await renderCarouselPdf(plan), title: plan.title.slice(0, 100) })
 }
 
 /** Posts a PDF the editor uploaded (their own carousel). */
 export async function publishUploadedPdf(pdf: Buffer, title: string, caption: string, as: Target): Promise<string> {
   const { token, author } = await auth(as)
-  return publishDocument({ token, author, commentary: caption.slice(0, 3000), pdf, title: title.slice(0, 100) })
+  const text = await toRules(caption, as, [title, caption], false, 'carousel-upload')
+  return publishDocument({ token, author, commentary: text.slice(0, 3000), pdf, title: title.slice(0, 100) })
 }
 
 /** Keeps an uploaded PDF until its scheduled time, then queues the post. */
@@ -216,6 +235,14 @@ export async function jobsTick(now = new Date()): Promise<string[]> {
       await mutate((jobs) => { const x = jobs.find((y) => y.id === j.id); if (x) { x.state = 'done'; x.urn = urn; x.doneAt = new Date().toISOString(); x.error = undefined } })
       out.push(`${j.id}: posted ${j.kind}`)
     } catch (e: any) {
+      if (String(e?.message || '').startsWith(HELD)) {
+        // Held: not tried again. The words are changed and it is scheduled again.
+        const msg = String(e.message).slice(0, 600)
+        await mutate((jobs) => { const x = jobs.find((y) => y.id === j.id); if (x) { x.state = 'failed'; x.error = msg; x.busyAt = undefined } })
+        await sendAdminAlert('A scheduled LinkedIn item was held', `<p>"${j.title}" was not posted: ${msg}</p>`, `job-held-${j.id}`).catch(() => {})
+        out.push(`${j.id}: held, breaks the rules`)
+        continue
+      }
       const tries = j.tries + 1, msg = String(e?.message || e).slice(0, 200)
       await mutate((jobs) => { const x = jobs.find((y) => y.id === j.id); if (x) { x.tries = tries; x.error = msg; x.state = tries >= MAX_TRIES ? 'failed' : 'pending'; x.busyAt = undefined } })
       out.push(`${j.id}: failed (${tries}/${MAX_TRIES}) ${msg}`)

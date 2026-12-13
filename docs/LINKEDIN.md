@@ -230,8 +230,15 @@ who already work with AI, in plain text, and short.
 | | When | Voice | What |
 |---|---|---|---|
 | The owner's profile | Mon, Tue, Thu 08:30, Sat 09:30 (`Config.week.profile`) | "I" | career and certification, our courses, the Claude Partner Network, news with "what I would do". They take turns |
-| The company page, reposting | 90 minutes after each profile post | "we", one line | the profile post, reposted |
-| The company page, its own | Wed and Fri 12:30, and Sun when a new course is coming (`Config.week.page`) | "we" | a course, a lab, a new course |
+| The company page, reposting | once a week, 90 minutes after one profile post | "we", one line | the week's profile post most about what we offer: a course first, then Claude Partner work, then career, then news |
+
+- **The company page posts once a week, and only that repost** (owner, 13 December 2026: "Once a week, repost of what
+  is presented via the profile should be good enough"). It writes nothing of its own any more (`assignPageReposts` in
+  `src/lib/autopilot/engine.ts`; saved page times are ignored). **Why:** on Sunday 13 December the page's own Sunday
+  12:00 post (a course post, planned because a new course was on the way) went out, hours after the weekly plan went
+  live: the planner plans today as well as the days ahead, and the page had a Sunday time. Its quality was not good
+  enough and the owner did not want it. A plan made before the change is put right on the next check: the page's own
+  posts still to go are set aside, and only one repost a week is kept.
 
 - **Planned 7 days ahead** (`planWeek` in `src/lib/autopilot/engine.ts`), and each day's plan is shown on the Autopilot page.
   The kinds take turns (`nextProfileType` in `src/lib/autopilot/weekly.ts`). No two posts of the same kind come in a row.
@@ -271,11 +278,23 @@ who already work with AI, in plain text, and short.
   course. LinkedIn and Udemy are only read (`src/lib/autopilot/reach.ts`), at most once an hour unless Refresh is
   pressed; the page's followers and the Udemy students are also kept once a day from the heartbeat
   (`autopilot/reach-history.json`). Website sales come from the learner analytics (`src/lib/learner-analytics.ts`).
-  **A figure that cannot be read says "unavailable"**, never 0, and the end of the page lists each with why and what
-  would unlock it: saves (LinkedIn gives them to no app), profile post figures (need LinkedIn's member analytics
-  permission, `r_member_postAnalytics`, on the profile app), profile followers (member profile analytics), and Udemy
-  revenue (the Instructor API has no money). Page figures need the page connected with its admin permission.
+  **Only figures the site really reads are shown** (owner, 13 December 2026: "When the figures are not available, why
+  to have those kind of things from LinkedIn? Not required."): a tile, chart or column whose figure could not be read is
+  left out, and why goes to the site's log (`[reach] not read: …`). Not read today: saves (LinkedIn gives them to no
+  app), the profile's post figures and followers (need LinkedIn's member analytics permission), Udemy revenue (the
+  Instructor API has no money).
   Profile comments are those LinkedIn emailed about; page comments are counted while the page's comment permission works.
+- **A post that promises the link in the first comment needs a link** (`postProblems`, `hasLink`): if there is none to
+  put there, the post is rewritten without that line, or held.
+- **Every LinkedIn post from any tool follows the same rules** (owner, 13 December 2026: "Yes, fix both"; the Social
+  studio had written bold letters, ▪ bullets, an emoji and 185 words). `src/lib/social/rules-gate.ts`:
+  - the Social studio writes and revises with `proPostRules` in the owner's voice, and keeps the text plain; "Format for
+    LinkedIn" now puts a post under the rules instead of restyling it;
+  - a post the autopilot did not check (published now, scheduled, queued from before; a carousel caption; an event
+    announcement) is checked in the voice of where it goes as it goes out, rewritten if it breaks a rule, and **held** if
+    it still does: not tried again, and the owner is emailed;
+  - a post for both accounts goes to the profile, and the page reposts it with one line;
+  - an article is no longer shared straight to LinkedIn: it reaches LinkedIn through the weekly plan.
 - **The first comment is tried again** (13 December 2026: a page post said "Link in the first comment" and had none).
   LinkedIn sometimes refuses a comment on a post made a moment earlier, so the comment is tried three times in the
   first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all

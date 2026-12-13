@@ -13,7 +13,8 @@ export type PageType = 'course' | 'lab' | 'new-course'
 export interface WeekTime { dow: number; time: string }
 /**
  * The weekly plan (owner, 13 December 2026). The profile posts 3 or 4 times a week in the owner's voice; the company
- * page reposts each with one line of its own `repostAfterMinutes` later, and posts 2 or 3 times a week itself.
+ * page reposts ONE of them a week with one line of its own, `repostAfterMinutes` later, and writes nothing of its own
+ * (owner, 13 December 2026: "Once a week, repost of what is presented via the profile should be good enough").
  */
 export interface WeekCfg {
   profile: WeekTime[]
@@ -109,10 +110,10 @@ export const DEFAULT_CONFIG: Config = {
   slotPillars: ['microsoft', 'debate', 'use-case', 'hands-on'],
   plan: 'weekly',
   week: {
-    // The profile: Monday, Tuesday, Thursday mornings and Saturday (4 a week). The page's own: Wednesday and Friday,
-    // and Sunday when there is a new course to announce (2 or 3 a week). No two posts on one day from one account.
+    // The profile: Monday, Tuesday, Thursday mornings and Saturday (4 a week). The page posts once a week, a repost of
+    // one of these (owner, 13 December 2026), so it has no times of its own; the engine ignores any saved page times.
     profile: [{ dow: 1, time: '08:30' }, { dow: 2, time: '08:30' }, { dow: 4, time: '08:30' }, { dow: 6, time: '09:30' }],
-    page: [{ dow: 3, time: '12:30' }, { dow: 5, time: '12:30' }, { dow: 0, time: '12:00' }],
+    page: [],
     repostAfterMinutes: 90,
     aheadDays: 7,
   },

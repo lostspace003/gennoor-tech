@@ -2,6 +2,7 @@ import { getLinkedInState, publishPost, resharePost } from '@/lib/linkedin'
 import { addFirstComment, commentWithRetry, pageRepostLine, repostLine } from '@/lib/linkedin-engage'
 import { getDraft, getImage, getMotion, mutateDraft, prepareForPublish, textToPublish } from '@/lib/social/studio'
 import { repostLineProblems } from '@/lib/writing-rules'
+import { HELD, gateDraft, voiceOf } from '@/lib/social/rules-gate'
 
 const sourceLink = (d: { sourceUrls?: string[]; firstLink?: { label: string; url: string } }) => d.firstLink || (d.sourceUrls?.[0] ? { label: 'Source', url: d.sourceUrls[0] } : undefined)
 
@@ -9,7 +10,14 @@ const sourceLink = (d: { sourceUrls?: string[]; firstLink?: { label: string; url
  * Publishes a draft as a NEW post to one target, the same way the Social studio does, and records it on the draft.
  * Used by the autopilot. `commentary` overrides the text for this target only (the profile gets a different opening).
  */
-export async function publishNew(id: string, target: 'member' | 'organization', opts: { commentary?: string; media?: 'gif' | 'still'; reshareOf?: string } = {}): Promise<{ urn: string; commentError?: string }> {
+export async function publishNew(id: string, target: 'member' | 'organization', opts: { commentary?: string; media?: 'gif' | 'still'; reshareOf?: string; checked?: boolean } = {}): Promise<{ urn: string; commentError?: string }> {
+  // A post the autopilot did not check (the Social studio, a scheduled or queued post) is checked against the writing
+  // rules now, rewritten if it breaks one, and held if it still does (owner, 13 December 2026). A repost carries only
+  // its one line, which is checked below.
+  if (!opts.checked && !opts.reshareOf) {
+    const problems = await gateDraft(id, voiceOf(target))
+    if (problems.length) throw new Error(`${HELD}: ${problems.join(' ')}`)
+  }
   const d = await getDraft(id)
   if (!d) throw new Error('Draft not found.')
   const text = (await textToPublish(d, (opts.commentary || d.text).trim(), id)).trim()

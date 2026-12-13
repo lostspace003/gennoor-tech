@@ -14,8 +14,8 @@ import { buildLearnerAnalytics } from '@/lib/learner-analytics'
  *
  * Beside the plan it gives the results (owner, 13 December 2026: "I want everything: impression, how many sales"):
  * LinkedIn's figures for each post and the page's followers, the Udemy courses' students (lib/autopilot/reach.ts), and
- * the website's own sales and enrolments (lib/learner-analytics.ts). A figure that cannot be read is null and listed in
- * `unavailable` with why, never made up.
+ * the website's own sales and enrolments (lib/learner-analytics.ts). A figure that cannot be read is null and left off
+ * the page, never made up; why goes to the site's log.
  */
 export const dynamic = 'force-dynamic'
 
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
   } : null
   return NextResponse.json({
     from, to, today, rows,
-    reach: reach?.reach || null, history: reach?.history?.days || {}, sales,
+    reach: reach ? { readAt: reach.reach.readAt, posts: reach.reach.posts, pageFollowers: reach.reach.pageFollowers, udemy: reach.reach.udemy } : null, history: reach?.history?.days || {}, sales,
     salesProblem: learn ? null : 'The website\'s sales could not be read just now (its storage did not answer).',
     notMeasured: NOT_MEASURED,
     commentsRead: { profile: 'mailCheckedAt' in store ? store.mailCheckedAt || null : null, page: 'pageCheckedAt' in store ? store.pageCheckedAt || null : null },

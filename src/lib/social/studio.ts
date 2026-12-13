@@ -4,7 +4,7 @@ import { agentFetch, agentServiceConfigured } from '@/lib/social/agent-service'
 import { refSourceUrls, sourceImageFromUrl, withReferences, type Ref } from '@/lib/social/references'
 import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
 import { safeJson } from '@/lib/safe-text'
-import { postRules, shortRules } from '@/lib/writing-rules'
+import { shortRules } from '@/lib/writing-rules'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
 import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE, plainForLinkedIn } from '@/lib/linkedin-format'
 
@@ -148,13 +148,6 @@ export async function foundry(path: string, body: unknown): Promise<any> {
 
 // The writing rules are in one place, src/lib/writing-rules.ts: who reads (a manager who is not technical), plain
 // language, the craft of a post, what is always true. Every writer below is given them.
-const WRITER = `You write LinkedIn posts for Gennoor Tech, an AI training company in India. Choose the shape that suits the topic and vary it from post to post: a short take, a numbered walkthrough, a list of as many items as the material supports, a short before-and-after story, or a prompt to copy; usually 60-220 words with short lines.
-
-${postRules()}
-
-Also write an image prompt for a realistic, text-free photograph of a believable real-world scene (styled per the art direction you are given, no logos, no readable text).
-Reply as JSON only: {"text": string, "imagePrompt": string}`
-
 const POLL_WRITER = `You write LinkedIn polls for Gennoor Tech, an AI training company in India. ${shortRules()}
 Write a short introduction (40-90 words: what the question is about in plain words, why it matters to a business, a clear reason to vote, 3 relevant hashtags at the end) and a poll. Someone who is not technical must understand the question and every option: explain any technical word in the introduction. LinkedIn limits: question max 140 characters, 2 to 4 options, each option max 30 characters. Options must be distinct and balanced. Never invent statistics.
 Reply as JSON only: {"text": string, "question": string, "options": string[]}`
@@ -162,9 +155,12 @@ Reply as JSON only: {"text": string, "question": string, "options": string[]}`
 /** The post-writing agent: topic in, reviewed-by-human draft out. */
 export async function createDraft(topic: string, brief = '', kind: DraftKind = 'post', refs: Ref[] = []): Promise<Draft> {
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
+  // The autopilot's rules, in the owner's voice (owner, 13 December 2026: the studio still wrote the old way). The page
+  // gets "we" when it goes there: the post is checked and rewritten in that voice as it goes out (lib/social/rules-gate.ts).
+  const gate = await import('@/lib/social/rules-gate')
   const json = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: kind === 'poll' ? POLL_WRITER : WRITER + artInstruction(art),
+    instructions: kind === 'poll' ? POLL_WRITER : gate.studioWriter('I', await gate.ownerFacts()) + artInstruction(art),
     input: await withReferences(`Topic: ${topic}${brief ? `\nNotes from the editor: ${brief}` : ''}`, refs),
   })
   const out: string = json.output_text
@@ -179,7 +175,7 @@ export async function createDraft(topic: string, brief = '', kind: DraftKind = '
       options: (parsed.options?.length ? parsed.options : ['Yes', 'No']).slice(0, 4).map(o => String(o).slice(0, 30)),
       duration: 'SEVEN_DAYS' as PollDuration,
     } } : {}),
-    text: await polishPost((parsed.text || '').trim()), imagePrompt: parsed.imagePrompt?.trim() ? `${parsed.imagePrompt.trim()}
+    text: plainForLinkedIn((parsed.text || '').trim()), plain: true, imagePrompt: parsed.imagePrompt?.trim() ? `${parsed.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
     hasImage: false, createdAt: now, updatedAt: now, published: [], ...(refs.length ? { references: refs } : {}),
@@ -237,9 +233,10 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
     await recordSpend(id, 'Image prompt revised', textUsd(j), tokensOf(j))
     return mutateDraft(id, x => { if (p.imagePrompt?.trim()) x.imagePrompt = p.imagePrompt.trim().slice(0, 4000) })
   }
+  const gate = await import('@/lib/social/rules-gate')
   const json = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `${d.kind === 'poll' ? POLL_WRITER : WRITER}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
+    instructions: `${d.kind === 'poll' ? POLL_WRITER : gate.studioWriter('I', [...(await gate.ownerFacts()), d.text])}\nYou are revising an existing draft. Apply the editor's instruction, keep what already works, and return the full revised result in the same JSON shape.`,
     input: await withReferences(`Topic: ${d.topic}\n\nCurrent post text:\n${d.text}${d.poll ? `\n\nCurrent poll: ${d.poll.question} | ${d.poll.options.join(' | ')}` : ''}\n\nEditor's instruction: ${instruction}`, d.references),
   })
   const out: string = json.output_text
@@ -247,9 +244,10 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
   let parsed: { text?: string; question?: string; options?: string[] } = {}
   try { parsed = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)) } catch { parsed = { text: out } }
   await recordSpend(id, 'Post revised', textUsd(json), tokensOf(json))
-  const polished = parsed.text?.trim() ? await polishPost(parsed.text.trim(), id) : ''
+  // Plain, never restyled: the same rules as the autopilot (lib/social/rules-gate.ts).
+  const polished = parsed.text?.trim() ? plainForLinkedIn(parsed.text.trim()) : ''
   return mutateDraft(id, x => {
-    if (polished) x.text = polished.slice(0, 3000)
+    if (polished) { x.text = polished.slice(0, 3000); x.plain = true }
     if (x.kind === 'poll' && x.poll && parsed.question) {
       x.poll.question = parsed.question.slice(0, 140)
       if (parsed.options?.length) x.poll.options = parsed.options.slice(0, 4).map(o => String(o).slice(0, 30))
@@ -327,6 +325,13 @@ export async function saveMotion(id: string, r: { gif: string; seconds: number }
 }
 
 /** Persists the result of an agent run as a normal draft, so it flows through the same edit / approve / publish steps. */
+/** The agent service's words, put under the writing rules (in the owner's voice) before anyone sees them. */
+async function toRules(text: string, hasLink: boolean): Promise<string> {
+  const gate = await import('@/lib/social/rules-gate')
+  const facts = [...(await gate.ownerFacts()), text]
+  return (await gate.rewriteToRules(text, 'I', facts, hasLink, 'agent-draft')).text
+}
+
 export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },
@@ -337,11 +342,11 @@ export async function createAgentDraft(
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
   const d: Draft = {
     id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post',
-    text: opts.plain ? plainForLinkedIn(res.text || '') : await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
+    text: opts.plain ? plainForLinkedIn(res.text || '') : await toRules(res.text || '', sourceUrls.length > 0), plain: true, imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
     hasImage: false, createdAt: now, updatedAt: now, published: [],
-    ...(opts.plain ? { plain: true } : {}), ...(opts.firstLink ? { firstLink: opts.firstLink } : {}),
+    ...(opts.firstLink ? { firstLink: opts.firstLink } : {}),
     ...(sourceUrls.length ? { sourceUrls } : {}), ...(refs.length ? { references: refs } : {}), trace, ...(res.review ? { review: res.review } : {}),
   }
   await saveDrafts([d, ...(await listDrafts())])
