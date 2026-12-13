@@ -13,9 +13,18 @@ interface Config {
   enabled: boolean; mode: 'auto' | 'review'; tz: string; weekdaySlots: SlotCfg[]; weekendSlots: SlotCfg[]; targets: { organization: boolean; member: boolean }
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
+  planVersion?: number; profileWeek: WeekCfg[]; pageWeek: WeekCfg[]; pageRepostMinutes: number
+  udemyCourses: { title: string; url: string; offer?: 'paid' | 'complimentary' }[]; udemyProfileUrl: string
 }
+interface WeekCfg { dow: number; time: string }
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+// The weekly plan's kinds of post (src/lib/autopilot/weekly.ts, TYPE_LABEL)
+const TYPE: Record<string, string> = { career: 'Career and certification', course: 'My courses', partner: 'Claude Partner Network', news: 'News, and what I would do', 'page-course': 'Page: a course', 'page-lab': 'Page: a lab', 'page-new-course': 'Page: a new course' }
+/** Udemy courses as one line each: "Title | link | paid or complimentary". */
+const udemyText = (list: Config['udemyCourses']) => (list || []).map(c => [c.title, c.url, c.offer].filter(Boolean).join(' | ')).join('\n')
+const udemyList = (text: string) => text.split('\n').map(l => l.split('|').map(x => x.trim())).filter(x => x[0] && x[1]).map(([title, url, offer]) => ({ title, url, offer: offer === 'paid' || offer === 'complimentary' ? (offer as 'paid' | 'complimentary') : undefined }))
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string }
-interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>> }
+interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; channel?: 'organization' | 'member'; type?: string; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>> }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
   config: Config; days: Day[]; previews: Record<string, { text: string; hasImage: boolean; motion: boolean; poll?: { question: string; options: string[] }; trace?: { label: string; output: string; usd: number }[] }>
@@ -38,6 +47,8 @@ export default function AutopilotPage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [cfg, setCfg] = useState<Config | null>(null)
+  // The Udemy lines as typed, so a line still being written is not thrown away
+  const [udemyRaw, setUdemyRaw] = useState<string | null>(null)
   const [dirty, setDirty] = useState(false)
   const [open, setOpen] = useState<string>('')
   const [range, setRange] = useState<DateRange>({ days: 7, from: '', to: '' })
@@ -95,11 +106,11 @@ export default function AutopilotPage() {
       <div className={`rounded-xl border bg-raised shadow-sm p-3 ${s.status === 'held' ? 'border-amber-300' : 'border-gray-200'}`}>
         <div className="flex items-center gap-2 text-xs">
           <span className="font-semibold text-sm">{time(s.at)}</span>
-          <span className="inline-flex items-center gap-1 text-gray-500"><K className="w-3.5 h-3.5" />{KIND[s.kind].l}</span>
+          <span className="inline-flex items-center gap-1 text-gray-500"><K className="w-3.5 h-3.5" />{s.type ? `${s.channel === 'member' ? 'Profile' : 'Page'} · ${TYPE[s.type] || s.type}` : KIND[s.kind].l}</span>
           {s.manual && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 text-xs">you are handling it</span>}
           <span className={`ml-auto px-2 py-0.5 rounded text-xs ${st.tone}`}>{st.label}</span>
         </div>
-        <div className="mt-1.5 text-[13px] font-medium leading-snug">{s.topic?.title}</div>
+        <div className="mt-1.5 text-[13px] font-medium leading-snug">{s.topic?.title || (s.type === 'news' ? 'The story is chosen on the morning of the post' : '')}</div>
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -195,7 +206,29 @@ export default function AutopilotPage() {
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>
         <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-400">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
         <div className="px-4 pb-4 grid lg:grid-cols-2 gap-5 border-t border-gray-100 pt-4">
-          {(['weekdaySlots', 'weekendSlots'] as const).map(k => (
+          {(cfg.planVersion ?? 0) >= 2 && (['profileWeek', 'pageWeek'] as const).map(k => (
+            <div key={k}>
+              <div className="text-xs font-semibold mb-1.5">{k === 'profileWeek' ? 'My profile: days and times (3 or 4 a week)' : 'Company page: its own posts (2 or 3 a week)'}<InfoTip text={k === 'profileWeek' ? 'Your own posts, as you: a course, the Claude Partner Network, a career moment, the news with what you would do, in turn. The page reposts each one with one line.' : 'The page writes these in a "we" voice: a course, a lab, a new course. No daily news on the page.'} /></div>
+              <div className="space-y-1.5">{cfg[k].map((s, i) => (
+                <div key={i} className="flex gap-2">
+                  <select value={s.dow} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, dow: Number(e.target.value) } : x)) })} className={`${field} w-24`}>{DOW.map((n, v) => <option key={v} value={v}>{n}</option>)}</select>
+                  <input type="time" value={s.time} onChange={e => set({ [k]: cfg[k].map((x, j) => (j === i ? { ...x, time: e.target.value } : x)) })} className={`${field} w-32`} />
+                  <button onClick={() => set({ [k]: cfg[k].filter((_, j) => j !== i) })} className={btn}>Remove</button>
+                </div>
+              ))}
+              {cfg[k].length < 5 && <button onClick={() => set({ [k]: [...cfg[k], { dow: 1, time: '09:00' }] })} className={btn}>Add a time</button>}</div>
+            </div>
+          ))}
+          {(cfg.planVersion ?? 0) >= 2 && (
+            <div className="lg:col-span-2 grid lg:grid-cols-2 gap-3 text-xs text-gray-500">
+              <label className="block">My Udemy courses, one a line: title | link | paid or complimentary<InfoTip text="Only these names are used. The offer is said only when you give it here. New courses on the instructor page below are picked up by themselves." /><textarea rows={4} value={udemyRaw ?? udemyText(cfg.udemyCourses)} onChange={e => { setUdemyRaw(e.target.value); set({ udemyCourses: udemyList(e.target.value) }) }} className={field} placeholder="Course title | https://www.udemy.com/course/... | paid" /></label>
+              <div className="space-y-3">
+                <label className="block">My Udemy instructor page<input value={cfg.udemyProfileUrl || ''} onChange={e => set({ udemyProfileUrl: e.target.value })} className={field} placeholder="https://www.udemy.com/user/..." /></label>
+                <label className="block">The page reposts a profile post after (min)<input type="number" value={cfg.pageRepostMinutes} onChange={e => set({ pageRepostMinutes: Number(e.target.value) })} className={field} /></label>
+              </div>
+            </div>
+          )}
+          {(cfg.planVersion ?? 0) < 2 && (['weekdaySlots', 'weekendSlots'] as const).map(k => (
             <div key={k}>
               <div className="text-xs font-semibold mb-1.5">{k === 'weekdaySlots' ? 'Weekday times (Mon to Fri)' : 'Weekend times (Sat and Sun)'}<InfoTip text="When each post goes out, in the time zone below. Four times that catch India's morning and lunch, the Gulf and Europe in the afternoon, and the US East Coast morning." /></div>
               <div className="space-y-1.5">{cfg[k].map((s, i) => (
@@ -209,8 +242,8 @@ export default function AutopilotPage() {
             <label>Alert email<input value={cfg.alertEmail} onChange={e => set({ alertEmail: e.target.value })} className={field} /></label>
             <label>Research at<input type="time" value={cfg.researchTime} onChange={e => set({ researchTime: e.target.value })} className={field} /></label>
             <label>Morning summary email at<input type="time" value={cfg.digestTime} onChange={e => set({ digestTime: e.target.value })} className={field} /></label>
-            <label>Your profile shares it as<InfoTip text="Repost: your profile reposts the company page post with a short note from you, so the page post gets the reach. Own post: your profile publishes its own version with a different opening line. Either way, every post gets a meaningful first comment from its author." /><select value={cfg.profileMode ?? 'reshare'} onChange={e => set({ profileMode: e.target.value as 'reshare' | 'own' })} className={field}><option value="reshare">Repost of the page post, with a short note</option><option value="own">Its own post</option></select></label>
-            <label>Profile post follows page by (min)<input type="number" value={cfg.staggerMinutes} onChange={e => set({ staggerMinutes: Number(e.target.value) })} className={field} /></label>
+            {(cfg.planVersion ?? 0) < 2 && <><label>Your profile shares it as<InfoTip text="Repost: your profile reposts the company page post with a short note from you, so the page post gets the reach. Own post: your profile publishes its own version with a different opening line. Either way, every post gets a meaningful first comment from its author." /><select value={cfg.profileMode ?? 'reshare'} onChange={e => set({ profileMode: e.target.value as 'reshare' | 'own' })} className={field}><option value="reshare">Repost of the page post, with a short note</option><option value="own">Its own post</option></select></label>
+            <label>Profile post follows page by (min)<input type="number" value={cfg.staggerMinutes} onChange={e => set({ staggerMinutes: Number(e.target.value) })} className={field} /></label></>}
             <label>Skip a post if later than (min)<input type="number" value={cfg.missedGraceMinutes} onChange={e => set({ missedGraceMinutes: Number(e.target.value) })} className={field} /></label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.organization} onChange={e => set({ targets: { ...cfg.targets, organization: e.target.checked } })} />Post to the company page</label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.member} onChange={e => set({ targets: { ...cfg.targets, member: e.target.checked } })} />Post to my profile</label>
@@ -225,7 +258,7 @@ export default function AutopilotPage() {
           </div>
           <div className="lg:col-span-2 flex items-center gap-2">
             <button disabled={!dirty || busy === 'save'} onClick={() => patch({ ...cfg, topics: cfg.topics.map(x => x.trim()).filter(Boolean), avoid: cfg.avoid.map(x => x.trim()).filter(Boolean), avoidKeywords: cfg.avoidKeywords.map(x => x.trim()).filter(Boolean) }, 'Settings saved. They apply to the next plan.')} className="px-3.5 py-2 text-[13px] font-medium bg-gray-800 text-white rounded-md hover:bg-gray-900 disabled:opacity-40">{busy === 'save' ? 'Saving…' : 'Save settings'}</button>
-            {dirty && <button onClick={() => { setCfg(d.config); setDirty(false) }} className={btn}>Discard</button>}
+            {dirty && <button onClick={() => { setCfg(d.config); setUdemyRaw(null); setDirty(false) }} className={btn}>Discard</button>}
             <span className="text-xs text-gray-400">Changes apply to plans made after saving; today's slots keep their times.</span>
           </div>
         </div>

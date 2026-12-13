@@ -319,12 +319,14 @@ export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },
   trace: TraceStep[], refs: Ref[] = [], sourceUrls: string[] = [],
+  /** `raw`: keep the text exactly as written, without "Format for LinkedIn" (the autopilot's weekly plan). */
+  opts: { raw?: boolean } = {},
 ): Promise<Draft> {
   const now = new Date().toISOString()
   const art = pickArt((await listDrafts()).slice(0, 8).map(x => x.art).filter(Boolean) as Art[])
   const d: Draft = {
     id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post',
-    text: await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
+    text: opts.raw ? (res.text || '').trim() : await polishPost((res.text || '').trim()), imagePrompt: res.imagePrompt?.trim() ? `${res.imagePrompt.trim()}
 
 ${artBrief(art)}` : '', art,
     hasImage: false, createdAt: now, updatedAt: now, published: [],

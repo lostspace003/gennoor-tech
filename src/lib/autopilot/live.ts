@@ -9,7 +9,9 @@ import { createAgentDraft, createDraft, foundry, getDraft, listDrafts, mutateDra
 import { isTransient, withRetry, type Deps } from './engine'
 import { emptyState, DEFAULT_CONFIG, type Slot, type State, type TargetKey, type TopicIdea } from './types'
 import { BLOG_FORMATS, POST_FORMATS, RESEARCH_SOURCES, buildBrief, firstLine, formatOf, freshEnough, pillarOf } from './variety'
-import { READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, postRules, readLastLook } from '@/lib/writing-rules'
+import { READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, pageRules, peerCheck, postRules, profileRules, readLastLook } from '@/lib/writing-rules'
+import { TYPE_BRIEF } from './weekly'
+import { readCredentials, readSources } from './sources-live'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 
@@ -25,6 +27,9 @@ export async function loadState(): Promise<State> {
   const s = JSON.parse(raw.toString('utf-8')) as State
   // Older saved configs get any newly added settings filled in.
   const merged = { ...emptyState(), ...s, config: { ...DEFAULT_CONFIG, ...s.config, targets: { ...DEFAULT_CONFIG.targets, ...s.config?.targets } } }
+  // The weekly plan (owner, 13 December 2026). A config saved before it said the profile reposts the page: now the
+  // profile writes its own posts and the page reposts them. The new settings come from the defaults above.
+  if ((s.config?.planVersion ?? 0) < 2) { merged.config.planVersion = 2; merged.config.profileMode = 'own' }
   // Motion graphics are retired: saved motion slots become normal image posts.
   const noMotion = (list: { time: string; kind: string }[]) => list.map(x => (x.kind === 'motion' ? { ...x, kind: 'post' } : x))
   merged.config.weekdaySlots = noMotion(merged.config.weekdaySlots) as typeof merged.config.weekdaySlots
@@ -170,6 +175,15 @@ export interface TeamRequest { topic: string; brief: string; references: string;
 export function draftRequest(ctx: Parameters<Deps['generate']>[0]): TeamRequest {
   const { slot, cfg, notes, recentHooks = [] } = ctx
   const topic = slot.topic!
+  if (slot.type) {
+    // The weekly plan: the owner's voice on the profile, "we" on the page, for working professionals; the facts are the
+    // fact sheet and this post's own facts. Its rules are checked again in code before anything goes out.
+    const page = slot.channel === 'organization'
+    const notesFor = `Editor's notes for this LinkedIn post (${page ? 'the Gennoor company page, in our "we" voice' : 'my own profile, as me'}):\n${TYPE_BRIEF[slot.type]}\n- Use only the facts below and the fact sheet. Plain text, under 180 words, 2 or 3 hashtags on the last line.`
+    const brief = buildBrief({ rules: notesFor, avoid: cfg.avoid, notes, openings: recentHooks }, BRIEF_MAX)
+    const refs = [sourcesText(topic), ctx.sheet || ''].filter(Boolean).join('\n\n')
+    return { topic: topic.title, brief, references: refs, mode: 'text', rules: page ? pageRules() : profileRules(), review_rules: peerCheck(page ? 'page' : 'profile') }
+  }
   const brief = buildBrief({ rules: POST_NOTES, format: slot.kind === 'poll' ? '' : formatBrief(topic), weekend: slot.weekend ? cfg.weekendTheme : '', avoid: cfg.avoid, notes, openings: recentHooks }, BRIEF_MAX)
   // "text": the post alone (the writer, then the reviewer). The writing rules travel with every request.
   return { topic: topic.title, brief, references: sourcesText(topic), mode: 'text', rules: postRules(), review_rules: READER_CHECK }
@@ -182,17 +196,17 @@ const textOf = (j: any): string => j.output_text || (j.output || []).flatMap((o:
  * The website's own writer and reviewer: two direct model calls with the same rules the agent team is given.
  * Used only when the agent service does not answer.
  */
-export async function writeDirect(topic: string, brief: string, refs: string): Promise<{ result: { text: string; review: { verdict: string; notes: string[] } }; trace: TraceStep[] }> {
+export async function writeDirect(topic: string, brief: string, refs: string, rules = { write: postRules(), review: READER_CHECK, who: 'LinkedIn posts for Gennoor Tech, an AI training company in India' }): Promise<{ result: { text: string; review: { verdict: string; notes: string[] } }; trace: TraceStep[] }> {
   const input = `Topic: ${topic}\nEditor's notes: ${brief}\n\nReference material:\n${refs}`
   const w = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `You write LinkedIn posts for Gennoor Tech, an AI training company in India. Using ONLY the facts supplied, write the post. Follow the format and the length the editor's notes ask for (otherwise 80-200 words, short lines).\n\n${postRules()}\n\nReply as JSON only: {"text": string}`,
+    instructions: `You write ${rules.who}. Using ONLY the facts supplied, write the post. Follow the format and the length the editor's notes ask for (otherwise 80-200 words, short lines).\n\n${rules.write}\n\nReply as JSON only: {"text": string}`,
     input,
   })
   const text = (parseJson<{ text?: string }>(textOf(w))?.text || textOf(w)).trim()
   const r = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `You review LinkedIn posts for Gennoor Tech before they are published.\n\n${READER_CHECK}\n\nThen check the post against the rules the writer was given, below: one idea; the first line as the rules ask; every number and name is in the facts supplied; the format and length of the editor's notes; an opening unlike the recent ones in the notes; hashtags present; no first person singular; nothing of ours called free, no price, no customer's name, no promised result.\n\nRULES THE WRITER WAS GIVEN:\n${postRules()}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
+    instructions: `You review LinkedIn posts for Gennoor Tech before they are published.\n\n${rules.review}\n\nThen check the post against the rules the writer was given, below: one idea; the first line as the rules ask; every number and name is in the facts supplied; the format and length of the editor's notes; an opening unlike the recent ones in the notes; hashtags present; ${rules.write === postRules() ? 'no first person singular; nothing of ours called free, no price, no customer\'s name, no promised result' : 'the voice the rules ask for; no offer or price that is not in the facts; no customer\'s name, no promised result'}.\n\nRULES THE WRITER WAS GIVEN:\n${rules.write}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
     input: `${input}\n\nTHE POST TO REVIEW:\n${text}`,
   })
   const review = parseJson<{ verdict?: string; notes?: string[] }>(textOf(r))
@@ -213,12 +227,12 @@ const MIN_POST = 200
  * question to a model, "would publishing this break a rule that matters?" (the rules: `lastLookRules`). A remark
  * about style is not a reason to hold (owner, 20 November 2026). An answer that cannot be read counts as "hold".
  */
-export async function lastLook(kind: string, text: string, notes: string[], minLength: number): Promise<{ ok: boolean; notes: string[] }> {
+export async function lastLook(kind: string, text: string, notes: string[], minLength: number, voice?: 'profile' | 'page'): Promise<{ ok: boolean; notes: string[] }> {
   // What code can see needs no model: a text that is not there, or still wrapped as the writer sent it
   const plain = text.trim()
   if (plain.length <= minLength) return { ok: false, notes: [`The ${kind} is too short to publish (${plain.length} characters).`] }
   if (/^\s*(```|\{\s*"(text|body)"\s*:)/.test(plain)) return { ok: false, notes: [`The ${kind} is still wrapped in code, not plain words.`] }
-  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
+  const j = await foundry('/openai/v1/responses', { model: TEXT_MODEL, instructions: lastLookRules(kind, voice), input: lastLookInput(cut(plain, 60_000), notes.slice(0, 8)) })
   return readLastLook(textOf(j)) || { ok: false, notes: ['The last look could not be read, so this was not published by itself.'] }
 }
 
@@ -241,11 +255,17 @@ async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep
   // "It should not fail" (owner, 13 November 2026): when the agent service does not answer, the website writes the
   // post itself with the same rules, so a slot is not held because one service is down.
   const refs = request.references
-  const { result, trace } = await runTeam(request).catch(async (e) => {
+  const weekly = slot.type ? { write: request.rules, review: request.review_rules, who: slot.channel === 'organization' ? 'LinkedIn posts for the Gennoor Tech company page' : "LinkedIn posts for the founder of Gennoor Tech, in the founder's own voice, on the founder's own profile" } : undefined
+  // The weekly plan's posts are written by the website's own writer and reviewer: the agent service's built-in brand
+  // line forbids "I" and its reviewer flags every "I" and every price, whatever rules the request carries
+  // (services/studio-agents/agents.py, BRAND and reviewer_instructions), and changing that needs a redeploy by hand.
+  const { result, trace } = weekly ? await writeDirect(topic.title, brief, refs, weekly) : await runTeam(request).catch(async (e) => {
     console.error(`[autopilot] the agent team did not answer (${String(e?.message || e).slice(0, 160)}); the website writes this post itself`)
-    return writeDirect(topic.title, brief, refs)
+    return writeDirect(topic.title, brief, refs, weekly)
   })
-  const draft = await createAgentDraft(topic.title, result, trace, [], topic.sources.map(x => x.url))
+  // The weekly plan's posts are kept exactly as written: no restyling step (owner, 13 December 2026: "Plain text, no
+  // bold letters or ◆ 💡 ... No restyling step"). The restyler also turned "I" into an impersonal voice.
+  const draft = await createAgentDraft(topic.title, result, trace, [], topic.sources.map(x => x.url), { raw: !!slot.type })
   for (const t of trace) if (t.usd) await recordSpend(draft.id, `Autopilot ${t.label}`, t.usd)
   // Autopilot posts are text-only: no image is generated for them.
   const text = (await getDraft(draft.id))?.text || draft.text
@@ -257,6 +277,8 @@ async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep
   const notes = aboutTheWords(said)
   const reviewerPassed = result.review?.verdict === 'pass' || (said.length > 0 && notes.length === 0)
   const verdict = reviewerPassed && text.trim().length > MIN_POST ? 'pass' : 'revise'
+  // The weekly plan: the text is checked and published as it is, so the engine sees it as it is (bold letters included).
+  if (slot.type) return { draftId: draft.id, text: text.trim(), verdict, notes }
   // The engine screens for banned words, so it gets plain letters, not the Unicode-bold ones.
   return { draftId: draft.id, text: toPlain(text), verdict, notes, variant: verdict === 'pass' ? await variantOf(text, sleep) : undefined }
 }
@@ -285,13 +307,16 @@ export function liveDeps(): Deps {
       .map(d => ({ at: d.published[0].at, title: d.topic, hook: firstLine(d.publishedText || d.text) })),
     links: linksHtml,
     generate: ctx => generate(ctx, sleep),
-    lastLook: ({ text, notes }) => lastLook('LinkedIn post', text, notes, MIN_POST),
+    lastLook: ({ text, notes, voice }) => lastLook('LinkedIn post', text, notes, MIN_POST, voice),
+    sources: readSources,
+    credentials: readCredentials,
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null
     },
     approve: async id => { await mutateDraft(id, x => { if (x.status === 'draft') x.status = 'approved' }) },
-    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary }),
+    // Before the weekly plan the reshare was never passed on, so the "repost" setting did not repost. Now it is.
+    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, reshareOf: opts.reshareOf, plain: opts.plain, voice: opts.voice, link: opts.link }),
     tokens: async () => {
       const s = await getLinkedInState()
       const days = (iso?: string) => (iso ? Math.floor((Date.parse(iso) - Date.now()) / 86_400_000) : -1)

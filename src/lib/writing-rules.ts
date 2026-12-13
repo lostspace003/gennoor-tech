@@ -92,6 +92,103 @@ export const articleRules = () => [READER, PLAIN, ARTICLE_CRAFT, TRUTH].join('\n
 /** The short form, for a model with a small job (a poll's introduction, a repost line, a tidy-up). */
 export const shortRules = () => `Write for a manager who is not technical: everyday words, short sentences, every technical word explained in a few plain words the first time. Say the point first. No clever frame ("X is not a Y story, it is a Z story"), no hype, no filler. Never the first person singular. Nothing of ours is called "free"; no price, no customer's name, no promised result. Only the facts given.`
 
+// ---- The owner's own profile, and the company page (owner, 13 December 2026) --------------------------------------------
+//
+// The Claude Duet posts, written as the owner and for people who work with AI, did about 30 times better than the
+// autopilot's news posts written for a manager who is not technical. The owner's rules for the weekly plan:
+// "Speaks as me", "Only facts from my fact sheet", "Plain text, no bold letters or ◆ 💡, under 180 words, 2 or 3
+// hashtags, strong first line. No restyling step." The rules above (READER, PLAIN, TRUTH) still hold for the blog,
+// Social Studio and the film campaign; these hold for the autopilot's posts.
+
+/** Who reads the owner's posts. */
+export const PROFILE_READER = `WHO READS THIS
+A working AI or Microsoft professional (an engineer, an architect, a consultant, an admin, a team lead) or a student preparing for a certification. They know the exam codes and the product names: never explain AI-103, Copilot Studio, Azure AI Foundry, MCP, RAG or an agent. Explain only what is truly new.`
+
+/** The owner's voice. */
+export const PROFILE_VOICE = `VOICE
+- Speak as me, the owner, in the first person: "I", "my". Write the way a practitioner talks to peers: direct, specific, warm, no corporate tone.
+- My company is Gennoor (Gennoor Tech). When the Claude Partner Network comes up, use this sentence word for word: "Gennoor is Certified in the Claude Partner Network."`
+
+/** The company page's voice. */
+export const PAGE_VOICE = `VOICE
+- Speak as the company, "we" and "our". Never "I", "my" or "me".
+- Gennoor is Certified in the Claude Partner Network: when it comes up, use that sentence word for word.`
+
+/** What is always true in an autopilot post. */
+export const FACTS_ONLY = `ONLY TRUE FACTS
+- About me, use only the fact sheet: certifications, exams passed, trainings, courses built. Never add a certification, a number, a client, a role or a date that is not there.
+- About a course, an offer or a service, use only the facts given with this post. Use the real course name exactly as given. If an offer (paid, complimentary access) is in the facts, say it plainly; if it is not, do not mention an offer or a price at all. Say "complimentary", never "free". Never invent a discount, a coupon, a date or a seat count.
+- Never name a customer of Gennoor's. Never promise a result (a pass, a job, a saving).
+- No link in the post: the link goes in the first comment, which is posted by itself. You may say "link in the first comment".`
+
+/** The shape of every autopilot post. */
+export const PLAIN_POST = `SHAPE
+1. Plain text only. No bold or italic letters, no Markdown, no ◆, no 💡, no arrows or symbols as bullets, no emoji. Line breaks and short paragraphs are the only formatting. A plain hyphen list is allowed for 2 to 4 truly parallel items.
+2. Under 180 words, hashtags included.
+3. The first line decides whether anyone reads on: under 14 words, concrete, specific to this post: a result, a moment, a number from the facts, or a sharp opinion. Never a greeting, "Excited to", "Thrilled", "Did you know", "Big news", or a question.
+4. One post, one idea. End with one specific question peers can answer from their own work, or a clear next step.
+5. Exactly 2 or 3 hashtags, CamelCase, on the last line. None inside a sentence.
+6. Different every time: do not reuse the first words, the sentence shape or the structure of the recent openings in the notes.`
+
+/** Everything the writer of one of the owner's posts is given. */
+export const profileRules = () => [PROFILE_READER, PROFILE_VOICE, FACTS_ONLY, PLAIN_POST].join('\n\n')
+/** Everything the writer of one of the company page's own posts is given. */
+export const pageRules = () => [PROFILE_READER, PAGE_VOICE, FACTS_ONLY, PLAIN_POST].join('\n\n')
+
+/** What the reviewer of an autopilot post checks (instead of READER_CHECK, which reads as a manager who is not technical). */
+export const peerCheck = (voice: 'profile' | 'page') => `WHAT YOU ARE CHECKING: the words a reader will see, and nothing else. They may reach you wrapped in JSON, as the value of "text". That wrapping is the writer's own and it is correct: never comment on it, never ask for other keys, and read "\\n" as a line break. The JSON shape asked for at the end of these instructions is for YOUR reply only.
+
+READ IT AS THE READER: a working AI or Microsoft professional, or a student. Do NOT ask for exam codes or product names to be explained. Answer "revise" and quote the exact words if any of these is true:
+- ${voice === 'profile' ? 'it does not speak as the owner ("I", "my")' : 'it speaks as one person ("I", "my") instead of the company ("we")'};
+- a fact about the owner, a course, an offer or a service is not in the fact sheet or the facts given (a number, a certification, a date, a price, complimentary access, a course name);
+- something is called "free" (the word is "complimentary"), or a customer is named, or a result is promised;
+- it has bold letters, Markdown, ◆, 💡, symbols or emoji, or a link in the text;
+- it runs past 180 words, or does not end with 2 or 3 hashtags;
+- the first line is weak: a greeting, "Excited to", a question, or longer than about 14 words;
+- it talks about itself: a draft, a revision, a reviewer, the sources it was given.
+Answer "pass" when none of these is true. Do not ask for a revision for anything smaller.`
+
+/**
+ * The rules a post must pass in code before it goes out (owner, 13 December 2026: "every post must pass the rules below
+ * before it goes out"). What a model might miss, code can count. Returns the problems, each a note a writer can fix;
+ * an empty list means it passes.
+ */
+export function postProblems(text: string, o: { voice: 'profile' | 'page'; facts: string; codes: Set<string>; news?: boolean; partner?: boolean }): string[] {
+  const out: string[] = []
+  const t = text.trim()
+  const lines = t.split('\n').map(l => l.trim()).filter(Boolean)
+  const words = t.split(/\s+/).filter(Boolean).length
+  if (!t) return ['The post is empty.']
+  if (words > 180) out.push(`The post has ${words} words. Keep it under 180, hashtags included.`)
+  // Unicode bold and italic letters (Mathematical Alphanumeric Symbols), Markdown emphasis, and the old house symbols
+  if (/[\u{1D400}-\u{1D7FF}]/u.test(t) || /\*\*|__|^#{1,6}\s/m.test(t)) out.push('The post has bold or styled letters or Markdown. Plain text only.')
+  if (/[◆◇▪▫•●►▶➤→✅✔️💡🚀🔥👉📘🔗]/u.test(t) || /\p{Extended_Pictographic}/u.test(t)) out.push('The post has symbols or emoji (◆, 💡, arrows, icons). Plain text only.')
+  if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|io|ai|org|net|in)\/\S*/i.test(t)) out.push('The post has a link in it. The link goes in the first comment.')
+  const tags = t.match(/(^|\s)#[A-Za-z][A-Za-z0-9]+/g) || []
+  const last = lines[lines.length - 1] || ''
+  const lastTags = last.match(/#[A-Za-z][A-Za-z0-9]+/g) || []
+  if (tags.length < 2 || tags.length > 3) out.push(`The post has ${tags.length} hashtags. Use exactly 2 or 3, on the last line.`)
+  else if (lastTags.length !== tags.length || last.replace(/#[A-Za-z][A-Za-z0-9]+/g, '').trim()) out.push('The hashtags must all be on the last line, and nothing else on it.')
+  const first = lines[0] || ''
+  if (first.split(/\s+/).length > 16) out.push(`The first line has ${first.split(/\s+/).length} words. Make it under 14: one concrete, specific line.`)
+  if (/^(hi|hello|hey|dear|excited|thrilled|delighted|happy to|big news|did you know)\b/i.test(first) || /\?\s*$/.test(first)) out.push(`The first line "${first.slice(0, 80)}" is a greeting, an announcement phrase or a question. Open with a result, a moment, a fact or an opinion.`)
+  const body = t.replace(/(^|\s)#[A-Za-z][A-Za-z0-9]+/g, ' ')
+  const firstPerson = /\b(I|I'm|I've|I'd|I'll|[Mm]y|[Mm]e)\b/.test(body.replace(/[‘’]/g, "'"))
+  if (o.voice === 'profile' && !firstPerson) out.push('The post does not speak as me. Write in the first person: "I", "my".')
+  if (o.voice === 'page' && firstPerson) out.push('The company page speaks as "we", never "I", "my" or "me".')
+  if (/\bfree\b/i.test(body) && !/\bfree\b/i.test(o.facts)) out.push('Do not call anything "free". If the facts give complimentary access, say "complimentary".')
+  // Every exam code and every number must come from the fact sheet or the facts given with the post.
+  for (const code of new Set(body.match(/\b[A-Z]{2,4}-\d{2,4}\b/g) || [])) if (!o.codes.has(code) && !o.facts.includes(code)) out.push(`"${code}" is not in my fact sheet or the facts given. Use only those.`)
+  const facts = o.facts.replace(/,(?=\d{3}\b)/g, '')
+  for (const n of new Set((body.match(/(?<![A-Za-z-])[₹$]?\d[\d,]*(\.\d+)?\+?%?/g) || []).map(x => x.replace(/[₹$,+%]/g, '')))) {
+    if (n.length && !new RegExp(`(^|[^\\d])${n.replace('.', '\\.')}([^\\d]|$)`).test(facts)) out.push(`The number "${n}" is not in the facts given. Use only numbers from the fact sheet or the facts.`)
+  }
+  if (/[₹$]\s?\d/.test(body) && !/[₹$]\s?\d/.test(o.facts)) out.push('The post states a price that is not in the facts given.')
+  if (o.news && !/\bI (would|'d|will|am going to)\b|\bwhat I('d| would) do\b|\bmy (move|plan|advice|take)\b/i.test(body.replace(/’/g, "'"))) out.push('A news post must say what I would do about it, in the first person ("Here is what I would do: ...").')
+  if (o.partner && !t.includes('Gennoor is Certified in the Claude Partner Network.')) out.push('A Claude Partner Network post must carry this sentence word for word: "Gennoor is Certified in the Claude Partner Network."')
+  return [...new Set(out)]
+}
+
 // ---- A remark is not a reason to hold ------------------------------------------------------------------------------------
 //
 // The owner, 20 November 2026, on an email "Autopilot held a post for your review": "Why is autopilot holding post
@@ -111,12 +208,18 @@ export const aboutTheWords = (notes: unknown): string[] =>
   (Array.isArray(notes) ? notes : []).map(n => String(n ?? '').trim()).filter(n => n && !ABOUT_THE_WRAPPING.test(n))
 
 /** What the last look is told. `kind` is "LinkedIn post" or "blog article". */
-export const lastLookRules = (kind: string) => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
+export const lastLookRules = (kind: string, voice: 'company' | 'profile' | 'page' = 'company') => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
 
 Answer "hold" only when publishing would break one of these, and quote the exact words:
 1. A fact is wrong or made up: a number, a name, a date, a quote or a link that one of the REVIEWER'S NOTES below says is invented, wrong or not in the facts the writer was given.
-2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.
-3. Something of Gennoor's is called free, or a price, a fee or a discount of Gennoor's is stated. Another company's price in the news is fine.
+${voice === 'profile'
+  ? '2. The post does not speak as the owner ("I", "my"): it speaks for a company ("we") or about the owner in the third person.'
+  : voice === 'page'
+    ? '2. The post speaks as one person ("I", "my", "me") instead of the company ("we"). Words inside a quoted example do not count.'
+    : '2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.'}
+${voice === 'company'
+  ? "3. Something of Gennoor's is called free, or a price, a fee or a discount of Gennoor's is stated. Another company's price in the news is fine."
+  : "3. An offer, a price or complimentary access is stated that is not in the facts the writer was given (an offer that IS in those facts is fine)."}
 4. A customer of Gennoor's is named, or a result is promised (a pass, a saving, a rank).
 5. The text talks about its own writing: a draft, a revision, a reviewer, the sources it was given.
 6. It is not a finished text: it is empty, stops in the middle of a sentence, or is still wrapped in code or JSON.

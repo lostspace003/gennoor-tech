@@ -44,6 +44,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    the price paid, with the regular price crossed out beside it. Where a visitor is, is read from their
    device (`src/lib/money.ts`, `useIndia`); a price is drawn only once that is known. An email to many people
    names no amount.
+   **The autopilot's LinkedIn posts are the exception** (owner, 13 December 2026): on the owner's profile they speak as
+   the owner ("I"), for working AI and Microsoft professionals and students, from the owner's fact sheet
+   (`src/data/fact-sheet.ts`), and a course post may say a paid course or complimentary access where the source offers it.
+   The company page speaks as "we". See `docs/LINKEDIN.md`, section 7.
    **The reader is not technical.** Posts, articles and emails are written for a manager who is curious
    about AI and is not a specialist: the point first, every technical word explained, short sentences, no
    clever framing. The rules are in one file, `src/lib/writing-rules.ts`, and every writer and reviewer is
@@ -63,7 +67,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
    The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
-   **The autopilot is back** (owner, 12 December 2026: daily posts on the AI news, see `docs/LINKEDIN.md`, section 6).
+   **The autopilot plans the week** (owner, 13 December 2026, `docs/LINKEDIN.md`, section 7): 3 or 4 posts a week on the
+   owner's profile (a course, the Claude Partner Network, a career moment, the news with what the owner would do), 2 or 3
+   of the page's own, and the page reposts the profile. The daily news on the page has stopped.
    The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
    website only: it publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still
    goes out. Replies to comments are drafted, and posted only when a person presses Approve.

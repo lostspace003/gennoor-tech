@@ -2,6 +2,11 @@ import { randomBytes } from 'crypto'
 import { hhmmToMinutes, isWeekend, localParts, zonedToUtc } from './time'
 import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea } from './types'
 import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, vendorCounts, type Embed } from './variety'
+import { assignPlan, markPublished, placeWeek, planRows } from './plan'
+import { mergeCourses, mergeCredentials, type FoundCourse } from './sources'
+import { TYPE_LABEL } from './weekly'
+import { postProblems } from '@/lib/writing-rules'
+import { factCodes, factSheetText } from '@/data/fact-sheet'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
 // touching LinkedIn or a model. `tick` is called every ~15 minutes by a scheduled job and is safe to call twice.
@@ -10,11 +15,16 @@ export interface Deps {
   load(): Promise<State>
   save(s: State): Promise<void>
   research(ctx: { date: string; weekend: boolean; cfg: Config; recent: string[]; avoidVendors?: string[]; recentFormats?: string[]; pillars?: string[] }): Promise<TopicIdea[]>
-  generate(ctx: { slot: Slot; cfg: Config; notes: string[]; recentHooks?: string[] }): Promise<{ draftId: string; text: string; verdict: 'pass' | 'revise'; notes: string[]; variant?: string }>
+  /** `sheet` is the owner's fact sheet, for the weekly plan's posts (the writer may state nothing else about the owner). */
+  generate(ctx: { slot: Slot; cfg: Config; notes: string[]; recentHooks?: string[]; sheet?: string }): Promise<{ draftId: string; text: string; verdict: 'pass' | 'revise'; notes: string[]; variant?: string }>
   /** null when the draft was deleted. publishedAs lists targets it was already posted to (by hand or by us). */
   draft(id: string): Promise<{ text: string; publishedAs: TargetKey[] } | null>
   approve(id: string): Promise<void>
-  publish(id: string, target: TargetKey, opts: { commentary?: string; reshareOf?: string }): Promise<{ urn: string }>
+  /**
+   * `plain`: the text goes out exactly as written and checked, with no restyling (the weekly plan). `voice` decides how
+   * the repost line and the first comment speak; `link` is the link the first comment carries.
+   */
+  publish(id: string, target: TargetKey, opts: { commentary?: string; reshareOf?: string; plain?: boolean; voice?: 'profile' | 'page'; link?: { label: string; url: string } }): Promise<{ urn: string }>
   tokens(): Promise<Record<TargetKey, { ok: boolean; days: number }>>
   alert(subject: string, html: string, dedupeKey: string): Promise<void>
   sleep(ms: number): Promise<void>
@@ -30,7 +40,82 @@ export interface Deps {
    * good as it could be? `ok` means publish. See "A remark is not a reason to hold" in src/lib/writing-rules.ts.
    * Optional: without it such a post is held, as it always was.
    */
-  lastLook?(ctx: { text: string; notes: string[] }): Promise<{ ok: boolean; notes: string[] }>
+  lastLook?(ctx: { text: string; notes: string[]; voice?: 'profile' | 'page' }): Promise<{ ok: boolean; notes: string[] }>
+  /** The courses on the watched sources (website, Learning Studio, Udemy). Optional: without it nothing is watched. */
+  sources?(cfg: Config): Promise<{ courses: FoundCourse[]; failed: string[]; errors: string[] }>
+  /** The certifications on the public Microsoft Learn transcript. */
+  credentials?(): Promise<{ title: string; code?: string; earned: string }[]>
+}
+
+/** The weekly plan is on (owner, 13 December 2026). Saved settings from before it are moved on in loadState. */
+export const weeklyOn = (cfg: Config) => (cfg.planVersion ?? 0) >= 2
+
+/** The fact sheet as the writers read it today, with any certification found on the transcript since. */
+export const sheetOf = (s: State) => factSheetText((s.catalog?.credentials || []).map(c => ({ title: c.title, code: c.code, earned: c.earned })))
+
+/** The rules a weekly-plan post must pass in code (see `postProblems`). */
+export function problemsOf(s: State, slot: Slot, text: string): string[] {
+  if (!slot.type) return []
+  const facts = `${sheetOf(s)}\n${(slot.topic?.facts || []).join('\n')}\n${slot.topic?.title || ''}\n${slot.topic?.angle || ''}`
+  return postProblems(text, { voice: slot.channel === 'organization' ? 'page' : 'profile', facts, codes: factCodes([...(s.catalog?.credentials || []), ...(s.catalog?.courses || [])]), news: slot.type === 'news', partner: slot.type === 'partner' })
+}
+
+/**
+ * The weekly plan's part of a tick: read the watched sources (courses once a day, the transcript once a week), place the
+ * coming week's posts, decide what each is about, and find the story of a news post on its morning.
+ */
+async function weeklyStep(d: Deps, s: State, now: Date, today: string, nowMin: number, out: string[], alertOnce: (subject: string, body: string, key: string) => Promise<void>) {
+  const cfg = s.config
+  const cat = s.catalog ||= { courses: [], credentials: [] }
+  let changed = false
+  if (d.sources && (!cat.checkedAt || cat.checkedAt.slice(0, 10) < today)) {
+    try {
+      const r = await d.sources(cfg)
+      const baseline = !cat.baseline
+      const m = mergeCourses(cat.courses, r.courses, now, { baseline, failed: r.failed })
+      cat.courses = m.courses; cat.baseline = true; cat.checkedAt = iso(now); cat.errors = r.errors
+      if (m.added.length) { changed = true; note(s, now, `New on the sources: ${m.added.map(c => c.title).join(' | ')}`); out.push(`new courses: ${m.added.length}`) }
+      if (r.errors.length) await alertOnce('Autopilot could not read a course source', `<p>${r.errors.map(html).join('<br>')}</p><p>The courses already known from it are kept.</p>`, `sources-${today}`)
+    } catch (e: any) { cat.errors = [String(e?.message || e).slice(0, 200)]; cat.checkedAt = iso(now) }
+  }
+  if (d.credentials && (!cat.credentialsAt || Date.parse(cat.credentialsAt) < now.getTime() - 7 * 86_400_000)) {
+    try {
+      const m = mergeCredentials(cat.credentials, await d.credentials(), now)
+      cat.credentials = m.credentials; cat.credentialsAt = iso(now)
+      if (m.added.length) { changed = true; note(s, now, `New on the Microsoft Learn transcript: ${m.added.map(c => c.title).join(' | ')}`); out.push(`new certifications: ${m.added.length}`) }
+    } catch (e: any) { cat.credentialsAt = iso(new Date(now.getTime() - 6 * 86_400_000)); out.push(`transcript not read: ${String(e?.message || e).slice(0, 120)}`) }
+  }
+  const placed = placeWeek(s, now)
+  if (placed.length || changed || Object.values(s.days).some(x => x.slots.some(sl => sl.channel && !sl.type))) {
+    const n = assignPlan(s, now)
+    if (placed.length) {
+      out.push(`planned ${placed.length} posts ahead`)
+      note(s, now, `Planned ${placed.length} posts: ${placed.map(sl => `${sl.date} ${sl.channel === 'member' ? 'profile' : 'page'} ${sl.type}`).join(', ')}`)
+      const rows = planRows(s, now).map(sl => `<li style="margin-bottom:8px">${new Date(sl.at).toLocaleString('en-IN', { timeZone: cfg.tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · ${sl.channel === 'member' ? 'your profile (the page reposts it)' : 'company page'} · ${html(TYPE_LABEL[sl.type!] || '')}${sl.topic ? ` · ${html(sl.topic.title)}` : sl.type === 'news' ? ' · the story is chosen that morning' : ''}</li>`).join('')
+      // The plan rolls forward a day at a time: the email goes on Mondays, and when the plan is first made.
+      if (localParts(now, cfg.tz).dow === 1 || placed.length >= 4) await alertOnce('The LinkedIn plan for the coming week', `<p>Written and posted by itself, each post checked against the rules before it goes out. Open the Autopilot page to change or skip any of them.</p><ul>${rows}</ul>`, `week-${today}`)
+    } else if (n) out.push(`plan updated (${n})`)
+  }
+  // A news post's story is found on its own morning, so it is today's news.
+  const day = s.days[today]
+  for (const slot of day?.slots || []) {
+    if (slot.type !== 'news' || slot.topic || slot.status !== 'planned' || nowMin < hhmmToMinutes(cfg.researchTime)) continue
+    if (slot.genAttempts >= 4) continue
+    try {
+      const past = s.history.filter(h => Date.parse(h.at) > now.getTime() - 30 * 86_400_000)
+      const ideas = await freshIdeas(await d.research({ date: today, weekend: slot.weekend, cfg, recent: past.map(h => h.title), pillars: ['top-story'] }), past, d.embed, now)
+      const pick = ideas.find(i => !mentionsAvoided(`${i.title} ${i.angle}`, cfg.avoidKeywords))
+      if (!pick) throw new Error('no fresh story found')
+      slot.topic = { ...pick, format: 'news' }
+      s.history.push({ at: iso(now), title: pick.title, angle: pick.angle, vendor: ideaVendor(pick) || pick.vendor, format: 'news', pillar: 'top-story', slotId: slot.id, type: 'news', channel: slot.channel })
+      s.history = s.history.slice(-200)
+      out.push(`${slot.id}: news story found`)
+    } catch (e: any) {
+      slot.genAttempts++
+      slot.reason = `news research failed: ${String(e?.message || e).slice(0, 160)}`
+      if (slot.genAttempts >= 4) { slot.status = 'skipped'; for (const t of Object.values(slot.targets)) if (t && t.status === 'pending') { t.status = 'skipped'; t.reason = 'no news story' } }
+    }
+  }
 }
 
 export type EmailAction = 'approve' | 'release' | 'skip'
@@ -155,12 +240,13 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     }
     s.lastTick = iso(now)
 
-    // 1. Plan today: research the day's topics once the research time has passed.
+    // 1. Plan: the weekly plan places the coming week; before it, each day was researched once the research time passed.
+    if (weeklyOn(cfg)) await weeklyStep(d, s, now, today, nowMin, out, alertOnce)
     let day = s.days[today]
-    if (!day && nowMin >= hhmmToMinutes(cfg.researchTime)) {
+    if (!day && !weeklyOn(cfg) && nowMin >= hhmmToMinutes(cfg.researchTime)) {
       day = s.days[today] = { date: today, researchAttempts: 0, slots: [] }
     }
-    if (day && !day.researchedAt && day.researchAttempts < 4) {
+    if (day && !day.weekly && !day.researchedAt && day.researchAttempts < 4) {
       day.researchAttempts++
       const weekend = isWeekend(dow)
       try {
@@ -196,7 +282,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
       }
 
       // 2b. Draft ahead of time, with the quality gate.
-      if (slot.status === 'planned' && !slot.manual && now.getTime() >= slotAt - cfg.draftLeadMinutes * 60_000) {
+      if (slot.status === 'planned' && !slot.manual && now.getTime() >= slotAt - cfg.draftLeadMinutes * 60_000 && (slot.topic || !slot.type)) {
         if (now.getTime() > slotAt + cfg.missedGraceMinutes * 60_000) { slot.status = 'skipped'; slot.reason = 'missed its window before it was ready'; continue }
         slot.status = 'drafting'
         const notes: string[] = []
@@ -207,11 +293,14 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         let result: Awaited<ReturnType<Deps['generate']>> | null = null
         try {
           for (let r = 0; r <= cfg.maxRegens; r++) {
-            result = await withRetry(() => d.generate({ slot, cfg, notes, recentHooks }), { tries: 3, baseMs: 4000, sleep: d.sleep, retryable: isTransient })
+            result = await withRetry(() => d.generate({ slot, cfg, notes, recentHooks, sheet: slot.type ? sheetOf(s) : undefined }), { tries: 3, baseMs: 4000, sleep: d.sleep, retryable: isTransient })
             const hit = mentionsAvoided(result.text, cfg.avoidKeywords)
             if (hit) { notes.push(`The post touches a topic we never post about (${hit}). Remove it.`); slot.regens = r + 1; result = { ...result, verdict: 'revise', notes: [...result.notes, `avoided topic: ${hit}`] }; continue }
             const echo = slot.kind === 'poll' ? null : echoedHook(result.text, recentHooks)
             if (echo) { notes.push(`The opening line repeats a recent post ("${echo}"). Open with a completely different hook.`); slot.regens = r + 1; result = { ...result, verdict: 'revise', notes: [...result.notes, 'opening repeats a recent post'] }; continue }
+            // The weekly plan's rules, counted in code: every post passes them before it goes out (owner, 13 December 2026).
+            const broken = problemsOf(s, slot, result.text)
+            if (broken.length) { notes.push(...broken.slice(0, 5)); slot.regens = r + 1; result = { ...result, verdict: 'revise', notes: [...broken, ...result.notes] }; continue }
             if (result.verdict === 'pass') break
             notes.push(...result.notes.slice(0, 4))
             slot.regens = r + 1
@@ -237,18 +326,23 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         // and what the reviewer still asked for is kept on the slot for the Autopilot page.
         const banned = mentionsAvoided(result.text, cfg.avoidKeywords)
         const repeats = slot.kind === 'poll' ? null : echoedHook(result.text, recentHooks)
+        // A rule code can count is never waved through by the last look: such a post is held.
+        const broken = problemsOf(s, slot, result.text)
         let remarks: string[] = []
-        if (result.verdict !== 'pass' && !banned && !repeats && slot.kind !== 'poll' && d.lastLook) {
+        if (result.verdict !== 'pass' && !banned && !repeats && !broken.length && slot.kind !== 'poll' && d.lastLook) {
           const asked = result.notes
-          const look = await withRetry(() => d.lastLook!({ text: result!.text, notes: asked }), { tries: 2, baseMs: 3000, sleep: d.sleep, retryable: isTransient }).catch(() => null)
+          const look = await withRetry(() => d.lastLook!({ text: result!.text, notes: asked, voice: slot.type ? (slot.channel === 'organization' ? 'page' : 'profile') : undefined }), { tries: 2, baseMs: 3000, sleep: d.sleep, retryable: isTransient }).catch(() => null)
           if (look?.ok) { remarks = asked.slice(0, 2); result = { ...result, verdict: 'pass' } }
           else if (look?.notes.length) result = { ...result, notes: look.notes }
         }
+        if (broken.length) result = { ...result, verdict: 'revise', notes: broken }
         if (result.verdict === 'pass' && !banned) {
           await d.approve(result.draftId)
           slot.status = 'ready'
           slot.reason = remarks.length ? `goes out as written: after ${slot.regens} rewrites the reviewer still asked for "${remarks.join(' | ').slice(0, 240)}", and no rule is broken` : undefined
-          const h = s.history.find(x => x.slotId === slot.id); if (h) h.hook = firstLine(result.text)
+          const h = s.history.find(x => x.slotId === slot.id)
+          if (h) h.hook = firstLine(result.text)
+          else if (slot.type) { s.history.push({ at: iso(now), title: slot.topic?.title || '', hook: firstLine(result.text), slotId: slot.id, type: slot.type, channel: slot.channel, subject: slot.subject }); s.history = s.history.slice(-200) }
           out.push(`${slot.id}: draft ready`)
           // In review mode nothing posts until you say so: email the draft with one-click buttons.
           if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
@@ -275,11 +369,15 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
             }
             continue
           }
-          // The profile reposts the company page post, so it waits for that post to exist (or fails over to its own post).
-          const orgTs = slot.targets.organization
-          const reshare = (cfg.profileMode ?? 'reshare') === 'reshare'
-          const reshareOf = t === 'member' && reshare && orgTs?.status === 'done' ? orgTs.urn : undefined
-          if (t === 'member' && reshare && orgTs && ['pending', 'publishing'].includes(orgTs.status) && now.getTime() - due < cfg.missedGraceMinutes * 60_000 / 2) continue
+          // Who posts first and who reposts. The weekly plan: the slot's own channel posts, and on a profile post the page
+          // reposts it with one line, so it waits for that post; it never posts the profile's words as its own. Before
+          // the weekly plan, the profile reposted the page post (or failed over to its own post).
+          const lead: TargetKey | undefined = slot.channel ?? ((cfg.profileMode ?? 'reshare') === 'reshare' ? 'organization' : undefined)
+          const follows = !!lead && t !== lead
+          const leadTs = lead ? slot.targets[lead] : undefined
+          const reshareOf = follows && leadTs?.status === 'done' ? leadTs.urn : undefined
+          if (follows && leadTs && ['pending', 'publishing'].includes(leadTs.status) && now.getTime() - due < cfg.missedGraceMinutes * 60_000 / 2) continue
+          if (follows && slot.channel && !reshareOf) { ts.status = 'skipped'; ts.reason = 'the profile post did not go out, so there is nothing to repost'; continue }
           if (now.getTime() - due > cfg.missedGraceMinutes * 60_000) { ts.status = 'skipped'; ts.reason = 'missed its window, so it was not posted late'; out.push(`${slot.id}: ${t} missed window`); continue }
           if (!tok || !tok[t].ok) {
             ts.reason = `LinkedIn ${t === 'organization' ? 'company page' : 'profile'} connection has expired or is missing`
@@ -292,9 +390,11 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           ts.status = 'publishing'; slot.updatedAt = iso(now)
           await d.save(s) // record intent first, so an interruption is detectable and never double-posts
           try {
-            const commentary = t === 'member' && slot.variant ? slot.variant : undefined
-            const res = await withRetry(() => d.publish(slot.draftId!, t, { commentary, reshareOf }), { tries: 3, baseMs: 5000, sleep: d.sleep, retryable: isTransient })
+            const commentary = !slot.channel && t === 'member' && slot.variant ? slot.variant : undefined
+            const weekly = slot.channel ? { plain: true, voice: (t === 'member' ? 'profile' : 'page') as 'profile' | 'page', link: slot.topic?.sources[0] ? { label: slot.topic.sources[0].title, url: slot.topic.sources[0].url } : undefined } : {}
+            const res = await withRetry(() => d.publish(slot.draftId!, t, { commentary, reshareOf, ...weekly }), { tries: 3, baseMs: 5000, sleep: d.sleep, retryable: isTransient })
             ts.status = 'done'; ts.urn = res.urn; ts.doneAt = iso(d.now()); ts.reason = undefined
+            markPublished(s, slot, t, d.now())
             note(s, now, `Published ${slot.id} to ${t}`)
             out.push(`${slot.id}: published to ${t}`)
           } catch (e: any) {
@@ -320,7 +420,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     // 4. Morning digest.
     if (!day.digestSent && day.slots.length && nowMin >= hhmmToMinutes(cfg.digestTime)) {
       day.digestSent = true
-      const rows = day.slots.map(sl => `<li style="margin-bottom:10px">${new Date(sl.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} · ${sl.kind}${sl.topic?.format && sl.kind !== 'poll' ? ` · ${html(sl.topic.format)}` : ''} · ${html(sl.topic?.title || '')} <i>(${sl.status}${sl.reason ? `: ${html(sl.reason)}` : ''})</i>${d.links && ['planned', 'drafting', 'ready', 'held'].includes(sl.status) ? d.links(sl.id, ['skip']) : ''}</li>`).join('')
+      const rows = day.slots.map(sl => `<li style="margin-bottom:10px">${new Date(sl.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} · ${sl.type ? `${sl.channel === 'member' ? 'profile' : 'page'} · ${html(TYPE_LABEL[sl.type])}` : `${sl.kind}${sl.topic?.format && sl.kind !== 'poll' ? ` · ${html(sl.topic.format)}` : ''}`} · ${html(sl.topic?.title || '')} <i>(${sl.status}${sl.reason ? `: ${html(sl.reason)}` : ''})</i>${d.links && ['planned', 'drafting', 'ready', 'held'].includes(sl.status) ? d.links(sl.id, ['skip']) : ''}</li>`).join('')
       await alertOnce(`Today's LinkedIn plan (${cfg.mode === 'auto' ? 'auto-publish on' : 'review only'})`, `<p>These are queued for ${today}. Open the Autopilot page to edit, post early or skip any of them. Anything you post yourself is skipped automatically.</p><ul>${rows}</ul>`, `digest-${today}`)
     }
     return out.length ? out : ['nothing to do']

@@ -130,5 +130,153 @@ const look = lastLookRules('LinkedIn post')
 ok('the last look is told not to judge style, and what does matter', /Do NOT judge style/.test(look) && /called free/.test(look) && /first person singular/.test(look) && /made up/.test(look) && look.length < 6_000, `${look.length}`)
 ok('it is given the reviewer\'s notes and the text', /REVIEWER'S NOTES/.test(lastLookInput('The words.', ['a note'])) && /- a note/.test(lastLookInput('The words.', ['a note'])) && /THE TEXT:\nThe words\./.test(lastLookInput('The words.', ['a note'])))
 
-console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
-process.exit(failed ? 1 : 0)
+weeklyChecks().catch(e => { console.error(e); failed++ }).finally(() => {
+  console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
+  process.exit(failed ? 1 : 0)
+})
+
+// ---- 10. The weekly plan (owner, 13 December 2026: "i need variety and planning and everything automated but follow the rules")
+async function weeklyChecks() {
+  const { nextProfileType, PROFILE_TYPES } = await import('@/lib/autopilot/weekly')
+  const { placeWeek, assignPlan, markPublished } = await import('@/lib/autopilot/plan')
+  const { mergeCourses, mergeCredentials, readTranscript, udemyCourseLinks, pageTitle, isUdemy } = await import('@/lib/autopilot/sources')
+  const { emptyState, DEFAULT_CONFIG } = await import('@/lib/autopilot/types')
+  const { postProblems, profileRules, pageRules, peerCheck, lastLookRules: llr } = await import('@/lib/writing-rules')
+  const { factCodes, factSheetText, CERTIFICATIONS, LEARNING } = await import('@/data/fact-sheet')
+  const { tick } = await import('@/lib/autopilot/engine')
+
+  // The rotation
+  const seq: string[] = []
+  for (let i = 0; i < 40; i++) seq.push(nextProfileType(seq as any))
+  ok('the profile never posts the same kind twice in a row', seq.every((t, i) => i === 0 || t !== seq[i - 1]), seq.slice(0, 8).join(', '))
+  ok('news is at most one post in any three', seq.every((_, i) => seq.slice(i, i + 3).filter(t => t === 'news').length <= 1))
+  ok('every kind comes round: course, partner, career, news', PROFILE_TYPES.every(t => seq.includes(t)))
+  ok('a new course takes the next post, unless the last post was a course', nextProfileType(['news', 'partner'] as any, 'course') === 'course' && nextProfileType(['partner', 'course'] as any, 'course') !== 'course')
+  ok('a preferred news post still waits for its turn in three', nextProfileType(['news', 'career'] as any, 'news') !== 'news')
+
+  // The fact sheet
+  ok('the fact sheet holds the 27 active certifications of the transcript', CERTIFICATIONS.length === LEARNING.activeCertifications, String(CERTIFICATIONS.length))
+  ok('the fact sheet holds no certification number and no e-mail address', !/@|[A-Z0-9]{6}-[A-Z0-9]{4,}/.test(factSheetText()))
+  ok('the writers are told to speak as the owner, for professionals, in plain text, under 180 words, 2 or 3 hashtags', /"I", "my"/.test(profileRules()) && /working AI or Microsoft professional/.test(profileRules()) && /Under 180 words/.test(profileRules()) && /2 or 3 hashtags/.test(profileRules()) && /never explain AI-103/.test(profileRules()))
+  ok('the page speaks as "we"', /"we" and "our"/.test(pageRules()) && /speaks as one person/.test(peerCheck('page')))
+  ok('the last look on the profile does not hold the first person, and lets a real offer through', !/The author speaks in the first person singular/.test(llr('LinkedIn post', 'profile')) && /not in the facts/.test(llr('LinkedIn post', 'profile')))
+  ok('the old last look is unchanged for the blog', /first person singular/.test(llr('blog article')) && /called free/.test(llr('blog article')))
+
+  // The gate in code
+  const sheet = factSheetText()
+  const facts = `${sheet}\nCourse name (use exactly): AI-103 Developing AI Apps and Agents on Azure.\nComplimentary access: anyone new can ask for up to 2 courses in full.`
+  const codes = factCodes()
+  const GOOD = `I passed AI-103 in August, then built the course I wish I had.\n\nIt covers agents on Azure, with every lab run on camera.\nIf you are new to the Learning Studio, you can ask for complimentary access to up to 2 courses.\n\nWhich lab would you start with?\n\n#AI103 #AzureAI`
+  ok('a good profile post passes', postProblems(GOOD, { voice: 'profile', facts, codes }).length === 0, postProblems(GOOD, { voice: 'profile', facts, codes }).join(' | '))
+  const bad = (name: string, text: string, o: Partial<Parameters<typeof postProblems>[1]> = {}) => ok(`the gate stops ${name}`, postProblems(text, { voice: 'profile', facts, codes, ...o }).length > 0)
+  bad('bold letters', GOOD.replace('I passed AI-103', '𝗜 𝗽𝗮𝘀𝘀𝗲𝗱 AI-103'))
+  bad('◆ and 💡', GOOD.replace('It covers', '◆ It covers'))
+  bad('💡 alone', GOOD.replace('It covers', '💡 It covers'))
+  bad('Markdown bold', GOOD.replace('It covers', '**It covers**'))
+  bad('more than 180 words', GOOD.replace('It covers', `${'word '.repeat(180)}It covers`))
+  bad('four hashtags', `${GOOD} #A #B`)
+  bad('one hashtag', GOOD.replace(' #AzureAI', ''))
+  bad('a link in the post', GOOD.replace('Which lab', 'See https://gennoor.com/studio. Which lab'))
+  bad('a post that does not speak as me', GOOD.replace('I passed', 'We passed').replace('I wish I had', 'everyone wanted').replace('If you are', 'For anyone'))
+  bad('a page post that says "I"', GOOD, { voice: 'page' })
+  bad('an exam I never passed', GOOD.replace('AI-103 in August', 'AZ-305 in August'))
+  bad('a number that is not in the facts', GOOD.replace('to up to 2 courses', 'to up to 5 courses'))
+  bad('a price that is not in the facts', GOOD.replace('Which lab', 'It costs $9. Which lab'))
+  bad('"free"', GOOD.replace('complimentary access', 'free access'))
+  bad('a greeting as the first line', `Excited to share my new course!\n${GOOD}`)
+  bad('a news post without what I would do', GOOD.replace('built the course I wish I had', 'read the news'), { news: true })
+  ok('a news post with what I would do passes that rule', !postProblems(GOOD.replace('Which lab would you start with?', 'Here is what I would do this week: run one lab.'), { voice: 'profile', facts, codes, news: true }).some(p => /what I would do/.test(p)))
+  bad('a partner post without the Claude Partner line word for word', GOOD, { partner: true })
+
+  // The sources
+  const t0 = new Date('2026-12-14T00:00:00Z')
+  const found = [
+    { id: 'studio:ai-103', source: 'studio' as const, title: 'AI-103 course', url: 'https://gennoor.com/studio/ai-103', code: 'AI-103', offers: ['paid', 'complimentary'] as ('paid' | 'complimentary')[], facts: ['It prepares you for the AI-103 exam.'], labs: ['Lab 1 - Build an agent'] },
+    { id: 'studio:ai-500', source: 'studio' as const, title: 'AI-500 course', url: 'https://gennoor.com/studio/ai-500', code: 'AI-500', offers: ['paid', 'complimentary'] as ('paid' | 'complimentary')[], facts: ['It prepares you for the AI-500 exam.'], labs: [] },
+    { id: 'claude-cert:x', source: 'claude-cert' as const, title: 'CCAS-F prep course', url: 'https://gennoor.com/claude/certifications/x', offers: [], facts: ['A prep course.'] },
+  ]
+  const first = mergeCourses(undefined, found, t0, { baseline: true, failed: [] })
+  ok('on the first read nothing is "new": it is the catalogue', first.added.length === 0 && first.courses.every(c => !c.isNew))
+  const extra = { id: 'udemy:/course/new-one', source: 'udemy' as const, title: 'A New Udemy Course', url: 'https://www.udemy.com/course/new-one/', offers: [], facts: ['A course on Udemy.'] }
+  const second = mergeCourses(first.courses, [...found, extra], new Date(t0.getTime() + 86_400_000), { baseline: false, failed: [] })
+  ok('a course that appears later is new', second.added.length === 1 && second.added[0].id === extra.id)
+  ok('a source that could not be read keeps its courses', mergeCourses(second.courses, found, t0, { baseline: false, failed: ['udemy'] }).courses.some(c => c.id === extra.id))
+  ok('a course a source no longer lists is dropped', !mergeCourses(second.courses, found, t0, { baseline: false, failed: [] }).courses.some(c => c.id === extra.id))
+  const transcript = { certificationData: { legalName: 'SECRET NAME', mcid: '123', activeCertifications: [
+    { name: 'Microsoft Certified: Azure AI Engineer Associate', certificationNumber: 'X1', dateEarned: '2022-05-15T00:00:00+00:00' },
+    { name: 'Microsoft Certified: Brand New Thing Associate', certificationNumber: 'X2', dateEarned: '2027-01-05T00:00:00+00:00' },
+  ], passedExams: [{ examNumber: 'AB-999', examDateTaken: '2027-01-05T08:00:00+00:00' }] }, contactEmail: 'someone@example.com' }
+  const read = readTranscript(transcript)
+  ok('the transcript is read into titles, codes and dates, and nothing else', read.length === 2 && read[1].code === 'AB-999' && !JSON.stringify(read).includes('SECRET') && !JSON.stringify(read).includes('X2') && !JSON.stringify(read).includes('@'))
+  const creds = mergeCredentials(undefined, read, t0)
+  ok('a certification already on the fact sheet is not new; one earned since is', creds.added.length === 1 && creds.added[0].code === 'AB-999')
+  ok('Udemy links are judged by their host', isUdemy('https://www.udemy.com/course/x/') && !isUdemy('https://udemy.com.evil.io/course/x/') && !isUdemy('http://www.udemy.com/course/x/'))
+  ok('course links and a title are read from a page', udemyCourseLinks('<a href="/course/ai-103-prep/">x</a><a href="https://www.udemy.com/course/ai-103-prep/">y</a>').length === 1 && pageTitle('<meta property="og:title" content="AI-103 Prep &amp; Labs | Udemy">') === 'AI-103 Prep & Labs')
+
+  // Placing and planning a week
+  const s = emptyState()
+  s.catalog = { courses: second.courses, credentials: creds.credentials, baseline: true }
+  // An old-style day already planned for today: its news posts that have not gone out are replaced
+  s.days['2026-12-14'] = { date: '2026-12-14', researchAttempts: 1, researchedAt: 'x', slots: [{ id: '2026-12-14-1', date: '2026-12-14', at: '2026-12-14T03:00:00Z', kind: 'post', weekend: false, status: 'ready', genAttempts: 0, regens: 0, updatedAt: 'x', targets: { organization: { status: 'pending', at: 'x', attempts: 0 } } }] }
+  const monday = new Date('2026-12-14T00:30:00Z') // 06:00 in India, a Monday
+  const placed = placeWeek(s, monday)
+  ok('the old daily news post of today is gone', !s.days['2026-12-14'].slots.some(x => x.id === '2026-12-14-1'))
+  const prof = placed.filter(x => x.channel === 'member'), page = placed.filter(x => x.channel === 'organization')
+  ok('a week has 4 profile posts and 3 page posts', prof.length === 4 && page.length === 3, `${prof.length} + ${page.length}`)
+  ok('a profile post goes to the profile first, and the page reposts it later', prof.every(x => x.targets.member && x.targets.organization && Date.parse(x.targets.organization.at) > Date.parse(x.targets.member.at)))
+  ok('a page post goes to the page only', page.every(x => x.targets.organization && !x.targets.member))
+  ok('placing again places nothing twice', placeWeek(s, monday).length === 0)
+  assignPlan(s, monday)
+  const typed = placed.slice().sort((a, b) => a.at.localeCompare(b.at))
+  const pt = typed.filter(x => x.channel === 'member').map(x => x.type!)
+  ok('the new Udemy course takes the first profile post', typed.find(x => x.channel === 'member')!.subject === `course:${extra.id}`, pt.join(', '))
+  ok('the new certification takes a profile post', typed.some(x => x.subject === 'cred:AB-999'))
+  ok('the new course is announced on the page too', typed.some(x => x.channel === 'organization' && x.type === 'page-new-course' && x.subject === `course:${extra.id}`))
+  ok('the profile week follows the rotation', pt.every((t, i) => i === 0 || t !== pt[i - 1]) && pt.filter(t => t === 'news').length <= 1, pt.join(', '))
+  ok('every post but the news has its subject and facts now', typed.every(x => x.type === 'news' ? !x.topic : !!x.topic?.facts?.length && !!x.topic.sources[0]?.url))
+  const promos = typed.filter(x => x.subject?.startsWith('course:') && x.type !== 'page-new-course')
+  ok('no course is promoted twice in a week (a new course is also announced on the page)', new Set(promos.map(x => x.subject)).size === promos.length)
+  ok('the page writes a lab post when a course has labs', typed.some(x => x.type === 'page-lab') || page.length < 3, typed.filter(x => x.channel === 'organization').map(x => x.type).join(', '))
+  const pc = s.catalog.courses.find(c => c.id === 'studio:ai-103')!
+  markPublished(s, { ...typed[0], subject: 'course:studio:ai-103', offer: 'paid', channel: 'member' }, 'member', monday)
+  ok('after a course post the other offer comes next', pc.lastOffer === 'paid' && (await import('@/lib/autopilot/weekly')).pickOffer(pc) === 'complimentary')
+
+  // A whole week with fake LinkedIn and fake models: what goes out, in what order, and what never does
+  const published: { slot: string; target: string; reshareOf?: string; plain?: boolean }[] = []
+  let clock = new Date('2026-12-14T00:00:00Z')
+  const st = emptyState()
+  st.catalog = { courses: first.courses, credentials: [], baseline: true }
+  let writes = 0
+  const makeDeps = (writer: (slot: any) => string) => ({
+    now: () => clock, load: async () => JSON.parse(JSON.stringify(st)), save: async (x: any) => { Object.assign(st, JSON.parse(JSON.stringify(x))) }, sleep: async () => {},
+    research: async () => [{ title: 'A big agent launch', angle: 'Something launched.', date: clock.toISOString().slice(0, 10), facts: ['A vendor launched an agent service on 14 December.'], sources: [{ title: 'News', url: 'https://example.com/n' }] }],
+    generate: async (ctx: any) => { writes++; return { draftId: `d-${ctx.slot.id}`, text: writer(ctx.slot), verdict: 'pass' as const, notes: [] } },
+    draft: async () => ({ text: 'x', publishedAs: [] }), approve: async () => {},
+    publish: async (id: string, target: any, o: any) => { published.push({ slot: id, target, reshareOf: o.reshareOf, plain: o.plain }); return { urn: `urn:${id}:${target}` } },
+    tokens: async () => ({ member: { ok: true, days: 50 }, organization: { ok: true, days: 50 } }),
+    alert: async () => {}, lastLook: async () => ({ ok: true, notes: [] }),
+  })
+  const OPEN = ['Monday started with a broken lab.', 'Rain in Mumbai, and a quiet desk.', 'Tea first, then the exam blueprint.', 'Trains are late, the demo is not.', 'Sunday reading: agent memory.', 'A learner asked something sharp.', 'Three windows open, one decision.', 'Midnight debugging taught patience.', 'Whiteboards beat slides for this.', 'Quiet weeks hide the best work.', 'Coffee went cold during the review.', 'Old notebooks still answer questions.', 'Feedback arrived before breakfast.', 'Small teams move surprisingly fast.', 'Every course starts with one question.', 'Labs fail so learners do not.']
+  let n = 0
+  const write = (slot: any) => `${OPEN[n++ % OPEN.length]}\n` + (slot.channel === 'organization'
+    ? `We just opened a lab you can follow step by step.\n\nOur courses run every lab on camera.\n\nWhich lab should we film next?\n\n#AzureAI #Learning`
+    : slot.type === 'partner' ? `Gennoor is Certified in the Claude Partner Network.\n\nI help teams put Claude to work, one process at a time.\n\nWhat would you automate first?\n\n#ClaudeAI #Automation`
+    : slot.type === 'news' ? `A vendor launched an agent service this week.\n\nHere is what I would do: try it on one task.\n\nWhat would you test first?\n\n#AIAgents #News`
+    : `I built this course after passing AI-103.\n\nEvery lab runs on camera.\n\nWhich lab would you start with?\n\n#AI103 #AzureAI`)
+  const good = makeDeps(write)
+  while (clock < new Date('2026-12-21T00:00:00Z')) { await tick(good as any, {}); clock = new Date(clock.getTime() + 15 * 60_000) }
+  const toMember = published.filter(p => p.target === 'member'), toPage = published.filter(p => p.target === 'organization')
+  ok('in a week the profile posts 4 times', toMember.length === 4, String(toMember.length))
+  ok('the page reposts each profile post and writes 3 of its own (no daily news)', toPage.filter(p => p.reshareOf).length === 4 && toPage.filter(p => !p.reshareOf).length === 3, `${toPage.filter(p => p.reshareOf).length} reposts, ${toPage.filter(p => !p.reshareOf).length} own`)
+  ok('every page repost points at the profile post', toPage.filter(p => p.reshareOf).every(p => p.reshareOf === `urn:${p.slot}:member`))
+  ok('everything goes out as written, with no restyling step', published.every(p => p.plain === true))
+
+  // A writer that keeps breaking the rules: nothing goes out
+  published.length = 0
+  clock = new Date('2026-12-21T00:00:00Z')
+  for (const k of Object.keys(st)) delete (st as any)[k]
+  Object.assign(st, emptyState(), { catalog: { courses: first.courses, credentials: [], baseline: true } })
+  const rulebreaker = makeDeps(() => `💡 **Excited to announce** our new course!\n\nIt is free. https://gennoor.com\n\n#A #B #C #D`)
+  while (clock < new Date('2026-12-28T00:00:00Z')) { await tick(rulebreaker as any, {}); clock = new Date(clock.getTime() + 15 * 60_000) }
+  ok('a post that breaks the rules after every rewrite is held, and nothing of it is published', published.length === 0 && Object.values(st.days).flatMap(d => d.slots).filter(x => x.date >= '2026-12-21' && x.status === 'held').length >= 6, `${published.length} published`)
+}

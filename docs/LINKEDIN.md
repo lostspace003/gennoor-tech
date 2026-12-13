@@ -218,3 +218,35 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. The weekly plan: the owner's voice, the courses, the Claude Partner Network (13 December 2026)
+
+The owner's words: "i need variety and planning and everything automated but follow the rules", and "see my mslearn,
+see my linkedin, see website and then act best so that autopilot works best for us for everything that we have and next
+what may come up on our website in studio or udemy courses". The Claude Duet posts, written as the owner for people who
+work with AI, did about 30 times better than the daily news posts written for a manager who is not technical.
+
+**What it does now** (it replaces section 6's daily news; the blog, Social Studio and the film campaign are unchanged):
+
+| | |
+|---|---|
+| The plan | `src/lib/autopilot/plan.ts` places the coming seven days and decides each post; `weekly.ts` holds the rotation and the subjects |
+| The profile | 3 or 4 original posts a week (`profileWeek`), as the owner ("I"). They take turns: a course, the Claude Partner Network, a career or certification moment, the news. Never the same kind twice in a row; news at most one post in three, and always "what I would do about it" |
+| The page | No more daily news. It reposts each profile post with one line ("we"), `pageRepostMinutes` later, and writes 2 or 3 of its own (`pageWeek`): a course, a lab, a new course. If the profile post did not go out, the page reposts nothing |
+| Watched sources | `sources.ts` and `sources-live.ts`: the Learning Studio catalogue and the Claude courses on the website (read from the site's own data, once a day), the Udemy courses the owner listed and the Udemy instructor page, and the public Microsoft Learn transcript (once a week). A course or a certification that appears later is new: it takes the next post of its kind, and a new course is announced on the page too. On the very first read nothing is "new" |
+| The fact sheet | `src/data/fact-sheet.ts`: the transcript (27 active certifications, 31 exams, read 13 December 2026), what the website says, and the LinkedIn profile (empty until the owner gives it). A post may state nothing else about the owner. Certification numbers, the legal name and the contact address on the transcript are never copied |
+| The rules | `profileRules()`, `pageRules()` and `peerCheck()` in `src/lib/writing-rules.ts`: the reader is a working AI or Microsoft professional or a student (exam and product names are not explained); plain text, no bold letters, no ◆ or 💡, under 180 words, 2 or 3 hashtags, a strong first line; only facts from the fact sheet and the post's own facts; links in the first comment |
+| Offers | A course post says a paid course or complimentary access only when the source offers it: a paid Learning Studio course can be had through complimentary access (up to two courses, `/complimentary-access`); a Udemy course's offer only when the owner wrote it beside the link. No amount is named in a post (the course page shows the visitor's own price). "Complimentary", never "free" |
+| The gate | `postProblems()` counts what a model might miss, before anything goes out: the words, the hashtags, styled letters and symbols, a link in the text, the voice, an exam code or a number that is not in the facts, a price not in the facts, "free", the news post's "what I would do", the Claude Partner line word for word. A post that still breaks one after every rewrite is held, and the last look cannot wave it through |
+| Who writes | The website's own writer and reviewer (`writeDirect()` in `live.ts`), not the agent service: the service's brand line forbids "I" and its reviewer flags every "I" and every price, whatever the request carries (`services/studio-agents/agents.py`). Change that only together with a redeploy of the service (section 4) |
+| No restyling | These posts are published exactly as written and checked: no "Format for LinkedIn" (which added bold letters and turned "I" into an impersonal voice), and the first comment is plain text with the link |
+
+**Where to change it.** The times, the Udemy links and the Udemy instructor page are on the Autopilot page (Settings).
+A saved configuration from before this change is moved on by itself (`loadState`): the plan version, and the profile
+writing its own posts. The day planned the old way keeps what already went out; the rest is replaced.
+
+**What is not known yet** (ask the owner, never guess): the Udemy course links and the instructor page, the LinkedIn
+profile facts (trainings delivered, roles), and whether a course post may name an amount.
+
+`npx tsx scripts/autopilot-check.ts` runs the rotation, the gate, the sources and a whole simulated week (fake LinkedIn,
+fake models): 4 profile posts, 4 page reposts, 3 page posts, and a week of rule-breaking drafts where nothing goes out.
