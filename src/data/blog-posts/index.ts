@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'google-search-query-growth-ai-search',
+    title: 'Google Search Query Growth: What AI Search Means for Managers',
+    excerpt: 'Google says AI changed how people search. Here is what that may mean for query growth, content strategy, and website decisions.',
+    tldr: 'Google says Search queries grew at their fastest year-over-year rate in five years as AI made search more natural, longer, and more complex. This analysis explains Google’s reported signals and what managers should change in content, discovery, and website strategy when easier search expands demand instead of only replacing old behavior.',
+    author: 'Gennoor Tech',
+    date: '2026-12-13',
+    readTime: '9 min read',
+    category: 'AI Strategy',
+    tags: ['AI Strategy', 'Enterprise AI', 'Technology Trends', 'Customer Discovery', 'Content Strategy', 'Google Search'],
+    hashtags: ['#AISearch', '#GoogleSearch', '#ContentStrategy', '#CustomerDiscovery', '#TechnologyTrends'],
+    coverColor: '#2F3A2E',
+    icon: '🔍',
+  },
+  {
     slug: 'google-gemini-agent-300-connectors-work',
     title: 'Google Gemini Agent: What 300+ Connectors Mean at Work',
     excerpt: 'Learn how Google’s Gemini agent works across business tools, what 300+ connectors change, and the main controls managers should evaluate early.',
@@ -1333,6 +1347,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'google-search-query-growth-ai-search': () => import('./content/google-search-query-growth-ai-search'),
   'google-gemini-agent-300-connectors-work': () => import('./content/google-gemini-agent-300-connectors-work'),
   'aws-ai-cost-governance-budget-checklist': () => import('./content/aws-ai-cost-governance-budget-checklist'),
   'openai-aws-on-premises-enterprise-paths': () => import('./content/openai-aws-on-premises-enterprise-paths'),
