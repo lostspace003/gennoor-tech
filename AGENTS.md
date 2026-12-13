@@ -44,6 +44,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    the price paid, with the regular price crossed out beside it. Where a visitor is, is read from their
    device (`src/lib/money.ts`, `useIndia`); a price is drawn only once that is known. An email to many people
    names no amount.
+   **The LinkedIn autopilot is the exception** (owner, 13 December 2026, `docs/LINKEDIN.md` section 7): the founder's
+   own posts speak as "I", the page's as "we"; the reader is a working AI or Microsoft professional or a student; a course
+   may be called complimentary or paid, and a price or "free" used, only exactly as its own source states it.
    **The reader is not technical.** Posts, articles and emails are written for a manager who is curious
    about AI and is not a specialist: the point first, every technical word explained, short sentences, no
    clever framing. The rules are in one file, `src/lib/writing-rules.ts`, and every writer and reviewer is
@@ -63,7 +66,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
    The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
-   **The autopilot is back** (owner, 12 December 2026: daily posts on the AI news, see `docs/LINKEDIN.md`, section 6).
+   **The autopilot plans each week** (owner, 13 December 2026, `docs/LINKEDIN.md` section 7): 3 or 4 original posts a week
+   from the founder's profile and 2 or 3 from the company page, about what we offer, with news at most one post in three;
+   the page reposts the founder's posts. It replaced the daily news of 12 December.
    The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
    website only: it publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still
    goes out. Replies to comments are drafted, and posted only when a person presses Approve.

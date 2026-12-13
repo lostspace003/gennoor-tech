@@ -10,6 +10,10 @@
  *   npx tsx --env-file=.env.local scripts/autopilot-live-check.ts --direct
  *        the same post written by the website itself, as it would be if the agent service were down
  *   ... --old    also sends the request as the site built it before 13 November 2026 (half letters and all)
+ *   npx tsx --env-file=.env.local scripts/autopilot-live-check.ts --weekly [profile|page] [course|labs|custom-training|lms-build|partner|proof]
+ *        the weekly plan (13 December 2026): reads our sources NOW (Learning Studio, AI Academy, sitemap, Udemy,
+ *        Microsoft Learn), prints the offers and the fact sheet, plans one post of that kind for that voice, has it
+ *        written by the website's writer and reviewer, and runs the rules every post must pass. Saves nothing, posts nothing.
  *
  * It reads the autopilot's saved plan and the list of published posts, builds the request exactly as the autopilot
  * does (src/lib/autopilot/live.ts, draftRequest), sends it and prints what came back. It saves no draft, changes no
@@ -22,7 +26,12 @@ import { localParts } from '@/lib/autopilot/time'
 import { agentFetch } from '@/lib/social/agent-service'
 import { hasBrokenLetter } from '@/lib/safe-text'
 import { selfTalk } from '@/lib/writing-rules'
-import type { Slot, TopicIdea } from '@/lib/autopilot/types'
+import type { Slot, Stream, TopicIdea, Voice } from '@/lib/autopilot/types'
+import { watchSources } from '@/lib/autopilot/watch'
+import { offersFor, ANGLES } from '@/lib/autopilot/week'
+import { materialOf, topicFor } from '@/lib/autopilot/engine'
+import { voiceBrief, writeVoicePost } from '@/lib/autopilot/live'
+import { checkPost } from '@/lib/autopilot/gate'
 
 const has = (flag: string) => process.argv.includes(flag)
 const show = (text: string) => console.log(String(text).split('\n').map((l) => `    | ${l}`).join('\n'))
@@ -53,6 +62,31 @@ async function main() {
   const past = d.pastPosts ? await d.pastPosts().catch(() => []) : []
   const openings = [...s.history.map((h) => ({ at: h.at, hook: h.hook || '' })), ...past.map((p) => ({ at: p.at, hook: p.hook || '' }))].filter((x) => x.hook).sort((a, b) => a.at.localeCompare(b.at))
   const recentHooks = [...new Set(openings.map((x) => x.hook))].slice(-30)
+
+  if (has('--weekly')) {
+    const args = process.argv.slice(process.argv.indexOf('--weekly') + 1).filter((a) => !a.startsWith('--'))
+    const voice = (args.find((a) => a === 'profile' || a === 'page') || 'profile') as Voice
+    const stream = (args.find((a) => a in ANGLES && a !== 'news') || 'course') as Stream
+    console.log('reading our sources now ...')
+    const w = await watchSources({ udemyUrls: s.config.udemyUrls || [], ownerFacts: s.config.ownerFacts || [], pageCache: s.pageCache })
+    console.log(`${w.book.length} offers${w.note ? ` (${w.note})` : ''}:`)
+    for (const o of w.book) console.log(`  [${o.stream}${o.status === 'upcoming' ? ', coming' : ''}] ${o.title}  ${o.url}`)
+    console.log(`\nfact sheet (${w.facts.length} lines):`)
+    for (const f of w.facts) console.log(`  - ${f.text}  (${f.source})`)
+    const offer = offersFor(stream, voice, w.book)[0]
+    const angle = ANGLES[stream].find((a) => !a.when || a.when(offer))!.key
+    const sl = { id: 'check', date: '', at: new Date().toISOString(), kind: 'post', weekend: false, voice, stream, angle, offerId: offer?.id, status: 'planned', genAttempts: 0, regens: 0, targets: {}, updatedAt: '' } as Slot
+    sl.topic = topicFor({ stream, angle, offerId: offer?.id }, w.book)
+    const material = materialOf({ ...s, book: w.book, facts: w.facts }, sl)
+    console.log(`\n${voice} · ${stream} · ${angle} · ${sl.topic.title}`)
+    const r = await writeVoicePost(voice, voiceBrief(sl, [], recentHooks), material)
+    show(r.text)
+    console.log(`    review "${r.review.verdict}"${r.review.notes.length ? `: ${r.review.notes.slice(0, 4).join(' | ').slice(0, 600)}` : ''}`)
+    const broken = checkPost(r.text, { voice, facts: material })
+    console.log(broken.length ? `    the rules every post must pass: BROKEN\n    - ${broken.join('\n    - ')}` : '    the rules every post must pass: all kept')
+    console.log(!broken.length ? '\nALL OK' : '\nNOT OK (the autopilot would rewrite it, and hold it if it still broke a rule)')
+    process.exit(broken.length ? 1 : 0)
+  }
 
   let slot: Slot | undefined
   if (has('--fresh')) {

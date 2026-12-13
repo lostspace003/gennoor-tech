@@ -49,6 +49,12 @@ export interface Draft {
   art?: Art
   /** Text as last sent to LinkedIn, so edits made after publishing can be detected. */
   publishedText?: string
+  /**
+   * Plain text, published exactly as written: no restyling step, no bold letters, no added symbols or hashtags. The
+   * autopilot's weekly posts (owner, 13 December 2026). `voice` says who speaks: the founder ("I") or the page ("we").
+   */
+  plain?: boolean
+  voice?: 'profile' | 'page'
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
 }
@@ -315,6 +321,18 @@ export async function saveMotion(id: string, r: { gif: string; seconds: number }
 }
 
 /** Persists the result of an agent run as a normal draft, so it flows through the same edit / approve / publish steps. */
+/** A draft kept exactly as written (the autopilot's weekly posts): no `polishPost`, which would restyle it and rewrite "I". */
+export async function createPlainDraft(topic: string, text: string, o: { trace?: TraceStep[]; review?: { verdict: string; notes: string[] }; sourceUrls?: string[]; voice: 'profile' | 'page' }): Promise<Draft> {
+  const now = new Date().toISOString()
+  const d: Draft = {
+    id: randomBytes(6).toString('hex'), topic, status: 'draft', kind: 'post', plain: true, voice: o.voice,
+    text: (text || '').replace(/\r\n?/g, '\n').trim().slice(0, 3000), imagePrompt: '', hasImage: false, createdAt: now, updatedAt: now, published: [],
+    ...(o.sourceUrls?.length ? { sourceUrls: o.sourceUrls } : {}), ...(o.trace ? { trace: o.trace } : {}), ...(o.review ? { review: o.review } : {}),
+  }
+  await saveDrafts([d, ...(await listDrafts())])
+  return d
+}
+
 export async function createAgentDraft(
   topic: string,
   res: { text?: string; imagePrompt?: string; scene?: Record<string, unknown>; review?: { verdict: string; notes: string[] }; render?: { gif: string; seconds: number } },

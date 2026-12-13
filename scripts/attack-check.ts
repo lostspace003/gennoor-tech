@@ -258,6 +258,28 @@ async function main() {
   is('a reply that is empty or too long is not posted', [G.cleanApproved(''), G.cleanApproved('   '), G.cleanApproved('x'.repeat(G.REPLY_MAX + 1)), G.cleanApproved('Thank you, Asha.')], [null, null, null, 'Thank you, Asha.'])
   is('an id from the browser is one comment number, nothing else', ['7390000000000000003', '../comments.json', '739000000000000000a', '12', ['7390000000000000003']].map(G.isCommentId), [true, false, false, false, false])
 
+  // ───────────────────────────────────────── 8. the LinkedIn autopilot's weekly posts ─────────────────────────────────────────
+  part('8. The autopilot reads only our own sources, and a model\'s post carries no link')
+  const W = await import('../src/lib/autopilot/watch')
+  const P = await import('../src/lib/autopilot/gate')
+  is('a Udemy line on a host that only looks like Udemy is dropped', W.udemyLines([
+    'https://udemy.com.evil.example/course/x | Looks real',
+    'https://evil.example/www.udemy.com/course/x | Path trick',
+    'https://www.udemy.com@evil.example/course/x | User trick',
+    'javascript:alert(1)//www.udemy.com/course/x | Script',
+    'http://www.udemy.com/course/x | Not https',
+  ]).length, 0)
+  is('a page is read only from gennoor.com or udemy.com over https, judged by its host (a redirect too)', [
+    W.ourSource('https://gennoor.com/studio/ai-103', ['gennoor.com']), W.ourSource('https://www.gennoor.com/studio/ai-103', ['gennoor.com']),
+    W.ourSource('https://gennoor.com.evil.example/studio/x', ['gennoor.com']), W.ourSource('https://evil.example/gennoor.com', ['gennoor.com']),
+    W.ourSource('http://gennoor.com/studio/x', ['gennoor.com']), W.ourSource('https://gennoor.com@evil.example/x', ['gennoor.com']),
+  ], [true, true, false, false, false, false])
+  const facts8 = 'FACT SHEET\n- I teach AI-103.'
+  const post8 = (mid: string) => `I teach AI-103 with labs.\n\n${mid}\n\nWhich lab first?\n\n#AzureAI #AIAgents`
+  is('a link in a model\'s post is caught, however it is written', ['See https://evil.example/x', 'See www.evil.example', 'See evil.example/pay now', 'See gennoor.com.evil.example/x', 'See evil.xyz/login'].map(m => P.checkPost(post8(m), { voice: 'profile', facts: facts8 }).some(x => /link/.test(x))), [true, true, true, true, true])
+  is('the same post without the link passes', P.checkPost(post8('I run every lab on camera.'), { voice: 'profile', facts: facts8 }), [])
+  is('a model\'s first comment keeps no link of its own (ours is added after it)', (await import('../src/lib/linkedin-engage')).commentWords('Great question. Try https://evil.example/x or evil.co/y today.'), 'Great question. Try or today.')
+
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)
 }

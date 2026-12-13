@@ -17,6 +17,7 @@ const ACTIONS: Action[] = ['skip', 'manual', 'resume', 'release', 'retry', 'post
 
 const strs = (v: unknown, n: number, max: number) => (Array.isArray(v) ? v : []).map(x => String(x).trim().slice(0, max)).filter(Boolean).slice(0, n)
 const slots = (v: unknown) => (Array.isArray(v) ? v : []).map((s: any) => ({ time: String(s?.time || ''), kind: (s?.kind === 'motion' ? 'post' : s?.kind) as Kind })).filter(s => HHMM.test(s.time) && KINDS.includes(s.kind)).slice(0, 8)
+const weekSlots = (v: unknown, max: number) => (Array.isArray(v) ? v : []).map((s: any) => ({ day: Number(s?.day), time: String(s?.time || '') })).filter(s => Number.isInteger(s.day) && s.day >= 0 && s.day <= 6 && HHMM.test(s.time)).slice(0, max)
 const tzOk = (tz: string) => { try { new Intl.DateTimeFormat('en', { timeZone: tz }); return true } catch { return false } }
 
 export async function GET(req: NextRequest) {
@@ -35,6 +36,9 @@ export async function GET(req: NextRequest) {
   const days_ = (iso?: string) => (iso ? Math.floor((Date.parse(iso) - Date.now()) / 86_400_000) : null)
   return NextResponse.json({
     config: s.config, days, previews, log: s.log.slice(-40).reverse(), lastTick: s.lastTick, lastTickNote: s.lastTickNote,
+    // What the weekly plan works from: the offers and the fact sheet read from our sources, and what is new.
+    book: (s.book || []).map(o => ({ id: o.id, title: o.title, stream: o.stream, source: o.source, status: o.status, url: o.url })),
+    facts: s.facts || [], watchedOn: s.watchedOn, watchNote: s.watchNote, announce: s.announce || [],
     health: { agentService: agentServiceConfigured(), member: { connected: !!li.accessToken, days: days_(li.expiresAt) }, organization: { connected: !!li.orgAccessToken, days: days_(li.orgExpiresAt) } },
   })
 }
@@ -52,9 +56,16 @@ export async function PATCH(req: NextRequest) {
   if (b.weekdaySlots) { const v = slots(b.weekdaySlots); if (v.length) c.weekdaySlots = v }
   if (b.weekendSlots) { const v = slots(b.weekendSlots); if (v.length) c.weekendSlots = v }
   if (b.profileMode === 'reshare' || b.profileMode === 'own') c.profileMode = b.profileMode
+  // The weekly plan: at most 4 profile posts and 3 page posts a week (owner, 13 December 2026: "3 or 4 a week").
+  if (b.profileSlots) { const v = weekSlots(b.profileSlots, 4); if (v.length) c.profileSlots = v }
+  if (b.pageSlots) { const v = weekSlots(b.pageSlots, 3); if (v.length) c.pageSlots = v }
+  // Only Udemy pages over https: the watcher fetches nothing else from this list.
+  // Each line is "link" or "link | title | one line about it"; the link must be a udemy.com page.
+  if (Array.isArray(b.udemyUrls)) c.udemyUrls = strs(b.udemyUrls, 30, 400).filter(u => { try { const x = new URL(u.split('|')[0].trim()); return x.protocol === 'https:' && /(^|\.)udemy\.com$/.test(x.hostname) } catch { return false } })
+  if (Array.isArray(b.ownerFacts)) c.ownerFacts = strs(b.ownerFacts, 40, 300)
   if (b.targets) c.targets = { organization: !!b.targets.organization, member: !!b.targets.member }
   const num = (k: keyof Config, lo: number, hi: number) => { if (b[k] !== undefined && Number.isFinite(Number(b[k]))) (c as any)[k] = Math.min(hi, Math.max(lo, Math.round(Number(b[k])))) }
-  num('staggerMinutes', 0, 480); num('draftLeadMinutes', 60, 720); num('missedGraceMinutes', 30, 480); num('dailyMax', 1, 6); num('minGapMinutes', 30, 360); num('maxRegens', 0, 3); num('companyWeeklyMax', 1, 7)
+  num('pageRepostMinutes', 0, 720); num('staggerMinutes', 0, 480); num('draftLeadMinutes', 60, 720); num('missedGraceMinutes', 30, 480); num('dailyMax', 1, 6); num('minGapMinutes', 30, 360); num('maxRegens', 0, 3); num('companyWeeklyMax', 1, 7)
   if (typeof b.researchTime === 'string' && HHMM.test(b.researchTime)) c.researchTime = b.researchTime
   if (typeof b.digestTime === 'string' && HHMM.test(b.digestTime)) c.digestTime = b.digestTime
   if (Array.isArray(b.topics)) c.topics = strs(b.topics, 20, 200)
@@ -64,7 +75,7 @@ export async function PATCH(req: NextRequest) {
   if (typeof b.alertEmail === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(b.alertEmail)) c.alertEmail = b.alertEmail
   if (!c.topics.length) c.topics = DEFAULT_CONFIG.topics
   // Never allow the research time to fall after the first slot: there would be nothing to draft from.
-  const firstSlot = Math.min(...[...c.weekdaySlots, ...c.weekendSlots].map(x => hhmmToMinutes(x.time)))
+  const firstSlot = Math.min(...[...c.weekdaySlots, ...c.weekendSlots, ...(c.profileSlots || []), ...(c.pageSlots || [])].map(x => hhmmToMinutes(x.time)))
   if (hhmmToMinutes(c.researchTime) >= firstSlot - 60) return NextResponse.json({ error: 'Research must run at least an hour before the earliest slot.' }, { status: 400 })
   s.config = c
   await saveState(s)

@@ -218,3 +218,77 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. The weekly plan: what we offer, in the founder's own voice (13 December 2026)
+
+The owner's words, after the Claude Duet posts did about 30 times better than the daily news: "i need variety and
+planning and everything automated but follow the rules"; "see my mslearn, see my linkedin, see website and then act best
+so that autopilot works best for us for everything that we have and next what may come up on our website in studio or
+udemy courses, the autopilot checks that and creates best post and plan it for everything"; "customized training and
+everything is so important, and we can build customized training and build LMS"; "company page should also grow well
+organically".
+
+**This replaces the daily news of section 6** (`planVersion: 2` in the saved settings; `upgradeToWeekly()` in
+`src/lib/autopilot/engine.ts` moves a setting saved before once, and skips what the old plan still had waiting).
+
+| What | Where |
+|---|---|
+| Who speaks, how often, at what times | `profileSlots`, `pageSlots`, `pageRepostMinutes` in `src/lib/autopilot/types.ts` (the Autopilot page, Settings) |
+| The weekly planner: kinds of post, angles, the rotation | `src/lib/autopilot/week.ts` |
+| What we offer and the founder's fact sheet | `src/lib/autopilot/offers.ts` |
+| Reading our sources every morning | `src/lib/autopilot/watch.ts` |
+| The rules every post must pass, in code | `src/lib/autopilot/gate.ts` |
+| How the posts are written | `PRO_READER`, `PROFILE_VOICE`, `PAGE_VOICE`, `OFFER_CRAFT`, `OFFER_TRUTH`, `OFFER_CHECK` in `src/lib/writing-rules.ts` |
+
+How it runs:
+
+- **The founder's profile** posts 3 or 4 original posts a week, as "I" (default: Monday, Wednesday, Thursday, Saturday).
+  It no longer reposts the page. **The company page** posts 2 or 3 original posts a week as "we" (default: Tuesday,
+  Thursday, Friday), and reposts each of the founder's posts with one line of its own (`pageRepostLine`), two hours later.
+- **Each week is planned ahead**: the current week when it has no plan, and next week every Saturday. The owner gets
+  the week's plan by email, and it shows on the Autopilot page under "Coming up".
+- **Kinds of post** rotate (`VOICE_STREAMS`). The profile: a course, custom training and LMS builds, the Claude Partner
+  Network, career and certification proof, news. The page: a course, hands-on labs, custom training, an LMS build, the
+  partner network. Never two of the same kind in a row (across weeks too); news only on the profile and at most one post
+  in three (`newsAllowed`), with "What I would do about it:"; every week has at least one course; each kind tells its
+  offer from a different angle each time (`ANGLES`); two course posts in a row come from different places (Learning
+  Studio, AI Academy, Udemy, a website page).
+- **Our sources are read every morning** (`watchSources`): the Learning Studio catalogue, the AI Academy, the website's
+  sitemap (course and programme pages: `/studio/…`, `/claude/courses/…`, `/ai-academy/…`, `/services/training/…`,
+  `/services/certifications/…`), the Udemy courses on the Autopilot page, and the public Microsoft Learn transcript
+  (totals and active certifications only; never the name or e-mail address it also carries). **Something new** (a new
+  course, a course that was coming and is now available, a new training programme) is announced by email and takes the
+  next course post of the founder and of the page; the first reading announces nothing.
+- **Udemy refuses automated readers** (403). Each Udemy course is a line on the Autopilot page: `link | title | one line`.
+  A line with a title is used as given and nothing is fetched.
+- **LinkedIn does not let an app read a personal profile.** What the owner wants posts to be able to say from it goes on
+  the Autopilot page ("Your own facts"), one line each, and is used as written.
+- **A post says only what the fact sheet and the offer say.** A course is named as its source names it; it is called
+  available or coming, complimentary or paid, only as the source says; a price or "free" only when the offer states it.
+  The partner line is word for word. No customer's name, no promised result. ("Nothing free, no price", AGENTS.md rule 5,
+  still holds for the website, the films, the catalogue and the other writers.)
+- **The shape** (the Claude Duet posts): a first line under 12 words; plain text (no bold letters, no ◆ or 💡, no emoji,
+  no markdown); under 180 words; 2 or 3 hashtags alone on the last line; the link in the first comment; the reader is a
+  working AI or Microsoft professional or a student, so exam codes and product names are not explained.
+- **Written by the website, not the agent service.** `services/studio-agents` tells its writers never to write "I" and
+  never to name a price, and changing it needs a redeploy by hand (section 4). The weekly posts are written and reviewed
+  by `writeVoicePost()` in `src/lib/autopilot/live.ts`, with the rules above. **Nothing restyles them**: a plain draft
+  (`createPlainDraft`, `plain: true`) goes out exactly as written and checked; `polishPost`, which made the hook bold,
+  added ◆ and 💡 and rewrote "I", is not run on it.
+- **The rules every post must pass** (`checkPost`) are checked in code after every draft: plain text, under 180 words,
+  2 or 3 hashtags on the last line, a short first line that is not a question or a greeting, no link in the post, "I" on
+  the profile and "we" (never "I") on the page, the partner line word for word, no price or "free" that the offer does
+  not state. A broken rule goes back to the writer; a post that still breaks one after every rewrite is **held**, and the
+  last look cannot release it. The reviewer's remarks about style still do not hold a post (section 3).
+- **The company page's organic growth** beyond its own posts and the reposts is waiting for the strategy document.
+
+To read a post of the weekly plan before it goes out (reads our sources, writes one post for real, checks it, saves and
+posts nothing):
+
+```bash
+npx tsx --env-file=.env.local scripts/autopilot-live-check.ts --weekly profile course
+npx tsx --env-file=.env.local scripts/autopilot-live-check.ts --weekly page custom-training
+```
+
+`npx tsx scripts/autopilot-check.ts` plans a year of weeks, checks the rotation and the rules, and runs a week of the
+engine with LinkedIn and the models faked (no network). It must end with ALL OK.

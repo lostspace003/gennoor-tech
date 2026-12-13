@@ -121,6 +121,24 @@ to "share the link".
   goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Nothing is
   posted until a person presses "Approve and post", and never more than 40 replies a day.
 
+### What the LinkedIn autopilot reads and writes
+
+**The autopilot reads only our own sources, and nothing a model writes carries a link of its own** (owner, 13 December
+2026: the weekly plan, `docs/LINKEDIN.md` section 7). Every morning it reads our sitemap and course pages, Udemy and
+the public Microsoft Learn transcript, and what it reads goes to a model that writes posts published with nobody
+reading them first.
+
+- `ourSource` in `src/lib/autopilot/watch.ts`: https only, the host `new URL()` gives back must be gennoor.com,
+  udemy.com or learn.microsoft.com (or their www.), no user name in the address; a redirect to any other host is
+  refused. A Udemy line from the Autopilot page goes through `udemyLines`, which keeps a link only on that test.
+- From the Microsoft Learn transcript only the totals and the names of certifications are read; the name and the e-mail
+  address it also carries are never kept.
+- `checkPost` in `src/lib/autopilot/gate.ts` holds a post with any web address in it, however it is written
+  (`evil.example/pay` too), a price or "free" the offer does not state, or the partner line in other words. A post that
+  still breaks a rule after every rewrite is held; the last look cannot release it.
+- A first comment's words go through `commentWords` (`src/lib/linkedin-engage.ts`, which is `cleanDraft`): the only link
+  in it is the one we add after it, taken from our own sources. The page's repost line is refused if it has a link.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient
