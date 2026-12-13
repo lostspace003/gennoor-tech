@@ -21,6 +21,25 @@ export const POST_FORMATS: Format[] = [
   { key: 'news-take', label: 'News, with a take', guide: 'One fresh release or announcement. Say what it is in one plain line, then what it changes for the reader. At most one of these a day.' },
 ]
 
+/**
+ * The formats of the weekly plan (owner, 13 December 2026). Each is also the stream's key: a slot's stream names the
+ * format its post takes. Only `news-mine` is found by research; the others are built from our own facts
+ * (`src/data/linkedin-profile.ts` and the live Learning Studio), so nothing in them can be invented.
+ */
+export const OWN_FORMATS: Format[] = [
+  { key: 'career', label: 'Career or certification (profile)', guide: 'One item from MY RECORD, said in the first person: what it is, what it means in practice for someone doing the same work, and the one thing I would tell a person preparing the same exam or moving the same way. Under 180 words.' },
+  { key: 'news-mine', label: 'News, and what I would do about it (profile)', guide: 'Two plain lines on what happened, from the facts. Then what I would do about it, concretely, as someone who builds and teaches this: the step, the setting, the exam or course to change, the thing to test first. That part is most of the post. Under 180 words.' },
+  { key: 'course', label: 'One of my courses (profile)', guide: 'One of my courses from the reference material, in the first person: what a learner builds or can do after it, who it is for, and the offer that applies, as given. The link is in the first comment. Under 180 words.' },
+  { key: 'partner', label: 'Working with us as a Claude Partner (profile)', guide: 'How a company can work with my company, Gennoor Tech, which is Certified in the Claude Partner Network: one or two of the services given, what a team gets from each, and the next step. First person for me, "we" for the company. Under 180 words.' },
+  { key: 'page-course', label: 'A course (page)', guide: 'One course from the reference material, from the company page: what the learner builds, who it is for, the offer that applies as given, and that the link is in the first comment. 60-150 words.' },
+  { key: 'page-lab', label: 'A lab inside a course (page)', guide: 'One hands-on lab or project from a course in the reference material: what the learner builds in it, step by step in two or three plain lines, and which course it is in. 60-150 words.' },
+  { key: 'page-partner', label: 'How companies work with us (page)', guide: 'How a company can work with Gennoor Tech as a member of the Claude Partner Network: the services given, what a team gets, and the next step. Say the membership word for word. 60-150 words.' },
+]
+/** A profile stream: written by the owner, in the first person. */
+export const PROFILE_STREAMS = ['career', 'news-mine', 'course', 'partner']
+/** A page stream: written as "we". */
+export const PAGE_STREAMS = ['page-course', 'page-lab', 'page-partner']
+
 /** Long-form blog formats. */
 export const BLOG_FORMATS: Format[] = [
   { key: 'how-to', label: 'How-to guide', guide: 'A step-by-step guide to doing one real thing, with prerequisites, numbered steps, pitfalls and how to check it worked.' },
@@ -65,6 +84,10 @@ export const PILLARS: Pillar[] = [
   // topics or news on AI that deserves attention". An open stream with no fixed subject (see `NEWS_DAYS`).
   { key: 'ai-news', label: 'New in AI, any subject', formats: ['news-explained', 'news-take', 'number', 'builder-buzz', 'contrarian'], maxAgeDays: 5, news: true,
     brief: 'This week\'s AI news that deserves attention and is NOT mainly about AI agents, machine learning research, one industry, ethics or rules (those have their own posts). Look wide for what is new: a new kind of product or device, chips, data centres and the power they use, open models and open source, robots, AI in science and medicine, AI for consumers, AI and jobs or skills, AI in schools, a security incident, a new word everyone is suddenly using, a surprising deal, a sharp change in prices, a country\'s big AI plan. Any company, any region. Look at Reuters, Bloomberg, the FT, The Verge, TechCrunch, Wired, MIT Technology Review, the Economic Times, Mint, the Hacker News front page and what is trending on LinkedIn and X. The test: is it new, is it true, and would a manager be glad to hear about it today? Never an old story dressed as new.' },
+  // The one news stream of the profile (owner, 13 December 2026: news "at most one post in three, and always 'what I
+  // would do about it'"). For people who work with AI and Microsoft, not for a manager who is not technical.
+  { key: 'news-mine', label: 'News for AI and Microsoft professionals', formats: ['news-mine'], maxAgeDays: 5, news: true,
+    brief: 'This week\'s news that changes the work of people who build with AI on Microsoft and Claude, or who are preparing a certification: a new or retired Microsoft exam or certification, a change in Azure AI Foundry, Copilot Studio, Microsoft 365 Copilot, Fabric or GitHub Copilot, a new Claude model or feature (Claude Code, skills, connectors, MCP), a new Anthropic or Microsoft programme for partners or learners. Look at the Microsoft Learn blog, Microsoft Tech Community, the Azure and Microsoft 365 blogs, GitHub changelog, Anthropic\'s news page and what AI engineers share on LinkedIn. The test: would someone who works with these tools change what they do this week?' },
   { key: 'microsoft', label: 'Microsoft and Azure', formats: ['walkthrough', 'workflow', 'news-take', 'myth-fact', 'number', 'use-case'], maxAgeDays: 10,
     brief: 'Microsoft AI at work, the core of the business: Microsoft 365 Copilot, Copilot Studio, Azure AI Foundry, Azure OpenAI, Agent Framework, Fabric, GitHub Copilot, Power Platform AI, and Microsoft AI certifications (AI-102, AI-900 and new ones). Look at the Microsoft 365 and Azure blogs, Microsoft Learn and Tech Community, GitHub changelogs, Ignite and Build sessions, and real customer stories. Favour what a team can use or decide this week, and what a person who does not write code can try.' },
   { key: 'use-case', label: 'Real use case', formats: ['use-case', 'number'], maxAgeDays: 45,
@@ -114,6 +137,37 @@ export function pillarsFor(today: string, slots: { kind: string }[]): string[] {
     posts++
     return posts === 1 ? 'top-story' : order[(posts - 2) % order.length]
   })
+}
+
+/** The ISO week number of a date (YYYY-MM-DD), so a slot's streams can take turns week by week. */
+export function isoWeek(date: string): number {
+  const d = new Date(`${date.slice(0, 10)}T12:00:00Z`)
+  const day = d.getUTCDay() || 7
+  d.setUTCDate(d.getUTCDate() + 4 - day)
+  const jan1 = Date.UTC(d.getUTCFullYear(), 0, 1)
+  return Math.ceil(((d.getTime() - jan1) / 86_400_000 + 1) / 7)
+}
+
+/** The stream of one slot of the weekly plan on a given date. */
+export const streamOf = (slot: { streams: string[] }, date: string) => slot.streams[isoWeek(date) % slot.streams.length] || slot.streams[0]
+
+/**
+ * The profile's posts over `weeks` weeks from `from`: how many there are and how many of them are news. The owner's
+ * rule (13 December 2026) is news at most one post in three; the check holds every plan to it.
+ */
+export function profileMix(week: { day: number; who: string; streams: string[] }[], from: string, weeks = 8): { posts: number; news: number; career: number } {
+  const out = { posts: 0, news: 0, career: 0 }
+  for (let i = 0; i < weeks * 7; i++) {
+    const date = new Date(Date.parse(`${from}T12:00:00Z`) + i * 86_400_000).toISOString().slice(0, 10)
+    const dow = new Date(`${date}T12:00:00Z`).getUTCDay()
+    for (const s of week.filter(x => x.who === 'profile' && x.day === dow)) {
+      const k = streamOf(s, date)
+      out.posts++
+      if (pillarOf(k)?.news) out.news++
+      if (k === 'career') out.career++
+    }
+  }
+  return out
 }
 
 /**
@@ -276,6 +330,8 @@ export function planSlots(ideas: TopicIdea[], slots: { kind: string }[], o: { la
       const own = want ? pool.filter(i => i.pillar === want) : pool
       const ok = (i: TopicIdea, level: number) => {
         if (used.has(i)) return false
+        // Our own course, record or partner post is not a story about a company: the vendor rules do not apply.
+        if (i.own) return true
         const v = ideaVendor(i)
         if (v && vendorsToday.has(v)) return false
         // The weekly cap on one company does not hold back the news: if a company is today's story, it is today's story.
@@ -293,7 +349,7 @@ export function planSlots(ideas: TopicIdea[], slots: { kind: string }[], o: { la
         || pool.find(i => ok(i, 2)) || pool.find(i => ok(i, 1)) || pool.find(i => ok(i, 0))
       if (!choice) return null
       used.add(choice); out.push(choice)
-      const v = ideaVendor(choice); if (v) vendorsToday.add(v)
+      const v = choice.own ? '' : ideaVendor(choice); if (v) vendorsToday.add(v)
       if (slot.kind !== 'poll' && choice.format) { formatsToday.push(choice.format); prev = choice.format }
     }
     return out

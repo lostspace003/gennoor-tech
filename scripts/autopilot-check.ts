@@ -10,8 +10,13 @@
  */
 import { cut, hasBrokenLetter, safeJson, wellFormed } from '@/lib/safe-text'
 import { toBold as boldText } from '@/lib/linkedin-format'
-import { HOOK_RULES, PILLARS, POST_FORMATS, buildBrief, echoedHook, firstLine, formatOf, freshEnough, pillarOf, pillarsFor } from '@/lib/autopilot/variety'
-import { READER_CHECK, aboutTheWords, articleRules, lastLookInput, lastLookRules, postRules, readLastLook, selfTalk } from '@/lib/writing-rules'
+import { HOOK_RULES, OWN_FORMATS, PILLARS, POST_FORMATS, buildBrief, echoedHook, firstLine, formatOf, freshEnough, pillarOf, pillarsFor, profileMix, streamOf } from '@/lib/autopilot/variety'
+import { READER_CHECK, aboutTheWords, articleRules, lastLookInput, lastLookRules, pageRules, postRules, proReaderCheck, profileRules, readLastLook, selfTalk } from '@/lib/writing-rules'
+import { plainPost, wordCount, extractHashtags } from '@/lib/linkedin-format'
+import { DEFAULT_WEEK } from '@/lib/autopilot/types'
+import { OWN_STREAMS, ownIdeas, type CourseFact } from '@/lib/autopilot/own-ideas'
+import { PARTNER_LINE, UDEMY_COURSES, careerSeeds, myRecord } from '@/data/linkedin-profile'
+import { credentials, learnStats } from '@/data/credentials'
 
 let failed = 0
 const ok = (name: string, pass: boolean, detail = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); if (!pass) failed++ }
@@ -71,7 +76,7 @@ ok('with two posts a day, any other AI news that deserves attention has two days
 ok('with three posts a day, every day has the open stream', week.every((p) => p.includes('ai-news')), week.map((p) => p[3]).join(', '))
 ok('a day with five slots takes a subject not yet used that day', (() => { const p = pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]); return p[2] === 'agents' && p[3] === 'ai-news' && p[4] === 'ml-research' })())
 ok('a day with five slots still gets a stream for each', pillarsFor('2026-11-16', [...DAY, { kind: 'post' }]).every(Boolean))
-ok('the news streams are the top story, the five subjects and the open stream', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news', PILLARS.filter((p) => p.news).map((p) => p.key).join())
+ok('the news streams are the top story, the five subjects, the open stream and the profile\'s news', PILLARS.filter((p) => p.news).map((p) => p.key).join() === 'top-story,agents,ml-research,industries,ethics,governance,ai-news,news-mine', PILLARS.filter((p) => p.news).map((p) => p.key).join())
 ok('a news subject drops a story older than five days', freshEnough({ date: '2026-11-09' }, pillarOf('governance'), '2026-11-13') && !freshEnough({ date: '2026-11-07' }, pillarOf('governance'), '2026-11-13'))
 ok('the open stream drops old news too, and a story with no date', !freshEnough({ date: '2026-11-07' }, pillarOf('ai-news'), '2026-11-13') && !freshEnough({}, pillarOf('ai-news'), '2026-11-13'))
 
@@ -129,6 +134,59 @@ ok('the last look is read: publish, hold with its reasons, and an answer that is
 const look = lastLookRules('LinkedIn post')
 ok('the last look is told not to judge style, and what does matter', /Do NOT judge style/.test(look) && /called free/.test(look) && /first person singular/.test(look) && /made up/.test(look) && look.length < 6_000, `${look.length}`)
 ok('it is given the reviewer\'s notes and the text', /REVIEWER'S NOTES/.test(lastLookInput('The words.', ['a note'])) && /- a note/.test(lastLookInput('The words.', ['a note'])) && /THE TEXT:\nThe words\./.test(lastLookInput('The words.', ['a note'])))
+
+// ---- 10. The profile and the page (owner, 13 December 2026: the Claude posts that did about thirty times better)
+const prof = profileRules(), page = pageRules()
+ok('the profile speaks as "I", to AI and Microsoft professionals and students, and does not explain exam or product names', /first person: "I"/.test(prof) && /students preparing/.test(prof) && /Never explain those/.test(prof) && !/NOT technical/.test(prof))
+ok('the profile post is plain: no bold, no ◆ or 💡, under 180 words, 2 or 3 hashtags, link in the first comment', /Plain text only/.test(prof) && /◆/.test(prof) && /💡/.test(prof) && /Under 180 words/.test(prof) && /Exactly 2 or 3 hashtags/.test(prof) && /first comment/.test(prof))
+ok('the profile may say only what is in MY RECORD', /must be in MY RECORD/.test(prof))
+ok('news on the profile always says what I would do about it', /what I would do about it/.test(prof) && /what I would do about it/i.test(formatOf(OWN_FORMATS, 'news-mine')?.guide || ''))
+ok('the page speaks as "we" and never "I"', /Write as "we"/.test(page) && /Never "I"/.test(page))
+ok('courses: only real names and offers; "complimentary", never "free"', [prof, page].every((r) => /Name only courses that are in the reference material/.test(r) && /never "free"/.test(r) && /Never invent a coupon/.test(r)))
+ok('the Claude Partner line is given word for word to both', [prof, page].every((r) => r.includes(PARTNER_LINE)))
+ok('the profile and page rules fit in what a request carries', prof.length < 20_000 && page.length < 20_000 && proReaderCheck('profile').length < 6_000, `${prof.length}, ${page.length}`)
+ok('the reviewer of a profile post does not ask to explain an exam code, and checks the record and the length', /need NO explanation/.test(proReaderCheck('profile')) && /MY RECORD/.test(proReaderCheck('profile')) && /180 words/.test(proReaderCheck('profile')))
+const lookP = lastLookRules('LinkedIn post', 'profile')
+ok('the last look lets the profile say "I" and state a real offer, but still holds an invented one', !/speaks in the first person singular/.test(lookP) && /A real offer from the facts is fine/.test(lookP) && /called free/.test(lookP))
+ok('the last look of the older posts is unchanged', /The author speaks in the first person singular/.test(lastLookRules('LinkedIn post')) && /a price, a fee or a discount of Gennoor's is stated/.test(lastLookRules('LinkedIn post')))
+
+// ---- 11. Plain text, as it goes out from the profile
+const styled = `${boldText('I passed AI-500 last week.')}\n\n◆ What it covers\n💡 The key insight → build one agent\n✓ One\n- Two\n\n**Plan** your week. 🚀\n\n#AzureAI #MicrosoftCertified #AIAgents #Extra`
+const plain = plainPost(styled)
+ok('plainPost() takes out bold letters, ** markers, ◆ ✓ → 💡 and other emoji', !/[\u{1D5D4}-\u{1D7FF}◆✓→💡🚀*]/u.test(plain) && plain.startsWith('I passed AI-500 last week.'), plain.split('\n')[0])
+ok('plainPost() keeps at most 3 hashtags on one last line', plain.split('\n').pop() === '#AzureAI #MicrosoftCertified #AIAgents' && extractHashtags(plain).length === 3)
+ok('plainPost() is the same when run twice', plainPost(plain) === plain)
+ok('wordCount() counts the words a reader sees', wordCount('I passed AI-500.\n\n#AzureAI #AIAgents') === 5)
+
+// ---- 12. The week: 3 or 4 profile posts, mostly career, news at most one in three; 2 or 3 page posts
+const mix = profileMix(DEFAULT_WEEK, '2026-12-14', 8)
+ok('the profile posts 3 or 4 times a week', mix.posts >= 24 && mix.posts <= 32, `${mix.posts} in 8 weeks`)
+ok('news is at most one profile post in three (owner, 13 December 2026)', mix.news * 3 <= mix.posts, `${mix.news} of ${mix.posts}`)
+ok('career and certification posts are the largest share', mix.career * 2 >= mix.posts && mix.career > mix.news, `${mix.career} of ${mix.posts}`)
+const pagePosts = DEFAULT_WEEK.filter((w) => w.who === 'page').length
+ok('the page posts 2 or 3 times a week of its own, and no daily news', pagePosts >= 2 && pagePosts <= 3 && DEFAULT_WEEK.filter((w) => w.who === 'page').every((w) => w.streams.every((k) => k.startsWith('page-'))))
+ok('every stream of the week has a format, and only the profile\'s news is researched', DEFAULT_WEEK.flatMap((w) => w.streams).every((k) => !!formatOf(OWN_FORMATS, k) && (OWN_STREAMS.includes(k) || k === 'news-mine')))
+ok('a slot with two streams takes turns week by week', streamOf({ streams: ['news-mine', 'partner'] }, '2026-12-19') !== streamOf({ streams: ['news-mine', 'partner'] }, '2026-12-26'))
+ok('course promotion and the Claude Partner posts are both in the week', DEFAULT_WEEK.some((w) => w.who === 'profile' && w.streams.includes('course')) && DEFAULT_WEEK.some((w) => w.who === 'profile' && w.streams.includes('partner')) && DEFAULT_WEEK.some((w) => w.streams.includes('page-partner')))
+
+// ---- 13. The record and the ideas built from it: nothing that is not ours
+const rec = myRecord()
+ok('MY RECORD lists every active certification and the transcript totals, and nothing about Udemy until it is given', credentials.every((c) => rec.includes(c.code)) && rec.includes(`${learnStats.examsPassed} exams passed`) && (UDEMY_COURSES.length > 0 || !/Udemy/.test(rec)))
+const seeds = careerSeeds()
+const used = [seeds[0].title, seeds[1].title]
+const car = ownIdeas('career', { courses: [], recent: used, date: '2026-12-14' })
+ok('career ideas rotate: the ones posted lately come last', car.length > 2 && !used.includes(car[0].title) && car.every((i) => i.own && i.format === 'career' && i.link?.url))
+ok('career ideas carry only facts from the record', car.every((i) => (i.facts || []).every((f) => rec.includes(f.split(',')[0].split(' (')[0]) || /exams passed|Certified Trainer|teaching engineering|Since 2021|Courses I built/.test(f))))
+const COURSES: CourseFact[] = [
+  { title: 'AI-103: Build and Ship AI Agents on Microsoft Azure', url: 'https://gennoor.com/studio/ai-103', where: 'studio', about: 'Build AI apps and agents in Python on Microsoft Foundry.', outcomes: ['Build a Python chat app on Microsoft Foundry'], offer: '40% off the regular price in the Learning Studio' },
+  { title: 'A course on Udemy', url: 'https://www.udemy.com/course/example/', where: 'udemy', about: '', outcomes: [], offer: 'Coupon as the owner gave it' },
+]
+const crs = ownIdeas('course', { courses: COURSES, recent: [], date: '2026-12-16' })
+ok('course ideas are only the courses given, each with its own link and offer', crs.length === 2 && crs.every((i) => COURSES.some((c) => i.title === `Course: ${c.title}` && i.link?.url === c.url && (i.facts || []).some((f) => f.includes(c.offer)))))
+ok('a Learning Studio course post carries the complimentary access as the site says it', crs.find((i) => /AI-103/.test(i.title))!.facts!.some((f) => /Complimentary access/.test(f)) && !crs.find((i) => /Udemy/.test(i.title))!.facts!.some((f) => /Complimentary access/.test(f)))
+const ptn = ownIdeas('partner', { courses: [], recent: [], date: '2026-12-19' })
+ok('partner ideas say the membership word for word and point to "Talk to us"', ptn.length >= 3 && ptn.every((i) => i.facts![0] === PARTNER_LINE && i.link?.label === 'Talk to us'))
+ok('a stream we do not know gives no ideas', ownIdeas('top-story', { courses: COURSES, recent: [], date: '2026-12-14' }).length === 0)
 
 console.log(failed ? `\n${failed} CHECK(S) FAILED` : '\nALL OK')
 process.exit(failed ? 1 : 0)

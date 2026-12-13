@@ -218,3 +218,55 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
     once an hour (`sweepPage`).
 - Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
   (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+
+## 7. Profile first, page second (13 December 2026)
+
+What happened: the posts the owner wrote by hand about the Claude certification courses did about thirty times
+better than the autopilot's daily news. They spoke as "I", to people who already work with AI and Microsoft, about
+a real course and a real record, in plain text. The autopilot's posts did the opposite: written for a manager who
+is not technical, never "I", restyled with bold letters and symbols, and the profile only reshared the page.
+
+The owner's words: the profile "speaks as me", for "a working AI or Microsoft professional, or a student", "exam
+and product names are not explained", "plain text, no bold letters or ◆ 💡, under 180 words, 2 or 3 hashtags",
+"mostly career and certification posts. News at most one post in three, and always 'what I would do about it'",
+"3 or 4 posts a week instead of 14. I approve each one, because it speaks in my name". The page: "stop the daily
+news", "my profile posts first, and the page reposts with one line", "2 or 3 posts a week of its own, in a 'we'
+voice: a course, a lab, a new course. The link goes in the first comment." And the two kinds of post that matter
+most: promoting the Udemy and website courses "some times complemtary some times paid", and how companies can work
+with us as a member of the Claude Partner Network.
+
+| What | Where |
+|---|---|
+| The week (who posts what, when) | `DEFAULT_WEEK` in `src/lib/autopilot/types.ts` |
+| The owner's record, the offers, the partner services | `src/data/linkedin-profile.ts` |
+| The ideas built from them (career, course, lab, partner) | `src/lib/autopilot/own-ideas.ts` |
+| The rules of the profile and the page | `profileRules()`, `pageRules()`, `proReaderCheck()` in `src/lib/writing-rules.ts` |
+| The plain text of a profile post | `plainPost()` in `src/lib/linkedin-format.ts` |
+| The checks | `npx tsx scripts/autopilot-check.ts` and `npx tsx scripts/autopilot-test.ts` (no network) |
+
+How it runs:
+
+- **The week.** Profile: Monday and Thursday a career or certification post, Wednesday one of the courses, Saturday
+  the news with what the owner would do about it one week and a Claude Partner post the next. Page: Tuesday a
+  course, Friday how companies work with us as a Claude Partner, Sunday a lab from a course (a course the next week).
+  The check holds the profile to news at most one post in three.
+- **Every profile post waits for the owner.** It is written as soon as the day is planned (05:00) and emailed with
+  Approve and Skip. Nothing goes out without Approve, whatever the mode; approved after its time, it goes out at once.
+- **The page reposts it** `staggerMinutes` (45) after the profile post really went out, with one line as "we"
+  (`pageRepostLine()`). If the profile post did not go out, or the owner posted it by hand, the page does not repost.
+- **The page's own posts** go out by themselves at their time (the mode on the Autopilot page still applies).
+- **Only real facts.** A profile post may say about the owner only what `myRecord()` lists, which is read from the
+  Microsoft Learn transcript (`src/data/credentials.ts`), the certificate files (`src/data/certifications.ts`) and the
+  credentials page. A course post names only the published Learning Studio courses with the offer each shows now,
+  and the Udemy and upcoming courses in `src/data/linkedin-profile.ts`, which stay EMPTY until the owner gives them.
+  Never fill them from memory or from a model. The Claude Partner line is word for word; the services are the ones on
+  /claude. The link (course, contact, credentials) goes in the first comment.
+- **Written by the website, not the agent service.** The service's reviewer always flags "I" and any offer
+  (`reviewer_instructions` in `services/studio-agents/agents.py`), so these posts use `writeDirect()` with their own
+  rules. The older daily plan still uses the service.
+- **The saved settings were replaced once** (`planVersion` in `loadState()`), because saved settings win over the
+  defaults. To go back to the daily news, remove `week` from the saved settings; the engine still runs the old plan
+  when there is none.
+- Two things found and fixed on the way: a day was planned again on each of its first four ticks (`researchedAt` was
+  never set), replacing posts already written; and `reshareOf` was dropped in `liveDeps().publish`, so a "reshare"
+  was always a fresh post.

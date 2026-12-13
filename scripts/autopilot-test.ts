@@ -10,9 +10,18 @@ const ok = (cond: boolean | undefined, name: string) => { cond ? pass++ : (fail+
 // Monday 2 Nov 2026 (IST). Weekday slots: 08:30, 12:30, 17:30, 20:30 IST.
 const at = (date: string, hhmm: string) => zonedToUtc(date, hhmm, 'Asia/Kolkata')
 
-function harness(over: Partial<State['config']> = {}) {
-  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG, enabled: true, ...over } } }
-  const w = { now: at('2026-11-02', '05:10'), published: [] as { id: string; t: TargetKey; text?: string }[], alerts: [] as string[], genCalls: 0, manual: {} as Record<string, TargetKey[]>, deleted: new Set<string>(), pubFail: null as null | ((n: number) => Error | null), pubCalls: 0, verdicts: [] as ('pass' | 'revise')[], text: 'A solid post about agents. '.repeat(20), tokenOk: true, researchFail: 0, ideasExtra: [] as string[] }
+// The tests below were written for the daily plan of four posts to both targets, which the engine still runs when
+// no weekly plan is set. The weekly plan of 13 December 2026 has its own tests at the end.
+const DAILY: Partial<State['config']> = {
+  week: undefined, profileMode: 'own', pageReposts: false, profileApproval: false,
+  weekdaySlots: [{ time: '08:30', kind: 'post' }, { time: '12:30', kind: 'poll' }, { time: '17:30', kind: 'post' }, { time: '20:30', kind: 'post' }],
+  weekendSlots: [{ time: '09:30', kind: 'post' }, { time: '13:00', kind: 'poll' }, { time: '17:00', kind: 'post' }, { time: '20:30', kind: 'post' }],
+}
+const DAILY_CONFIG = { ...DEFAULT_CONFIG, ...DAILY }
+
+function harness(over: Partial<State['config']> = {}, base: Partial<State['config']> = DAILY) {
+  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG, ...base, enabled: true, ...over } } }
+  const w = { now: at('2026-11-02', '05:10'), published: [] as { id: string; t: TargetKey; text?: string; reshareOf?: string }[], alerts: [] as string[], genCalls: 0, manual: {} as Record<string, TargetKey[]>, deleted: new Set<string>(), pubFail: null as null | ((n: number) => Error | null), pubCalls: 0, verdicts: [] as ('pass' | 'revise')[], text: 'A solid post about agents. '.repeat(20), tokenOk: true, researchFail: 0, ideasExtra: [] as string[] }
   const d: Deps = {
     now: () => w.now,
     load: async () => JSON.parse(JSON.stringify(store.s)),
@@ -25,7 +34,7 @@ function harness(over: Partial<State['config']> = {}) {
     generate: async () => { w.genCalls++; const v = w.verdicts.length ? w.verdicts.shift()! : 'pass'; return { draftId: `d${w.genCalls}`, text: w.text, verdict: v, notes: v === 'pass' ? [] : ['opening line is weak'], variant: 'Different opening. ' + w.text } },
     draft: async id => (w.deleted.has(id) ? null : { text: w.text, publishedAs: [...(w.manual[id] || []), ...w.published.filter(p => p.id === id).map(p => p.t)] }),
     approve: async () => {},
-    publish: async (id, t, o) => { w.pubCalls++; const e = w.pubFail?.(w.pubCalls); if (e) throw e; w.published.push({ id, t, text: o.commentary }); return { urn: `urn:li:share:${id}-${t}` } },
+    publish: async (id, t, o) => { w.pubCalls++; const e = w.pubFail?.(w.pubCalls); if (e) throw e; w.published.push({ id, t, text: o.commentary, reshareOf: o.reshareOf }); return { urn: `urn:li:share:${id}-${t}` } },
     tokens: async () => ({ organization: { ok: w.tokenOk, days: 30 }, member: { ok: w.tokenOk, days: 30 } }),
     alert: async subject => { w.alerts.push(subject) },
   }
@@ -42,11 +51,11 @@ async function main() {
   ok(mentionsAvoided('A cyber attack on agents: Azure AI Foundry adds tracing', DEFAULT_CONFIG.avoidKeywords) === null, 'avoid-list lets normal posts through')
   ok(mentionsAvoided('A careful selection of tools and a data collection plan', DEFAULT_CONFIG.avoidKeywords) === null, 'a banned word inside another word ("selection") is not a match')
   ok(mentionsAvoided('How elections and political risk shape AI roadmaps', DEFAULT_CONFIG.avoidKeywords) !== null, 'whole words and their plurals ("elections", "political") are still caught')
-  const wd = slotsFor('2026-11-02', DEFAULT_CONFIG), we = slotsFor('2026-11-07', DEFAULT_CONFIG)
+  const wd = slotsFor('2026-11-02', DAILY_CONFIG), we = slotsFor('2026-11-07', DAILY_CONFIG)
   ok(wd.length === 4 && !wd[0].weekend, 'weekday has 4 slots')
   ok(we.length === 4 && we[0].weekend && we[0].at.toISOString() === '2026-11-07T04:00:00.000Z', 'Saturday has 4 weekend slots (09:30 IST start)')
-  ok(slotsFor('2026-11-02', { ...DEFAULT_CONFIG, weekdaySlots: [{ time: '09:00', kind: 'post' }, { time: '09:20', kind: 'post' }, { time: '11:00', kind: 'post' }] }).length === 2, 'slots closer than the minimum gap are dropped')
-  ok(slotsFor('2026-11-02', { ...DEFAULT_CONFIG, dailyMax: 2 }).length === 2, 'daily cap enforced')
+  ok(slotsFor('2026-11-02', { ...DAILY_CONFIG, weekdaySlots: [{ time: '09:00', kind: 'post' }, { time: '09:20', kind: 'post' }, { time: '11:00', kind: 'post' }] }).length === 2, 'slots closer than the minimum gap are dropped')
+  ok(slotsFor('2026-11-02', { ...DAILY_CONFIG, dailyMax: 2 }).length === 2, 'daily cap enforced')
   let n = 0
   ok(await withRetry(async () => { if (++n < 3) throw new Error('429 rate limit'); return 'fine' }, { sleep: async () => {}, retryable: isTransient }) === 'fine' && n === 3, 'retry succeeds after two transient failures')
   n = 0
@@ -303,6 +312,46 @@ async function main() {
   const th2 = await freshIdeas([{ title: 'Is your harness the real model?', angle: 'harness' }], [{ title: 'SWE-bench benchmark is broken', at: dAgo(2) }, { title: 'Benchmark wins are fake', at: dAgo(20) }], theme, nowT)
   ok(th2.length === 1, 'once in the last week is fine')
   ok(ideaVendor({ company: 'Wayfair', vendor: 'Google Gemini', sources: [] }) === 'wayfair', 'a use case counts against the company, not the AI vendor it used')
+
+  console.log('the weekly plan (owner, 13 December 2026)')
+  // Monday 2 November 2026: the profile's career post at 09:30, the page reposts it. Tuesday: the page's own post.
+  const W = (over: Partial<State['config']> = {}) => { const x = harness(over, {}); x.d.links = (id, acts) => `[${acts.join(',')}:${id}]`; return x }
+  ok(slotsFor('2026-11-02', DEFAULT_CONFIG).map(x => `${x.who}:${x.stream}`).join() === 'profile:career', 'Monday is one profile post, a career post')
+  ok(slotsFor('2026-11-03', DEFAULT_CONFIG).map(x => `${x.who}:${x.stream}`).join() === 'page:page-course', 'Tuesday is one page post, a course')
+  const perWeek = ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07'].flatMap(dt => slotsFor(dt, DEFAULT_CONFIG))
+  ok(perWeek.filter(x => x.who === 'profile').length === 4 && perWeek.filter(x => x.who === 'page').length === 3, '4 profile posts and 3 page posts a week')
+  h = W(); h.w.now = at('2026-11-02', '05:10'); await tick(h.d)
+  let sl = day(h).slots[0]
+  ok(day(h).slots.length === 1 && sl.who === 'profile' && sl.needsApproval === true, 'a profile post is planned and waits for approval')
+  ok(Object.keys(sl.targets).join() === 'member,organization', 'the profile posts first, then the page reposts it')
+  ok(sl.status === 'ready' && h.w.alerts.some(a => /Approve your profile/.test(a)), 'it is written at once and you are emailed to approve it')
+  h.w.now = at('2026-11-02', '09:40'); await tick(h.d)
+  ok(h.w.published.length === 0, 'without your approval nothing is posted, not even in auto mode')
+  ok(day(h).slots[0].draftId === sl.draftId && h.w.genCalls === 1, 'a planned day is not planned again by later ticks (the post you were sent stays the post)')
+  h.w.now = at('2026-11-02', '10:00'); applyAction(h.store.s, sl.id, 'approve', h.w.now); await tick(h.d)
+  ok(h.w.published.length === 1 && h.w.published[0].t === 'member' && !h.w.published[0].reshareOf && h.w.published[0].text === undefined, 'once approved (even late) the profile post goes out as its own post, with its own words')
+  h.w.now = at('2026-11-02', '10:15'); await tick(h.d)
+  ok(h.w.published.length === 1, 'the page waits the stagger after the profile post')
+  h.w.now = at('2026-11-02', '10:50'); await tick(h.d)
+  const rp = h.w.published.find(p => p.t === 'organization')
+  ok(!!rp && rp.reshareOf === 'urn:li:share:d1-member', 'then the page reposts the profile post')
+  ok(day(h).slots[0].status === 'done', 'the slot is done once both are out')
+  h.w.now = at('2026-11-03', '05:10'); h.w.text = 'Our AI-103 course builds one agent, module by module, until it ships. '.repeat(6); await tick(h.d)
+  sl = day(h, '2026-11-03').slots[0]
+  ok(sl.who === 'page' && Object.keys(sl.targets).join() === 'organization' && !sl.needsApproval, 'a page post goes to the page only, with no approval needed')
+  h.w.now = at('2026-11-03', '11:31'); await tick(h.d)
+  ok(h.w.published.some(p => p.t === 'organization' && p.id === day(h, '2026-11-03').slots[0].draftId && !p.reshareOf), 'the page post goes out at its time')
+  h = W(); h.w.now = at('2026-11-02', '05:10'); await tick(h.d)
+  sl = day(h).slots[0]
+  h.w.manual[sl.draftId!] = ['member']; h.w.now = at('2026-11-02', '09:00'); applyAction(h.store.s, sl.id, 'approve', h.w.now); await tick(h.d)
+  h.w.now = at('2026-11-02', '10:30'); await tick(h.d)
+  ok(h.w.published.length === 0 && day(h).slots[0].targets.organization?.status === 'skipped', 'if you posted it by hand, the page does not repost by itself (there is nothing to point at)')
+  h = W({ week: [{ day: 1, time: '09:30', who: 'profile', streams: ['career'] }] }); let researched = 0
+  const r0 = h.d.research; h.d.research = async c => { researched++; return r0(c) }
+  h.w.now = at('2026-11-03', '05:10'); await tick(h.d)
+  ok(day(h, '2026-11-03').slots.length === 0 && researched === 0, 'a day with nothing in the plan is quiet: no research, no post')
+  h = W({ targets: { organization: true, member: true }, pageReposts: false }); h.w.now = at('2026-11-02', '05:10'); await tick(h.d)
+  ok(Object.keys(day(h).slots[0].targets).join() === 'member', 'with page reposts off, the profile post is the profile\'s only')
 
   console.log(`\n${pass} passed, ${fail} failed`)
   process.exit(fail ? 1 : 0)

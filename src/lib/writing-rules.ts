@@ -85,6 +85,98 @@ READ IT AS THE READER: a manager who is not technical. Answer "revise" and quote
 - the text talks about itself: a draft, a revision, a reviewer, the sources it was given, what was removed.
 Answer "pass" when the reader would understand every sentence and could repeat the point to a colleague. Do not ask for a revision for anything smaller than these and the rules below.`
 
+// ---- The owner's own profile, and the company page (owner, 13 December 2026) ---------------------------------------
+//
+// The posts the owner wrote by hand about the Claude certification courses did about thirty times better than the
+// autopilot's news posts. They spoke as "I", to people who already work with AI and Microsoft, about a real course
+// and a real record, in plain text. So the profile and the page now have their own rules; the ones above stay for
+// the blog and the older news posts.
+
+/** Who reads the posts on the owner's profile and on the company page. */
+export const PRO_READER = `WHO READS THIS
+People who work with AI and Microsoft every day (engineers, consultants, architects, trainers) and students preparing for their first certification. They know the exam codes and the product names: AI-103, AB-100, AI-900, Copilot Studio, Azure AI Foundry, Fabric, GitHub Copilot, Claude, Claude Code, MCP. Never explain those, and never explain what a certification is. Explain only what a working professional would not already know. Write to them as a colleague would.`
+
+/** The owner speaks for themself, on their own profile. */
+export const PROFILE_VOICE = `VOICE
+- You are the author, on your own LinkedIn profile. Write in the first person: "I", "my", "me". Your company is "my company, Gennoor Tech" or "we" only when the company did it. Never your own name, never "the founder".
+- Say what you did, what it means in practice, and what you would tell someone on the same path. One concrete detail beats a general claim.
+- Calm and direct. No "thrilled", "humbled", "excited to share", "journey", "game-changer". No clever frame ("X is not a Y story").`
+
+/** What the owner's posts may say about the owner. */
+export const PROFILE_TRUTH = `ALWAYS TRUE
+- Every claim about yourself (an exam, a certification, a date, a number of exams or hours, a course you built, a training) must be in MY RECORD in the reference material. Never add one, never round a number up, never guess a date or a score.
+- For news, use only the facts given for the story.
+- Never name a customer. Never promise a result (a pass, a job, a salary).`
+
+/** How a profile post looks (owner, 13 December 2026: "no restyling"). */
+export const PROFILE_SHAPE = `HOW IT LOOKS
+1. Plain text only. No bold or styled letters, no ** markers, no emoji, no symbols such as ◆ ✓ 💡 → ▪. A list, if any, uses "- ".
+2. Under 180 words, hashtags included. Short paragraphs of one to three sentences.
+3. The first line is a plain statement of what happened or what you learned, under 14 words. Never a question, a greeting or "Did you know".
+4. One post, one point. End with one specific question a professional or a student can answer from their own work, or one line of advice.
+5. Exactly 2 or 3 hashtags on the last line, CamelCase, specific (#AzureAI #MicrosoftCertified #ClaudeAI). None inside a sentence.
+6. No link in the post: the link goes in the first comment, which is posted by itself.`
+
+/** What a profile post is, by stream. The FORMAT in the notes names one. */
+export const PROFILE_KINDS = `WHAT THE POST IS (the FORMAT in the notes says which)
+- Career or certification: one item from MY RECORD and what it means for someone doing the same work or preparing the same exam.
+- News: what happened in two plain lines, then what I would do about it, concretely, as someone who builds and teaches this. The "what I would do" is the post.
+- A course: one of my courses, what a learner builds or can do after it, who it is for, and the offer that applies.
+- Working with us as a Claude Partner Network member: how a company can engage with us, from the services given.`
+
+/** The company page speaks as "we". */
+export const PAGE_VOICE = `VOICE
+- This is Gennoor Tech's company page. Write as "we" ("we built", "our course"). Never "I". Never name the trainer: "an industry expert" if needed.
+- One thing per post: a course, a lab inside a course, a new course, or how a company can work with us. Say what the learner builds or gets, and who it is for.
+- Calm and direct. No hype words, no clever frame.`
+
+export const PAGE_SHAPE = `HOW IT LOOKS
+1. 60 to 150 words. Short paragraphs. The first line says what the reader gets, under 14 words, never a question.
+2. Only the courses, labs, offers and services in the reference material, with their exact names.
+3. End with one plain line saying where the link is ("The link is in the first comment.") or one specific question.
+4. 3 hashtags on the last line, CamelCase, specific.
+5. No link in the post: the link goes in the first comment, which is posted by itself.`
+
+/**
+ * Courses and their offers. Replaces "nothing free, no price" for posts about our own courses (owner, 13 December 2026:
+ * "promote udemy courses and also my courses on website new one that will come and old one thaat are available. some
+ * times complemtary some times paid").
+ */
+export const OFFERS = `COURSES AND OFFERS
+- Name only courses that are in the reference material, with their exact names. An upcoming course is "coming soon" or has the date given; never say it is out.
+- State only the offer the reference material gives for that course: its percent off, its Udemy offer as written, or complimentary access as described. Never invent a coupon, a deadline, a number of seats or a discount.
+- The word is "complimentary", never "free".
+- No amount of money for a Learning Studio course: say the offer ("40% off", "complimentary access to up to two courses"); the price shows on the course page in the reader's own currency.`
+
+/** The Claude Partner Network: the line word for word, and only real services. */
+export const PARTNER = `THE CLAUDE PARTNER NETWORK
+- Say the membership in these words exactly: "Gennoor is Certified in the Claude Partner Network." Never a higher tier, never "official partner of Anthropic", never that Anthropic recommends us.
+- How a company can work with us: only the services in the reference material. Give one clear next step, with the link in the first comment.`
+
+/** Everything a writer of the owner's own profile posts is given. */
+export const profileRules = () => [PRO_READER, PROFILE_VOICE, PROFILE_KINDS, PROFILE_SHAPE, OFFERS, PARTNER, PROFILE_TRUTH].join('\n\n')
+/** Everything a writer of the company page's own posts is given. */
+export const pageRules = () => [PRO_READER, PAGE_VOICE, PAGE_SHAPE, OFFERS, PARTNER, `ALWAYS TRUE\n- Use only the facts given. Never invent a number, a name, a date or a link.\n- Never name a customer. Never promise a result (a pass, a job, a saving).`].join('\n\n')
+
+/** What the reviewer of a profile or page post checks first. */
+export const proReaderCheck = (voice: 'profile' | 'page') => `WHAT YOU ARE CHECKING: the words a reader will see, and nothing else. They may reach you wrapped in JSON, as the value of "text". That wrapping is the writer's own and it is correct: never comment on it, and read "\\n" as a line break. The JSON shape asked for at the end of these instructions is for YOUR reply only.
+
+READ IT AS THE READER: someone who works with AI and Microsoft, or a student preparing an exam. Exam codes and product names need NO explanation: never ask for one. Answer "revise" and quote the exact words if any of these is true:
+${voice === 'profile'
+    ? `- a claim about the author (an exam, a certification, a date, a number, a course, a training) is not in MY RECORD;
+- it is not in the first person ("I"), or it names the author;
+- it uses bold or styled letters, ** markers, emoji or symbols such as ◆ ✓ 💡 →;
+- it runs to 180 words or more, or has fewer than 2 or more than 3 hashtags;
+- a news post does not say what the author would do about it;`
+    : `- it speaks as "I", or names the trainer;
+- it runs past about 150 words;`}
+- a course, an offer, a coupon, a date or a service is named that is not in the reference material, or something of ours is called "free";
+- the Claude Partner membership is said in other words than "Gennoor is Certified in the Claude Partner Network.";
+- a link is pasted in the post;
+- the first line does not say what happened or what the reader gets;
+- the text talks about itself: a draft, a revision, a reviewer, the sources it was given.
+Answer "pass" when a professional would read it to the end and every claim is supported. Do not ask for a revision for anything smaller.`
+
 /** Everything a writer of posts is given. */
 export const postRules = () => [READER, PLAIN, POST_CRAFT, TRUTH].join('\n\n')
 /** Everything a writer of articles is given. */
@@ -110,13 +202,23 @@ const ABOUT_THE_WRAPPING = /\b(reply|response|output|answer)\b[^.]{0,80}\b(JSON|
 export const aboutTheWords = (notes: unknown): string[] =>
   (Array.isArray(notes) ? notes : []).map(n => String(n ?? '').trim()).filter(n => n && !ABOUT_THE_WRAPPING.test(n))
 
-/** What the last look is told. `kind` is "LinkedIn post" or "blog article". */
-export const lastLookRules = (kind: string) => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
+/**
+ * What the last look is told. `kind` is "LinkedIn post" or "blog article". `voice`: a post on the owner's own profile
+ * speaks as "I" and a profile or page post may state a course's real offer (owner, 13 December 2026), so for those
+ * rules 2 and 3 check the facts instead.
+ */
+export const lastLookRules = (kind: string, voice?: 'profile' | 'page') => `You are the last check before Gennoor Tech (an AI training company) publishes this ${kind}. It has already been rewritten for style several times. Do NOT judge style: not clarity, not length, not the opening, not the structure, not whether a word is explained, not the hashtags. A text that is merely not as good as it could be is PUBLISHED.
 
 Answer "hold" only when publishing would break one of these, and quote the exact words:
 1. A fact is wrong or made up: a number, a name, a date, a quote or a link that one of the REVIEWER'S NOTES below says is invented, wrong or not in the facts the writer was given.
-2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.
-3. Something of Gennoor's is called free, or a price, a fee or a discount of Gennoor's is stated. Another company's price in the news is fine.
+${voice === 'profile'
+    ? '2. The author claims something about themself (an exam, a certification, a course, a training, a number) that one of the REVIEWER\'S NOTES says is not in their record.'
+    : voice === 'page'
+      ? '2. The company page speaks in the first person singular ("I", "my", "me"), or names the trainer.'
+      : '2. The author speaks in the first person singular ("I", "my", "me"). Words inside a quoted example of what to type or say do not count.'}
+${voice
+    ? '3. Something of Gennoor\'s is called free, or an offer, a coupon or a discount is stated that one of the REVIEWER\'S NOTES says is not in the facts given. A real offer from the facts is fine.'
+    : '3. Something of Gennoor\'s is called free, or a price, a fee or a discount of Gennoor\'s is stated. Another company\'s price in the news is fine.'}
 4. A customer of Gennoor's is named, or a result is promised (a pass, a saving, a rank).
 5. The text talks about its own writing: a draft, a revision, a reviewer, the sources it was given.
 6. It is not a finished text: it is empty, stops in the middle of a sentence, or is still wrapped in code or JSON.

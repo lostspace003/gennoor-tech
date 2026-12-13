@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto'
 import { hhmmToMinutes, isWeekend, localParts, zonedToUtc } from './time'
-import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea } from './types'
-import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, vendorCounts, type Embed } from './variety'
+import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea, Who } from './types'
+import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, streamOf, vendorCounts, type Embed } from './variety'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
 // touching LinkedIn or a model. `tick` is called every ~15 minutes by a scheduled job and is safe to call twice.
@@ -30,7 +30,7 @@ export interface Deps {
    * good as it could be? `ok` means publish. See "A remark is not a reason to hold" in src/lib/writing-rules.ts.
    * Optional: without it such a post is held, as it always was.
    */
-  lastLook?(ctx: { text: string; notes: string[] }): Promise<{ ok: boolean; notes: string[] }>
+  lastLook?(ctx: { text: string; notes: string[]; voice?: Who }): Promise<{ ok: boolean; notes: string[] }>
 }
 
 export type EmailAction = 'approve' | 'release' | 'skip'
@@ -71,19 +71,35 @@ export function mentionsAvoided(text: string, keywords: string[]): string | null
   return keywords.map(k => k.trim().toLowerCase()).filter(Boolean).find(k => new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(t)) ?? null
 }
 
-/** The day's slot times from config: validated for spacing and the daily cap. */
-export function slotsFor(date: string, cfg: Config): { at: Date; kind: Slot['kind']; weekend: boolean }[] {
-  const weekend = isWeekend(new Date(`${date}T00:00:00Z`).getUTCDay())
-  const list = [...(weekend ? cfg.weekendSlots : cfg.weekdaySlots)].sort((a, b) => hhmmToMinutes(a.time) - hhmmToMinutes(b.time))
-  const out: { at: Date; kind: Slot['kind']; weekend: boolean }[] = []
-  for (const s of list) {
+/**
+ * The day's slot times from config: validated for spacing and the daily cap. With a weekly plan (`cfg.week`), the
+ * day's slots are that plan's for this day of the week, each with whose post it is and its stream for this week.
+ */
+export function slotsFor(date: string, cfg: Config): { at: Date; kind: Slot['kind']; weekend: boolean; who?: Who; stream?: string }[] {
+  const dow = new Date(`${date}T00:00:00Z`).getUTCDay()
+  const weekend = isWeekend(dow)
+  const list: { time: string; kind: Slot['kind']; who?: Who; stream?: string }[] = cfg.week?.length
+    ? cfg.week.filter(w => w.day === dow && w.streams.length).map(w => ({ time: w.time, kind: 'post' as const, who: w.who, stream: streamOf(w, date) }))
+    : (weekend ? cfg.weekendSlots : cfg.weekdaySlots)
+  const out: { at: Date; kind: Slot['kind']; weekend: boolean; who?: Who; stream?: string }[] = []
+  for (const s of [...list].sort((a, b) => hhmmToMinutes(a.time) - hhmmToMinutes(b.time))) {
     const at = zonedToUtc(date, s.time, cfg.tz)
     const prev = out[out.length - 1]
     if (prev && (at.getTime() - prev.at.getTime()) / 60000 < cfg.minGapMinutes) continue
-    out.push({ at, kind: s.kind, weekend })
+    out.push({ at, kind: s.kind, weekend, ...(s.who ? { who: s.who, stream: s.stream } : {}) })
     if (out.length >= cfg.dailyMax) break
   }
   return out
+}
+
+/**
+ * Who a slot posts to. A profile slot: the owner's profile, then (with `pageReposts`) the page reposts it. A page slot:
+ * the page only. An older daily slot: every target that is switched on.
+ */
+export function targetsOf(who: Who | undefined, cfg: Config): TargetKey[] {
+  if (who === 'page') return cfg.targets.organization ? ['organization'] : []
+  if (who === 'profile') return cfg.targets.member ? (cfg.pageReposts && cfg.targets.organization ? ['member', 'organization'] : ['member']) : []
+  return TARGETS.filter(t => cfg.targets[t])
 }
 
 function note(s: State, now: Date, msg: string) {
@@ -107,11 +123,16 @@ export async function planDay(d: Deps, s: State, today: string, weekend: boolean
   const vendorWeek = vendorCounts(s.history, now, 7)
   const cap = cfg.companyWeeklyMax ?? 1
   const core = cfg.coreVendors ?? []
-  // One stream for each slot, changing with the day of the week (the saved `slotPillars` is no longer read)
-  const pillars = pillarsFor(today, planned)
+  // A day of the weekly plan with nothing on it is simply a quiet day.
+  if (!planned.length) return []
+  // One stream for each slot: the weekly plan names it; otherwise it changes with the day of the week (the saved
+  // `slotPillars` is no longer read)
+  const pillars = planned.every(p => p.stream) ? planned.map(p => p.stream!) : pillarsFor(today, planned)
   const recentFormats = s.history.filter(h => h.format).slice(-8).map(h => h.format!)
-  let ideas = await d.research({ date: today, weekend, cfg, recent: past.map(h => h.title), avoidVendors: Object.keys(vendorWeek).filter(v => vendorWeek[v] >= cap && !core.includes(v)), recentFormats, pillars })
-  ideas = await freshIdeas(ideas, past, d.embed, now)
+  const found = await d.research({ date: today, weekend, cfg, recent: past.map(h => h.title), avoidVendors: Object.keys(vendorWeek).filter(v => vendorWeek[v] >= cap && !core.includes(v)), recentFormats, pillars })
+  // Our own course, record or partner ideas come back on purpose: the research rotates them by what was used least
+  // lately. Only news is checked for repeats.
+  let ideas = [...found.filter(i => i.own), ...(await freshIdeas(found.filter(i => !i.own), past, d.embed, now))]
   // The formats each pillar used on its last two days, so the pillar rotates formats.
   const pillarFormats: Record<string, string[]> = {}
   for (const h of s.history.filter(x => x.pillar && x.format && Date.parse(x.at) > now.getTime() - 2.5 * 86_400_000)) (pillarFormats[h.pillar!] ||= []).push(h.format!)
@@ -119,8 +140,11 @@ export async function planDay(d: Deps, s: State, today: string, weekend: boolean
   if (!chosen) throw new Error(`Only ${ideas.length} fresh topics found for ${planned.length} slots`)
   const slots = planned.map((p, k): Slot => ({
     id: `${today}-${k + 1}`, date: today, at: iso(p.at), kind: p.kind, weekend: p.weekend, topic: chosen[k],
+    ...(p.who ? { who: p.who, stream: p.stream, needsApproval: p.who === 'profile' && cfg.profileApproval !== false } : {}),
     status: 'planned', genAttempts: 0, regens: 0, updatedAt: iso(now),
-    targets: Object.fromEntries(TARGETS.filter(t => cfg.targets[t]).map(t => [t, { status: 'pending', at: iso(new Date(p.at.getTime() + (t === 'member' ? cfg.staggerMinutes * 60_000 : 0))), attempts: 0 } as TargetState])),
+    // The second target waits `staggerMinutes`: on the older daily slots the profile after the page; on a profile slot
+    // the page's repost after the profile post (counted from when the profile post really went out, see below).
+    targets: Object.fromEntries(targetsOf(p.who, cfg).map((t, n) => [t, { status: 'pending', at: iso(new Date(p.at.getTime() + (n > 0 ? cfg.staggerMinutes * 60_000 : 0))), attempts: 0 } as TargetState])),
   }))
   s.history.push(...slots.map(sl => ({ at: iso(now), title: sl.topic!.title, angle: sl.topic!.angle, vendor: ideaVendor(sl.topic!) || sl.topic!.vendor, format: sl.kind === 'poll' ? 'poll' : sl.topic!.format, pillar: pillars[slots.indexOf(sl)], slotId: sl.id })))
   s.history = s.history.slice(-200)
@@ -165,6 +189,9 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
       const weekend = isWeekend(dow)
       try {
         day.slots = await planDay(d, s, today, weekend, now)
+        // Planned once: without this mark the next ticks planned the day again (up to four times), replacing slots
+        // that were already written, emailed for approval or posted, and adding them to the history again.
+        day.researchedAt = iso(now); day.researchError = undefined
         note(s, now, `Planned ${day.slots.length} slots for ${today}`)
         out.push(`planned ${day.slots.length} slots`)
       } catch (e: any) {
@@ -196,7 +223,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
       }
 
       // 2b. Draft ahead of time, with the quality gate.
-      if (slot.status === 'planned' && !slot.manual && now.getTime() >= slotAt - cfg.draftLeadMinutes * 60_000) {
+      // A post that waits for your approval is written as soon as the day is planned, so there is time to read it.
+      if (slot.status === 'planned' && !slot.manual && (slot.needsApproval || now.getTime() >= slotAt - cfg.draftLeadMinutes * 60_000)) {
         if (now.getTime() > slotAt + cfg.missedGraceMinutes * 60_000) { slot.status = 'skipped'; slot.reason = 'missed its window before it was ready'; continue }
         slot.status = 'drafting'
         const notes: string[] = []
@@ -240,7 +268,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         let remarks: string[] = []
         if (result.verdict !== 'pass' && !banned && !repeats && slot.kind !== 'poll' && d.lastLook) {
           const asked = result.notes
-          const look = await withRetry(() => d.lastLook!({ text: result!.text, notes: asked }), { tries: 2, baseMs: 3000, sleep: d.sleep, retryable: isTransient }).catch(() => null)
+          const look = await withRetry(() => d.lastLook!({ text: result!.text, notes: asked, voice: slot.who }), { tries: 2, baseMs: 3000, sleep: d.sleep, retryable: isTransient }).catch(() => null)
           if (look?.ok) { remarks = asked.slice(0, 2); result = { ...result, verdict: 'pass' } }
           else if (look?.notes.length) result = { ...result, notes: look.notes }
         }
@@ -250,8 +278,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           slot.reason = remarks.length ? `goes out as written: after ${slot.regens} rewrites the reviewer still asked for "${remarks.join(' | ').slice(0, 240)}", and no rule is broken` : undefined
           const h = s.history.find(x => x.slotId === slot.id); if (h) h.hook = firstLine(result.text)
           out.push(`${slot.id}: draft ready`)
-          // In review mode nothing posts until you say so: email the draft with one-click buttons.
-          if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
+          // In review mode, and for every profile post, nothing posts until you say so: email the draft with one-click buttons.
+          if ((cfg.mode === 'review' || slot.needsApproval) && d.links) await alertOnce(`Approve ${slot.who === 'profile' ? 'your profile' : 'today\'s'} ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
         } else {
           slot.status = 'held'; slot.reason = `did not pass the quality check after ${slot.regens} rewrites: ${result.notes.slice(0, 2).join(' | ').slice(0, 300)}`
           for (const t of TARGETS) { const ts = slot.targets[t]; if (ts && ts.status === 'pending') ts.status = 'held' }
@@ -261,11 +289,22 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
       }
 
       // 2c. Publish each target when its time comes.
-      if (slot.status === 'ready' && !slot.manual && (cfg.mode === 'auto' || slot.approved) && slot.draftId) {
+      if (slot.status === 'ready' && !slot.manual && ((cfg.mode === 'auto' && !slot.needsApproval) || slot.approved) && slot.draftId) {
         for (const t of TARGETS) {
           const ts = slot.targets[t]
           if (!ts || ts.status !== 'pending' && ts.status !== 'publishing') continue
-          const due = Date.parse(ts.at)
+          // The page's repost of a profile post: due `staggerMinutes` after the profile post really went out. If the
+          // profile post did not go out (skipped, held, or you posted it by hand), there is nothing to repost.
+          const pageRepost = slot.who === 'profile' && t === 'organization'
+          const mine = slot.targets.member
+          if (pageRepost && ts.status === 'pending') {
+            if (!mine || ['skipped', 'held', 'failed', 'manual'].includes(mine.status)) {
+              ts.status = 'skipped'; ts.reason = mine?.status === 'manual' ? 'you posted the profile post by hand: repost it from the page yourself' : 'the profile post did not go out'
+              continue
+            }
+            if (mine.status !== 'done' || !mine.urn) continue
+          }
+          const due = pageRepost && mine?.doneAt && ts.status === 'pending' ? Math.max(Date.parse(ts.at), Date.parse(mine.doneAt) + cfg.staggerMinutes * 60_000) : Date.parse(ts.at)
           if (now.getTime() < due) continue
           if (ts.status === 'publishing') {
             // A previous tick died mid-publish. We cannot know whether LinkedIn accepted it, so never retry blindly.
@@ -277,8 +316,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           }
           // The profile reposts the company page post, so it waits for that post to exist (or fails over to its own post).
           const orgTs = slot.targets.organization
-          const reshare = (cfg.profileMode ?? 'reshare') === 'reshare'
-          const reshareOf = t === 'member' && reshare && orgTs?.status === 'done' ? orgTs.urn : undefined
+          const reshare = !slot.who && (cfg.profileMode ?? 'reshare') === 'reshare'
+          const reshareOf = pageRepost ? mine!.urn : t === 'member' && reshare && orgTs?.status === 'done' ? orgTs.urn : undefined
           if (t === 'member' && reshare && orgTs && ['pending', 'publishing'].includes(orgTs.status) && now.getTime() - due < cfg.missedGraceMinutes * 60_000 / 2) continue
           if (now.getTime() - due > cfg.missedGraceMinutes * 60_000) { ts.status = 'skipped'; ts.reason = 'missed its window, so it was not posted late'; out.push(`${slot.id}: ${t} missed window`); continue }
           if (!tok || !tok[t].ok) {
@@ -292,7 +331,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           ts.status = 'publishing'; slot.updatedAt = iso(now)
           await d.save(s) // record intent first, so an interruption is detectable and never double-posts
           try {
-            const commentary = t === 'member' && slot.variant ? slot.variant : undefined
+            const commentary = t === 'member' && !slot.who && slot.variant ? slot.variant : undefined
             const res = await withRetry(() => d.publish(slot.draftId!, t, { commentary, reshareOf }), { tries: 3, baseMs: 5000, sleep: d.sleep, retryable: isTransient })
             ts.status = 'done'; ts.urn = res.urn; ts.doneAt = iso(d.now()); ts.reason = undefined
             note(s, now, `Published ${slot.id} to ${t}`)
@@ -341,7 +380,10 @@ function catchUp(slot: Slot, s: State, now: Date) {
     if (t.status === 'skipped' && !/missed its window/.test(t.reason || '')) continue
     if (!late && t.status === 'pending') continue
     t.status = 'pending'; t.attempts = 0; t.reason = undefined
-    t.at = iso(new Date(now.getTime() + (key === 'member' ? (s.config.staggerMinutes ?? 0) * 60_000 : 0)))
+    // The second post waits the usual stagger: the profile after the page on an older daily slot, the page's repost
+    // after the profile post on a profile slot.
+    const second = slot.who === 'profile' ? key === 'organization' : key === 'member'
+    t.at = iso(new Date(now.getTime() + (second ? (s.config.staggerMinutes ?? 0) * 60_000 : 0)))
   }
   if (slot.status === 'skipped' && slot.draftId) slot.status = 'ready'
 }

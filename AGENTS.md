@@ -48,6 +48,11 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    about AI and is not a specialist: the point first, every technical word explained, short sentences, no
    clever framing. The rules are in one file, `src/lib/writing-rules.ts`, and every writer and reviewer is
    given them. A text never talks about its own drafting.
+   **Except the owner's own LinkedIn profile and the company page's own posts** (owner, 13 December 2026): they
+   are written for people who work with AI and Microsoft and for students, so exam and product names are not
+   explained; the profile speaks as "I" and may say only what is in the owner's record
+   (`src/data/linkedin-profile.ts`); a course post may state the course's real offer, the word being
+   "complimentary", never "free". Their rules are `profileRules()` and `pageRules()`; see `docs/LINKEDIN.md`, section 7.
 6. **Only the look changes when the look changes.** Page addresses, form field names and API paths stay.
 7. **Not without being asked:** sending a real email, typing a password or a secret, closing the owner's
    PowerPoint or Excel, deleting data.
@@ -63,7 +68,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
    The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
-   **The autopilot is back** (owner, 12 December 2026: daily posts on the AI news, see `docs/LINKEDIN.md`, section 6).
+   **The autopilot follows a weekly plan** (owner, 13 December 2026, `docs/LINKEDIN.md`, section 7): the owner's
+   profile posts 4 times a week, each one only once the owner approves it, and the page reposts it with one line;
+   the page posts 3 times a week of its own (a course, a lab, how to work with us). No daily news on the page.
    The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
    website only: it publishes what it writes and never shares it to LinkedIn. A post the owner schedules by hand still
    goes out. Replies to comments are drafted, and posted only when a person presses Approve.
