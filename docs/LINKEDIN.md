@@ -262,10 +262,29 @@ who already work with AI, in plain text, and short.
   dashbaord view for analysis with simple charts in admin panel? with filters"). Posts per week (posted, planned,
   not posted), by kind of post, by account, the posts with most comments, how each ended, and the list of posts,
   with filters for the period, the account, the kind and the status, and an Excel download. It is counted from the
-  autopilot's own plan and the comments the site reads (`src/lib/autopilot/analysis.ts`). **It cannot show**
-  impressions, likes, reposts or clicks: LinkedIn gives those only to apps approved for its analytics permissions,
-  and the site has not been granted them. Profile comments are those LinkedIn emailed about; page comments are
-  counted while the page's comment permission works.
+  autopilot's own plan and the comments the site reads (`src/lib/autopilot/analysis.ts`).
+  **The results beside the plan** (owner, 13 December 2026: "In dashboard, I want everything: impression, how many
+  sales, whatever is possible"): an "At a glance" row (LinkedIn impressions; reactions, comments and reposts; page
+  followers; website sales with rupees and dollars kept apart; website enrolments; Udemy students), the most seen posts,
+  page followers day by day, website enrolments per week, website sales by course, the Udemy courses, and the
+  impressions, reactions and reposts of each post in the list. Filters add the source (LinkedIn, website, Udemy) and the
+  course. LinkedIn and Udemy are only read (`src/lib/autopilot/reach.ts`), at most once an hour unless Refresh is
+  pressed; the page's followers and the Udemy students are also kept once a day from the heartbeat
+  (`autopilot/reach-history.json`). Website sales come from the learner analytics (`src/lib/learner-analytics.ts`).
+  **A figure that cannot be read says "unavailable"**, never 0, and the end of the page lists each with why and what
+  would unlock it: saves (LinkedIn gives them to no app), profile post figures (need LinkedIn's member analytics
+  permission, `r_member_postAnalytics`, on the profile app), profile followers (member profile analytics), and Udemy
+  revenue (the Instructor API has no money). Page figures need the page connected with its admin permission.
+  Profile comments are those LinkedIn emailed about; page comments are counted while the page's comment permission works.
+- **The first comment is tried again** (13 December 2026: a page post said "Link in the first comment" and had none).
+  LinkedIn sometimes refuses a comment on a post made a moment earlier, so the comment is tried three times in the
+  first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all
+  (`commentAgain`). The Autopilot page shows an amber line on a post whose comment is missing, and after the fourth
+  refusal the owner is emailed once.
+- **The page speaks as "we", and the founder's record stays the founder's.** The page's writer gets the owner's
+  facts as "Our founder passed …" (`forPage` in `src/lib/autopilot/live.ts`), is told that exams, certifications,
+  trainings and talks belong to the founder, and code refuses "we passed", "we earned", "we are certified" and the
+  like on the page. The page's first line must be concrete, since it is the only line shown before "…more".
 - **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
   - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
   - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website

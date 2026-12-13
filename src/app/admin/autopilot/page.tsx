@@ -15,7 +15,7 @@ interface Config {
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
 }
-interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string }
+interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string; commentError?: string; commentTries?: number }
 interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string } }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
@@ -104,6 +104,7 @@ export default function AutopilotPage() {
         {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? 'Your profile, then the page reposts it' : 'Company page'} · {s.postType}</div>}
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
+        {(['member', 'organization'] as const).map(t => s.targets[t]?.commentError && <div key={t} className="mt-1 text-xs text-amber-800 break-words">{t === 'organization' ? 'Page' : 'Profile'}: the first comment (with the link) did not go out{(s.targets[t]!.commentTries || 0) >= 4 ? '. Its words were emailed to you to add by hand.' : ', it is tried again on the next checks.'}</div>)}
         <div className="mt-2 flex flex-wrap gap-1.5">
           {(['organization', 'member'] as const).map(t => s.targets[t] && (
             <span key={t} title={s.targets[t]!.reason} className={`text-xs px-1.5 py-0.5 rounded border ${s.targets[t]!.status === 'done' || s.targets[t]!.status === 'manual' ? 'border-emerald-200 text-emerald-700 bg-emerald-50' : s.targets[t]!.status === 'held' || s.targets[t]!.status === 'failed' ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-gray-200 text-gray-600'}`}>

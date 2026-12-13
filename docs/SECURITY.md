@@ -134,6 +134,10 @@ stored file is cleaned again when read. **What this does not do:** it cannot tel
 name, and a line is still given to the writer as a fact; only the admin who types it decides what is true.
 The Autopilot analysis address (`/api/admin/autopilot/analysis`) only reads, for ADMIN_USERS, and takes a period
 checked as dates (at most 400 days). Its Excel download puts a quote before any cell that starts like a formula.
+What it reads from LinkedIn and Udemy for that page (`src/lib/autopilot/reach.ts`) is only ever a GET. A post address
+goes into a request only when it matches `urn:li:share:<digits>` or `urn:li:ugcPost:<digits>`, only whole numbers are
+kept from the answers, a Udemy link is kept only for a udemy.com course page, and a Udemy title loses markup and
+control characters. `npx tsx scripts/attack-check.ts`, part 9.
 
 ### Email
 

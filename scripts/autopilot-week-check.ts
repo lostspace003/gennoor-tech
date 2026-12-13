@@ -7,15 +7,17 @@
  * No secret, no network, nothing is posted.
  */
 import { tick, planWeek, type Deps } from '@/lib/autopilot/engine'
+import { forPage } from '@/lib/autopilot/live'
 import { zonedToUtc } from '@/lib/autopilot/time'
 import { DEFAULT_CONFIG, emptyState, type State, type TargetKey } from '@/lib/autopilot/types'
 import { ENDINGS, SHAPES, nextEnding, nextPageType, nextProfileType, nextShape, repeatsPost, textSimilarity, type Catalogue } from '@/lib/autopilot/weekly'
-import { PARTNER_LINE, lastLookRules, postProblems, repostLineProblems } from '@/lib/writing-rules'
+import { PARTNER_LINE, lastLookRules, postProblems, proPostRules, proReviewRules, repostLineProblems } from '@/lib/writing-rules'
 import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
 import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
 import { cleanRecord, recordSubjects } from '@/lib/autopilot/record'
 import { applyFilters, postRows, summarise } from '@/lib/autopilot/analysis'
+import { addToHistory, readReach } from '@/lib/autopilot/reach'
 import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
@@ -61,6 +63,10 @@ ok('"free" is caught', has(GOOD.replace('Right now it is 40% off.', 'Grab it fre
 ok('a paraphrased partner line is caught, the exact one passes', has(`${GOOD}\nWe are an official Claude Partner Network member.`, /word for word/) && !has(GOOD.replace('Link in', `${PARTNER_LINE}\n\nLink in`), /word for word/))
 ok('the profile must speak as "I"', has(GOOD.replace(/\b(I|my|me)\b/g, 'we'), /speak as "I"/))
 ok('the page must speak as "we"', has(GOOD, /The page speaks as "we"/, { voice: 'we' }))
+const PG = 'One lab, one working agent, one afternoon.\n\nWe built "Build an agent" into our AI-103 course.\n\n#AI103 #AzureAI'
+ok('the page never says the company passed an exam; the founder did', has(PG.replace('We built', 'We also recently passed AI-500. We built'), /founder/, { voice: 'we' }) && has(PG.replace('We built', 'We are certified in AI-103. We built'), /founder/, { voice: 'we' }) && !has(PG.replace('We built', 'Our founder passed AI-500. We built'), /founder/, { voice: 'we' }))
+ok('the page writer and reviewer are told the first line is the only one shown, and must be concrete', /only line most people see/.test(proPostRules('we')) && /abstract/.test(proReviewRules('we')) && !/abstract/.test(proReviewRules('I')))
+ok('the page is given the owner\'s lines as the founder\'s', forPage('Recent: I passed AI-500 (Agentic AI) on 2026-11-28.') === 'Recent: Our founder passed AI-500 (Agentic AI) on 2026-11-28.' && forPage('I am a Microsoft Certified Trainer (MCT) since 2022.') === 'Our founder is a Microsoft Certified Trainer (MCT) since 2022.' && forPage('New: my course "X" is now out.') === 'New: our course "X" is now out.' && forPage('A training I delivered in November 2026: x.') === 'A training our founder delivered in November 2026: x.')
 ok('a news post must say what I would do', has(GOOD, /what I would do/, { news: true }) && !has(`${GOOD.replace('Which lab', 'Here is what I would do: start with one lab. Which lab')}`, /what I would do/, { news: true }))
 ok('a weak first line is caught', has(`Excited to share my AI-103 course!\n\nI built it.\n\n#AI103 #AzureAI`, /first line is weak/))
 ok('a question opens a post only when the shape asks for one', has(`Why do agents fail AI-500 labs?\n\nI built it.\n\n#AI500 #AzureAI`, /first line is weak/) && !has(`Why do agents fail AI-500 labs?\n\nI built it.\n\n#AI500 #AzureAI`, /first line is weak/, { questionOpening: true }))
@@ -135,6 +141,31 @@ ok('once a training is in use, the email stops asking for trainings, and points 
   const sm = summarise(rows, '2026-12-01', '2026-12-14')
   ok('the tiles and the weekly chart add up to the same total', sm.posted + sm.planned + sm.held + sm.skipped === sm.total && sm.perWeek.reduce((n, w) => n + w.posted + w.planned + w.notPosted, 0) === sm.total && sm.perWeek.length === 3 && sm.perWeek[0].week === "2026-11-30", JSON.stringify(sm.perWeek))
   ok('posted, held and skipped are told apart', sm.posted === 4 && sm.held === 1 && sm.skipped === 2 && sm.comments === 5)
+}
+
+// ---- 2e. The results beside the plan: LinkedIn and Udemy read with a pretend network, nothing guessed
+async function reachCheck() {
+  const asked: string[] = []
+  const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+  const fake = (async (url: string, init?: RequestInit) => {
+    asked.push(`${init?.method || 'GET'} ${url}`)
+    if (url.includes('organizationalEntityShareStatistics')) return reply(200, { elements: [{ share: 'urn:li:share:7400000000000000002', totalShareStatistics: { impressionCount: 420, likeCount: 12, commentCount: 3, shareCount: 2, clickCount: 9 } }, { share: 'urn:li:share:7400000000000000099', totalShareStatistics: { impressionCount: 5 } }] })
+    if (url.includes('networkSizes')) return reply(200, { firstDegreeSize: 1234 })
+    if (url.includes('udemy.com')) return reply(200, { results: [{ id: 1, title: 'AI-900 in a weekend', url: '/course/ai-900-weekend/', is_published: true, num_subscribers: 5100, num_reviews: 300, rating: 4.62 }, { id: 2, title: 'Agents', is_published: false }], next: null })
+    return reply(403, {})
+  }) as unknown as typeof fetch
+  const r = await readReach({ orgToken: 't', orgUrn: 'urn:li:organization:123', memberToken: 'm', memberScope: 'openid profile w_member_social', udemyToken: 'u', pageUrns: ['urn:li:share:7400000000000000002', 'bad'], profileUrns: ['urn:li:share:7400000000000000001'], udemyUrl }, fake)
+  ok('the page\'s post figures and followers are read, and only for the posts asked', r.posts['urn:li:share:7400000000000000002']?.impressions === 420 && r.posts['urn:li:share:7400000000000000002']?.reposts === 2 && !r.posts['urn:li:share:7400000000000000099'] && r.pageFollowers === 1234)
+  ok('the profile is not asked without the member analytics permission, and says so', !asked.some(a => a.includes('memberCreatorPostAnalytics')) && r.unavailable.some(u => u.what.startsWith('Profile post')))
+  ok('Udemy students are read; a course without a count is unavailable, not 0', r.udemy?.[0].students === 5100 && r.udemy?.[0].rating === 4.6 && r.udemy?.[0].url === 'https://www.udemy.com/course/ai-900-weekend/' && r.udemy?.[1].students === null)
+  ok('saves, profile followers and Udemy revenue are listed as unavailable with what would unlock them', ['Saves', 'Profile followers', 'Udemy revenue'].every(w => r.unavailable.some(u => u.what === w && u.why && u.unlock)))
+  ok('only reads: every request is a GET', asked.length > 0 && asked.every(a => a.startsWith('GET ')))
+  const none = await readReach({ pageUrns: [], profileUrns: [], udemyUrl }, fake)
+  ok('nothing connected: every figure is unavailable, none is 0', none.pageFollowers === null && none.udemy === null && Object.keys(none.posts).length === 0 && none.unavailable.length >= 5)
+  const refused = await readReach({ orgToken: 't', orgUrn: 'urn:li:organization:123', memberToken: 'm', memberScope: 'r_member_postAnalytics', pageUrns: [], profileUrns: ['urn:li:share:7400000000000000001'], udemyUrl }, fake)
+  ok('a refusal from LinkedIn is said with its number, not hidden', refused.unavailable.some(u => u.why.includes('403')))
+  const h = addToHistory(addToHistory({ days: {} }, '2026-12-12', r), '2026-12-13', none)
+  ok('followers and students are kept by day; a day with nothing read adds nothing', h.days['2026-12-12']?.pageFollowers === 1234 && h.days['2026-12-12']?.udemyStudents === 5100 && !h.days['2026-12-13'])
 }
 
 // ---- 3. The week, planned and published, with a pretend LinkedIn
@@ -257,6 +288,20 @@ async function week() {
   h.w.now = at('2026-12-14', '08:31'); await tick(h.d)
   ok('a post edited to break a rule is held as it goes out', h.w.published.length === 0 && h.store.s.days['2026-12-14'].slots.find(x => x.id === m4.id)!.targets.member?.status === 'held')
 
+  // The first comment (with the link) failed as the post went out: tried again on the next checks, then emailed.
+  for (const fixLater of [true, false]) {
+    h = harness()
+    const tries: string[] = []
+    h.d.publish = async (id, t, o) => { h.w.published.push({ id, t, reshareOf: o.reshareOf }); return { urn: `urn:${id}:${t}`, ...(t === 'member' ? { commentError: 'LinkedIn rejected the comment (404)' } : {}) } }
+    h.d.commentAgain = async (_id, t) => { tries.push(t); return fixLater && tries.length >= 2 ? { text: 'c' } : { text: 'The words of the comment', error: 'LinkedIn rejected the comment (404)' } }
+    await tick(h.d)
+    h.w.now = at('2026-12-14', '05:00'); await tick(h.d)
+    for (const hm of ['08:31', '08:46', '09:01', '09:16', '09:31']) { h.w.now = at('2026-12-14', hm); await tick(h.d) }
+    const m5 = h.store.s.days['2026-12-14'].slots.find(x => x.stream === 'profile')!
+    if (fixLater) ok('a first comment that failed is tried again and, once it goes, is no longer flagged', tries.length === 2 && !m5.targets.member!.commentError && m5.targets.member!.status === 'done', `${tries.length} ${m5.targets.member!.commentError}`)
+    else ok('after four refusals, it stops trying and emails the words to add by hand', tries.length === 3 && m5.targets.member!.commentTries === 4 && h.w.alerts.some(a => /without its first comment/.test(a)), `${tries.length} ${h.w.alerts.join('|')}`)
+  }
+
   // A news post finds its story on the day.
   h = harness()
   await tick(h.d)
@@ -272,7 +317,7 @@ async function week() {
   ok('switching the plan back to daily plans no weekly posts', (await planWeek(h.d, h.store.s, h.w.now)) === 0)
 }
 
-week().then(() => {
+week().then(reachCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })

@@ -18,6 +18,8 @@ import { botLink, isPlainQuestion, botFirstName } from '../src/lib/bot/links'
 import { questionKey } from '../src/lib/bot/store'
 import { cleanArticleHtml, articleHref, oneLine, referenceUrl } from '../src/lib/article-html'
 import { cleanRecord, recordProblems, RECORD_LIMITS } from '../src/lib/autopilot/record'
+import { count, isPostUrn, pageStats, parseUdemyStats } from '../src/lib/autopilot/reach'
+import { udemyUrl } from '../src/lib/autopilot/discover'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -281,6 +283,16 @@ async function main() {
   is('a plain line in any language passes', recordProblems(cleanRecord({ entries: [{ title: 'A two-day Copilot Studio training for a team of 40 (Mumbai)', topic: 'Copilot Studio', exam: 'AB-731' }, { title: 'Formation Azure AI, 3 jours, équipe data' }] })), [])
   const routeSrc = readFileSync(join(process.cwd(), 'src/app/api/admin/autopilot/record/route.ts'), 'utf8')
   is('both doors of the address start with verifyAdmin, and what is saved is cleaned and checked first', [(routeSrc.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /cleanRecord\(body\)[\s\S]*recordProblems\(record\)[\s\S]*saveRecord\(/.test(routeSrc)], [2, true])
+
+  // ───────────────────────────────────────── The analysis page's results (LinkedIn, Udemy) ─────────────────────────────────────────
+  part('9. Autopilot analysis: what LinkedIn and Udemy send back (lib/autopilot/reach.ts)')
+  is('only a post address of our shape goes into a request', ['urn:li:share:7400000000000000001', 'urn:li:ugcPost:7400000000000000001', 'urn:li:share:7400000000000000001)&x=1', 'urn:li:share:../x', 'urn:li:person:7400000000000000001', 7400000000000000001].map(isPostUrn), [true, true, false, false, false, false])
+  is('a figure is a whole number or nothing', [count(12.4), count(-1), count('5'), count(NaN), count(1e12), count(null)], [12, null, null, null, null, null])
+  is('a page figure for a post we did not ask about is not kept, and words in it are not kept', pageStats({ share: 'urn:li:share:../x', totalShareStatistics: { impressionCount: 5 } }), null)
+  const ud = parseUdemyStats({ results: [{ id: '12<script>', title: '<b>AI</b>\u0000 course', url: 'https://evil.example/course/x/', num_subscribers: 'many', rating: 9 }, { id: 'x' }], next: 'https://evil.example/instructor-api/v1/taught-courses/courses/?page=2' }, udemyUrl)
+  is('Udemy: digits for an id, no markup, a link only to udemy.com, odd counts are nothing, the next page only on Udemy', [ud.courses.length, ud.courses[0].id, ud.courses[0].title, ud.courses[0].url, ud.courses[0].students, ud.courses[0].rating, ud.next], [1, '12', 'b AI /b course', null, null, null, null])
+  const anaSrc = readFileSync(join(process.cwd(), 'src/app/api/admin/autopilot/analysis/route.ts'), 'utf8')
+  is('the analysis address starts with verifyAdmin', /const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/.test(anaSrc), true)
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

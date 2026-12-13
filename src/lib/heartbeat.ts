@@ -11,6 +11,7 @@ import { weeklyEmailTick } from '@/lib/newsletter-live'
 import { tick } from '@/lib/autopilot/engine'
 import { liveDeps } from '@/lib/autopilot/live'
 import { commentsTick } from '@/lib/linkedin-comments'
+import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
 
 let running = false
 
@@ -34,6 +35,8 @@ export async function runHeartbeat(): Promise<void> {
     // The Claude video series and the film campaign stay off (owner, 4 December 2026); to bring one back, put its line
     // here again: videoSeriesTick(), campaignTick().
     await run('autopilot', () => tick(liveDeps()))
+    // Once a day, only reading: the page's followers and the Udemy students, for the line over time on Autopilot analysis.
+    await run('reach', () => snapshotReachDaily())
     // Comments on our LinkedIn posts: read new ones and draft replies. Nothing is posted until someone presses Approve.
     await run('linkedin-comments', () => commentsTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))

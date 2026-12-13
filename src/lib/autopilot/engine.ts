@@ -16,7 +16,9 @@ export interface Deps {
   /** null when the draft was deleted. publishedAs lists targets it was already posted to (by hand or by us). */
   draft(id: string): Promise<{ text: string; publishedAs: TargetKey[] } | null>
   approve(id: string): Promise<void>
-  publish(id: string, target: TargetKey, opts: { commentary?: string; reshareOf?: string; weekly?: boolean }): Promise<{ urn: string }>
+  publish(id: string, target: TargetKey, opts: { commentary?: string; reshareOf?: string; weekly?: boolean }): Promise<{ urn: string; commentError?: string }>
+  /** Tries a post's first comment again, with the words already written. */
+  commentAgain?(id: string, target: TargetKey, urn: string): Promise<{ text?: string; error?: string }>
   tokens(): Promise<Record<TargetKey, { ok: boolean; days: number }>>
   alert(subject: string, html: string, dedupeKey: string): Promise<void>
   sleep(ms: number): Promise<void>
@@ -456,7 +458,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
             const commentary = !slot.stream && t === 'member' && slot.variant ? slot.variant : undefined
             const res = await withRetry(() => d.publish(slot.draftId!, t, { commentary, reshareOf, weekly: !!slot.stream }), { tries: 3, baseMs: 5000, sleep: d.sleep, retryable: isTransient })
             ts.status = 'done'; ts.urn = res.urn; ts.doneAt = iso(d.now()); ts.reason = undefined
-            note(s, now, `Published ${slot.id} to ${t}`)
+            if (res.commentError) { ts.commentError = res.commentError; ts.commentTries = 1 }
+            note(s, now, `Published ${slot.id} to ${t}${res.commentError ? ` (the first comment failed: ${res.commentError}; it is tried again on the next checks)` : ''}`)
             out.push(`${slot.id}: published to ${t}`)
           } catch (e: any) {
             ts.attempts++
@@ -467,6 +470,23 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           }
           await d.save(s)
         }
+      }
+
+      // 2e. A first comment that failed as the post went out is tried again on the next checks, for a day, three
+      // times at most; then the owner gets its words by email to add by hand (owner's page, 13 December 2026: "Link
+      // in the first comment" and no comment).
+      if (d.commentAgain && slot.draftId) for (const t of TARGETS) {
+        const ts = slot.targets[t]
+        if (!ts || ts.status !== 'done' || !ts.commentError || !ts.urn || (ts.commentTries || 0) >= 4) continue
+        if (now.getTime() - Date.parse(ts.doneAt || ts.at) > 86_400_000) continue
+        const r = await d.commentAgain(slot.draftId, t, ts.urn).catch((e: any) => ({ text: undefined as string | undefined, error: String(e?.message || e).slice(0, 200) }))
+        ts.commentTries = (ts.commentTries || 1) + 1
+        if (!r.error) { ts.commentError = undefined; note(s, now, `${slot.id}: the first comment on ${t} is posted now`); out.push(`${slot.id}: first comment on ${t} added`) }
+        else {
+          ts.commentError = r.error
+          if (ts.commentTries >= 4) await alertOnce('Autopilot: a post went out without its first comment', `<p>"${html(slot.subject?.title || slot.topic?.title || '')}" is on the ${t === 'organization' ? 'company page' : 'profile'}, but LinkedIn refused its first comment four times (${html(r.error)}). The post says the link is in the first comment, so please add it by hand:</p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(r.text || '')}</pre>`, `comment-${slot.id}-${t}`)
+        }
+        await d.save(s)
       }
 
       // 2d. Close the slot once every target is settled.

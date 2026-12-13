@@ -3,8 +3,9 @@
  * "can we have a dashbaord view for analysis with simple charts in admin panel? with filters".
  *
  * Everything here is counted from what the site itself keeps: the autopilot's plan (every post it planned, where
- * it went and how it ended) and the LinkedIn comments the site reads (lib/linkedin-comments.ts). Likes, reposts and
- * impressions are NOT read from LinkedIn by this site, so they are not shown: see `NOT_MEASURED`.
+ * it went and how it ended) and the LinkedIn comments the site reads (lib/linkedin-comments.ts). LinkedIn's own figures
+ * (impressions, reactions, reposts), followers and sales come beside these from lib/autopilot/reach.ts and the
+ * learner analytics; what cannot be read is listed there.
  * Pure: no storage, no network, so the checks can run it.
  */
 import type { DayPlan, Slot, TargetKey } from './types'
@@ -27,6 +28,8 @@ export interface PostRow {
   status: RowStatus
   /** Comments the site has read on this post; null when the post is not out, or its comments cannot be read. */
   comments: number | null
+  /** The post's address on LinkedIn, when it is out (for its figures; lib/autopilot/reach.ts). */
+  urn?: string
   reason?: string
 }
 /** The part of a comment the counting needs (lib/linkedin-comments.ts, LiComment). */
@@ -40,9 +43,9 @@ export const STATUS_LABEL: Record<RowStatus, string> = { posted: 'Posted', plann
 
 /** What this page cannot show, said plainly on it. */
 export const NOT_MEASURED = [
-  'Impressions, likes, reposts and clicks: LinkedIn gives these only to apps it has approved for its analytics permissions. The site has not been granted them, so it does not read them. They are on LinkedIn, under each post and in the page\'s analytics.',
   'Comments on your profile posts come from LinkedIn\'s emails to you, so a comment LinkedIn did not email about is not counted. Comments on page posts are counted only while the page\'s comment permission works (LinkedIn comments page).',
   'Posts you published yourself outside the autopilot are not in these figures.',
+  'LinkedIn\'s figures and the Udemy students are read at most once an hour (Refresh reads them again); followers and students over time are kept once a day.',
 ]
 
 const digits = (urn?: string) => (urn?.match(/(\d{6,})\)?$/) || [])[1] || ''
@@ -69,6 +72,7 @@ export function postRows(days: DayPlan[], comments: CommentLike[], profileReshar
         title: slot.subject?.title || slot.topic?.title || (slot.postType === 'news' ? 'News, with what I would do' : 'Post'),
         status,
         comments: status === 'posted' && id ? count.get(id) || 0 : null,
+        ...(status === 'posted' && /^urn:li:(share|ugcPost):\d+$/.test(target.urn || '') ? { urn: target.urn } : {}),
         ...(target.reason || slot.reason ? { reason: String(target.reason || slot.reason).slice(0, 200) } : {}),
       })
     }

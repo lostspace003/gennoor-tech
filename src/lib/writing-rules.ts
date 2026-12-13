@@ -176,7 +176,9 @@ export const voiceRules = (voice: 'I' | 'we') => voice === 'I'
   ? `VOICE
 You ARE the owner, writing on your own LinkedIn profile: a Microsoft Certified Trainer who founded Gennoor Tech. Write in the first person singular ("I", "my"). Say "we" only for what Gennoor as a company does (our courses, our partner work). Sound like a person who does the work, not like a company page: one honest detail of how you did it or what you saw.`
   : `VOICE
-You write for the Gennoor Tech company page. Always "we" and "our". Never "I", "my" or "me".`
+You write for the Gennoor Tech company page. Always "we" and "our". Never "I", "my" or "me".
+- Exams, certifications, trainings delivered and talks belong to our founder, never to the company: write "our founder passed AI-500", never "we passed AI-500" or "we are certified in AI-500". Facts given as "I passed" or "I earned" are the founder's. Do not name the founder. (Owner's page, 13 December 2026: "We also recently passed AI-500".)
+- The first line is the only line most people see before "...more". Put the concrete thing in it: the course, the lab, the exam code, the number from the facts or what the learner builds. Never an abstract claim about the industry ("Production agents are hard, yet exam prep is still too shallow" is too abstract; "Our AI-103 course now has 12 labs that end in a working agent" is concrete, if the facts say so).`
 
 /** What is always true on the profile and the page. Replaces TRUTH for the weekly plan. */
 export const PRO_TRUTH = `ALWAYS TRUE
@@ -218,8 +220,8 @@ export const proReviewRules = (voice: 'I' | 'we') => `WHAT YOU ARE CHECKING: the
 
 Answer "revise" and quote the exact words if any of these is true:
 - a fact, number, exam, course, price, offer or link is not in the FACTS given;
-- the voice is wrong: ${voice === 'I' ? 'it does not speak as "I", or it sounds like a company page' : 'it uses "I", "my" or "me" instead of "we"'};
-- the first line is weak, generic, a greeting or a question;
+- the voice is wrong: ${voice === 'I' ? 'it does not speak as "I", or it sounds like a company page' : 'it uses "I", "my" or "me" instead of "we", or it says the company passed an exam or holds a certification (those are our founder\'s)'};
+- the first line is weak, generic, a greeting or a question${voice === 'we' ? ', or abstract: it must name the course, lab, exam, number or result, because it is the only line shown before "...more"' : ''};
 - it explains an exam code or a product name the reader already knows;
 - it is restyled (bold letters, **, ◆, 💡, emoji), runs past 180 words, or does not have 2 or 3 hashtags on the last line;
 - it promises a result, names a customer, or calls something "free";
@@ -270,6 +272,8 @@ export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string
   const unquoted = t.replace(/"[^"\n]*"|“[^”\n]*”/g, ' ')
   if (o.voice === 'I' && !/\b(I|I'm|I've|I'd|my|me)\b/.test(unquoted)) out.push('It does not speak as "I". This is the owner\'s own post.')
   if (o.voice === 'we') { const m = unquoted.match(/\b(I|I'm|I've|I'd|my|me)\b/); if (m) out.push(`It says "${m[0]}". The page speaks as "we".`) }
+  // The founder passes exams, not the company (owner's page, 13 December 2026: "We also recently passed AI-500").
+  if (o.voice === 'we') { const m = unquoted.match(/\b(?:we|we've|we have|we're|we are|our team)\s+(?:also\s+|just\s+|recently\s+|now\s+)*(?:passed|earned|cleared|got certified|became certified|are certified|hold)\b/i); if (m) out.push(`It says "${m[0]}". Exams and certifications are our founder's: write "our founder passed ...".`) }
   if (/\bfree\b/i.test(unquoted)) out.push('It calls something "free". Say "complimentary", and only where the facts say so.')
   if (/partner network/i.test(t) && !t.includes(PARTNER_LINE)) out.push(`The partner line must be word for word: "${PARTNER_LINE}"`)
   if (o.news && !/\b(I would|I'd)\b/i.test(t)) out.push('A news post must say what I would do about it ("I would ...").')
