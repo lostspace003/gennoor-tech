@@ -240,8 +240,18 @@ who already work with AI, in plain text, and short.
 - **Only real facts.** The writer is given the fact sheet (`FACT_SHEET` in `src/data/autopilot-record.ts`, read from
   `credentials.ts`) and the facts of that one post. Course facts come from the Learning Studio as it is now, with the
   offer that is switched on, given as a percent, because a post is read in both rupees and dollars. Partner services
-  come from the Claude page. The partner line is used word for word. **Udemy courses, upcoming courses and trainings
-  delivered are empty until the owner gives them.** The autopilot leaves them out and asks by email, once a week.
+  come from the Claude page. The partner line is used word for word. Trainings delivered stay empty until the owner
+  gives them, and the autopilot asks for them by email once a week.
+- **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
+  - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
+  - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website
+    (Udemy, Instructor, Tools, API). Published courses are available and unpublished ones are on the way. Until the token
+    is set, Udemy is left out and the weekly email asks for it. If Udemy fails, the last list found is used. The API
+    has no coupons, so a Udemy post names none.
+  - Each course is remembered with the day it was first seen, in the store, in `autopilot/courses-seen.json`.
+    For 14 days after a course comes out it is "new": it is promoted first, and the page announces it. Courses that
+    were already there the first time a source is read are not called new.
+  - What Udemy sends is untrusted: a link is kept only when it is a udemy.com course page, and titles are cut short.
 - **The rules are checked by code** (`postProblems` in `src/lib/writing-rules.ts`) after the reviewer, and again as
   the post goes out. A post must be plain text, with no bold letters and no ◆ or 💡. It must be under 180 words, with
   2 or 3 hashtags alone on the last line. It must have no link (the link goes in the first comment), a strong first

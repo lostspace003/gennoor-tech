@@ -14,6 +14,7 @@ import { PARTNER_LINE, lastLookRules, postProblems, repostLineProblems } from '@
 import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
 import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
+import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
 const ok = (name: string, pass: boolean, detail = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`); if (!pass) failed++ }
@@ -56,7 +57,26 @@ ok('the partner line is the site\'s own words', PARTNER_LINE === TIER_LINE)
 ok('the last look lets "I" through on the profile and an offer from the facts on a course post', !/speaks in the first person singular/.test(lastLookRules('LinkedIn post', { voice: 'I', offers: true })) && /NOT in the facts/.test(lastLookRules('LinkedIn post', { voice: 'I', offers: true })) && /first person singular/.test(lastLookRules('LinkedIn post')))
 ok('the fact sheet has the record and nothing private', FACT_SHEET.length >= 5 && FACT_SHEET.every(f => !/@|\+\d{6}/.test(f)) && FACT_SHEET.some(f => f.includes(PARTNER_LINE)))
 ok('career and partner subjects exist from stored data', careerSubjects().length >= 5 && PARTNER_SERVICES.every(p => p.facts.includes(PARTNER_LINE) && !!p.link))
-ok('what is missing is asked for (Udemy links, new courses)', missingRecord().some(m => /Udemy/.test(m)))
+ok('without the Udemy token, the token is asked for; with it, Udemy is not mentioned', missingRecord('no-token').some(m => /UDEMY_INSTRUCTOR_TOKEN/.test(m)) && !missingRecord('ok').some(m => /Udemy/.test(m)))
+ok('the fact sheet says 3 active Claude certifications (Credly)', FACT_SHEET.some(f => /3 active Claude certifications/.test(f)) && !FACT_SHEET.some(f => /4 Claude/.test(f)))
+
+// ---- 2b. The courses are found, not listed by hand
+ok('a Udemy course link is kept, made whole and tidy', udemyUrl('/course/ai-103-azure/') === 'https://www.udemy.com/course/ai-103-azure/' && udemyUrl('https://udemy.com/course/AI-500') === 'https://www.udemy.com/course/ai-500/')
+ok('any other link from Udemy is refused', [ 'https://evil.example/course/x/', 'http://www.udemy.com/course/x/', 'https://www.udemy.com.evil.io/course/x/', 'javascript:alert(1)', 'https://www.udemy.com/user/someone/', '//evil.example/course/x' ].every(u => udemyUrl(u) === null))
+const page1 = parseUdemyPage({ results: [
+  { id: 101, title: 'AI-103 Azure AI Apps and Agents', url: '/course/ai-103/', is_published: true, headline: 'Build agents\u0000 on Azure' },
+  { id: 102, title: 'Claude Code for teams', url: '/course/claude-code/', is_published: false },
+  { id: 'x', title: 'no id' }, { id: 103, title: '' }, { id: 104, title: 'Evil', url: 'https://evil.example/course/x/' },
+], next: 'https://www.udemy.com/instructor-api/v1/taught-courses/courses/?page=2' })
+ok('Udemy\'s answer is read as untrusted data', page1.courses.length === 3 && page1.courses[0].url === 'https://www.udemy.com/course/ai-103/' && !page1.courses[0].headline!.includes('\u0000') && page1.courses[2].url === null && page1.courses[2].published === false)
+ok('a published course is available, an unpublished one is on the way', page1.courses[0].published && !page1.courses[1].published)
+ok('the next page is followed only on Udemy\'s Instructor API', !!page1.next && parseUdemyPage({ results: [], next: 'https://evil.example/instructor-api/v1/taught-courses/courses/' }).next === null)
+const seen1 = mergeSeen([{ key: 'studio-ai-103', source: 'studio', title: 'A', status: 'available' }], {}, '2026-12-13')
+ok('the first time a source is read, its courses are not called new', seen1.courses[0].firstSeen === EXISTING && !isNew(seen1.courses[0], '2026-12-13'))
+const seen2 = mergeSeen([{ key: 'studio-ai-103', source: 'studio', title: 'A', status: 'available' }, { key: 'studio-new', source: 'studio', title: 'B', status: 'upcoming' }], seen1.seen, '2026-12-20')
+ok('a course that appears later is on the way, then new on the day it comes out', seen2.courses[1].firstSeen === '2026-12-20' && !isNew(seen2.courses[1], '2026-12-20') && (() => { const s3 = mergeSeen([{ key: 'studio-new', source: 'studio', title: 'B', status: 'available' }], seen2.seen, '2027-01-10'); return isNew(s3.courses[0], '2027-01-10') && !isNew(s3.courses[0], '2027-02-10') })())
+ok('Udemy, once its token is set, does not call all its old courses new', mergeSeen([{ key: 'udemy-101', source: 'udemy', title: 'U', status: 'available' }], seen1.seen, '2026-12-21').courses[0].firstSeen === EXISTING)
+
 
 // ---- 3. The week, planned and published, with a pretend LinkedIn
 const CAT: Catalogue = {
@@ -99,6 +119,20 @@ function harness() {
 }
 
 async function week() {
+  // Udemy, asked with the token, page by page; no token, no question
+  const calls: { url: string; auth: string }[] = []
+  const fake = (async (url: string, init?: RequestInit) => {
+    calls.push({ url, auth: String((init?.headers as Record<string, string>)?.Authorization || '') })
+    const body = calls.length === 1 ? { results: [{ id: 1, title: 'One', url: '/course/one/', is_published: true }], next: 'https://www.udemy.com/instructor-api/v1/taught-courses/courses/?page=2' } : { results: [{ id: 2, title: 'Two', url: '/course/two/', is_published: true }], next: null }
+    return new Response(JSON.stringify(body), { status: 200 })
+  }) as unknown as typeof fetch
+  const got = await fetchUdemyCourses('tok', fake)
+  ok('the Udemy courses are read with the token, every page', got?.length === 2 && calls.length === 2 && calls.every(c => c.auth === 'bearer tok'))
+  ok('without a token Udemy is not asked', (await fetchUdemyCourses(undefined, fake)) === null && calls.length === 2)
+  let threw = false
+  try { await fetchUdemyCourses('bad', (async () => new Response('no', { status: 401 })) as unknown as typeof fetch) } catch { threw = true }
+  ok('a refused token is an error, so the last list found is used', threw)
+
   let h = harness()
   // An old daily plan for today, with the page's news still to go out.
   h.store.s.days['2026-12-13'] = { date: '2026-12-13', researchedAt: 'x', researchAttempts: 1, slots: [{ id: '2026-12-13-1', date: '2026-12-13', at: at('2026-12-13', '09:30').toISOString(), kind: 'post', weekend: true, status: 'planned', genAttempts: 0, regens: 0, updatedAt: 'x', targets: { organization: { status: 'pending', at: 'x', attempts: 0 } } }] }

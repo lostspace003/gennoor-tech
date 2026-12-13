@@ -30,7 +30,8 @@ export const FACT_SHEET: string[] = [
   `I have passed ${learnStats.examsPassed} Microsoft exams (Microsoft Learn transcript, ${month(credentialsAsOf)}).`,
   `I hold ${credentials.length} active Microsoft and GitHub certifications, among them ${credentials.filter(c => c.headline).map(c => `${c.code} ${c.name}`).join(', ')}.`,
   `On Microsoft Learn I have completed ${learnStats.modules} modules and ${learnStats.learningPaths} learning paths, about ${learnStats.learningHours} hours of learning.`,
-  'I hold 4 Claude certifications from Anthropic.',
+  // Active on the owner's Credly (owner, 13 December 2026: 3, not 4).
+  'I hold 3 active Claude certifications from Anthropic.',
   `I founded Gennoor Tech, an AI training company in Mumbai. ${TIER_LINE}`,
   'I built the AI-103 and AI-500 courses in the Gennoor Learning Studio.',
 ]
@@ -59,14 +60,8 @@ export const TRAININGS_DELIVERED: string[] = []
 
 // ---- Courses ---------------------------------------------------------------------------------------------------------
 //
-// The Learning Studio courses (published, with their price and offer) are read live from the store by the autopilot
-// (`lib/autopilot/catalogue.ts`). The lists below are what the store does not hold.
-
-/** The owner's Udemy courses. EMPTY until the owner gives the course names and links. */
-export const UDEMY_COURSES: { title: string; url: string; offer?: string }[] = []
-
-/** Courses on the way. EMPTY until the owner says which course and roughly when. */
-export const UPCOMING_COURSES: { title: string; when: string; url?: string }[] = []
+// No list is kept here: the autopilot finds the courses itself, on Udemy and in the Learning Studio, published and on
+// the way (`lib/autopilot/discover.ts`, read by `lib/autopilot/catalogue.ts`).
 
 /** The page where anyone can ask for complimentary access to up to two Learning Studio courses (lib/complimentary.ts). */
 export const COMPLIMENTARY = { label: 'Ask for complimentary access', url: 'https://gennoor.com/complimentary-access', facts: ['Anyone can ask for complimentary access to up to two Learning Studio courses on gennoor.com/complimentary-access. We approve each request by hand.'] }
@@ -87,11 +82,11 @@ export const PARTNER_SERVICES: Subject[] = [
     facts: [TIER_LINE, 'Our Claude courses in the Learning Studio are organised around problems people face at work, by line of work: software, data, documents, customer support, sales, compliance and more.'] },
 ]
 
-/** What the owner still has to give, for the email that asks. */
-export function missingRecord(): string[] {
+/** What the owner still has to give, for the email that asks. `udemy` says whether the Udemy courses could be read. */
+export function missingRecord(udemy: 'ok' | 'no-token' | 'failed' = 'ok'): string[] {
   return [
-    !UDEMY_COURSES.length ? 'Your Udemy courses: the name and link of each, and any coupon or offer running now.' : '',
-    !UPCOMING_COURSES.length ? 'Courses that are coming: the name and roughly when.' : '',
+    udemy === 'no-token' ? 'The Udemy instructor token, so the autopilot can find your Udemy courses itself: make it on Udemy (Instructor, Tools, API) and set it on the website as UDEMY_INSTRUCTOR_TOKEN. Until then, Udemy courses are left out.' : '',
+    udemy === 'failed' ? 'Udemy did not answer with the instructor token (it may have expired). The courses found last time are used until it does.' : '',
     !TRAININGS_DELIVERED.length ? 'Trainings you have delivered, in words you are happy to see in a post (no customer names).' : '',
   ].filter(Boolean)
 }
