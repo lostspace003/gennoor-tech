@@ -23,6 +23,7 @@ import { udemyUrl } from '../src/lib/autopilot/discover'
 import { createHash } from 'crypto'
 import { nextBatch, noteProblems, recipients, updateEmail } from '../src/lib/course-updates'
 import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/student-inbox-email'
+import { cleanFirstComment, commentHasLink } from '../src/lib/social/first-comment'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 
 let bad = 0
@@ -362,6 +363,13 @@ async function main() {
   const cuLive = readFileSync(join(process.cwd(), 'src/lib/course-updates-live.ts'), 'utf8')
   is('both doors start with verifyAdmin; a course and a note are named by our own shapes', [(cuRoute.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /SLUG\.test\(slug\)/.test(cuRoute), /ID\.test\(id\)/.test(cuRoute)], [2, true, true])
   is('only an approved note is sent: the queue is filled by approveUpdate alone, and the heartbeat sends only a note that is sending', [(cuLive.match(/u\.queue = /g) || []).length, /export async function approveUpdate[\s\S]*?u\.queue = recipients/.test(cuLive), /find\(x => x\.status === 'sending'\)/.test(cuLive), /outs\.has\(email\)/.test(cuLive)], [1, true, true, true])
+  part('12. The first comment the owner types in the Social studio')
+  is('the owner\'s words are kept exactly, with a real https link', cleanFirstComment('The advisory and the fixed versions: https://github.com/advisories/GHSA-x (pin 1.26.3).').text, 'The advisory and the fixed versions: https://github.com/advisories/GHSA-x (pin 1.26.3).')
+  is('a script link, a link carrying a password, a broken link and a long text are refused, each with a reason', [cleanFirstComment('see javascript:alert(1)').error, !!cleanFirstComment('https://user:pw@evil.example/x').error, !!cleanFirstComment('http://[bad').error, !!cleanFirstComment('x'.repeat(1251)).error], [undefined, true, true, true])
+  is('hidden characters go; empty means the writer adds one as before; not text is refused', [cleanFirstComment('a\u202Eb\u200B c').text, cleanFirstComment('   ').text, !!cleanFirstComment({ x: 1 }).error], ['ab c', '', true])
+  is('a link in the owner\'s comment counts as the post\'s link for the rules', [commentHasLink({ firstComment: 'www.gennoor.com' }), commentHasLink({ firstComment: 'no link' }), commentHasLink({ firstLink: { url: 'https://gennoor.com' } })], [true, false, true])
+  const pubSrc = readFileSync(join(process.cwd(), 'src/lib/social/publisher.ts'), 'utf8')
+  is('the publisher posts the typed comment as it is, retried, and checks it again first', [/const own = cleanFirstComment\(d\.firstComment\)/.test(pubSrc), /commentWithRetry\(\{ token: o\.token, actor: o\.actor, postUrn: o\.postUrn, text: own\.text \}\)/.test(pubSrc), (pubSrc.match(/firstCommentOf\(d,/g) || []).length], [true, true, 2])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

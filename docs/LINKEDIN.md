@@ -326,6 +326,13 @@ who already work with AI, in plain text, and short.
   first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all
   (`commentAgain`). The Autopilot page shows an amber line on a post whose comment is missing, and after the fourth
   refusal the owner is emailed once.
+- **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner
+  types there is posted exactly as written, right after the post, on the profile (`firstComment` on the draft,
+  `src/lib/social/first-comment.ts`). Only its shape is checked: at most 1,250 characters, hidden characters taken out,
+  and every link read with `new URL()` (https or http, no name or password in it). It is tried three times as the post
+  goes out, then at the next heartbeats for a day, four times in all (`studioCommentCatchUp`), and the owner is emailed
+  the words after the fourth refusal. A link typed there counts as the post's link for the rules. Left empty, a first
+  comment is written for the post as before. The company page's one-line repost carries no comment of its own.
 - **The page speaks as "we", and the founder's record stays the founder's.** The page's writer gets the owner's
   facts as "Our founder passed …" (`forPage` in `src/lib/autopilot/live.ts`), is told that exams, certifications,
   trainings and talks belong to the founder, and code refuses "we passed", "we earned", "we are certified" and the

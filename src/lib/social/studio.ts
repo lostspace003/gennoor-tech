@@ -38,7 +38,7 @@ export interface Draft {
   hasImage: boolean
   createdAt: string
   updatedAt: string
-  published: { as: 'member' | 'organization'; urn: string; at: string; reshare?: boolean; comment?: string; commentError?: string }[]
+  published: { as: 'member' | 'organization'; urn: string; at: string; reshare?: boolean; comment?: string; commentError?: string; commentTries?: number }[]
   references?: Ref[]
   /** Motion-graphic GIF produced by the agent service, plus the editable scene spec. */
   motion?: Motion
@@ -56,6 +56,8 @@ export interface Draft {
   plain?: boolean
   /** The link for the first comment, with its label (a course page, the partner page). Else the first source. */
   firstLink?: { label: string; url: string }
+  /** The first comment the owner typed: posted exactly as written, right after the post. Else the writer adds one. */
+  firstComment?: string
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
 }
