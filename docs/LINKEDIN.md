@@ -242,19 +242,30 @@ who already work with AI, in plain text, and short.
   offer that is switched on, given as a percent, because a post is read in both rupees and dollars. Partner services
   come from the Claude page. The partner line is used word for word.
 - **My record, typed by the owner** (owner, 13 December 2026: "dont i have place where i can enter it myself cleanly in
-  admin panel?"). On the Autopilot page of the admin centre, the section *My record* holds what the site cannot know by
-  itself: trainings delivered (one line each, no customer's name), new certifications not yet on the credentials page,
-  and courses being built that are not yet in the Learning Studio or on Udemy. It is kept in the store
-  (`autopilot/record.json`) and read with the fact sheet from the next check (`loadRecord` in
-  `src/lib/autopilot/catalogue.ts`; `src/lib/autopilot/record.ts`):
-  - a training is a career post, and lets the "a class I taught" opening be used;
-  - a new certification is a line of the fact sheet and a career post, newest first, and "what is new in my work" for
-    90 days;
-  - an upcoming course is a course post ("I am building") and a page post ("We are building"), until the Studio or
-    Udemy shows a course of the same title, which is then announced from there.
-  Every line becomes a fact the number check accepts. The address (`/api/admin/autopilot/record`) is for ADMIN_USERS
-  only; what it receives is cleaned and refused if it holds a link, the word "free", bold letters or symbols. Until a
-  training is there, the weekly email asks for one and points to this section.
+  admin panel?", then "build it properly with all important options and easy filters and process"). On the Autopilot
+  page of the admin centre, the section *My record* holds what the site cannot know by itself, as entries of four
+  kinds, each with a title, a date, a topic, an exam code and one more line of detail, and a switch to pause it:
+  - a **training delivered** (no customer's name) is a career post, and lets the "a class I taught" opening be used;
+  - a **certification** (with who issued it) is a line of the fact sheet and a career post, newest first;
+  - a **milestone** (a talk, a number of learners) is a line of the fact sheet and a career post;
+  - an **upcoming course** (Studio or Udemy, with the month it is planned for) is a course post ("I am building")
+    and a page post ("We are building"), until the Studio or Udemy shows a course of the same title.
+  Anything dated in the last 90 days is also "what is new in my work". The list can be narrowed by kind, by in use or
+  paused, and by words, and each entry says when it was last posted and when it is planned next. Every change is
+  saved at once, kept in the store (`autopilot/record.json`) and read from the next check (`loadRecord` in
+  `src/lib/autopilot/catalogue.ts`; `src/lib/autopilot/record.ts`). Each entry has an id of its own, the key the
+  planner uses, so editing the words does not make it "new". Every line becomes a fact the number check accepts.
+  The address (`/api/admin/autopilot/record`) is for ADMIN_USERS only; what it receives is cleaned and refused if it
+  holds a link, the word "free", bold letters or symbols. Until a training is in use, the weekly email asks for one
+  and points to this section.
+- **Autopilot analysis** (admin centre, LinkedIn, Autopilot analysis; owner, 13 December 2026: "can we have a
+  dashbaord view for analysis with simple charts in admin panel? with filters"). Posts per week (posted, planned,
+  not posted), by kind of post, by account, the posts with most comments, how each ended, and the list of posts,
+  with filters for the period, the account, the kind and the status, and an Excel download. It is counted from the
+  autopilot's own plan and the comments the site reads (`src/lib/autopilot/analysis.ts`). **It cannot show**
+  impressions, likes, reposts or clicks: LinkedIn gives those only to apps approved for its analytics permissions,
+  and the site has not been granted them. Profile comments are those LinkedIn emailed about; page comments are
+  counted while the page's comment permission works.
 - **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
   - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
   - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website

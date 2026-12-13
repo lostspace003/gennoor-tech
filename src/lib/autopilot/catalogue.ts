@@ -55,6 +55,7 @@ let cache: { at: number; cat: Catalogue } | null = null
 /** My record, as the owner last saved it. Cleaned again on reading: the stored file is not trusted either. */
 export async function loadRecord(): Promise<OwnerRecord> {
   const raw = await readJson<unknown>(RECORD, null)
+  // Every saved entry carries its id (given when it was saved), so a post planned under it is still known.
   return raw ? { ...cleanRecord(raw), ...(typeof (raw as OwnerRecord).updatedAt === 'string' ? { updatedAt: (raw as OwnerRecord).updatedAt!.slice(0, 30) } : {}) } : emptyRecord()
 }
 
@@ -95,7 +96,7 @@ export async function liveCatalogue(): Promise<Catalogue> {
   // A course on the way that the Studio or Udemy already shows is announced once, from there.
   const known = new Set(found.map(f => f.title.trim().toLowerCase()))
   const fresh = <T extends { title: string }>(xs: T[]) => xs.filter(x => !known.has(x.title.trim().toLowerCase()))
-  const freshTitles = new Set(fresh(record.upcoming).map(u => u.title))
+  const freshTitles = new Set(fresh(mine.upcomingTitles.map(title => ({ title }))).map(u => u.title))
   // New first, then on the way, then the rest: the planner takes the first course it has not used lately.
   const rank = (f: FoundCourse) => (isNew(f, today) ? 0 : f.status === 'upcoming' ? 1 : 2)
   const ordered = [...found].sort((a, b) => rank(a) - rank(b) || b.firstSeen.localeCompare(a.firstSeen))
@@ -107,8 +108,8 @@ export async function liveCatalogue(): Promise<Catalogue> {
   })))
   const cat: Catalogue = {
     factSheet: [...FACT_SHEET, ...mine.factSheet],
-    // The owner's newest certifications first, then the record from the transcript, then trainings.
-    career: [...mine.career.filter(c => !c.key.startsWith('training-')), ...careerSubjects(), ...mine.career.filter(c => c.key.startsWith('training-'))],
+    // The owner's newest certifications and milestones first, then the record from the transcript, then trainings.
+    career: [...mine.lead, ...careerSubjects(), ...mine.trainings],
     // New, then on the way (found, then typed in My record), then the rest.
     courses: await (async () => { const all = await Promise.all(ordered.map(f => subject(f, 'I'))); const n = ordered.filter(f => rank(f) < 2).length; return [...all.slice(0, n), ...mine.courses.filter(c => freshTitles.has(c.title)), ...all.slice(n)] })(),
     partner: PARTNER_SERVICES,
@@ -116,7 +117,7 @@ export async function liveCatalogue(): Promise<Catalogue> {
     pageLab,
     // The page announces a course that just appeared or is on the way.
     pageNew: [...await Promise.all(ordered.filter(f => isNew(f, today) || f.status === 'upcoming').map(async f => ({ ...(await subject(f, 'we')), key: `new-${f.key}` }))), ...mine.pageNew.filter(c => freshTitles.has(c.title))],
-    missing: missingRecord(udemy, record.trainings.length),
+    missing: missingRecord(udemy, mine.trainings.length),
     // The owner's side of a post's angle: what is new in their work right now.
     recentWork: [
       ...found.filter(f => isNew(f, today)).map(f => `New: my course "${f.title}" is now out${f.source === 'udemy' ? ' on Udemy' : ' in the Gennoor Learning Studio'}.`),

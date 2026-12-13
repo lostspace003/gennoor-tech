@@ -57,6 +57,7 @@ const GROUPS = [
   { title: 'LinkedIn', items: [
     { href: '/admin/linkedin-hub', label: 'LinkedIn hub', icon: Network },
     { href: '/admin/autopilot', label: 'Autopilot', icon: Bot },
+    { href: '/admin/autopilot-analysis', label: 'Autopilot analysis', icon: LineChart },
     { href: '/admin/linkedin-comments', label: 'LinkedIn comments', icon: MessagesSquare },
     { href: '/admin/campaign', label: 'Film campaign', icon: Megaphone },
     { href: '/admin/linkedin', label: 'Connection', icon: Linkedin },

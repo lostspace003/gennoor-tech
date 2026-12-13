@@ -374,6 +374,14 @@ never says "nothing yet" before the answer has arrived.
   pressed button turns its own circle, opening another page is shown only by the thin bar at the top, and a
   reading stops turning after a few seconds (owner, 19 November 2026: two circles, and a circle on a page
   that was already there).
+  **And it always goes** (owner, 13 December 2026: "i see circles when i click in amdin on buttons and that
+  doesnt go even when i click anywhere"). A change shows the circle for 10 seconds at most and holds the page
+  for 6 at most; after that the page's own words or the button's own circle say it is still working. A POST
+  that only reads figures sends the header `X-Gn-Read: 1` and counts as a reading. Escape lets go of the
+  circle and the hold at once. A link's pressed ring goes as soon as something else is pressed.
+- **A drop-down list keeps its arrow in the dark look.** The sheen of `.bg-raised` there is a background image,
+  and it took the place of the arrow on a `<select>`: a grey box at its right. `stage.css` gives such a list its
+  arrow back; a narrow list (`w-auto`) needs `pr-9` so its words do not run under the arrow.
 - **A page of figures** follows `src/app/admin/learners/page.tsx` (Learner analytics):
   - The period comes first, in one row above everything it scopes: ready-made periods, then your own dates.
     While another period is being read, the last figures stay in place, faded. No spinner in their place.

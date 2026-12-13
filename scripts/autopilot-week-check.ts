@@ -15,6 +15,7 @@ import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
 import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
 import { cleanRecord, recordSubjects } from '@/lib/autopilot/record'
+import { applyFilters, postRows, summarise } from '@/lib/autopilot/analysis'
 import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
@@ -90,17 +91,51 @@ ok('a course that appears later is on the way, then new on the day it comes out'
 ok('Udemy, once its token is set, does not call all its old courses new', mergeSeen([{ key: 'udemy-101', source: 'udemy', title: 'U', status: 'available' }], seen1.seen, '2026-12-21').courses[0].firstSeen === EXISTING)
 
 // ---- 2c. My record: what the owner types in the admin centre
-const rec = cleanRecord({ trainings: [{ text: 'A two-day Copilot Studio training for a team of 40 in Mumbai' }], certifications: [{ name: 'Microsoft Certified: Agentic AI Business Solutions Architect', earned: '2026-11-28' }, { name: 'Older one', earned: '' }], upcoming: [{ title: 'Claude for analysts', about: 'Spreadsheets, reports and data checks with Claude', where: 'udemy' }] }, '2026-12-13')
+const rec = cleanRecord({ entries: [
+  { id: 'tr000001', kind: 'training', title: 'A two-day Copilot Studio training for a team of 40 in Mumbai', date: '2026-11-20', topic: 'Copilot Studio', exam: 'AB-731' },
+  { id: 'ce000001', kind: 'certification', title: 'Microsoft Certified: Agentic AI Business Solutions Architect', date: '2026-11-28', issuer: 'Microsoft' },
+  { id: 'ce000002', kind: 'certification', title: 'Older one', issuer: 'Other' },
+  { id: 'up000001', kind: 'upcoming', title: 'Claude for analysts', detail: 'Spreadsheets, reports and data checks with Claude', where: 'udemy', date: '2027-02-01' },
+  { id: 'mi000001', kind: 'milestone', title: 'I spoke at a university AI week on agents', date: '2026-10-02' },
+  { id: 'pa000001', kind: 'training', title: 'A paused training', active: false },
+] }, '2026-12-13')
 const mine = recordSubjects(rec, '2026-12-13')
-ok('a training becomes a career post that the "class I taught" opening can use', mine.career.some(c => c.key.startsWith('training-') && c.facts[0].includes('team of 40')))
-ok('the newest certification comes first, and is "what is new in my work"', mine.career[0].title.includes('Agentic AI') && mine.recentWork.some(w => /Recent: .*Agentic AI.*November 2026/.test(w)) && !mine.recentWork.some(w => w.includes('Older one')))
-ok('an upcoming course is a course post in my voice and a page post in ours', /I am building a new course on Udemy: "Claude for analysts"/.test(mine.courses[0].facts[0]) && /We are building/.test(mine.pageNew[0].facts[0]) && mine.pageNew[0].key.startsWith('new-'))
-ok('a key stays the same while the words do', recordSubjects(rec, '2026-12-20').career.map(c => c.key).join() === mine.career.map(c => c.key).join())
+ok('a training becomes a career post that the "class I taught" opening can use', mine.trainings.length === 1 && mine.trainings[0].key === 'training-tr000001' && mine.trainings[0].facts.join(' ').includes('team of 40') && mine.trainings[0].facts.some(f => /Linked exam: AB-731/.test(f)))
+ok('a paused entry is kept but not used', !JSON.stringify(mine).includes('A paused training'))
+ok('the newest certification leads, and is "what is new in my work"', mine.lead[0].title.includes('Agentic AI') && mine.recentWork.some(w => /Recent: .*Agentic AI.*November 2026/.test(w)) && !mine.recentWork.some(w => w.includes('Older one')))
+ok('a milestone is a fact and a career post', mine.lead.some(l => l.key === 'milestone-mi000001') && mine.factSheet.some(f => f.includes('university AI week')))
+ok('an upcoming course is a course post in my voice and a page post in ours', /I am building a new course on Udemy: "Claude for analysts"/.test(mine.courses[0].facts[0]) && /planned for February 2027/.test(mine.courses[0].facts[0]) && /We are building/.test(mine.pageNew[0].facts[0]) && mine.pageNew[0].key === 'new-upcoming-mine-up000001')
+ok('a key stays the same when the words change', recordSubjects(cleanRecord({ entries: rec.entries.map(e => ({ ...e, title: `${e.title} (edited)` })) }), '2026-12-20').trainings[0].key === mine.trainings[0].key)
+const facts2c = [...FACT_SHEET, ...mine.trainings.flatMap(c => c.facts)].join('\n')
 const TRAINING_POST = `40 people, two days, one Copilot Studio agent each.\n\nThat was my last training in Mumbai.\n\nI ask every team to build before they read.\n\n#CopilotStudio #AzureAI`
-ok('a number from a training typed in My record passes the fact check', postProblems(TRAINING_POST, { voice: 'I', facts: [...FACT_SHEET, ...mine.career.flatMap(c => c.facts)].join('\n') }).length === 0, postProblems(TRAINING_POST, { voice: 'I', facts: [...FACT_SHEET, ...mine.career.flatMap(c => c.facts)].join('\n') }).join(' | '))
+ok('a number from a training typed in My record passes the fact check', postProblems(TRAINING_POST, { voice: 'I', facts: facts2c }).length === 0, postProblems(TRAINING_POST, { voice: 'I', facts: facts2c }).join(' | '))
 ok('and is caught without it', postProblems(TRAINING_POST, { voice: 'I', facts: FACT_SHEET.join('\n') }).some(p => /not in the facts: 40/.test(p)))
-ok('once a training is typed in, the email stops asking for trainings, and points to My record when it does', !missingRecord('ok', 1).some(m => /Trainings/.test(m)) && missingRecord('ok', 0).some(m => /Admin centre, Autopilot, My record/.test(m)))
+ok('once a training is in use, the email stops asking for trainings, and points to My record when it does', !missingRecord('ok', 1).some(m => /Trainings/.test(m)) && missingRecord('ok', 0).some(m => /Admin centre, Autopilot, My record/.test(m)))
 
+// ---- 2d. The analysis page counts what the plan holds
+{
+  const T = (status: string, urn?: string) => ({ status, at: '2026-12-01T03:00:00Z', attempts: 1, ...(urn ? { urn } : {}) })
+  const days: any[] = [
+    { date: '2026-12-01', researchAttempts: 0, slots: [
+      { id: 'a', date: '2026-12-01', at: '', kind: 'post', weekend: false, status: 'done', regens: 0, stream: 'profile', postType: 'courses', subject: { key: 'k', title: 'AI-103', facts: [] }, targets: { member: T('done', 'urn:li:share:7400000000000000001'), organization: T('done', 'urn:li:share:7400000000000000002') } },
+      { id: 'b', date: '2026-12-01', at: '', kind: 'post', weekend: false, status: 'held', regens: 0, stream: 'page', postType: 'lab', targets: { organization: T('held') } },
+    ] },
+    { date: '2026-12-09', researchAttempts: 0, slots: [
+      { id: 'c', date: '2026-12-09', at: '', kind: 'post', weekend: false, status: 'skipped', regens: 0, stream: 'profile', postType: 'news', targets: { member: T('skipped'), organization: T('skipped') } },
+      { id: 'd', date: '2026-12-09', at: '', kind: 'post', weekend: false, status: 'done', regens: 0, topic: { title: 'Old daily', angle: '', sources: [] }, targets: { organization: T('done', 'urn:li:ugcPost:7400000000000000003'), member: T('done', 'urn:li:share:7400000000000000004') } },
+    ] },
+  ]
+  const comments = [{ postId: '7400000000000000001', as: 'member' as const, others: 2 }, { postId: '7400000000000000001', as: 'member' as const }, { postId: '7400000000000000003', as: 'organization' as const }, { postId: '9999999999', as: 'member' as const }]
+  const rows = postRows(days, comments)
+  ok('one row for each account a post was meant for', rows.length === 7)
+  ok('the page reposting the profile is a repost; the old daily profile reshare is a reshare', rows.find(r => r.id === 'a:page')!.repost && !rows.find(r => r.id === 'a:profile')!.repost && rows.find(r => r.id === 'd:profile')!.repost && rows.find(r => r.id === 'd:profile')!.postType === 'daily')
+  ok('comments are counted on the post they belong to, "and 2 others" included', rows.find(r => r.id === 'a:profile')!.comments === 4 && rows.find(r => r.id === 'd:page')!.comments === 1 && rows.find(r => r.id === 'a:page')!.comments === 0 && rows.find(r => r.id === 'b:page')!.comments === null)
+  const f = applyFilters(rows, { from: '2026-12-01', to: '2026-12-14', account: 'profile', postType: 'all', status: 'all' })
+  ok('the filters narrow by account, type and status', f.length === 3 && applyFilters(rows, { from: '', to: '', account: 'all', postType: 'news', status: 'skipped' }).length === 2 && applyFilters(rows, { from: '2026-12-05', to: '', account: 'all', postType: 'all', status: 'all' }).length === 4)
+  const sm = summarise(rows, '2026-12-01', '2026-12-14')
+  ok('the tiles and the weekly chart add up to the same total', sm.posted + sm.planned + sm.held + sm.skipped === sm.total && sm.perWeek.reduce((n, w) => n + w.posted + w.planned + w.notPosted, 0) === sm.total && sm.perWeek.length === 3 && sm.perWeek[0].week === "2026-11-30", JSON.stringify(sm.perWeek))
+  ok('posted, held and skipped are told apart', sm.posted === 4 && sm.held === 1 && sm.skipped === 2 && sm.comments === 5)
+}
 
 // ---- 3. The week, planned and published, with a pretend LinkedIn
 const CAT: Catalogue = {
