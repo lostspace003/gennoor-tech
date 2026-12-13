@@ -252,6 +252,19 @@ who already work with AI, in plain text, and short.
     For 14 days after a course comes out it is "new": it is promoted first, and the page announces it. Courses that
     were already there the first time a source is read are not called new.
   - What Udemy sends is untrusted: a link is kept only when it is a udemy.com course page, and titles are cut short.
+- **Every post starts from something current, and none reads the same** (owner, 13 December 2026: not robotic, not the
+  same every time):
+  - *The angle.* As a post is drafted, the `market` stream finds this week's changes for AI and Microsoft professionals:
+    Claude and Azure AI releases, Microsoft exams that are new or retiring, and shifts in hiring. The catalogue adds
+    what is new in the owner's work: a course just out or on the way, and an exam passed in the last 90 days. The
+    writer picks one, links it to the subject where that is true, and says why it matters this week. These facts
+    join the number check.
+  - *The shape.* Openings take turns (`SHAPES` in `weekly.ts`): a tension line, a question, a lesson learned, "what I
+    would do", and a story from a class only when the record holds one. Endings take turns too, and a third of the
+    posts have no call to action.
+  - *No repeats.* A draft whose wording is too close to any post of the last four weeks (`repeatsPost`, 0.4) is
+    written again, and held if it still repeats. The autopilot's own posts and those posted from Social Studio both
+    count.
 - **The rules are checked by code** (`postProblems` in `src/lib/writing-rules.ts`) after the reviewer, and again as
   the post goes out. A post must be plain text, with no bold letters and no ◆ or 💡. It must be under 180 words, with
   2 or 3 hashtags alone on the last line. It must have no link (the link goes in the first comment), a strong first

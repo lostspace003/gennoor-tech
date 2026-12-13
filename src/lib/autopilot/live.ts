@@ -12,6 +12,7 @@ import { BLOG_FORMATS, POST_FORMATS, RESEARCH_SOURCES, buildBrief, firstLine, fo
 import { POST_TYPE_BRIEF, READER_CHECK, aboutTheWords, lastLookInput, lastLookRules, postRules, proPostRules, proReviewRules, readLastLook } from '@/lib/writing-rules'
 import { liveCatalogue } from './catalogue'
 import { HOOK_RULES } from './variety'
+import { ENDINGS, SHAPES } from './weekly'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 
@@ -228,7 +229,7 @@ export async function lastLook(kind: string, text: string, notes: string[], minL
  * What the writer of a weekly-plan post is given: the fact sheet, the subject's facts and, for news, the story.
  * Kept apart so `scripts/autopilot-live-check.ts` can build the real thing.
  */
-export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], recentHooks: string[]) {
+export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], recentHooks: string[], recentWork: string[] = []) {
   const voice = slot.stream === 'profile' ? 'I' as const : 'we' as const
   const subject = slot.subject
   const refs = [
@@ -236,8 +237,11 @@ export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], 
     '',
     subject ? `THIS POST IS ABOUT: ${subject.title}\nFACTS FOR THIS POST (use only these):\n${subject.facts.map(f => `- ${f}`).join('\n')}${subject.link ? `\nLink (it goes in the first comment, never in the post): ${subject.link.url}` : ''}` : '',
     slot.topic ? `THE NEWS STORY:\n${sourcesText(slot.topic)}` : '',
+    recentWork.length ? `\nWHAT IS NEW IN MY WORK (for the angle; facts you may use):\n${recentWork.map(f => `- ${f}`).join('\n')}` : '',
+    slot.context?.length ? `\nTHE MARKET THIS WEEK (for the angle; facts you may use, with their dates):\n${slot.context.map(c => `- ${c.title} (${c.date || 'recent'}): ${(c.facts || []).join(' ')}`).join('\n')}` : '',
   ].filter(x => x !== undefined).join('\n')
-  const brief = buildBrief({ rules: `Kind of post: ${POST_TYPE_BRIEF[slot.postType || ''] || ''}\nPosted on: ${voice === 'I' ? "the owner's own LinkedIn profile" : 'the Gennoor Tech company page'}.`, notes, openings: recentHooks }, BRIEF_MAX)
+  const shape = `Opening: ${SHAPES[slot.shape || ''] || SHAPES.tension}\nEnding: ${ENDINGS[slot.ending || ''] || ENDINGS.question}`
+  const brief = buildBrief({ rules: `Kind of post: ${POST_TYPE_BRIEF[slot.postType || ''] || ''}\nPosted on: ${voice === 'I' ? "the owner's own LinkedIn profile" : 'the Gennoor Tech company page'}.\n${shape}`, notes, openings: recentHooks }, BRIEF_MAX)
   return { voice, topic: subject?.title || slot.topic?.title || '', brief, references: refs }
 }
 
@@ -245,14 +249,15 @@ export function weeklyRequest(slot: Slot, factSheet: string[], notes: string[], 
 async function generateWeekly(ctx: Parameters<Deps['generate']>[0]): ReturnType<Deps['generate']> {
   const { slot, notes, recentHooks = [] } = ctx
   const cat = await liveCatalogue()
-  const r = weeklyRequest(slot, cat.factSheet, notes, recentHooks)
+  const r = weeklyRequest(slot, cat.factSheet, notes, recentHooks, cat.recentWork)
   const input = `Editor's notes:\n${r.brief}\n\nReference material:\n${r.references}`
   const w = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
-    instructions: `You write one LinkedIn post. Using ONLY the facts supplied, write it.\n\n${proPostRules(r.voice)}\n\n${HOOK_RULES.replace(/:$/, '.')}\n\nReply as JSON only: {"text": string}`,
+    instructions: `You write one LinkedIn post. Using ONLY the facts supplied, write it.\n\n${proPostRules(r.voice)}\n\n${HOOK_RULES.replace(/:$/, '.')}\n\nReply as JSON only: {"angle": string (one line: why this post matters to the reader this week), "text": string}`,
     input,
   })
-  const text = (parseJson<{ text?: string }>(textOf(w))?.text || textOf(w)).trim()
+  const wrote = parseJson<{ text?: string; angle?: string }>(textOf(w))
+  const text = (wrote?.text || textOf(w)).trim()
   const rv = await foundry('/openai/v1/responses', {
     model: TEXT_MODEL,
     instructions: `You review a LinkedIn post before it is published.\n\n${proReviewRules(r.voice)}\n\nReply as JSON only: {"verdict": "pass" | "revise", "notes": [string]}. Each note names the exact words to change.`,
@@ -269,7 +274,7 @@ async function generateWeekly(ctx: Parameters<Deps['generate']>[0]): ReturnType<
   for (const t of trace) if (t.usd) await recordSpend(draft.id, `Autopilot ${t.label}`, t.usd)
   const notesOk = aboutTheWords(said)
   const verdict = (review?.verdict === 'pass' || (said.length > 0 && notesOk.length === 0)) && draft.text.trim().length > 120 ? 'pass' : 'revise'
-  return { draftId: draft.id, text: draft.text, verdict, notes: notesOk }
+  return { draftId: draft.id, text: draft.text, verdict, notes: notesOk, angle: typeof wrote?.angle === 'string' ? wrote.angle : undefined }
 }
 
 async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep']): ReturnType<Deps['generate']> {
@@ -333,7 +338,7 @@ export function liveDeps(): Deps {
     // Posts published from Social Studio by hand (and blog shares) count as "already said" too.
     pastPosts: async () => (await listDrafts())
       .filter(d => d.published.length && Date.parse(d.published[0].at) > Date.now() - 30 * 86_400_000)
-      .map(d => ({ at: d.published[0].at, title: d.topic, hook: firstLine(d.publishedText || d.text) })),
+      .map(d => ({ at: d.published[0].at, title: d.topic, hook: firstLine(d.publishedText || d.text), text: toPlain(d.publishedText || d.text).slice(0, 1500) })),
     links: linksHtml,
     generate: ctx => generate(ctx, sleep),
     lastLook: ({ text, notes, slot }) => lastLook('LinkedIn post', text, notes, slot?.stream ? 120 : MIN_POST, slot),

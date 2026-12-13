@@ -9,7 +9,7 @@
 import { tick, planWeek, type Deps } from '@/lib/autopilot/engine'
 import { zonedToUtc } from '@/lib/autopilot/time'
 import { DEFAULT_CONFIG, emptyState, type State, type TargetKey } from '@/lib/autopilot/types'
-import { nextProfileType, nextPageType, type Catalogue } from '@/lib/autopilot/weekly'
+import { ENDINGS, SHAPES, nextEnding, nextPageType, nextProfileType, nextShape, repeatsPost, textSimilarity, type Catalogue } from '@/lib/autopilot/weekly'
 import { PARTNER_LINE, lastLookRules, postProblems, repostLineProblems } from '@/lib/writing-rules'
 import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
@@ -34,6 +34,16 @@ const pg: string[] = []
 for (let i = 0; i < 6; i++) pg.push(nextPageType(pg, ['course', 'lab', 'new-course'])!)
 ok('the page turns between a new course, a course and a lab', pg.every((t, i) => i === 0 || t !== pg[i - 1]) && new Set(pg).size === 3, pg.join(' '))
 
+// ---- 1b. Different shapes, and no repeats
+const shapes: string[] = [], endings: string[] = []
+for (let i = 0; i < 20; i++) { shapes.push(nextShape(shapes, false)); endings.push(nextEnding(endings)) }
+ok('no two posts in a row open the same way, and every opening comes up', shapes.every((x, i) => i === 0 || x !== shapes[i - 1]) && new Set(shapes).size === Object.keys(SHAPES).length - 1, shapes.slice(0, 6).join(' '))
+ok('a story from a class is never asked for while the record holds no class', !shapes.includes('class-story') && nextShape(['tension', 'question', 'lesson', 'what-id-do'], true) === 'class-story')
+ok('no two posts in a row end the same way, and some have no call to action', endings.every((x, i) => i === 0 || x !== endings[i - 1]) && endings.includes('none') && Object.keys(ENDINGS).length === 3)
+const A = 'I passed AI-500 in October. The hardest part was not the agents, it was the evaluation of each step and the tracing that shows what went wrong.'
+ok('the same post told again is caught', !!repeatsPost(`${A} Try it this week.`, [A]) && textSimilarity(A, A) === 1)
+ok('a different post is not', repeatsPost('Claude Code changed how my team reviews pull requests: shorter reviews, clearer comments, fewer back and forth messages.', [A]) === null)
+
 // ---- 2. The rules, checked by code
 const FACTS = [...FACT_SHEET, 'I built the course "AI-103 Azure AI Apps and Agents" in the Gennoor Learning Studio: 64 lessons, 12 hands-on labs.', 'The offer now: 40% off on the course page.'].join('\n')
 const GOOD = `27 Microsoft exams taught me one thing about AI-103.\n\nThe labs matter more than the slides.\n\nSo I built my AI-103 course around 12 hands-on labs.\nRight now it is 40% off.\n\nLink in the first comment.\n\nWhich lab would you start with?\n\n#AI103 #AzureAI`
@@ -51,6 +61,7 @@ ok('the profile must speak as "I"', has(GOOD.replace(/\b(I|my|me)\b/g, 'we'), /s
 ok('the page must speak as "we"', has(GOOD, /The page speaks as "we"/, { voice: 'we' }))
 ok('a news post must say what I would do', has(GOOD, /what I would do/, { news: true }) && !has(`${GOOD.replace('Which lab', 'Here is what I would do: start with one lab. Which lab')}`, /what I would do/, { news: true }))
 ok('a weak first line is caught', has(`Excited to share my AI-103 course!\n\nI built it.\n\n#AI103 #AzureAI`, /first line is weak/))
+ok('a question opens a post only when the shape asks for one', has(`Why do agents fail AI-500 labs?\n\nI built it.\n\n#AI500 #AzureAI`, /first line is weak/) && !has(`Why do agents fail AI-500 labs?\n\nI built it.\n\n#AI500 #AzureAI`, /first line is weak/, { questionOpening: true }))
 ok('the repost line is one plain "we" line', repostLineProblems('Our founder on why labs beat slides.').length === 0 && repostLineProblems('I loved this.').length > 0 && repostLineProblems('Read it #AI').length > 0)
 ok('plainForLinkedIn takes the styling out and keeps three hashtags', (() => { const p = plainForLinkedIn(`${toBold('Hook')}\n\n◆ point\n💡 idea\n**bold**\n\n#AI103 #AzureAI #ClaudeCode #Extra`); return p === 'Hook\n\n- point\nidea\nbold\n\n#AI103 #AzureAI #ClaudeCode' && plainForLinkedIn(p) === p })())
 ok('the partner line is the site\'s own words', PARTNER_LINE === TIER_LINE)
@@ -167,6 +178,13 @@ async function week() {
   const rep = h.w.published.find(p => p.t === 'organization')
   ok('then the page reposts my post', !!rep && rep.reshareOf === `urn:${monNow().draftId}:member`)
   ok('and the slot is done', monNow().status === 'done')
+  ok('the post was drafted with this week\'s market as context, an opening and an ending', (monNow().context?.length || 0) === 1 && !!monNow().shape && !!monNow().ending)
+
+  // Tuesday writes the same words again: rewritten, and held when it keeps repeating
+  h.w.now = at('2026-12-15', '05:00'); await tick(h.d)
+  const tue = h.store.s.days['2026-12-15'].slots.find(x => x.stream === 'profile')!
+  ok('a post that repeats last post\'s words is held, not posted', tue.status === 'held' && /repeat/i.test(tue.reason || ''), tue.reason)
+  ok('and it was asked to open differently from Monday', tue.shape !== monNow().shape)
 
   // A post that breaks the rules is rewritten, and held if it keeps breaking them.
   h = harness(); h.w.bad = 1

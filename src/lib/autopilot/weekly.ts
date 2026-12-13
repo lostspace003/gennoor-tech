@@ -18,6 +18,8 @@ export interface Catalogue {
   pageNew: Subject[]
   /** What the owner still has to give (asked by email once a week). */
   missing: string[]
+  /** What is new in the owner's work right now (a course just out or on the way, a recent certification): an angle. */
+  recentWork?: string[]
 }
 
 /**
@@ -94,3 +96,49 @@ export function addDays(date: string, n: number): string {
 
 /** The page posts 2 a week, or 3 when there is a new course to announce. */
 export const pageWeekMax = (c: Catalogue) => (c.pageNew.length ? 3 : 2)
+
+// ---- Shapes: no two posts in a row open, or end, the same way ----------------------------------------------------------
+//
+// The owner, 13 December 2026: posts must not be robotic or the same every time. A story from a class is used only when
+// the record holds one (a class the owner taught), because a story is a fact and nothing is invented.
+
+export const SHAPES: Record<string, string> = {
+  tension: 'Open with a tension or a contradiction in one line (two things that should not both be true, and are).',
+  question: 'Open with one sharp question a working professional would stop on. The question may be the first line.',
+  'class-story': 'Open with a short scene from a class you taught, using ONLY a training from the facts. No invented learner, quote or detail.',
+  lesson: 'Open with a lesson you learned, in one line, then the moment from your record that taught it.',
+  'what-id-do': 'Open with the situation in one line, then "Here is what I would do" with one to three concrete steps.',
+}
+export const ENDINGS: Record<string, string> = {
+  question: 'End with one specific question the reader can answer from their own work.',
+  'next-step': 'End with one concrete next step the reader can take this week.',
+  none: 'End on the last useful line: no question and no call to action (a course or partner post may still say the link is in the first comment).',
+}
+
+/** The next value that differs from the last one and was used longest ago. `prev` is oldest first. */
+function rotate(keys: string[], prev: string[]): string {
+  const last = prev[prev.length - 1]
+  const can = keys.filter(k => k !== last)
+  const ago = (k: string) => { const i = prev.lastIndexOf(k); return i < 0 ? Infinity : prev.length - i }
+  return [...can].sort((a, b) => ago(b) - ago(a) || keys.indexOf(a) - keys.indexOf(b))[0] ?? keys[0]
+}
+/** How the next post opens: never as the last one did. `stories` says whether the record holds a class to tell about. */
+export const nextShape = (prev: string[], stories: boolean) => rotate(Object.keys(SHAPES).filter(k => stories || k !== 'class-story'), prev)
+/** How the next post ends: never as the last one did. */
+export const nextEnding = (prev: string[]) => rotate(Object.keys(ENDINGS), prev)
+
+// ---- No repeats -------------------------------------------------------------------------------------------------------
+
+const wordSet = (s: string) => new Set(s.toLowerCase().replace(/#[a-z0-9_]+/gi, ' ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3))
+/** How much two posts share their wording (Jaccard on words of more than three letters, hashtags left out). */
+export function textSimilarity(a: string, b: string): number {
+  const x = wordSet(a), y = wordSet(b)
+  if (!x.size || !y.size) return 0
+  let n = 0
+  x.forEach(w => { if (y.has(w)) n++ })
+  return n / (x.size + y.size - n)
+}
+/** At or above this, a new post repeats an earlier one: the same post told again. */
+export const TEXT_REPEAT = 0.4
+/** The recent post that the new one repeats in its wording, or null. */
+export const repeatsPost = (text: string, recent: string[]) => recent.find(r => r && textSimilarity(text, r) >= TEXT_REPEAT) ?? null

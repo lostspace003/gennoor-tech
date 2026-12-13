@@ -1,6 +1,7 @@
 import { listAllLmsCourses, type LmsCourse } from '@/lib/lms'
 import { offerOf, priceOf } from '@/lib/lms-access'
 import { readBlob, writeBlob } from '@/lib/social/studio'
+import { credentials } from '@/data/credentials'
 import { COMPLIMENTARY, FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
 import { fetchUdemyCourses, isNew, mergeSeen, type FoundCourse } from './discover'
 import type { Catalogue, Subject } from './weekly'
@@ -94,6 +95,12 @@ export async function liveCatalogue(): Promise<Catalogue> {
     // The page announces a course that just appeared or is on the way.
     pageNew: await Promise.all(ordered.filter(f => isNew(f, today) || f.status === 'upcoming').map(async f => ({ ...(await subject(f, 'we')), key: `new-${f.key}` }))),
     missing: missingRecord(udemy),
+    // The owner's side of a post's angle: what is new in their work right now.
+    recentWork: [
+      ...found.filter(f => isNew(f, today)).map(f => `New: my course "${f.title}" is now out${f.source === 'udemy' ? ' on Udemy' : ' in the Gennoor Learning Studio'}.`),
+      ...found.filter(f => f.status === 'upcoming').map(f => `Coming: I am building a new course, "${f.title}" (no date set).`),
+      ...credentials.filter(c => Date.parse(`${today}T12:00:00Z`) - Date.parse(`${c.earned}T12:00:00Z`) <= 90 * 86_400_000).map(c => `Recent: I passed ${c.code} (${c.name}) on ${c.earned}.`),
+    ],
   }
   cache = { at: Date.now(), cat }
   return cat

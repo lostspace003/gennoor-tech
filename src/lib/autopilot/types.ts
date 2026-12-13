@@ -170,11 +170,18 @@ export interface Slot {
   postType?: ProfileType | PageType
   /** The weekly plan: what the post is about and the only facts it may use. A news post gets its story on the day. */
   subject?: { key: string; title: string; facts: string[]; link?: { label: string; url: string } }
+  /** The weekly plan: what is happening in the market this week, found as the post is drafted (the angle comes from it). */
+  context?: TopicIdea[]
+  /** The weekly plan: how the post opens and how it ends, so consecutive posts differ (see SHAPES in weekly.ts). */
+  shape?: string
+  ending?: string
+  /** The angle the writer chose: why this post matters to the reader now. */
+  angle?: string
 }
 
 export interface DayPlan { date: string; weekly?: boolean; researchedAt?: string; researchAttempts: number; researchError?: string; slots: Slot[]; digestSent?: boolean }
 
-export interface HistoryEntry { at: string; title: string; postType?: string; subjectKey?: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
+export interface HistoryEntry { at: string; title: string; postType?: string; subjectKey?: string; shape?: string; ending?: string; text?: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
 
 export interface State {
   config: Config

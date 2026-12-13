@@ -2,7 +2,7 @@ import { randomBytes } from 'crypto'
 import { hhmmToMinutes, isWeekend, localParts, zonedToUtc } from './time'
 import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea } from './types'
 import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, vendorCounts, type Embed } from './variety'
-import { addDays, mondayOf, nextPageType, nextProfileType, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, subjectsFor, timesOn, type Catalogue } from './weekly'
+import { addDays, mondayOf, nextEnding, nextPageType, nextProfileType, nextShape, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, repeatsPost, subjectsFor, timesOn, type Catalogue } from './weekly'
 import { postProblems } from '@/lib/writing-rules'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
@@ -12,7 +12,7 @@ export interface Deps {
   load(): Promise<State>
   save(s: State): Promise<void>
   research(ctx: { date: string; weekend: boolean; cfg: Config; recent: string[]; avoidVendors?: string[]; recentFormats?: string[]; pillars?: string[] }): Promise<TopicIdea[]>
-  generate(ctx: { slot: Slot; cfg: Config; notes: string[]; recentHooks?: string[] }): Promise<{ draftId: string; text: string; verdict: 'pass' | 'revise'; notes: string[]; variant?: string }>
+  generate(ctx: { slot: Slot; cfg: Config; notes: string[]; recentHooks?: string[] }): Promise<{ draftId: string; text: string; verdict: 'pass' | 'revise'; notes: string[]; variant?: string; angle?: string }>
   /** null when the draft was deleted. publishedAs lists targets it was already posted to (by hand or by us). */
   draft(id: string): Promise<{ text: string; publishedAs: TargetKey[] } | null>
   approve(id: string): Promise<void>
@@ -23,7 +23,7 @@ export interface Deps {
   /** Embeddings for the meaning-based repeat check. Optional: without it, the word-overlap check is used alone. */
   embed?: Embed
   /** Posts made outside the autopilot (Social Studio, blog shares) in the last 30 days, so they are not repeated either. */
-  pastPosts?(): Promise<{ at: string; title: string; hook?: string }[]>
+  pastPosts?(): Promise<{ at: string; title: string; hook?: string; text?: string }[]>
   /** HTML buttons for an alert email that act on a slot without signing in (signed, expiring links). */
   links?(slotId: string, actions: EmailAction[]): string
   /**
@@ -136,11 +136,30 @@ export async function planDay(d: Deps, s: State, today: string, weekend: boolean
 /** Everything the writer of a weekly-plan post was allowed to use: the fact sheet, the subject and, for news, the story. */
 export const factsOf = (slot: Slot, factSheet: string[]) => [
   ...factSheet, ...(slot.subject?.facts || []), ...(slot.topic?.facts || []), slot.topic?.angle || '', slot.topic?.why || '', slot.topic?.date || '',
+  ...(slot.context || []).flatMap(c => [...(c.facts || []), c.angle || '', c.date || '']),
 ].join('\n')
 
 /** What breaks the rules in a weekly-plan post. Empty for the old daily slots, which the reviewer alone checks. */
 export const ruleProblems = (slot: Slot, text: string, factSheet: string[]) =>
-  slot.stream ? postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news' }) : []
+  slot.stream ? postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news', questionOpening: slot.shape === 'question' }) : []
+
+/** What the weekly plan's posts said in the last four weeks, for the repeat check. */
+const recentTexts = async (d: Deps, s: State, now: Date) => [
+  ...s.history.filter(h => h.text && Date.parse(h.at) > now.getTime() - 28 * 86_400_000).map(h => h.text!),
+  ...(d.pastPosts ? (await d.pastPosts().catch(() => [])).filter(p => p.text && Date.parse(p.at) > now.getTime() - 28 * 86_400_000).map(p => p.text!) : []),
+]
+
+/**
+ * The market side of a post's angle: what is changing this week for AI and Microsoft professionals (a release, an
+ * exam that is new or retiring, a shift in hiring). Found as the post is drafted; a story another recent post
+ * already leaned on is left out. Failing to find any is fine: the subject is then the angle.
+ */
+async function marketFor(d: Deps, s: State, slot: Slot, now: Date): Promise<Slot['context']> {
+  const used = Object.values(s.days).flatMap(x => x.slots).filter(x => x.context?.length && Date.parse(x.at) > now.getTime() - 14 * 86_400_000).flatMap(x => x.context!.map(c => c.title))
+  const ideas = await d.research({ date: slot.date, weekend: slot.weekend, cfg: s.config, recent: used, pillars: ['market'] })
+  const fresh = await freshIdeas(ideas, used.map(title => ({ title })), undefined, now)
+  return fresh.filter(i => i.facts?.length).slice(0, 2).map(i => ({ ...i, facts: i.facts!.slice(0, 5) }))
+}
 
 /**
  * Plans the coming days (today and `aheadDays - 1` more) that have no weekly plan yet: one slot for each post time of
@@ -250,7 +269,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     // 0. The weekly plan: the days ahead are planned, so today is already planned and needs no research.
     const weekly = await planWeek(d, s, now).catch((e: any) => { out.push(`weekly plan failed: ${String(e?.message || e).slice(0, 200)}`); return 0 })
     if (weekly) out.push(`planned ${weekly} posts ahead`)
-    const factSheet = cfg.plan === 'weekly' && d.catalogue ? (await d.catalogue().catch(() => null))?.factSheet || [] : []
+    const catalogue = cfg.plan === 'weekly' && d.catalogue ? await d.catalogue().catch(() => null) : null
+    const factSheet = catalogue ? [...catalogue.factSheet, ...(catalogue.recentWork || [])] : []
 
     // 1. Plan today: research the day's topics once the research time has passed.
     let day = s.days[today]
@@ -306,6 +326,14 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
             continue
           }
         }
+        // The weekly plan: the angle's market context, and how this post opens and ends (never as the last one did).
+        if (slot.stream && slot.postType !== 'news' && !slot.context) slot.context = await marketFor(d, s, slot, now).catch(() => [])
+        if (slot.stream && !slot.shape) {
+          const shaped = s.history.filter(h => h.shape)
+          slot.shape = nextShape(shaped.map(h => h.shape!), (catalogue?.career || []).some(c => c.key.startsWith('training-')))
+          slot.ending = nextEnding(shaped.map(h => h.ending || ''))
+        }
+        const pastTexts = slot.stream ? await recentTexts(d, s, now) : []
         const notes: string[] = []
         // Oldest first, newest last, each opening once: the writer is shown the newest of these (it used to get the oldest).
         const openings = [...s.history.map(h => ({ at: h.at, hook: h.hook || '' })), ...(d.pastPosts ? (await d.pastPosts().catch(() => [])).map(p => ({ at: p.at, hook: p.hook || '' })) : [])]
@@ -322,6 +350,8 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
             // The weekly plan's rules, checked by code: whatever the reviewer said, a post that breaks one is rewritten.
             const broken = ruleProblems(slot, result.text, factSheet)
             if (broken.length) { notes.push(...broken); slot.regens = r + 1; result = { ...result, verdict: 'revise', notes: broken }; continue }
+            // No repeats: a post too close in wording to one of the last four weeks is written again.
+            if (repeatsPost(result.text, pastTexts)) { const n = 'The post repeats the wording of a recent post. Write it with a different angle, opening and words.'; notes.push(n); slot.regens = r + 1; result = { ...result, verdict: 'revise', notes: [n] }; continue }
             if (result.verdict === 'pass') break
             notes.push(...result.notes.slice(0, 4))
             slot.regens = r + 1
@@ -340,6 +370,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         if (!result) continue
         slot.draftId = result.draftId
         slot.variant = result.variant
+        if (result.angle) slot.angle = result.angle.slice(0, 300)
         // "They can do posting automatically" (owner, 20 November 2026, on a post held for a remark about style).
         // A post the reviewer still questions after every rewrite is held only if something a rule can name is
         // wrong with it. What code can see (a banned topic, an opening that repeats a recent post, a poll that is
@@ -349,6 +380,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
         const repeats = slot.kind === 'poll' ? null : echoedHook(result.text, recentHooks)
         // A broken rule of the weekly plan is never waved through by the last look: the post is held.
         const broken = ruleProblems(slot, result.text, factSheet)
+        if (slot.stream && repeatsPost(result.text, pastTexts)) broken.push('It repeats the wording of a recent post.')
         if (broken.length) result = { ...result, verdict: 'revise', notes: broken }
         let remarks: string[] = []
         if (result.verdict !== 'pass' && !banned && !repeats && !broken.length && slot.kind !== 'poll' && d.lastLook) {
@@ -361,7 +393,7 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           await d.approve(result.draftId)
           slot.status = 'ready'
           slot.reason = remarks.length ? `goes out as written: after ${slot.regens} rewrites the reviewer still asked for "${remarks.join(' | ').slice(0, 240)}", and no rule is broken` : undefined
-          const h = s.history.find(x => x.slotId === slot.id); if (h) h.hook = firstLine(result.text)
+          const h = s.history.find(x => x.slotId === slot.id); if (h) { h.hook = firstLine(result.text); if (slot.stream) { h.shape = slot.shape; h.ending = slot.ending; h.text = result.text.slice(0, 1500) } }
           out.push(`${slot.id}: draft ready`)
           // In review mode nothing posts until you say so: email the draft with one-click buttons.
           if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)

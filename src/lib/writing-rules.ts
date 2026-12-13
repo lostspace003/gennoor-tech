@@ -187,12 +187,14 @@ export const PRO_TRUTH = `ALWAYS TRUE
 
 /** How a post on the profile or the page is written. */
 export const PRO_CRAFT = `HOW TO WRITE THE POST
-1. One post, one idea.
+0. First choose the ANGLE: one real, current thing from THE MARKET THIS WEEK or WHAT IS NEW IN MY WORK that makes this post matter now, linked to the subject where you can (a new release and the course that teaches it; an exam that is changing and what you did to pass it). The angle is one line: why this matters to the reader this week. Never force a link that is not true; if nothing current fits, the subject itself is the angle.
+1. One post, one idea. Prove it with one real fact from the record (an exam passed, a course built, a number from the facts).
+1a. Give the reader something useful (a step, a check, a lesson) BEFORE any offer or link.
 2. The first line is the whole post in miniature and must stop the scroll: under 12 words, concrete, a little surprising (a number from the facts, a decision, a small scene, a result). Never a greeting, "Excited to", "Thrilled", "Happy to share", "Did you know", "Big news", a definition or a question as the first line.
 3. Short lines and short paragraphs. Plain text only: no bold, no **, no ◆, no 💡, no →, no ✓, no emoji, no bullets made of symbols (a plain "-" list is fine when items are truly parallel).
 4. Under 180 words in all. Shorter is better.
 5. Be specific: the exam, the product, the step, the number from the facts. If a sentence could sit in anyone's post, cut it.
-6. End with one clear next step or one specific question the reader can answer from their own work. Never "Thoughts?", "Agree?" or "What do you think?".
+6. Open and end the way the notes ask (the opening shape and the ending change from post to post). Never end with "Thoughts?", "Agree?" or "What do you think?". Opinions and lessons are yours to state; events, numbers, names and stories must come from the facts.
 7. No link in the post. If there is a link, say "Link in the first comment." (it is posted by itself).
 8. Hashtags: 2 or 3, on the last line only, CamelCase, specific (#AI103, #AzureAI, #ClaudeCode).
 9. Different every time: the notes list recent openings; do not reuse their first words or their shape.`
@@ -220,7 +222,9 @@ Answer "revise" and quote the exact words if any of these is true:
 - the first line is weak, generic, a greeting or a question;
 - it explains an exam code or a product name the reader already knows;
 - it is restyled (bold letters, **, ◆, 💡, emoji), runs past 180 words, or does not have 2 or 3 hashtags on the last line;
-- it promises a result, names a customer, or calls something "free".
+- it promises a result, names a customer, or calls something "free";
+- no real fact from the record proves the point, or the offer or link comes before anything useful for the reader;
+- it does not open or end the way the editor's notes ask, or a story is told that is not in the facts.
 Answer "pass" when a working AI professional would read it to the end and know what to do next.
 
 RULES THE WRITER WAS GIVEN:
@@ -242,7 +246,7 @@ const wordsOf = (s: string) => s.replace(/(^|\s)#[A-Za-z][\w]*/g, ' ').split(/\s
  * `facts` is everything the writer was given (the fact sheet and this post's facts): a number in the post that is
  * not among them is a made-up number. Small counts (up to 10) are allowed, so "3 steps" is fine.
  */
-export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string; news?: boolean; maxWords?: number }): string[] {
+export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string; news?: boolean; maxWords?: number; questionOpening?: boolean }): string[] {
   const out: string[] = []
   const t = (text || '').replace(/\r\n?/g, '\n').trim()
   if (!t) return ['The post is empty.']
@@ -262,7 +266,7 @@ export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string
   if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|io|ai|net|org|in)\/\S*/i.test(t)) out.push('It has a link. The link goes in the first comment.')
   const firstWords = wordsOf(first).length
   if (firstWords > 14) out.push(`The first line is ${firstWords} words. Make it under 14.`)
-  if (WEAK_OPENING.test(first) || /\?\s*$/.test(first)) out.push(`The first line is weak ("${first.slice(0, 60)}"). Open with a concrete claim, a number from the facts or a small scene.`)
+  if (WEAK_OPENING.test(first) || (!o.questionOpening && /\?\s*$/.test(first))) out.push(`The first line is weak ("${first.slice(0, 60)}"). Open with a concrete claim, a number from the facts or a small scene.`)
   const unquoted = t.replace(/"[^"\n]*"|“[^”\n]*”/g, ' ')
   if (o.voice === 'I' && !/\b(I|I'm|I've|I'd|my|me)\b/.test(unquoted)) out.push('It does not speak as "I". This is the owner\'s own post.')
   if (o.voice === 'we') { const m = unquoted.match(/\b(I|I'm|I've|I'd|my|me)\b/); if (m) out.push(`It says "${m[0]}". The page speaks as "we".`) }
