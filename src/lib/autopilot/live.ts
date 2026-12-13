@@ -362,7 +362,8 @@ export function liveDeps(): Deps {
     approve: async id => { await mutateDraft(id, x => { if (x.status === 'draft') x.status = 'approved' }) },
     // The weekly plan's page repost carries the profile post's address; the old daily plan's never did.
     commentAgain: (id, target, urn) => commentAgain(id, target, urn),
-    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, ...(opts.weekly && opts.reshareOf ? { reshareOf: opts.reshareOf } : {}) }),
+    // A weekly-plan post was checked by the engine as it went out (ruleProblems); the old daily plan's are checked here.
+    publish: (id, target, opts) => publishNew(id, target, { commentary: opts.commentary, checked: !!opts.weekly, ...(opts.weekly && opts.reshareOf ? { reshareOf: opts.reshareOf } : {}) }),
     tokens: async () => {
       const s = await getLinkedInState()
       const days = (iso?: string) => (iso ? Math.floor((Date.parse(iso) - Date.now()) / 86_400_000) : -1)

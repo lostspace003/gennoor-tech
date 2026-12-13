@@ -27,6 +27,7 @@ function pipe(draft: BlogDraft) {
     merge: async () => { w.merges++; if (w.mergeErr) throw new Error(w.mergeErr); w.pr = { state: 'closed', merged: true } },
     isLive: async () => w.live,
     linkedinReady: async () => w.ready,
+    directShare: true,
     share: async (_d, t) => { if (w.shareErr[t]) throw new Error(w.shareErr[t]); w.shares.push(t); return { urn: `urn:${t}` } },
     alert: async s => { w.alerts.push(s) },
   }

@@ -20,6 +20,8 @@ export interface PipelineDeps {
   isLive(slug: string): Promise<boolean>
   /** Which LinkedIn destinations are connected and have a valid login. */
   linkedinReady(): Promise<Record<Target, boolean>>
+  /** Straight sharing of an article to LinkedIn. Off on the live site since 13 December 2026 (see the live stage); the checks turn it on to keep its code tested. */
+  directShare?: boolean
   share(d: BlogDraft, target: Target): Promise<{ urn: string }>
   alert(subject: string, html: string, key: string): Promise<void>
 }
@@ -89,7 +91,10 @@ export async function pipelineTick(deps: PipelineDeps): Promise<string[]> {
     // 3. Live -> shared on LinkedIn, company page first, then your profile
     if (p.stage === 'live') {
       // An article the daily blog wrote is never shared, even one submitted before 4 December 2026 with sharing on (owner).
-      if (!p.shareToLinkedIn || draft.auto) { await deps.update(id, d => { d.pipeline!.stage = 'done' }); continue }
+      // And since 13 December 2026 no article is shared straight to LinkedIn: the company page posts only its weekly
+      // repost of the owner's profile, and every post follows the writing rules. An article reaches LinkedIn through
+      // the weekly plan, as a profile post of its own with the article in the first comment.
+      if (!p.shareToLinkedIn || draft.auto || !deps.directShare) { await deps.update(id, d => { d.pipeline!.stage = 'done'; if (p.shareToLinkedIn && !draft.auto) d.pipeline!.note = 'Not shared straight to LinkedIn: the weekly plan turns it into a profile post, with the article in the first comment.' }); continue }
       const ready = await deps.linkedinReady()
       for (const t of TARGETS) {
         if ((draft.shared || {})[t]) continue

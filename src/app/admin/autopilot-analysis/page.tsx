@@ -28,13 +28,11 @@ interface SaleCourse { key: string; kind: string; title: string; enrolments: num
 interface Sales { totals: { payments: number; usd: number; inr: number; enrolments: number; learnersJoined: number }; daily: { day: string; enrolments: number; usd: number; inr: number }[]; courses: SaleCourse[] }
 interface Data {
   from: string; to: string; today: string; rows: PostRow[]; notMeasured: string[]; commentsRead: { profile: string | null; page: string | null }
-  reach: Reach | null; history: Record<string, { pageFollowers?: number; udemyStudents?: number }>; sales: Sales | null; salesProblem: string | null
+  reach: Omit<Reach, 'unavailable'> | null; history: Record<string, { pageFollowers?: number; udemyStudents?: number }>; sales: Sales | null; salesProblem: string | null
 }
 type Source = 'all' | 'linkedin' | 'website' | 'udemy'
-const UNAVAILABLE = 'unavailable'
 /** A sum of figures that may be missing: null when none of them could be read. */
 const total = (xs: (number | null | undefined)[]) => (xs.some(x => typeof x === 'number') ? xs.reduce<number>((n, x) => n + (x || 0), 0) : null)
-const shown = (n: number | null) => (n === null ? <span className="text-base font-medium text-gray-500">{UNAVAILABLE}</span> : num(n))
 const mondayYMD = (ymd: string) => { const d = new Date(`${ymd}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10) }
 const KIND_LABEL: Record<string, string> = { studio: 'Learning Studio', short: 'Short course', claude: 'Claude course' }
 
@@ -187,6 +185,8 @@ export default function AutopilotAnalysisPage() {
   }, [data])
   const topReach = posted.filter(r => typeof stat(r)?.impressions === 'number').sort((a, b) => stat(b)!.impressions! - stat(a)!.impressions!).slice(0, 8)
   const show = (x: Source) => source === 'all' || source === x
+  // LinkedIn's columns only when LinkedIn gave figures for any post.
+  const hasStats = !!data?.reach && Object.keys(data.reach.posts).length > 0
   const sum = useMemo(() => summarise(rows, data?.from || from, data?.to || to), [rows, data, from, to])
   const types = useMemo(() => [...new Set((data?.rows || []).map(r => r.postType))], [data])
   const filtered = account !== 'all' || postType !== 'all' || status !== 'all' || course !== 'all'
@@ -198,15 +198,15 @@ export default function AutopilotAnalysisPage() {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map(r => ({ Day: r.date, Account: r.account === 'profile' ? 'Profile' : 'Page', Repost: r.repost ? 'yes' : 'no', 'Post type': cell(label(r.postType)), Post: cell(r.title), Status: STATUS_LABEL[r.status], Impressions: stat(r)?.impressions ?? '', Reactions: stat(r)?.reactions ?? '', 'Comments (LinkedIn)': stat(r)?.comments ?? '', Reposts: stat(r)?.reposts ?? '', Clicks: stat(r)?.clicks ?? '', 'Comments read': r.comments ?? '', Note: cell(r.reason || '') }))), 'Posts')
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sum.perWeek.map(w => ({ 'Week of': w.week, Posted: w.posted, Planned: w.planned, 'Not posted': w.notPosted }))), 'By week')
     if (data.sales) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(saleRows.map(c => ({ Course: cell(c.title), Kind: KIND_LABEL[c.kind] || c.kind, Enrolments: c.enrolments, Payments: c.payments, Rupees: Math.round(c.inr), Dollars: Math.round(c.usd * 100) / 100, Coupons: c.coupons }))), 'Website sales')
-    if (data.reach?.udemy) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(udemyRows.map(c => ({ Course: cell(c.title), Students: c.students ?? UNAVAILABLE, Reviews: c.reviews ?? UNAVAILABLE, Rating: c.rating ?? UNAVAILABLE, Published: c.published ? 'yes' : 'no' }))), 'Udemy')
+    if (data.reach?.udemy) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(udemyRows.map(c => ({ Course: cell(c.title), Students: c.students ?? '', Reviews: c.reviews ?? '', Rating: c.rating ?? '', Published: c.published ? 'yes' : 'no' }))), 'Udemy')
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(Object.entries(data.history).map(([d, v]) => ({ Day: d, 'Page followers': v.pageFollowers ?? '', 'Udemy students': v.udemyStudents ?? '' }))), 'Over time')
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([...(data.reach?.unavailable || []).map(u => ({ Note: `Unavailable: ${u.what}. ${u.why} What would unlock it: ${u.unlock}` })), { Note: `Period ${data.from} to ${data.to}. Filters: account ${account}, type ${postType}, status ${status}, course ${course}.` }, ...data.notMeasured.map(n => ({ Note: n }))]), 'How it is counted')
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ Note: `Period ${data.from} to ${data.to}. Filters: account ${account}, type ${postType}, status ${status}, course ${course}.` }, ...data.notMeasured.map(n => ({ Note: n }))]), 'How it is counted')
     XLSX.writeFile(wb, `gennoor-autopilot-${data.from}-to-${data.to}.xlsx`)
   }
 
   return (
     <AdminPage title="Autopilot analysis" description="What the autopilot posted and what came of it: LinkedIn's figures, followers, website sales and Udemy students."
-      info="A figure that cannot be read says unavailable, and the end of the page says why and what would make it readable. Nothing here is estimated."
+      info="Only figures the site really reads are shown: LinkedIn's own numbers for the connected accounts, the Learning Studio's sales and enrolments, and Udemy. Nothing here is estimated."
       actions={<><button type="button" onClick={() => load(true)} disabled={loading} className={btn}><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button><button type="button" onClick={excel} disabled={!data} className={btn}><Download className="h-3.5 w-3.5" />Download Excel</button></>}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <DateRangeFilter value={range} onChange={setRange} presets={[{ days: 28, label: '4 weeks' }, { days: 56, label: '8 weeks' }, { days: 91, label: '3 months' }, { days: 182, label: '6 months' }]} />
@@ -227,26 +227,27 @@ export default function AutopilotAnalysisPage() {
         <div className={loading ? 'opacity-60 transition-opacity' : ''}>
           <h2 className="!text-sm !mb-2 font-semibold text-gray-900">At a glance</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mb-4">
-            <Tile label="LinkedIn impressions" value={shown(head.impressions)} note="on the posts shown" info="Times the posts were shown on LinkedIn, as LinkedIn counts them. Unavailable where LinkedIn does not give them to the site: see the end of the page." />
-            <Tile label="Reactions, comments, reposts" value={shown(head.engagement)} note="LinkedIn's own count" />
-            <Tile label="Page followers" value={shown(head.followers)} note="company page, now" />
-            <Tile label="Website sales" value={shown(head.payments)} note={data.sales ? `${money(head.inr, 'INR')} · ${money(head.usd, 'USD')}` : 'payments in the period'} info="Payments for Learning Studio courses in the period, from the site's own records. Rupees and dollars are kept apart." />
-            <Tile label="Website enrolments" value={shown(head.enrolments)} note="paid, coupon or open" />
-            <Tile label="Udemy students" value={shown(head.students)} note="all time, from Udemy" />
+            {/* A figure the site could not read is left out (owner, 13 December 2026), so there is never an empty tile. */}
+            {head.impressions !== null && <Tile label="LinkedIn impressions" value={num(head.impressions)} note="on the posts shown" info="Times the posts were shown on LinkedIn, as LinkedIn counts them." />}
+            {head.engagement !== null && <Tile label="Reactions, comments, reposts" value={num(head.engagement)} note="LinkedIn's own count" />}
+            {head.followers !== null && <Tile label="Page followers" value={num(head.followers)} note="company page, now" />}
+            {head.payments !== null && <Tile label="Website sales" value={num(head.payments)} note={`${money(head.inr, 'INR')} · ${money(head.usd, 'USD')}`} info="Payments for Learning Studio courses in the period, from the site's own records. Rupees and dollars are kept apart." />}
+            {head.enrolments !== null && <Tile label="Website enrolments" value={num(head.enrolments)} note="paid, coupon or open" />}
+            {head.students !== null && <Tile label="Udemy students" value={num(head.students)} note="all time, from Udemy" />}
           </div>
 
-          {show('linkedin') && (
+          {show('linkedin') && (topReach.length > 0 || followerLine.length > 0) && (
             <div className="grid lg:grid-cols-2 gap-3 mb-4">
-              <Bars title="Most seen posts" note="LinkedIn impressions" rows={topReach.map(r => ({ name: `${nice(r.date)} · ${r.account === 'page' ? 'Page' : 'Profile'} · ${r.title}`, n: stat(r)!.impressions! }))} empty="No impressions could be read for these posts: see the end of the page." />
-              <Columns title="Company page followers" note="once a day" unit="followers" points={followerLine} empty="Not read yet: the site reads them once a day from now on." />
+              {topReach.length > 0 && <Bars title="Most seen posts" note="LinkedIn impressions" rows={topReach.map(r => ({ name: `${nice(r.date)} · ${r.account === 'page' ? 'Page' : 'Profile'} · ${r.title}`, n: stat(r)!.impressions! }))} empty="" />}
+              {followerLine.length > 0 && <Columns title="Company page followers" note="once a day" unit="followers" points={followerLine} empty="" />}
             </div>
           )}
-          {show('website') && (
+          {show('website') && data.sales && (
             <div className="grid lg:grid-cols-2 gap-3 mb-4">
-              <Columns title="Website enrolments per week" note={course === 'all' ? 'every course' : 'all courses; by course in the table'} unit="enrolments" points={enrolWeeks} empty={data.salesProblem || 'No enrolments in this period.'} />
+              <Columns title="Website enrolments per week" note={course === 'all' ? 'every course' : 'all courses; by course in the table'} unit="enrolments" points={enrolWeeks} empty="No enrolments in this period." />
               <section className={`${card} overflow-hidden min-w-0`}>
                 <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Website sales by course</h2><Link href="/admin/learner-analytics" className="text-xs text-primary-700 underline">Learners</Link></div>
-                {data.salesProblem ? <p className="px-4 py-3 text-xs text-amber-800">{data.salesProblem}</p> : !saleRows.length ? <p className="px-4 py-3 text-xs text-gray-500">No sales or enrolments in this period.</p> : (
+                {!saleRows.length ? <p className="px-4 py-3 text-xs text-gray-500">No sales or enrolments in this period.</p> : (
                   <div className="overflow-x-auto"><table className="w-full text-[13px]">
                     <thead className="text-xs text-gray-500 text-left"><tr className="border-b border-gray-100"><th className="px-4 py-2 font-medium">Course</th><th className="px-2 py-2 font-medium text-right">Enrolled</th><th className="px-2 py-2 font-medium text-right">Paid</th><th className="px-4 py-2 font-medium text-right">Revenue</th></tr></thead>
                     <tbody>{saleRows.slice(0, 12).map(c => (
@@ -261,18 +262,18 @@ export default function AutopilotAnalysisPage() {
               </section>
             </div>
           )}
-          {show('udemy') && (
+          {show('udemy') && !!data.reach?.udemy?.length && (
             <section className={`${card} mb-4 overflow-hidden`}>
-              <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Udemy courses</h2><span className="text-xs text-gray-500">students all time; revenue is not given by Udemy</span></div>
-              {!data.reach?.udemy ? <p className="px-4 py-3 text-xs text-gray-500">Udemy could not be read: see the end of the page.</p> : !udemyRows.length ? <p className="px-4 py-3 text-xs text-gray-500">No Udemy course matches.</p> : (
+              <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Udemy courses</h2><span className="text-xs text-gray-500">students all time</span></div>
+              {!udemyRows.length ? <p className="px-4 py-3 text-xs text-gray-500">No Udemy course matches.</p> : (
                 <div className="overflow-x-auto"><table className="w-full text-[13px]">
                   <thead className="text-xs text-gray-500 text-left"><tr className="border-b border-gray-100"><th className="px-4 py-2 font-medium">Course</th><th className="px-2 py-2 font-medium text-right">Students</th><th className="px-2 py-2 font-medium text-right">Reviews</th><th className="px-4 py-2 font-medium text-right">Rating</th></tr></thead>
                   <tbody>{udemyRows.map(c => (
                     <tr key={c.id} className="border-b border-gray-100 last:border-0">
                       <td className="px-4 py-2 text-gray-900 min-w-[11rem]">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:underline">{c.title}</a> : c.title}{!c.published && <span className="text-xs text-gray-500"> · not published</span>}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-gray-700">{c.students === null ? <span className="text-gray-500">{UNAVAILABLE}</span> : num(c.students)}</td>
-                      <td className="px-2 py-2 text-right tabular-nums text-gray-700">{c.reviews === null ? <span className="text-gray-500">{UNAVAILABLE}</span> : num(c.reviews)}</td>
-                      <td className="px-4 py-2 text-right tabular-nums text-gray-700">{c.rating === null ? <span className="text-gray-500">{UNAVAILABLE}</span> : c.rating.toFixed(1)}</td>
+                      <td className="px-2 py-2 text-right tabular-nums text-gray-700">{c.students === null ? <span className="text-gray-500">–</span> : num(c.students)}</td>
+                      <td className="px-2 py-2 text-right tabular-nums text-gray-700">{c.reviews === null ? <span className="text-gray-500">–</span> : num(c.reviews)}</td>
+                      <td className="px-4 py-2 text-right tabular-nums text-gray-700">{c.rating === null ? <span className="text-gray-500">–</span> : c.rating.toFixed(1)}</td>
                     </tr>))}</tbody>
                 </table></div>
               )}
@@ -306,7 +307,7 @@ export default function AutopilotAnalysisPage() {
                 <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Posts</h2><span className="text-xs text-gray-500">{num(rows.length)} in all</span></div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-[13px]">
-                    <thead className="text-xs text-gray-500 text-left"><tr className="border-b border-gray-100"><th className="px-4 py-2 font-medium">Day</th><th className="px-2 py-2 font-medium">Account</th><th className="px-2 py-2 font-medium">Kind</th><th className="px-2 py-2 font-medium">Post</th><th className="px-2 py-2 font-medium">Status</th><th className="px-2 py-2 font-medium text-right">Impressions</th><th className="px-2 py-2 font-medium text-right">Reactions</th><th className="px-2 py-2 font-medium text-right">Reposts</th><th className="px-4 py-2 font-medium text-right">Comments</th></tr></thead>
+                    <thead className="text-xs text-gray-500 text-left"><tr className="border-b border-gray-100"><th className="px-4 py-2 font-medium">Day</th><th className="px-2 py-2 font-medium">Account</th><th className="px-2 py-2 font-medium">Kind</th><th className="px-2 py-2 font-medium">Post</th><th className="px-2 py-2 font-medium">Status</th>{hasStats && <><th className="px-2 py-2 font-medium text-right">Impressions</th><th className="px-2 py-2 font-medium text-right">Reactions</th><th className="px-2 py-2 font-medium text-right">Reposts</th></>}<th className="px-4 py-2 font-medium text-right">Comments</th></tr></thead>
                     <tbody>
                       {rows.slice(pg * PER, pg * PER + PER).map(r => (
                         <tr key={r.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50 align-top">
@@ -315,7 +316,7 @@ export default function AutopilotAnalysisPage() {
                           <td className="px-2 py-2 text-gray-700">{label(r.postType)}</td>
                           <td className="px-2 py-2 text-gray-900 min-w-[14rem]">{r.title}{r.reason && <span className="block text-xs text-amber-800">{r.reason}</span>}</td>
                           <td className="px-2 py-2 whitespace-nowrap text-gray-700">{STATUS_LABEL[r.status]}</td>
-                          {(['impressions', 'reactions', 'reposts'] as const).map(k => <td key={k} className="px-2 py-2 text-right tabular-nums text-gray-700">{stat(r)?.[k] ?? <span className="text-gray-500">–</span>}</td>)}
+                          {hasStats && (['impressions', 'reactions', 'reposts'] as const).map(k => <td key={k} className="px-2 py-2 text-right tabular-nums text-gray-700">{stat(r)?.[k] ?? <span className="text-gray-500">–</span>}</td>)}
                           <td className="px-4 py-2 text-right tabular-nums text-gray-700">{stat(r)?.comments ?? r.comments ?? <span className="text-gray-500">–</span>}</td>
                         </tr>
                       ))}
@@ -328,13 +329,7 @@ export default function AutopilotAnalysisPage() {
           )}
           </>}
           <section className={`${card} p-4`}>
-            <h2 className="!text-sm !mb-1 font-semibold">Unavailable, and what would unlock it</h2>
-            <ul className="list-disc pl-5 space-y-1 text-xs text-gray-600">
-              {(data.reach?.unavailable || []).map(u => <li key={u.what}><b className="font-medium text-gray-900">{u.what}:</b> {u.why} <span className="text-gray-500">Unlock: {u.unlock}</span></li>)}
-              {!data.reach && <li>LinkedIn and Udemy could not be read just now. Press Refresh to try again.</li>}
-              {data.salesProblem && <li>{data.salesProblem}</li>}
-            </ul>
-            <h2 className="!text-sm !mt-3 !mb-1 font-semibold">How it is counted</h2>
+            <h2 className="!text-sm !mb-1 font-semibold">How it is counted</h2>
             <ul className="list-disc pl-5 space-y-1 text-xs text-gray-600">{data.notMeasured.map(n => <li key={n}>{n}</li>)}</ul>
             {data.reach && <p className="mt-2 text-xs text-gray-600">LinkedIn and Udemy last read {new Date(data.reach.readAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}.</p>}
             <p className="mt-2 text-xs text-gray-600">Comments last read: profile {data.commentsRead.profile ? new Date(data.commentsRead.profile).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'not yet'}, page {data.commentsRead.page ? new Date(data.commentsRead.page).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'not yet'} (<Link href="/admin/linkedin-comments" className="text-primary-700 underline">LinkedIn comments</Link>). The plan itself is on the <Link href="/admin/autopilot" className="text-primary-700 underline">Autopilot</Link> page.</p>

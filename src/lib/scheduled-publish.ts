@@ -1,5 +1,6 @@
 import { listDrafts, mutateDraft } from '@/lib/social/studio'
 import { publishNew } from '@/lib/social/publisher'
+import { HELD } from '@/lib/social/rules-gate'
 import { listBlogDrafts, mutateBlogDraft } from '@/lib/blog-studio'
 import { sendAdminAlert, submitBlogPost } from '@/lib/blog-publish'
 
@@ -44,10 +45,26 @@ export async function socialScheduleTick(now = new Date()): Promise<string[]> {
 
     await mutateDraft(d.id, x => { if (x.scheduled) { x.scheduled.state = 'publishing'; x.scheduled.busyAt = now.toISOString() } })
     const errors: string[] = []
-    for (const t of s.as) {
+    let held = ''
+    // The profile first; the company page then reposts it with one line (owner, 13 December 2026: the page posts a
+    // repost of the profile, nothing of its own). A page-only post goes out as the page's own, in "we".
+    const order = s.as.includes('member') ? ['member' as const, ...s.as.filter(x => x !== 'member')] : s.as
+    for (const t of order) {
       const fresh = (await listDrafts()).find(x => x.id === d.id)
       if (!fresh || fresh.published.some(p => p.as === t)) continue
-      try { await publishNew(d.id, t, { media: s.media }); out.push(`${d.id}: posted to ${t}`) } catch (e: any) { errors.push(`${t}: ${String(e?.message || e).slice(0, 160)}`) }
+      const mine = fresh.published.find(p => p.as === 'member' && !p.reshare)
+      try { await publishNew(d.id, t, { media: s.media, ...(t === 'organization' && mine ? { reshareOf: mine.urn } : {}) }); out.push(`${d.id}: posted to ${t}`) } catch (e: any) {
+        const msg = String(e?.message || e)
+        if (msg.startsWith(HELD)) { held = msg.slice(0, 600); break }
+        errors.push(`${t}: ${msg.slice(0, 160)}`)
+      }
+    }
+    if (held) {
+      // Held: not tried again. The editor fixes the words and schedules it again.
+      await mutateDraft(d.id, x => { if (x.scheduled) { x.scheduled.state = 'failed'; x.scheduled.error = held; x.scheduled.busyAt = undefined } })
+      await sendAdminAlert('A scheduled LinkedIn post was held', `<p>"${esc(name)}" was not posted: it breaks the writing rules even after a rewrite.</p><p>${esc(held)}</p><p>Open the Social studio to change it, then schedule it again.</p>`, `sched-held-${d.id}`)
+      out.push(`${d.id}: held, breaks the rules`)
+      continue
     }
     const tries = s.tries + 1
     await mutateDraft(d.id, x => {

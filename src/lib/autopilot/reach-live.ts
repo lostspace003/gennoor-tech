@@ -22,6 +22,8 @@ async function readNow(pageUrns: string[], profileUrns: string[]): Promise<Reach
     orgToken: live(s.orgAccessToken, s.orgExpiresAt), orgUrn: s.orgUrn, memberToken: live(s.accessToken, s.expiresAt), memberScope: s.scope,
     udemyToken: process.env.UDEMY_INSTRUCTOR_TOKEN, pageUrns, profileUrns, udemyUrl,
   })
+  // What could not be read goes to the log, not on the page.
+  for (const u of r.unavailable) console.warn(`[reach] not read: ${u.what}. ${u.why}`)
   const h = addToHistory(await readJson<ReachHistory>(HISTORY, { days: {} }), today(), r)
   await writeBlob(HISTORY, JSON.stringify(h), 'application/json').catch(() => {})
   return r

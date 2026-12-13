@@ -248,7 +248,7 @@ const wordsOf = (s: string) => s.replace(/(^|\s)#[A-Za-z][\w]*/g, ' ').split(/\s
  * `facts` is everything the writer was given (the fact sheet and this post's facts): a number in the post that is
  * not among them is a made-up number. Small counts (up to 10) are allowed, so "3 steps" is fine.
  */
-export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string; news?: boolean; maxWords?: number; questionOpening?: boolean }): string[] {
+export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string; news?: boolean; maxWords?: number; questionOpening?: boolean; hasLink?: boolean }): string[] {
   const out: string[] = []
   const t = (text || '').replace(/\r\n?/g, '\n').trim()
   if (!t) return ['The post is empty.']
@@ -266,6 +266,8 @@ export function postProblems(text: string, o: { voice: 'I' | 'we'; facts: string
   if (tags.length < 2 || tags.length > 3) out.push(`It has ${tags.length} hashtags. Use 2 or 3.`)
   else if (tagsOnLast !== tags.length || wordsOf(last).length) out.push('The hashtags must be alone on the last line.')
   if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|io|ai|net|org|in)\/\S*/i.test(t)) out.push('It has a link. The link goes in the first comment.')
+  // A post that promises the link in the first comment needs a link to put there (13 December 2026: the page's post said so, and none came).
+  if (o.hasLink === false && /first comment|link (is )?(below|in the comments?)/i.test(t)) out.push('It promises a link in the first comment, and there is no link to put there. Leave that line out.')
   const firstWords = wordsOf(first).length
   if (firstWords > 14) out.push(`The first line is ${firstWords} words. Make it under 14.`)
   if (WEAK_OPENING.test(first) || (!o.questionOpening && /\?\s*$/.test(first))) out.push(`The first line is weak ("${first.slice(0, 60)}"). Open with a concrete claim, a number from the facts or a small scene.`)

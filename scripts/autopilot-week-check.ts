@@ -6,8 +6,10 @@
  *
  * No secret, no network, nothing is posted.
  */
-import { tick, planWeek, type Deps } from '@/lib/autopilot/engine'
+import { tick, planWeek, assignPageReposts, ONE_A_WEEK, type Deps } from '@/lib/autopilot/engine'
 import { forPage } from '@/lib/autopilot/live'
+import { readFileSync } from 'fs'
+import { join } from 'path'
 import { zonedToUtc } from '@/lib/autopilot/time'
 import { DEFAULT_CONFIG, emptyState, type State, type TargetKey } from '@/lib/autopilot/types'
 import { ENDINGS, SHAPES, nextEnding, nextPageType, nextProfileType, nextShape, repeatsPost, textSimilarity, type Catalogue } from '@/lib/autopilot/weekly'
@@ -18,6 +20,8 @@ import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/d
 import { cleanRecord, recordSubjects } from '@/lib/autopilot/record'
 import { applyFilters, postRows, summarise } from '@/lib/autopilot/analysis'
 import { addToHistory, readReach } from '@/lib/autopilot/reach'
+import { rewriteToRules, studioProblems } from '@/lib/social/rules-gate'
+import { plainForLinkedIn } from '@/lib/linkedin-format'
 import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
@@ -144,6 +148,28 @@ ok('once a training is in use, the email stops asking for trainings, and points 
 }
 
 // ---- 2e. The results beside the plan: LinkedIn and Udemy read with a pretend network, nothing guessed
+// ---- 2f. Every LinkedIn post from any tool follows the same rules (the Social studio, scheduled and queued posts)
+async function gateCheck() {
+  const OLD = '𝗗𝗲𝗺𝗼 𝗶𝘀 𝗲𝗮𝘀𝘆. 𝗣𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝗼𝗻 𝗶𝘀 𝗵𝗮𝗿𝗱.\n\n▪ AI-103 is a Microsoft exam on building Azure AI solutions 💡\n▪ It is free → try it\n\n#AI #Azure #Agents #Cloud #Learning'
+  ok('an old-style studio post breaks the rules, and what would go out is plain (no bold letters, symbols or emoji, 3 hashtags at most)', studioProblems(OLD, 'I', [FACTS], true).length >= 2 && !/[\u{1D400}-\u{1D7FF}▪💡→]/u.test(plainForLinkedIn(OLD)) && (plainForLinkedIn(OLD).match(/#/g) || []).length === 3)
+  const asked: string[] = []
+  const fixed = await rewriteToRules(OLD, 'I', [FACTS], true, 'x', 2, async (_i, input) => { asked.push(input); return GOOD })
+  ok('it is rewritten under the rules, told what broke them, and then passes', fixed.problems.length === 0 && fixed.text.includes('AI-103') && asked.length === 1 && /WHAT BREAKS THE RULES/.test(asked[0]))
+  const stuck = await rewriteToRules(OLD, 'I', [FACTS], true, 'x', 2, async () => OLD)
+  ok('a post that still breaks them after two rewrites is held (its problems are returned)', stuck.problems.length > 0)
+  const down = await rewriteToRules(OLD, 'I', [FACTS], true, 'x', 2, async () => { throw new Error('model down') })
+  ok('if the writer cannot be reached, the post is held, not sent as it was', down.problems.length > 0)
+  ok('the page\'s voice is checked for a page post', studioProblems(GOOD, 'we', [FACTS], true).some(p => /we/.test(p)))
+  const src = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
+  ok('every way a post leaves the admin goes through the check', /if \(!opts\.checked && !opts\.reshareOf\)[\s\S]{0,200}gateDraft/.test(src('src/lib/social/publisher.ts'))
+    && /publishNew\(id, t/.test(src('src/app/api/admin/social/[id]/publish/route.ts')) && !/publishPost\(/.test(src('src/app/api/admin/social/[id]/publish/route.ts'))
+    && (src('src/lib/linkedin-queue.ts').match(/await toRules\(/g) || []).length === 3
+    && /startsWith\(HELD\)/.test(src('src/lib/scheduled-publish.ts'))
+    && !/polishPost\(/.test(src('src/app/api/admin/social/[id]/format/route.ts')) && !/formatForLinkedIn\(/.test(src('src/app/api/admin/social/[id]/route.ts')))
+  ok('an article is no longer shared straight to LinkedIn by the live site', !/directShare/.test(src('src/lib/blog-publish.ts')) && /!deps\.directShare/.test(src('src/lib/blog-pipeline.ts')))
+  ok('only the weekly plan\'s posts skip it, because the engine checked them as they went out', /checked: !!opts\.weekly/.test(src('src/lib/autopilot/live.ts')))
+}
+
 async function reachCheck() {
   const asked: string[] = []
   const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -158,10 +184,9 @@ async function reachCheck() {
   ok('the page\'s post figures and followers are read, and only for the posts asked', r.posts['urn:li:share:7400000000000000002']?.impressions === 420 && r.posts['urn:li:share:7400000000000000002']?.reposts === 2 && !r.posts['urn:li:share:7400000000000000099'] && r.pageFollowers === 1234)
   ok('the profile is not asked without the member analytics permission, and says so', !asked.some(a => a.includes('memberCreatorPostAnalytics')) && r.unavailable.some(u => u.what.startsWith('Profile post')))
   ok('Udemy students are read; a course without a count is unavailable, not 0', r.udemy?.[0].students === 5100 && r.udemy?.[0].rating === 4.6 && r.udemy?.[0].url === 'https://www.udemy.com/course/ai-900-weekend/' && r.udemy?.[1].students === null)
-  ok('saves, profile followers and Udemy revenue are listed as unavailable with what would unlock them', ['Saves', 'Profile followers', 'Udemy revenue'].every(w => r.unavailable.some(u => u.what === w && u.why && u.unlock)))
   ok('only reads: every request is a GET', asked.length > 0 && asked.every(a => a.startsWith('GET ')))
   const none = await readReach({ pageUrns: [], profileUrns: [], udemyUrl }, fake)
-  ok('nothing connected: every figure is unavailable, none is 0', none.pageFollowers === null && none.udemy === null && Object.keys(none.posts).length === 0 && none.unavailable.length >= 5)
+  ok('nothing connected: no figure is made up (none is 0), and why is kept for the log', none.pageFollowers === null && none.udemy === null && Object.keys(none.posts).length === 0 && none.unavailable.length === 3)
   const refused = await readReach({ orgToken: 't', orgUrn: 'urn:li:organization:123', memberToken: 'm', memberScope: 'r_member_postAnalytics', pageUrns: [], profileUrns: ['urn:li:share:7400000000000000001'], udemyUrl }, fake)
   ok('a refusal from LinkedIn is said with its number, not hidden', refused.unavailable.some(u => u.why.includes('403')))
   const h = addToHistory(addToHistory({ days: {} }, '2026-12-12', r), '2026-12-13', none)
@@ -232,22 +257,35 @@ async function week() {
   const slots = days.flatMap(x => x.slots.filter(sl => sl.stream))
   ok('seven days are planned ahead', days.length === 7, days.map(x => x.date).join(' '))
   ok('the profile posts 4 times in the week', slots.filter(x => x.stream === 'profile').length === 4)
-  // Today is a Sunday, the last day of last week: from Monday, the new week has the page's two own posts.
-  const pageNext = slots.filter(x => x.stream === 'page' && x.date >= '2026-12-14')
-  ok('the page posts 2 times a week of its own (no new course to announce)', pageNext.length === 2 && !pageNext.some(x => new Date(`${x.date}T12:00:00Z`).getUTCDay() === 0), pageNext.map(x => x.date).join(' '))
-  ok('and 3 times when there is a new course', await (async () => { const h3 = harness(); h3.d.catalogue = async () => ({ ...CAT, pageNew: [{ key: 'up-x', title: 'X', facts: ['We are building a new course, "X". It comes in January.'] }] }); h3.store.s.config.week = { ...h3.store.s.config.week, aheadDays: 14 }; await planWeek(h3.d, h3.store.s, h3.w.now); return Object.values(h3.store.s.days).flatMap(x => x.slots).filter(x => x.stream === 'page' && x.date >= '2026-12-14' && x.date <= '2026-12-20').length === 3 })())
+  // The owner, 13 December 2026: the page posts once a week, a repost of one profile post; nothing of its own.
+  ok('the page writes no post of its own, even with a new course to announce', !slots.some(x => x.stream === 'page') && await (async () => { const h3 = harness(); h3.d.catalogue = async () => ({ ...CAT, pageNew: [{ key: 'up-x', title: 'X', facts: ['We are building a new course, "X". It comes in January.'] }] }); h3.store.s.config.week = { ...h3.store.s.config.week, aheadDays: 14 }; await planWeek(h3.d, h3.store.s, h3.w.now); return !Object.values(h3.store.s.days).flatMap(x => x.slots).some(x => x.stream === 'page') })())
+  const reposts = slots.filter(x => x.targets.organization && x.targets.organization.status === 'pending')
+  ok('the page reposts one profile post a week, the course post first', reposts.length === 1 && reposts[0].postType === 'courses', reposts.map(x => `${x.date} ${x.postType}`).join(' '))
   ok('the old daily news for today does not go out', s.days['2026-12-13'].slots[0].status === 'skipped' && s.days['2026-12-13'].slots[0].targets.organization?.status === 'skipped')
   const prof = slots.filter(x => x.stream === 'profile').sort((a, b) => a.at.localeCompare(b.at))
   ok('no two profile posts of the same kind in a row', prof.every((x, i) => i === 0 || x.postType !== prof[i - 1].postType), prof.map(x => x.postType).join(' '))
-  ok('each profile post: my profile first, the page reposts 90 minutes later', prof.every(x => x.targets.member && x.targets.organization && Date.parse(x.targets.organization.at) - Date.parse(x.targets.member.at) === 90 * 60_000))
-  ok('a page post goes to the page only', slots.filter(x => x.stream === 'page').every(x => x.targets.organization && !x.targets.member))
+  // A plan made before the change (every profile post reposted, the page's own posts) is put right on the next check.
+  ok('an older plan keeps one repost a week and sets the page\'s own posts aside', await (async () => {
+    const h4 = harness(); await tick(h4.d)
+    const all = Object.values(h4.store.s.days).flatMap(x => x.slots)
+    const pr = all.filter(x => x.stream === 'profile')
+    for (const x of pr) x.targets.organization = { status: 'pending', at: x.at, attempts: 0 }
+    const own: any = { id: '2026-12-16-g9', date: '2026-12-16', at: at('2026-12-16', '12:30').toISOString(), kind: 'post', weekend: false, stream: 'page', postType: 'course', status: 'planned', genAttempts: 0, regens: 0, updatedAt: 'x', targets: { organization: { status: 'pending', at: 'x', attempts: 0 } } }
+    h4.store.s.days['2026-12-16'].slots.push(own)
+    assignPageReposts(h4.store.s, h4.w.now)
+    const left = pr.filter(x => x.targets.organization?.status === 'pending')
+    return left.length === 1 && own.status === 'skipped' && own.targets.organization.status === 'skipped' && pr.filter(x => x.targets.organization?.reason === ONE_A_WEEK).length === pr.length - 1
+  })())
+  ok('a post that promises a link in the first comment, with no link to put there, breaks a rule', postProblems('AI-103 is open now.\n\nLink in the first comment.\n\n#AI #Azure', { voice: 'I', facts: 'AI-103 is open now.', hasLink: false }).some(p => /no link to put there/.test(p)) && !postProblems('AI-103 is open now.\n\nLink in the first comment.\n\n#AI #Azure', { voice: 'I', facts: 'AI-103 is open now.', hasLink: true }).some(p => /no link to put there/.test(p)))
+  ok('my profile first, the page reposts 90 minutes later', prof.every(x => x.targets.member) && reposts.every(x => Date.parse(x.targets.organization!.at) - Date.parse(x.targets.member!.at) === 90 * 60_000))
   ok('every post but news knows its subject and facts now', slots.every(x => x.postType === 'news' ? !x.subject : !!x.subject?.facts.length))
   ok('you are asked once for what is missing', h.w.alerts.filter(a => /needs a few facts/.test(a)).length === 1)
   await tick(h.d)
   ok('a second tick plans nothing twice and does not ask again', Object.values(h.store.s.days).flatMap(x => x.slots).length === slots.length + 1 && h.w.alerts.filter(a => /needs a few facts/.test(a)).length === 1)
 
-  // Monday's profile post: drafted, checked, published; the page reposts it.
+  // Monday's profile post: drafted, checked, published; the page reposts it (it is the week's course post).
   const mon = prof.find(x => x.date === '2026-12-14')!
+  ok('Monday\'s post is the course post the page reposts', mon.postType === 'courses' && !!mon.targets.organization)
   h.w.now = at('2026-12-14', '05:00'); await tick(h.d)
   const monNow = () => h.store.s.days['2026-12-14'].slots.find(x => x.id === mon.id)!
   ok('Monday\'s post is drafted ahead and passes the rules', monNow().status === 'ready', `${monNow().status} ${monNow().reason || ''}`)
@@ -317,7 +355,7 @@ async function week() {
   ok('switching the plan back to daily plans no weekly posts', (await planWeek(h.d, h.store.s, h.w.now)) === 0)
 }
 
-week().then(reachCheck).then(() => {
+week().then(reachCheck).then(gateCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })

@@ -5,8 +5,8 @@
  *
  * Everything here only READS. Nothing is posted, liked or changed on LinkedIn or Udemy.
  *
- * A figure that cannot be read is never guessed: it is null, and `unavailable` says why in one line and what would
- * make it readable. What LinkedIn and Udemy send is a stranger's words (AGENTS.md, rule 8): only whole numbers are
+ * A figure that cannot be read is never guessed: it is null and the page leaves it out (owner, 13 December 2026: "When
+ * the figures are not available ... Not required"). `unavailable` says why, for the site's log only. What LinkedIn and Udemy send is a stranger's words (AGENTS.md, rule 8): only whole numbers are
  * kept, a post address is checked before it goes into a request, and no text from them is shown.
  *
  * The network parts take `get` (fetch) so the checks can run them on made-up answers.
@@ -44,13 +44,6 @@ export const isPostUrn = (u: unknown): u is string => typeof u === 'string' && P
 
 const headers = (token: string) => ({ Authorization: `Bearer ${token}`, 'Linkedin-Version': VERSION, 'X-Restli-Protocol-Version': '2.0.0' })
 const listParam = (urns: string[]) => `List(${urns.map(encodeURIComponent).join(',')})`
-
-/** Saves are not given to any app by LinkedIn; profile followers need a permission the site does not have. Said once. */
-export const ALWAYS_UNAVAILABLE: Unavailable[] = [
-  { what: 'Saves', why: 'LinkedIn does not give the number of saves to any app, for a profile or a page.', unlock: 'Nothing on our side can: it is shown on LinkedIn, in each post\'s analytics.' },
-  { what: 'Profile followers', why: 'LinkedIn gives a member\'s follower count only to apps approved for its member analytics permission.', unlock: 'LinkedIn approving the profile app for member analytics (r_member_profileAnalytics), then reconnecting the profile.' },
-  { what: 'Udemy revenue', why: 'Udemy\'s Instructor API gives courses, students and reviews, not money.', unlock: 'Udemy\'s revenue report (Instructor, Performance, Revenue). The site cannot read it.' },
-]
 
 /** Pure: one post's figures from an organizationalEntityShareStatistics element. */
 export function pageStats(el: unknown): { urn: string; stats: PostStats } | null {
@@ -180,7 +173,7 @@ export async function readReach(i: ReachInput, get: typeof fetch = fetch): Promi
       if (udemy.length && udemy.every(c => c.students === null)) unavailable.push({ what: 'Udemy students', why: 'Udemy sent the courses without their student counts.', unlock: 'Udemy giving num_subscribers on the Instructor API; the count is on Udemy, Instructor, Performance.' })
     } catch (e) { unavailable.push({ what: 'Udemy students, reviews and rating', why: `${e instanceof Error ? e.message : 'Udemy did not answer'}.`, unlock: 'A working Udemy instructor token (UDEMY_INSTRUCTOR_TOKEN).' }) }
   }
-  return { readAt: (i.now || new Date()).toISOString(), posts, pageFollowers, udemy, unavailable: [...unavailable, ...ALWAYS_UNAVAILABLE] }
+  return { readAt: (i.now || new Date()).toISOString(), posts, pageFollowers, udemy, unavailable }
 }
 
 /** Pure: today's followers and students added to the history, at most 400 days kept. */

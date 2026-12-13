@@ -143,7 +143,54 @@ export const factsOf = (slot: Slot, factSheet: string[]) => [
 
 /** What breaks the rules in a weekly-plan post. Empty for the old daily slots, which the reviewer alone checks. */
 export const ruleProblems = (slot: Slot, text: string, factSheet: string[]) =>
-  slot.stream ? postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news', questionOpening: slot.shape === 'question' }) : []
+  slot.stream ? postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news', questionOpening: slot.shape === 'question', hasLink: !!(slot.subject?.link?.url || slot.topic?.sources?.length) }) : []
+
+/**
+ * The company page posts once a week, and that post is a repost of one of the owner's profile posts with one line
+ * (owner, 13 December 2026: "Once a week, repost of what is presented via the profile should be good enough"). No page
+ * posts of its own: on Sunday 13 December the page's own Sunday 12:00 post went out, and the owner did not want it.
+ * The profile post most about what the page offers is the one reposted: a course, then Claude Partner work, then the
+ * owner's career, then news.
+ */
+export const PAGE_REPOST_ORDER = ['courses', 'partner', 'career', 'news']
+export const ONE_A_WEEK = 'the page reposts one profile post a week'
+export const NO_OWN_PAGE_POSTS = 'the page no longer posts its own (one repost a week instead)'
+export function assignPageReposts(s: State, now: Date): void {
+  const cfg = s.config
+  const weeks = new Map<string, Slot[]>()
+  for (const day of Object.values(s.days)) {
+    if (!day.weekly) continue
+    for (const sl of day.slots) {
+      // A page post of its own that has not gone out is set aside.
+      if (sl.stream === 'page') {
+        if (!['done', 'skipped'].includes(sl.status)) { sl.status = 'skipped'; sl.reason = NO_OWN_PAGE_POSTS }
+        for (const t of Object.values(sl.targets) as TargetState[]) if (['pending', 'held'].includes(t.status)) { t.status = 'skipped'; t.reason = NO_OWN_PAGE_POSTS }
+        continue
+      }
+      if (sl.stream === 'profile') weeks.set(mondayOf(sl.date), [...(weeks.get(mondayOf(sl.date)) || []), sl])
+    }
+  }
+  const out = (t?: TargetState) => !!t && (t.status === 'done' || t.status === 'manual')
+  for (const list of weeks.values()) {
+    const ordered = [...list].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+    let keep = ordered.find(sl => out(sl.targets.organization))
+    if (!keep && cfg.targets.organization && cfg.targets.member) {
+      const open = (sl: Slot) => sl.status !== 'skipped' && !!sl.targets.member && ['pending', 'held'].includes(sl.targets.member.status) && Date.parse(sl.targets.member.at) > now.getTime()
+      const rank = (sl: Slot) => { const i = PAGE_REPOST_ORDER.indexOf(String(sl.postType)); return i < 0 ? 9 : i }
+      // Once chosen, a post keeps the repost (so the choice does not move about), unless it can no longer go out.
+      keep = ordered.find(sl => sl.status !== 'skipped' && !!sl.targets.member && !['skipped', 'failed'].includes(sl.targets.member.status) && !!sl.targets.organization && ['pending', 'held'].includes(sl.targets.organization.status))
+        || ordered.filter(open).sort((a, b) => rank(a) - rank(b))[0]
+      if (keep) {
+        const t = keep.targets.organization
+        if (!t || (t.status === 'skipped' && t.reason === ONE_A_WEEK)) keep.targets.organization = { status: 'pending', at: iso(new Date(Date.parse(keep.targets.member!.at) + cfg.week.repostAfterMinutes * 60_000)), attempts: 0 }
+      }
+    }
+    for (const sl of ordered) {
+      const t = sl.targets.organization
+      if (sl !== keep && t && ['pending', 'held'].includes(t.status)) { t.status = 'skipped'; t.reason = ONE_A_WEEK }
+    }
+  }
+}
 
 /** What the weekly plan's posts said in the last four weeks, for the repeat check. */
 const recentTexts = async (d: Deps, s: State, now: Date) => [
@@ -190,35 +237,29 @@ export async function planWeek(d: Deps, s: State, now: Date): Promise<number> {
       const at = zonedToUtc(date, w.time, cfg.tz)
       if (at.getTime() <= now.getTime()) continue
       const hist = s.history.filter(h => h.postType)
-      let type: string | null
-      if (w.stream === 'profile') {
-        type = nextProfileType(hist.filter(h => !h.postType!.startsWith('page:')).map(h => h.postType!), profileTypesIn(cat))
-      } else {
-        const monday = mondayOf(date)
-        const thisWeek = Object.values(s.days).filter(x => x.weekly && x.date >= monday && x.date < addDays(monday, 7)).flatMap(x => x.slots).filter(x => x.stream === 'page').length
-        type = thisWeek >= pageWeekMax(cat) ? null : nextPageType(hist.filter(h => h.postType!.startsWith('page:')).map(h => h.postType!.slice(5)), pageTypesIn(cat))
-      }
+      // The page writes nothing of its own any more (assignPageReposts): only the profile's times are planned.
+      if (w.stream !== 'profile') continue
+      const type: string | null = nextProfileType(hist.filter(h => !h.postType!.startsWith('page:')).map(h => h.postType!), profileTypesIn(cat))
       if (!type) continue
       const subject = type === 'news' ? undefined : pickSubject(subjectsFor(cat, type), hist.map(h => h.subjectKey || '').filter(Boolean)) || undefined
       if (type !== 'news' && !subject) continue
+      // The page's repost is given to one post a week, afterwards (assignPageReposts).
       const targets: Slot['targets'] = {}
-      if (w.stream === 'profile') {
-        if (cfg.targets.member) targets.member = { status: 'pending', at: iso(at), attempts: 0 }
-        if (cfg.targets.organization && cfg.targets.member) targets.organization = { status: 'pending', at: iso(new Date(at.getTime() + cfg.week.repostAfterMinutes * 60_000)), attempts: 0 }
-      } else if (cfg.targets.organization) targets.organization = { status: 'pending', at: iso(at), attempts: 0 }
+      if (cfg.targets.member) targets.member = { status: 'pending', at: iso(at), attempts: 0 }
       if (!Object.keys(targets).length) continue
       const slot: Slot = {
-        id: `${date}-${w.stream === 'profile' ? 'p' : 'g'}${n + 1}`, date, at: iso(at), kind: 'post', weekend: isWeekend(new Date(`${date}T12:00:00Z`).getUTCDay()),
+        id: `${date}-p${n + 1}`, date, at: iso(at), kind: 'post', weekend: isWeekend(new Date(`${date}T12:00:00Z`).getUTCDay()),
         stream: w.stream, postType: type as Slot['postType'], subject: subject ? { key: subject.key, title: subject.title, facts: subject.facts, link: subject.link } : undefined,
         status: 'planned', genAttempts: 0, regens: 0, updatedAt: iso(now), targets,
       }
       slots.push(slot)
-      s.history.push({ at: iso(now), title: subject?.title || 'News, with what I would do about it', postType: w.stream === 'page' ? `page:${type}` : type, subjectKey: subject?.key, slotId: slot.id })
+      s.history.push({ at: iso(now), title: subject?.title || 'News, with what I would do about it', postType: type, subjectKey: subject?.key, slotId: slot.id })
     }
     s.history = s.history.slice(-200)
     s.days[date] = { date, weekly: true, researchedAt: iso(now), researchAttempts: 0, slots: [...(old?.slots || []), ...slots] }
     planned += slots.length
   }
+  assignPageReposts(s, now)
   if (planned) note(s, now, `Planned ${planned} posts for the days ahead`)
   // What the owner still has to give is asked for by email, once a week.
   if (cat?.missing.length && (!s.askedAt || now.getTime() - Date.parse(s.askedAt) > 7 * 86_400_000)) {
@@ -300,6 +341,26 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     const weekAgo = localParts(new Date(now.getTime() - 7 * 86_400_000), cfg.tz).date
     const approvedEarlier = Object.values(s.days).filter(x => x.date < today && x.date >= weekAgo)
       .flatMap(x => x.slots.filter(sl => sl.approved && sl.status === 'ready' && !sl.manual))
+    // 2e. A first comment that failed as the post went out is tried again on the next checks, for a day, four times
+    // in all; then the owner gets its words by email to add by hand (owner's page, 13 December 2026: "Link in the first
+    // comment" and no comment). It runs for a slot that is already done too: a post that went out is usually done.
+    const retryFirstComment = async (slot: Slot) => {
+      if (d.commentAgain && slot.draftId) for (const t of TARGETS) {
+        const ts = slot.targets[t]
+        if (!ts || ts.status !== 'done' || !ts.commentError || !ts.urn || (ts.commentTries || 0) >= 4) continue
+        if (now.getTime() - Date.parse(ts.doneAt || ts.at) > 86_400_000) continue
+        const r = await d.commentAgain(slot.draftId, t, ts.urn).catch((e: any) => ({ text: undefined as string | undefined, error: String(e?.message || e).slice(0, 200) }))
+        ts.commentTries = (ts.commentTries || 1) + 1
+        if (!r.error) { ts.commentError = undefined; note(s, now, `${slot.id}: the first comment on ${t} is posted now`); out.push(`${slot.id}: first comment on ${t} added`) }
+        else {
+          ts.commentError = r.error
+          if (ts.commentTries >= 4) await alertOnce('Autopilot: a post went out without its first comment', `<p>"${html(slot.subject?.title || slot.topic?.title || '')}" is on the ${t === 'organization' ? 'company page' : 'profile'}, but LinkedIn refused its first comment four times (${html(r.error)}). The post says the link is in the first comment, so please add it by hand:</p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(r.text || '')}</pre>`, `comment-${slot.id}-${t}`)
+        }
+        await d.save(s)
+      }
+    }
+    const yesterday = s.days[localParts(new Date(now.getTime() - 86_400_000), cfg.tz).date]
+    for (const slot of [...(yesterday?.slots || []), ...day.slots]) await retryFirstComment(slot)
     for (const slot of [...day.slots, ...approvedEarlier]) {
       if (slot.status === 'done' || slot.status === 'skipped') continue
       const slotAt = Date.parse(slot.at)
@@ -470,23 +531,6 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           }
           await d.save(s)
         }
-      }
-
-      // 2e. A first comment that failed as the post went out is tried again on the next checks, for a day, three
-      // times at most; then the owner gets its words by email to add by hand (owner's page, 13 December 2026: "Link
-      // in the first comment" and no comment).
-      if (d.commentAgain && slot.draftId) for (const t of TARGETS) {
-        const ts = slot.targets[t]
-        if (!ts || ts.status !== 'done' || !ts.commentError || !ts.urn || (ts.commentTries || 0) >= 4) continue
-        if (now.getTime() - Date.parse(ts.doneAt || ts.at) > 86_400_000) continue
-        const r = await d.commentAgain(slot.draftId, t, ts.urn).catch((e: any) => ({ text: undefined as string | undefined, error: String(e?.message || e).slice(0, 200) }))
-        ts.commentTries = (ts.commentTries || 1) + 1
-        if (!r.error) { ts.commentError = undefined; note(s, now, `${slot.id}: the first comment on ${t} is posted now`); out.push(`${slot.id}: first comment on ${t} added`) }
-        else {
-          ts.commentError = r.error
-          if (ts.commentTries >= 4) await alertOnce('Autopilot: a post went out without its first comment', `<p>"${html(slot.subject?.title || slot.topic?.title || '')}" is on the ${t === 'organization' ? 'company page' : 'profile'}, but LinkedIn refused its first comment four times (${html(r.error)}). The post says the link is in the first comment, so please add it by hand:</p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(r.text || '')}</pre>`, `comment-${slot.id}-${t}`)
-        }
-        await d.save(s)
       }
 
       // 2d. Close the slot once every target is settled.
