@@ -370,6 +370,41 @@ async function main() {
   is('a link in the owner\'s comment counts as the post\'s link for the rules', [commentHasLink({ firstComment: 'www.gennoor.com' }), commentHasLink({ firstComment: 'no link' }), commentHasLink({ firstLink: { url: 'https://gennoor.com' } })], [true, false, true])
   const pubSrc = readFileSync(join(process.cwd(), 'src/lib/social/publisher.ts'), 'utf8')
   is('the publisher posts the typed comment as it is, retried, and checks it again first', [/const own = cleanFirstComment\(d\.firstComment\)/.test(pubSrc), /commentWithRetry\(\{ token: o\.token, actor: o\.actor, postUrn: o\.postUrn, text: own\.text \}\)/.test(pubSrc), (pubSrc.match(/firstCommentOf\(d,/g) || []).length], [true, true, 2])
+  part('13. LinkedIn comments answered by themselves (owner: "Fully automatic"; lib/linkedin-comment-gates.ts)')
+  {
+    const A = await import('../src/lib/linkedin-comment-gates')
+    const AR = (v: string) => [{ name: 'Authentication-Results', value: v }]
+    is('an email counts as LinkedIn\'s only when the receiving server says DMARC passed for linkedin.com, in its own (first) header', [
+      A.senderVerified(AR('spf=pass; dkim=pass header.d=linkedin.com; dmarc=pass action=none header.from=linkedin.com; compauth=pass')),
+      A.senderVerified(AR('spf=fail; dmarc=fail action=quarantine header.from=linkedin.com')),
+      A.senderVerified([...AR('dmarc=fail header.from=linkedin.com'), ...AR('dmarc=pass header.from=linkedin.com')]),
+      A.senderVerified(AR('dmarc=pass header.from=linkedin.com.evil.example')),
+      A.senderVerified(AR('dmarc=pass header.from=notlinkedin.com')),
+      A.senderVerified('x'), A.senderVerified([]),
+    ], [true, false, false, false, false, false, false])
+    const now = new Date('2026-12-14T10:00:00Z')
+    const base = { status: 'new', source: 'email' as const, verified: true, whole: true, text: 'Which version is safe to pin?', at: '2026-12-14T09:00:00Z', draft: 'Version 1.26.3 is the fixed one, per the advisory.' }
+    const since = '2026-12-13T08:00:00Z'
+    is('a new, whole, verified comment with a draft may be answered by itself', A.autoHold(base, now, since), null)
+    is('held for a person: a faked email, a cut-off comment, a link, no words, before the switch, older than two days, no draft', [
+      !!A.autoHold({ ...base, verified: false }, now, since), !!A.autoHold({ ...base, whole: false }, now, since), !!A.autoHold({ ...base, text: 'see www.spam.example' }, now, since),
+      !!A.autoHold({ ...base, text: ' ' }, now, since), !!A.autoHold({ ...base, at: '2026-12-12T09:00:00Z' }, now, since), !!A.autoHold({ ...base, at: '2026-12-10T09:00:00Z' }, now, '2026-12-01T00:00:00Z'), !!A.autoHold({ ...base, draft: '' }, now, since),
+    ], [true, true, true, true, true, true, true])
+    is('a page comment is LinkedIn\'s own, so needs no email check', A.autoHold({ ...base, source: 'page', verified: undefined }, now, since), null)
+    is('a reply that goes by itself has no link, hashtag, bold, foreign emoji, "free", amount, or "I" from the page', [
+      A.replyProblems('Thanks, that helps.', 'I').length, A.replyProblems('Read https://x.example', 'I').length > 0, A.replyProblems('Great #AI', 'I').length > 0,
+      A.replyProblems('\u{1D5DB}\u{1D5F2}\u{1D5F9}\u{1D5F9}\u{1D5FC}', 'I').length > 0, A.replyProblems('Thanks 🙏', 'I', 'nice').length > 0, A.replyProblems('Thanks 🙏', 'I', 'love it 🙏').length,
+      A.replyProblems('It is free this week', 'I').length > 0, A.replyProblems('Only ₹849 now', 'I').length > 0, A.replyProblems('I agree with you', 'we').length > 0, A.replyProblems('x'.repeat(351), 'I').length > 0,
+    ], [0, true, true, true, true, 0, true, true, true, true])
+    is('one reply per person per post: by LinkedIn\'s id where known, by name from an email, unknown people not at all', [A.replyKey({ postId: '1', actor: 'urn:li:person:abc', author: 'A LinkedIn member' }), A.replyKey({ postId: '1', author: 'Ravi Shah ' }), A.replyKey({ postId: '1', author: 'A LinkedIn member' })], ['1|urn:li:person:abc', '1|ravi shah', null])
+    is('a commenter\'s id is kept only in LinkedIn\'s own shape', [A.isActorUrn('urn:li:person:Ab_9-x'), A.isActorUrn('urn:li:person:../x'), A.isActorUrn('javascript:1')], [true, false, false])
+    const src = readFileSync(join(process.cwd(), 'src/lib/linkedin-comments.ts'), 'utf8')
+    is('the heartbeat posts only through postReply, after autoHold, the one-per-person key and replyProblems, and only when switched on', [
+      (src.match(/replyToComment\(/g) || []).length, /if \(!a\.on\) return 'auto: off'[\s\S]*autoHold\(c, now, a\.since\)[\s\S]*replyKey\(c\)[\s\S]*replyProblems\([\s\S]*postReply\(s, c, c\.draft!/.test(src), /internetMessageHeaders/.test(src) && /verified: senderVerified\(m\.internetMessageHeaders\)/.test(src),
+    ], [1, true, true])
+    const route = readFileSync(join(process.cwd(), 'src/app/api/admin/linkedin/comments/route.ts'), 'utf8')
+    is('the switch takes only true or false, behind verifyAdmin', [/typeof b\.on !== 'boolean'/.test(route), (route.match(/const \{ authorized \} = await verifyAdmin\(req\)/g) || []).length], [true, 2])
+  }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

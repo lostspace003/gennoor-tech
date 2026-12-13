@@ -73,8 +73,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    The Claude video series and the film campaign still do not run (`src/lib/heartbeat.ts`), and the daily blog is for the
    website: it is never shared straight to LinkedIn. A news post of the weekly plan is written on a new article first,
    in the owner's voice, with the article's link as its first comment. Every LinkedIn post, from any tool, is checked
-   against the rules as it goes out, and held if it still breaks one. Replies to comments, and to students on Udemy and
-   in the Learning Studio (the Student inbox), are drafted, and posted only when a person presses Approve.
+   against the rules as it goes out, and held if it still breaks one. Replies to comments on our LinkedIn posts are posted by
+   themselves when they pass every check (owner, 13 December 2026: "Fully automatic"; the switch is on the LinkedIn
+   comments page, and an email each evening lists them). Replies to students on Udemy and in the Learning Studio (the
+   Student inbox) are drafted, and posted only when a person presses Approve.
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).
 

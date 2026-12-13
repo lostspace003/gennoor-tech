@@ -140,3 +140,71 @@ export function cleanApproved(text: unknown): string | null {
 
 /** An item's id as the browser sends it back: one comment's number, nothing else. */
 export const isCommentId = (v: unknown): v is string => typeof v === 'string' && ID.test(v)
+
+// ─────────────────────────────── automatic replies ───────────────────────────────
+//
+// The owner, 13 December 2026, asked how replies should go: "Fully automatic". So a drafted reply is posted by itself,
+// within these gates. What does not pass waits in the admin page for a person, as before, and every reply posted is in
+// the evening email.
+
+/** Only a comment this recent is answered by itself; older ones wait for a person. */
+export const AUTO_WINDOW_MS = 48 * 3600_000
+/** Replies posted by themselves in one heartbeat, so a burst of comments is not a burst of replies. */
+export const AUTO_PER_TICK = 5
+
+export type Voice = 'I' | 'we'
+/** The voice of a reply: the owner's own on the profile (as the posts there), "we" on the company page. */
+export const replyVoice = (as: 'member' | 'organization'): Voice => (as === 'member' ? 'I' : 'we')
+
+/**
+ * Whether LinkedIn's email really came from LinkedIn: the receiving server's own verdict, the first
+ * Authentication-Results header (a sender can write any header lower down, never above the server's), must say the
+ * message passed DMARC for linkedin.com. The From address alone can be typed by anyone.
+ */
+export function senderVerified(headers: unknown): boolean {
+  if (!Array.isArray(headers)) return false
+  const first = headers.find(h => h && typeof h === 'object' && String((h as { name?: unknown }).name || '').toLowerCase() === 'authentication-results')
+  const v = String((first as { value?: unknown } | undefined)?.value || '').toLowerCase()
+  return /\bdmarc=pass\b/.test(v) && /\bheader\.from=(?:[a-z0-9-]+\.)*linkedin\.com(?![a-z0-9.-])/.test(v)
+}
+
+const LINK = /\bhttps?:\/\/|\bwww\.|\b[a-z0-9-]+\.(?:com|net|org|io|ai|co|in|xyz|ly|me|app|info|biz)\b(?:\/|\b)/i
+const BOLD = /[\u{1D400}-\u{1D7FF}]/u
+const EMOJI = /\p{Extended_Pictographic}/u
+
+/** Why a comment is not answered by itself, or null when it may be. The comment's words are a stranger's. */
+export function autoHold(c: { status: string; source: 'email' | 'page'; verified?: boolean; whole: boolean; text: string; at: string; draft?: string }, now: Date, since: string): string | null {
+  if (c.status !== 'new') return 'not new'
+  if (Date.parse(c.at) < Date.parse(since) || now.getTime() - Date.parse(c.at) > AUTO_WINDOW_MS) return 'It came before automatic replies were on, or more than two days ago.'
+  if (c.source === 'email' && !c.verified) return 'Its email could not be shown to come from LinkedIn.'
+  if (!c.text.trim()) return 'The email did not show the words.'
+  if (!c.whole) return 'Only the start of the comment is known.'
+  if (LINK.test(c.text)) return 'The comment carries a link.'
+  if (!c.draft) return 'There is no reply for it.'
+  return null
+}
+
+/** What breaks the rules in a reply that would go out by itself (the same plain rules as the posts). */
+export function replyProblems(reply: string, voice: Voice, comment = ''): string[] {
+  const t = reply.trim()
+  const out: string[] = []
+  if (!t) return ['The reply is empty.']
+  if (Array.from(t).length > 350) out.push('It is longer than 350 characters.')
+  if (LINK.test(t)) out.push('It has a link.')
+  if (/(^|\s)#[A-Za-z]/.test(t)) out.push('It has a hashtag.')
+  if (BOLD.test(t)) out.push('It uses bold letters.')
+  if (EMOJI.test(t) && !EMOJI.test(comment)) out.push('It has an emoji the commenter did not use.')
+  if (/\bfree\b/i.test(t)) out.push('It says "free".')
+  if (/[₹$€£]\s?\d|\b\d+\s?(?:rs|inr|usd|rupees|dollars)\b/i.test(t)) out.push('It names an amount.')
+  if (voice === 'we' && /\b(?:I|I'm|I've|I'd|I'll|my|me|mine)\b/.test(t)) out.push('The page speaks as "we", and the reply says "I".')
+  return out
+}
+
+/** One reply per person per post: the person is LinkedIn's own id where known (the page), else the name in the email. */
+export function replyKey(c: { postId: string; actor?: string; author: string }): string | null {
+  const who = c.actor || (c.author && c.author !== 'A LinkedIn member' ? c.author.trim().toLowerCase() : '')
+  return who ? `${c.postId}|${who}` : null
+}
+
+/** A LinkedIn member or page, as LinkedIn names them; anything else is not kept. */
+export const isActorUrn = (v: unknown): v is string => typeof v === 'string' && /^urn:li:(?:person|member|organization):[A-Za-z0-9_-]{1,64}$/.test(v)

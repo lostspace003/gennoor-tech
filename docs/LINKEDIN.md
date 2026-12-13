@@ -198,7 +198,7 @@ What holds it now, and must stay:
 
 When the Autopilot page says "drafting failed", read the words after it, then run the live check above.
 
-## 6. The autopilot is back, and comments are answered from the admin centre (12 December 2026)
+## 6. The autopilot is back, and comments are answered (12 and 13 December 2026)
 
 The owner's words: "I want to write viral post on the viral news ... I want both of the posts to be controlled
 from ... the admin panel ... see the new post comments ... reply on that", then "complete everything".
@@ -216,8 +216,26 @@ from ... the admin panel ... see the new post comments ... reply on that", then 
   - *The page.* With the Community Management API approved, "Connect page with comments" asks LinkedIn for
     `r_organization_social` (env `LINKEDIN_PAGE_READ_SCOPE` to change it), and the page's own posts are read
     once an hour (`sweepPage`).
-- Every comment gets a drafted reply. Nothing is posted until a person reads it and presses "Approve and post"
-  (`replyToComment` in `src/lib/linkedin.ts`), at most 40 a day.
+- Every comment gets a drafted reply, at most 40 replies a day (`replyToComment` in `src/lib/linkedin.ts`).
+- **Replies go out by themselves** (owner, 13 December 2026, asked how replies should run: "Fully automatic"). The
+  heartbeat posts a drafted reply when every gate passes (`autoHold`, `replyProblems`, `replyKey` in
+  `src/lib/linkedin-comment-gates.ts`):
+  - the comment is new, under two days old, and came after automatic replies were switched on;
+  - on the profile, the email passed LinkedIn's sender check: the receiving server's own first `Authentication-Results`
+    header says `dmarc=pass` for linkedin.com (a From address can be typed by anyone); a page comment is read from
+    LinkedIn itself;
+  - its words are whole (an email shows only the start of a long one) and carry no link;
+  - one reply per person per post, and at most 5 a heartbeat;
+  - the reply passes the same plain rules as the posts: under 350 characters, no link, hashtag, bold letters, emoji
+    the commenter did not use, amount or "free"; "I" on the profile as the owner's posts, "we" on the page.
+  Anything else keeps its draft and the reason, and waits on the admin page for "Approve and post". After 8 pm India
+  time an email lists every reply posted by itself that day, and the comments waiting. The switch at the top of the
+  LinkedIn comments page turns it off; turned on again, it answers only comments from then on.
+- **What LinkedIn allows** (as known on 13 December 2026): replying as the owner works with the profile's own
+  permission to post (`w_member_social`). Reading the comments on a personal profile is not open to apps, so profile
+  comments come only from LinkedIn's emails, and only those that reach admin@gennoor.com through the Outlook.com
+  redirect. The page's comments are read only once LinkedIn has granted the page app `r_organization_social`
+  (Community Management API); the admin page says whether it has.
 
 ## 7. The weekly plan: the owner's profile first (13 December 2026)
 

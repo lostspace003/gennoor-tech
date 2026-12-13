@@ -43,7 +43,8 @@ export async function runHeartbeat(): Promise<void> {
     await run('student-inbox', () => inboxTick())
     // An approved "what's new" note goes to the course's students a few at a time (nothing goes without approval)
     await run('course-updates', () => courseUpdatesTick())
-    // Comments on our LinkedIn posts: read new ones and draft replies. Nothing is posted until someone presses Approve.
+    // Comments on our LinkedIn posts: read new ones, draft replies, and post those that pass every check (owner, 13 December
+    // 2026: "Fully automatic"; the switch is on the LinkedIn comments page). The rest wait for Approve.
     await run('linkedin-comments', () => commentsTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))
     await run('social-scheduled', () => socialScheduleTick())

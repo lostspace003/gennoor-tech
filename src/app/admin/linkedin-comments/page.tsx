@@ -5,17 +5,20 @@ import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls
 import InfoTip from '@/components/admin/InfoTip'
 import { MessagesSquare, RefreshCw, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCircle2 } from 'lucide-react'
 
-// Comments on our LinkedIn posts, with a drafted reply for each. Nothing goes to LinkedIn until Approve is pressed.
+// Comments on our LinkedIn posts, with a drafted reply for each. With automatic replies on (the owner's choice, 13 December
+// 2026), a reply that passes every check is posted by itself; the rest wait here for Approve.
 // The rules and the reasons: docs/LINKEDIN.md, section 6.
 
 interface Item {
   id: string; source: 'email' | 'page'; as: 'member' | 'organization'; kind: 'comment' | 'reply' | 'mention'
   author: string; text: string; whole: boolean; others?: number; at: string
   status: 'new' | 'replied' | 'dismissed'; draft?: string; draftError?: string; reply?: string; repliedAt?: string; error?: string; link: string
+  auto?: boolean; held?: string
 }
 interface Data {
   items: Item[]; mailCheckedAt?: string; mailError?: string; pageCheckedAt?: string; pageError?: string
   repliesToday: number; repliesCap: number; profileConnected: boolean; pageConnected: boolean; pageCanRead: boolean
+  auto: { on: boolean; since: string }
 }
 
 const ago = (ts?: string) => {
@@ -63,6 +66,18 @@ export default function LinkedInCommentsPage() {
     } catch (e) { setError(e instanceof Error ? e.message : 'That did not work.') } finally { setBusy(null) }
   }
 
+  const flip = async (on: boolean) => {
+    if (on && !confirm('Turn automatic replies on? Replies that pass every check will be posted on LinkedIn by themselves, as you on your profile and as the page on the page.')) return
+    setBusy(':auto'); setError(''); setNotice('')
+    try {
+      const res = await fetch('/api/admin/linkedin/comments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'auto', on }) })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok || !j.ok) throw new Error(j.error || 'That did not work.')
+      setNotice(on ? 'Automatic replies are on, for comments from now on.' : 'Automatic replies are off. Every reply waits for Approve.')
+      await load()
+    } catch (e) { setError(e instanceof Error ? e.message : 'That did not work.') } finally { setBusy(null) }
+  }
+
   const items = (data?.items || []).filter(c => tab === 'all' || c.status === tab)
   const v = useListView(items, { date: c => c.at, text: c => `${c.author} ${c.text} ${c.reply || ''}`, pageSize: 20 })
   const count = (k: string) => (data?.items || []).filter(c => c.status === k).length
@@ -71,7 +86,7 @@ export default function LinkedInCommentsPage() {
     <div className="w-full p-4 lg:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900 flex items-center gap-2"><MessagesSquare className="w-5 h-5 text-primary-600" />LinkedIn comments<InfoTip text="New comments on your LinkedIn posts, each with a reply written for you. Change the words if you like, then press Approve to post the reply on LinkedIn. Nothing is posted until you press it." /></h1>
+          <h1 className="text-xl font-semibold tracking-tight text-gray-900 flex items-center gap-2"><MessagesSquare className="w-5 h-5 text-primary-600" />LinkedIn comments<InfoTip text="New comments on your LinkedIn posts, each with a reply written for you. With automatic replies on, a reply that passes every check is posted by itself, and you get an email each evening listing them. The others wait here: change the words if you like, then press Approve." /></h1>
           <p className="text-xs text-gray-500 mt-0.5">
             {count('new')} to answer · {count('replied')} replied · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · mail read {ago(data?.mailCheckedAt)}
           </p>
@@ -80,6 +95,21 @@ export default function LinkedInCommentsPage() {
           <RefreshCw className={`w-3.5 h-3.5 ${busy === ':check' ? 'animate-spin' : ''}`} />Look for new comments
         </button>
       </div>
+
+      {data && (
+        <section className="mt-3 rounded-xl border border-gray-200 bg-raised p-3 flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1 text-xs text-gray-600 leading-relaxed">
+            <p className="font-semibold text-gray-900 text-[13px]">Automatic replies: {data.auto.on ? 'on' : 'off'}</p>
+            <p className="mt-0.5">{data.auto.on
+              ? 'A reply is posted by itself when the comment is new (under two days old), whole, has no link, came from LinkedIn, and the reply passes the writing rules. One reply per person per post. You get an email each evening listing every reply posted. Anything else waits below for Approve.'
+              : 'Every reply waits below until you press Approve.'}</p>
+          </div>
+          <button role="switch" aria-checked={data.auto.on} onClick={() => flip(!data.auto.on)} disabled={!!busy}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border disabled:opacity-50 ${data.auto.on ? 'border-gray-300 bg-raised text-gray-700 hover:bg-gray-50' : 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700'}`}>
+            {busy === ':auto' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}{data.auto.on ? 'Turn off' : 'Turn on'}
+          </button>
+        </section>
+      )}
 
       {data && (
         <section className="mt-3 grid gap-2 md:grid-cols-2">
@@ -131,7 +161,7 @@ export default function LinkedInCommentsPage() {
 
               {c.status === 'replied' ? (
                 <div className="mt-3 rounded-lg bg-emerald-100/60 p-3 text-sm text-gray-800">
-                  <p className="text-xs font-medium text-emerald-800 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" />Replied {ago(c.repliedAt)}</p>
+                  <p className="text-xs font-medium text-emerald-800 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" />Replied {ago(c.repliedAt)}{c.auto ? ', by itself' : ''}</p>
                   <p className="mt-1 whitespace-pre-wrap break-words">{c.reply}</p>
                 </div>
               ) : c.status === 'dismissed' ? (
@@ -142,6 +172,7 @@ export default function LinkedInCommentsPage() {
                   <textarea id={`r-${c.id}`} value={text} maxLength={1250} rows={3} onChange={e => setTexts(t => ({ ...t, [c.id]: e.target.value }))}
                     className="mt-1 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-primary-600" placeholder="Write the reply" />
                   {c.draftError && <p className="text-xs text-amber-800 mt-1">{c.draftError}</p>}
+                  {c.held && data?.auto.on && <p className="text-xs text-amber-800 mt-1">Not posted by itself: {c.held}</p>}
                   {c.error && <p className="text-xs text-red-700 mt-1">Last try: {c.error}</p>}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <button onClick={() => act(c.id, 'approve', text)} disabled={!!busy || !text.trim()} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 disabled:opacity-50">

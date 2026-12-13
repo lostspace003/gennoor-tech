@@ -118,8 +118,17 @@ to "share the link".
   `linkedin.com`, the path of a post. `commentRef` takes only digits; anything more is not a comment.
 - The link the page shows is built by us from those digits (`commentLink`), never copied from the email.
 - A drafted reply goes through `cleanDraft`, which takes out every link and web address. What a person approves
-  goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Nothing is
-  posted until a person presses "Approve and post", and never more than 40 replies a day.
+  goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Never more
+  than 40 replies a day.
+- **Replies posted by themselves** (owner, 13 December 2026: "Fully automatic"). With no person reading first, the
+  gates are stricter (`autoHold`, `replyProblems`, `replyKey`; attack-check part 13). The email must have passed
+  DMARC for linkedin.com by the receiving server's own verdict (`senderVerified`: the first `Authentication-Results`
+  header only, since a sender can add any header below it, and the domain must end at `linkedin.com`). A comment that
+  carries a link, is cut off, is older than two days or came before the switch was on is not answered by itself. The
+  reply may hold no link, hashtag, bold letters, unasked emoji, amount or "free", and the page never says "I". One
+  reply per person per post, 5 a heartbeat. **What this does not do:** a comment's words still reach the model, so a
+  reply may answer what a stranger steered it to say within those limits; the evening email lists every reply so the
+  owner can delete one on LinkedIn, and the switch turns it off.
 
 ### What the owner types for the autopilot
 
