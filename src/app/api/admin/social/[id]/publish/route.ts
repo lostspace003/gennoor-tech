@@ -4,6 +4,7 @@ import { getLinkedInState, updatePostText } from '@/lib/linkedin'
 import { parseScheduleAt } from '@/lib/scheduled-publish'
 import { getDraft, mutateDraft, textToPublish } from '@/lib/social/studio'
 import { publishNew } from '@/lib/social/publisher'
+import { commentHasLink } from '@/lib/social/first-comment'
 import { HELD, ownerFacts, studioProblems, voiceOf } from '@/lib/social/rules-gate'
 
 export const dynamic = 'force-dynamic'
@@ -72,7 +73,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const text = await textToPublish({ plain: true }, d.text, id)
   const facts = [...(await ownerFacts()), d.topic, d.publishedText || '', d.text]
   for (const t of targets) {
-    const problems = studioProblems(text, voiceOf(t), facts, !!(d.firstLink?.url || d.sourceUrls?.length))
+    const problems = studioProblems(text, voiceOf(t), facts, commentHasLink(d))
     if (problems.length) return NextResponse.json({ error: `${HELD}: ${problems.join(' ')}`, held: true }, { status: 422 })
   }
   if (text !== d.text) await mutateDraft(id, x => { x.text = text })

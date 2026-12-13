@@ -15,7 +15,7 @@ interface Draft {
   id: string; kind?: 'post' | 'poll'; poll?: { question: string; options: string[]; duration: string }; topic: string; status: 'draft' | 'approved' | 'published'; text: string; imagePrompt: string; hasImage: boolean
   createdAt: string; published: { as: string; at: string }[]
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: string; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string }
-  references?: Ref[]; publishedText?: string
+  references?: Ref[]; publishedText?: string; firstComment?: string
   motion?: { scene: Record<string, unknown>; seconds: number }
   trace?: { agent: string; label: string; output: string; usd: number }[]
   review?: { verdict: string; notes: string[] }
@@ -237,7 +237,7 @@ export default function SocialStudioPage() {
   }
   async function save(status?: 'draft' | 'approved') {
     if (!cur) return
-    const j = await call('save', `/api/admin/social/${cur.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: cur.text, imagePrompt: cur.imagePrompt, poll: cur.poll, ...(status ? { status } : {}) }) })
+    const j = await call('save', `/api/admin/social/${cur.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: cur.text, imagePrompt: cur.imagePrompt, poll: cur.poll, firstComment: cur.firstComment ?? '', ...(status ? { status } : {}) }) })
     if (j.draft) { patchLocal(cur.id, j.draft); setNotice(status === 'approved' ? 'Approved. Ready to post.' : 'Saved.') }
   }
   async function revise(instruction: string, target: 'post' | 'image') {
@@ -455,6 +455,14 @@ export default function SocialStudioPage() {
                   </div>
                 )}
                 <div className="mt-3 pt-2 border-t border-gray-100 flex gap-5 text-[13px] text-gray-500"><span>👍 Like</span><span>💬 Comment</span><span>🔁 Repost</span><span>✈️ Send</span></div>
+                {cur.kind !== 'poll' && (
+                  <div className="mt-3">
+                    <label htmlFor="first-comment" className="text-xs font-semibold text-gray-700 flex items-center gap-1.5">First comment<InfoTip text="Posted exactly as you type it, right after the post, on the profile. Put the link here. If LinkedIn refuses it, it is tried again. Leave it empty and a first comment is written for you, as before." /></label>
+                    <textarea id="first-comment" disabled={locked} value={cur.firstComment || ''} maxLength={1250} onChange={e => patchLocal(cur.id, { firstComment: e.target.value })} rows={3}
+                      placeholder="Optional. For example: The advisory and the fixed versions: https://…" className={`${field} mt-1`} />
+                    <div className="text-xs text-gray-500 text-right">{(cur.firstComment || '').length}/1250 · saved with the post</div>
+                  </div>
+                )}
               </div>
 
               {/* Tools: the action bar is pinned at the top, the rest scrolls beneath it */}

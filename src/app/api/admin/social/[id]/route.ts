@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { deleteDraft, mutateDraft } from '@/lib/social/studio'
 import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { cleanFirstComment } from '@/lib/social/first-comment'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,7 +12,11 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (!authorized) return unauthorizedResponse()
   const { id } = await params
   const b = await req.json().catch(() => ({}))
+  // The first comment the owner typed: kept exactly as written, once its links read as real web links
+  const fc = b.firstComment === undefined ? null : cleanFirstComment(b.firstComment)
+  if (fc?.error) return NextResponse.json({ error: fc.error }, { status: 400 })
   const d = await mutateDraft(id, x => {
+    if (fc) x.firstComment = fc.text || undefined
     if (typeof b.removeRef === 'string') x.references = (x.references || []).filter(r => r.id !== b.removeRef)
     if (typeof b.text === 'string') x.text = plainForLinkedIn(b.text.slice(0, 3200)) // plain text, never restyled (owner, 13 December 2026)
     if (typeof b.imagePrompt === 'string') x.imagePrompt = b.imagePrompt.slice(0, 4000)

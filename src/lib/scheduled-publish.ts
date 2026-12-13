@@ -1,5 +1,5 @@
 import { listDrafts, mutateDraft } from '@/lib/social/studio'
-import { publishNew } from '@/lib/social/publisher'
+import { commentAgain, publishNew } from '@/lib/social/publisher'
 import { HELD } from '@/lib/social/rules-gate'
 import { listBlogDrafts, mutateBlogDraft } from '@/lib/blog-studio'
 import { sendAdminAlert, submitBlogPost } from '@/lib/blog-publish'
@@ -20,8 +20,35 @@ export function parseScheduleAt(v: unknown, now = new Date()): Date {
   return new Date(t)
 }
 
+/** A first comment the owner typed is tried this many times in all (the first as the post goes out), over a day. */
+const COMMENT_TRIES = 4
+const COMMENT_WINDOW_MS = 24 * 3600_000
+
+/**
+ * A post from the Social studio that went out without the first comment the owner typed (LinkedIn often refuses a
+ * comment on a post made a moment ago): the same words are tried again at the next heartbeats, and after four refusals
+ * the owner is emailed the words to add by hand. The autopilot does the same for its own posts.
+ */
+export async function studioCommentCatchUp(now = new Date(), again: typeof commentAgain = commentAgain, alert: typeof sendAdminAlert = sendAdminAlert): Promise<string[]> {
+  const out: string[] = []
+  for (const d of await listDrafts()) {
+    if (!d.firstComment) continue
+    for (const p of d.published) {
+      if (p.reshare || !p.commentError || (p.commentTries || 1) >= COMMENT_TRIES || now.getTime() - Date.parse(p.at) > COMMENT_WINDOW_MS) continue
+      const r = await again(d.id, p.as, p.urn).catch((e: any) => ({ text: p.comment, error: String(e?.message || e).slice(0, 200) }))
+      const tries = (p.commentTries || 1) + 1
+      await mutateDraft(d.id, x => { const q = x.published.find(y => y.urn === p.urn && y.as === p.as); if (q) { q.commentTries = tries; q.commentError = r.error } })
+      if (!r.error) { out.push(`${d.id}: first comment added on try ${tries}`); continue }
+      out.push(`${d.id}: first comment refused again (${tries}/${COMMENT_TRIES})`)
+      if (tries >= COMMENT_TRIES) await alert('A LinkedIn post went out without its first comment', `<p>"${esc(d.topic.slice(0, 80))}" is on the ${p.as === 'organization' ? 'company page' : 'profile'}, but LinkedIn refused its first comment ${COMMENT_TRIES} times (${esc(r.error)}). Please add it by hand:</p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${esc(r.text || p.comment || '')}</pre>`, `studio-comment-${d.id}-${p.as}`).catch(() => {})
+    }
+  }
+  return out
+}
+
 export async function socialScheduleTick(now = new Date()): Promise<string[]> {
   const out: string[] = []
+  try { out.push(...await studioCommentCatchUp(now)) } catch (e: any) { out.push(`comment catch-up failed: ${String(e?.message || e).slice(0, 120)}`) }
   for (const d of await listDrafts()) {
     const s = d.scheduled
     if (!s || s.state === 'failed' || Date.parse(s.at) > now.getTime()) continue

@@ -13,6 +13,7 @@
  */
 import { plainForLinkedIn } from '@/lib/linkedin-format'
 import { postProblems, proPostRules } from '@/lib/writing-rules'
+import { commentHasLink } from './first-comment'
 import { TEXT_MODEL, foundry, getDraft, mutateDraft, recordSpend, textUsd, tokensOf } from './studio'
 
 export type Voice = 'I' | 'we'
@@ -73,7 +74,7 @@ export async function gateDraft(id: string, voice: Voice): Promise<string[]> {
   const d = await getDraft(id)
   if (!d) return ['The draft was not found.']
   const facts = [...(await ownerFacts()), d.topic, d.text, ...(d.poll ? [d.poll.question, ...d.poll.options] : [])]
-  const hasLink = !!(d.firstLink?.url || d.sourceUrls?.length)
+  const hasLink = commentHasLink(d)
   const r = await rewriteToRules(d.text, voice, facts, hasLink, id)
   if (r.problems.length) return r.problems
   await mutateDraft(id, x => { x.text = r.text; x.plain = true })
