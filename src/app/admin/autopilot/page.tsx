@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loader2, Power, Play, SkipForward, Hand, RotateCcw, Send, ExternalLink, Settings2, ChevronDown, FileText, BarChart3, Film, Check } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
+import AutopilotRecord from '@/components/admin/AutopilotRecord'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
@@ -192,6 +193,8 @@ export default function AutopilotPage() {
           )
         })()}
       </div>
+
+      <AutopilotRecord tz={d.config.tz} />
 
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>
         <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-400">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>

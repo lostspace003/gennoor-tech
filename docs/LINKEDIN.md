@@ -240,8 +240,21 @@ who already work with AI, in plain text, and short.
 - **Only real facts.** The writer is given the fact sheet (`FACT_SHEET` in `src/data/autopilot-record.ts`, read from
   `credentials.ts`) and the facts of that one post. Course facts come from the Learning Studio as it is now, with the
   offer that is switched on, given as a percent, because a post is read in both rupees and dollars. Partner services
-  come from the Claude page. The partner line is used word for word. Trainings delivered stay empty until the owner
-  gives them, and the autopilot asks for them by email once a week.
+  come from the Claude page. The partner line is used word for word.
+- **My record, typed by the owner** (owner, 13 December 2026: "dont i have place where i can enter it myself cleanly in
+  admin panel?"). On the Autopilot page of the admin centre, the section *My record* holds what the site cannot know by
+  itself: trainings delivered (one line each, no customer's name), new certifications not yet on the credentials page,
+  and courses being built that are not yet in the Learning Studio or on Udemy. It is kept in the store
+  (`autopilot/record.json`) and read with the fact sheet from the next check (`loadRecord` in
+  `src/lib/autopilot/catalogue.ts`; `src/lib/autopilot/record.ts`):
+  - a training is a career post, and lets the "a class I taught" opening be used;
+  - a new certification is a line of the fact sheet and a career post, newest first, and "what is new in my work" for
+    90 days;
+  - an upcoming course is a course post ("I am building") and a page post ("We are building"), until the Studio or
+    Udemy shows a course of the same title, which is then announced from there.
+  Every line becomes a fact the number check accepts. The address (`/api/admin/autopilot/record`) is for ADMIN_USERS
+  only; what it receives is cleaned and refused if it holds a link, the word "free", bold letters or symbols. Until a
+  training is there, the weekly email asks for one and points to this section.
 - **The courses are found, not listed by hand** (owner, 13 December 2026), by `src/lib/autopilot/discover.ts`:
   - Learning Studio: a published course is available, and an imported but unpublished one is on the way.
   - Udemy: the owner's own courses come from the Udemy Instructor API, with `UDEMY_INSTRUCTOR_TOKEN` set on the website

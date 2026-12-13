@@ -14,6 +14,7 @@ import { PARTNER_LINE, lastLookRules, postProblems, repostLineProblems } from '@
 import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
 import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
+import { cleanRecord, recordSubjects } from '@/lib/autopilot/record'
 import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
@@ -87,6 +88,18 @@ ok('the first time a source is read, its courses are not called new', seen1.cour
 const seen2 = mergeSeen([{ key: 'studio-ai-103', source: 'studio', title: 'A', status: 'available' }, { key: 'studio-new', source: 'studio', title: 'B', status: 'upcoming' }], seen1.seen, '2026-12-20')
 ok('a course that appears later is on the way, then new on the day it comes out', seen2.courses[1].firstSeen === '2026-12-20' && !isNew(seen2.courses[1], '2026-12-20') && (() => { const s3 = mergeSeen([{ key: 'studio-new', source: 'studio', title: 'B', status: 'available' }], seen2.seen, '2027-01-10'); return isNew(s3.courses[0], '2027-01-10') && !isNew(s3.courses[0], '2027-02-10') })())
 ok('Udemy, once its token is set, does not call all its old courses new', mergeSeen([{ key: 'udemy-101', source: 'udemy', title: 'U', status: 'available' }], seen1.seen, '2026-12-21').courses[0].firstSeen === EXISTING)
+
+// ---- 2c. My record: what the owner types in the admin centre
+const rec = cleanRecord({ trainings: [{ text: 'A two-day Copilot Studio training for a team of 40 in Mumbai' }], certifications: [{ name: 'Microsoft Certified: Agentic AI Business Solutions Architect', earned: '2026-11-28' }, { name: 'Older one', earned: '' }], upcoming: [{ title: 'Claude for analysts', about: 'Spreadsheets, reports and data checks with Claude', where: 'udemy' }] }, '2026-12-13')
+const mine = recordSubjects(rec, '2026-12-13')
+ok('a training becomes a career post that the "class I taught" opening can use', mine.career.some(c => c.key.startsWith('training-') && c.facts[0].includes('team of 40')))
+ok('the newest certification comes first, and is "what is new in my work"', mine.career[0].title.includes('Agentic AI') && mine.recentWork.some(w => /Recent: .*Agentic AI.*November 2026/.test(w)) && !mine.recentWork.some(w => w.includes('Older one')))
+ok('an upcoming course is a course post in my voice and a page post in ours', /I am building a new course on Udemy: "Claude for analysts"/.test(mine.courses[0].facts[0]) && /We are building/.test(mine.pageNew[0].facts[0]) && mine.pageNew[0].key.startsWith('new-'))
+ok('a key stays the same while the words do', recordSubjects(rec, '2026-12-20').career.map(c => c.key).join() === mine.career.map(c => c.key).join())
+const TRAINING_POST = `40 people, two days, one Copilot Studio agent each.\n\nThat was my last training in Mumbai.\n\nI ask every team to build before they read.\n\n#CopilotStudio #AzureAI`
+ok('a number from a training typed in My record passes the fact check', postProblems(TRAINING_POST, { voice: 'I', facts: [...FACT_SHEET, ...mine.career.flatMap(c => c.facts)].join('\n') }).length === 0, postProblems(TRAINING_POST, { voice: 'I', facts: [...FACT_SHEET, ...mine.career.flatMap(c => c.facts)].join('\n') }).join(' | '))
+ok('and is caught without it', postProblems(TRAINING_POST, { voice: 'I', facts: FACT_SHEET.join('\n') }).some(p => /not in the facts: 40/.test(p)))
+ok('once a training is typed in, the email stops asking for trainings, and points to My record when it does', !missingRecord('ok', 1).some(m => /Trainings/.test(m)) && missingRecord('ok', 0).some(m => /Admin centre, Autopilot, My record/.test(m)))
 
 
 // ---- 3. The week, planned and published, with a pretend LinkedIn

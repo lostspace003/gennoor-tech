@@ -3,10 +3,12 @@ import { offerOf, priceOf } from '@/lib/lms-access'
 import { readBlob, writeBlob } from '@/lib/social/studio'
 import { credentials } from '@/data/credentials'
 import { COMPLIMENTARY, FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
+import { cleanRecord, emptyRecord, recordSubjects, type OwnerRecord } from './record'
 import { fetchUdemyCourses, isNew, mergeSeen, type FoundCourse } from './discover'
 import type { Catalogue, Subject } from './weekly'
 
-// What the weekly plan can write about, found fresh: the owner's record (src/data/autopilot-record.ts), the Learning
+// What the weekly plan can write about, found fresh: the owner's record (src/data/autopilot-record.ts, and what the
+// owner typed in the admin centre's My record, ./record.ts), the Learning
 // Studio as it is now (published courses with their offer and labs, and courses imported but not yet published), and
 // the owner's Udemy courses (published and on the way). Nothing is invented and no list is kept by hand: a course
 // that is not found is not in the plan, and a course that appears is announced first.
@@ -14,6 +16,7 @@ import type { Catalogue, Subject } from './weekly'
 const SITE = 'https://gennoor.com'
 const SEEN = 'autopilot/courses-seen.json'
 const UDEMY_LAST = 'autopilot/udemy-courses.json'
+const RECORD = 'autopilot/record.json'
 /** The catalogue is found again at most this often (the heartbeat ticks every 15 minutes). */
 const TTL = 30 * 60_000
 
@@ -49,6 +52,18 @@ async function factsOf(f: FoundCourse, studio: Map<string, LmsCourse>, voice: 'I
 
 let cache: { at: number; cat: Catalogue } | null = null
 
+/** My record, as the owner last saved it. Cleaned again on reading: the stored file is not trusted either. */
+export async function loadRecord(): Promise<OwnerRecord> {
+  const raw = await readJson<unknown>(RECORD, null)
+  return raw ? { ...cleanRecord(raw), ...(typeof (raw as OwnerRecord).updatedAt === 'string' ? { updatedAt: (raw as OwnerRecord).updatedAt!.slice(0, 30) } : {}) } : emptyRecord()
+}
+
+/** Saves a record that has already been cleaned and checked, and makes the next check read it at once. */
+export async function saveRecord(r: OwnerRecord): Promise<void> {
+  await writeBlob(RECORD, JSON.stringify(r), 'application/json')
+  cache = null
+}
+
 /** Finds every course, published and on the way, on Udemy and in the Learning Studio. */
 export async function findCourses(today: string): Promise<{ found: FoundCourse[]; studio: Map<string, LmsCourse>; udemy: 'ok' | 'no-token' | 'failed' }> {
   const all = await listAllLmsCourses().catch(() => [] as (LmsCourse & { published?: boolean })[])
@@ -75,7 +90,12 @@ export async function findCourses(today: string): Promise<{ found: FoundCourse[]
 export async function liveCatalogue(): Promise<Catalogue> {
   if (cache && Date.now() - cache.at < TTL) return cache.cat
   const today = new Date().toISOString().slice(0, 10)
-  const { found, studio, udemy } = await findCourses(today)
+  const [{ found, studio, udemy }, record] = await Promise.all([findCourses(today), loadRecord()])
+  const mine = recordSubjects(record, today)
+  // A course on the way that the Studio or Udemy already shows is announced once, from there.
+  const known = new Set(found.map(f => f.title.trim().toLowerCase()))
+  const fresh = <T extends { title: string }>(xs: T[]) => xs.filter(x => !known.has(x.title.trim().toLowerCase()))
+  const freshTitles = new Set(fresh(record.upcoming).map(u => u.title))
   // New first, then on the way, then the rest: the planner takes the first course it has not used lately.
   const rank = (f: FoundCourse) => (isNew(f, today) ? 0 : f.status === 'upcoming' ? 1 : 2)
   const ordered = [...found].sort((a, b) => rank(a) - rank(b) || b.firstSeen.localeCompare(a.firstSeen))
@@ -86,19 +106,22 @@ export async function liveCatalogue(): Promise<Catalogue> {
     facts: [`In our course "${c.title}" there is a hands-on lab: "${l.title}".`, l.description ? `In the lab: ${l.description.slice(0, 300)}` : ''].filter(Boolean),
   })))
   const cat: Catalogue = {
-    factSheet: FACT_SHEET,
-    career: careerSubjects(),
-    courses: await Promise.all(ordered.map(f => subject(f, 'I'))),
+    factSheet: [...FACT_SHEET, ...mine.factSheet],
+    // The owner's newest certifications first, then the record from the transcript, then trainings.
+    career: [...mine.career.filter(c => !c.key.startsWith('training-')), ...careerSubjects(), ...mine.career.filter(c => c.key.startsWith('training-'))],
+    // New, then on the way (found, then typed in My record), then the rest.
+    courses: await (async () => { const all = await Promise.all(ordered.map(f => subject(f, 'I'))); const n = ordered.filter(f => rank(f) < 2).length; return [...all.slice(0, n), ...mine.courses.filter(c => freshTitles.has(c.title)), ...all.slice(n)] })(),
     partner: PARTNER_SERVICES,
     pageCourse: await Promise.all(ordered.filter(f => f.status === 'available').map(f => subject(f, 'we'))),
     pageLab,
     // The page announces a course that just appeared or is on the way.
-    pageNew: await Promise.all(ordered.filter(f => isNew(f, today) || f.status === 'upcoming').map(async f => ({ ...(await subject(f, 'we')), key: `new-${f.key}` }))),
-    missing: missingRecord(udemy),
+    pageNew: [...await Promise.all(ordered.filter(f => isNew(f, today) || f.status === 'upcoming').map(async f => ({ ...(await subject(f, 'we')), key: `new-${f.key}` }))), ...mine.pageNew.filter(c => freshTitles.has(c.title))],
+    missing: missingRecord(udemy, record.trainings.length),
     // The owner's side of a post's angle: what is new in their work right now.
     recentWork: [
       ...found.filter(f => isNew(f, today)).map(f => `New: my course "${f.title}" is now out${f.source === 'udemy' ? ' on Udemy' : ' in the Gennoor Learning Studio'}.`),
       ...found.filter(f => f.status === 'upcoming').map(f => `Coming: I am building a new course, "${f.title}" (no date set).`),
+      ...mine.recentWork.filter(w => !w.startsWith('Coming:') || [...freshTitles].some(t => w.includes(`"${t}"`))),
       ...credentials.filter(c => Date.parse(`${today}T12:00:00Z`) - Date.parse(`${c.earned}T12:00:00Z`) <= 90 * 86_400_000).map(c => `Recent: I passed ${c.code} (${c.name}) on ${c.earned}.`),
     ],
   }

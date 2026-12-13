@@ -121,6 +121,16 @@ to "share the link".
   goes through `cleanApproved` (their words, kept; empty or longer than LinkedIn takes is refused). Nothing is
   posted until a person presses "Approve and post", and never more than 40 replies a day.
 
+### What the owner types for the autopilot
+
+**My record** (admin centre, Autopilot) is words the LinkedIn autopilot is allowed to state as facts in public
+posts. Only ADMIN_USERS may read or change it (`verifyAdmin` on both doors of `/api/admin/autopilot/record`).
+What arrives goes through `cleanRecord` in `src/lib/autopilot/record.ts`: the known fields only, one line each, cut
+to length, at most 30 lines a list, a date that is real and not in the future. Then `recordProblems` refuses a
+link, the word "free", restyled letters, emoji and symbols (letters are allowed from a list, as everywhere). The
+stored file is cleaned again when read. **What this does not do:** it cannot tell a customer's name from any other
+name, and a line is still given to the writer as a fact; only the admin who types it decides what is true.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient

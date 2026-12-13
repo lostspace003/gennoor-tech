@@ -221,7 +221,7 @@ export async function planWeek(d: Deps, s: State, now: Date): Promise<number> {
   // What the owner still has to give is asked for by email, once a week.
   if (cat?.missing.length && (!s.askedAt || now.getTime() - Date.parse(s.askedAt) > 7 * 86_400_000)) {
     s.askedAt = iso(now)
-    await d.alert('The autopilot needs a few facts from you', `<p>Course posts and career posts use only what you have given. These are still missing, so those posts leave them out:</p><ul>${cat.missing.map(m => `<li>${html(m)}</li>`).join('')}</ul><p>Send them and they go into <code>src/data/autopilot-record.ts</code>.</p>`, 'ask-record')
+    await d.alert('The autopilot needs a few facts from you', `<p>Course posts and career posts use only what you have given. These are still missing, so those posts leave them out:</p><ul>${cat.missing.map(m => `<li>${html(m)}</li>`).join('')}</ul><p>Add them yourself in the admin centre: <b>Autopilot, My record</b> (gennoor.com/admin/autopilot). The autopilot uses them from its next check.</p>`, 'ask-record')
   }
   return planned
 }
