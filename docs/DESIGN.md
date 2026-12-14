@@ -131,6 +131,10 @@ it: the button that turns the sound on, the one that plays a stopped video, "Wat
   film has its spoken words written there. Where the gold "% off" ribbon lies across that corner (the top of
   a course page), the button sits just under the ribbon on the same edge: `underRibbon` on `PromoPlayer`.
 - A stopped video is also played by a click anywhere on its picture, so the small button costs nothing.
+- **One exception: a course card in the Learning Studio catalog.** Its picture is a still one (no slider, no
+  spoken words at its foot) and the gold ribbon takes the top right corner, so the play button sits in the
+  **bottom right** corner (`st-play st-play-foot`), on the same edge. A click elsewhere on the card opens the
+  course page, not the preview.
 - Not covered by this, and unchanged: the players inside a course once someone is learning (`LmsPlayer`,
   the Claude course reader), which keep their own large button in the middle. They are behind the sign-in
   and could not be looked at when this was done.
@@ -233,6 +237,39 @@ place. Like, it looks bigger." Until that day the site was set in whatever face 
 - Few words. If a section needs a paragraph to explain a picture, the picture is wrong.
 - No prices on marketing pages except where someone pays (the AI Weekend, a course's own page).
 - The AI Weekend is "the last weekend of every month, Saturday & Sunday". Exact dates only where people register.
+
+### The Learning Studio catalog (`src/components/academy/LabsCatalog.tsx`)
+
+The owner (14 December 2026): the course cards "take too much space, especially on phones" (a phone showed one or
+two courses per screen, a card was about 570 pixels tall). So a card is compact, and it says only what helps someone
+choose; the description is on the course page.
+
+- **A card holds, in this order:** the course picture (16:9, never cropped: the pictures carry the exam badge and the
+  title to their edges), with the company on its top left (from 640 wide), the gold ribbon small on its top right
+  (`<OfferRibbon compact />`) and the play button for the promo in its bottom right; the title, at most two lines
+  (`line-clamp-2`, "<CODE>: <title>" as always); **one** line of facts, `<Level> · <N> lessons · <H> h` (the type,
+  "Certification prep", is added at the front only when the list is not grouped by type, that is when it is sorted
+  alphabetically or by date); the price row: price, the regular price struck out, and on the right the rating and
+  "N previews". "Included" for a course with no price, never the word "free".
+- **The description is not shown.** It stays on the card for screen readers (`aria-describedby` on the title link).
+- **Phones (under 640 pixels): one course per row,** the picture on the left (40 percent of the row), the words on
+  the right. A row is about 115 pixels: four to five courses on one screen. "N previews" is left out there.
+- **From 640 wide: a grid** of short cards, two in a row, three from 1024, four from 1280 (about 300 pixels tall).
+- **The preview plays in the card.** Pressing the play button turns that card into a full-width player (on a phone
+  too) with a "Close preview" button under it; one preview at a time; it stops when its card leaves the page. The
+  video is not loaded until then.
+- **Pictures** go through `next/image` (`fill`, `sizes` for 40vw / 50vw / 33vw / 290px): the 1920-wide course
+  pictures arrive at the size shown. The first row of the first page loads at once, the rest as they come near
+  (`loading="lazy"`). The catalog is below the top of the page, so nothing in it is preloaded ahead of the page's own
+  picture. The box keeps its 16:9 shape before the picture arrives, so nothing moves. A card picture's signed link is
+  the same for an hour (`stableMinutes` in `signBlobUrl`), so the optimizer keeps one copy.
+- **Filters on a phone:** the type chips (All types, Certification prep, Project, Use case) are one row that scrolls
+  sideways, and one "Filters" button (with the number of choices made) opens a sheet from the bottom with the other
+  dropdowns, the sort, "Clear all" and "Show N courses" (`<FilterBar phoneSheet />` in `CatalogControls.tsx`;
+  Escape or the backdrop closes it, the keyboard stays inside it while open). From 640 wide the row is as before.
+- **Sizes to press:** chips, the Filters button and every control of the sheet are 44 pixels tall on a phone; the
+  play button is 36 pixels drawn and 48 to press (`st-play`); the whole card is the link to the course page.
+- Twelve courses to a page (it was nine: four in a row needs a multiple of four).
 
 ### The course page (`src/app/studio/[slug]/page.tsx`)
 

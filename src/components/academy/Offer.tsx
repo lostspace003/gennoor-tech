@@ -8,8 +8,22 @@ const INK = '#3b2a00'
 /**
  * A ribbon across the top right corner. The parent must be `relative`; give
  * `className` the parent's corner rounding (for example "rounded-tr-2xl").
+ * compact: the smaller ribbon of a course card in the catalog (56 pixels on a phone, 84 from 640 wide), so it
+ * never covers the course picture.
  */
-export function OfferRibbon({ percent, className = '' }: { percent: number; className?: string }) {
+export function OfferRibbon({ percent, className = '', compact = false }: { percent: number; className?: string; compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className={`pointer-events-none absolute right-0 top-0 z-[5] h-14 w-14 sm:h-[84px] sm:w-[84px] overflow-hidden ${className}`}>
+        <span
+          className="offer-shine absolute right-[-21px] top-[12px] sm:right-[-32px] sm:top-[17px] block w-[85px] sm:w-[127px] rotate-45 overflow-hidden py-[2px] sm:py-[3px] text-center text-[9px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] shadow-[0_3px_8px_rgba(0,0,0,.3)]"
+          style={{ background: GOLD, color: INK }}
+        >
+          {percent}% off
+        </span>
+      </div>
+    )
+  }
   return (
     <div className={`pointer-events-none absolute right-0 top-0 z-[5] h-[116px] w-[116px] overflow-hidden ${className}`}>
       <span
