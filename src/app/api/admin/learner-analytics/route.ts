@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
-import { buildLearnerAnalytics, dayOf } from '@/lib/learner-analytics'
+import { buildLearnerAnalytics } from '@/lib/learner-analytics'
+import { lastDaysIST } from '@/lib/ist-range'
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -9,10 +10,10 @@ export async function GET(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)
   if (!authorized) return unauthorizedResponse()
   const q = req.nextUrl.searchParams
-  const today = dayOf(new Date().toISOString())
-  const to = DAY.test(q.get('to') || '') ? q.get('to')! : today
-  // With no start, the last thirty days
-  const from = DAY.test(q.get('from') || '') ? q.get('from')! : dayOf(new Date(Date.now() - 29 * 86_400_000).toISOString())
+  // With no days given, the last thirty India days, today included (src/lib/ist-range.ts)
+  const last30 = lastDaysIST(30)
+  const to = DAY.test(q.get('to') || '') ? q.get('to')! : last30.to
+  const from = DAY.test(q.get('from') || '') ? q.get('from')! : last30.from
   if (from > to) return NextResponse.json({ error: 'The first day is after the last day.' }, { status: 400 })
   try {
     return NextResponse.json(await buildLearnerAnalytics({ from, to }), { headers: { 'Cache-Control': 'no-store' } })

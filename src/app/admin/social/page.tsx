@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loader2, Hand, Sparkles, ImageIcon, Check, Send, Trash2, Save, RotateCcw, Paperclip, Link2, FileText, X, Pencil, Bot, Film, Download, ChevronDown, Maximize2, Clock } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
+import { PageHeader } from '@/components/admin/ui'
 import DraftList, { Fold, type DraftRow } from '@/components/admin/DraftList'
 import RefBox, { type Ref } from '@/components/admin/RefBox'
 import AgentTimeline, { type RunStep } from '@/components/admin/AgentTimeline'
@@ -298,11 +299,9 @@ export default function SocialStudioPage() {
   const step = cur ? (cur.status === 'draft' ? 1 : cur.status === 'approved' ? 2 : 3) : 0
 
   return (
-    <div className="w-full h-full flex flex-col p-4 lg:p-5">
-      <div className="shrink-0 flex items-center justify-between mb-3">
-        <h1 className="text-xl font-semibold tracking-tight">Social studio<InfoTip text="Draft, revise, illustrate and review a post exactly as it will appear, then approve and publish. Nothing goes to LinkedIn until you approve and click Post." /></h1>
-        <div className="flex flex-wrap items-center gap-3 text-sm"><span title="Estimated Azure AI spend on this studio (drafts, revisions, images)" className="px-2.5 py-1 rounded-full bg-gray-100 text-xs text-gray-700">This month <b>{usd(spend.month)}</b> · All time <b>{usd(spend.total)}</b></span><Link href="/admin/linkedin" className="text-gray-600 hover:underline">LinkedIn connection</Link></div>
-      </div>
+    <div className="w-full h-full flex flex-col px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
+      <PageHeader title="Social studio" info="Draft, revise, illustrate and review a post exactly as it will appear, then approve and publish. Nothing goes to LinkedIn until you approve and click Post."
+        actions={<div className="flex flex-wrap items-center gap-3 text-sm"><span title="Estimated Azure AI spend on this studio (drafts, revisions, images)" className="px-2.5 py-1 rounded-full bg-gray-100 text-xs text-gray-700">This month <b>{usd(spend.month)}</b> · All time <b>{usd(spend.total)}</b></span><Link href="/admin/linkedin" className="text-gray-600 hover:underline">LinkedIn connection</Link></div>} />
       {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
       {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
 

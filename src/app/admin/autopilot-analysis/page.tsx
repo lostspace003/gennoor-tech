@@ -25,7 +25,7 @@ const label = (t: string) => TYPE_LABEL[t] || t
 const cell = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v)
 
 interface SaleCourse { key: string; kind: string; title: string; enrolments: number; payments: number; usd: number; inr: number; coupons: number }
-interface Sales { totals: { payments: number; usd: number; inr: number; enrolments: number; learnersJoined: number }; daily: { day: string; enrolments: number; usd: number; inr: number }[]; courses: SaleCourse[] }
+interface Sales { totals: { payments: number; coupons?: number; usd: number; inr: number; enrolments: number; learnersJoined: number }; daily: { day: string; enrolments: number; usd: number; inr: number }[]; courses: SaleCourse[] }
 interface Data {
   from: string; to: string; today: string; rows: PostRow[]; notMeasured: string[]; commentsRead: { profile: string | null; page: string | null }
   reach: Omit<Reach, 'unavailable'> | null; history: Record<string, { pageFollowers?: number; udemyStudents?: number }>; sales: Sales | null; salesProblem: string | null
@@ -231,7 +231,7 @@ export default function AutopilotAnalysisPage() {
             {head.impressions !== null && <Tile label="LinkedIn impressions" value={num(head.impressions)} note="on the posts shown" info="Times the posts were shown on LinkedIn, as LinkedIn counts them." />}
             {head.engagement !== null && <Tile label="Reactions, comments, reposts" value={num(head.engagement)} note="LinkedIn's own count" />}
             {head.followers !== null && <Tile label="Page followers" value={num(head.followers)} note="company page, now" />}
-            {head.payments !== null && <Tile label="Website sales" value={num(head.payments)} note={`${money(head.inr, 'INR')} · ${money(head.usd, 'USD')}`} info="Payments for Learning Studio courses in the period, from the site's own records. Rupees and dollars are kept apart." />}
+            {head.payments !== null && <Tile label="Website sales" value={num(head.payments)} note={`${money(head.inr, 'INR')} · ${money(head.usd, 'USD')}${course === 'all' && data?.sales?.totals.coupons ? ` · ${num(data.sales.totals.coupons)} coupon enrolments apart` : ''}`} info="Real payments for Learning Studio courses in the period (Razorpay live mode), from the site's own records (src/lib/revenue.ts). A course given through a coupon is a coupon enrolment: never a sale. Staff and test accounts are left out. Rupees and dollars are kept apart." />}
             {head.enrolments !== null && <Tile label="Website enrolments" value={num(head.enrolments)} note="paid, coupon or open" />}
             {head.students !== null && <Tile label="Udemy students" value={num(head.students)} note="all time, from Udemy" />}
           </div>
@@ -246,13 +246,13 @@ export default function AutopilotAnalysisPage() {
             <div className="grid lg:grid-cols-2 gap-3 mb-4">
               <Columns title="Website enrolments per week" note={course === 'all' ? 'every course' : 'all courses; by course in the table'} unit="enrolments" points={enrolWeeks} empty="No enrolments in this period." />
               <section className={`${card} overflow-hidden min-w-0`}>
-                <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Website sales by course</h2><Link href="/admin/learner-analytics" className="text-xs text-primary-700 underline">Learners</Link></div>
+                <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2"><h2 className="!text-sm !mb-0 font-semibold">Website sales by course</h2><Link href="/admin/learners" className="text-xs text-primary-700 underline">Learners</Link></div>
                 {!saleRows.length ? <p className="px-4 py-3 text-xs text-gray-500">No sales or enrolments in this period.</p> : (
                   <div className="overflow-x-auto"><table className="w-full text-[13px]">
                     <thead className="text-xs text-gray-500 text-left"><tr className="border-b border-gray-100"><th className="px-4 py-2 font-medium">Course</th><th className="px-2 py-2 font-medium text-right">Enrolled</th><th className="px-2 py-2 font-medium text-right">Paid</th><th className="px-4 py-2 font-medium text-right">Revenue</th></tr></thead>
                     <tbody>{saleRows.slice(0, 12).map(c => (
                       <tr key={c.key} className="border-b border-gray-100 last:border-0 align-top">
-                        <td className="px-4 py-2 text-gray-900 min-w-[11rem]">{c.title}<span className="block text-xs text-gray-500">{KIND_LABEL[c.kind] || c.kind}{c.coupons ? ` · ${c.coupons} by coupon` : ''}</span></td>
+                        <td className="px-4 py-2 text-gray-900 min-w-[11rem]">{c.title}<span className="block text-xs text-gray-500">{KIND_LABEL[c.kind] || c.kind}{c.coupons ? ` · ${c.coupons} coupon enrolment${c.coupons === 1 ? '' : 's'} (not sales)` : ''}</span></td>
                         <td className="px-2 py-2 text-right tabular-nums text-gray-700">{num(c.enrolments)}</td>
                         <td className="px-2 py-2 text-right tabular-nums text-gray-700">{num(c.payments)}</td>
                         <td className="px-4 py-2 text-right tabular-nums text-gray-700 whitespace-nowrap">{c.inr || c.usd ? [c.inr ? money(c.inr, 'INR') : '', c.usd ? money(c.usd, 'USD') : ''].filter(Boolean).join(' · ') : '–'}</td>

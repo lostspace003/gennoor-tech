@@ -2,8 +2,10 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
-import { BarChart3, Check, ChevronDown, ChevronRight, Download, Maximize2, Minimize2, RefreshCw, X } from 'lucide-react'
-import { AdminPage, Notice, btn as kitBtn, card as kitCard } from '@/components/admin/ui'
+import { Check, ChevronDown, ChevronRight, Download, Maximize2, Minimize2, RefreshCw, X } from 'lucide-react'
+import { AdminPage, DataError, Notice, Tile, btn as kitBtn, card as kitCard } from '@/components/admin/ui'
+import { chartColors } from '@/components/admin/palette'
+import { useDarkLook } from '@/hooks/useDarkLook'
 import type { CourseKind, CourseStat, DayStat, LearnerAnalytics, LearnerStat } from '@/lib/learner-analytics'
 
 /**
@@ -45,9 +47,14 @@ const when = (moment: string) => nice(dayIn(moment), true)
 
 // ---------------------------------------------------------------- small parts
 // Chart colours, checked with the palette validator on white and on the hover grey of a table row.
-const SERIES = '#2a78d6'                                        // the one blue of a single series, and of a progress bar
-const DONE = '#1c5cab', GOING = '#5996e0', IDLE = '#a8b0be'      // finished, in progress, not started: one hue from dark to light, then grey
-const STAGES = [['finished', DONE], ['in progress', GOING], ['not started', IDLE]] as const
+// The chart colours come from the admin palette (src/components/admin/palette.ts) and follow the dark look:
+// the one blue of a single series (and of a progress bar), and finished / in progress / not started as one hue
+// from dark to light, then grey.
+function useColours() {
+  const c = chartColors(useDarkLook())
+  const [DONE, GOING, IDLE] = c.ordered
+  return { SERIES: c.series, DONE, GOING, IDLE, STAGES: [['finished', DONE], ['in progress', GOING], ['not started', IDLE]] as const }
+}
 const KIND: Record<CourseKind, string> = { studio: 'Learning Studio', short: 'AI Essentials', claude: 'Claude guide' }
 const num = (n: number) => n.toLocaleString('en-IN')
 /** "1 lesson", "2 lessons". */
@@ -60,20 +67,6 @@ const none = <span className="text-gray-300">–</span>
 const btn = kitBtn
 const card = kitCard
 const field = 'text-sm border border-gray-200 rounded-lg bg-raised text-gray-900 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100'
-
-/** A figure. With `onOpen` it is a button: pressing it shows where the figure comes from, as a chart. */
-function Tile({ label, value, note, onOpen }: { label: string; value: string; note?: string; onOpen?: () => void }) {
-  const body = (
-    <>
-      <div className="flex items-center justify-between gap-2 text-xs font-medium text-gray-500">{label}{onOpen && <BarChart3 className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" />}</div>
-      <div className="text-2xl font-semibold tracking-tight text-gray-900 mt-0.5 break-words">{value}</div>
-      {note && <div className="text-xs text-gray-500 mt-0.5">{note}</div>}
-    </>
-  )
-  return onOpen
-    ? <button type="button" onClick={onOpen} title={`See "${label}" as a chart`} className={`${card} px-4 py-3 min-w-0 text-left hover:border-primary-300 transition-colors`}>{body}</button>
-    : <div className={`${card} px-4 py-3 min-w-0`}>{body}</div>
-}
 
 /** What a chart window shows: one figure, split by course (bars), and for some figures the parts of a whole (ring). */
 interface ChartSpec {
@@ -94,6 +87,7 @@ const TOP = 14
  * Every bar carries its name, its value and its share; the same numbers are in the tables below the page.
  */
 function ChartWindow({ spec, onClose }: { spec: ChartSpec; onClose: () => void }) {
+  const { SERIES } = useColours()
   const [full, setFull] = useState(false)
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -179,6 +173,7 @@ function ceiling(n: number) {
 
 /** One measure over time, as columns. Point at a column, or tab to it, to read it. */
 function Columns({ title, unit, headline, buckets }: { title: string; unit: string; headline: string; buckets: Bucket[] }) {
+  const { SERIES, DONE } = useColours()
   const [at, setAt] = useState<number | null>(null)
   const n = buckets.length
   const top = ceiling(Math.max(1, ...buckets.map(b => b.value)))
@@ -245,6 +240,7 @@ function Columns({ title, unit, headline, buckets }: { title: string; unit: stri
  * has, against the largest course; its parts are finished, in progress and not started.
  */
 function Stage({ c, most }: { c: CourseStat; most: number }) {
+  const { STAGES } = useColours()
   if (!c.enrolled) return none
   const counts = [c.finished, c.inProgress, c.notStarted]
   return (
@@ -268,6 +264,7 @@ function Stage({ c, most }: { c: CourseStat; most: number }) {
 
 /** A share of the way, 0 to 100. */
 function Meter({ percent }: { percent: number }) {
+  const { SERIES } = useColours()
   return (
     <div className="h-2 overflow-hidden rounded-full bg-gray-200" role="img" aria-label={`${percent} percent`}>
       <div className="h-full rounded-full" style={{ width: `${percent}%`, background: SERIES }} />
@@ -282,6 +279,7 @@ const PAGE = 25
 const average = (l: LearnerStat) => (l.courses.length ? Math.round(l.courses.reduce((n, c) => n + c.progress, 0) / l.courses.length) : 0)
 
 export default function LearnerAnalyticsPage() {
+  const { DONE, GOING, IDLE, STAGES } = useColours()
   const [preset, setPreset] = useState<Preset>('30')
   const [range, setRange] = useState(() => presetRange('30'))
   const [data, setData] = useState<LearnerAnalytics | null>(null)
@@ -385,7 +383,7 @@ export default function LearnerAnalyticsPage() {
       Name: l.name, Email: l.email, Organisation: l.organization, Course: c.title, Code: c.code, Kind: KIND[c.kind],
       'In the course since': dayIn(c.enrolledAt), 'Last opened': dayIn(c.lastActive), 'Progress %': c.progress, 'Lessons done': c.lessonsDone, Lessons: c.lessons,
       Finished: c.finished ? 'yes' : 'no', Certificate: dayIn(c.certificateAt), 'Hours in all': c.hours,
-      'Paid amount': c.paid ? c.paid.amount : '', 'Paid in': c.paid ? c.paid.currency : '', Coupon: c.paid?.coupon || '',
+      'Got it by': c.paid ? (c.paid.kind === 'paid' ? 'Paid' : c.paid.kind === 'coupon' ? 'Coupon enrolment' : 'Test payment') : '', 'Paid amount': c.paid?.kind === 'paid' ? c.paid.amount : '', 'Paid in': c.paid?.kind === 'paid' ? c.paid.currency : '', Coupon: c.paid?.coupon || '',
     })))), 'Student by course')
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data.daily.map(d => ({
       Day: d.day, 'Learners active': d.active, 'Lessons finished': d.lessons, 'New enrolments': d.enrolments, 'New accounts': d.joined, 'Received $': d.usd, 'Received ₹': d.inr,
@@ -406,7 +404,8 @@ export default function LearnerAnalyticsPage() {
   )
 
   return (
-    <AdminPage title="Learner analytics" description={`Who is learning what, by course and by student. Showing ${period}.`}
+    <AdminPage title="Learner analytics" description={`Who is learning what, by course and by student. Showing ${period}. Staff and test accounts are left out.`}
+      asOf={data?.generatedAt}
       actions={<>
         <button onClick={load} disabled={loading} className={btn}><RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />{loading ? 'Reading…' : 'Refresh'}</button>
         <button onClick={excel} disabled={!data} className={btn}><Download className="h-3.5 w-3.5" />Download Excel</button>
@@ -438,6 +437,7 @@ export default function LearnerAnalyticsPage() {
       </div>
 
       <Notice tone="error" className="mt-3">{error}</Notice>
+      {!!data?.errors?.length && <div className="mt-3"><DataError what={data.errors.join(', ')} onRetry={load} /></div>}
 
       {!data && !error && (
         <div className="mt-4" role="status">
@@ -464,14 +464,16 @@ export default function LearnerAnalyticsPage() {
               const usdSum = data.courses.reduce((s, c) => s + c.usdInRange, 0)
               return (
                 <>
-                  <Tile label="Learners" value={num(t.learners)} note={`${num(t.joinedInRange)} joined in this period`} onOpen={open('Learners, by course', 'Everyone ever enrolled in each course, and where they all stand today.', (c) => c.enrolled, num, true)} />
-                  <Tile label="Active in this period" value={num(t.activeInRange)} note={`${many(t.questionsInRange, 'question')} put to the course assistant`} onOpen={open('Active learners, by course', 'Learners who did something in each course in this period. One learner can be active in several.', (c) => c.activeInRange)} />
-                  <Tile label="New enrolments" value={num(t.enrolmentsInRange)} note={`${num(t.enrolments)} in all`} onOpen={open('New enrolments, by course', 'Enrolments made in this period.', (c) => c.enrolledInRange)} />
+                  <Tile label="Learners" value={num(t.learners)} note={`${num(t.joinedInRange)} joined in this period${t.staffExcluded ? ` · ${num(t.staffExcluded)} staff/test left out` : ''}`} spark={data.daily.map(d => d.joined)} onOpen={open('Learners, by course', 'Everyone ever enrolled in each course, and where they all stand today.', (c) => c.enrolled, num, true)} />
+                  <Tile label="Active in this period" value={num(t.activeInRange)} spark={data.daily.map(d => d.active)} note={`${many(t.questionsInRange, 'question')} put to the course assistant`} onOpen={open('Active learners, by course', 'Learners who did something in each course in this period. One learner can be active in several.', (c) => c.activeInRange)} />
+                  <Tile label="New enrolments" value={num(t.enrolmentsInRange)} spark={data.daily.map(d => d.enrolments)} note={`${num(t.enrolments)} in all`} onOpen={open('New enrolments, by course', 'Enrolments made in this period.', (c) => c.enrolledInRange)} />
                   <Tile label="On more than one course" value={num(t.onSeveralCourses)} note="learners, as of now" />
-                  <Tile label="Lessons finished" value={num(t.lessonsInRange)} note="in this period" onOpen={open('Lessons finished, by course', 'Lessons finished in this period.', (c) => c.lessonsInRange)} />
+                  <Tile label="Lessons finished" value={num(t.lessonsInRange)} spark={data.daily.map(d => d.lessons)} note="in this period" onOpen={open('Lessons finished, by course', 'Lessons finished in this period.', (c) => c.lessonsInRange)} />
                   <Tile label="Hours of learning" value={num(t.hoursInRange)} note="in this period" onOpen={open('Hours of learning, by course', 'Hours spent in each course in this period.', (c) => c.hoursInRange, hours)} />
                   <Tile label="Courses finished" value={num(t.finishedInRange)} note={`${many(t.certificatesInRange, 'certificate')} issued`} onOpen={open('Certificates issued, by course', 'Certificates issued in this period, and where everyone enrolled stands today.', (c) => c.certificatesInRange, num, true)} />
-                  <Tile label="Money received" value={money(t.usdInRange, t.inrInRange) || '0'} note={`${many(t.paymentsInRange, 'payment')} in this period`} onOpen={usdSum > 0 ? open('Money received in dollars, by course', 'Payments in dollars in this period. Payments in rupees are in the table below.', (c) => c.usdInRange, usd) : open('Money received in rupees, by course', 'Payments in rupees in this period.', (c) => c.inrInRange, inr)} />
+                  <Tile label="Paid" value={money(t.usdInRange, t.inrInRange) || '0'} error={data.errors?.includes('payments') ? 'Payments could not be read' : undefined}
+                    info="Real money received in Razorpay live mode. A course given through a coupon is a coupon enrolment: never a payment and never money."
+                    note={`${many(t.paymentsInRange, 'payment')} · ${num(t.couponsInRange ?? 0)} coupon enrolment${t.couponsInRange === 1 ? '' : 's'}`} onOpen={usdSum > 0 ? open('Money received in dollars, by course', 'Payments in dollars in this period. Payments in rupees are in the table below.', (c) => c.usdInRange, usd) : open('Money received in rupees, by course', 'Payments in rupees in this period.', (c) => c.inrInRange, inr)} />
                 </>
               )
             })()}
@@ -634,7 +636,9 @@ export default function LearnerAnalyticsPage() {
                                       <div className="text-xs text-gray-500 md:text-right">
                                         {c.certificateAt && <div className="font-medium text-gray-900">Certificate {when(c.certificateAt)}</div>}
                                         {c.lastActive && <div>Last opened {when(c.lastActive)}</div>}
-                                        {c.paid && <div>Paid {c.paid.currency === 'INR' ? inr(c.paid.amount) : usd(c.paid.amount)}{c.paid.coupon ? `, coupon ${c.paid.coupon}` : ''}</div>}
+                                        {c.paid && (c.paid.kind === 'paid'
+                                          ? <div>Paid {c.paid.currency === 'INR' ? inr(c.paid.amount) : usd(c.paid.amount)}{c.paid.coupon ? `, coupon ${c.paid.coupon}` : ''}</div>
+                                          : <div>{c.paid.kind === 'coupon' ? 'Coupon enrolment' : 'Test payment'}{c.paid.coupon ? `, code ${c.paid.coupon}` : ''}</div>)}
                                       </div>
                                     </li>
                                   ))}

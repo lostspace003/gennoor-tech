@@ -30,6 +30,11 @@ interface EmailConfig {
    * or certificates — recipients must not be able to opt out of those.
    */
   unsubscribeUrl?: string
+  /**
+   * Which part of the site sent it, for the email log (EmailLogs.source): 'crm', 'newsletter', ... 'api' when not given.
+   * The log keeps who, from, subject and the outcome, never the body.
+   */
+  logSource?: string
   attachments?: Array<{
     filename: string
     path?: string
@@ -327,7 +332,7 @@ export async function sendEmail(config: EmailConfig) {
     if (result.status === KnownEmailSendStatus.Succeeded) {
       console.log(`Email ${done ? 'sent' : 'taken (not finished yet)'} via Azure Communication Services to:`, recipients.join(', '))
       for (const recipient of recipients) {
-        saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'sent', messageId: result.id }).catch((err) => console.error('Email log save failed:', err))
+        saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'sent', messageId: result.id, source: config.logSource }).catch((err) => console.error('Email log save failed:', err))
       }
       saveToOutlookSentItems(config).catch((err) =>
         console.error('Outlook Sent Items save failed:', err)
@@ -340,7 +345,7 @@ export async function sendEmail(config: EmailConfig) {
       }
     } else {
       for (const recipient of recipients) {
-        saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'failed', error: `Status: ${result.status}` }).catch((err) => console.error('Email log save failed:', err))
+        saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'failed', error: `Status: ${result.status}`, source: config.logSource }).catch((err) => console.error('Email log save failed:', err))
       }
       throw new Error(`Email send failed with status: ${result.status}`)
     }
@@ -349,7 +354,7 @@ export async function sendEmail(config: EmailConfig) {
     const errorMsg = sendProblem(error)
     const recipients = Array.isArray(config.to) ? config.to : [config.to]
     for (const recipient of recipients) {
-      saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'failed', error: errorMsg }).catch((err) => console.error('Email log save failed:', err))
+      saveEmailLog({ to: recipient, from: config.from, subject: config.subject, status: 'failed', error: errorMsg, source: config.logSource }).catch((err) => console.error('Email log save failed:', err))
     }
     return {
       success: false,

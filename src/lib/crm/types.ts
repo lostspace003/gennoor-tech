@@ -159,6 +159,11 @@ export interface Lead {
   dumped?: { at: string; by: string; reason: string }
   /** Set once this person has paid for a course or an AI Weekend (lib/crm/customers.ts): no promotional emails. */
   customer?: { since: string; at: string }
+  /**
+   * Got a course through a coupon and has not paid (owner, 14 December 2026: a coupon enrolment is not a paid
+   * customer). The promotional series is stopped for them as for a customer, but they are not counted as one.
+   */
+  coupon?: { since: string; at: string }
   sequence?: SequenceState
   /** The last thing they wrote to us, kept by the mailbox check (see ./replies.ts and ./reply-sync.ts). */
   reply?: LeadReply
@@ -193,12 +198,19 @@ export interface Lead {
 }
 
 /**
- * Sources written by the site itself (see auto-leads.ts): someone sent a form, or
- * bought, finished or reviewed a course. The Leads page offers them as a filter.
+ * Sources written by the site itself (see auto-leads.ts): someone sent a form, paid for a course, got a course
+ * through a coupon, finished or reviewed a course. The Leads page offers them as a filter.
+ *
+ * 'Bought a course' is the stored value for REAL money only (kept as written, for the leads already saved); it is
+ * shown as "Paid". A course given through a coupon is 'Coupon enrolment' (owner, 14 December 2026): never "Paid".
  */
-export const AUTO_SOURCES = ['Website enquiry', 'Bought a course', 'Completed a course', 'Reviewed a course'] as const
+export const AUTO_SOURCES = ['Website enquiry', 'Bought a course', 'Coupon enrolment', 'Completed a course', 'Reviewed a course'] as const
 export type AutoSource = (typeof AUTO_SOURCES)[number]
 export const isAutoSource = (source: string) => (AUTO_SOURCES as readonly string[]).includes(source)
+
+/** How a lead's source is shown: the stored 'Bought a course' reads "Paid". */
+export const SOURCE_LABEL: Readonly<Record<string, string>> = { 'Bought a course': 'Paid' }
+export const sourceLabel = (source?: string) => { const s = (source || '').trim(); return SOURCE_LABEL[s] || s }
 
 // Every field except name may be blank. Callers fill what they have.
 export function newLead(partial: Partial<Lead> & { name: string }, by: string): Lead {

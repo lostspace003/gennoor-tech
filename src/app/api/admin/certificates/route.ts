@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { TableClient } from '@azure/data-tables'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
+import { isStaffOrTest } from '@/lib/audience'
+import { inRange, lastDaysIST } from '@/lib/ist-range'
 
 interface CertRow {
   certId: string
@@ -22,7 +24,7 @@ export async function POST(request: NextRequest) {
   if (!authorized) return unauthorizedResponse()
 
   const connStr = process.env.AZURE_STORAGE_CONNECTION_STRING
-  if (!connStr) return NextResponse.json({ summary: {}, perCourse: [], recent: [] })
+  if (!connStr) return NextResponse.json({ error: 'Storage is not configured' }, { status: 503 })
 
   try {
     const client = TableClient.fromConnectionString(connStr, 'Certificates')
@@ -45,9 +47,12 @@ export async function POST(request: NextRequest) {
     }
 
     certs.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+    // Certificates of staff, the owner's own and test accounts are left out of every figure (src/lib/audience.ts)
+    const staffOrTest = certs.filter(c => isStaffOrTest(c.recipientEmail)).length
+    const real = certs.filter(c => !isStaffOrTest(c.recipientEmail))
 
-    const issued = certs.filter(c => c.status === 'issued')
-    const revoked = certs.filter(c => c.status === 'revoked')
+    const issued = real.filter(c => c.status === 'issued')
+    const revoked = real.filter(c => c.status === 'revoked')
 
     const byCourse = new Map<string, { slug: string; title: string; count: number }>()
     for (const c of issued) {
@@ -60,13 +65,14 @@ export async function POST(request: NextRequest) {
 
     const uniqueLearners = new Set(issued.map(c => c.recipientEmail.toLowerCase())).size
 
-    const now = Date.now()
-    const past7 = issued.filter(c => now - new Date(c.createdAt).getTime() < 7 * 86400000).length
-    const past30 = issued.filter(c => now - new Date(c.createdAt).getTime() < 30 * 86400000).length
+    // India days: "past 7 days" is today and the six days before it
+    const past7 = issued.filter(c => inRange(c.createdAt || c.issueDate, lastDaysIST(7))).length
+    const past30 = issued.filter(c => inRange(c.createdAt || c.issueDate, lastDaysIST(30))).length
 
     return NextResponse.json({
       summary: {
-        total: certs.length,
+        total: real.length,
+        staffOrTest,
         issued: issued.length,
         revoked: revoked.length,
         uniqueLearners,
@@ -74,11 +80,12 @@ export async function POST(request: NextRequest) {
         past30,
       },
       perCourse,
-      recent: certs.slice(0, 100),
+      recent: real.slice(0, 100),
+      readAt: new Date().toISOString(),
     })
   } catch (err: any) {
     if (err?.statusCode === 404 || err?.message?.includes('TableNotFound')) {
-      return NextResponse.json({ summary: { total: 0, issued: 0, revoked: 0, uniqueLearners: 0, past7: 0, past30: 0 }, perCourse: [], recent: [] })
+      return NextResponse.json({ summary: { total: 0, staffOrTest: 0, issued: 0, revoked: 0, uniqueLearners: 0, past7: 0, past30: 0 }, perCourse: [], recent: [], readAt: new Date().toISOString() })
     }
     console.error('certificates admin error:', err)
     return NextResponse.json({ error: 'Failed to fetch certificates' }, { status: 500 })

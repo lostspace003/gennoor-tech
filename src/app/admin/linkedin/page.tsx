@@ -12,6 +12,8 @@ interface Share { urn: string; as: 'member' | 'organization'; at: string }
 interface Status {
   configured: boolean; connected: boolean; expired: boolean; expiresAt: string | null; daysLeft: number; expiringSoon: boolean; orgDaysLeft: number | null
   memberName: string; orgName: string; canPostAsOrg: boolean
+  /** The saved token lacks the permission for first comments (w_member_social_feed / w_organization_social_feed). */
+  feedReconnect?: { member: boolean; page: boolean }
   posts: { slug: string; title: string; date: string; shares: Share[] }[]
 }
 
@@ -112,6 +114,16 @@ export default function LinkedInPage() {
           {s.orgDaysLeft !== null && s.orgDaysLeft <= 10 && (
             <Notice tone="warning">
               {s.orgDaysLeft < 0 ? 'The company page login has expired.' : `The company page login expires in ${s.orgDaysLeft} day${s.orgDaysLeft === 1 ? '' : 's'}.`} Use "Connect + company page" to renew it, or page posts stop.
+            </Notice>
+          )}
+          {s.feedReconnect && (s.feedReconnect.member || s.feedReconnect.page) && (
+            <Notice tone="warning">
+              <b>Reconnect LinkedIn to enable first comments.</b> The saved {s.feedReconnect.member && s.feedReconnect.page ? 'logins (your profile and the company page) were' : s.feedReconnect.page ? 'company page login was' : 'profile login was'} made
+              before LinkedIn was asked for the first-comment permission, so a post goes out without its first comment.
+              <span className="mt-2 flex flex-wrap gap-2">
+                {s.feedReconnect.member && <a href="/api/linkedin/connect" className={`${btnPrimary} ${small}`}>Reconnect profile</a>}
+                {s.feedReconnect.page && <a href="/api/linkedin/connect?org=1&comments=1" className={`${btnPrimary} ${small}`}>Reconnect company page</a>}
+              </span>
             </Notice>
           )}
           <Section title="Connection" className="mb-4 text-sm">

@@ -86,10 +86,19 @@ export function isInternalClient(): boolean {
   return p.startsWith('/admin') || p.startsWith('/studio')
 }
 
+/**
+ * The time zone the device reports (for example "Asia/Kolkata"). The server turns it into a country
+ * (src/lib/tz-country.ts): this is how the Traffic page knows countries without looking up an IP address.
+ */
+export function deviceTimeZone(): string {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' }
+}
+
 /** Fire-and-forget; sendBeacon survives page unload (used by abandonment + scroll). */
 export function send(endpoint: string, payload: Record<string, unknown>) {
   try {
-    const body = JSON.stringify(payload)
+    // A page view carries the device time zone, for the country on the Traffic page
+    const body = JSON.stringify(endpoint === '/api/log-pageview' && !('tz' in payload) ? { ...payload, tz: deviceTimeZone() } : payload)
     if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }))) return
     fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {})
   } catch { /* analytics must never throw */ }

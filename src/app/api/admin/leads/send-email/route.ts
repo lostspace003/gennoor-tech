@@ -84,6 +84,7 @@ export async function POST(request: Request) {
     for (const lead of sendable) {
       const to = [lead.email, ...(Array.isArray(extraTo) ? extraTo.filter(Boolean) : [])]
       const result = await sendEmail({
+        logSource: 'crm',
         to,
         cc: [...new Set(ccList)],
         bcc: bccList.length ? bccList : undefined,

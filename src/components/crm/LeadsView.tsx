@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as XLSX from 'xlsx'
 import { Search, Upload, Download, Trash2, X, Hand, Undo2, Archive, UserPlus, Send, Linkedin, Mail, Check, Clock, AlertTriangle } from 'lucide-react'
-import { Lead, LEAD_STEPS, STEP_LABELS, LEAD_PROFILES, PROFILE_LABELS, PROFILE_SHORT, isAutoSource } from '@/lib/crm/types'
+import { Lead, LEAD_STEPS, STEP_LABELS, LEAD_PROFILES, PROFILE_LABELS, PROFILE_SHORT, isAutoSource, sourceLabel } from '@/lib/crm/types'
 import { LEAD_COLUMNS, mapHeaders, rowToLead, looksLikeEmail, leadToRow } from '@/lib/crm/import'
 import { sequenceProgress, stepNumber } from '@/lib/crm/sequence'
 import { CRM_USERS, shortName } from '@/lib/crm/users'
@@ -293,7 +293,7 @@ export default function LeadsView({ leads, canManage, onOpenLead, onReload, noti
           <MultiSelect label="Organization" options={orgs.slice(0, 200).map(([name, n]) => ({ value: name, label: `${name} (${n})` }))} values={orgFilter} onChange={(v) => { setOrgFilter(v); reset() }} />
           <MultiSelect label="Type" options={[...LEAD_PROFILES.map((p) => ({ value: p as string, label: PROFILE_LABELS[p] })), { value: 'none', label: 'Type not set' }]} values={typeFilter} onChange={(v) => { setTypeFilter(v); reset() }} />
           <MultiSelect label="Owner" options={[{ value: 'pool', label: 'Unassigned' }, ...CRM_USERS.map((u) => ({ value: u, label: shortName(u) }))]} values={ownerFilter} onChange={(v) => { setOwnerFilter(v); reset() }} />
-          <MultiSelect label="Came from" options={sources.map(([name, n]) => ({ value: name, label: `${name} (${n})` }))} values={sourceFilter} onChange={(v) => { setSourceFilter(v); reset() }} />
+          <MultiSelect label="Came from" options={sources.map(([name, n]) => ({ value: name, label: `${sourceLabel(name)} (${n})` }))} values={sourceFilter} onChange={(v) => { setSourceFilter(v); reset() }} />
           {filtersOn && (
             <button onClick={() => { setSearch(''); setOrgFilter([]); setTypeFilter([]); setStepFilter([]); setOwnerFilter([]); setSourceFilter([]); reset() }} className="text-xs text-primary-600 hover:underline">Clear filters</button>
           )}
@@ -445,7 +445,7 @@ export default function LeadsView({ leads, canManage, onOpenLead, onReload, noti
                   </td>
                   <td className="px-4 py-2.5 max-w-[240px]">
                     <div className="text-sm text-gray-900 truncate">{lead.company || <span className="text-gray-300">not set</span>}</div>
-                    <div className="text-xs text-gray-500 truncate">{[lead.designation, lead.country, isAutoSource(lead.source) ? lead.source : ''].filter(Boolean).join(' · ')}</div>
+                    <div className="text-xs text-gray-500 truncate">{[lead.designation, lead.country, isAutoSource(lead.source) ? sourceLabel(lead.source) : ''].filter(Boolean).join(' · ')}</div>
                   </td>
                   <td className="px-4 py-2.5 whitespace-nowrap">
                     {lead.profile

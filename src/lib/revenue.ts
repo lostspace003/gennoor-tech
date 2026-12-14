@@ -27,6 +27,8 @@ export interface MoneyRow {
   coupon?: string
   /** 'live' or 'test': written on every purchase from 14 December 2026. Older rows have none. */
   mode?: string
+  /** Marked Paid by hand by staff (an AI Weekend seat paid by bank transfer): real money without a Razorpay id. */
+  manual?: boolean
   at?: string
 }
 
@@ -38,7 +40,7 @@ export function purchaseKind(p: MoneyRow): PurchaseKind {
   if (String(p.mode || '').toLowerCase() === 'test' || TEST_PAYMENT.test(String(p.paymentId || ''))) return 'test'
   const amount = Number(p.amount || 0)
   if (!(Number.isFinite(amount) && amount > 0)) return 'coupon'
-  if (!p.paymentId) return 'coupon' // nothing was charged: a grant, whatever the amount says
+  if (!p.paymentId && !p.manual) return 'coupon' // nothing was charged through Razorpay or by hand: a grant
   return 'paid'
 }
 
@@ -105,6 +107,12 @@ export function revenue(rows: readonly MoneyRow[], range?: { from: string; to: s
 export function purchaseLabel(p: MoneyRow): string {
   const k = purchaseKind(p)
   return k === 'paid' ? 'Paid' : k === 'coupon' ? 'Coupon enrolment' : 'Test payment'
+}
+
+/** An AI Weekend registration as a money row: only seats marked Paid; a seat paid by hand counts as real money. */
+export function weekendMoneyRow(r: { email?: string; payment?: string; fee?: number; currency?: string; paymentId?: string; paidAt?: string; at?: string; coupon?: string }): MoneyRow | null {
+  if (r.payment !== 'paid') return null
+  return { email: r.email, amount: r.fee, currency: r.currency || 'INR', paymentId: r.paymentId || '', coupon: r.coupon, manual: !r.paymentId, at: r.paidAt || r.at }
 }
 
 /** Is this row a paying customer? Only real money in live mode, by a real person. */

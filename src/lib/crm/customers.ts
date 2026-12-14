@@ -1,4 +1,5 @@
 import type { Lead } from './types'
+import type { PurchaseKind } from '@/lib/revenue'
 
 /**
  * Paid customers: everyone who has paid for a course or for an AI Weekend (owner, 14 November 2026: "if someone
@@ -16,8 +17,16 @@ import type { Lead } from './types'
  */
 
 export const CUSTOMER_REASON = 'Paid customer: promotional emails are not sent'
+export const COUPON_REASON = 'Coupon enrolment: promotional emails are not sent'
 
-export interface PaidRow { email: string; name: string; what: string; type: 'Course' | 'AI Weekend'; amount: number; currency: 'INR' | 'USD'; at: string }
+/**
+ * One purchase. `kind` comes from src/lib/revenue.ts (purchaseKind): only 'paid' (real money) makes a paid customer.
+ * A 'coupon' row is a coupon enrolment (owner, 14 December 2026): never a payment, never a paid customer, never money.
+ * A 'test' row is ignored. A row with no kind is real money (the check's made-up rows).
+ */
+export interface PaidRow { email: string; name: string; what: string; type: 'Course' | 'AI Weekend'; amount: number; currency: 'INR' | 'USD'; at: string; kind?: PurchaseKind }
+
+const isPaid = (r: PaidRow) => (r.kind ?? 'paid') === 'paid'
 
 export interface Customer {
   email: string
@@ -40,7 +49,7 @@ const addresses = (l: Lead) => [l.email, ...(l.altEmails || [])].map(key).filter
 /** One row for each person, newest payment first. */
 export function groupCustomers(rows: PaidRow[], leads: Lead[]): Customer[] {
   const byEmail = new Map<string, Customer>()
-  for (const r of [...rows].sort((a, b) => a.at.localeCompare(b.at))) {
+  for (const r of [...rows].filter(isPaid).sort((a, b) => a.at.localeCompare(b.at))) {
     const email = key(r.email)
     if (!email) continue
     const c = byEmail.get(email) || { email, name: r.name || email, payments: [], since: r.at, last: r.at, inr: 0, usd: 0 }
@@ -64,16 +73,47 @@ export function groupCustomers(rows: PaidRow[], leads: Lead[]): Customer[] {
  */
 export function markCustomers(leads: Lead[], rows: PaidRow[], now = new Date().toISOString()): number {
   const paid = new Map<string, PaidRow[]>()
-  for (const r of rows) { const e = key(r.email); if (e) paid.set(e, [...(paid.get(e) || []), r]) }
+  const coupon = new Map<string, PaidRow[]>()
+  for (const r of rows) {
+    const e = key(r.email)
+    if (!e || r.kind === 'test') continue
+    const into = isPaid(r) ? paid : coupon
+    into.set(e, [...(into.get(e) || []), r])
+  }
   let changed = 0
   for (const l of leads) {
     if (l.customer) continue
     const mine = addresses(l).flatMap((a) => paid.get(a) || [])
-    if (!mine.length) continue
-    l.customer = { since: mine.map((m) => m.at).sort()[0], at: now }
+    if (mine.length) {
+      l.customer = { since: mine.map((m) => m.at).sort()[0], at: now }
+      l.sequence = l.sequence || { sent: [] }
+      if (!l.sequence.stopped) l.sequence.stopped = { at: now, by: 'system', reason: CUSTOMER_REASON }
+      changed++
+      continue
+    }
+    // A coupon enrolment is not a customer, but the promotional series stops for them as before (once: a series
+    // started again by hand stays started).
+    if (l.coupon) continue
+    const granted = addresses(l).flatMap((a) => coupon.get(a) || [])
+    if (!granted.length) continue
+    l.coupon = { since: granted.map((m) => m.at).sort()[0], at: now }
     l.sequence = l.sequence || { sent: [] }
-    if (!l.sequence.stopped) l.sequence.stopped = { at: now, by: 'system', reason: CUSTOMER_REASON }
+    if (!l.sequence.stopped) l.sequence.stopped = { at: now, by: 'system', reason: COUPON_REASON }
     changed++
   }
   return changed
+}
+
+/** The people who got a course through a coupon and never paid: shown apart, never as paid customers. */
+export function couponPeople(rows: PaidRow[]): Array<{ email: string; name: string; what: string[]; since: string }> {
+  const paidEmails = new Set(rows.filter(isPaid).map((r) => key(r.email)))
+  const by = new Map<string, { email: string; name: string; what: string[]; since: string }>()
+  for (const r of [...rows].filter((r) => r.kind === 'coupon').sort((a, b) => a.at.localeCompare(b.at))) {
+    const e = key(r.email)
+    if (!e || paidEmails.has(e)) continue
+    const p = by.get(e) || { email: e, name: r.name || e, what: [], since: r.at }
+    p.what.push(r.what)
+    by.set(e, p)
+  }
+  return [...by.values()].sort((a, b) => b.since.localeCompare(a.since))
 }

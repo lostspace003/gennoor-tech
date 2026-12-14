@@ -1,5 +1,6 @@
 import { TableClient, TableServiceClient, AzureNamedKeyCredential } from '@azure/data-tables'
 import { createHash } from 'crypto'
+import { utcPartitions } from '@/lib/ist-range'
 
 function getConnectionConfig() {
   const connStr = process.env.AZURE_STORAGE_CONNECTION_STRING
@@ -168,6 +169,43 @@ export async function getPageViews(days: number = 7) {
     })
   }
 
+  return views
+}
+
+/**
+ * Page views inside a range of India days (src/lib/ist-range.ts). PageViews is partitioned by UTC date, so the
+ * partitions the range touches are read and each row is kept only when its own time falls inside the range.
+ * Errors are thrown, never swallowed: a page that cannot read them says so instead of showing 0.
+ */
+export async function getPageViewsInRange(range: { from: string; to: string; startIso: string; endIso: string }) {
+  await ensureTable('PageViews')
+  const client = getTableClient('PageViews')
+  const { first, last } = utcPartitions(range)
+  const startMs = Date.parse(range.startIso)
+  const endMs = Date.parse(range.endIso)
+  const views: Array<Record<string, any>> = []
+  const query = client.listEntities({
+    queryOptions: { filter: `PartitionKey ge '${first}' and PartitionKey le '${last}'` },
+  })
+  for await (const entity of query) {
+    const ts = String(entity.timestamp || '')
+    const t = Date.parse(ts)
+    if (!(t >= startMs && t < endMs)) continue
+    views.push({
+      date: entity.partitionKey,
+      page: entity.page,
+      url: entity.url,
+      referrer: entity.referrer,
+      country: entity.country,
+      timestamp: ts,
+      ip: entity.ip,
+      visitorId: entity.visitorId || '',
+      sessionId: entity.sessionId || '',
+      isInternal: entity.isInternal === true,
+      firstSource: entity.firstSource || '',
+      lastSource: entity.lastSource || '',
+    })
+  }
   return views
 }
 

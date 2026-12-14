@@ -7,9 +7,54 @@ const CONTAINER = 'crm-data'
 const BLOB = 'linkedin.json'
 const API_VERSION = '202609'
 
-export const MEMBER_SCOPES = 'openid profile w_member_social'
-export const PAGE_APP_SCOPES = 'openid profile w_member_social rw_events r_events w_organization_social rw_organization_admin'
+/**
+ * The two permissions that let a post get its first comment (Community Management API, "social feed" actions:
+ * partnerApiSocialActions.CREATE). The Page Publisher app has both granted (14 December 2026). Without them LinkedIn
+ * refuses the first comment, so every connection asks for them, and a token saved before they were asked for needs one
+ * reconnect (see needsFeedReconnect).
+ */
+export const MEMBER_FEED_SCOPE = 'w_member_social_feed'
+export const ORG_FEED_SCOPE = 'w_organization_social_feed'
+export const FEED_SCOPES = [MEMBER_FEED_SCOPE, ORG_FEED_SCOPE] as const
+
+export const MEMBER_SCOPES = 'openid profile w_member_social w_member_social_feed'
+export const PAGE_APP_SCOPES = 'openid profile w_member_social w_member_social_feed rw_events r_events w_organization_social w_organization_social_feed rw_organization_admin'
 export const ORG_SCOPES = 'w_organization_social rw_organization_admin'
+
+/** A scope list with the given scopes added when missing (an env override written before the feed scopes existed keeps working). */
+export function withScopes(base: string, add: readonly string[]): string {
+  const have = base.split(/\s+/).filter(Boolean)
+  for (const a of add) if (!have.includes(a)) have.push(a)
+  return have.join(' ')
+}
+
+/**
+ * The scopes asked for. `LINKEDIN_PAGE_SCOPES` (page app) and `LINKEDIN_MEMBER_SCOPES` (member app) override the
+ * defaults; an override is always extended with the feed scopes of its kind. If the member app (LINKEDIN_CLIENT_ID)
+ * is NOT the app that holds the Community Management API, set LINKEDIN_MEMBER_FEED=off: asking an app for a scope it was
+ * not granted makes LinkedIn refuse the whole login.
+ */
+export function requestedScopes(withOrg: boolean, pageApp: boolean, env: Record<string, string | undefined> = process.env): string {
+  const memberFeed = env.LINKEDIN_MEMBER_FEED === 'off' ? [] : [MEMBER_FEED_SCOPE]
+  const member = env.LINKEDIN_MEMBER_SCOPES ? withScopes(env.LINKEDIN_MEMBER_SCOPES, memberFeed) : memberFeed.length ? MEMBER_SCOPES : MEMBER_SCOPES.replace(` ${MEMBER_FEED_SCOPE}`, '')
+  if (!withOrg) return member
+  if (pageApp) return withScopes(env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES, FEED_SCOPES)
+  return `${member} ${ORG_SCOPES}`
+}
+
+/** Does a granted scope list (as LinkedIn returned it, space or comma separated) include this scope? */
+export const hasScope = (granted: string | undefined, scope: string) => String(granted || '').split(/[\s,]+/).includes(scope)
+
+/**
+ * Which saved tokens cannot post a first comment yet: a token is there, and the scopes LinkedIn granted it lack the feed
+ * scope (or were not recorded). The admin shows "Reconnect LinkedIn to enable first comments" when either is true.
+ */
+export function needsFeedReconnect(s: Pick<LinkedInState, 'accessToken' | 'scope' | 'orgAccessToken' | 'orgScope'>): { member: boolean; page: boolean } {
+  return {
+    member: !!s.accessToken && !hasScope(s.scope, MEMBER_FEED_SCOPE),
+    page: !!s.orgAccessToken && !hasScope(s.orgScope, ORG_FEED_SCOPE),
+  }
+}
 /**
  * The permission that lets the page app read the page's posts and comments (Community Management API). Asked for only by
  * "Connect page with comments", because asking for a permission the app was not granted makes LinkedIn refuse the whole
@@ -99,7 +144,7 @@ export function oauthOrigin(req: { headers: { get(name: string): string | null }
 export const redirectUri = (origin: string) => `${origin}/api/linkedin/callback`
 
 export function authorizeUrl(origin: string, state: string, withOrg: boolean, readComments = false) {
-  const base = withOrg ? (pageAppConfigured() ? (process.env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES) : `${MEMBER_SCOPES} ${ORG_SCOPES}`) : MEMBER_SCOPES
+  const base = requestedScopes(withOrg, pageAppConfigured())
   const q = new URLSearchParams({
     response_type: 'code',
     client_id: creds(withOrg).id,

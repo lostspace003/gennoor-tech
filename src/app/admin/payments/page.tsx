@@ -4,12 +4,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import * as XLSX from 'xlsx'
 import { Download, RefreshCw, Receipt, SearchX } from 'lucide-react'
 import Coupons from './Coupons'
-import { DateRangeFilter, rangeBounds, type DateRange } from '@/components/crm/shared'
-import { AdminPage, EmptyState, Loading, Notice, Segmented, Tile, ask, btn as kitBtn, btnPrimary, field, small } from '@/components/admin/ui'
+import { DateRangeFilter, type DateRange } from '@/components/crm/shared'
+import { AdminPage, DataError, EmptyState, Loading, Notice, Pill, Segmented, Tile, TileRow, ask, btn as kitBtn, btnPrimary, field, small } from '@/components/admin/ui'
+import { inRange, istStamp, lastDaysIST, rangeIST, todayIST } from '@/lib/ist-range'
+import { revenue, type PurchaseKind } from '@/lib/revenue'
 
-interface Payment { at: string; kind: 'course' | 'weekend'; what: string; name: string; email: string; amount: number; currency: 'USD' | 'INR'; paymentId: string; coupon?: string; cohort?: string; cohortLabel?: string }
+interface Payment { at: string; kind: 'course' | 'weekend'; what: string; name: string; email: string; amount: number; currency: 'USD' | 'INR'; paymentId: string; coupon?: string; cohort?: string; cohortLabel?: string; purchase: PurchaseKind; label: string; mode?: string; manual?: boolean; staff: boolean }
 interface PriceRow { slug: string; code: string; title: string; kind: string; price: { usd: number; inr: number } | null; custom: boolean; previews: number; offer: { on: boolean; percent: number }; regular: { usd: number; inr: number } | null }
-interface Data { payments: Payment[]; prices: PriceRow[]; defaultPrice: { usd: number; inr: number }; previewMax: number; online: boolean; testMode: boolean }
+interface Data { payments: Payment[]; prices: PriceRow[]; defaultPrice: { usd: number; inr: number }; previewMax: number; online: boolean; testMode: boolean; errors?: string[]; readAt?: string }
+
+/** The India days a picked range covers (src/lib/ist-range.ts): "Today" is the India day, "7 days" is seven of them. */
+const istOf = (r: DateRange) => (r.days > 0 ? lastDaysIST(r.days) : rangeIST(r.from || '2020-01-01', r.to || todayIST()))
+const KIND_TONE: Record<PurchaseKind, 'good' | 'accent' | 'warn'> = { paid: 'good', coupon: 'accent', test: 'warn' }
 
 const btn = `${kitBtn} ${small}`
 const primary = `${btnPrimary} ${small}`
@@ -41,12 +47,14 @@ export default function PaymentsPage() {
 
   const rows = useMemo(() => {
     const n = q.trim().toLowerCase()
-    const b = range ? rangeBounds(range) : null
-    const inRange = (at: string) => { if (!b) return true; const t = Date.parse(at); return t >= b.fromMs && t <= b.toMs }
-    return (data?.payments || []).filter((p) => (kind === 'all' || p.kind === kind) && (!weekend || p.cohort === weekend) && inRange(p.at) && (!n || `${p.name} ${p.email} ${p.what} ${p.paymentId}`.toLowerCase().includes(n)))
+    const ist = range ? istOf(range) : null
+    return (data?.payments || []).filter((p) => (kind === 'all' || p.kind === kind) && (!weekend || p.cohort === weekend) && (!ist || inRange(p.at, ist)) && (!n || `${p.name} ${p.email} ${p.what} ${p.paymentId}`.toLowerCase().includes(n)))
   }, [data, kind, q, weekend, range])
+  // ONE money calculation (src/lib/revenue.ts). A coupon enrolment is never a payment, a payer or money; staff and test
+  // accounts are listed but never counted (the server marks them).
+  const sum = useMemo(() => revenue(rows, undefined, (e) => rows.some((p) => p.staff && p.email === e)), [rows])
+  const paidAll = useMemo(() => (data?.payments || []).filter((p) => p.purchase === 'paid' && !p.staff).length, [data])
   const weekends = useMemo(() => [...new Map((data?.payments || []).filter((p) => p.cohort).map((p) => [p.cohort!, p.cohortLabel || p.cohort!])).entries()].sort((a, b) => b[0].localeCompare(a[0])), [data])
-  const total = (currency: string) => rows.filter((p) => p.currency === currency).reduce((s, p) => s + p.amount, 0)
 
   async function savePrice(slug: string, body: Record<string, unknown>) {
     setBusy(slug); setError(''); setNotice('')
@@ -61,8 +69,8 @@ export default function PaymentsPage() {
 
   function excel() {
     const sheet = XLSX.utils.json_to_sheet(rows.map((p) => ({
-      Date: p.at.slice(0, 10), For: p.what, Type: p.kind === 'course' ? 'Course' : 'AI Weekend', Name: p.name, Email: p.email,
-      Amount: p.amount, Currency: p.currency, 'Coupon code': p.coupon || '', 'Payment reference': p.paymentId || (p.coupon ? 'free with coupon' : 'marked by hand'),
+      Date: istStamp(p.at), For: p.what, Type: p.kind === 'course' ? 'Course' : 'AI Weekend', Kind: p.label + (p.staff ? ' (staff/test, not counted)' : ''), Name: p.name, Email: p.email,
+      Amount: p.purchase === 'paid' ? p.amount : 0, Currency: p.currency, 'Coupon code': p.coupon || '', 'Payment reference': p.paymentId || (p.purchase === 'coupon' ? 'coupon enrolment' : 'marked by hand'),
     })))
     const wb = XLSX.utils.book_new()
     XLSX.utils.book_append_sheet(wb, sheet, 'Payments')
@@ -70,29 +78,31 @@ export default function PaymentsPage() {
   }
 
   return (
-    <AdminPage title="Payments" description="Money received for courses, what each course costs, its offer, and coupon codes."
+    <AdminPage title="Payments" description="Money received for courses, coupon enrolments kept apart, what each course costs, its offer, and coupon codes."
+      asOf={data?.readAt}
       actions={<button onClick={load} className={kitBtn}><RefreshCw className="w-3.5 h-3.5" />Refresh</button>}>
       {data && (data.online
         ? data.testMode && <Notice tone="warning">Razorpay is in <b>test mode</b>. No real money moves.</Notice>
         : <Notice tone="info">Online payment is off because the Razorpay keys are not set. Courses cannot be bought until they are.</Notice>)}
       <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
+      {!!data?.errors?.length && <DataError what={data.errors.join(', ')} onRetry={load} />}
       <Notice tone="success" onClose={() => setNotice('')}>{notice}</Notice>
 
       {!data ? (error ? null : <Loading tiles={4} rows={4} />) : (
         <>
           <div className="mb-4">
             <Segmented ariaLabel="Payments sections" value={tab} onChange={(t) => { setTab(t); setNotice('') }}
-              options={[{ key: 'payments', label: 'Money received', count: data.payments.length }, { key: 'prices', label: 'Course prices and offers' }, { key: 'coupons', label: 'Coupon codes' }]} />
+              options={[{ key: 'payments', label: 'Money received', count: paidAll }, { key: 'prices', label: 'Course prices and offers' }, { key: 'coupons', label: 'Coupon codes' }]} />
           </div>
 
           {tab === 'payments' ? (
             <>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-                <Tile label="Payments shown" value={rows.length} />
-                <Tile label="Received in dollars" value={money(total('USD'), 'USD')} />
-                <Tile label="Received in rupees" value={money(total('INR'), 'INR')} />
-                <Tile label="Different payers" value={new Set(rows.map((p) => p.email)).size} />
-              </div>
+              <TileRow className="mb-4">
+                <Tile label="Paid" value={sum.paid} note={`${money(sum.usd, 'USD')} · ${money(sum.inr, 'INR')}`} info="Real money received (Razorpay live mode, or an AI Weekend seat marked Paid by hand). Coupon enrolments and test payments are not counted." />
+                <Tile label="Different payers" value={sum.payers} note="People who paid real money" />
+                <Tile label="Coupon enrolments" value={sum.coupon} note={`${sum.couponPeople} people · not money, not payments`} info="Courses given through a coupon code with nothing to pay. They are never counted as payments, payers or paid customers." />
+                <Tile label={sum.test ? 'Test payments' : 'Staff and test rows'} value={sum.test || sum.staff} note={sum.test ? 'Razorpay test mode: no real money' : 'Listed, never counted'} />
+              </TileRow>
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, email, course, reference" className={`${field} !h-9 !py-0 sm:!w-72`} />
                 <Segmented ariaLabel="What was paid for" value={kind} onChange={(k) => { setKind(k); if (k === 'course') setWeekend('') }}
@@ -112,24 +122,25 @@ export default function PaymentsPage() {
               <div className="rounded-xl border border-gray-200 bg-raised overflow-auto">
                 <table className="w-full text-[13px] min-w-[760px]">
                   <thead className="bg-gray-50 text-xs text-gray-600 sticky top-0">
-                    <tr>{['Date', 'Paid for', 'Person', 'Amount', 'Payment reference'].map((h) => <th key={h} className="text-left px-3 py-2 font-medium">{h}</th>)}</tr>
+                    <tr>{['Date (IST)', 'Paid for', 'Kind', 'Person', 'Amount', 'Payment reference'].map((h) => <th key={h} className="text-left px-3 py-2 font-medium">{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {rows.map((p, i) => (
                       <tr key={`${p.paymentId}-${i}`} className="border-t border-gray-200 align-top hover:bg-gray-50">
-                        <td className="px-3 py-2 whitespace-nowrap text-gray-500">{new Date(p.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                        <td className="px-3 py-2 whitespace-nowrap text-gray-500">{istStamp(p.at)}</td>
                         <td className="px-3 py-2"><div className="text-gray-900">{p.what}</div><div className="text-xs text-gray-500">{p.kind === 'course' ? 'Course' : 'AI Weekend'}</div></td>
+                        <td className="px-3 py-2"><Pill tone={KIND_TONE[p.purchase]}>{p.label}</Pill>{p.staff && <div className="mt-0.5 text-xs text-gray-500">Staff or test: not counted</div>}</td>
                         <td className="px-3 py-2"><div className="font-medium text-gray-900">{p.name || 'No name given'}</div><a href={`mailto:${p.email}`} className="text-primary-700 hover:underline break-all">{p.email}</a></td>
-                        <td className="px-3 py-2 whitespace-nowrap font-semibold tabular-nums">{money(p.amount, p.currency)}</td>
+                        <td className={`px-3 py-2 whitespace-nowrap tabular-nums text-right ${p.purchase === 'paid' ? 'font-semibold' : 'text-gray-500'}`}>{p.purchase === 'paid' ? money(p.amount, p.currency) : 'none'}</td>
                         <td className="px-3 py-2 text-gray-600 font-mono text-xs">
-                          {p.paymentId || <span className="font-sans text-gray-500">{p.coupon ? 'Free with a coupon code' : 'marked Paid by hand'}</span>}
+                          {p.paymentId || <span className="font-sans text-gray-500">{p.purchase === 'coupon' ? 'Coupon enrolment' : 'marked Paid by hand'}</span>}
                           {p.coupon && <div className="font-sans text-gray-500 mt-0.5">Coupon {p.coupon}</div>}
                         </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                {rows.length === 0 && (data.payments.length ? <EmptyState icon={SearchX} title="Nothing matches that search." hint="Try other words, or All time." /> : <EmptyState icon={Receipt} title="No payments yet." hint="They appear here the moment someone pays." />)}
+                {rows.length === 0 && (data.payments.length ? <EmptyState icon={SearchX} title="Nothing matches that search." hint="Try other words, or All time." /> : <EmptyState icon={Receipt} title={data.errors?.length ? 'Could not read the payments.' : 'No payments yet.'} hint={data.errors?.length ? 'See the message above, then Retry.' : 'They appear here the moment someone pays.'} />)}
               </div>
               <p className="text-xs text-gray-500 mt-3">Refunds are made in the Razorpay dashboard. Settlement dates and fees are shown there too.</p>
             </>

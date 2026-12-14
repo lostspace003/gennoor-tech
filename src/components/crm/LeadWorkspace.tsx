@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, Mail, Phone, Building2, Linkedin, Globe, Send, Sparkles, Calendar, Trash2,
@@ -7,13 +8,14 @@ import {
 } from 'lucide-react'
 import { CATALOGUE_SUBJECT, catalogueBody } from '@/lib/crm/catalogue-email'
 import { INTRO_SUBJECT, introBody } from '@/lib/crm/intro-email'
-import { Lead, LeadStatus, STEP_LABELS, STEP_HINTS, LEAD_PROFILES, PROFILE_LABELS } from '@/lib/crm/types'
+import { Lead, LeadStatus, STEP_LABELS, STEP_HINTS, LEAD_PROFILES, PROFILE_LABELS, sourceLabel } from '@/lib/crm/types'
 import { SEQUENCE, sequenceProgress, stepNumber, fillTokens, LINKEDIN_CONNECT_NOTE, LINKEDIN_FIRST_MESSAGE } from '@/lib/crm/sequence'
 import { lastContactAt, needsAnswer } from '@/lib/crm/replies'
 import { istInstant } from '@/lib/crm/timezones'
 import { shortName } from '@/lib/crm/users'
 import { StepSelect, Hint, api, formatDateTime, timeAgo, DurationSlider, TimeSlider, LeadLocalTime } from './shared'
 import { useCrm } from './CrmContext'
+import { useShell } from '@/components/admin/AdminShell'
 import SendStepModal from './SendStep'
 import EmailBoard, { type InboundMessage } from './EmailBoard'
 
@@ -57,6 +59,9 @@ export default function LeadWorkspace({ lead, canManage, onClose, onReload, noti
   const [tab, setTab] = useState<Tab>(pickTab(initialTab))
   const { userEmail, isManager, ask } = useCrm()
   const [busy, setBusy] = useState(false)
+  // The lead's name, for the breadcrumb on /crm/leads/<id> (CRM / Leads / <name>)
+  const { setRecord } = useShell()
+  useEffect(() => { setRecord(lead.name || '') }, [lead.name, setRecord])
 
   useEffect(() => setTab(pickTab(initialTab)), [lead.id, initialTab]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -285,7 +290,7 @@ function DetailsTab({ lead, canManage, canWork, onReload, onClose, notify }: { l
               <InfoRow icon={Globe} value={lead.website} href={lead.website ? externalUrl(lead.website) : ''} placeholder="No website" />
             </div>
             <div className="text-xs text-gray-400 flex flex-wrap gap-x-4 gap-y-1">
-              <span>Source: {lead.source || 'not recorded'}</span>
+              <span>Source: {sourceLabel(lead.source) || 'not recorded'}</span>
               <span>Added {lead.createdAt ? formatDateTime(lead.createdAt) : ''}</span>
             </div>
             {lead.notes && (
@@ -728,7 +733,7 @@ function MeetingTab({ lead, canWork, onReload, notify }: { lead: Lead; canWork: 
           <div><dt className="text-[11px] text-gray-500">Where they are</dt><dd className="text-gray-900">{[lead.city, lead.country].filter(Boolean).join(', ') || 'Not recorded'}</dd></div>
           {lead.notes && <div><dt className="text-[11px] text-gray-500">Your notes</dt><dd className="text-gray-900 whitespace-pre-line break-words line-clamp-6">{lead.notes}</dd></div>}
         </dl>
-        <a href="/crm/playbook" className="inline-block text-xs text-primary-600 hover:underline">Open the call guide</a>
+        <Link href="/crm/playbook" className="inline-block text-xs text-primary-600 hover:underline">Open the call guide</Link>
       </aside>
     </div>
   )

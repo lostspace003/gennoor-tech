@@ -1,5 +1,6 @@
 import { Client } from '@microsoft/microsoft-graph-client'
 import { ClientSecretCredential } from '@azure/identity'
+import { saveEmailLog } from '@/lib/azure-storage'
 
 // Microsoft Graph configuration for M365 email
 const credential = new ClientSecretCredential(
@@ -39,10 +40,13 @@ export class EmailService {
       // Send from admin@gennoor.com
       const result = await client.api('/users/admin@gennoor.com/sendMail')
         .post({ message })
+      // The email log (audit 2026-12-14): who, from, subject, outcome; never the body. A log failure never stops the email.
+      for (const address of to) saveEmailLog({ to: address, from: 'admin@gennoor.com', subject, status: 'sent', source: 'graph-admin' }).catch((e) => console.error('Email log save failed:', e))
 
       return result
     } catch (error) {
       console.error('Email error:', error)
+      for (const address of to) saveEmailLog({ to: address, from: 'admin@gennoor.com', subject, status: 'failed', error: error instanceof Error ? error.message : String(error), source: 'graph-admin' }).catch((e) => console.error('Email log save failed:', e))
       throw error
     }
   }

@@ -4,7 +4,8 @@ import { listLmsCourses } from '@/lib/lms'
 import { listPurchases } from '@/lib/lms-access'
 import { listAllReviewsForAdmin } from '@/lib/lms-community'
 import { readBlob, writeBlob } from '@/lib/social/studio'
-import { mutateLeads } from './store'
+import { getLeads, mutateLeads } from './store'
+import { purchaseKind } from '@/lib/revenue'
 import { newLead, type AutoSource, type Lead } from './types'
 
 /**
@@ -84,7 +85,11 @@ export async function collectSignals(): Promise<Signal[]> {
   for (const p of purchases) {
     const email = emailOf(p.email)
     if (!email) continue
-    out.push({ key: `bought:${email}:${p.slug}`, email, name: nameFor(p.name, email), source: 'Bought a course', line: `Bought ${title(p.slug)}${day(p.at)}`, at: p.at })
+    // Owner rule (14 December 2026): only real money is "Paid" ('Bought a course'); a coupon grant is a coupon enrolment.
+    const kind = purchaseKind(p)
+    if (kind === 'test') continue
+    if (kind === 'coupon') out.push({ key: `coupon:${email}:${p.slug}`, email, name: nameFor(p.name, email), source: 'Coupon enrolment', line: `Got ${title(p.slug)} with a coupon${day(p.at)}`, at: p.at })
+    else out.push({ key: `bought:${email}:${p.slug}`, email, name: nameFor(p.name, email), source: 'Bought a course', line: `Bought ${title(p.slug)}${day(p.at)}`, at: p.at })
   }
   for (const c of courses) {
     for (const cert of await listCertificatesByWorkshop(c.slug).catch(() => [])) {
@@ -103,7 +108,33 @@ export async function collectSignals(): Promise<Signal[]> {
 }
 
 /** Add every new event to the leads. Returns how many leads were added and how many existing ones got a line. */
+/**
+ * Leads saved before 14 December 2026 as 'Bought a course' for a course given through a coupon: their source becomes
+ * 'Coupon enrolment', unless the same person has also paid real money. Pure, so a check can run it; answers how many changed.
+ */
+export function relabelCouponLeads(leads: Lead[], paidEmails: Set<string>, couponEmails: Set<string>): number {
+  let changed = 0
+  for (const l of leads) {
+    if (l.source !== 'Bought a course') continue
+    const mine = [l.email, ...(l.altEmails || [])].map((e) => (e || '').trim().toLowerCase()).filter(Boolean)
+    if (mine.some((e) => paidEmails.has(e)) || !mine.some((e) => couponEmails.has(e))) continue
+    l.source = 'Coupon enrolment'
+    changed++
+  }
+  return changed
+}
+
+async function relabelCouponLeadsIfAny(): Promise<void> {
+  const purchases = await listPurchases()
+  const paid = new Set<string>(), coupon = new Set<string>()
+  for (const p of purchases) { const k = purchaseKind(p); if (k === 'paid') paid.add(emailOf(p.email)); else if (k === 'coupon') coupon.add(emailOf(p.email)) }
+  if (!coupon.size) return
+  if (!relabelCouponLeads(structuredClone(await getLeads()), paid, coupon)) return
+  await mutateLeads((leads) => relabelCouponLeads(leads, paid, coupon))
+}
+
 export async function syncAutoLeads(): Promise<{ added: number; noted: number }> {
+  await relabelCouponLeadsIfAny().catch((e) => console.error('Auto leads: coupon relabel failed', e))
   const signals = await collectSignals()
   let seen = new Set<string>()
   try {

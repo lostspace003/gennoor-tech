@@ -4,6 +4,12 @@ import { DEFAULT_PRICE, getPriceSettings, listPurchases } from '@/lib/lms-access
 import { courses as SHORT_COURSES } from '@/config/courses'
 import { CLAUDE_CERTS } from '@/data/claude-certifications'
 import certMeta from '@/data/claude-cert-meta.json'
+import { dayOf } from '@/lib/ist-range'
+import { isStaffOrTest } from '@/lib/audience'
+import { purchaseKind, revenue, type PurchaseKind } from '@/lib/revenue'
+
+// The India day of a moment: one definition for the whole admin centre (src/lib/ist-range.ts), kept importable from here.
+export { dayOf }
 
 /**
  * Who is learning what: the figures behind Admin > Learner analytics.
@@ -76,7 +82,8 @@ export interface LearnerCourse {
   finished: boolean
   certificateAt: string
   hours: number
-  paid: { amount: number; currency: 'USD' | 'INR'; coupon?: string } | null
+  /** What the learner did to get the course: `kind` 'paid' is real money; 'coupon' is a coupon enrolment (never money). */
+  paid: { amount: number; currency: 'USD' | 'INR'; coupon?: string; kind: PurchaseKind } | null
 }
 
 export interface LearnerStat {
@@ -114,9 +121,15 @@ export interface LearnerAnalytics {
     certificatesInRange: number
     questionsInRange: number
     onSeveralCourses: number
+    /** Real payments only (src/lib/revenue.ts). A coupon enrolment is never a payment. */
     paymentsInRange: number
+    payersInRange: number
     usdInRange: number
     inrInRange: number
+    /** Courses given through a coupon in the period: counted apart, never money. */
+    couponsInRange: number
+    /** Staff, owner and test accounts left out of every figure (src/lib/audience.ts). */
+    staffExcluded: number
   }
   daily: DayStat[]
   /** Different learners active in each week (keyed by its Monday) and each month (YYYY-MM): a week's figure is not the sum of its days. */
@@ -125,14 +138,10 @@ export interface LearnerAnalytics {
   courses: CourseStat[]
   learners: LearnerStat[]
   notes: string[]
+  /** Sources that could not be read: the page says so instead of showing 0. */
+  errors: string[]
 }
 
-const IST_MS = 5.5 * 3_600_000
-/** The calendar day in India a moment falls on, as YYYY-MM-DD ('' when it is not a date). */
-export function dayOf(iso: unknown): string {
-  const t = Date.parse(String(iso || ''))
-  return Number.isFinite(t) ? new Date(t + IST_MS).toISOString().slice(0, 10) : ''
-}
 const later = (a: string, b: string) => (a > b ? a : b)
 const mail = (v: unknown) => String(v || '').toLowerCase().trim()
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -158,17 +167,33 @@ async function scan(conn: string, name: string): Promise<Record<string, unknown>
 export async function buildLearnerAnalytics(range: AnalyticsRange): Promise<LearnerAnalytics> {
   const main = process.env.AZURE_STORAGE_CONNECTION_STRING || ''
   const lms = getStorage().conn
-  const [accounts, enrolments, progress, chat, shortProgress, certs, purchases, studio, prices] = await Promise.all([
+  const errors: string[] = []
+  const [allAccounts, allEnrolments, allProgress, allChat, allShortProgress, allCerts, allPurchases, studio, prices] = await Promise.all([
     main ? scan(main, 'Learners') : [],
     scan(lms, 'LmsEnrollments'),
     scan(lms, 'LmsProgress'),
     main ? scan(main, 'LmsChat') : [],
     main ? scan(main, 'CourseProgress') : [],
     main ? scan(main, 'Certificates') : [],
-    listPurchases().catch(() => []),
+    listPurchases().catch((e) => { console.error('[learner-analytics] purchases', e); errors.push('payments'); return [] }),
     listAllLmsCourses(),
     getPriceSettings(),
   ])
+  // Staff, the owner's own and test accounts are left out of everything (audit 2026-12-14, fix 2)
+  const excluded = new Set<string>()
+  const real = <T,>(rows: T[], emailOf: (r: T) => unknown): T[] => rows.filter(r => {
+    const e = mail(emailOf(r))
+    if (!isStaffOrTest(e)) return true
+    excluded.add(e)
+    return false
+  })
+  const accounts = real(allAccounts, a => (a.partitionKey === 'learner' ? a.email || a.rowKey : ''))
+  const enrolments = real(allEnrolments, e => e.partitionKey)
+  const progress = real(allProgress, p => p.partitionKey)
+  const chat = real(allChat, m => String(m.partitionKey).split('|')[0])
+  const shortProgress = real(allShortProgress, p => p.partitionKey)
+  const certs = real(allCerts, c => c.recipientEmail)
+  const purchases = real(allPurchases, p => p.email)
   const within = (iso: unknown) => { const d = dayOf(iso); return !!d && d >= range.from && d <= range.to }
 
   // ---- the courses, and what a lesson of each is worth in time
@@ -308,15 +333,18 @@ export async function buildLearnerAnalytics(range: AnalyticsRange): Promise<Lear
     const email = mail(p.email), slug = studioSlug(p.slug)
     if (!email) continue
     const s = seat(email, `studio:${slug}`, 'studio', slug)
-    s.paid = { amount: p.amount, currency: p.currency, coupon: p.coupon }
+    // Owner rule (14 December 2026): a coupon enrolment is not a payment and adds no money; a test payment neither.
+    const kind = purchaseKind(p)
+    s.paid = { amount: kind === 'paid' ? p.amount : 0, currency: p.currency, coupon: p.coupon, kind }
     if (!s.enrolledAt) s.enrolledAt = p.at                            // paid, and not yet opened
     if (p.name && !names.has(email)) names.set(email, p.name)
     const c = courseOf(s.key, 'studio', slug)
+    if (kind === 'coupon') { if (within(p.at)) c.couponsInRange += 1; continue }
+    if (kind !== 'paid') continue
     c.paid += 1
     if (p.currency === 'INR') c.inr += p.amount; else c.usd += p.amount
     if (within(p.at)) {
       c.paidInRange += 1
-      if (p.coupon) c.couponsInRange += 1
       if (p.currency === 'INR') c.inrInRange += p.amount; else c.usdInRange += p.amount
       const d = day(p.at)
       if (d) { if (p.currency === 'INR') d.inr += p.amount; else d.usd += p.amount }
@@ -413,6 +441,8 @@ export async function buildLearnerAnalytics(range: AnalyticsRange): Promise<Lear
     .sort((a, b) => b.enrolled - a.enrolled || a.title.localeCompare(b.title))
   const learners = [...people.values()].sort((a, b) => (b.lastSeen || b.joinedAt).localeCompare(a.lastSeen || a.joinedAt))
   const sum = (f: (c: CourseStat) => number) => courses.reduce((n, c) => n + f(c), 0)
+  // Money: the ONE calculation (src/lib/revenue.ts), over the purchases of real people
+  const money = revenue(purchases, range, () => false)
 
   return {
     range,
@@ -429,22 +459,27 @@ export async function buildLearnerAnalytics(range: AnalyticsRange): Promise<Lear
       certificatesInRange,
       questionsInRange: sum(c => c.questionsInRange),
       onSeveralCourses: learners.filter(l => l.courses.length > 1).length,
-      paymentsInRange: sum(c => c.paidInRange),
-      usdInRange: Math.round(sum(c => c.usdInRange) * 100) / 100,
-      inrInRange: Math.round(sum(c => c.inrInRange)),
+      paymentsInRange: money.paid,
+      payersInRange: money.payers,
+      usdInRange: money.usd,
+      inrInRange: money.inr,
+      couponsInRange: money.coupon,
+      staffExcluded: excluded.size,
     },
     daily: [...days.values()].sort((a, b) => a.day.localeCompare(b.day)),
     activeByWeek: Object.fromEntries([...weeks].map(([k, v]) => [k, v.size])),
     activeByMonth: Object.fromEntries([...months].map(([k, v]) => [k, v.size])),
     courses,
     learners,
+    errors,
     notes: [
       'Days are India time. A lesson is counted on the day it was last opened, because the site keeps one date for each lesson a learner has touched.',
       'Active means the learner opened a lesson, a quiz or a chapter on that day. In a chart by week or by month, a learner is counted once in each week or month.',
       'Hours are worked out from the length of the lessons a learner has finished, plus how far they are into the ones they have not. Minutes actually watched are not recorded.',
       'A short course (AI Essentials) or a Claude certification guide has no enrolment date. A learner is counted in it from the first chapter the site saved for them, and its chapters are its lessons. The guides have no set length, so they add no hours.',
       'Questions are the ones learners put to the course assistant, in a Learning Studio course or an AI Essentials course.',
-      'Money is what was paid for courses through the site. What a course costs to run (video storage, the assistant) is not recorded course by course; the Costs page has the Azure bill as a whole.',
+      `Staff, the owner's own and test accounts are left out of every figure (${excluded.size} account${excluded.size === 1 ? '' : 's'} this time): our own domain, everyone who signs in to the admin centre or the CRM, and the addresses in the TEST_EMAILS setting.`,
+      'Money is what was paid for courses through the site, in Razorpay live mode. A course given through a coupon is a coupon enrolment: it is shown apart and is never counted as a payment or as money. What a course costs to run (video storage, the assistant) is not recorded course by course; the Costs page has the Azure bill as a whole.',
     ],
   }
 }

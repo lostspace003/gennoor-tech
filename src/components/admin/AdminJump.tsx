@@ -7,7 +7,7 @@ import { CornerDownLeft, Search } from 'lucide-react'
 export interface JumpItem { href: string; label: string; group: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }> }
 
 /**
- * "Go to": a small window that finds any page of the admin centre, or any section of the dashboard, by typing
+ * "Go to": a small window that finds any page of the admin centre or the CRM by typing
  * a few letters. Opened from the search button in the frame or with Ctrl K (⌘ K on a Mac). Up and down move,
  * Enter opens, Escape closes. It only moves between pages: it never changes anything.
  */
@@ -37,14 +37,6 @@ export default function AdminJump({ items, open, onClose }: { items: JumpItem[];
   const go = (i: JumpItem | undefined) => {
     if (!i) return
     onClose()
-    if (i.href.startsWith('/admin?tab=') && window.location.pathname === '/admin') {
-      // Already on the dashboard: switch its section in place, as its own tabs do
-      const key = i.href.split('=')[1]
-      try { const u = new URL(window.location.href); u.searchParams.set('tab', key); window.history.replaceState(null, '', u) } catch { /* ignore */ }
-      window.dispatchEvent(new CustomEvent('admin:select-tab', { detail: key }))
-      window.dispatchEvent(new CustomEvent('admin:tab', { detail: key }))
-      return
-    }
     router.push(i.href)
   }
   const onKey = (e: React.KeyboardEvent) => {

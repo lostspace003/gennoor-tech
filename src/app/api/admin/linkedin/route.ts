@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { blogPostsMeta } from '@/data/blog-posts'
-import { getLinkedInState, linkedInConfigured, pageAppConfigured, publishArticle, saveLinkedInState } from '@/lib/linkedin'
+import { getLinkedInState, linkedInConfigured, needsFeedReconnect, pageAppConfigured, publishArticle, saveLinkedInState } from '@/lib/linkedin'
 import { addFirstComment } from '@/lib/linkedin-engage'
 import { siteUrl } from '@/lib/tech-call-mail'
 
@@ -28,6 +28,8 @@ export async function GET(req: NextRequest) {
     orgName: s.orgName || '',
     canPostAsOrg: !!s.orgUrn && !!s.orgAccessToken && !!s.orgExpiresAt && new Date(s.orgExpiresAt) > new Date(),
     pageAppConfigured: pageAppConfigured(),
+    // A saved token without the feed scope cannot post a first comment: the admin shows "Reconnect LinkedIn to enable first comments"
+    feedReconnect: needsFeedReconnect(s),
     posts: blogPostsMeta.map(p => ({ slug: p.slug, title: p.title, date: p.date, shares: s.shares?.[p.slug] || [] })),
   })
 }

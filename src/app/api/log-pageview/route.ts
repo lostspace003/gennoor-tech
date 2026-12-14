@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { trackPageView, initAppInsights } from '@/lib/analytics'
 import { savePageView, cleanTouch } from '@/lib/azure-storage'
 import { auth } from '@/lib/auth'
+import { TZ_COUNTRY } from '@/lib/tz-country'
 
 // Common bot user-agent patterns
 const BOT_PATTERNS = [
@@ -59,17 +60,19 @@ export async function POST(request: NextRequest) {
 
     const isInternal = await isInternalRequest(request, page, url)
 
-    // Extract IP and geo from server-side headers (Azure App Service)
+    // The IP address is kept as before (nothing new is stored about it) and is never sent anywhere to be looked up.
     const ip =
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       request.headers.get('x-real-ip') ||
       ''
-    const country =
-      request.headers.get('x-azure-clientip-country') ||
-      ''
-    const city =
-      request.headers.get('x-azure-clientip-city') ||
-      ''
+    // The country: from a CDN header if one ever arrives, otherwise from the device's time zone (Intl), checked
+    // against the IANA table. The city cannot be known this way and is no longer stored.
+    const headerCountry = (request.headers.get('cf-ipcountry') || request.headers.get('x-azure-clientip-country') || '').trim().toUpperCase()
+    const tz = String(body.tz ?? '').slice(0, 64)
+    const country = /^[A-Z]{2}$/.test(headerCountry) && headerCountry !== 'XX'
+      ? headerCountry
+      : Object.prototype.hasOwnProperty.call(TZ_COUNTRY, tz) ? TZ_COUNTRY[tz] : ''
+    const city = ''
 
     trackPageView(page, url, {
       referrer,

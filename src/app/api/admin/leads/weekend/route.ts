@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
     if (sendRoom(leads) === 0) return refuse(`${HOURLY_SEND_LIMIT} emails have gone in the last hour, which is all the email service safely allows. Try again a little later.`, 429)
 
     const mail = buildWeekendEmail(info.kind, { name: greetingOf(lead) }, cohort, settings, FROM)
-    const r = await sendEmail({ to: lead.email, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html })
+    const r = await sendEmail({ to: lead.email, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html, logSource: 'crm' })
     if (!r.success) return refuse(`The email service did not take it${r.error ? `: ${r.error.slice(0, 200)}` : ''}. Nothing was sent.`, 502)
 
     const now = new Date().toISOString()

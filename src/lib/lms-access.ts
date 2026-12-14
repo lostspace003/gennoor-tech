@@ -1,4 +1,5 @@
 import { TableClient } from '@azure/data-tables'
+import { razorpayMode } from '@/lib/revenue'
 import { getLmsCourse, getStorage, isEnrolled, listLmsCourses, type LmsCourse, type LmsLecture } from '@/lib/lms'
 import { readBlob, writeBlob } from '@/lib/social/studio'
 
@@ -195,6 +196,11 @@ export interface Purchase {
   at: string
   /** The coupon code used, when there was one */
   coupon?: string
+  /**
+   * Razorpay's mode when the purchase was recorded (from 14 December 2026): 'live' or 'test'. A coupon grant is
+   * recorded as 'live' and told apart by its amount (src/lib/revenue.ts, purchaseKind). Older rows have none.
+   */
+  mode?: 'live' | 'test'
 }
 
 export async function hasPurchased(email: string, slug: string): Promise<boolean> {
@@ -215,6 +221,7 @@ export async function listPurchases(): Promise<Purchase[]> {
       amount: Number(e.amount || 0), currency: e.currency === 'INR' ? 'INR' : 'USD',
       orderId: String(e.orderId || ''), paymentId: String(e.paymentId || ''), at: String(e.at || ''),
       coupon: e.coupon ? String(e.coupon) : undefined,
+      ...(e.mode === 'live' || e.mode === 'test' ? { mode: e.mode } : {}),
     })
   }
   return out.sort((a, b) => b.at.localeCompare(a.at))
@@ -262,6 +269,7 @@ export async function settleOrder(orderId: string, paymentId: string): Promise<P
     email: key(order.email), name: order.name, slug: order.slug, courseTitle: course?.title || order.slug,
     amount: order.amount, currency: order.currency, orderId, paymentId, at: new Date().toISOString(),
     ...(order.coupon ? { coupon: order.coupon } : {}),
+    mode: razorpayMode(process.env.RAZORPAY_KEY_ID),
   }
   await recordPurchase(purchase)
   await saveOrder({ ...order, status: 'paid' })

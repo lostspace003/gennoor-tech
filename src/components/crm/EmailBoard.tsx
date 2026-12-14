@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import DOMPurify from 'dompurify'
 import {
@@ -387,7 +388,7 @@ export default function EmailBoard(p: Props) {
                       )
                     })}
                   </ol>
-                  <a href="/admin/weekend" target="_blank" rel="noreferrer" className="inline-block text-xs text-primary-600 hover:underline">Open the AI Weekend page (send to many, change the order)</a>
+                  <Link href="/admin/weekend" className="inline-block text-xs text-primary-600 hover:underline">Open the AI Weekend page (send to many, change the order)</Link>
                 </>
               )}
             </>

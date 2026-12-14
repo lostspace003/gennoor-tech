@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   if (!authorized) return unauthorizedResponse()
 
   const connStr = process.env.AZURE_STORAGE_CONNECTION_STRING
-  if (!connStr) return NextResponse.json({ summary: {}, perCourse: [], recent: [] })
+  if (!connStr) return NextResponse.json({ error: 'Storage is not configured' }, { status: 503 })
 
   try {
     const client = TableClient.fromConnectionString(connStr, 'CourseFeedback')

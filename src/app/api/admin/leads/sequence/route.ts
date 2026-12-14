@@ -109,7 +109,7 @@ export async function POST(request: Request) {
     const results: Array<{ leadId: string; ok: boolean; error?: string; op?: string; done?: boolean }> = []
     for (const job of jobs) {
       const attach = stepById(job.step)?.attachCatalogue && catalogue ? [catalogue] : undefined
-      const r = await sendEmail({ to: job.to, cc, from: FROM, fromName: 'Gennoor Tech', subject: job.subject, html: job.html, attachments: attach })
+      const r = await sendEmail({ to: job.to, cc, from: FROM, fromName: 'Gennoor Tech', subject: job.subject, html: job.html, attachments: attach, logSource: 'crm' })
       results.push({ leadId: job.leadId, ok: r.success, error: r.error, op: r.messageId, done: r.done })
     }
 
