@@ -9,6 +9,7 @@ import {
 import ai103 from '@/data/lms/ai-103.json'
 import ai500 from '@/data/lms/ai-500.json'
 import type { AboutBlock } from '@/lib/lms-about'
+import type { LmsCodingBank, LmsCodingItem } from '@/lib/lms-coding'
 import ai103q from '@/data/lms/ai-103.quizzes.json'
 import ai500q from '@/data/lms/ai-500.quizzes.json'
 
@@ -43,7 +44,9 @@ export interface LmsQuiz {
   questionCount: number
   passPercent: number
 }
-export type LmsItem = LmsLecture | LmsQuiz
+/** a coding exercise: its files, tests and solution are in the coding bank (`<slug>.coding.json`), see lms-coding.ts */
+export type LmsCoding = LmsCodingItem
+export type LmsItem = LmsLecture | LmsQuiz | LmsCoding
 export interface LmsSection { title: string; items: LmsItem[] }
 export interface LmsCourse {
   slug: string
@@ -82,7 +85,7 @@ export interface LmsCourse {
   badge?: string
   /** congratulations video, played when every lesson is done */
   congrats?: string
-  stats: { sections: number; lectures: number; quizzes: number }
+  stats: { sections: number; lectures: number; quizzes: number; coding?: number }
   sections: LmsSection[]
   /** when the course was last saved (catalog blob time); drives sitemap lastmod and structured data */
   updatedAt?: string
@@ -109,7 +112,7 @@ async function loadDynamic(force = false): Promise<(LmsCourse & { published?: bo
   try {
     const { client } = await catalogBlobs()
     for await (const b of client.listBlobsFlat()) {
-      if (!b.name.endsWith('.json') || b.name.endsWith('.quizzes.json')) continue
+      if (!b.name.endsWith('.json') || b.name.endsWith('.quizzes.json') || b.name.endsWith('.coding.json')) continue
       const buf = await client.getBlobClient(b.name).downloadToBuffer()
       const c = JSON.parse(buf.toString('utf8'))
       if (!c.updatedAt && b.properties.lastModified) c.updatedAt = b.properties.lastModified.toISOString()
@@ -151,12 +154,23 @@ export async function getLmsQuizzes(slug: string): Promise<LmsQuizBank> {
   return (slug === 'ai-103' ? ai103q : slug === 'ai-500' ? ai500q : {}) as unknown as LmsQuizBank
 }
 
-export async function saveCatalogCourse(course: LmsCourse & { published?: boolean }, quizzes?: LmsQuizBank) {
+/** The coding exercises of a course (files, tests, solutions). Only for people who own the course: see /api/lms/coding. */
+export async function getLmsCoding(slug: string): Promise<LmsCodingBank> {
+  const dyn = (await loadDynamic()).find(c => c.slug === slug)
+  if (!dyn) return {}
+  const { client } = await catalogBlobs()
+  const buf = await client.getBlobClient(`${slug}.coding.json`).downloadToBuffer().catch(() => null)
+  return buf ? JSON.parse(buf.toString('utf8')) : {}
+}
+
+/** `coding` is written only when given: the admin screens that re-save a course leave the coding bank alone. */
+export async function saveCatalogCourse(course: LmsCourse & { published?: boolean }, quizzes?: LmsQuizBank, coding?: LmsCodingBank) {
   const { client } = await catalogBlobs()
   const put = (name: string, body: string) =>
     client.getBlockBlobClient(name).upload(body, Buffer.byteLength(body), { blobHTTPHeaders: { blobContentType: 'application/json' } })
   await put(`${course.slug}.json`, JSON.stringify(course))
   if (quizzes) await put(`${course.slug}.quizzes.json`, JSON.stringify(quizzes))
+  if (coding) await put(`${course.slug}.coding.json`, JSON.stringify(coding))
   invalidateLmsCatalog()
 }
 
@@ -170,6 +184,7 @@ export async function deleteCatalogCourse(slug: string) {
   const { client } = await catalogBlobs()
   await client.getBlobClient(`${slug}.json`).deleteIfExists()
   await client.getBlobClient(`${slug}.quizzes.json`).deleteIfExists()
+  await client.getBlobClient(`${slug}.coding.json`).deleteIfExists()
   invalidateLmsCatalog()
 }
 
@@ -310,7 +325,15 @@ export async function enroll(email: string, name: string, slug: string) {
   )
 }
 
-export interface LmsProgressEntry { done: boolean; positionSec: number; updatedAt: string; passed?: boolean; score?: number }
+export interface LmsProgressEntry {
+  done: boolean
+  positionSec: number
+  updatedAt: string
+  passed?: boolean
+  score?: number
+  /** coding exercises: how many times the tests were run */
+  runs?: number
+}
 
 export async function getLmsProgress(email: string, slug: string): Promise<Record<string, LmsProgressEntry>> {
   await ensure('LmsProgress')
@@ -324,12 +347,26 @@ export async function getLmsProgress(email: string, slug: string): Promise<Recor
       updatedAt: (e.updatedAt as string) || '',
       passed: e.passed === undefined ? undefined : !!e.passed,
       score: e.score === undefined ? undefined : Number(e.score),
+      // the saved code of a coding exercise stays out of this list (it is read with getCodingProgress)
+      ...(e.runs === undefined ? {} : { runs: Number(e.runs) }),
     }
   }
   return out
 }
 
-export async function saveLmsProgress(email: string, slug: string, itemId: string, patch: Partial<LmsProgressEntry>) {
+/** One coding exercise's row: the progress plus the learner's last code (JSON text of [{name, content}]). */
+export async function getCodingProgress(email: string, slug: string, itemId: string): Promise<{ runs: number; passed: boolean; score?: number; code?: string }> {
+  await ensure('LmsProgress')
+  try {
+    const e = await table('LmsProgress').getEntity(pk(email), `${slug}:${itemId}`)
+    return { runs: Number(e.runs || 0), passed: !!e.passed, score: e.score === undefined ? undefined : Number(e.score), code: typeof e.code === 'string' ? e.code : undefined }
+  } catch (err: any) {
+    if (err?.statusCode === 404) return { runs: 0, passed: false }
+    throw err
+  }
+}
+
+export async function saveLmsProgress(email: string, slug: string, itemId: string, patch: Partial<LmsProgressEntry> & { code?: string }) {
   await ensure('LmsProgress')
   await table('LmsProgress').upsertEntity(
     { partitionKey: pk(email), rowKey: `${slug}:${itemId}`, ...patch, updatedAt: new Date().toISOString() },

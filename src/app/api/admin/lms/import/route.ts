@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       if (typeof kind === 'string' && kind) pkg.course.kind = kind as typeof pkg.course.kind
       if (Array.isArray(topics) && topics.length) pkg.course.topics_tags = topics
       if (Array.isArray(domains) && domains.length) pkg.course.domains = domains
-      await saveCatalogCourse(pkg.course, pkg.quizzes)
+      await saveCatalogCourse(pkg.course, pkg.quizzes, pkg.coding)
       const copy = await copyEntries({ connectionString: conn, entries: pkg.entries, source: pkg.source, sourceUrl: pkg.sourceUrl })
       return NextResponse.json({
         slug: pkg.course.slug,

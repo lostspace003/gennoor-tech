@@ -179,6 +179,23 @@ before each batch. The note goes through `noteProblems` (no "free", no amount, a
 is escaped in the email, and each email carries the person's own unsubscribe link and the one-click headers. A draft
 can be deleted; an approved note is kept as the record of what was sent. Part 11.
 
+### Coding exercises in the Learning Studio
+
+**The learner's code runs in the learner's browser, never on our server.** A coding lesson runs Python (Pyodide) in a
+Web Worker (`public/lms/coding-worker.js`); a run that does not end is stopped by killing the worker.
+
+- `/api/lms/coding` answers only people who own the course (`requireEnrolled`) and only for an item of type `coding`.
+  The solution goes out only after the learner has run the tests once (or passed).
+- What the browser sends back goes through `cleanSubmittedFiles` and `cleanRunReport` (`src/lib/lms-coding.ts`): only
+  the file names of that exercise, text only, at most one table value (30,000 characters); a run report is two whole
+  numbers. The code is kept in the learner's own progress row and is only ever put into the editor, never into HTML.
+- A pass is the browser's word. It marks the exercise done like a quiz and nothing else is built on it.
+- A package's file names are Python module names (`parseCodingItem`), never paths.
+- **"Try it live" keys never reach us.** The learner's own API key is kept in the page's memory (or that tab's
+  sessionStorage when they tick the box), handed to the worker for one run and dropped there, and sent only to the
+  provider's fixed address in `public/lms/coding-live.js`. It is never in a request to our site, in progress data or
+  in a log, and a provider's error text is scrubbed of anything that looks like a key before it is shown.
+
 ### Email
 
 **One email, a few people, one line of subject.** `sendEmail` (`src/lib/email-service.ts`) refuses a recipient

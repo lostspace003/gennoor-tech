@@ -39,7 +39,7 @@ const KIND_LABEL: Record<string, string> = { certification: 'Certification cours
 /** One tile tone a module, in the order the tiles are used on the site. */
 const MODULE_TONES = ['', 't-violet', 't-cyan', 't-green', 't-gold', 't-rose'] as const
 /** What is in a module, in words: one and many. */
-const MIX_WORD = { lecture: ['lesson', 'lessons'], lab: ['lab', 'labs'], demo: ['demo', 'demos'], quiz: ['quiz', 'quizzes'] } as const
+const MIX_WORD = { lecture: ['lesson', 'lessons'], lab: ['lab', 'labs'], demo: ['demo', 'demos'], quiz: ['quiz', 'quizzes'], coding: ['coding exercise', 'coding exercises'] } as const
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
@@ -84,7 +84,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
   const totalItems = course.sections.reduce((n, s) => n + s.items.length, 0)
   const card = toCard(course)
   const promo = promoUrl(course)
-  const counts = { hours: card.hours, lecture: 0, lab: 0, demo: 0, quiz: 0 }
+  const counts = { hours: card.hours, lecture: 0, lab: 0, demo: 0, quiz: 0, coding: 0 }
   for (const s of course.sections) for (const i of s.items) counts[kindOf(i)] += 1
   const badge = imageUrl(course, course.badge)
   // "What's new": the course's latest approved update notes (admin centre, What's new emails)
@@ -224,7 +224,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
             <div className="space-y-3">
               {course.sections.map((s, i) => {
                 const { number, name } = moduleLabel(s.title)
-                const mix = (['lecture', 'lab', 'demo', 'quiz'] as const).map((k) => [k, s.items.filter((it) => kindOf(it) === k).length] as const).filter(([, n]) => n > 0)
+                const mix = (['lecture', 'lab', 'demo', 'quiz', 'coding'] as const).map((k) => [k, s.items.filter((it) => kindOf(it) === k).length] as const).filter(([, n]) => n > 0)
                 const minutes = Math.round(s.items.reduce((n, it) => n + (it.type === 'lecture' ? it.durationSec || 0 : 0), 0) / 60)
                 return (
                   <details key={i} className="group st-card !rounded-2xl overflow-hidden" open={i === Math.min(1, course.sections.length - 1)}>

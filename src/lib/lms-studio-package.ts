@@ -3,6 +3,7 @@ import type { LmsCourse, LmsItem, LmsQuizBank } from '@/lib/lms'
 import { parseAbout } from '@/lib/lms-about'
 import { parseSasUrl, blobSource } from '@/lib/lms-import'
 import { KEYS_CONTAINER, hlsContainer } from '@/lib/lms-hls'
+import { parseCodingItem, type LmsCodingBank } from '@/lib/lms-coding'
 
 /**
  * Reader for the "Learning Studio package" the Course Factory builds (Stage 4):
@@ -18,12 +19,63 @@ export interface CopyEntry { from: string; container: string; to: string }
 export interface StudioPackage {
   course: LmsCourse & { published: boolean }
   quizzes: LmsQuizBank
+  /** the coding exercises (files, tests, solutions), kept out of the course JSON */
+  coding: LmsCodingBank
   entries: CopyEntry[]
   source: ContainerClient
   sourceUrl: URL
 }
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
+
+/**
+ * The sections of a studio.json as the site stores them: lectures, quizzes (answers to the quiz bank) and coding
+ * exercises (files to the coding bank). Pure, so the checks can run it on a package on disk
+ * (scripts/coding-pyodide-check.ts). Throws on a broken coding item or an id used twice.
+ */
+export function mapStudioSections(raw: any) {
+  const quizzes: LmsQuizBank = {}
+  const coding: LmsCodingBank = {}
+  let lectures = 0
+  let quizCount = 0
+  let codingCount = 0
+  const sections = (raw.sections as any[]).map(sec => ({
+    title: String(sec.title).trim(),
+    items: (sec.items as any[]).map((it): LmsItem => {
+      if (it.type === 'coding') {
+        // checked here, so a broken exercise stops the import with its name instead of breaking the lesson page
+        const { item, exercise } = parseCodingItem(it)
+        coding[item.id] = exercise
+        codingCount += 1
+        return item
+      }
+      if (it.type === 'quiz') {
+        quizCount += 1
+        quizzes[it.id] = { title: it.title, passPercent: it.passPercent ?? 70, questions: it.questions }
+        return { id: it.id, type: 'quiz', title: it.title, description: it.description || '', questionCount: it.questions.length, passPercent: it.passPercent ?? 70 }
+      }
+      lectures += 1
+      return {
+        id: it.id,
+        type: 'lecture',
+        kind: it.kind || 'lecture',
+        title: it.title,
+        description: it.description || '',
+        preview: false,
+        video: '',
+        caption: it.caption || null,
+        durationSec: it.durationSec || undefined,
+        resources: (it.resources || []).map((r: any) => ({ name: r.name, blob: r.path })),
+      }
+    }),
+  }))
+
+  const ids = sections.flatMap(s => s.items.map(i => i.id))
+  const twice = ids.filter((id, i) => ids.indexOf(id) !== i)
+  if (twice.length) throw new Error(`studio.json uses an item id twice: ${[...new Set(twice)].slice(0, 5).join(', ')}`)
+
+  return { sections, quizzes, coding, lectures, quizCount, codingCount }
+}
 
 /** Returns null when the container holds no Studio package (older packages are handled by the classic importer). */
 export async function readStudioPackage(sasUrl: string, slugIn?: string): Promise<StudioPackage | null> {
@@ -46,32 +98,7 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
   const slug = slugify(slugIn || raw.slug || container)
   if (!slug) throw new Error('Could not derive a course slug')
 
-  const quizzes: LmsQuizBank = {}
-  let lectures = 0
-  let quizCount = 0
-  const sections = (raw.sections as any[]).map(sec => ({
-    title: String(sec.title).trim(),
-    items: (sec.items as any[]).map((it): LmsItem => {
-      if (it.type === 'quiz') {
-        quizCount += 1
-        quizzes[it.id] = { title: it.title, passPercent: it.passPercent ?? 70, questions: it.questions }
-        return { id: it.id, type: 'quiz', title: it.title, description: it.description || '', questionCount: it.questions.length, passPercent: it.passPercent ?? 70 }
-      }
-      lectures += 1
-      return {
-        id: it.id,
-        type: 'lecture',
-        kind: it.kind || 'lecture',
-        title: it.title,
-        description: it.description || '',
-        preview: false,
-        video: '',
-        caption: it.caption || null,
-        durationSec: it.durationSec || undefined,
-        resources: (it.resources || []).map((r: any) => ({ name: r.name, blob: r.path })),
-      }
-    }),
-  }))
+  const { sections, quizzes, coding, lectures, quizCount, codingCount } = mapStudioSections(raw)
 
   const about = parseAbout(String(raw.about || ''))
   const entries: CopyEntry[] = []
@@ -107,13 +134,13 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
     promo: raw.promo || undefined,
     badge: raw.badge || undefined,
     congrats: raw.congrats || undefined,
-    stats: { sections: sections.length, lectures, quizzes: quizCount },
+    stats: { sections: sections.length, lectures, quizzes: quizCount, ...(codingCount ? { coding: codingCount } : {}) },
     sections,
     published: false,
     packageFiles: entries.length,
   } as unknown as LmsCourse & { published: boolean }
 
-  return { course, quizzes, entries, source, sourceUrl: url }
+  return { course, quizzes, coding, entries, source, sourceUrl: url }
 }
 
 /**
