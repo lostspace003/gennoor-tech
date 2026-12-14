@@ -379,7 +379,7 @@ never says "nothing yet" before the answer has arrived.
   pages, not the frame). On a phone the top bar says where you are and the menu is a drawer; in the drawer each
   group folds under its title, and only the group of the page you are on is open at first (owner, 19 November
   2026). A new page is one new row in `GROUPS`, nothing more. Old addresses (`/admin?tab=traffic`,
-  `/admin/tech-calls`, `/admin/costs`) are redirected in `next.config.ts`, so links in old emails still work.
+  `/admin/tech-calls`, `/admin/costs`) are redirected in `next.config.js`, so links in old emails still work.
 - **One page, one job.** The dashboard (`/admin`) shows the headline figures only; each former tab is its own page
   with its own address, its own data and its own loading and error state (Traffic, SEO health, Indexing, Calls &
   bookings, Cowork sign-ups, Email log, Certificates, Course feedback, Setup, Storage, Auth log). A thing is shown

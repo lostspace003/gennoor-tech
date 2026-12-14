@@ -305,6 +305,26 @@ graph LR
   (default `budget-check-monthly`), `AZURE_COST_CACHE_MINUTES` (default 60).
 - **Tests:** `npm test` (Vitest): query builder, response parsing, cache and 429 handling, the whole answer from a
   made-up Azure, and the filter row.
+- **Billing cycles view:** the former Cost centre (`/admin/costs`, which now redirects) is the second view of the
+  page: billing months and quarters from the billing day, split by service, resource group, type or region, rupees
+  or dollars (`/api/admin/costs`, `src/components/admin/azure-costs/BillingCycles.tsx`).
+
+### 7b. Admin figures: one way to count (audit of 14 December 2026)
+
+Every figure in the admin centre is counted by shared code, so two pages never disagree:
+- **Days:** `src/lib/ist-range.ts`. A day is an India day; "7 days" is today and the six before; tables
+  partitioned by UTC date (PageViews, EmailLogs) are read by `utcPartitions` and then filtered by each row's time.
+- **People:** `src/lib/audience.ts` (`isStaffOrTest`): the sign-in list, our own domain and the app setting
+  `TEST_EMAILS` are left out of learners, certificates, payments, enquiries and bookings counts.
+- **Money:** `src/lib/revenue.ts` (`revenue`, `purchaseKind`): paid (live Razorpay), coupon enrolment (never
+  money) and test payments are kept apart. Every new purchase stores `mode` (live or test).
+- **Enquiries and GennoorCare:** `src/lib/admin-figures.ts`: enquiries are the real enquiry types only (sign-ups,
+  downloads and unsubscribes are not); the bot is counted in conversations (session ids), not messages.
+- **Countries:** from the time zone the visitor's device reports (`src/lib/tz-country.ts`, the IANA table); no IP
+  address is looked up anywhere. Cities are not recorded.
+- **Email log:** every sender (ACS, the CRM's Outlook sends, the admin Graph sender, the weekly email) writes one
+  row per recipient to `EmailLogs` with its `source`; never the body.
+- **Tests:** `npm test` (`src/lib/__tests__/admin-figures.test.ts`, `linkedin-scopes.test.ts`).
 
 ---
 

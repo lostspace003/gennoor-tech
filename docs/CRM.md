@@ -273,6 +273,12 @@ Someone who has paid for a course or an AI Weekend is a customer, not a prospect
   the joining link, the kit) still go, and so does the weekly email they subscribed to themselves.
 - A lead is marked once. If a person starts the series again by hand for a customer, it stays started.
 - They stay in the leads list, with a green "paid" mark.
+- **A coupon is not a payment** (owner, 14 December 2026). Someone who got a course through a coupon code with
+  nothing to pay is a "Coupon enrolment": never a paid customer, never in revenue, payments, payers or a
+  conversion rate. Their lead's source is "Coupon enrolment" (not "Bought a course", which now shows as "Paid"
+  and means real money only); existing coupon leads are relabelled when the leads are next synced. Their
+  promotional series still stops (they are learners), but they are not marked `customer`. The Paid customers page
+  lists them in their own section. Money is counted only by `revenue()` in `src/lib/revenue.ts`.
 - `npx tsx scripts/customers-check.ts` checks it with made-up people.
 
 ## 14. Coupon codes

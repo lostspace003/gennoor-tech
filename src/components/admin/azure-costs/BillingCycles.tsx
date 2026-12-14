@@ -3,7 +3,8 @@
 import { useDarkLook } from '@/hooks/useDarkLook'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
-import { AdminPage, Loading, Notice, Segmented, Tile, btn, btnPrimary, card, field, label } from '@/components/admin/ui'
+import { Loading, Notice, Segmented, Tile, btn, btnPrimary, card, field, label } from '@/components/admin/ui'
+import { chartColors } from '@/components/admin/palette'
 
 interface Bucket { key: string; label: string; start: string; end: string; total: number; byGroup: Record<string, number> }
 interface Report { currency: string; usdPerInr: number; cycleDay: number; from: string; to: string; total: number; buckets: Bucket[]; groups: { name: string; total: number }[]; fetchedAt: string }
@@ -11,9 +12,6 @@ interface Report { currency: string; usdPerInr: number; cycleDay: number; from: 
 type Gran = 'day' | 'week' | 'month' | 'cycle' | 'quarter'
 const GRANS: { v: Gran; l: string }[] = [{ v: 'day', l: 'Daily' }, { v: 'week', l: 'Weekly' }, { v: 'cycle', l: 'Billing month' }, { v: 'month', l: 'Calendar month' }, { v: 'quarter', l: 'Billing quarter' }]
 const GROUPS = [{ v: 'ServiceName', l: 'Service' }, { v: 'ResourceGroupName', l: 'Resource group' }, { v: 'ResourceType', l: 'Resource type' }, { v: 'ResourceLocation', l: 'Region' }]
-const PALETTE = ['#1d4ed8', '#334155', '#64748b', '#94a3b8', '#cbd5e1', '#475569', '#7c8da3', '#a8b4c4', '#d5dce5', '#e5e9ef']
-// The same order of weight on the dark look: the blue first, then greys from light to dim (dark greys vanish on navy)
-const PALETTE_DARK = ['#5aa9f3', '#e3eaf7', '#b7c4dd', '#9fb0cf', '#7d8cab', '#cfd9ec', '#8f9dba', '#6b7a99', '#56658a', '#44527a']
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
 const utc = (y: number, m: number, d: number) => new Date(Date.UTC(y, m, d))
@@ -37,7 +35,12 @@ function presets(cycleDay: number, today: Date): Record<string, [string, string]
   }
 }
 
-export default function CostCentrePage() {
+/**
+ * The billing-cycle view of Azure costs (formerly the Cost centre at /admin/costs, folded into /admin/azure-costs on
+ * 14 December 2026): months and quarters that follow the Visual Studio billing cycle, so they match the invoice;
+ * split by service, resource group, resource type or region; rupees or dollars.
+ */
+export default function BillingCycles() {
   const dark = useDarkLook()
   const today = useMemo(() => new Date(), [])
   const [cycleDay, setCycleDay] = useState(13)
@@ -78,8 +81,8 @@ export default function CostCentrePage() {
 
   const colors = useMemo(() => {
     const m: Record<string, string> = {}
-    const palette = dark ? PALETTE_DARK : PALETTE
-    ;(data?.groups || []).forEach((g, i) => { m[g.name] = palette[Math.min(i, palette.length - 1)] })
+    const c = chartColors(dark)
+    ;(data?.groups || []).forEach((g, i) => { m[g.name] = i < c.categorical.length ? c.categorical[i] : c.other })
     return m
   }, [data, dark])
 
@@ -92,10 +95,8 @@ export default function CostCentrePage() {
   const reset = () => { setRange(applied.range); setGran(applied.gran); setGroupBy(applied.groupBy); setPreset(Object.entries(presets(cycleDay, today)).find(([, v]) => v[0] === applied.range[0] && v[1] === applied.range[1])?.[0] || 'Custom') }
 
   return (
-    <AdminPage title="Cost centre" description="What Azure costs: the website, admin, CRM, AI, email, storage and everything else."
-      info={`Azure spend for the whole subscription. Months and quarters follow your Visual Studio billing cycle (starts on day ${cycleDay}), so they match the invoice.`}
-      meta={data ? <>Updated {new Date(data.fetchedAt).toLocaleTimeString()}</> : undefined}
-      actions={<button onClick={load} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button>}>
+    <div>
+      <p className="mb-3 text-xs text-gray-500">Azure spend for the whole subscription. Months and quarters follow the billing cycle (it starts on day {cycleDay}), so they match the invoice.{data ? ` Read ${new Date(data.fetchedAt).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' })} IST.` : ''}</p>
       <div className={`${card} p-3 lg:p-4 mb-4 flex flex-wrap items-end gap-3`}>
         <label className="block"><span className={label}>Period</span><select value={preset} onChange={e => pick(e.target.value)} className={sel}>
           {[...Object.keys(presets(cycleDay, today)), 'Custom'].map(p => <option key={p}>{p}</option>)}
@@ -110,6 +111,7 @@ export default function CostCentrePage() {
           <button onClick={apply} disabled={!dirty || loading} className={btnPrimary}>{loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : null}Apply</button>
           {dirty && <button onClick={reset} className={btn}>Reset</button>}
           {dirty && <span className="text-xs text-amber-700">Filters changed. Press Apply to update.</span>}
+          <button onClick={load} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />Refresh</button>
         </div>
         {data?.currency === 'INR' && (
           <Segmented className="ml-auto" ariaLabel="Currency" value={usd ? 'usd' : 'inr'} onChange={k => setUsd(k === 'usd')} options={[{ key: 'inr', label: '₹ INR' }, { key: 'usd', label: '$ USD' }]} />
@@ -146,7 +148,7 @@ export default function CostCentrePage() {
               {data.buckets.map(b => <div key={b.key} className="flex-1 min-w-[28px] max-w-24 text-xs text-gray-500 text-center leading-tight break-words">{gran === 'day' ? b.label : b.label.split(' – ')[0]}</div>)}
             </div>
             <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs text-gray-600">
-              {data.groups.slice(0, 10).map(g => <span key={g.name} className="inline-flex items-center gap-1"><i className="w-2 h-2 rounded-sm inline-block" style={{ background: colors[g.name] }} />{g.name}</span>)}
+              {data.groups.slice(0, 7).map(g => <span key={g.name} className="inline-flex items-center gap-1"><i className="w-2 h-2 rounded-sm inline-block" style={{ background: colors[g.name] }} />{g.name}</span>)}
             </div>
           </div>
 
@@ -187,6 +189,6 @@ export default function CostCentrePage() {
           <p className="text-xs text-gray-500 mt-3">Source: Azure Cost Management (actual cost, subscription-wide). Billing months run from day {data.cycleDay} to day {data.cycleDay - 1}. Recent days can lag by up to a day. USD uses a fixed rate of {(1 / data.usdPerInr).toFixed(0)} ₹/$ unless you set AZURE_COST_USD_INR.</p>
         </div>
       )}
-    </AdminPage>
+    </div>
   )
 }

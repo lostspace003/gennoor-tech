@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CloudOff, RefreshCw } from 'lucide-react'
-import { AdminPage, EmptyState, Loading, Notice, Section, Tile, btn, card } from '@/components/admin/ui'
+import { AdminPage, EmptyState, Loading, Notice, Section, Segmented, Tile, btn, card } from '@/components/admin/ui'
+import BillingCycles from '@/components/admin/azure-costs/BillingCycles'
 import { CostFilters, type CostFilterValue } from '@/components/admin/azure-costs/CostFilters'
 import { RankedBars, SERIES, StackedCostChart, colourFor, dateLabel } from '@/components/admin/azure-costs/CostCharts'
 import { useDarkLook } from '@/hooks/useDarkLook'
@@ -54,6 +55,8 @@ export default function AzureCostsPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const seq = useRef(0)
+  // The old Cost centre (/admin/costs) lives on as the Billing cycles view (14 December 2026: one cost page).
+  const [view, setView] = useState<'now' | 'cycles'>('now')
 
   const load = useCallback(async (f: CostFilterValue, refresh = false) => {
     const mine = ++seq.current
@@ -98,8 +101,11 @@ export default function AzureCostsPage() {
       description="What Azure charges, from Azure Cost Management: this month, the forecast, the budget, and where the money goes."
       info="Actual cost as Azure bills it, in the currency Azure returns. The tiles are for the whole subscription; the charts and tables follow the filters. Figures are kept for an hour because Azure allows only a few cost questions a minute; Refresh asks again."
       meta={data ? <>{data.subscription.name} · read {new Date(data.fetchedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}{data.stale ? ' (older figures: Azure could not be asked again just now)' : ''}</> : undefined}
-      actions={<button onClick={() => load(applied, true)} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh</button>}
+      actions={view === 'now' ? <button onClick={() => load(applied, true)} disabled={loading} className={btn}><RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh</button> : undefined}
     >
+      <Segmented className="mb-4" ariaLabel="Cost views" value={view} onChange={setView}
+        options={[{ key: 'now', label: 'This month and budget' }, { key: 'cycles', label: 'Billing cycles' }]} />
+      {view === 'cycles' ? <BillingCycles /> : (<>
       <CostFilters
         value={value}
         today={today}
@@ -199,6 +205,7 @@ export default function AzureCostsPage() {
           </ul>
         </div>
       )}
+      </>)}
     </AdminPage>
   )
 }
