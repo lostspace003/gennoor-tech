@@ -4,7 +4,7 @@ import { leadAndRest, moduleLabel } from '@/lib/lms-about'
 import { buildPointsFor } from '@/data/lms/build-points'
 import { KIND_COLOR } from '@/lib/lms-kind'
 
-interface Counts { hours: number; lecture: number; lab: number; demo: number; quiz: number }
+interface Counts { hours: number; lecture: number; lab: number; demo: number; quiz: number; coding?: number }
 
 /** The factory's lesson rhythm, drawn instead of described. */
 const FLOW = [
@@ -44,9 +44,10 @@ function Tiles({ c }: { c: Counts }) {
     c.lab ? { v: c.lab, l: 'lab videos', color: KIND_COLOR.lab } : null,
     c.demo ? { v: c.demo, l: 'portal demos', color: KIND_COLOR.demo } : null,
     c.quiz ? { v: c.quiz, l: 'quizzes', color: KIND_COLOR.quiz } : null,
+    c.coding ? { v: c.coding, l: 'coding exercises', color: KIND_COLOR.coding } : null,
   ].filter(Boolean) as { v: string | number; l: string; color: string }[]
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-7">
+    <div className={`grid grid-cols-2 gap-3 mb-7 ${tiles.length > 5 ? 'sm:grid-cols-3 xl:grid-cols-6' : 'sm:grid-cols-5'}`}>
       {tiles.map(t => (
         <div key={t.l} className="st-card !rounded-2xl px-4 py-4">
           <span className="block w-6 h-1 rounded-full mb-3" style={{ background: t.color }} />

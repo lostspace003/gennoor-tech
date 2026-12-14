@@ -3,6 +3,7 @@ import type { LmsCourse, LmsItem, LmsQuizBank } from '@/lib/lms'
 import { parseAbout } from '@/lib/lms-about'
 import { parseSasUrl, blobSource } from '@/lib/lms-import'
 import { KEYS_CONTAINER, hlsContainer } from '@/lib/lms-hls'
+import { parseCodingItem, type LmsCodingBank } from '@/lib/lms-coding'
 
 /**
  * Reader for the "Learning Studio package" the Course Factory builds (Stage 4):
@@ -18,6 +19,8 @@ export interface CopyEntry { from: string; container: string; to: string }
 export interface StudioPackage {
   course: LmsCourse & { published: boolean }
   quizzes: LmsQuizBank
+  /** the coding exercises (files, tests, solutions), kept out of the course JSON */
+  coding: LmsCodingBank
   entries: CopyEntry[]
   source: ContainerClient
   sourceUrl: URL
@@ -47,11 +50,20 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
   if (!slug) throw new Error('Could not derive a course slug')
 
   const quizzes: LmsQuizBank = {}
+  const coding: LmsCodingBank = {}
   let lectures = 0
   let quizCount = 0
+  let codingCount = 0
   const sections = (raw.sections as any[]).map(sec => ({
     title: String(sec.title).trim(),
     items: (sec.items as any[]).map((it): LmsItem => {
+      if (it.type === 'coding') {
+        // checked here, so a broken exercise stops the import with its name instead of breaking the lesson page
+        const { item, exercise } = parseCodingItem(it)
+        coding[item.id] = exercise
+        codingCount += 1
+        return item
+      }
       if (it.type === 'quiz') {
         quizCount += 1
         quizzes[it.id] = { title: it.title, passPercent: it.passPercent ?? 70, questions: it.questions }
@@ -72,6 +84,10 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
       }
     }),
   }))
+
+  const ids = sections.flatMap(s => s.items.map(i => i.id))
+  const twice = ids.filter((id, i) => ids.indexOf(id) !== i)
+  if (twice.length) throw new Error(`studio.json uses an item id twice: ${[...new Set(twice)].slice(0, 5).join(', ')}`)
 
   const about = parseAbout(String(raw.about || ''))
   const entries: CopyEntry[] = []
@@ -107,13 +123,13 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
     promo: raw.promo || undefined,
     badge: raw.badge || undefined,
     congrats: raw.congrats || undefined,
-    stats: { sections: sections.length, lectures, quizzes: quizCount },
+    stats: { sections: sections.length, lectures, quizzes: quizCount, ...(codingCount ? { coding: codingCount } : {}) },
     sections,
     published: false,
     packageFiles: entries.length,
   } as unknown as LmsCourse & { published: boolean }
 
-  return { course, quizzes, entries, source, sourceUrl: url }
+  return { course, quizzes, coding, entries, source, sourceUrl: url }
 }
 
 /**

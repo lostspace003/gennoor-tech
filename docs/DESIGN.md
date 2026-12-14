@@ -264,6 +264,27 @@ page that lists what a course holds:
   On a course page itself the small hint "Previews need no sign-in" stays, because there it tells a visitor
   what the preview button does.
 
+### A coding exercise in the lesson player (`src/components/academy/CodingPane.tsx`)
+
+The paper look of the players, light, like the quiz: one `bg-raised` card with a hairline.
+
+- **Kind colour violet** (`KIND_COLOR.coding`, the tone of "something to do or practise"): its bar on the course map has the
+  fixed height of a quiz, its line in a module carries a code tile and "Code", the course page counts "coding exercises".
+- **Two columns from 1280 wide, one below that**: the task (markdown, hints one at a time) and the editor (CodeMirror,
+  Python colours, line numbers, the active line in the blue tint, a blue focus ring). On a phone the task comes first, then
+  the editor, the buttons wrap; every button is at least 40 pixels high.
+- **Three buttons**: Run tests (the one blue, filled button), Reset and Show solution (outlined). Show solution stays off,
+  with the reason under it, until the tests have run once.
+- **Results, test by test**, in a list with a hairline: a green tick or a red cross, the test's name in mono, the message in
+  plain text, "Details" for what it printed and the traceback. Green, amber and red only for status. The line above the
+  list says it in words: "4 of 6 tests passed." The panel is a polite live region, so a screen reader hears the result.
+- **Keyboard**: Tab indents inside the editor; Esc then Tab leaves it; Ctrl or Cmd + Enter runs the tests. The hint says so
+  under the editor.
+- **"Try it live (optional)"** is a soft `bg-gray-50` panel under the results, shown only after a run: a password field for
+  the learner's own key, Run live, the output. Under the field, one line: "Your key stays in this browser and is sent only
+  to OpenAI." It says it is not part of the grade.
+- The solution is shown in the dark code block the site already uses for code in lesson text.
+
 ### The picture of a blog post, and of a shared link
 
 The owner's words (13 November 2026): every blog should have an icon, "really cool and relevant to

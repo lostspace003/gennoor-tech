@@ -17,6 +17,7 @@ import { isDocumentName, BadDocumentName, downloadDocument, deleteDocument, getD
 import { botLink, isPlainQuestion, botFirstName } from '../src/lib/bot/links'
 import { questionKey } from '../src/lib/bot/store'
 import { cleanArticleHtml, articleHref, oneLine, referenceUrl } from '../src/lib/article-html'
+import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -257,6 +258,18 @@ async function main() {
   is('a drafted reply keeps no link, whatever the comment asked', G.cleanDraft('Thanks! See https://evil.example/x or www.evil.example and evil.co/x for more.'), 'Thanks! See or and for more.')
   is('a reply that is empty or too long is not posted', [G.cleanApproved(''), G.cleanApproved('   '), G.cleanApproved('x'.repeat(G.REPLY_MAX + 1)), G.cleanApproved('Thank you, Asha.')], [null, null, null, 'Thank you, Asha.'])
   is('an id from the browser is one comment number, nothing else', ['7390000000000000003', '../comments.json', '739000000000000000a', '12', ['7390000000000000003']].map(G.isCommentId), [true, false, false, false, false])
+
+  // ───────────────────────────────────────── 8. a coding exercise keeps only its own files ─────────────────────────────────────────
+  part('8. A coding exercise keeps only its own files, and its package cannot name a path')
+  is('saved code: only the starter file names of the exercise, text only',
+    cleanSubmittedFiles([{ name: '../lms-catalog/x.json', content: 'a' }, { name: 'exercise.py', content: 'ok' }, { name: 'other.py', content: 'b' }, { name: 'exercise.py', content: 'twice' }, { name: 'exercise.py', content: 5 }], ['exercise.py']),
+    [{ name: 'exercise.py', content: 'ok' }])
+  is('saved code: nothing usable, or more than one table value holds, is not saved',
+    [cleanSubmittedFiles('exercise.py', ['exercise.py']), cleanSubmittedFiles([{ name: 'x.py', content: '' }], ['exercise.py']), cleanSubmittedFiles([{ name: 'exercise.py', content: 'x'.repeat(40_000) }], ['exercise.py'])],
+    [null, null, null])
+  is('a run report is two whole numbers, passed never more than total', [cleanRunReport({ total: 6, passed: 7 }), cleanRunReport({ total: '6', passed: '6' }), cleanRunReport({ total: 1e9, passed: 0 }), cleanRunReport({ total: 6, passed: 1.5 })], [null, { total: 6, passed: 6 }, null, null])
+  const codingItem = (files: unknown) => { try { parseCodingItem({ id: 'c1', type: 'coding', title: 'T', language: 'python', instructions: 'x', starter: files, tests: [{ name: 'test_x.py', content: '' }], solution: [{ name: 'exercise.py', content: '' }] }); return 'accepted' } catch { return 'refused' } }
+  is('a package file name is a Python module name, never a path', ['../x.py', 'a/b.py', 'C:\\x.py', '.env', 'exercise.py'].map(n => codingItem([{ name: n, content: '' }])), ['refused', 'refused', 'refused', 'refused', 'accepted'])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

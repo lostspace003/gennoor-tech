@@ -42,6 +42,7 @@ before a pull request.
    | Data written into a `<script>` tag | `ldJson` | `src/components/JsonLd.tsx` |
    | A value that must be one line | `oneLine` | `src/lib/article-html.ts` |
    | A LinkedIn comment email, a comment's id, a reply to a comment | `readNotice`, `commentRef`, `cleanDraft`, `cleanApproved`, `isCommentId` | `src/lib/linkedin-comment-gates.ts` |
+   | A learner's code or run report for a coding exercise, a coding item of a course package | `cleanSubmittedFiles`, `cleanRunReport`, `parseCodingItem` | `src/lib/lms-coding.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to
    `docs/SECURITY.md`, and use it everywhere.

@@ -9,7 +9,7 @@ interface Row {
   slug: string
   code: string
   title: string
-  stats: { sections: number; lectures: number; quizzes: number }
+  stats: { sections: number; lectures: number; quizzes: number; coding?: number }
   published: boolean
   protected?: boolean
   vendor: string
@@ -181,7 +181,7 @@ export default function AdminLmsPage() {
       }
       setMsg({
         ok: true,
-        text: `${d.title}: ${d.stats.lectures} lectures, ${d.stats.quizzes} quizzes, ${d.files} files. ${d.protected ? 'Video is encrypted.' : 'Older package: video is NOT encrypted - rebuild it with the Studio package tool.'} Saved as a draft - publish it when every file shows as copied.`,
+        text: `${d.title}: ${d.stats.lectures} lectures, ${d.stats.quizzes} quizzes, ${d.stats.coding ? `${d.stats.coding} coding exercises, ` : ''}${d.files} files. ${d.protected ? 'Video is encrypted.' : 'Older package: video is NOT encrypted - rebuild it with the Studio package tool.'} Saved as a draft - publish it when every file shows as copied.`,
       })
       setSasUrl('')
       load()
@@ -248,7 +248,7 @@ export default function AdminLmsPage() {
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-gray-900 break-words">{r.title.toUpperCase().startsWith(r.code.toUpperCase()) ? r.title : `${r.code} · ${r.title}`}{r.protected ? '' : ' (video not encrypted)'}</div>
                   <div className="text-xs text-gray-500 mt-0.5 break-words">
-                    {r.stats.lectures} lectures · {r.stats.quizzes} quizzes ·{' '}
+                    {r.stats.lectures} lectures · {r.stats.quizzes} quizzes ·{' '}{r.stats.coding ? `${r.stats.coding} coding exercises · ` : ''}
                     {r.copy
                       ? done
                         ? `all ${r.copy.total} files in storage`
