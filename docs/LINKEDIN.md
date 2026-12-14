@@ -344,6 +344,16 @@ who already work with AI, in plain text, and short.
   first quarter minute (`commentWithRetry`), then again on each heartbeat for a day, at most four times in all
   (`commentAgain`). The Autopilot page shows an amber line on a post whose comment is missing, and after the fourth
   refusal the owner is emailed once.
+- **Which app a connection runs on** (14 December 2026: a first comment on a profile post was refused,
+  `partnerApiSocialActions.CREATE`). A first comment needs the feed scopes of the Community Management API:
+  `w_member_social_feed` on a profile post, `w_organization_social_feed` on a page post. Only the page app
+  (`LINKEDIN_PAGE_CLIENT_ID`, Page Publisher) has that product; the member app (`LINKEDIN_CLIENT_ID`, Blog Publisher)
+  does not, and asking an app for a scope it was not granted makes LinkedIn refuse the whole login. So when the page
+  app is configured, the profile connection runs on it too (`connectionApp` in `src/lib/linkedin.ts`), and the member
+  token, the profile posts and their first comments all come from that app (`memberApp` in the saved state says which).
+  With no page app, or with `LINKEDIN_MEMBER_FEED=off`, the profile connection stays on the member app and asks for no
+  feed scope (no first comments on the profile). The LinkedIn connection page says "Reconnect LinkedIn to enable first
+  comments" while a saved token lacks the feed scope and a reconnect would bring it.
 - **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner
   types there is posted exactly as written, right after the post, on the profile (`firstComment` on the draft,
   `src/lib/social/first-comment.ts`). Only its shape is checked: at most 1,250 characters, hidden characters taken out,
