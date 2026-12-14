@@ -43,7 +43,7 @@ const ARTS = {
   'ai-103': { img: 'badge-ai-103', size: '118%', pos: '50% 42%' },
   'ai-500': { img: 'thumb-ai-500', size: '273%', pos: '13.7% 51%' },
   claude: { claude: true },
-  'ccas-f': { claude: true, code: 'CCAS-F' }, 'ccdv-f': { claude: true, code: 'CCDV-F' },
+  'ccas-f': { claude: true, code: 'CCAO-F' }, 'ccdv-f': { claude: true, code: 'CCDV-F' },
   'ccar-f': { claude: true, code: 'CCAR-F' }, 'ccar-p': { claude: true, code: 'CCAR-P' },
   project: { icon: 'rocket', tone: 'green' },
   certification: { icon: 'award', tone: 'blue' },

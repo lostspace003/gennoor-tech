@@ -10,7 +10,7 @@
 
 export interface ClaudeCert {
   slug: string
-  /** Short official-style code, e.g. CCAS-F */
+  /** Short official-style code, e.g. CCAO-F */
   code: string
   name: string
   /** One-line positioning used on cards */
@@ -39,7 +39,7 @@ export const PREP_HUB_URL = '/claude/certifications'
 export const CLAUDE_CERTS: ClaudeCert[] = [
   {
     slug: 'associate-foundations',
-    code: 'CCAS-F',
+    code: 'CCAO-F',
     name: 'Claude Certified Associate – Foundations',
     tagline: 'Use Claude well at work — no coding needed.',
     level: 'Foundations',

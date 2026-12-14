@@ -156,7 +156,7 @@ overview.push({
 })
 
 // ------------------------------------------------------------------ 7. Claude
-const CERTS = [['CCAS-F', 'Associate', 'associate-foundations'], ['CCDV-F', 'Developer', 'developer-foundations'], ['CCAR-F', 'Architect', 'architect-foundations'], ['CCAR-P', 'Architect Pro', 'architect-professional']]
+const CERTS = [['CCAO-F', 'Associate', 'associate-foundations'], ['CCDV-F', 'Developer', 'developer-foundations'], ['CCAR-F', 'Architect', 'architect-foundations'], ['CCAR-P', 'Architect Pro', 'architect-professional']]
 overview.push({
   id: 'claude', title: 'Claude at Gennoor',
   notes: `${CPN_LINE} For each of the four Claude certifications there is a guide and a practice exam. For teams there is live training on Claude for everyday work, Claude Cowork and Claude Code, and instructor-led courses organised by use case.`,

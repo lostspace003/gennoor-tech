@@ -18,7 +18,7 @@ const PACK_CLEAN = !argv.includes('--no-pack');
 const TIME = '10:00';
 const PACK = path.join(os.homedir(), 'Desktop', 'Claude Certification Videos');
 const COURSES = {
-  'associate-foundations': { key: 'ccasf', code: 'CCAS-F', name: 'Claude Certified Associate - Foundations' },
+  'associate-foundations': { key: 'ccasf', code: 'CCAO-F', name: 'Claude Certified Associate - Foundations' },
   'developer-foundations': { key: 'ccdvf', code: 'CCDV-F', name: 'Claude Certified Developer - Foundations' },
   'architect-foundations': { key: 'ccarf', code: 'CCAR-F', name: 'Claude Certified Architect - Foundations' },
   'architect-professional': { key: 'ccarp', code: 'CCAR-P', name: 'Claude Certified Architect - Professional' },
