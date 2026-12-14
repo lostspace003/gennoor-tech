@@ -1,5 +1,7 @@
 // LinkedIn autopilot: plans the week ahead (the owner's profile first, the company page reposting it, and the page's own
 // posts), drafts each post ahead, checks it against the rules, and publishes it at its time unless you got there first.
+import { DEFAULT_CRITIC, type CriticCfg, type Rating } from './critic'
+
 export type Kind = 'post' | 'poll' | 'motion'
 export type TargetKey = 'organization' | 'member'
 
@@ -74,6 +76,12 @@ export interface Config {
    * list (Settings, "Quiet days") and the autopilot plans and posts on it again.
    */
   quietDates: string[]
+  /**
+   * The critic (owner, 14 December 2026): each post of the weekly plan is scored out of 10, rewritten with the
+   * critic's fixes until it reaches `target` (at most `maxRewrites` times), and emailed to `alertEmail` with its score.
+   * See `src/lib/autopilot/critic.ts`.
+   */
+  critic: CriticCfg
 }
 
 export const DEFAULT_CONFIG: Config = {
@@ -126,6 +134,7 @@ export const DEFAULT_CONFIG: Config = {
   },
   // The owner's own posts scheduled in LinkedIn from 15 to 24 December 2026: the autopilot keeps out of those days.
   quietDates: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'],
+  critic: DEFAULT_CRITIC,
 }
 
 /**
@@ -192,6 +201,8 @@ export interface Slot {
   ending?: string
   /** The angle the writer chose: why this post matters to the reader now. */
   angle?: string
+  /** The critic's score of the version that goes out, with its reasons (critic.ts). Absent: not scored. */
+  rating?: Rating
 }
 
 export interface DayPlan { date: string; weekly?: boolean; researchedAt?: string; researchAttempts: number; researchError?: string; slots: Slot[]; digestSent?: boolean }

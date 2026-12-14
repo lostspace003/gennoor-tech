@@ -15,6 +15,7 @@ import { HOOK_RULES } from './variety'
 import { ENDINGS, SHAPES } from './weekly'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
+import { IMPROVE_NOTES, criticInstructions, readCritique, type Critique } from './critic'
 
 const FILE = 'autopilot/state.json'
 const TEXT_MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
@@ -292,6 +293,36 @@ async function generateWeekly(ctx: Parameters<Deps['generate']>[0]): ReturnType<
   return { draftId: draft.id, text: draft.text, verdict, notes: notesOk, angle: typeof wrote?.angle === 'string' ? wrote.angle : undefined }
 }
 
+/**
+ * The critic (owner, 14 December 2026): the same model, its own instructions (critic.ts). It is given the post and the
+ * material it was written from, so it can tell a real fact from an invented one.
+ */
+async function critiqueWeekly(slot: Slot, text: string): Promise<Critique | null> {
+  const cat = await liveCatalogue()
+  const r = weeklyRequest(slot, cat.factSheet, [], [], cat.recentWork)
+  const j = await foundry('/openai/v1/responses', {
+    model: TEXT_MODEL,
+    instructions: criticInstructions(r.voice, ENDINGS[slot.ending || ''] || ENDINGS.question),
+    input: `Editor's notes:\n${r.brief}\n\nReference material (the only facts the post may use):\n${r.references}\n\nTHE POST TO SCORE:\n${cut(text, 6000)}`,
+  })
+  if (slot.draftId) await recordSpend(slot.draftId, 'Autopilot critic', textUsd(j))
+  return readCritique(textOf(j))
+}
+
+/** The rewrite with the critic's fixes: the writer's own rules, the same facts, and the fixes. */
+async function improveWeekly(slot: Slot, text: string, c: Critique): Promise<string | null> {
+  const cat = await liveCatalogue()
+  const r = weeklyRequest(slot, cat.factSheet, [], [], cat.recentWork)
+  const j = await foundry('/openai/v1/responses', {
+    model: TEXT_MODEL,
+    instructions: `${IMPROVE_NOTES}\n\n${proPostRules(r.voice)}`,
+    input: `Editor's notes:\n${r.brief}\n\nReference material:\n${r.references}\n\nTHE POST:\n${cut(text, 6000)}\n\nTHE CRITIC (score ${c.score} out of 10)\nReasons:\n${c.reasons.map(x => `- ${x}`).join('\n')}\nFixes:\n${c.fixes.map(x => `- ${x}`).join('\n')}`,
+  })
+  if (slot.draftId) await recordSpend(slot.draftId, 'Autopilot critic rewrite', textUsd(j))
+  const out = (parseJson<{ text?: string }>(textOf(j))?.text || '').trim()
+  return out ? toPlain(out) : null
+}
+
 async function generate(ctx: Parameters<Deps['generate']>[0], sleep: Deps['sleep']): ReturnType<Deps['generate']> {
   const { slot } = ctx
   if (slot.stream) return generateWeekly(ctx)
@@ -358,6 +389,9 @@ export function liveDeps(): Deps {
     generate: ctx => generate(ctx, sleep),
     lastLook: ({ text, notes, slot }) => lastLook('LinkedIn post', text, notes, slot?.stream ? 120 : MIN_POST, slot),
     catalogue: liveCatalogue,
+    critique: ({ slot, text }) => retry(() => critiqueWeekly(slot, text), sleep, 2),
+    improve: ({ slot, text, critique }) => retry(() => improveWeekly(slot, text, critique), sleep, 2),
+    setText: async (id, text) => { if (!(await mutateDraft(id, x => { x.text = text }))) throw new Error('draft not found') },
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null

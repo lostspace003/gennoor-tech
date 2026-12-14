@@ -46,6 +46,7 @@ before a pull request.
    | What LinkedIn and Udemy send back for the Autopilot analysis page (post figures, followers, Udemy courses) | `isPostUrn`, `count`, `pageStats`, `parseUdemyStats` | `src/lib/autopilot/reach.ts` |
    | What students write on Udemy and in the Studio, and a reply to them (Student inbox) | `parseUdemyQuestions`, `parseUdemyReviews`, `studioItems`, `cleanReply` | `src/lib/student-inbox.ts` |
    | A "what's new" note to a course's students, and who it goes to | `noteProblems`, `recipients`, `nextBatch` | `src/lib/course-updates.ts` |
+   | The autopilot critic's score, reasons and fixes, and the email with the post | `readCritique`, `ratingEmail` | `src/lib/autopilot/critic.ts` |
    | A learner's code or run report for a coding exercise, a coding item of a course package | `cleanSubmittedFiles`, `cleanRunReport`, `parseCodingItem` | `src/lib/lms-coding.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to

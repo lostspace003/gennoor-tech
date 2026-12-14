@@ -103,6 +103,13 @@ with the daily blog switched on it reaches the live site with nobody reading it 
   before it is merged can. The daily blog is switched on and off on the Blog page of the admin centre; while it
   is on, its articles are merged with nobody reading them (`autoMerge` in `src/lib/blog-auto.ts`, which that
   page has no switch for). A draft published by hand has its own tick box, "Merge to the website automatically".
+- **The autopilot's critic** (`src/lib/autopilot/critic.ts`) scores each post and writes reasons and fixes that go
+  into an email to the owner and onto the Autopilot page. `readCritique` reads its reply as a stranger's words: the
+  score is kept between 0 and 10, only text lines are kept, at most five, one line each, cut at 300 characters, with
+  hidden characters taken out. `ratingEmail` escapes every word a model wrote (the post too); the only link in the
+  email is the Autopilot page. A rewrite by the critic goes out only if it passes the same code check as every post
+  (`ruleProblems`, banned topics, repeated openings and wording), so it cannot bring in a link, a made-up number,
+  "free" or a restyled letter. `scripts/attack-check.ts` tries it.
 
 ### Comments on our LinkedIn posts
 
