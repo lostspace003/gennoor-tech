@@ -265,6 +265,20 @@ who already work with AI, in plain text, and short.
   on the Autopilot page, "Quiet days", one date a line: take a date off and the autopilot plans and posts that day again.
   **Why:** on Monday 14 December the owner's own scheduled post went out at 08:30 and the autopilot's course post at
   08:42; both stayed near 100 impressions, while a single post on Friday and Saturday had reached over 7,000 each.
+- **The critic scores every post, and the owner gets it by email** (owner, 14 December 2026: "can't we have a critique
+  who can reevaluate and make it better and better in the autopilot ... and then give me over an email the post in a
+  proper format and the rating"; and "Add a flavor of student, learner ... Do not hallucinate"). After a post passes the
+  rules, a second call to the same model scores it out of 10 (`RUBRIC` in `src/lib/autopilot/critic.ts`: first line 2,
+  a real fact from the record 2, a clear opinion and something useful 2, the learner's side 1, the ending 1, shape and
+  house rules 2; a broken house rule caps it at 4), with reasons and fixes. The post is rewritten with the fixes and
+  scored again until it reaches 8, at most 3 rewrites. A rewrite is kept only if it passes every code check and scores
+  higher, so the post that goes out is never worse than the one that passed. The learner's side may be the owner's
+  general experience as a trainer ("learners often ask me ..."), never a particular learner, quote, number or result
+  that is not in the facts. Then one email per post to the alert address on the Autopilot page (admin@gennoor.com):
+  the post exactly as it will appear, its score, why, what the critic would still change if it fell short, when it goes
+  out (India time) and where to edit it. In review mode the email carries the Approve and Skip buttons. The score shows
+  on the post on the Autopilot page. A critic that does not answer never stops a post: it goes out unscored, and the
+  email says so. Settings: `Config.critic` (on, target, rewrites, email), changed through the Autopilot address.
 - **Planned 7 days ahead** (`planWeek` in `src/lib/autopilot/engine.ts`), and each day's plan is shown on the Autopilot page.
   The kinds take turns (`nextProfileType` in `src/lib/autopilot/weekly.ts`). No two posts of the same kind come in a row.
   News is at most one post in any three. Courses and the partner network come up most. A news post finds its story

@@ -18,7 +18,7 @@ interface Config {
   quietDates?: string[]
 }
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string; commentError?: string; commentTries?: number }
-interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string } }
+interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string }; rating?: { score: number; target: number; scores: number[]; rewrites: number; reasons: string[]; fixes: string[] } }
 interface Day { date: string; slots: Slot[]; researchError?: string; researchAttempts: number }
 interface Data {
   config: Config; days: Day[]; previews: Record<string, { text: string; hasImage: boolean; motion: boolean; poll?: { question: string; options: string[] }; trace?: { label: string; output: string; usd: number }[] }>
@@ -106,6 +106,16 @@ export default function AutopilotPage() {
         {s.stream && <div className="text-xs text-gray-400 mt-0.5">{s.stream === 'profile' ? (s.targets.organization && s.targets.organization.status !== 'skipped' ? 'Your profile, then the page reposts it (the week\'s one page post)' : 'Your profile') : 'Company page (its own posts have stopped)'} · {s.postType}</div>}
         {s.topic?.vendor && <div className="text-xs text-gray-400 mt-0.5">{s.topic.vendor}{s.topic.heat ? ` · buzz ${s.topic.heat}/10` : ''}</div>}
         {s.reason && <div className="mt-1.5 text-xs text-amber-700 break-words">{s.reason}</div>}
+        {s.rating && (
+          <details className="mt-1.5 text-xs">
+            <summary className="cursor-pointer select-none">
+              <span className={`px-1.5 py-0.5 rounded border font-medium ${s.rating.score >= s.rating.target ? 'border-emerald-200 text-emerald-700 bg-emerald-50' : 'border-amber-200 text-amber-700 bg-amber-50'}`}>Critic {s.rating.score}/10</span>
+              <span className="ml-1.5 text-gray-500">{s.rating.scores.length > 1 ? `first draft ${s.rating.scores[0]}, ${s.rating.rewrites} rewrite${s.rating.rewrites === 1 ? '' : 's'}` : 'first draft kept'}</span>
+            </summary>
+            <ul className="mt-1 ml-4 list-disc text-gray-600 space-y-0.5 break-words">{s.rating.reasons.map((x, i) => <li key={i}>{x}</li>)}</ul>
+            {s.rating.fixes.length > 0 && <><div className="mt-1 text-gray-500">Still to improve:</div><ul className="ml-4 list-disc text-gray-600 space-y-0.5 break-words">{s.rating.fixes.map((x, i) => <li key={i}>{x}</li>)}</ul></>}
+          </details>
+        )}
         {(['member', 'organization'] as const).map(t => s.targets[t]?.commentError && <div key={t} className="mt-1 text-xs text-amber-800 break-words">{t === 'organization' ? 'Page' : 'Profile'}: the first comment (with the link) did not go out{(s.targets[t]!.commentTries || 0) >= 4 ? '. Its words were emailed to you to add by hand.' : ', it is tried again on the next checks.'}</div>)}
         <div className="mt-2 flex flex-wrap gap-1.5">
           {(['organization', 'member'] as const).map(t => s.targets[t] && (

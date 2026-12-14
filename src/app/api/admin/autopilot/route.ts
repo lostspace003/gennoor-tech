@@ -6,6 +6,7 @@ import { DEFAULT_CONFIG, type Config, type Kind } from '@/lib/autopilot/types'
 import { hhmmToMinutes } from '@/lib/autopilot/time'
 import { getLinkedInState } from '@/lib/linkedin'
 import { listDrafts } from '@/lib/social/studio'
+import { criticCfg } from '@/lib/autopilot/critic'
 import { agentServiceConfigured } from '@/lib/social/agent-service'
 
 export const dynamic = 'force-dynamic'
@@ -63,6 +64,8 @@ export async function PATCH(req: NextRequest) {
     c.week = w
   }
   // Quiet days: real calendar dates only (YYYY-MM-DD), each once, at most 60.
+  // The critic (critic.ts): on or off, the target score, how many rewrites, the email. Kept inside its bounds.
+  if (b.critic && typeof b.critic === 'object') c.critic = criticCfg({ ...criticCfg(c.critic), ...b.critic })
   if (Array.isArray(b.quietDates)) c.quietDates = [...new Set(b.quietDates.map((x: unknown) => String(x).trim()).filter((x: string) => /^\d{4}-\d{2}-\d{2}$/.test(x) && new Date(`${x}T12:00:00Z`).toISOString().slice(0, 10) === x))].sort().slice(0, 60) as string[]
   if (b.targets) c.targets = { organization: !!b.targets.organization, member: !!b.targets.member }
   const num = (k: keyof Config, lo: number, hi: number) => { if (b[k] !== undefined && Number.isFinite(Number(b[k]))) (c as any)[k] = Math.min(hi, Math.max(lo, Math.round(Number(b[k])))) }

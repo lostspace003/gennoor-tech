@@ -9,6 +9,7 @@
  *   - the chatbot's links or saved answers  (src/lib/bot/links.ts, src/lib/bot/store.ts)
  *   - what an article's HTML may hold       (src/lib/article-html.ts)
  *   - the YouTube comment replies           (src/lib/youtube-comment-gates.ts, youtube-comments.ts)
+ *   - the autopilot critic's score and email (src/lib/autopilot/critic.ts)
  * The rules behind each part are in docs/SECURITY.md. It ends with ALL OK or says what is wrong.
  */
 import { readFileSync, readdirSync } from 'fs'
@@ -29,6 +30,7 @@ import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUde
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
 import { isRealUnauthorized } from '../src/lib/session-check'
+import { ratingEmail, readCritique } from '../src/lib/autopilot/critic'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -505,6 +507,16 @@ async function main() {
     const wf = readFileSync(join(process.cwd(), '.github/workflows/scheduled.yml'), 'utf8')
     const step = /- name: YouTube comments[^\n]*\n\s+if: ([^\n]+)\n[\s\S]*?api\/cron\/youtube-comments/.exec(wf)
     is('it runs once a day: only in the morning run', [!!step && /which == 'morning'/.test(step[1]), (wf.match(/api\/cron\/youtube-comments/g) || []).length], [true, 1])
+  }
+
+  // ───────────────────────────── the autopilot critic: a model's score and words, into the owner's email ─────────────
+  {
+    part("The autopilot critic: its reply is a stranger's words")
+    const c = readCritique('Sure! {"score": 1e9, "reasons": ["<img src=x onerror=alert(1)>", "' + 'x'.repeat(5000) + '", "a\\u202eb\\u0000c", 7, null], "fixes": "not a list"}')
+    is('a score past 10 is kept at 10; only text lines are kept, cut short, with no hidden characters; a fixes that is not a list is empty', [c?.score, c?.reasons.length, (c?.reasons[1] || '').length <= 300, /[\u202e\u0000]/.test(c?.reasons[2] || ''), c?.fixes], [10, 3, true, false, []])
+    is('a reply with no score, or a score that is not a number, is not read as a score', [readCritique('{"reasons": ["fine"]}'), readCritique('{"score": "great"}'), readCritique('<html>')], [null, null, null])
+    const mail = ratingEmail({ text: '<a href="https://evil.example">claim your prize</a>\nLine two', title: '<b>t</b>', rating: { score: 9, target: 8, scores: [9], rewrites: 0, reasons: ['<script>x</script>'], fixes: [], at: '' }, at: '2026-12-26T04:00:00Z', tz: 'Asia/Kolkata', mode: 'auto' })
+    is('in the email, nothing a model wrote becomes a tag or a link; the only link is the Autopilot page', [/<script|<img|<a href="https:\/\/evil/.test(mail.html), (mail.html.match(/<a /g) || []).length, /\/admin\/autopilot"/.test(mail.html)], [false, 1, true])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')

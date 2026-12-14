@@ -4,6 +4,7 @@ import type { Config, DayPlan, Slot, State, TargetKey, TargetState, TopicIdea } 
 import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, vendorCounts, type Embed } from './variety'
 import { addDays, blogSubject, mondayOf, nextEnding, nextPageType, nextProfileType, nextShape, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, repeatsPost, subjectsFor, timesOn, type Catalogue } from './weekly'
 import { postProblems } from '@/lib/writing-rules'
+import { criticCfg, ratingEmail, sharpen, type Critique } from './critic'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
 // touching LinkedIn or a model. `tick` is called every ~15 minutes by a scheduled job and is safe to call twice.
@@ -37,6 +38,15 @@ export interface Deps {
   lastLook?(ctx: { text: string; notes: string[]; slot?: Slot }): Promise<{ ok: boolean; notes: string[] }>
   /** The weekly plan: what can be written about (the owner's record, the courses, the partner services). */
   catalogue?(): Promise<Catalogue>
+  /**
+   * The critic (owner, 14 December 2026): scores a weekly-plan post out of 10 with reasons and fixes (critic.ts, RUBRIC).
+   * null when its reply cannot be read. Optional: without it posts go out unscored, as before.
+   */
+  critique?(ctx: { slot: Slot; text: string }): Promise<Critique | null>
+  /** Rewrites a post with the critic's fixes, from the same facts and rules. Returns the new words; nothing is saved. */
+  improve?(ctx: { slot: Slot; text: string; critique: Critique }): Promise<string | null>
+  /** Puts the chosen words into the draft (the critic's rewrite replaces the writer's). */
+  setText?(draftId: string, text: string): Promise<void>
 }
 
 export type EmailAction = 'approve' | 'release' | 'skip'
@@ -496,13 +506,45 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           else if (look?.notes.length) result = { ...result, notes: look.notes }
         }
         if (result.verdict === 'pass' && !banned) {
+          // The critic (owner, 14 December 2026): score it, rewrite it with the fixes, keep the best version that still
+          // passes every rule, and email the owner the post with its score. A critic that fails never stops the post.
+          const critic = criticCfg(cfg.critic)
+          let rated = false
+          if (slot.stream && slot.kind !== 'poll' && critic.enabled && d.critique && d.improve) {
+            const passed = result
+            const sharp = await sharpen(passed.text, {
+              cfg: critic,
+              critique: text => d.critique!({ slot, text }),
+              improve: (text, c) => d.improve!({ slot, text, critique: c }),
+              problems: text => [
+                ...(mentionsAvoided(text, cfg.avoidKeywords) ? ['It touches a topic we never post about.'] : []),
+                ...(echoedHook(text, recentHooks) ? ['The opening repeats a recent post.'] : []),
+                ...ruleProblems(slot, text, factSheet),
+                ...(repeatsPost(text, pastTexts) ? ['It repeats the wording of a recent post.'] : []),
+                ...(text.trim().length < 120 ? ['It is too short.'] : []),
+              ],
+              now,
+              log: line => out.push(`${slot.id}: ${line}`),
+            }).catch(() => ({ text: passed.text, rating: null }))
+            if (sharp.text !== passed.text && d.setText) {
+              const saved = await d.setText(passed.draftId, sharp.text).then(() => true).catch(() => false)
+              if (saved) result = { ...passed, text: sharp.text }
+              else if (sharp.rating) sharp.rating = null
+            }
+            if (sharp.rating) { slot.rating = sharp.rating; out.push(`${slot.id}: rated ${sharp.rating.score}/10 after ${sharp.rating.rewrites} rewrite(s)`) }
+            rated = true
+          }
           await d.approve(result.draftId)
           slot.status = 'ready'
           slot.reason = remarks.length ? `goes out as written: after ${slot.regens} rewrites the reviewer still asked for "${remarks.join(' | ').slice(0, 240)}", and no rule is broken` : undefined
           const h = s.history.find(x => x.slotId === slot.id); if (h) { h.hook = firstLine(result.text); if (slot.stream) { h.shape = slot.shape; h.ending = slot.ending; h.text = result.text.slice(0, 1500) } }
           out.push(`${slot.id}: draft ready`)
-          // In review mode nothing posts until you say so: email the draft with one-click buttons.
-          if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
+          // One email per post with the post, its score and the reasons (in review mode it carries the buttons too).
+          if (rated && critic.email) {
+            const repost = slot.targets.organization && slot.targets.organization.status === 'pending' ? slot.targets.organization.at : undefined
+            const mail = ratingEmail({ text: result.text, rating: slot.rating || null, at: slot.targets.member?.at || slot.at, tz: cfg.tz, repostAt: repost, title: slot.subject?.title || slot.topic?.title, mode: cfg.mode, buttons: cfg.mode === 'review' && d.links ? d.links(slot.id, ['approve', 'skip']) : '' })
+            await alertOnce(mail.subject, mail.html, `rated-${slot.id}`)
+          } else if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
         } else {
           slot.status = 'held'; slot.reason = `did not pass the quality check after ${slot.regens} rewrites: ${result.notes.slice(0, 2).join(' | ').slice(0, 300)}`
           for (const t of TARGETS) { const ts = slot.targets[t]; if (ts && ts.status === 'pending') ts.status = 'held' }

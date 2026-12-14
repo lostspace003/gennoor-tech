@@ -7,6 +7,7 @@
  * No secret, no network, nothing is posted.
  */
 import { tick, planWeek, assignPageReposts, ONE_A_WEEK, QUIET, type Deps } from '@/lib/autopilot/engine'
+import { DEFAULT_CRITIC, RUBRIC, criticCfg, ratingEmail, readCritique, sharpen, type Critique } from '@/lib/autopilot/critic'
 import { forPage } from '@/lib/autopilot/live'
 import { realSiteLinks } from '@/lib/article-html'
 import { readFileSync } from 'fs'
@@ -451,7 +452,63 @@ async function quietCheck() {
   ok('the page repost moves off a day that turns quiet, to a post that is not', had.length === 1 && reps.length === 1 && reps[0].date !== had[0], `${had.join(' ')} -> ${reps.map(x => x.date).join(' ')}`)
 }
 
-week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(() => {
+/** The critic (owner, 14 December 2026): every post scored, rewritten with the fixes, the best kept, one email with the score. */
+async function criticCheck() {
+  // The loop, alone
+  const scoreOf: Record<string, number> = { A: 5, B: 7, C: 9 }
+  const crit = async (t: string): Promise<Critique | null> => ({ score: scoreOf[t] ?? 0, reasons: [`scored ${t}`], fixes: [`fix ${t}`] })
+  const steps: Record<string, string> = { A: 'B', B: 'C' }
+  const cfg = { ...DEFAULT_CRITIC, target: 8, maxRewrites: 3 }
+  const r1 = await sharpen('A', { cfg, critique: crit, improve: async t => steps[t] || null, problems: () => [], now: new Date('2026-12-14T00:00:00Z') })
+  ok('it rewrites until the target and keeps the best version', r1.text === 'C' && r1.rating?.score === 9 && r1.rating.scores.join(',') === '5,7,9' && r1.rating.rewrites === 2 && r1.rating.fixes.length === 0, JSON.stringify(r1.rating))
+  const r2 = await sharpen('A', { cfg, critique: crit, improve: async t => steps[t] || null, problems: t => (t === 'B' ? ['breaks a rule'] : []), now: new Date() })
+  ok('a rewrite that breaks a rule is never kept, however it would score', r2.text === 'A' && r2.rating?.score === 5 && r2.rating.rewrites === 3 && r2.rating.fixes.length === 1)
+  const r3 = await sharpen('A', { cfg: { ...cfg, maxRewrites: 1 }, critique: crit, improve: async () => 'B', problems: () => [], now: new Date() })
+  ok('it stops after the most rewrites allowed, and says what it would still change', r3.text === 'B' && r3.rating?.rewrites === 1 && r3.rating.fixes[0] === 'fix B')
+  const r4 = await sharpen('A', { cfg, critique: async t => (t === 'A' ? { score: 7, reasons: [], fixes: [] } : { score: 6, reasons: [], fixes: [] }), improve: async () => 'B', problems: () => [], now: new Date() })
+  ok('a lower-scoring rewrite does not replace a better draft', r4.text === 'A' && r4.rating?.score === 7)
+  const r5 = await sharpen('A', { cfg, critique: async () => { throw new Error('down') }, improve: async () => 'B', problems: () => [], now: new Date() })
+  ok('a critic that does not answer never stops the post: it goes out unscored', r5.text === 'A' && r5.rating === null)
+  ok('the settings are kept in bounds', JSON.stringify(criticCfg({ target: 42, maxRewrites: -3, enabled: 'yes' })) === JSON.stringify({ enabled: true, target: 10, maxRewrites: 0, email: true }) && criticCfg(undefined).target === 8)
+  ok('the rubric asks for the learner\'s side without inventing one', /learners often ask me/.test(RUBRIC) && /a specific learner, a quote, a count or a result that is not in the facts is invented/.test(RUBRIC))
+  ok('the reply is read: score kept between 0 and 10, at most 5 short lines', (() => { const c = readCritique('{"score": "8.4/10", "reasons": ["a","b","c","d","e","f"], "fixes": []}'); return c?.score === 8.5 && c.reasons.length === 5 })() && readCritique('{"score": 99}')?.score === 10 && readCritique('no json') === null)
+
+  // In the plan: Monday's course post is scored, rewritten once, and the better words go out
+  const BETTER = GOOD.replace('Which lab would you start with?', 'Which lab would you build first at work?')
+  const h = harness()
+  const mails: { subject: string; html: string }[] = []
+  h.d.alert = async (subject, html) => { mails.push({ subject, html }); h.w.alerts.push(subject) }
+  h.d.critique = async ({ text }) => (text === BETTER ? { score: 8.5, reasons: ['A specific question at the end.'], fixes: [] } : { score: 6, reasons: ['The question is general.'], fixes: ['Ask which lab they would build first at work.'] })
+  h.d.improve = async () => BETTER
+  h.d.setText = async (id, text) => { h.w.texts[id] = text }
+  await tick(h.d)
+  h.w.now = at('2026-12-14', '05:00'); await tick(h.d)
+  const mon = Object.values(h.store.s.days).flatMap(x => x.slots).find(x => x.date === '2026-12-14' && x.stream === 'profile')!
+  ok('the post is scored, rewritten with the fixes, and the better version is in the draft', mon.status === 'ready' && mon.rating?.score === 8.5 && mon.rating.scores.join(',') === '6,8.5' && h.w.texts[mon.draftId!] === BETTER, `${mon.status} ${JSON.stringify(mon.rating)}`)
+  const mail = mails.find(m => /Rated 8\.5\/10/.test(m.subject))
+  ok('one email with the score, the reasons, the time in India and the post with its line breaks', !!mail && /Mon, 14 Dec/.test(mail.subject) && mail.html.includes('8.5 out of 10') && mail.html.includes('A specific question at the end.') && /8:30\s?am/i.test(mail.html) && mail.html.includes('Which lab would you build first at work?') && mail.html.includes('white-space:pre-wrap') && mail.html.includes('/admin/autopilot'), mail?.subject)
+  ok('the page\'s repost time is in the email too', !!mail && /reposts it at 10:00\s?am/i.test(mail.html))
+  h.w.now = at('2026-12-14', '05:20'); await tick(h.d)
+  ok('only one email per post', mails.filter(m => /^Rated/.test(m.subject)).length === 1)
+  h.w.now = at('2026-12-14', '08:31'); await tick(h.d)
+  ok('the better version is the one posted', h.w.published.some(p => p.t === 'member' && h.w.texts[p.id] === BETTER))
+
+  // Switched off: as before, no score and no email
+  const off = harness()
+  off.store.s.config.critic = { ...DEFAULT_CRITIC, enabled: false }
+  let asked = 0
+  off.d.critique = async () => { asked++; return { score: 3, reasons: [], fixes: [] } }
+  off.d.improve = async () => BETTER
+  await tick(off.d); off.w.now = at('2026-12-14', '05:00'); await tick(off.d)
+  const m2 = Object.values(off.store.s.days).flatMap(x => x.slots).find(x => x.date === '2026-12-14' && x.stream === 'profile')!
+  ok('with the critic off, posts go out as before: no score, no email', asked === 0 && !m2.rating && m2.status === 'ready' && !off.w.alerts.some(a => /^Rated/.test(a)))
+
+  // Words from a model are escaped in the email
+  const e = ratingEmail({ text: 'Line one\n<script>alert(1)</script>', rating: { score: 7, target: 8, scores: [7], rewrites: 0, reasons: ['<img src=x onerror=alert(1)>'], fixes: ['use "this" & that'], at: '' }, at: at('2026-12-26', '09:30').toISOString(), tz: 'Asia/Kolkata', mode: 'auto' })
+  ok('the email escapes every word a model wrote', !e.html.includes('<script>') && !e.html.includes('<img') && e.html.includes('&lt;script&gt;') && /Saturday, 26 December/.test(e.html) && /9:30\s?am/i.test(e.html))
+}
+
+week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(criticCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })
