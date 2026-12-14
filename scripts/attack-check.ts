@@ -509,6 +509,23 @@ async function main() {
     const wf = readFileSync(join(process.cwd(), '.github/workflows/scheduled.yml'), 'utf8')
     const step = /- name: YouTube comments[^\n]*\n\s+if: ([^\n]+)\n[\s\S]*?api\/cron\/youtube-comments/.exec(wf)
     is('it runs once a day: only in the morning run', [!!step && /which == 'morning'/.test(step[1]), (wf.match(/api\/cron\/youtube-comments/g) || []).length], [true, 1])
+    const { morningEmail } = await import('../src/lib/youtube-comments')
+    const sent: any[] = []
+    const fake = async (m: any) => { sent.push(m); return {} as any }
+    const now = new Date('2026-12-15T05:10:00Z')
+    const store: any = { items: [
+      { id: 'UgzAbC_def-123456', videoId: 'dQw4w9WgXcQ', videoTitle: '<b>AI-103</b>', author: '<img src=x onerror=alert(1)>', text: '<script>steal()</script> does it cover agents?', at: '2026-12-15T01:00:00Z', status: 'replied', auto: true, reply: 'Yes <a href="https://evil.example">here</a>', repliedAt: '2026-12-15T05:05:00Z' },
+      { id: 'UgzAbC_def-654321', videoId: 'dQw4w9WgXcQ', author: 'Asha', text: 'When is the next batch?', at: '2026-12-15T02:00:00Z', status: 'new', needsOwner: true, held: 'Needs the owner: asks about a date.' },
+      { id: 'UgzAbC_def-999999', videoId: 'dQw4w9WgXcQ', author: 'Bot', text: 'DM me', at: '2026-12-15T02:00:00Z', status: 'skipped' },
+    ] }
+    const first = await morningEmail(store, now, fake)
+    const again = await morningEmail(store, new Date('2026-12-15T09:00:00Z'), fake)
+    const html = sent[0]?.html || ''
+    is('the YouTube email after the morning run: once an India day, to our own address, every stranger\'s word escaped, spam left out', [
+      first, again, sent.length, sent[0]?.to, /<script|<img|<a href="https:\/\/evil/.test(html), html.includes('&lt;script&gt;'), html.includes('DM me'), html.includes('watch?v=dQw4w9WgXcQ&amp;lc=UgzAbC_def-654321'),
+    ], ['email: 1 posted, 1 waiting', 'email: already sent today', 1, 'admin@gennoor.com', false, true, false, true])
+    const quiet: any = { items: [] }
+    is('a day with nothing to tell sends nothing', [await morningEmail(quiet, now, fake), sent.length], ['email: nothing to report', 1])
   }
 
   // ───────────────────────────── the autopilot critic: a model's score and words, into the owner's email ─────────────
