@@ -31,6 +31,7 @@ import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
 import { isRealUnauthorized } from '../src/lib/session-check'
 import { ratingEmail, readCritique } from '../src/lib/autopilot/critic'
+import { applyMomentAction, momentActionUrl, momentHash, momentsEmail, verifyMomentLink } from '../src/lib/autopilot/moment-actions'
 import { cleanBank, commentMoment, momentBlock, momentProblems, reviewMoment, toSlotMoment } from '../src/lib/autopilot/moments'
 
 let bad = 0
@@ -532,6 +533,31 @@ async function main() {
     const block = momentBlock(toSlotMoment({ ...m!, text: 'A learner thanked me.', person: 'Ali Ansari', mayName: false }), 'I')
     is('a learner who has not agreed is never named to the writer', [block.includes('Ali'), /Do not name or describe the person/.test(block)], [false, true])
     is('the finder may read answered Udemy reviews; the student inbox still leaves them out', [parseUdemyReviews({ results: [{ id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }).items.length, parseUdemyReviews({ results: [{ id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }, { answered: true }).items.length], [0, 1])
+  }
+
+  // ───────────────────────────── real moments approved from email: signed, expiring, one moment, one action ─────────
+  {
+    part('Real moments from email: a link cannot be changed, reused or opened by a scanner to approve')
+    const K = 'test-secret-for-moment-links'
+    const T0 = Date.parse('2026-12-14T10:00:00Z')
+    const sug = { id: 'abcd1234', text: 'A learner reviewing my course gave it 5 stars and wrote: "The labs made it click."', source: 'udemy-review' as const, where: 'Udemy', date: '2026-12-10', course: 'AI-103', person: '', mayName: false, status: 'suggested' as const, addedBy: 'finder' as const, key: 'udemy-review:77' }
+    const url = new URL(momentActionUrl(sug, 'approve', T0, 'https://www.gennoor.com', K)!)
+    const p = Object.fromEntries(url.searchParams) as { m: string; a: string; h: string; e: string; t: string }
+    is('a link from the email works for its moment and action, on our own site', [url.host, url.pathname, verifyMomentLink(p, T0 + 1000, K).ok], ['www.gennoor.com', '/api/moment-action', true])
+    is('changing the action, the moment, the words or the expiry breaks the signature; an old link has expired; no secret, no link', [
+      verifyMomentLink({ ...p, a: 'reject' }, T0, K).ok, verifyMomentLink({ ...p, m: 'zzzz9999' }, T0, K).ok, verifyMomentLink({ ...p, h: momentHash('other words') }, T0, K).ok,
+      verifyMomentLink({ ...p, e: String(Number(p.e) + 86_400_000) }, T0, K).ok, verifyMomentLink(p, T0 + 8 * 86_400_000, K).ok, verifyMomentLink(p, T0, 'another-key').ok,
+      verifyMomentLink({ ...p, m: '../x' }, T0, K).ok, momentActionUrl(sug, 'approve', T0, 'https://www.gennoor.com', null)], [false, false, false, false, false, false, false, null])
+    const bank = { moments: [sug, { ...sug, id: 'efgh5678', key: 'udemy-review:78', status: 'approved' as const }], dismissed: [] }
+    const once = applyMomentAction(bank, sug.id, 'approve', p.h)
+    const twice = applyMomentAction(once.bank, sug.id, 'reject', p.h)
+    is('a link acts once: approving changes the moment, a second press of any button changes nothing', [once.changed, once.bank.moments[0].status, twice.changed, twice.bank.moments.length], [true, 'approved', false, 2])
+    is('a link acts only on a moment still waiting, with the words the email showed', [applyMomentAction(bank, 'efgh5678', 'reject', momentHash(sug.text)).changed, applyMomentAction({ ...bank, moments: [{ ...sug, text: 'Edited words of the moment here.' }, bank.moments[1]] }, sug.id, 'approve', p.h).changed, applyMomentAction(bank, 'nope0000', 'approve', p.h).changed], [false, false, false])
+    const no = applyMomentAction(bank, sug.id, 'reject', p.h)
+    is('turning one down removes it and it is never suggested again', [no.changed, no.bank.moments.some(m => m.id === sug.id), no.bank.dismissed], [true, false, ['udemy-review:77']])
+    const mail = momentsEmail([{ ...sug, text: 'A learner wrote: "<script>alert(1)</script> <a href=https://evil.example>x</a> great labs"' }], T0, 'https://www.gennoor.com', K)
+    const hrefs = [...mail.html.matchAll(/href="([^"]+)"/g)].map(x => x[1].replace(/&amp;/g, '&'))
+    is('in the email nothing a learner wrote becomes a tag or a link; every link is ours', [/<script|<a href=https:\/\/evil/.test(mail.html), hrefs.length, hrefs.every(h => new URL(h).host === 'www.gennoor.com')], [false, 3, true])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')

@@ -287,7 +287,8 @@ who already work with AI, in plain text, and short.
   sources (`findMoments` in `moments-live.ts`): Udemy reviews of 4 stars or more with words, Learning Studio reviews
   and completion feedback, LinkedIn comments read from LinkedIn's own emails, and counts from the Learning Studio and
   complimentary access. What it finds waits as a suggestion, anonymised, until he presses Approve; the post email lists
-  new suggestions. A post is offered at most one approved moment, about its own course when it is about one, and never
+  new suggestions, and an email with Approve and Not useful buttons goes out when a search finds new ones (owner,
+  14 December 2026: "send to me over an email. I can tap it over the email and it will be approved"). A post is offered at most one approved moment, about its own course when it is about one, and never
   one used in the last 30 days (`pickMoment`). The writer must quote it exactly or retell it with nothing added; the
   critic scores a faithful use highest and anything invented as a broken rule, and says whether the post used it; the
   email names the moment. With no moment, a post speaks of learners only as a general pattern. The first four moments

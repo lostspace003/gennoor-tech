@@ -57,8 +57,13 @@ async function completionFeedback(): Promise<{ courseId: string; certId: string;
   return out
 }
 
-/** Searches every source; returns one note per source. Saves only when something new was found. */
+/** Searches every source; returns one note per source. */
 export async function findMoments(now = new Date()): Promise<string[]> {
+  return (await searchMoments(now)).notes
+}
+
+/** The search itself: the notes, and the suggestions that are new this time (for the email with buttons). */
+export async function searchMoments(now = new Date()): Promise<{ notes: string[]; added: Moment[] }> {
   const today = now.toISOString().slice(0, 10)
   const found: Moment[] = []
   const notes: string[] = []
@@ -104,5 +109,5 @@ export async function findMoments(now = new Date()): Promise<string[]> {
   const bank = dropStaleCounts(await loadMoments(), found)
   const m = mergeFound(bank, found)
   await saveMoments({ ...m.bank, foundAt: now.toISOString(), findNotes: notes })
-  return [`${m.added.length} new suggestion${m.added.length === 1 ? '' : 's'}`, ...notes]
+  return { notes: [`${m.added.length} new suggestion${m.added.length === 1 ? '' : 's'}`, ...notes], added: m.added }
 }

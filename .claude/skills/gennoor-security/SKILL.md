@@ -49,6 +49,7 @@ before a pull request.
    | The autopilot critic's score, reasons and fixes, and the email with the post | `readCritique`, `ratingEmail` | `src/lib/autopilot/critic.ts` |
    | A learner's code or run report for a coding exercise, a coding item of a course package | `cleanSubmittedFiles`, `cleanRunReport`, `parseCodingItem` | `src/lib/lms-coding.ts` |
    | A real moment for the autopilot (typed by the owner, or found in a review, a LinkedIn comment email or our own numbers) | `cleanBank`, `momentProblems`, `suggestion`, `reviewMoment`, `commentMoment` | `src/lib/autopilot/moments.ts` |
+   | A link to approve or turn down a real moment from email | `verifyMomentLink`, `applyMomentAction`, `momentsEmail` | `src/lib/autopilot/moment-actions.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to
    `docs/SECURITY.md`, and use it everywhere.

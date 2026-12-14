@@ -169,6 +169,11 @@ approves it; a suggestion he turns down is never suggested again. Nothing is rea
 site. The moment given to a writer says not to name the person unless they agreed, and `ruleProblems` in the engine
 holds a post that names them. **What this does not do:** a learner's words are quoted as written, so the owner reads
 each suggestion before approving it. `npx tsx scripts/attack-check.ts`, "Real moments".
+New suggestions are also emailed to the alert address, each with Approve and Not useful buttons
+(`src/lib/autopilot/moment-actions.ts`, `/api/moment-action`). A link is signed for one moment, one action and that
+moment's exact words, and expires after 7 days; opening it only shows the moment and a button (mail scanners open
+links), and the button acts only while the moment still waits for approval with the same words, so a link acts once.
+No secret set, no buttons. `npx tsx scripts/attack-check.ts`, "Real moments from email".
 
 ### What students write, and the replies (Student inbox)
 
