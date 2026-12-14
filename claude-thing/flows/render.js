@@ -19,7 +19,8 @@ const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';
 const FPS = 30, W = 1280, H = 720, PORT = 3098, PARALLEL = Number(process.env.FLOW_PARALLEL || 3), LEAD = 1500;
 const VOICE = path.join(ROOT, 'voice', '_work');
 const COURSES = {
-  'associate-foundations': { key: 'ccasf', code: 'CCAS-F', accent: '#c4713c' },
+  // rev: bump when a course-level look (code label, accent) changes, so its flows re-render and get a new cache value v
+  'associate-foundations': { key: 'ccasf', code: 'CCAO-F', accent: '#c4713c', rev: 2 },
   'developer-foundations': { key: 'ccdvf', code: 'CCDV-F', accent: '#3f6fb8' },
   'architect-foundations': { key: 'ccarf', code: 'CCAR-F', accent: '#3f9c8f' },
   'architect-professional': { key: 'ccarp', code: 'CCAR-P', accent: '#8068c9' },
@@ -148,5 +149,8 @@ async function renderOne(browser, job, manifest) {
   process.exit(failures ? 1 : 0);
 })();
 
-function jobHash(j) { return hash({ spec: j.spec, voice: j.voice && j.voice.map(v => [v.ms, v.say]), lead: j.voice ? LEAD : 0 }); }
+function jobHash(j) {
+  const rev = COURSES[j.slug].rev;
+  return hash(Object.assign({ spec: j.spec, voice: j.voice && j.voice.map(v => [v.ms, v.say]), lead: j.voice ? LEAD : 0 }, rev ? { rev } : {}));
+}
 function hash(obj) { const s = JSON.stringify(obj); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(16); }

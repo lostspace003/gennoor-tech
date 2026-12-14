@@ -3,7 +3,7 @@
    Regenerate there; do not hand-edit. */
 window.EXAM_DATA = {
   "ccas-f": {
-    code: "CCAS-F",
+    code: "CCAO-F",
     title: "Claude Certified Associate \u2013 Foundations",
     level: "Foundations",
     role: "Knowledge workers & analysts",

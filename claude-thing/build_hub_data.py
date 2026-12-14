@@ -142,7 +142,7 @@ ccarf = {
 
 HEADERS = {
     "ccas-f": dict(
-        code="CCAS-F", title="Claude Certified Associate \u2013 Foundations", level="Foundations",
+        code="CCAO-F", title="Claude Certified Associate \u2013 Foundations", level="Foundations",
         role="Knowledge workers & analysts", icon="ph-user-focus",
         summary="Working with Claude responsibly and well: the AI Fluency Framework (Description, Delegation, Diligence, Discernment), workspace features (Artifacts, Code Execution, Projects, Skills, Memory), structured prompting and iteration.",
         stats=[{"label": "Practice bank", "value": "60 questions"},

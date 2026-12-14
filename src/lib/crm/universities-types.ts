@@ -41,7 +41,7 @@ export const EVALUATION_NOTE = 'University evaluation'
 /** What a university may tell us it cares about, in the evaluation form. */
 export const UNI_AREAS = [
   { id: 'microsoft', label: 'Microsoft Azure, AI, Copilot, Fabric and Power Platform certification prep' },
-  { id: 'claude', label: 'Anthropic Claude training and certifications (CCAS-F, CCDV-F, CCAR-F, CCAR-P, Claude Code)' },
+  { id: 'claude', label: 'Anthropic Claude training and certifications (CCAO-F, CCDV-F, CCAR-F, CCAR-P, Claude Code)' },
   { id: 'capstones', label: 'Project-based Agentic AI capstone programs for students' },
   { id: 'lms', label: 'A white-label university LMS (cloud or on-premises, with a built-in AI assistant)' },
   { id: 'faculty', label: 'Faculty Development Programs or campus AI workshops' },
