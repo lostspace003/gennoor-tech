@@ -2,7 +2,7 @@ import { readBlob, writeBlob, foundry, recordSpend, textUsd, tokensOf, TEXT_MODE
 import { TRUTH, PLAIN } from '@/lib/writing-rules'
 import { cut } from '@/lib/safe-text'
 import { sendEmail } from '@/lib/email-service'
-import { YOUTUBE_CHANNEL_ID, youtubeConfigured, listChannelThreads, listReplies, getVideos, insertReply, updateReply, type YtThread } from '@/lib/youtube-api'
+import { YOUTUBE_CHANNEL_ID, isQuotaError, youtubeConfigured, listChannelThreads, listReplies, getVideos, insertReply, updateReply, type YtThread } from '@/lib/youtube-api'
 import {
   YT_AUTO_WINDOW_MS, YT_CODE, cleanYtDraft, cleanYtTyped, isVideoId, isYtCommentId, readDecision, ytNoReplyReason, ytReplyProblems, ytSpamReason, ytUnsupported,
 } from '@/lib/youtube-comment-gates'
@@ -62,11 +62,21 @@ export interface YtComment {
   error?: string
 }
 
+/** Who started a run: the morning run, the evening catch-up (only after a morning read that failed), or "Run now". */
+export type YtRunBy = 'schedule' | 'catch-up' | 'button'
+
+/**
+ * What the page says when YouTube refuses for a used-up allowance. The run itself is small (a few units to read, 50 for
+ * each reply posted); the allowance belongs to the whole Google project, so other work on it (above all video uploads,
+ * the largest cost by far) can use it up first.
+ */
+export const YT_QUOTA_NOTE = "YouTube's daily allowance for our Google project is used up, most likely by video uploads on the same project. It starts again at 1:30 PM India time; the evening run tries again."
+
 export interface YtStore {
   items: YtComment[]
   checkedAt?: string
   checkError?: string
-  lastRun?: { at: string; by: 'schedule' | 'button'; summary: string[] }
+  lastRun?: { at: string; by: YtRunBy; summary: string[] }
   running?: string
   replies?: { day: string; count: number }
   /** Automatic replies: on unless switched off; only comments from `since` on are answered by themselves. */
@@ -256,7 +266,7 @@ async function postReply(s: YtStore, c: YtComment, words: string, now = new Date
 async function autoReply(s: YtStore, now: Date): Promise<string> {
   const a = autoOf(s, now)
   if (!a.on) return 'auto: off'
-  let posted = 0, held = 0, failed = 0
+  let posted = 0, held = 0, failed = 0, quota = false
   for (const c of s.items.filter(x => x.status === 'new' && !x.held && !x.needsOwner && x.draft).sort((x, y) => x.at.localeCompare(y.at))) {
     if (posted >= AUTO_PER_RUN) break
     const desc = s.videos?.[c.videoId]?.description || ''
@@ -268,36 +278,44 @@ async function autoReply(s: YtStore, now: Date): Promise<string> {
     const r = await postReply(s, c, c.draft!, now)
     if (r.error) {
       if (/replies today/.test(r.error)) { c.held = r.error; held++; break }
+      // The day's allowance is used up: this one and the rest stay "to answer" and go in the next run.
+      if (isQuotaError(r.error)) { c.error = undefined; quota = true; break }
       c.status = 'failed'; failed++; continue
     }
     c.auto = true
     posted++
   }
-  return `auto: ${posted} posted, ${held} left for a person${failed ? `, ${failed} refused by YouTube` : ''}`
+  return `auto: ${posted} posted, ${held} left for a person${failed ? `, ${failed} refused by YouTube` : ''}${quota ? '; the rest wait for the next run (YouTube\'s daily allowance is used up)' : ''}`
 }
 
 // ─────────────────────────────── the daily run ───────────────────────────────
 
-/** Once a day (the morning run), or from the "Run now" button: read, draft, answer. */
-export async function youtubeCommentsRun(by: 'schedule' | 'button' = 'schedule', now = new Date()): Promise<string[]> {
+/**
+ * Once a day (the morning run), or from the "Run now" button: read, draft, answer. The evening run calls it as
+ * 'catch-up', which does something only when the last read failed (most often: YouTube's daily allowance was used up),
+ * so the comments are still answered once that day.
+ */
+export async function youtubeCommentsRun(by: YtRunBy = 'schedule', now = new Date()): Promise<string[]> {
   if (!youtubeConfigured()) return ['YouTube is not set up (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN).']
   const s = await loadYtComments()
+  if (by === 'catch-up' && !s.checkError) return ['Nothing to catch up: the last read worked.']
   if (s.running && now.getTime() - Date.parse(s.running) < RUN_LOCK_MS) return ['A run is already going.']
   s.running = now.toISOString()
   await save(s)
   const out: string[] = []
   try {
-    try { out.push(await sweep(s, now)) } catch (e) { s.checkError = why(e); out.push(`reading failed: ${s.checkError}`) }
+    try { out.push(await sweep(s, now)) } catch (e) { s.checkError = isQuotaError(e) ? YT_QUOTA_NOTE : why(e); out.push(`reading failed: ${s.checkError}`) }
     const todo = s.items.filter(c => c.status === 'new' && c.draft === undefined && !c.draftError).slice(0, DRAFTS_PER_RUN)
     const spam = todo.filter(c => { const r = ytSpamReason(c.text); if (r) { c.status = 'skipped'; c.skipReason = r; c.draft = '' } return !!r })
     const plain = todo.filter(c => { if (spam.includes(c)) return false; const r = ytNoReplyReason(c.text); if (r) { c.status = 'no_reply'; c.skipReason = r; c.draft = '' } return !!r })
     const toDraft = todo.filter(c => !spam.includes(c) && !plain.includes(c))
-    try { await readVideos(s, s.items.filter(c => c.status !== 'skipped').slice(0, 200).map(c => c.videoId)) } catch (e) { out.push(`video details failed: ${why(e)}`) }
+    try { await readVideos(s, s.items.filter(c => c.status !== 'skipped').slice(0, 200).map(c => c.videoId)) } catch (e) { out.push(`video details failed: ${isQuotaError(e) ? YT_QUOTA_NOTE : why(e)}`) }
     for (const c of toDraft) await draftOne(c, s.videos?.[c.videoId], !!c.forced)
     const n = (st: YtStatus) => toDraft.filter(c => c.status === st).length
     out.push(`looked at ${todo.length}: ${toDraft.filter(c => c.status === 'new' && c.draft && !c.needsOwner).length} replies written, ${toDraft.filter(c => c.needsOwner).length} need the owner, ${plain.length + n('no_reply')} need no reply, ${spam.length + n('skipped')} skipped as spam or abuse`)
     try { out.push(await autoReply(s, now)) } catch (e) { out.push(`auto replies failed: ${why(e)}`) }
-    if (by === 'schedule') { try { out.push(await morningEmail(s, now)) } catch (e) { out.push(`email failed: ${why(e)}`) } }
+    // The email waits for a run that could read: after a failed morning read it goes with the evening catch-up.
+    if (by !== 'button' && !s.checkError) { try { out.push(await morningEmail(s, now)) } catch (e) { out.push(`email failed: ${why(e)}`) } }
   } finally {
     s.items.sort((a, b) => b.at.localeCompare(a.at))
     s.running = undefined
@@ -387,6 +405,7 @@ export async function ytCommentAction(id: unknown, action: YtAction, text?: unkn
     if (!words) return { ok: false, error: 'Write a reply first (up to 1,000 characters).' }
     const r = await postReply(s, c, words)
     if (r.error) {
+      if (isQuotaError(r.error)) { c.error = undefined; await save(s); return { ok: false, error: `${YT_QUOTA_NOTE.split(' It starts')[0]} Try again after 1:30 PM India time.` } }
       if (c.status !== 'replied') c.status = 'failed'
       await save(s)
       return { ok: false, error: /replies today|cannot be named/.test(r.error) ? r.error : `YouTube did not take the reply: ${r.error}` }

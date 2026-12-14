@@ -17,7 +17,7 @@ interface Item {
 }
 interface Data {
   items: Item[]; checkedAt?: string; checkError?: string; running?: string
-  lastRun?: { at: string; by: 'schedule' | 'button'; summary: string[] }
+  lastRun?: { at: string; by: 'schedule' | 'catch-up' | 'button'; summary: string[] }
   repliesToday: number; repliesCap: number; configured: boolean; auto: { on: boolean; since: string }
 }
 
@@ -121,7 +121,7 @@ export default function YouTubeCommentsPage() {
             <p className="mt-0.5">{data.auto.on
               ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Anything else waits below.'
               : 'Every reply waits below until you press Post reply.'}</p>
-            {data.lastRun && <p className="mt-1 text-gray-500">Last run {ago(data.lastRun.at)} ({data.lastRun.by === 'button' ? 'Run now' : 'morning run'}): {data.lastRun.summary.join(' · ') || 'nothing to do'}</p>}
+            {data.lastRun && <p className="mt-1 text-gray-500">Last run {ago(data.lastRun.at)} ({data.lastRun.by === 'button' ? 'Run now' : data.lastRun.by === 'catch-up' ? 'evening run' : 'morning run'}): {data.lastRun.summary.join(' · ') || 'nothing to do'}</p>}
             {data.checkError && <p className="mt-1 text-red-700">Last read failed: {data.checkError}</p>}
           </div>
           <button role="switch" aria-checked={data.auto.on} onClick={() => flip(!data.auto.on)} disabled={!!busy}

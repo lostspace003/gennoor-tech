@@ -508,7 +508,12 @@ async function main() {
     ], [2, true, true])
     const wf = readFileSync(join(process.cwd(), '.github/workflows/scheduled.yml'), 'utf8')
     const step = /- name: YouTube comments[^\n]*\n\s+if: ([^\n]+)\n[\s\S]*?api\/cron\/youtube-comments/.exec(wf)
-    is('it runs once a day: only in the morning run', [!!step && /which == 'morning'/.test(step[1]), (wf.match(/api\/cron\/youtube-comments/g) || []).length], [true, 1])
+    const catchUp = /- name: YouTube comments, catch-up[^\n]*\n\s+if: ([^\n]+)\n[\s\S]*?api\/cron\/youtube-comments\?catchUp=1/.exec(wf)
+    is('it runs once a day in the morning; the evening run only catches up after a failed read', [!!step && /which == 'morning'/.test(step[1]), !!catchUp && /which == 'evening'/.test(catchUp[1]), (wf.match(/api\/cron\/youtube-comments/g) || []).length,
+      /if \(by === 'catch-up' && !s\.checkError\) return/.test(src), /searchParams\.get\('catchUp'\) === '1' \? 'catch-up' : 'schedule'/.test(yCron)], [true, true, 2, true, true])
+    const YA = await import('../src/lib/youtube-api')
+    is('a used-up daily allowance is known for what it is; another refusal is not', [YA.isQuotaError(new Error('YouTube answered 403 (quotaExceeded)')), YA.isQuotaError('YouTube answered 403 (dailyLimitExceeded)'), YA.isQuotaError(new Error('YouTube answered 403 (forbidden)')), YA.isQuotaError(undefined)], [true, true, false, false])
+    is('a used-up allowance while posting stops the run and leaves the comment to answer, never marked refused', [/if \(isQuotaError\(r\.error\)\) \{ c\.error = undefined; quota = true; break \}[\s\S]*c\.status = 'failed'; failed\+\+/.test(src), /by !== 'button' && !s\.checkError\) \{ try \{ out\.push\(await morningEmail/.test(src)], [true, true])
     const { morningEmail } = await import('../src/lib/youtube-comments')
     const sent: any[] = []
     const fake = async (m: any) => { sent.push(m); return {} as any }
