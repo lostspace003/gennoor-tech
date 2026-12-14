@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
-import InfoTip from '@/components/admin/InfoTip'
-import { MessagesSquare, RefreshCw, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCircle2 } from 'lucide-react'
+import Link from 'next/link'
+import { PageHeader, btn } from '@/components/admin/ui'
+import { RefreshCw, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCircle2 } from 'lucide-react'
 
 // Comments on our LinkedIn posts, with a drafted reply for each. With automatic replies on (the owner's choice, 13 December
 // 2026), a reply that passes every check is posted by itself; the rest wait here for Approve.
@@ -83,18 +84,12 @@ export default function LinkedInCommentsPage() {
   const count = (k: string) => (data?.items || []).filter(c => c.status === k).length
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-xl font-semibold tracking-tight text-gray-900 flex items-center gap-2"><MessagesSquare className="w-5 h-5 text-primary-600" />LinkedIn comments<InfoTip text="New comments on your LinkedIn posts, each with a reply written for you. With automatic replies on, a reply that passes every check is posted by itself, and you get an email each evening listing them. The others wait here: change the words if you like, then press Approve." /></h1>
-          <p className="text-xs text-gray-500 mt-0.5">
-            {count('new')} to answer · {count('replied')} replied · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · mail read {ago(data?.mailCheckedAt)}
-          </p>
-        </div>
-        <button onClick={() => act('', 'check')} disabled={!!busy} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-gray-700 text-xs font-medium hover:bg-gray-50 disabled:opacity-50">
+    <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
+      <PageHeader title="LinkedIn comments" info="New comments on your LinkedIn posts, each with a reply written for you. With automatic replies on, a reply that passes every check is posted by itself, and you get an email each evening listing them. The others wait here: change the words if you like, then press Approve."
+        meta={<span>{count('new')} to answer · {count('replied')} replied · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · mail read {ago(data?.mailCheckedAt)}</span>}
+        actions={<button onClick={() => act('', 'check')} disabled={!!busy} className={btn}>
           <RefreshCw className={`w-3.5 h-3.5 ${busy === ':check' ? 'animate-spin' : ''}`} />Look for new comments
-        </button>
-      </div>
+        </button>} />
 
       {data && (
         <section className="mt-3 rounded-xl border border-gray-200 bg-raised p-3 flex flex-wrap items-center gap-3">
@@ -117,7 +112,7 @@ export default function LinkedInCommentsPage() {
             <p className="font-semibold text-gray-900 text-[13px]">Your profile</p>
             <p className="mt-1">LinkedIn does not let an app read comments on a personal profile, so these come from LinkedIn&apos;s emails to you. In Outlook.com, a rule that <b>redirects</b> (not forwards) LinkedIn&apos;s &ldquo;commented on your post&rdquo; emails to admin@gennoor.com brings them here.</p>
             {data.mailError && <p className="mt-1 text-red-700">Last read failed: {data.mailError}</p>}
-            {!data.profileConnected && <p className="mt-1 text-amber-800">Replies need the profile connected: <a className="underline" href="/admin/linkedin">Connection</a>.</p>}
+            {!data.profileConnected && <p className="mt-1 text-amber-800">Replies need the profile connected: <Link className="underline" href="/admin/linkedin">Connection</Link>.</p>}
           </div>
           <div className="rounded-xl border border-gray-200 bg-raised p-3 text-xs text-gray-600 leading-relaxed">
             <p className="font-semibold text-gray-900 text-[13px]">The Gennoor page</p>

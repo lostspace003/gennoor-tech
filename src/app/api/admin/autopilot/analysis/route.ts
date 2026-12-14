@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
     from <= salesTo ? buildLearnerAnalytics({ from, to: salesTo }).catch(() => null) : Promise.resolve(null),
   ])
   const sales = learn ? {
-    totals: { payments: learn.totals.paymentsInRange, usd: learn.totals.usdInRange, inr: learn.totals.inrInRange, enrolments: learn.totals.enrolmentsInRange, learnersJoined: learn.totals.joinedInRange },
+    totals: { payments: learn.totals.paymentsInRange, coupons: learn.totals.couponsInRange, usd: learn.totals.usdInRange, inr: learn.totals.inrInRange, enrolments: learn.totals.enrolmentsInRange, learnersJoined: learn.totals.joinedInRange },
     daily: learn.daily.map(d => ({ day: d.day, enrolments: d.enrolments, usd: d.usd, inr: d.inr })),
     courses: learn.courses.filter(c => c.enrolledInRange || c.paidInRange || c.couponsInRange).map(c => ({ key: c.key, kind: c.kind, title: c.title, enrolments: c.enrolledInRange, payments: c.paidInRange, usd: c.usdInRange, inr: c.inrInRange, coupons: c.couponsInRange })),
   } : null

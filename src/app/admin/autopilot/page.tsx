@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loader2, Power, Play, SkipForward, Hand, RotateCcw, Send, ExternalLink, Settings2, ChevronDown, FileText, BarChart3, Film, Check } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
+import { PageHeader } from '@/components/admin/ui'
 import AutopilotRecord from '@/components/admin/AutopilotRecord'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
@@ -133,10 +134,8 @@ export default function AutopilotPage() {
   }
 
   return (
-    <div className="w-full p-4 lg:p-5">
-      <div className="flex items-center justify-between mb-3">
-        <h1 className="text-xl font-semibold tracking-tight">LinkedIn autopilot<InfoTip text="Researches what the industry is talking about, writes four posts a day across Microsoft, Google, AWS and the wider AI world, and publishes them at audience-friendly times. Anything you post yourself first is skipped automatically." /></h1>
-      </div>
+    <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
+      <PageHeader title="LinkedIn autopilot" info="Researches what the industry is talking about, writes four posts a day across Microsoft, Google, AWS and the wider AI world, and publishes them at audience-friendly times. Anything you post yourself first is skipped automatically." />
       {error && <div className="mb-3 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm px-3 py-2">{error}</div>}
       {notice && <div className="mb-3 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-3 py-2">{notice}</div>}
 

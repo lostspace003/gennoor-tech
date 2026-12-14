@@ -1,4 +1,5 @@
 import { ConfidentialClientApplication } from '@azure/msal-node'
+import { saveEmailLog } from '@/lib/azure-storage'
 import { Client } from '@microsoft/microsoft-graph-client'
 import { CRM_USERS } from './access'
 import type { OwnCopy } from './delivery'
@@ -234,18 +235,29 @@ export async function listOwnCopies(sinceIso: string, top = 200): Promise<OwnCop
  * a reply threads under it there. Microsoft answering without an error means Outlook has taken the email to send.
  * The caller has already checked every address and the subject.
  */
-export async function sendFromOutlook(mail: { from: string; to: string[]; cc: string[]; subject: string; html: string }): Promise<void> {
+export async function sendFromOutlook(mail: { from: string; to: string[]; cc: string[]; subject: string; html: string; logSource?: string }): Promise<void> {
   const client = await getGraphClient()
   const people = (list: string[]) => list.map((address) => ({ emailAddress: { address } }))
-  await client.api(`/users/${encodeURIComponent(mail.from)}/sendMail`).post({
-    message: {
-      subject: mail.subject,
-      body: { contentType: 'HTML', content: mail.html },
-      toRecipients: people(mail.to),
-      ccRecipients: people(mail.cc),
-    },
-    saveToSentItems: true,
-  })
+  // Every email the site sends is in the email log (audit 2026-12-14): who, from, subject, outcome; never the body.
+  // A log that cannot be written never stops the email.
+  const log = (status: 'sent' | 'failed', error?: string) => {
+    for (const to of mail.to) saveEmailLog({ to, from: mail.from, subject: mail.subject, status, error, source: mail.logSource || 'graph-outlook' }).catch((e) => console.error('Email log save failed:', e))
+  }
+  try {
+    await client.api(`/users/${encodeURIComponent(mail.from)}/sendMail`).post({
+      message: {
+        subject: mail.subject,
+        body: { contentType: 'HTML', content: mail.html },
+        toRecipients: people(mail.to),
+        ccRecipients: people(mail.cc),
+      },
+      saveToSentItems: true,
+    })
+  } catch (e) {
+    log('failed', e instanceof Error ? e.message : String(e))
+    throw e
+  }
+  log('sent')
 }
 
 export interface MeetingRequest {

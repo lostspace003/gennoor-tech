@@ -5,18 +5,18 @@ interface StripSection { items: StripItem[] }
 
 // Height of a bar, as a share of the strip: the longer the video, the taller the bar. Lengths are
 // compared with the longest lesson of the whole course and eased (square root) so a 40 second demo is
-// still visible next to a 25 minute lecture. A quiz has no video and gets one fixed, lower height.
+// still visible next to a 25 minute lecture. A quiz or a coding exercise has no video and gets one fixed, lower height.
 const MIN_SHARE = 0.14
 const QUIZ_SHARE = 0.34
 
 export function longestLesson(sections: StripSection[]): number {
   let max = 0
-  for (const s of sections) for (const i of s.items) if (i.type !== 'quiz') max = Math.max(max, i.durationSec || 0)
+  for (const s of sections) for (const i of s.items) if (i.type !== 'quiz' && i.type !== 'coding') max = Math.max(max, i.durationSec || 0)
   return max
 }
 
 function shareOf(i: StripItem, max: number): number {
-  if (i.type === 'quiz') return QUIZ_SHARE
+  if (i.type === 'quiz' || i.type === 'coding') return QUIZ_SHARE
   if (!max || !i.durationSec) return 1
   return MIN_SHARE + (1 - MIN_SHARE) * Math.sqrt(Math.min(i.durationSec, max) / max)
 }

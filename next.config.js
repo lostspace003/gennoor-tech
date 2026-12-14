@@ -34,6 +34,26 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The admin centre's dashboard was one page of sixteen tabs (?tab=x); each is its own page now (audit 2026-12-14).
+      // Old links still land on the right page. ?tab=overview needs nothing: /admin is the overview (a redirect to
+      // /admin would loop, because Next passes the query on to the destination).
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'traffic' }], destination: '/admin/analytics/traffic', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'insights' }], destination: '/admin/analytics/traffic', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'academy' }], destination: '/admin/learners', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'certificates' }], destination: '/admin/learners/certificates', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'course-feedback' }], destination: '/admin/learners/feedback', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'enquiries' }], destination: '/crm/enquiries', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'cowork' }], destination: '/admin/cowork', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'emails' }], destination: '/admin/emails', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'comments' }], destination: '/admin/comments', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'bookings' }], destination: '/admin/bookings', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'storage' }], destination: '/admin/settings/storage', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'setup' }], destination: '/admin/settings/setup', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'auth-log' }], destination: '/admin/settings/auth-log', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'seo' }], destination: '/admin/analytics/seo', permanent: false },
+      { source: '/admin', has: [{ type: 'query', key: 'tab', value: 'indexing' }], destination: '/admin/analytics/indexing', permanent: false },
+      { source: '/admin/tech-calls', destination: '/admin/bookings?view=tech', permanent: false },
+      { source: '/admin/costs', destination: '/admin/azure-costs', permanent: false },
       // The Claude certification courses moved from standalone HTML apps into the site itself.
       // The AI Weekend is archived (owner, 4 December 2026: not selling; code in archive/ai-weekend). Old links go home. Not permanent, so it can come back.
       { source: '/ai-weekend', destination: '/', permanent: false },

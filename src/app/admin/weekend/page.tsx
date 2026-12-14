@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { revenue, weekendMoneyRow } from '@/lib/revenue'
 import * as XLSX from 'xlsx'
 import { Check, ChevronDown, ChevronUp, Download, ExternalLink, GripVertical, Loader2, RefreshCw, SearchX, Send, Trash2, UserPlus, Users, X } from 'lucide-react'
 import { AdminPage, EmptyState, Loading, Notice, Segmented, Tile, ask, btn as kitBtn, btnPrimary, field as kitField, label as kitLabel, small } from '@/components/admin/ui'
@@ -167,7 +168,9 @@ export default function WeekendAdminPage() {
     XLSX.writeFile(wb, `ai-weekend-${cohort}.xlsx`)
   }
 
-  const paidIn = [`₹${paid.filter((r) => (r.currency || 'INR') === 'INR').reduce((n, r) => n + r.fee, 0).toLocaleString('en-IN')}`, ...(paid.some((r) => r.currency === 'USD') ? [`$${paid.filter((r) => r.currency === 'USD').reduce((n, r) => n + r.fee, 0).toFixed(2)}`] : [])].join(' + ')
+  // ONE money calculation (src/lib/revenue.ts): a seat with nothing to pay after a coupon is a coupon seat, never money or a payer.
+  const sum = revenue(all.map(weekendMoneyRow).filter((m): m is NonNullable<typeof m> => !!m))
+  const paidIn = [`₹${sum.inr.toLocaleString('en-IN')}`, ...(sum.usd ? [`$${sum.usd.toFixed(2)}`] : [])].join(' + ')
 
   return (
     <AdminPage title="AI Weekend" description="Who registered for each weekend, their payments, and the weekend's own emails. Kept apart from the CRM."
@@ -191,9 +194,9 @@ export default function WeekendAdminPage() {
           {/* The weekend in four numbers */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
             <Tile label="Seats taken" value={live.length} note={`of ${data.seats}`} />
-            <Tile label="Have paid" value={paid.length} />
+            <Tile label="Have paid" value={sum.paid} note={sum.coupon ? `${sum.coupon} more with a coupon, nothing to pay` : undefined} />
             <Tile label="Still to pay" value={pending.length} />
-            <Tile label="Received" value={paidIn} />
+            <Tile label="Received" value={paidIn} note={sum.staff ? `${sum.staff} staff or test seats not counted` : undefined} />
           </div>
 
           <div className="mb-4">

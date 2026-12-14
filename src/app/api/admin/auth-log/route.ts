@@ -22,16 +22,14 @@ export async function GET(req: NextRequest) {
   try {
     const client = getTableClient()
     const logs: any[] = []
-    let count = 0
-    const iter = client.listEntities()
-    for await (const entity of iter) {
-      logs.push(entity)
-      if (++count >= 50) break
-    }
+    // Every row is read and the newest 200 kept (the first 50 in storage order were not the newest)
+    for await (const entity of client.listEntities()) logs.push(entity)
     logs.sort((a, b) => new Date(b.loginAt as string).getTime() - new Date(a.loginAt as string).getTime())
-    return NextResponse.json({ logs })
-  } catch {
-    return NextResponse.json({ logs: [] })
+    return NextResponse.json({ logs: logs.slice(0, 200) })
+  } catch (err: any) {
+    if (err?.statusCode === 404) return NextResponse.json({ logs: [] })
+    console.error('auth log read failed', err)
+    return NextResponse.json({ error: 'Could not read the sign-in log' }, { status: 500 })
   }
 }
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { Download, Loader2, Mail, ExternalLink, UserPlus } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
 
@@ -74,7 +75,7 @@ export default function ProspectTable({ rows, fileName = 'prospects' }: { rows: 
         <button onClick={() => find(pending)} disabled={busy !== null || !pending.length} className={btn}>{busy === 'all' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mail className="w-3.5 h-3.5" />}Find emails for all ({pending.length})</button>
         <button onClick={addToCrm} disabled={crm.busy || !picked.length} className={btn} title="Tick people in the list, then add them to the CRM as leads">{crm.busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UserPlus className="w-3.5 h-3.5" />}Add to CRM{picked.length ? ` (${picked.length})` : ''}</button>
         <InfoTip text={`Looks each person up with your prospecting key. It costs about ${CREDITS_PER_EMAIL} credits per email found, so about ${pending.length * CREDITS_PER_EMAIL} for everyone below. People without a company or LinkedIn link cannot be matched. Nothing runs until you press a button.`} />
-        {crm.note && <span className="text-xs text-emerald-700">{crm.note}. <a href="/crm/leads?scope=pool" className="underline">Open them</a></span>}
+        {crm.note && <span className="text-xs text-emerald-700">{crm.note}. <Link href="/crm/leads?scope=pool" className="underline">Open them</Link></span>}
         {msg && <span className="text-xs text-red-700">{msg}</span>}
       </div>
       <div className="rounded-lg border border-gray-200 bg-raised overflow-auto max-h-[60vh]">

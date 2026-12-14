@@ -15,6 +15,13 @@ import { CourseStrip, longestLesson } from './CourseStrip'
 import { useBoostedVolume } from '@/hooks/useBoostedVolume'
 import VolumeControl from '@/components/media/VolumeControl'
 import { RichInline, RichText, paragraphize } from './RichText'
+import dynamic from 'next/dynamic'
+
+// The coding exercise (editor + Python in the browser) is its own piece of code, fetched only when a coding lesson opens.
+const CodingPane = dynamic(() => import('./CodingPane'), {
+  ssr: false,
+  loading: () => <div className="p-16 flex justify-center"><Loader2 className="w-7 h-7 animate-spin text-gray-400" /></div>,
+})
 
 type Lecture = Extract<LmsItem, { type: 'lecture' }>
 interface VideoCtl { pause: () => boolean; resume: () => void }
@@ -255,6 +262,16 @@ export default function LmsPlayer({
               onNext={() => next && select(next.id)}
               ctlRef={ctl}
             />
+          ) : item.type === 'coding' ? (
+            <CodingPane
+              key={item.id}
+              slug={course.slug}
+              itemId={item.id}
+              title={item.title}
+              onResult={(passed, score, runs) => setProgress(p => ({ ...p, [item.id]: { ...(p[item.id] ?? { positionSec: 0, updatedAt: '' }), done: passed, passed, score, runs, updatedAt: new Date().toISOString() } }))}
+              next={next}
+              onNext={() => next && select(next.id)}
+            />
           ) : (
             <QuizPane
               key={item.id}
@@ -306,7 +323,7 @@ export default function LmsPlayer({
                   <h2 className="font-heading text-[17px] font-bold text-gray-900 leading-snug">{item.title}</h2>
                   <p className="text-[13px] text-gray-500 mt-1.5 tabular-nums">
                     {item.type === 'lecture' && item.durationSec ? `${fmt(item.durationSec)} · ` : ''}
-                    {item.type === 'quiz' ? `Quiz, ${item.questionCount} questions` : kindOf(item) === 'lab' ? 'Lab video' : kindOf(item) === 'demo' ? 'Demo' : 'Lecture'}
+                    {item.type === 'quiz' ? `Quiz, ${item.questionCount} questions` : item.type === 'coding' ? `Coding exercise, Python, ${item.testCount} tests` : kindOf(item) === 'lab' ? 'Lab video' : kindOf(item) === 'demo' ? 'Demo' : 'Lecture'}
                   </p>
                   {item.type === 'lecture' && (
                     <button

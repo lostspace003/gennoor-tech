@@ -1,43 +1,22 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useSession } from 'next-auth/react'
-import { Zap } from 'lucide-react'
-import { isCrmManager } from '@/lib/crm/users'
-import { isOpen, sequenceProgress } from '@/lib/crm/sequence'
+import { Tile } from '@/components/admin/ui'
+import { useFigures } from '@/components/admin/dashboard/kit'
 
-// Compact CRM pulse for the admin header, shown to managers.
+interface CrmToday { needsYou: number; replies: number; due: number; toStart: number; pool: number }
+
+/**
+ * The CRM on the Overview: the same counts as the CRM's own Today page for this desk (src/lib/crm/today.ts), read
+ * from a read-only address that runs none of the CRM's syncs (audit 2026-12-14). Opens the CRM in the same frame.
+ */
 export default function CrmStatsTile() {
   const router = useRouter()
-  const { data: session } = useSession()
-  const isManager = isCrmManager(session?.user?.email)
-  const [stats, setStats] = useState<{ pool: number; action: number } | null>(null)
-
-  useEffect(() => {
-    fetch('/api/admin/leads')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d?.leads) return
-        const open = d.leads.filter(isOpen)
-        const pool = open.filter((l: any) => !l.owner).length
-        // An email of the series is ready to go: the first one, or the next one now due
-        const action = open.filter((l: any) => l.owner && l.email && ['new', 'contacted'].includes(l.status) && sequenceProgress(l).due).length
-        setStats({ pool, action })
-      })
-      .catch(() => {})
-  }, [])
-
-  if (!stats || !isManager) return null
-
+  const { data, error } = useFigures<CrmToday>('/api/admin/crm-today')
   return (
-    <button
-      onClick={() => router.push('/crm/queue')}
-      className="px-3.5 py-2 text-[13px] font-medium bg-primary-50 text-primary-700 border border-primary-200 rounded-md hover:bg-primary-100 transition-colors flex items-center gap-1.5"
-      title="Open the CRM"
-    >
-      <Zap className="w-3.5 h-3.5" />
-      CRM: {stats.pool} unassigned · {stats.action} emails due
-    </button>
+    <Tile label="CRM: needs you today" info="Replies to answer, conversations gone quiet and emails of the series to send, on your desk. The same count as the CRM's Today page."
+      value={data?.needsYou ?? 0} loading={!data && !error} error={!!error && !data}
+      note={data ? `${data.replies} replies · ${data.due + data.toStart} emails due · ${data.pool} unassigned` : undefined}
+      onOpen={() => router.push('/crm/queue')} />
   )
 }

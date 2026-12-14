@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Check, Mail, Loader2, RefreshCw, Newspaper, Users, MessageSquare, Building2, Briefcase, UserCircle, History, Home, ExternalLink, ShieldCheck, ChevronLeft, ChevronDown, Search } from 'lucide-react'
-import { Loading, Notice, btn as kitBtn, btnPrimary, field as kitField } from '@/components/admin/ui'
+import { Loading, Notice, PageHeader, btn as kitBtn, btnPrimary, field as kitField } from '@/components/admin/ui'
 import InfoTip from '@/components/admin/InfoTip'
 import ProspectTable from '@/components/admin/ProspectTable'
 import ProspectingPanel from '@/components/admin/ProspectingPanel'
@@ -304,19 +304,13 @@ export default function LinkedInHubPage() {
   return (
     <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
       {/* One line: what this is, whether it is working, how much of today is used */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-4">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-[20px] leading-7 font-semibold tracking-tight text-gray-900">LinkedIn hub</h1>
-          {st && <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs ${good ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}><i className={`w-1.5 h-1.5 rounded-full ${good ? 'bg-emerald-500' : 'bg-amber-500'}`} />{statusText}</span>}
-        </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+      <PageHeader title="LinkedIn hub" meta={st && <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs ${good ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}><i className={`w-1.5 h-1.5 rounded-full ${good ? 'bg-emerald-500' : 'bg-amber-500'}`} />{statusText}</span>} actions={<>
           {limits.map(l => { const pct = l.cap ? l.used / l.cap : 0; return (
             <span key={l.label} title={`${l.label} used today. Limits keep the account inside normal use and reset at midnight UTC.`} className={`px-2.5 py-1 rounded-full border ${pct > 0.85 ? 'border-red-200 bg-red-50 text-red-700' : pct > 0.6 ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-gray-200 bg-raised text-gray-600'}`}>{l.label} <b className="font-semibold text-gray-900">{l.used}</b>/{l.cap}</span>
           ) })}
           <WarmSwitch onChange={load} />
           <button onClick={load} className={btn} title="Check the connector again"><RefreshCw className="w-3.5 h-3.5" />Refresh</button>
-        </div>
-      </div>
+        </>} />
 
       <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
 

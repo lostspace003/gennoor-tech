@@ -274,6 +274,58 @@ graph LR
 - **SEO automation:** `sitemap-index`, IndexNow push, Google Search Console resubmit (`scripts/*`, `npm run indexnow`).
 - **Email routing:** role-based from-addresses (sales/training/support/...) via Azure Communication Email, mirrored to Outlook Sent Items through MS Graph.
 
+### 7a. Azure costs page (`/admin/azure-costs`)
+
+```mermaid
+graph LR
+    PAGE[admin/azure-costs page<br/>filters + charts] -- GET /api/admin/azure-costs --> API[route.ts<br/>verifyAdmin + input checks]
+    API --> SVC[lib/cost-dashboard<br/>getCostDashboard]
+    SVC --> CACHE[(in-memory cache<br/>1 h per question)]
+    SVC -- managed identity token --> CM[Cost Management<br/>query + forecast 2023-03-01]
+    SVC --> BUD[Consumption budgets<br/>2023-05-01]
+```
+
+- **Flow:** the page sends the filters (subscription, period, granularity, service, resource group) to
+  `/api/admin/azure-costs`. The route checks the admin sign-in (`verifyAdmin`) and every value against a fixed
+  form (subscription from the configured list, real dates, plain names). `src/lib/cost-dashboard` asks Azure at
+  most five questions, one after another: the period grouped by service and resource group, the same with the
+  filters (only when a filter is set), the top resources, the last two calendar months (tiles), the month's
+  forecast, and the budget. The answers are turned into tiles, a stacked series, two splits and a top-10 table.
+- **Sign-in to Azure:** the same credential as the Cost centre (`credential()` in `src/lib/azure-costs.ts`): the
+  App Service's system-assigned managed identity in production (`AZURE_COST_CLIENT_ID/SECRET/TENANT_ID` if set),
+  `az login` on a laptop. It needs **Cost Management Reader** on each subscription; that role also covers the
+  budget read (`Microsoft.Consumption/*/read`).
+- **Cache and rate limits:** each Azure question is kept in memory for `AZURE_COST_CACHE_MINUTES` (default 60),
+  per App Service instance; two requests for the same thing share one call. A 429 is retried after the wait Azure
+  asks for (`Retry-After` or the `x-ms-ratelimit-microsoft.costmanagement-*-retry-after` headers) when it is 20 s
+  or less, at most twice; otherwise the page says so in plain words, and if an older answer is held it is shown,
+  marked as older. Refresh (`refresh=1`) asks again.
+- **Env vars:** `AZURE_COST_SUBSCRIPTIONS` (`id=Display name;id=Display name`, first is the default; falls back to
+  `AZURE_COST_SUBSCRIPTION_ID`, then the Visual Studio Subscription `2f55ca6d-...`), `AZURE_COST_BUDGET_NAME`
+  (default `budget-check-monthly`), `AZURE_COST_CACHE_MINUTES` (default 60).
+- **Tests:** `npm test` (Vitest): query builder, response parsing, cache and 429 handling, the whole answer from a
+  made-up Azure, and the filter row.
+- **Billing cycles view:** the former Cost centre (`/admin/costs`, which now redirects) is the second view of the
+  page: billing months and quarters from the billing day, split by service, resource group, type or region, rupees
+  or dollars (`/api/admin/costs`, `src/components/admin/azure-costs/BillingCycles.tsx`).
+
+### 7b. Admin figures: one way to count (audit of 14 December 2026)
+
+Every figure in the admin centre is counted by shared code, so two pages never disagree:
+- **Days:** `src/lib/ist-range.ts`. A day is an India day; "7 days" is today and the six before; tables
+  partitioned by UTC date (PageViews, EmailLogs) are read by `utcPartitions` and then filtered by each row's time.
+- **People:** `src/lib/audience.ts` (`isStaffOrTest`): the sign-in list, our own domain and the app setting
+  `TEST_EMAILS` are left out of learners, certificates, payments, enquiries and bookings counts.
+- **Money:** `src/lib/revenue.ts` (`revenue`, `purchaseKind`): paid (live Razorpay), coupon enrolment (never
+  money) and test payments are kept apart. Every new purchase stores `mode` (live or test).
+- **Enquiries and GennoorCare:** `src/lib/admin-figures.ts`: enquiries are the real enquiry types only (sign-ups,
+  downloads and unsubscribes are not); the bot is counted in conversations (session ids), not messages.
+- **Countries:** from the time zone the visitor's device reports (`src/lib/tz-country.ts`, the IANA table); no IP
+  address is looked up anywhere. Cities are not recorded.
+- **Email log:** every sender (ACS, the CRM's Outlook sends, the admin Graph sender, the weekly email) writes one
+  row per recipient to `EmailLogs` with its `source`; never the body.
+- **Tests:** `npm test` (`src/lib/__tests__/admin-figures.test.ts`, `linkedin-scopes.test.ts`).
+
 ---
 
 ## 8. Deployment & Environments

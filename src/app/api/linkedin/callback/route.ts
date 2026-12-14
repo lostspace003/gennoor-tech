@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 import { exchangeAdsCode, listAdAccounts } from '@/lib/linkedin-ads'
 import { siteUrl } from '@/lib/tech-call-mail'
-import { pageAppConfigured, oauthOrigin, exchangeCode, fetchAdminOrg, fetchMember, getLinkedInState, saveLinkedInState } from '@/lib/linkedin'
+import { connectionApp, oauthOrigin, exchangeCode, fetchAdminOrg, fetchMember, getLinkedInState, saveLinkedInState } from '@/lib/linkedin'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,8 +41,11 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const forPage = state.endsWith('.org') && pageAppConfigured()
-    const token = await exchangeCode(code, oauthOrigin(req, siteUrl()), forPage)
+    // The same choice the connect address made: the code is exchanged by the app that issued it.
+    const withOrg = state.endsWith('.org')
+    const app = connectionApp(withOrg)
+    const forPage = withOrg && app === 'page'
+    const token = await exchangeCode(code, oauthOrigin(req, siteUrl()), app === 'page')
     const prev = await getLinkedInState()
     const expiresAt = new Date(Date.now() + token.expires_in * 1000).toISOString()
     if (forPage) {
@@ -57,6 +60,7 @@ export async function GET(req: NextRequest) {
         accessToken: token.access_token,
         expiresAt,
         scope: token.scope,
+        memberApp: app,
         memberUrn: member.urn,
         memberName: member.name,
         ...(org ? { orgUrn: org.urn, orgName: org.name, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgScope: token.scope || '' } : {}),

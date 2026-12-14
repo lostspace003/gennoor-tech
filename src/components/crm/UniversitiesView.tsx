@@ -16,6 +16,7 @@ import { STAGE_DOT, STAGE_PILL, emailWord } from './university-shared'
 import UniversityDashboard from './UniversityDashboard'
 import AnswerBody from './UniversityAnswer'
 import { useCrm } from './CrmContext'
+import { useShell } from '@/components/admin/AdminShell'
 import { Hint, api, formatDateTime, timeAgo } from './shared'
 
 /**
@@ -33,6 +34,8 @@ export default function UniversitiesView({ campaign }: { campaign: Campaign }) {
   const One = cap(campaign.one), Many = cap(campaign.many)
   const { notify, userEmail } = useCrm()
   const router = useRouter()
+  const { setRecord } = useShell()
+  useEffect(() => { setRecord(campaign.label) }, [campaign.label, setRecord])
   const [who, setWho] = useState<'' | 'mine' | 'free'>('')
   const [unis, setUnis] = useState<University[] | null>(null)
   const [unmatched, setUnmatched] = useState<UniFormAnswer[]>([])
@@ -91,7 +94,7 @@ export default function UniversitiesView({ campaign }: { campaign: Campaign }) {
     <div className="p-4 sm:p-6 max-w-7xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-gray-900 flex items-center gap-2"><GraduationCap className="w-5 h-5 text-primary-600" />{campaign.label}</h1>
+          <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2"><GraduationCap className="w-5 h-5 text-primary-600" />{campaign.label}</h2>
           <p className="mt-1 text-sm text-gray-600 max-w-2xl">{all.length} {campaign.many}. {campaign.blurb} Every email goes through Outlook from {CAMPAIGN_FROM} with Jalal and Yusuf in copy. Nothing goes by itself: you read it and press Send.</p>
         </div>
         <div className="flex items-center gap-2">

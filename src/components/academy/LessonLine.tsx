@@ -1,8 +1,8 @@
-import { Check, FlaskConical, HelpCircle, Lock, MonitorPlay, Play, PlayCircle } from 'lucide-react'
+import { Check, Code2, FlaskConical, HelpCircle, Lock, MonitorPlay, Play, PlayCircle } from 'lucide-react'
 import { KIND_COLOR, type LmsKind } from '@/lib/lms-kind'
 
-const ICON = { lecture: Play, lab: FlaskConical, demo: MonitorPlay, quiz: HelpCircle } as const
-const WORD: Record<LmsKind, string> = { lecture: 'Lesson', lab: 'Lab', demo: 'Demo', quiz: 'Quiz' }
+const ICON = { lecture: Play, lab: FlaskConical, demo: MonitorPlay, quiz: HelpCircle, coding: Code2 } as const
+const WORD: Record<LmsKind, string> = { lecture: 'Lesson', lab: 'Lab', demo: 'Demo', quiz: 'Quiz', coding: 'Coding exercise' }
 
 /**
  * One lesson in a module's list: what kind it is (a small tile in the colour of its kind),
@@ -27,7 +27,7 @@ export function LessonLine({ title, kind, minutes, state = 'open' }: {
         <Icon className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 text-[15px] leading-snug">{title}</span>
-      {minutes ? <span className="shrink-0 text-[12.5px] tabular-nums text-gray-400">{minutes} min</span> : kind === 'quiz' ? <span className="shrink-0 text-[12.5px] text-gray-400">Quiz</span> : null}
+      {minutes ? <span className="shrink-0 text-[12.5px] tabular-nums text-gray-400">{minutes} min</span> : kind === 'quiz' ? <span className="shrink-0 text-[12.5px] text-gray-400">Quiz</span> : kind === 'coding' ? <span className="shrink-0 text-[12.5px] text-gray-400">Code</span> : null}
       {state === 'preview' && (
         <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-primary-50 px-2.5 py-1 text-[12px] font-semibold text-primary-700">
           <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />Preview

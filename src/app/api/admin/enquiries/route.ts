@@ -1,9 +1,15 @@
 import { NextResponse } from 'next/server'
 import { requireCrmUser } from '@/lib/crm/access'
 import { getEnquiries, updateEnquiry } from '@/lib/azure-storage'
+import { isRealEnquiry } from '@/lib/admin-figures'
+import { isStaffOrTest } from '@/lib/audience'
+import { inRange, lastDaysIST } from '@/lib/ist-range'
 
-// Every form on the site lands in one list: who sent it, what for, and where it came from.
-// GET ?days=90        the list, newest first
+// Every form on the site lands in one table: who sent it, what for, and where it came from.
+// GET ?days=90        the list, newest first, for the last N India days (today included)
+//                     Each row says its kind: 'enquiry' (a real enquiry, src/lib/admin-figures.ts) or 'signup'
+//                     (workshop, webinar, newsletter, outline download). The two are counted apart, never added up.
+//                     Staff and test accounts (src/lib/audience.ts) and unsubscribes are left out.
 // PATCH               { type, rowKey, status?, note? }  status: New | Replied | Closed
 const STATUSES = ['New', 'Replied', 'Closed']
 const HIDDEN = new Set(['Unsubscribe'])
@@ -12,10 +18,15 @@ export async function GET(request: Request) {
   const user = await requireCrmUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const days = Math.min(Math.max(Number(new URL(request.url).searchParams.get('days')) || 90, 1), 365)
+  const range = lastDaysIST(days)
   try {
-    const rows = (await getEnquiries(undefined, days))
-      .filter((r) => !HIDDEN.has(String(r.type)))
+    // One day more than asked from the store (it cuts by the server's clock), then India days exactly
+    const all = (await getEnquiries(undefined, days + 1)).filter((r) => !HIDDEN.has(String(r.type)) && inRange(r.createdAt, range))
+    const staff = all.filter((r) => isStaffOrTest(r.email)).length
+    const rows = all
+      .filter((r) => !isStaffOrTest(r.email))
       .map((r) => ({
+        kind: isRealEnquiry(r.type) ? 'enquiry' as const : 'signup' as const,
         type: r.type,
         rowKey: r.rowKey,
         createdAt: r.createdAt,
@@ -35,7 +46,8 @@ export async function GET(request: Request) {
         hasJourney: !!r.visitorId,
       }))
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
-    return NextResponse.json({ rows })
+    const enquiries = rows.filter((r) => r.kind === 'enquiry').length
+    return NextResponse.json({ rows, range: { from: range.from, to: range.to }, counts: { enquiries, signups: rows.length - enquiries, staff }, readAt: new Date().toISOString() })
   } catch (e: any) {
     return NextResponse.json({ error: e?.message || 'Could not load the enquiries' }, { status: 500 })
   }

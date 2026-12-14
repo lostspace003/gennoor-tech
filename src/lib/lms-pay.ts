@@ -34,7 +34,7 @@ export async function grantCourseByCoupon(learner: { email: string; name?: strin
   if (!(await redeemCoupon(code, learner.email, course.slug, true))) return null
   const purchase: Purchase = {
     email: learner.email.trim().toLowerCase(), name: learner.name || '', slug: course.slug, courseTitle: course.title,
-    amount: 0, currency, orderId: '', paymentId: '', at: new Date().toISOString(), coupon: code,
+    amount: 0, currency, orderId: '', paymentId: '', at: new Date().toISOString(), coupon: code, mode: 'live',
   }
   await recordPurchase(purchase)
   await welcome(purchase)

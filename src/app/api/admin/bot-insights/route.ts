@@ -5,6 +5,8 @@ import { aiConfigured, chatCompletion } from '@/lib/crm/ai'
 import { sendEmail } from '@/lib/email-service'
 import { emailShell, markdownToEmailHtml } from '@/lib/crm/email-theme'
 import { formatIstCst } from '@/lib/format-time'
+import { botFigures } from '@/lib/admin-figures'
+import { lastDaysIST, rangeIST, inRange } from '@/lib/ist-range'
 
 const FROM = process.env.EMAIL_FROM_INFO || 'info@gennoor.com'
 
@@ -27,14 +29,24 @@ export async function GET(req: NextRequest) {
   if (!user?.isManager) return NextResponse.json({ error: 'Managers only' }, { status: 403 })
   const from = req.nextUrl.searchParams.get('from') || ''
   const to = req.nextUrl.searchParams.get('to') || ''
-  // Custom from→to takes precedence over the rolling ?days window
-  const logs = YMD.test(from) && YMD.test(to)
-    ? await readLogsBetween(from, to)
-    : await readLogs(Math.min(Number(req.nextUrl.searchParams.get('days')) || 7, 30))
+  // India days (audit 2026-12-14): the log files are named by UTC date, so one more day is read and each line is
+  // kept by its own time. "7 days" is today and the six India days before it.
+  const custom = YMD.test(from) && YMD.test(to)
+  const range = custom ? rangeIST(from, to) : lastDaysIST(Math.min(Number(req.nextUrl.searchParams.get('days')) || 7, 30))
+  const raw = custom
+    ? await readLogsBetween(range.startIso.slice(0, 10), range.to)
+    : await readLogs(range.days + 1)
+  const logs = raw.filter((l) => inRange(l.at, range))
+  // Conversations, not messages; the lead form's own line is not a visitor's message (src/lib/admin-figures.ts)
+  const f = botFigures(logs)
   return NextResponse.json({
     logs: logs.slice(0, 400),
     total: logs.length,
-    leads: logs.filter((l) => l.leadCaptured).length,
+    conversations: f.conversations,
+    questions: f.questions,
+    leads: f.leads,
+    range: { from: range.from, to: range.to, days: range.days },
+    readAt: new Date().toISOString(),
   })
 }
 

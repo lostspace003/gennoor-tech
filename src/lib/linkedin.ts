@@ -7,9 +7,75 @@ const CONTAINER = 'crm-data'
 const BLOB = 'linkedin.json'
 const API_VERSION = '202609'
 
-export const MEMBER_SCOPES = 'openid profile w_member_social'
-export const PAGE_APP_SCOPES = 'openid profile w_member_social rw_events r_events w_organization_social rw_organization_admin'
+/**
+ * The two permissions that let a post get its first comment (Community Management API, "social feed" actions:
+ * partnerApiSocialActions.CREATE). The Page Publisher app has both granted (14 December 2026). Without them LinkedIn
+ * refuses the first comment, so every connection asks for them, and a token saved before they were asked for needs one
+ * reconnect (see needsFeedReconnect).
+ */
+export const MEMBER_FEED_SCOPE = 'w_member_social_feed'
+export const ORG_FEED_SCOPE = 'w_organization_social_feed'
+export const FEED_SCOPES = [MEMBER_FEED_SCOPE, ORG_FEED_SCOPE] as const
+
+/** What the member connection asks for when it runs on the page app (which holds the Community Management API). */
+export const MEMBER_SCOPES = 'openid profile w_member_social w_member_social_feed'
+/** What the member connection asks for on the member app (Blog Publisher): it has no Community Management API, so no feed scope. */
+export const MEMBER_APP_SCOPES = 'openid profile w_member_social'
+export const PAGE_APP_SCOPES = 'openid profile w_member_social w_member_social_feed rw_events r_events w_organization_social w_organization_social_feed rw_organization_admin'
 export const ORG_SCOPES = 'w_organization_social rw_organization_admin'
+
+type Env = Record<string, string | undefined>
+
+/** A scope list with the given scopes added when missing (an env override written before the feed scopes existed keeps working). */
+export function withScopes(base: string, add: readonly string[]): string {
+  const have = base.split(/\s+/).filter(Boolean)
+  for (const a of add) if (!have.includes(a)) have.push(a)
+  return have.join(' ')
+}
+
+const pageAppIn = (env: Env) => !!(env.LINKEDIN_PAGE_CLIENT_ID && env.LINKEDIN_PAGE_CLIENT_SECRET)
+
+/**
+ * Which LinkedIn app a connection runs on (14 December 2026). The member app (LINKEDIN_CLIENT_ID, "Blog Publisher") has
+ * no Community Management API, and asking an app for a scope it was not granted makes LinkedIn refuse the whole login.
+ * So when the page app (LINKEDIN_PAGE_CLIENT_ID, "Page Publisher") is configured, BOTH connections run on it: it holds
+ * every scope a profile post and its first comment need. The member app is used only when there is no page app, or
+ * when LINKEDIN_MEMBER_FEED=off asks for the old behaviour (member connection on the member app, no first comments).
+ * The connect address and the callback both ask this function, so a token is always exchanged by the app that issued it.
+ */
+export function connectionApp(withOrg: boolean, env: Env = process.env): 'page' | 'member' {
+  if (!pageAppIn(env)) return 'member'
+  if (withOrg) return 'page'
+  return env.LINKEDIN_MEMBER_FEED === 'off' ? 'member' : 'page'
+}
+
+/**
+ * The scopes asked for, which always match the app `connectionApp` picks:
+ * - member connection on the page app: MEMBER_SCOPES (with w_member_social_feed);
+ * - member connection on the member app: LINKEDIN_MEMBER_SCOPES or MEMBER_APP_SCOPES, never a feed scope;
+ * - page connection on the page app: LINKEDIN_PAGE_SCOPES or PAGE_APP_SCOPES, always extended with both feed scopes;
+ * - page connection without a page app: the member app's scopes plus ORG_SCOPES (no feed scope).
+ */
+export function requestedScopes(withOrg: boolean, env: Env = process.env): string {
+  const app = connectionApp(withOrg, env)
+  if (withOrg) return app === 'page' ? withScopes(env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES, FEED_SCOPES) : `${env.LINKEDIN_MEMBER_SCOPES || MEMBER_APP_SCOPES} ${ORG_SCOPES}`
+  return app === 'page' ? MEMBER_SCOPES : env.LINKEDIN_MEMBER_SCOPES || MEMBER_APP_SCOPES
+}
+
+/** Does a granted scope list (as LinkedIn returned it, space or comma separated) include this scope? */
+export const hasScope = (granted: string | undefined, scope: string) => String(granted || '').split(/[\s,]+/).includes(scope)
+
+/**
+ * Which saved tokens cannot post a first comment yet: a token is there, and the scopes LinkedIn granted it lack the feed
+ * scope (or were not recorded). The admin shows "Reconnect LinkedIn to enable first comments" when either is true.
+ */
+export function needsFeedReconnect(s: Pick<LinkedInState, 'accessToken' | 'scope' | 'orgAccessToken' | 'orgScope'>, env: Env = process.env): { member: boolean; page: boolean } {
+  // Only where a reconnect would bring the scope: a connection that runs on the member app can never get it.
+  return {
+    member: connectionApp(false, env) === 'page' && !!s.accessToken && !hasScope(s.scope, MEMBER_FEED_SCOPE),
+    page: connectionApp(true, env) === 'page' && !!s.orgAccessToken && !hasScope(s.orgScope, ORG_FEED_SCOPE),
+  }
+}
 /**
  * The permission that lets the page app read the page's posts and comments (Community Management API). Asked for only by
  * "Connect page with comments", because asking for a permission the app was not granted makes LinkedIn refuse the whole
@@ -23,6 +89,8 @@ export interface LinkedInState {
   accessToken?: string
   expiresAt?: string
   scope?: string
+  /** The app that issued the member token: 'page' (Page Publisher) or 'member' (Blog Publisher). Older tokens: unknown. */
+  memberApp?: 'page' | 'member'
   memberUrn?: string
   memberName?: string
   orgUrn?: string
@@ -99,10 +167,10 @@ export function oauthOrigin(req: { headers: { get(name: string): string | null }
 export const redirectUri = (origin: string) => `${origin}/api/linkedin/callback`
 
 export function authorizeUrl(origin: string, state: string, withOrg: boolean, readComments = false) {
-  const base = withOrg ? (pageAppConfigured() ? (process.env.LINKEDIN_PAGE_SCOPES || PAGE_APP_SCOPES) : `${MEMBER_SCOPES} ${ORG_SCOPES}`) : MEMBER_SCOPES
+  const base = requestedScopes(withOrg)
   const q = new URLSearchParams({
     response_type: 'code',
-    client_id: creds(withOrg).id,
+    client_id: creds(connectionApp(withOrg) === 'page').id,
     redirect_uri: redirectUri(origin),
     state,
     // The page app only asks for scopes it has been granted; asking for an unapproved scope fails the whole login.

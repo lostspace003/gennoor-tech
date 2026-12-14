@@ -5,6 +5,8 @@ import { getRegistrations } from '@/lib/weekend'
 import { cohortById, WEEKEND } from '@/data/ai-weekend'
 import { razorpayConfigured, razorpayTestMode } from '@/lib/razorpay'
 import { getLmsCourse } from '@/lib/lms'
+import { purchaseKind, purchaseLabel, weekendMoneyRow, type PurchaseKind } from '@/lib/revenue'
+import { isStaffOrTest } from '@/lib/audience'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,6 +25,14 @@ interface PaymentRow {
   /** For an AI Weekend seat: which weekend, as "2026-11", and its dates in words. The Payments page filters by it. */
   cohort?: string
   cohortLabel?: string
+  /** paid (real money), coupon (a coupon enrolment: never money) or test (Razorpay test mode): src/lib/revenue.ts */
+  purchase: PurchaseKind
+  label: string
+  mode?: string
+  /** Paid by hand (an AI Weekend seat marked Paid without a Razorpay payment). */
+  manual?: boolean
+  /** A staff or test account (src/lib/audience.ts): shown, never counted. */
+  staff: boolean
 }
 
 /** Staff: every payment received (courses and AI Weekend seats) and the price of each course. */
@@ -30,18 +40,30 @@ export async function GET() {
   const user = await requireCrmUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
-    const [purchases, registrations, prices] = await Promise.all([
-      listPurchases().catch(() => []),
-      getRegistrations().catch(() => []),
-      coursePriceList().catch(() => []),
-    ])
+    // A source that cannot be read is named in `errors`, never shown as "no payments" (audit 2026-12-14).
+    const [p1, p2, p3] = await Promise.allSettled([listPurchases(), getRegistrations(), coursePriceList()])
+    const errors: string[] = []
+    if (p1.status === 'rejected') { console.error('payments: purchases', p1.reason); errors.push('course purchases') }
+    if (p2.status === 'rejected') { console.error('payments: weekend', p2.reason); errors.push('AI Weekend registrations') }
+    if (p3.status === 'rejected') { console.error('payments: prices', p3.reason); errors.push('course prices') }
+    const purchases = p1.status === 'fulfilled' ? p1.value : []
+    const registrations = p2.status === 'fulfilled' ? p2.value : []
+    const prices = p3.status === 'fulfilled' ? p3.value : []
     const rows: PaymentRow[] = [
-      ...purchases.map((p) => ({ at: p.at, kind: 'course' as const, what: p.courseTitle, name: p.name, email: p.email, amount: p.amount, currency: p.currency, paymentId: p.paymentId, coupon: p.coupon })),
-      // AI Weekend seats marked Paid. Ones paid online carry a payment reference; ones marked by hand do not.
-      ...registrations.filter((r) => r.payment === 'paid').map((r) => ({
-        at: r.paidAt || r.at, kind: 'weekend' as const, what: `${WEEKEND.name}, ${cohortById(r.cohort)?.label || r.cohort}`,
-        name: r.name, email: r.email, amount: r.fee, currency: r.currency || ('INR' as const), paymentId: r.paymentId || '', coupon: r.coupon, cohort: r.cohort, cohortLabel: cohortById(r.cohort)?.label || r.cohort,
+      ...purchases.map((p) => ({
+        at: p.at, kind: 'course' as const, what: p.courseTitle, name: p.name, email: p.email, amount: p.amount, currency: p.currency, paymentId: p.paymentId, coupon: p.coupon,
+        mode: p.mode, purchase: purchaseKind(p), label: purchaseLabel(p), staff: isStaffOrTest(p.email),
       })),
+      // AI Weekend seats marked Paid. Ones paid online carry a payment reference; ones marked by hand do not.
+      ...registrations.flatMap((r) => {
+        const m = weekendMoneyRow(r)
+        if (!m) return []
+        return [{
+          at: r.paidAt || r.at, kind: 'weekend' as const, what: `${WEEKEND.name}, ${cohortById(r.cohort)?.label || r.cohort}`,
+          name: r.name, email: r.email, amount: r.fee, currency: r.currency || ('INR' as const), paymentId: r.paymentId || '', coupon: r.coupon, cohort: r.cohort, cohortLabel: cohortById(r.cohort)?.label || r.cohort,
+          manual: m.manual, purchase: purchaseKind(m), label: purchaseLabel(m), staff: isStaffOrTest(r.email),
+        }]
+      }),
     ].sort((a, b) => b.at.localeCompare(a.at))
 
     return NextResponse.json({
@@ -51,6 +73,8 @@ export async function GET() {
       previewMax: PREVIEW_MAX,
       online: razorpayConfigured(),
       testMode: razorpayConfigured() && razorpayTestMode(),
+      errors,
+      readAt: new Date().toISOString(),
     })
   } catch (e) {
     console.error('payments list failed', e)

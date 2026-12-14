@@ -264,6 +264,27 @@ page that lists what a course holds:
   On a course page itself the small hint "Previews need no sign-in" stays, because there it tells a visitor
   what the preview button does.
 
+### A coding exercise in the lesson player (`src/components/academy/CodingPane.tsx`)
+
+The paper look of the players, light, like the quiz: one `bg-raised` card with a hairline.
+
+- **Kind colour violet** (`KIND_COLOR.coding`, the tone of "something to do or practise"): its bar on the course map has the
+  fixed height of a quiz, its line in a module carries a code tile and "Code", the course page counts "coding exercises".
+- **Two columns from 1280 wide, one below that**: the task (markdown, hints one at a time) and the editor (CodeMirror,
+  Python colours, line numbers, the active line in the blue tint, a blue focus ring). On a phone the task comes first, then
+  the editor, the buttons wrap; every button is at least 40 pixels high.
+- **Three buttons**: Run tests (the one blue, filled button), Reset and Show solution (outlined). Show solution stays off,
+  with the reason under it, until the tests have run once.
+- **Results, test by test**, in a list with a hairline: a green tick or a red cross, the test's name in mono, the message in
+  plain text, "Details" for what it printed and the traceback. Green, amber and red only for status. The line above the
+  list says it in words: "4 of 6 tests passed." The panel is a polite live region, so a screen reader hears the result.
+- **Keyboard**: Tab indents inside the editor; Esc then Tab leaves it; Ctrl or Cmd + Enter runs the tests. The hint says so
+  under the editor.
+- **"Try it live (optional)"** is a soft `bg-gray-50` panel under the results, shown only after a run: a password field for
+  the learner's own key, Run live, the output. Under the field, one line: "Your key stays in this browser and is sent only
+  to OpenAI." It says it is not part of the grade.
+- The solution is shown in the dark code block the site already uses for code in lesson text.
+
 ### The picture of a blog post, and of a shared link
 
 The owner's words (13 November 2026): every blog should have an icon, "really cool and relevant to
@@ -325,8 +346,8 @@ Light and compact; it does not take the stage look.
 In the day, it will be light, and in the night, it will be dark"): its light paper from 07:00 to 18:00, its dark
 look the rest of the time. The switch still works; a look chosen by hand holds until the next change of day
 and night. (Before that day light was the default and dark was only ever chosen by hand.)
-- The switch is `src/components/admin/AdminThemeSwitch.tsx`: a row at the foot of the admin menu, an icon button
-  in the CRM's top bar. The choice is kept in the browser under `gennoor.admin.theme` (as "look|until") and is separate from the
+- The switch is `src/components/admin/AdminThemeSwitch.tsx`: a row at the foot of the admin menu (the CRM is in the same frame).
+  The choice is kept in the browser under `gennoor.admin.theme` (as "look|until") and is separate from the
   public site's (`src/lib/theme.ts`, the end of the file). It is put on the page before anything is drawn.
 - Dark is the stage's own colour values (the class `stage` on `<html>`), nothing else of the stage. So there is
   no second set of colours to keep: **a page of the back office must write every colour by name**, exactly as a
@@ -338,21 +359,32 @@ and night. (Before that day light was the default and dark was only ever chosen 
 - A chart library takes colours as plain values and cannot read a variable. Its grid, axis words and tooltip
   are set for both looks in `src/styles/globals.css` (the `.recharts-` rules). Where the colour of a column is
   chosen in the page, choose it by look with `useDarkLook()` (`src/hooks/useDarkLook.ts`), as
-  `src/app/admin/costs/page.tsx` does.
+  `src/app/admin/azure-costs/page.tsx` does.
 - **Measure both looks** before saying a page is done:
   `node scripts/contrast-check.mjs --back-office admin/learners crm/queue` (made-up data, see the file), or
   with the pages' real content on this machine and no word printed:
-  `REAL=1 node --env-file=.env.local scripts/contrast-check.mjs --back-office admin admin/costs`.
+  `REAL=1 node --env-file=.env.local scripts/contrast-check.mjs --back-office admin admin/azure-costs`.
   Then look at it, at 1366 and at 390 wide. Content starts at the top left and uses the full
 width; long lists scroll inside themselves and have filters and pages; a list that is loading says so and
 never says "nothing yet" before the answer has arrived.
 
-- **The frame** is `src/components/admin/AdminShell.tsx`: the one-level menu (`GROUPS`), a line that says
-  where you are, and on the dashboard its sections as two rows of tabs. On a phone the top bar says where
-  you are and the menu is a drawer. In the drawer each group folds under its title, and only the group of
-  the page you are on is open at first (owner, 19 November 2026); on a desktop the groups are always open.
-  A group title is a fold, not a menu: the rows under it are still pages. A new page is one new row in
-  `GROUPS`, nothing more.
+- **The frame** is `src/components/admin/AdminShell.tsx`, and there is only one (owner, 14 December 2026: one
+  admin centre). The admin centre AND the CRM are drawn inside it: `src/app/admin/layout.tsx` and
+  `src/app/crm/layout.tsx` both render it, so the menu never disappears and no admin page opens in a new tab or
+  reloads the browser (only "View site" opens a new tab). The menu is one level, in groups: Overview, Courses /
+  LMS, Learners, Sales, CRM, Content, Marketing, Analytics, Azure costs, Settings (`GROUPS`). The line at the top
+  is a breadcrumb, `Group / Page / Record` (`CRM / Leads / Lead`). A person who has the CRM only sees the CRM
+  group, and is taken to `/crm/queue` if they open an admin page. The CRM's own buttons (Refresh, New lead) sit
+  in the CRM pages' header, and the CRM's leads are read once per CRM visit (`CrmProvider` is inside the CRM
+  pages, not the frame). On a phone the top bar says where you are and the menu is a drawer; in the drawer each
+  group folds under its title, and only the group of the page you are on is open at first (owner, 19 November
+  2026). A new page is one new row in `GROUPS`, nothing more. Old addresses (`/admin?tab=traffic`,
+  `/admin/tech-calls`, `/admin/costs`) are redirected in `next.config.js`, so links in old emails still work.
+- **One page, one job.** The dashboard (`/admin`) shows the headline figures only; each former tab is its own page
+  with its own address, its own data and its own loading and error state (Traffic, SEO health, Indexing, Calls &
+  bookings, Cowork sign-ups, Email log, Certificates, Course feedback, Setup, Storage, Auth log). A thing is shown
+  in ONE place: enquiries in the CRM, learners in Learner analytics, blog comments in Blog comments, money on
+  Payments.
 - **The admin kit** is `src/components/admin/ui.tsx` (owner, 13 December 2026: "the display the design the
   flow all needs to be smoother and best and easy"). Every admin page is built from it, so the pages read as
   one place: `AdminPage` (the margins, the title, one line on what the page is for, the page's own buttons on
@@ -362,13 +394,12 @@ never says "nothing yet" before the answer has arrived.
   (something that runs by itself: on or paused), and the class names `btn`, `btnPrimary` (the one main
   action, blue), `btnDanger`, `btnGhost`, `small`, `field`, `label`. A new page starts from these; a change of
   look is made there, once. Never a dark grey button with a grey hover: it turns pale in the dark look.
-- **Go to.** Ctrl K (⌘K on a Mac), or the search in the top bar, opens a list of every page and every
-  dashboard section to jump to (`src/components/admin/AdminJump.tsx`). It is built from `GROUPS`, so a new
+- **Go to.** Ctrl K (⌘K on a Mac), or the search in the top bar, opens a list of every page to jump to (`src/components/admin/AdminJump.tsx`). It is built from `GROUPS`, so a new
   row there is found by itself.
 - **Every list can be narrowed.** A list of records has a search and a date filter (`useListView` and
   `ListToolbar` in `src/components/admin/ListControls.tsx`, or `DateRangeFilter` beside the page's own
-  filters). On the dashboard the period at the top applies to every section that has dates, and is hidden on
-  the sections that have none (SEO health, indexing, setup), so no filter is ever shown that does nothing.
+  filters). A page of figures has one period picker at the top (Today, 7, 30, 90 India days, or your own dates),
+  and a page without dates has none, so no filter is ever shown that does nothing.
 - **One circle at a time.** `src/components/BusyPointer.tsx` turns a small circle by the pointer while
   something pressed is working. It never switches on the browser's busy pointer, it stays away when the
   pressed button turns its own circle, opening another page is shown only by the thin bar at the top, and a
@@ -385,13 +416,44 @@ never says "nothing yet" before the answer has arrived.
 - **A page of figures** follows `src/app/admin/learners/page.tsx` (Learner analytics):
   - The period comes first, in one row above everything it scopes: ready-made periods, then your own dates.
     While another period is being read, the last figures stay in place, faded. No spinner in their place.
-  - Headline numbers are tiles: a small label, the number, one line under it. The number has no colour.
+  - Headline numbers are tiles (`Tile` in `ui.tsx`, four in a row on a desktop, two on a phone, `TileRow`): a
+    small label with its (i), the number (no colour), one line under it. Optional: the change against the
+    previous period of the same length (an arrow and a per cent; only this is green or red; `changePct`), a
+    sparkline of the period in the series blue, and `onOpen` when the tile opens a breakdown. A figure that
+    could not be read shows "Could not load" (`error`), never 0, and never 0 with the real figure in the line
+    under it.
+  - **Days are India days.** Every figure, chart and filter takes its days from `src/lib/ist-range.ts`: a day
+    starts at 00:00 IST, "Today" is the India day, "7 days" is today and the six days before it, and the hourly
+    chart is in IST. Never UTC midnight, never the browser's midnight.
+  - **Only real people and real money.** Staff, the owner's and test accounts are left out of every figure about
+    people (`isStaffOrTest`, `src/lib/audience.ts`; the list is the sign-in list, our own domain and the app
+    setting `TEST_EMAILS`). Money is counted by `revenue()` in `src/lib/revenue.ts` and nowhere else: a course
+    given through a coupon is a "Coupon enrolment", never a payment, a payer, a paid customer or revenue (owner,
+    14 December 2026); a test-mode payment is kept apart.
+  - **Says when it was read.** The header of a page of figures says "Live, read 09:28 IST" (`asOf` on
+    `AdminPage`), and how far behind the source is where it is ("Azure bills lag up to a day").
+  - **A failed read says so.** Where a source could not be read the page shows `DataError` ("Could not load X.
+    Figures may be incomplete." with Retry). A `catch(() => [])` that turns an outage into 0 is a bug.
+  - **Lists are one table**, `DataTable` in `ui.tsx`: a sticky grey header, a hairline between rows, a grey
+    hovered row, numbers on the right in tabular figures, dates in IST (`14 Dec 09:28`), sorting by a header,
+    a search, pages, and Download CSV. An empty table says why ("No enquiries between 7 and 14 Dec").
+  - Spacing: the page `px-4 lg:px-6 py-4 lg:py-5`; 16 pixels between cards, 24 between sections; cards
+    `rounded-xl p-4`; one chart for each card, 240 pixels high.
   - One job for each chart and one axis for each chart. Two measures are two charts side by side, never
     two scales on one chart.
-  - One series is one blue (`#2a78d6`). Finished, in progress and not started are one hue from dark to
-    light, then grey (`#1c5cab`, `#5996e0`, `#a8b0be`). These passed the palette check of the `dataviz`
-    skill on white and on the grey of a hovered row; put any other chart colour through the same check
-    before using it. Words and numbers stay in the grey text colours, never in the colour of the series.
+  - **Chart colours come from one file**, `src/components/admin/palette.ts`, chosen by look with
+    `chartColors(useDarkLook())`. Never a hex colour in a page.
+    - One series is one blue (`#2a78d6`; `#4d94e8` in the dark look).
+    - Ordered states (finished, in progress, not started; the steps of a funnel) are one hue from dark to light,
+      then grey (`#1c5cab`, `#5996e0`, `#a8b0be`).
+    - Categories (channels, enquiry types, cost services): at most six colours, in this order, then "Other" in
+      grey: blue `#2a78d6`, teal `#14857a`, amber `#a87208`, violet `#7a5cd6`, rose `#d0517a`, slate `#6b7a90`
+      (dark look: `#4d94e8`, `#1fae9d`, `#c98a12`, `#9a82e6`, `#e0708f`, `#8a97aa`). Each has at least 3:1
+      against the card and the hovered-row grey in its look (WCAG 1.4.11); the ratios are in the file. The audit's
+      first amber (`#c98a12`, 2.95:1) and teal (`#1a9e8f`, 3.01:1) failed on light paper and were darkened.
+    - Red and green are never a series: they mean failed and done, and the change arrow of a tile.
+    - A pie has at most five slices and "Other" (`topWithOther`); a long tail is a ranked bar list.
+    Words and numbers stay in the grey text colours, never in the colour of the series.
   - Columns are at most 24 pixels wide, rounded at the top, 2 pixels apart, standing on zero. Every
     column can be read by pointing at it and by tabbing to it.
   - The same numbers are in a table under the charts and in the Excel download.

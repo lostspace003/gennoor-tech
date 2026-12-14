@@ -41,8 +41,12 @@ export const card = 'rounded-xl border border-gray-200 bg-raised'
  * own buttons on the right), then the page. `width="form"` keeps a page that is one form at a readable width;
  * `fill` gives a workspace the whole height, for pages whose panes scroll on their own.
  */
-export function AdminPage({ title, description, info, meta, actions, width = 'full', fill, children }: {
+export function AdminPage({ title, description, info, meta, asOf, lag, actions, width = 'full', fill, children }: {
   title: ReactNode
+  /** For a page of figures: when they were read ("Live, read 09:28 IST"). */
+  asOf?: string | number | Date | null
+  /** With asOf: how far behind the source itself is ("Azure bills lag up to a day"). */
+  lag?: string
   description?: ReactNode
   /** A longer explanation, behind the small (i) beside the title. */
   info?: string
@@ -55,7 +59,7 @@ export function AdminPage({ title, description, info, meta, actions, width = 'fu
 }) {
   return (
     <div className={`w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5 ${width === 'form' ? 'max-w-4xl' : ''} ${fill ? 'h-full flex flex-col' : ''}`}>
-      <PageHeader title={title} description={description} info={info} meta={meta} actions={actions} />
+      <PageHeader title={title} description={description} info={info} meta={asOf ? <>{meta}<AsOf at={asOf} lag={lag} /></> : meta} actions={actions} />
       {fill ? <div className="flex-1 min-h-0 flex flex-col">{children}</div> : children}
     </div>
   )
@@ -125,13 +129,204 @@ export function Section({ title, description, info, actions, flush, className = 
   )
 }
 
-/** A headline figure: a small label, the number, one line under it. The number takes no colour. */
-export function Tile({ label: name, value, note, info }: { label: ReactNode; value: ReactNode; note?: ReactNode; info?: string }) {
+/** The change of a figure against the previous period of the same length, in per cent (null when it cannot be said). */
+export function changePct(now: number | null | undefined, before: number | null | undefined): number | null {
+  if (now == null || before == null || !Number.isFinite(now) || !Number.isFinite(before)) return null
+  if (before === 0) return now === 0 ? 0 : null
+  return Math.round(((now - before) / Math.abs(before)) * 100)
+}
+
+/** A small line of the figure over the period, in the series blue. No axes: the tile's number says the size. */
+export function Sparkline({ values, className = '' }: { values: readonly number[]; className?: string }) {
+  const v = values.filter(n => Number.isFinite(n))
+  if (v.length < 2) return null
+  const w = 96, h = 32, max = Math.max(...v), min = Math.min(...v), span = max - min || 1
+  const pts = v.map((n, i) => `${((i / (v.length - 1)) * w).toFixed(1)},${(h - 2 - ((n - min) / span) * (h - 4)).toFixed(1)}`).join(' ')
   return (
-    <div className={`${card} px-4 py-3 min-w-0`}>
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} className={`shrink-0 text-primary-600 ${className}`} aria-hidden="true" preserveAspectRatio="none">
+      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  )
+}
+
+/**
+ * A headline figure (docs/DESIGN.md, section 9, "KPI tile"): a small label, the number (no colour), one line under
+ * it. Optional: the change against the previous period (arrow and per cent; green or red only for that), a
+ * sparkline, and `onOpen` when the tile opens a breakdown. `error` replaces the number with "could not load":
+ * a figure that was not read is never shown as 0.
+ */
+export function Tile({ label: name, value, note, info, delta, lowerIsBetter, spark, onOpen, error, loading }: {
+  label: ReactNode
+  value: ReactNode
+  note?: ReactNode
+  info?: string
+  /** Change vs the previous period, in per cent (see changePct). */
+  delta?: number | null
+  /** For costs, failures and the like: a fall is good news. */
+  lowerIsBetter?: boolean
+  spark?: readonly number[]
+  onOpen?: () => void
+  error?: boolean | string
+  loading?: boolean
+}) {
+  const up = delta != null && delta > 0
+  const down = delta != null && delta < 0
+  const good = lowerIsBetter ? down : up
+  const bad = lowerIsBetter ? up : down
+  const body = (
+    <>
       <div className="flex items-center gap-1 text-xs text-gray-500">{name}{info && <InfoTip text={info} />}</div>
-      <div className="mt-0.5 text-2xl font-semibold tracking-tight text-gray-900 break-words">{value}</div>
-      {note && <div className="mt-0.5 text-xs text-gray-500">{note}</div>}
+      <div className="mt-0.5 flex items-end justify-between gap-2">
+        <div className="min-w-0 text-[26px] leading-8 font-semibold tracking-tight text-gray-900 tabular-nums break-words">
+          {loading ? <span className="admin-skeleton inline-block h-7 w-16 align-middle" /> : error ? <span className="text-base font-medium text-red-700">Could not load</span> : value}
+        </div>
+        {!error && !loading && spark && <Sparkline values={spark} />}
+      </div>
+      {(note || (delta != null && !error && !loading)) && (
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-gray-500">
+          {delta != null && !error && !loading && (
+            <span className={`inline-flex items-center gap-0.5 font-medium ${good ? 'text-emerald-700' : bad ? 'text-red-700' : 'text-gray-500'}`}
+              title="Change against the previous period of the same length">
+              <span aria-hidden="true">{up ? '▲' : down ? '▼' : '■'}</span>{up ? '+' : ''}{delta}%<span className="sr-only"> against the previous period</span>
+            </span>
+          )}
+          {typeof error === 'string' && error ? <span className="text-red-700">{error}</span> : note}
+        </div>
+      )}
+    </>
+  )
+  return onOpen ? (
+    <button type="button" onClick={onOpen} className={`${card} px-4 py-3 min-w-0 text-left hover:border-gray-400 transition-colors`}>{body}</button>
+  ) : (
+    <div className={`${card} px-4 py-3 min-w-0`}>{body}</div>
+  )
+}
+
+/** A row of tiles: four a row on a desktop, two on a phone. */
+export function TileRow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`grid grid-cols-2 lg:grid-cols-4 gap-4 ${className}`}>{children}</div>
+}
+
+/**
+ * "Could not read X. Figures may be incomplete." with Retry. Every figure page shows this where a read failed,
+ * never a 0 or "Nothing in this period" (audit 2026-12-14, "States").
+ */
+export function DataError({ what, detail, onRetry }: { what: string; detail?: string; onRetry?: () => void }) {
+  return (
+    <Notice tone="error">
+      <span>Could not load {what}. Figures may be incomplete.{detail ? ` (${detail})` : ''}</span>
+      {onRetry && <button type="button" onClick={onRetry} className="ml-2 underline font-medium">Retry</button>}
+    </Notice>
+  )
+}
+
+/** "Live, read 09:28 IST": when the figures on a page were read. `lag` adds a note such as "Azure bills lag up to a day". */
+export function AsOf({ at, lag, live = true }: { at: string | number | Date | null | undefined; lag?: string; live?: boolean }) {
+  if (!at) return null
+  const t = at instanceof Date ? at.getTime() : typeof at === 'number' ? at : Date.parse(at)
+  if (!Number.isFinite(t)) return null
+  const d = new Date(t + 5.5 * 3_600_000)
+  const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
+  return <span>{live ? 'Live, read' : 'Read'} {hm} IST{lag ? ` · ${lag}` : ''}</span>
+}
+
+// ── Tables ───────────────────────────────────────────────────────────────────────────────────────────
+
+export interface Column<T> {
+  key: string
+  header: ReactNode
+  /** What the cell shows. */
+  cell: (row: T) => ReactNode
+  /** What the column sorts and searches by, and what goes into the CSV. */
+  value?: (row: T) => string | number | null | undefined
+  /** Numbers: right-aligned, tabular figures. */
+  numeric?: boolean
+  className?: string
+}
+
+/**
+ * One table for every admin list (docs/DESIGN.md, section 9, "Tables"): a sticky grey header, a hairline between
+ * rows, a grey hover, numbers right-aligned in tabular figures, sorting by a header, a search box, a pager and a
+ * CSV download. `empty` says why there is nothing ("No enquiries between 7 and 14 Dec").
+ */
+export function DataTable<T>({ rows, columns, rowKey, empty = 'Nothing to show.', search = true, pageSize = 25, csvName, onRowClick, className = '' }: {
+  rows: readonly T[]
+  columns: ReadonlyArray<Column<T>>
+  rowKey: (row: T, i: number) => string
+  empty?: ReactNode
+  search?: boolean
+  pageSize?: number
+  /** Show "Download CSV" and use this file name. */
+  csvName?: string
+  onRowClick?: (row: T) => void
+  className?: string
+}) {
+  const [q, setQ] = useState('')
+  const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null)
+  const [page, setPage] = useState(0)
+  const val = (c: Column<T>, r: T) => (c.value ? c.value(r) : (() => { const v = c.cell(r); return typeof v === 'string' || typeof v === 'number' ? v : '' })())
+  const needle = q.trim().toLowerCase()
+  let list = needle ? rows.filter(r => columns.some(c => String(val(c, r) ?? '').toLowerCase().includes(needle))) : [...rows]
+  if (sort) {
+    const c = columns.find(x => x.key === sort.key)
+    if (c) list = list.sort((a, b) => { const x = val(c, a) ?? '', y = val(c, b) ?? ''; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * sort.dir })
+  }
+  const pages = Math.max(1, Math.ceil(list.length / pageSize))
+  const at = Math.min(page, pages - 1)
+  const shown = list.slice(at * pageSize, at * pageSize + pageSize)
+  const download = () => {
+    const esc = (v: unknown) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s }
+    const head = columns.map(c => esc(typeof c.header === 'string' ? c.header : c.key)).join(',')
+    const body = list.map(r => columns.map(c => esc(val(c, r))).join(',')).join('\n')
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([`${head}\n${body}`], { type: 'text/csv' }))
+    a.download = `${csvName || 'table'}.csv`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  }
+  return (
+    <div className={`min-w-0 ${className}`}>
+      {(search || csvName) && rows.length > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {search && <input value={q} onChange={e => { setQ(e.target.value); setPage(0) }} placeholder="Search" aria-label="Search the table" className={`${field} !w-64 max-w-full !py-1.5`} />}
+          <span className="text-xs text-gray-500">{list.length === rows.length ? `${rows.length} rows` : `${list.length} of ${rows.length} rows`}</span>
+          {csvName && <button type="button" onClick={download} className={`${btn} ${small} ml-auto`}>Download CSV</button>}
+        </div>
+      )}
+      <div className="overflow-x-auto rounded-lg border border-gray-200">
+        <table className="w-full text-sm">
+          <thead className="sticky top-0 bg-gray-50 text-xs text-gray-500">
+            <tr>
+              {columns.map(c => {
+                const on = sort?.key === c.key
+                return (
+                  <th key={c.key} scope="col" aria-sort={on ? (sort!.dir === 1 ? 'ascending' : 'descending') : undefined} className={`px-3 py-2 font-medium whitespace-nowrap ${c.numeric ? 'text-right' : 'text-left'} ${c.className || ''}`}>
+                    <button type="button" className="hover:text-gray-900" onClick={() => setSort(s => (s?.key === c.key ? { key: c.key, dir: (s.dir * -1) as 1 | -1 } : { key: c.key, dir: c.numeric ? -1 : 1 }))}>
+                      {c.header}{on ? (sort!.dir === 1 ? ' ↑' : ' ↓') : ''}
+                    </button>
+                  </th>
+                )
+              })}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-raised">
+            {shown.length === 0 ? (
+              <tr><td colSpan={columns.length} className="px-3 py-8 text-center text-[13px] text-gray-500">{rows.length ? 'Nothing matches the search.' : empty}</td></tr>
+            ) : shown.map((r, i) => (
+              <tr key={rowKey(r, i)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={`hover:bg-gray-50 ${onRowClick ? 'cursor-pointer' : ''}`}>
+                {columns.map(c => <td key={c.key} className={`px-3 py-2 text-gray-800 ${c.numeric ? 'text-right tabular-nums' : ''} ${c.className || ''}`}>{c.cell(r)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {pages > 1 && (
+        <div className="mt-2 flex items-center justify-end gap-2 text-xs text-gray-500">
+          <button type="button" className={`${btn} ${small}`} disabled={at === 0} onClick={() => setPage(at - 1)}>Previous</button>
+          <span>Page {at + 1} of {pages}</span>
+          <button type="button" className={`${btn} ${small}`} disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>Next</button>
+        </div>
+      )}
     </div>
   )
 }

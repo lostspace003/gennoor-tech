@@ -91,7 +91,7 @@ A morning digest email is sent Monday to Saturday at 06:30 IST. Checks: `npx tsx
 
 ## Admin centre (`/admin`, staff only)
 
-The menu is grouped by the job being done: Home (Dashboard, Work history, Costs) · Sales (CRM, Payments, AI Weekend, Events, Tech calls) · LinkedIn (hub, Autopilot, Connection) · Content (Social studio, Blog studio, Cert videos) · Learners (Learning Studio, Community, Blog comments, GennoorCare chats) · Settings (Mailboxes). The Dashboard's own sections stay folded away unless you are on the Dashboard.
+The menu is grouped by the job being done: Home (Dashboard, Work history, Costs, Azure costs) · Sales (CRM, Payments, AI Weekend, Events, Tech calls) · LinkedIn (hub, Autopilot, Connection) · Content (Social studio, Blog studio, Cert videos) · Learners (Learning Studio, Community, Blog comments, GennoorCare chats) · Settings (Mailboxes). The Dashboard's own sections stay folded away unless you are on the Dashboard.
 
 Every "i" button explains its control in plain words. Side-by-side panels in the Social studio, Blog studio and LinkedIn hub have a draggable divider (arrow keys work too) and remember their width.
 
@@ -100,7 +100,8 @@ The menu on the left is open by default (collapse it with the round button; on p
 | Page | What you do there |
 |---|---|
 | **Dashboard** | Analytics for the site, opened from the Dashboard section of the menu: Overview, Traffic, Insights, Academy, Certificates, Course feedback · Enquiries, Cowork, Emails, Comments · Bookings · Storage, SEO health, Indexing, Auth log, Setup. Days filter, live visitors, CSV exports, auto-refresh, CRM and GennoorCare summaries on the Overview. |
-| **Cost centre** `/admin/costs` | Azure spend for the whole subscription by billing month (the 13th to the 12th), quarter, week or day; split by service, resource group, type or region; INR or USD. |
+| **Azure costs** `/admin/azure-costs` | This month so far, the month's forecast, budget used (with the 80% and 90% alert lines) and last month; cost per day or month stacked by service; by service, by resource group, top 10 resources. Filters: subscription, period (this month, last month, last 7/30/90 days, custom), service, resource group. Figures kept for an hour. |
+| **Cost centre** `/admin/azure-costs` (Billing cycles view; `/admin/costs` redirects) | Azure spend for the whole subscription by billing month (the 13th to the 12th), quarter, week or day; split by service, resource group, type or region; INR or USD. |
 | **Sessions** `/admin/sessions` | One timeline of everything done in the studios and LinkedIn hub, grouped into work sessions, with links to resume. |
 | **Social studio** `/admin/social` | Draft LinkedIn posts, polls and webinar announcements from a topic, notes and attached sources (links, PDFs, Word, images). Edit in a LinkedIn-style card, revise with AI, generate or animate images, build motion graphics (GIF/MP4), run the AI agent team, approve, then publish to your profile or the company page. Published posts can be edited and updated or re-posted. Every visual carries the Gennoor logo and website. AI cost is shown per draft and per month. |
 | **Blog studio** `/admin/blog` | Write articles by hand or let the AI team research and write them in the blog's exact format with tl;dr, takeaways, FAQs, sources, category and tags (existing or new). **Approve & publish** opens the GitHub pull request, merges it automatically (a Merge button is there if GitHub needs a nudge), waits for the site to go live, then shares the article on the company page, after which your profile reposts it with a short note (switchable to its own post). Every share gets a meaningful first comment from its author. A **daily blog autopilot** does all of this by itself every day: research, write, review (revising up to twice), approve, publish and share; if a draft still fails review it is held for you instead. |
@@ -184,6 +185,7 @@ Names only; set them in `.env.local` locally and in App Service settings in prod
 - **LinkedIn:** `LINKEDIN_CLIENT_ID/SECRET`, `LINKEDIN_PAGE_CLIENT_ID/SECRET`, `STUDIO_AGENTS_URL`, `STUDIO_AGENTS_KEY`
 - **Publishing and automation:** `GITHUB_TOKEN`, `GITHUB_REPO`, `CRM_CRON_SECRET`
 - **Cost centre:** `AZURE_COST_SUBSCRIPTION_ID`, `AZURE_BILLING_CYCLE_DAY`, `AZURE_COST_USD_INR`
+- **Azure costs:** `AZURE_COST_SUBSCRIPTIONS`, `AZURE_COST_BUDGET_NAME`, `AZURE_COST_CACHE_MINUTES` (all optional; see docs/ARCHITECTURE.md, 7a)
 - **Analytics and SEO:** `APPINSIGHTS_*`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `GOOGLE_SERVICE_ACCOUNT_KEY`
 
 ## Prospecting: get an API key

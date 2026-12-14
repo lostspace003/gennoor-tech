@@ -60,7 +60,7 @@ export async function askToConfirm(email: string, source: string): Promise<'sent
   const address = email.trim().toLowerCase()
   if (await isSubscribed(address)) return 'already'
   const mail = confirmEmail(confirmUrl(address, source))
-  const result = await sendEmail({ to: address, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html })
+  const result = await sendEmail({ to: address, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html, logSource: 'newsletter' })
   if (!result.success) return 'failed'
   // Remembered for the admin page only; if this cannot be written, the sign-up still works
   try {
@@ -89,7 +89,7 @@ async function sendIssue(email: string, _issue: string, posts: DigestPost[]): Pr
   const link = unsubscribeUrl(email)
   const mail = digestEmail(posts, link)
   // unsubscribeUrl also sets the one-click headers Gmail and Outlook expect from a sender of many emails
-  const result = await sendEmail({ to: email, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html, unsubscribeUrl: link })
+  const result = await sendEmail({ to: email, from: FROM, fromName: 'Gennoor Tech', subject: mail.subject, html: mail.html, unsubscribeUrl: link, logSource: 'newsletter' })
   return result.success
 }
 
@@ -143,6 +143,6 @@ export async function newsletterStatus(me: string, now = Date.now()) {
 export async function sendTestTo(me: string): Promise<{ ok: boolean; error?: string }> {
   const status = await newsletterStatus(me)
   if (!status.preview) return { ok: false, error: 'There is no new post for the next email yet, so there is nothing to send.' }
-  const result = await sendEmail({ to: me, from: FROM, fromName: 'Gennoor Tech', subject: `[Test] ${status.preview.subject}`, html: status.preview.html })
+  const result = await sendEmail({ to: me, from: FROM, fromName: 'Gennoor Tech', subject: `[Test] ${status.preview.subject}`, html: status.preview.html, logSource: 'newsletter' })
   return result.success ? { ok: true } : { ok: false, error: result.error || 'The email service did not take it.' }
 }
