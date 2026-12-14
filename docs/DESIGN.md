@@ -305,6 +305,9 @@ write the blog". And of a link shared in a chat: "very blackish, and does not ma
 - **One level.** A section with more than one page is itself the link to its main page; its other pages
   are listed under it on a thin line and are always visible.
 - Nothing in a menu only opens another menu. No arrows to unfold a group, no pop-out lists.
+- **Exception, the admin centre (owner, 14 December 2026):** its group titles fold and unfold their pages, on every
+  screen size, so the menu fits without scrolling. The group of the open page opens by itself; what the person opens
+  or closes is remembered in the browser (`admin-menu-open`). Folded to icons, every page icon shows.
 - Folded to icons, every icon is one link, with its name beside it on hover.
 - The admin centre follows the same rule: groups of pages, one level. The sections of a page
   (the dashboard's tabs) belong at the top of that page, not in the menu.
