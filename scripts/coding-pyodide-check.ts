@@ -20,6 +20,7 @@ import {
   CODING_RUNNER_PY, PYODIDE_VERSION, parseCodingItem, parseLiveResult, parseRunResult, runPayload,
   type CodingExercise, type CodingFile,
 } from '../src/lib/lms-coding'
+import { mapStudioSections } from '../src/lib/lms-studio-package'
 
 const req = createRequire(resolve('package.json'))
 const GennoorLive = req(resolve('public/lms/coding-live.js'))
@@ -79,6 +80,15 @@ async function main() {
   }
   const ids = parsed.map(p => p.id)
   is('item ids are unique', new Set(ids).size === ids.length, 'an id is used twice')
+  if (Array.isArray(raw.sections)) {
+    // the whole studio.json through the importer's own mapping (what /admin/lms stores)
+    try {
+      const m = mapStudioSections(raw)
+      is(`studio.json maps like the importer: ${m.sections.length} sections, ${m.lectures} lessons, ${m.quizCount} quizzes, ${m.codingCount} coding exercises`, m.codingCount === items.length && Object.keys(m.coding).length === items.length, 'coding count differs')
+      const leaked = JSON.stringify(m.sections).match(/"(starter|tests|solution|instructions)":/)
+      is('the course JSON carries no files, tests or solutions (they go to the coding bank)', !leaked, leaked?.[0] ?? '')
+    } catch (e) { is('studio.json maps like the importer', false, (e as Error).message) }
+  }
 
   const dir = opt('--pyodide') ?? join('node_modules', 'pyodide')
   const mjs = resolve(dir, existsSync(join(dir, 'pyodide.mjs')) ? 'pyodide.mjs' : 'node_modules/pyodide/pyodide.mjs')

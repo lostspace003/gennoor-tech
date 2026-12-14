@@ -28,27 +28,12 @@ export interface StudioPackage {
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')
 
-/** Returns null when the container holds no Studio package (older packages are handled by the classic importer). */
-export async function readStudioPackage(sasUrl: string, slugIn?: string): Promise<StudioPackage | null> {
-  const { container, url } = parseSasUrl(sasUrl)
-  const source = new ContainerClient(sasUrl.trim())
-
-  let base: string | null = null
-  for await (const item of source.listBlobsByHierarchy('/')) {
-    if (item.kind === 'blob' && item.name === 'studio.json') { base = ''; break }
-    if (item.kind === 'prefix' && /studio\/$/i.test(item.name) && (await source.getBlobClient(`${item.name}studio.json`).exists())) {
-      base = item.name
-      break
-    }
-  }
-  if (base === null) return null
-
-  const raw = JSON.parse((await source.getBlobClient(`${base}studio.json`).downloadToBuffer()).toString('utf8').replace(/^﻿/, ''))
-  if (raw.format !== 'learning-studio-package') throw new Error('studio.json is not a Learning Studio package')
-
-  const slug = slugify(slugIn || raw.slug || container)
-  if (!slug) throw new Error('Could not derive a course slug')
-
+/**
+ * The sections of a studio.json as the site stores them: lectures, quizzes (answers to the quiz bank) and coding
+ * exercises (files to the coding bank). Pure, so the checks can run it on a package on disk
+ * (scripts/coding-pyodide-check.ts). Throws on a broken coding item or an id used twice.
+ */
+export function mapStudioSections(raw: any) {
   const quizzes: LmsQuizBank = {}
   const coding: LmsCodingBank = {}
   let lectures = 0
@@ -88,6 +73,32 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
   const ids = sections.flatMap(s => s.items.map(i => i.id))
   const twice = ids.filter((id, i) => ids.indexOf(id) !== i)
   if (twice.length) throw new Error(`studio.json uses an item id twice: ${[...new Set(twice)].slice(0, 5).join(', ')}`)
+
+  return { sections, quizzes, coding, lectures, quizCount, codingCount }
+}
+
+/** Returns null when the container holds no Studio package (older packages are handled by the classic importer). */
+export async function readStudioPackage(sasUrl: string, slugIn?: string): Promise<StudioPackage | null> {
+  const { container, url } = parseSasUrl(sasUrl)
+  const source = new ContainerClient(sasUrl.trim())
+
+  let base: string | null = null
+  for await (const item of source.listBlobsByHierarchy('/')) {
+    if (item.kind === 'blob' && item.name === 'studio.json') { base = ''; break }
+    if (item.kind === 'prefix' && /studio\/$/i.test(item.name) && (await source.getBlobClient(`${item.name}studio.json`).exists())) {
+      base = item.name
+      break
+    }
+  }
+  if (base === null) return null
+
+  const raw = JSON.parse((await source.getBlobClient(`${base}studio.json`).downloadToBuffer()).toString('utf8').replace(/^﻿/, ''))
+  if (raw.format !== 'learning-studio-package') throw new Error('studio.json is not a Learning Studio package')
+
+  const slug = slugify(slugIn || raw.slug || container)
+  if (!slug) throw new Error('Could not derive a course slug')
+
+  const { sections, quizzes, coding, lectures, quizCount, codingCount } = mapStudioSections(raw)
 
   const about = parseAbout(String(raw.about || ''))
   const entries: CopyEntry[] = []
