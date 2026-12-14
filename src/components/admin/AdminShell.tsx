@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
@@ -10,6 +10,7 @@ import AdminThemeSwitch from '@/components/admin/AdminThemeSwitch'
 import AdminJump, { type JumpItem } from '@/components/admin/AdminJump'
 import { AskHost } from '@/components/admin/ui'
 import { isAdminUser, isCrmManager } from '@/lib/crm/users'
+import { confirmSession } from '@/lib/session-check'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Search, Globe, Lock, LogOut, MessageCircle, Award, Star,
@@ -170,24 +171,55 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return <Gate path={path}>{children}</Gate>
 }
 
-/** Signed in, and allowed here: otherwise to the sign-in page, or (CRM only) to the CRM. */
+/**
+ * Signed in, and allowed here: otherwise to the sign-in page, or (CRM only) to the CRM.
+ * A failed or slow session check never signs the person out (14 December 2026: the owner was sent to the sign-in
+ * page mid-work while the server was slow): the page stays, the server is asked again a few times
+ * (confirmSession), and only a clear "no session" from the server leads to the sign-in page.
+ */
 function Gate({ path, children }: { path: string; children: React.ReactNode }) {
-  const { data: session, status } = useSession()
+  const { data: liveSession, status, update } = useSession()
   const router = useRouter()
+  // The last session seen: kept on screen while a re-check is under way
+  const lastGood = useRef<typeof liveSession>(null)
+  if (status === 'authenticated' && liveSession) lastGood.current = liveSession
+  const session = status === 'authenticated' ? liveSession : lastGood.current
+  const [checkFailed, setCheckFailed] = useState(false)
   const email = session?.user?.email || ''
   const admin = isAdminUser(email)
-  const crmOnlyOnAdmin = status === 'authenticated' && !admin && path.startsWith('/admin')
+  const known = !!session
+  const crmOnlyOnAdmin = known && !admin && path.startsWith('/admin')
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      const back = `${window.location.pathname}${window.location.search}`
-      router.replace(`/admin/login?callbackUrl=${encodeURIComponent(back || '/admin')}`)
-    } else if (crmOnlyOnAdmin) {
-      router.replace('/crm/queue')
+    if (status !== 'unauthenticated') { setCheckFailed(false); return }
+    let stop = false
+    let again: ReturnType<typeof setTimeout> | undefined
+    const check = async () => {
+      const answer = await confirmSession()
+      if (stop) return
+      if (answer === 'signed-out') {
+        const back = `${window.location.pathname}${window.location.search}`
+        router.replace(`/admin/login?callbackUrl=${encodeURIComponent(back || '/admin')}`)
+      } else if (answer === 'signed-in') {
+        setCheckFailed(false)
+        void update() // the session is there: refresh useSession
+      } else {
+        setCheckFailed(true) // the server is slow: keep the page, ask again in 20 s
+        again = setTimeout(check, 20_000)
+      }
     }
-  }, [status, crmOnlyOnAdmin, router])
+    void check()
+    return () => { stop = true; if (again) clearTimeout(again) }
+  }, [status, router, update])
 
-  if (status !== 'authenticated' || crmOnlyOnAdmin) return <Waiting text={path.startsWith('/crm') ? 'Loading Gennoor CRM…' : 'Loading the admin centre…'} />
+  useEffect(() => {
+    if (crmOnlyOnAdmin) router.replace('/crm/queue')
+  }, [crmOnlyOnAdmin, router])
+
+  if (!known || crmOnlyOnAdmin) {
+    const text = checkFailed ? 'The server is slow to confirm your sign-in. Trying again…' : path.startsWith('/crm') ? 'Loading Gennoor CRM…' : 'Loading the admin centre…'
+    return <Waiting text={text} />
+  }
   return <Frame path={path} admin={admin} manager={isCrmManager(email)}>{children}</Frame>
 }
 
