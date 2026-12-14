@@ -1,6 +1,7 @@
 // LinkedIn autopilot: plans the week ahead (the owner's profile first, the company page reposting it, and the page's own
 // posts), drafts each post ahead, checks it against the rules, and publishes it at its time unless you got there first.
 import { DEFAULT_CRITIC, type CriticCfg, type Rating } from './critic'
+import type { SlotMoment } from './moments'
 
 export type Kind = 'post' | 'poll' | 'motion'
 export type TargetKey = 'organization' | 'member'
@@ -203,11 +204,18 @@ export interface Slot {
   angle?: string
   /** The critic's score of the version that goes out, with its reasons (critic.ts). Absent: not scored. */
   rating?: Rating
+  /**
+   * The real moment this post was offered (moments.ts, owner 14 December 2026), a copy taken when it was drafted. The
+   * post may use it and nothing else of its kind. Absent: the bank had none that fitted.
+   */
+  moment?: SlotMoment
+  /** Whether the post as it goes out uses that moment. */
+  momentUsed?: boolean
 }
 
 export interface DayPlan { date: string; weekly?: boolean; researchedAt?: string; researchAttempts: number; researchError?: string; slots: Slot[]; digestSent?: boolean }
 
-export interface HistoryEntry { at: string; title: string; postType?: string; subjectKey?: string; shape?: string; ending?: string; text?: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
+export interface HistoryEntry { momentId?: string; at: string; title: string; postType?: string; subjectKey?: string; shape?: string; ending?: string; text?: string; angle?: string; vendor?: string; format?: string; pillar?: string; hook?: string; slotId?: string }
 
 export interface State {
   config: Config
@@ -222,6 +230,8 @@ export interface State {
   log: { at: string; msg: string }[]
   /** The last time the owner was asked by email for what the weekly plan is missing (Udemy links, new courses). */
   askedAt?: string
+  /** The day (autopilot time zone) the finder last searched the owner's sources for real moments. */
+  momentsFoundOn?: string
 }
 
 export const emptyState = (): State => ({ config: DEFAULT_CONFIG, days: {}, history: [], alerted: {}, log: [] })

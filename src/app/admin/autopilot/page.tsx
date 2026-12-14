@@ -6,6 +6,7 @@ import { Loader2, Power, Play, SkipForward, Hand, RotateCcw, Send, ExternalLink,
 import InfoTip from '@/components/admin/InfoTip'
 import { PageHeader } from '@/components/admin/ui'
 import AutopilotRecord from '@/components/admin/AutopilotRecord'
+import AutopilotMoments from '@/components/admin/AutopilotMoments'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
@@ -205,6 +206,7 @@ export default function AutopilotPage() {
         })()}
       </div>
 
+      <AutopilotMoments />
       <AutopilotRecord />
 
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>

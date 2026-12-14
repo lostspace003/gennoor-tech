@@ -5,6 +5,7 @@ import { echoedHook, firstLine, freshIdeas, ideaVendor, pillarsFor, planSlots, v
 import { addDays, blogSubject, mondayOf, nextEnding, nextPageType, nextProfileType, nextShape, pageTypesIn, pageWeekMax, pickSubject, profileTypesIn, repeatsPost, subjectsFor, timesOn, type Catalogue } from './weekly'
 import { postProblems } from '@/lib/writing-rules'
 import { criticCfg, ratingEmail, sharpen, type Critique } from './critic'
+import { momentFact, namesWithoutConsent, pickMoment, toSlotMoment, usesMoment, type Moment } from './moments'
 
 // The autopilot engine. Pure orchestration over injected dependencies, so every safeguard can be tested without
 // touching LinkedIn or a model. `tick` is called every ~15 minutes by a scheduled job and is safe to call twice.
@@ -47,6 +48,13 @@ export interface Deps {
   improve?(ctx: { slot: Slot; text: string; critique: Critique }): Promise<string | null>
   /** Puts the chosen words into the draft (the critic's rewrite replaces the writer's). */
   setText?(draftId: string, text: string): Promise<void>
+  /**
+   * The bank of real moments (moments.ts, owner 14 December 2026): every moment, whatever its status. A post is offered
+   * only an approved one. Optional: without it posts are written as before.
+   */
+  moments?(): Promise<Moment[]>
+  /** Searches the owner's own sources for new moments and keeps them as suggestions (moments-live.ts). Once a day. */
+  findMoments?(now: Date): Promise<string[]>
 }
 
 export type EmailAction = 'approve' | 'release' | 'skip'
@@ -149,11 +157,16 @@ export async function planDay(d: Deps, s: State, today: string, weekend: boolean
 export const factsOf = (slot: Slot, factSheet: string[]) => [
   ...factSheet, ...(slot.subject?.facts || []), ...(slot.topic?.facts || []), slot.topic?.angle || '', slot.topic?.why || '', slot.topic?.date || '',
   ...(slot.context || []).flatMap(c => [...(c.facts || []), c.angle || '', c.date || '']),
+  slot.moment ? momentFact(slot.moment) : '',
 ].join('\n')
 
 /** What breaks the rules in a weekly-plan post. Empty for the old daily slots, which the reviewer alone checks. */
 export const ruleProblems = (slot: Slot, text: string, factSheet: string[]) =>
-  slot.stream ? postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news', questionOpening: slot.shape === 'question', hasLink: !!(slot.subject?.link?.url || slot.topic?.sources?.length) }) : []
+  slot.stream ? [
+    ...postProblems(text, { voice: slot.stream === 'profile' ? 'I' : 'we', facts: factsOf(slot, factSheet), news: slot.postType === 'news', questionOpening: slot.shape === 'question', hasLink: !!(slot.subject?.link?.url || slot.topic?.sources?.length) }),
+    // A learner who has not agreed to be named is never named, whatever the writer or the critic did.
+    ...(slot.moment?.withhold && namesWithoutConsent(text, slot.moment.withhold).length ? ['It names the learner of the real moment, who has not agreed to be named. Say "a learner" instead.'] : []),
+  ] : []
 
 /**
  * The company page posts once a week, and that post is a repost of one of the owner's profile posts with one line
@@ -345,6 +358,15 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     }
     s.lastTick = iso(now)
 
+    // Once a day, the autopilot looks in the owner's own sources for real moments, and keeps what it finds as
+    // suggestions that wait for the owner's approval on the Autopilot page (moments-live.ts). A failure is only noted.
+    if (d.findMoments && s.momentsFoundOn !== today && nowMin >= hhmmToMinutes(cfg.researchTime)) {
+      s.momentsFoundOn = today
+      const found = await d.findMoments(now).catch((e: any) => [`failed: ${String(e?.message || e).slice(0, 160)}`])
+      note(s, now, `real moments: ${found.join('; ').slice(0, 300)}`)
+      out.push(`moments: ${found.join('; ').slice(0, 200)}`)
+    }
+
     // 0. The weekly plan: the days ahead are planned, so today is already planned and needs no research.
     const weekly = await planWeek(d, s, now).catch((e: any) => { out.push(`weekly plan failed: ${String(e?.message || e).slice(0, 200)}`); return 0 })
     if (weekly) out.push(`planned ${weekly} posts ahead`)
@@ -449,6 +471,17 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           slot.shape = nextShape(shaped.map(h => h.shape!), (catalogue?.career || []).some(c => c.key.startsWith('training-')))
           slot.ending = nextEnding(shaped.map(h => h.ending || ''))
         }
+        // A real moment the post may draw on (owner, 14 December 2026): approved, not used in the last month, and about
+        // this post's course when the post is about one. Taken once, as a copy, so an edit of the bank later does not
+        // change a post being written.
+        if (slot.stream && slot.kind !== 'poll' && !slot.moment && d.moments) {
+          const bank = await d.moments().catch(() => [] as Moment[])
+          const used: Record<string, string> = {}
+          for (const h of s.history) if (h.momentId && (!used[h.momentId] || h.at > used[h.momentId])) used[h.momentId] = h.at
+          const about = [slot.subject?.title || '', ...(slot.subject?.facts || []), slot.topic?.title || '', ...(slot.topic?.facts || [])].join('\n')
+          const m = pickMoment(bank, { postType: slot.postType, about, used, now })
+          if (m) slot.moment = toSlotMoment(m)
+        }
         const pastTexts = slot.stream ? await recentTexts(d, s, now) : []
         const notes: string[] = []
         // Oldest first, newest last, each opening once: the writer is shown the newest of these (it used to get the oldest).
@@ -537,12 +570,15 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
           await d.approve(result.draftId)
           slot.status = 'ready'
           slot.reason = remarks.length ? `goes out as written: after ${slot.regens} rewrites the reviewer still asked for "${remarks.join(' | ').slice(0, 240)}", and no rule is broken` : undefined
-          const h = s.history.find(x => x.slotId === slot.id); if (h) { h.hook = firstLine(result.text); if (slot.stream) { h.shape = slot.shape; h.ending = slot.ending; h.text = result.text.slice(0, 1500) } }
+          // Did the post as it goes out use its real moment? The critic says so when it scored it; otherwise the words tell.
+          if (slot.moment) slot.momentUsed = typeof slot.rating?.usedMoment === 'boolean' ? slot.rating.usedMoment : usesMoment(result.text, slot.moment)
+          const h = s.history.find(x => x.slotId === slot.id); if (h) { h.hook = firstLine(result.text); if (slot.stream) { h.shape = slot.shape; h.ending = slot.ending; h.text = result.text.slice(0, 1500) } if (slot.moment && slot.momentUsed) h.momentId = slot.moment.id }
           out.push(`${slot.id}: draft ready`)
           // One email per post with the post, its score and the reasons (in review mode it carries the buttons too).
           if (rated && critic.email) {
             const repost = slot.targets.organization && slot.targets.organization.status === 'pending' ? slot.targets.organization.at : undefined
-            const mail = ratingEmail({ text: result.text, rating: slot.rating || null, at: slot.targets.member?.at || slot.at, tz: cfg.tz, repostAt: repost, title: slot.subject?.title || slot.topic?.title, mode: cfg.mode, buttons: cfg.mode === 'review' && d.links ? d.links(slot.id, ['approve', 'skip']) : '' })
+            const waiting = d.moments ? (await d.moments().catch(() => [] as Moment[])).filter(m => m.status === 'suggested') : []
+            const mail = ratingEmail({ text: result.text, rating: slot.rating || null, at: slot.targets.member?.at || slot.at, tz: cfg.tz, repostAt: repost, title: slot.subject?.title || slot.topic?.title, mode: cfg.mode, buttons: cfg.mode === 'review' && d.links ? d.links(slot.id, ['approve', 'skip']) : '', moment: slot.moment ? { ...slot.moment, used: !!slot.momentUsed } : null, suggestions: waiting.map(m => ({ text: m.text, source: m.source, date: m.date })) })
             await alertOnce(mail.subject, mail.html, `rated-${slot.id}`)
           } else if (cfg.mode === 'review' && d.links) await alertOnce(`Approve today's ${new Date(slot.at).toLocaleTimeString('en-IN', { timeZone: cfg.tz, hour: '2-digit', minute: '2-digit' })} post?`, `<p><b>${html(slot.topic?.title || '')}</b></p><pre style="white-space:pre-wrap;font-family:inherit;background:#f6f6f6;padding:12px;border-radius:8px">${html(result.text)}</pre>${d.links(slot.id, ['approve', 'skip'])}`, `approve-${slot.id}`)
         } else {
