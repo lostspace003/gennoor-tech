@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'copilot-studio-memory-mcp-safe-testing',
+    title: 'Copilot Studio Memory and Tool Testing',
+    excerpt: 'A practical guide to testing Copilot Studio memory, Model Context Protocol apps, and the msagent command-line tool safely before agents remember user context or access business systems.',
+    tldr: 'Microsoft’s latest Copilot Studio update adds memory, Model Context Protocol apps, and the msagent command-line tool. The management task is to test these features safely before wider rollout. Start with one agent and one business task, limit access with admin rules, test memory with low-risk prompts, treat command-line tests as live activity, and review readiness issues before publishing.',
+    author: 'Gennoor Tech',
+    date: '2026-12-14',
+    readTime: '11 min read',
+    category: 'Microsoft AI',
+    tags: ['Copilot Studio', 'Microsoft', 'AI Agents', 'AI Governance', 'Model Context Protocol', 'Power Platform', 'Agent Testing'],
+    hashtags: ['#CopilotStudio', '#MicrosoftAI', '#AIGovernance', '#AIAgents', '#PowerPlatform'],
+    coverColor: '#24312B',
+    icon: '🛡️',
+  },
+  {
     slug: 'google-search-query-growth-ai-search',
     title: 'Google Search Query Growth: What AI Search Means for Managers',
     excerpt: 'Google says AI changed how people search. Here is what that may mean for query growth, content strategy, and website decisions.',
@@ -1347,6 +1361,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'copilot-studio-memory-mcp-safe-testing': () => import('./content/copilot-studio-memory-mcp-safe-testing'),
   'google-search-query-growth-ai-search': () => import('./content/google-search-query-growth-ai-search'),
   'google-gemini-agent-300-connectors-work': () => import('./content/google-gemini-agent-300-connectors-work'),
   'aws-ai-cost-governance-budget-checklist': () => import('./content/aws-ai-cost-governance-budget-checklist'),
