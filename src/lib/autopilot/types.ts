@@ -67,6 +67,13 @@ export interface Config {
    */
   plan: 'weekly' | 'daily'
   week: WeekCfg
+  /**
+   * Days (YYYY-MM-DD, in the autopilot's time zone) on which the autopilot posts nothing: a post of the owner's own is
+   * already booked in LinkedIn's scheduler for that day (owner, 14 December 2026: no second post on those days, "as of
+   * now"). A day is not planned, and a slot already planned for it is neither drafted nor posted. Take a day off the
+   * list (Settings, "Quiet days") and the autopilot plans and posts on it again.
+   */
+  quietDates: string[]
 }
 
 export const DEFAULT_CONFIG: Config = {
@@ -117,6 +124,8 @@ export const DEFAULT_CONFIG: Config = {
     repostAfterMinutes: 90,
     aheadDays: 7,
   },
+  // The owner's own posts scheduled in LinkedIn from 15 to 24 December 2026: the autopilot keeps out of those days.
+  quietDates: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'],
 }
 
 /**

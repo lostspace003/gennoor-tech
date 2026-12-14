@@ -153,6 +153,9 @@ export const ruleProblems = (slot: Slot, text: string, factSheet: string[]) =>
  * owner's career, then news.
  */
 export const PAGE_REPOST_ORDER = ['courses', 'partner', 'career', 'news']
+/** A day the autopilot keeps out of: a post of the owner's own is booked for it (Config.quietDates). */
+export const QUIET = 'a post of yours is already booked that day, so the autopilot stays quiet (Settings, Quiet days)'
+export const isQuiet = (cfg: Config, date: string) => (cfg.quietDates || []).includes(date)
 export const ONE_A_WEEK = 'the page reposts one profile post a week'
 export const NO_OWN_PAGE_POSTS = 'the page no longer posts its own (one repost a week instead)'
 export function assignPageReposts(s: State, now: Date): void {
@@ -175,10 +178,10 @@ export function assignPageReposts(s: State, now: Date): void {
     const ordered = [...list].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
     let keep = ordered.find(sl => out(sl.targets.organization))
     if (!keep && cfg.targets.organization && cfg.targets.member) {
-      const open = (sl: Slot) => sl.status !== 'skipped' && !!sl.targets.member && ['pending', 'held'].includes(sl.targets.member.status) && Date.parse(sl.targets.member.at) > now.getTime()
+      const open = (sl: Slot) => !isQuiet(cfg, sl.date) && sl.status !== 'skipped' && !!sl.targets.member && ['pending', 'held'].includes(sl.targets.member.status) && Date.parse(sl.targets.member.at) > now.getTime()
       const rank = (sl: Slot) => { const i = PAGE_REPOST_ORDER.indexOf(String(sl.postType)); return i < 0 ? 9 : i }
       // Once chosen, a post keeps the repost (so the choice does not move about), unless it can no longer go out.
-      keep = ordered.find(sl => sl.status !== 'skipped' && !!sl.targets.member && !['skipped', 'failed'].includes(sl.targets.member.status) && !!sl.targets.organization && ['pending', 'held'].includes(sl.targets.organization.status))
+      keep = ordered.find(sl => !isQuiet(cfg, sl.date) && sl.status !== 'skipped' && !!sl.targets.member && !['skipped', 'failed'].includes(sl.targets.member.status) && !!sl.targets.organization && ['pending', 'held'].includes(sl.targets.organization.status))
         || ordered.filter(open).sort((a, b) => rank(a) - rank(b))[0]
       if (keep) {
         const t = keep.targets.organization
@@ -226,6 +229,7 @@ export async function planWeek(d: Deps, s: State, now: Date): Promise<number> {
     const date = addDays(today, k)
     const old = s.days[date]
     if (old?.weekly) continue
+    if (isQuiet(cfg, date)) continue
     cat = cat || await d.catalogue()
     for (const sl of old?.slots || []) {
       if (sl.stream || ['done', 'skipped'].includes(sl.status)) continue
@@ -385,6 +389,13 @@ export async function tick(d: Deps, opts: { force?: boolean } = {}): Promise<str
     for (const slot of [...(yesterday?.slots || []), ...day.slots]) await retryFirstComment(slot)
     for (const slot of [...day.slots, ...approvedEarlier]) {
       if (slot.status === 'done' || slot.status === 'skipped') continue
+      // A quiet day (a post of the owner's own is booked): nothing is drafted or posted, and nothing is posted late
+      // the next day either. Taken off the list in time, the slot carries on as before.
+      if (isQuiet(cfg, slot.date) && !slot.manual) {
+        if (slot.reason !== QUIET) { slot.reason = QUIET; out.push(`${slot.id}: quiet day, not posted`) }
+        continue
+      }
+      if (slot.reason === QUIET) slot.reason = undefined
       const slotAt = Date.parse(slot.at)
 
       // 2a. Did the editor already post it? Then that target is theirs and we step aside.

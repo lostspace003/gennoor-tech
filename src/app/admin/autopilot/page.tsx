@@ -15,6 +15,7 @@ interface Config {
   enabled: boolean; mode: 'auto' | 'review'; tz: string; weekdaySlots: SlotCfg[]; weekendSlots: SlotCfg[]; targets: { organization: boolean; member: boolean }
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
+  quietDates?: string[]
 }
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string; commentError?: string; commentTries?: number }
 interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string } }
@@ -225,10 +226,11 @@ export default function AutopilotPage() {
           </div>
           <div className="space-y-3">
             <label className="block text-xs text-gray-500">Never post about (one per line)<textarea rows={5} value={cfg.avoid.join('\n')} onChange={e => set({ avoid: e.target.value.split('\n') })} className={field} /></label>
+            <label className="block text-xs text-gray-500">Quiet days: the autopilot posts nothing on these dates<InfoTip text="One date a line, written 2026-12-24. Use it for days that already have a post of yours scheduled in LinkedIn. Take a date off the list and the autopilot plans and posts on that day again." /><textarea rows={3} value={(cfg.quietDates || []).join('\n')} onChange={e => set({ quietDates: e.target.value.split('\n') })} className={field} /></label>
             <label className="block text-xs text-gray-500">Hard stop words: a draft containing any is held for you<InfoTip text="Plain words or word stems, for example 'election' or 'layoff'. Checked on every draft whatever the AI reviewer said." /><textarea rows={3} value={cfg.avoidKeywords.join(', ')} onChange={e => set({ avoidKeywords: e.target.value.split(',') })} className={field} /></label>
           </div>
           <div className="lg:col-span-2 flex items-center gap-2">
-            <button disabled={!dirty || busy === 'save'} onClick={() => patch({ ...cfg, topics: cfg.topics.map(x => x.trim()).filter(Boolean), avoid: cfg.avoid.map(x => x.trim()).filter(Boolean), avoidKeywords: cfg.avoidKeywords.map(x => x.trim()).filter(Boolean) }, 'Settings saved. They apply to the next plan.')} className="px-3.5 py-2 text-[13px] font-semibold bg-primary-600 text-white rounded-md hover:bg-primary-700 disabled:opacity-40">{busy === 'save' ? 'Saving…' : 'Save settings'}</button>
+            <button disabled={!dirty || busy === 'save'} onClick={() => patch({ ...cfg, topics: cfg.topics.map(x => x.trim()).filter(Boolean), avoid: cfg.avoid.map(x => x.trim()).filter(Boolean), avoidKeywords: cfg.avoidKeywords.map(x => x.trim()).filter(Boolean), quietDates: (cfg.quietDates || []).map(x => x.trim()).filter(Boolean) }, 'Settings saved. They apply to the next plan.')} className="px-3.5 py-2 text-[13px] font-semibold bg-primary-600 text-white rounded-md hover:bg-primary-700 disabled:opacity-40">{busy === 'save' ? 'Saving…' : 'Save settings'}</button>
             {dirty && <button onClick={() => { setCfg(d.config); setDirty(false) }} className={btn}>Discard</button>}
             <span className="text-xs text-gray-500">Changes apply to plans made after saving; today's slots keep their times.</span>
           </div>

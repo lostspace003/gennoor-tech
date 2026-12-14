@@ -62,6 +62,8 @@ export async function PATCH(req: NextRequest) {
     if (Number.isFinite(Number(b.week.repostAfterMinutes))) w.repostAfterMinutes = Math.min(480, Math.max(15, Math.round(Number(b.week.repostAfterMinutes))))
     c.week = w
   }
+  // Quiet days: real calendar dates only (YYYY-MM-DD), each once, at most 60.
+  if (Array.isArray(b.quietDates)) c.quietDates = [...new Set(b.quietDates.map((x: unknown) => String(x).trim()).filter((x: string) => /^\d{4}-\d{2}-\d{2}$/.test(x) && new Date(`${x}T12:00:00Z`).toISOString().slice(0, 10) === x))].sort().slice(0, 60) as string[]
   if (b.targets) c.targets = { organization: !!b.targets.organization, member: !!b.targets.member }
   const num = (k: keyof Config, lo: number, hi: number) => { if (b[k] !== undefined && Number.isFinite(Number(b[k]))) (c as any)[k] = Math.min(hi, Math.max(lo, Math.round(Number(b[k])))) }
   num('staggerMinutes', 0, 480); num('draftLeadMinutes', 60, 720); num('missedGraceMinutes', 30, 480); num('dailyMax', 1, 6); num('minGapMinutes', 30, 360); num('maxRegens', 0, 3); num('companyWeeklyMax', 1, 7)
