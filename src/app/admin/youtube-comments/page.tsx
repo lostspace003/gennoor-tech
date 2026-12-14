@@ -9,11 +9,11 @@ import { Play, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCi
 // are read and, with automatic replies on, a reply that passes every check is posted by itself; the rest wait here.
 // Spam and abuse are kept as skipped and never answered. The rules: lib/youtube-comment-gates.ts.
 
-type Status = 'new' | 'replied' | 'skipped' | 'failed'
+type Status = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed'
 interface Item {
   id: string; videoId: string; videoTitle?: string; author: string; text: string; at: string; status: Status
   draft?: string; draftError?: string; reply?: string; repliedAt?: string; editedAt?: string; auto?: boolean; held?: string
-  skipReason?: string; error?: string; link: string
+  skipReason?: string; needsOwner?: boolean; error?: string; link: string
 }
 interface Data {
   items: Item[]; checkedAt?: string; checkError?: string; running?: string
@@ -35,8 +35,9 @@ const STATUS: Record<Status, { l: string; c: string }> = {
   failed: { l: 'YouTube refused', c: 'bg-red-100 text-red-800' },
   replied: { l: 'Replied', c: 'bg-emerald-100 text-emerald-800' },
   skipped: { l: 'Skipped', c: 'bg-gray-100 text-gray-700' },
+  no_reply: { l: 'No reply needed', c: 'bg-gray-100 text-gray-700' },
 }
-const TABS = [{ k: 'open', l: 'To answer' }, { k: 'replied', l: 'Replied' }, { k: 'skipped', l: 'Skipped' }, { k: 'all', l: 'All' }] as const
+const TABS = [{ k: 'open', l: 'To answer' }, { k: 'owner', l: 'Needs the owner' }, { k: 'replied', l: 'Replied' }, { k: 'no_reply', l: 'No reply needed' }, { k: 'skipped', l: 'Skipped' }, { k: 'all', l: 'All' }] as const
 const isOpen = (s: Status) => s === 'new' || s === 'failed'
 
 export default function YouTubeCommentsPage() {
@@ -94,15 +95,15 @@ export default function YouTubeCommentsPage() {
     }
   }
 
-  const items = (data?.items || []).filter(c => tab === 'all' || (tab === 'open' ? isOpen(c.status) : c.status === tab))
+  const items = (data?.items || []).filter(c => tab === 'all' || (tab === 'open' ? isOpen(c.status) : tab === 'owner' ? c.status === 'new' && !!c.needsOwner : c.status === tab))
   const v = useListView(items, { date: c => c.at, text: c => `${c.author} ${c.text} ${c.reply || ''} ${c.videoTitle || ''}`, pageSize: 20 })
   const count = (f: (s: Status) => boolean) => (data?.items || []).filter(c => f(c.status)).length
   const running = !!data?.running && Date.now() - Date.parse(data.running) < 15 * 60_000
 
   return (
     <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
-      <PageHeader title="YouTube comments" info="New comments on the Gennoor Tech YouTube channel, each with a reply written for you. Once a day, in the morning run, new comments are read and, with automatic replies on, a reply that passes every check is posted by itself. Spam and abuse are skipped and never answered. The others wait here: change the words if you like, then press Post reply."
-        meta={<span>{count(isOpen)} to answer · {count(s => s === 'replied')} replied · {count(s => s === 'skipped')} skipped · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · last run {ago(data?.lastRun?.at)}</span>}
+      <PageHeader title="YouTube comments" info="New comments on the Gennoor Tech YouTube channel, each with a reply written for you. Once a day, in the morning run, new comments are read and, with automatic replies on, a reply that passes every check is posted by itself. Only comments that need an answer (a question, a problem, a request for the course's details) get one; praise and small talk are kept as “no reply needed”, spam and abuse as skipped, and a question the video's description cannot answer waits for you as “Needs the owner”. The others wait here: change the words if you like, then press Post reply."
+        meta={<span>{count(isOpen)} to answer · {count(s => s === 'replied')} replied · {(data?.items || []).filter(c => c.status === 'new' && c.needsOwner).length} need you · {count(s => s === 'no_reply')} no reply needed · {count(s => s === 'skipped')} skipped · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · last run {ago(data?.lastRun?.at)}</span>}
         actions={<button onClick={run} disabled={!!busy || running || data?.configured === false} className={btn}>
           {busy === ':run' || running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}{running ? 'Running…' : 'Run now'}
         </button>} />
@@ -118,7 +119,7 @@ export default function YouTubeCommentsPage() {
           <div className="min-w-0 flex-1 text-xs text-gray-600 leading-relaxed">
             <p className="font-semibold text-gray-900 text-[13px]">Automatic replies: {data.auto.on ? 'on' : 'off'}</p>
             <p className="mt-0.5">{data.auto.on
-              ? 'Once a day, a reply is posted by itself when the comment is under 30 days old and has no reply from the channel, and the reply passes the rules: short, no link except the ones in the video description, only the code YOUTUBE80, never "free" or "bonus". Anything else waits below.'
+              ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Anything else waits below.'
               : 'Every reply waits below until you press Post reply.'}</p>
             {data.lastRun && <p className="mt-1 text-gray-500">Last run {ago(data.lastRun.at)} ({data.lastRun.by === 'button' ? 'Run now' : 'morning run'}): {data.lastRun.summary.join(' · ') || 'nothing to do'}</p>}
             {data.checkError && <p className="mt-1 text-red-700">Last read failed: {data.checkError}</p>}
@@ -154,6 +155,7 @@ export default function YouTubeCommentsPage() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-sm font-semibold text-gray-900 break-words">{c.author}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${st.c}`}>{st.l}</span>
+                {c.needsOwner && c.status === 'new' && <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-800">Needs the owner</span>}
                 <span className="text-xs bg-primary-100 text-primary-600 px-2 py-0.5 rounded-full break-words max-w-full">{c.videoTitle || 'Video'}</span>
                 <span className="text-xs text-gray-500" title={when(c.at)}>{when(c.at)}</span>
                 {c.link && <a href={c.link} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-xs text-primary-600 hover:underline">Open on YouTube<ExternalLink className="w-3 h-3" /></a>}
@@ -166,7 +168,7 @@ export default function YouTubeCommentsPage() {
                   <p className="mt-1 whitespace-pre-wrap break-words">{c.reply}</p>
                   <button onClick={() => setEditing(e => ({ ...e, [c.id]: true }))} disabled={!!busy} className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50"><PenLine className="w-3.5 h-3.5" />Edit reply</button>
                 </div>
-              ) : c.status === 'skipped' ? (
+              ) : c.status === 'skipped' || c.status === 'no_reply' ? (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {c.skipReason && <p className="text-xs text-gray-600">{c.skipReason}</p>}
                   <button onClick={() => act(c, 'restore')} disabled={!!busy} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50"><Undo2 className="w-3.5 h-3.5" />Answer after all</button>
@@ -177,7 +179,7 @@ export default function YouTubeCommentsPage() {
                   <textarea id={`r-${c.id}`} value={text} maxLength={1000} rows={3} onChange={e => setTexts(t => ({ ...t, [c.id]: e.target.value }))}
                     className="mt-1 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-primary-600" placeholder="Write the reply" />
                   {c.draftError && <p className="text-xs text-amber-800 mt-1">{c.draftError}</p>}
-                  {c.held && !isEdit && data?.auto.on && <p className="text-xs text-amber-800 mt-1">Not posted by itself: {c.held}</p>}
+                  {c.held && !isEdit && (data?.auto.on || c.needsOwner) && <p className="text-xs text-amber-800 mt-1">{c.needsOwner ? c.held : `Not posted by itself: ${c.held}`}</p>}
                   {c.error && <p className="text-xs text-red-700 mt-1">Last try: {c.error}</p>}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <button onClick={() => act(c, 'reply', text)} disabled={!!busy || !text.trim()} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 disabled:opacity-50">

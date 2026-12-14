@@ -463,13 +463,39 @@ async function main() {
       Y.ytReplyProblems('See https://evil.example/x', desc).length > 0, Y.ytReplyProblems('See https://www.udemy.com/course/other/', desc).length > 0,
       Y.ytReplyProblems('Use code SAVE50 for 50% off', desc).length > 0, Y.ytReplyProblems('Only $19.99 today', desc).length > 0,
       Y.ytReplyProblems('I think so', desc).length > 0, Y.ytReplyProblems('Great #AI', desc).length > 0, Y.ytReplyProblems('x'.repeat(501), desc).length > 0,
-      Y.ytReplyProblems('Code YOUTUBE80 gives 80% off', 'A video with no studio link').length > 0, Y.ytReplyProblems('Yes, it covers AZ900 too.', desc).length,
+      Y.ytReplyProblems('Code YOUTUBE80 gives 80% off', 'A video with no studio link').length > 0, Y.ytReplyProblems('Yes, it covers AZ900 too.', desc + ' AZ900').length,
     ], [0, true, true, true, true, true, true, true, true, true, true, 0])
+    is('praise, thanks, emojis and greetings need no reply; a question or a problem is left to the writer', [
+      !!Y.ytNoReplyReason('Nice video!'), !!Y.ytNoReplyReason('Thank you sir 🙏'), !!Y.ytNoReplyReason('🔥🔥👍'), !!Y.ytNoReplyReason('Great explanation, very helpful'),
+      Y.ytNoReplyReason('Does this course cover the AI-103 labs?'), Y.ytNoReplyReason('My deployment fails with error 403 when I follow chapter 2'), Y.ytNoReplyReason('Nice video, but where is the course link?'),
+    ], [true, true, true, true, null, null, null])
+    is('bot-like comments are skipped without a model: "DM me", crypto or trading, promoting another channel', [
+      !!Y.ytSpamReason('Great video! Check out my channel for more AI content'), !!Y.ytSpamReason('Amazing content, DM me for collaboration'), !!Y.ytSpamReason('I made 5k a week with crypto trading, ask me how'), !!Y.ytSpamReason('sub4sub anyone?'),
+      Y.ytSpamReason('Is the course updated for the 2026 exam?'),
+    ], [true, true, true, true, null])
+    is('the writer\'s answer is read only in the agreed shape: REPLY needs words, nothing else counts', [
+      Y.readDecision('{"decision":"REPLY","reason":"course question","reply":"Yes, the course covers it."}'),
+      Y.readDecision('```json\n{"decision":"no_reply","reason":"praise"}\n```')?.decision, Y.readDecision('{"decision":"SKIP","reason":"bot"}')?.decision,
+      Y.readDecision('{"decision":"OWNER","reason":"asks about a date"}')?.decision, Y.readDecision('{"decision":"REPLY","reply":""}'), Y.readDecision('{"decision":"POST"}'), Y.readDecision('Sure! Here is a reply.'),
+    ], [{ decision: 'REPLY', reason: 'course question', reply: 'Yes, the course covers it.' }, 'NO_REPLY', 'SKIP', 'OWNER', null, null, null])
+    const facts = 'AI-103 in one hour\nThe full AI-103 course covers Azure AI Foundry agents and RAG. Udemy: https://www.udemy.com/course/ai-103/ Learning Studio: https://gennoor.com/studio/ai-103 (code YOUTUBE80 for 80% off)'
+    is('nothing fake: a reply names only numbers, dates and features the video description or the comment has', [
+      Y.ytUnsupported('Yes, the AI-103 course covers Foundry agents. Code YOUTUBE80 gives 80% off: https://gennoor.com/studio/ai-103', facts),
+      Y.ytUnsupported('The course has 12 hours of video.', facts).length > 0, Y.ytUnsupported('A new version comes in January.', facts).length > 0,
+      Y.ytUnsupported('You get a certificate at the end.', facts).length > 0, Y.ytUnsupported('It includes practice tests and lifetime updates.', facts).length > 0,
+      Y.ytUnsupported('Yes, chapter 3 is the one you asked about.', facts + '\nwhich is chapter 3?').length,
+    ], [[], true, true, true, true, 0])
+    is('a course question answered from the facts may go; one outside the facts, or a promised pass, is held for the owner', [
+      Y.ytReplyProblems('Yes, the full AI-103 course covers Foundry agents and RAG: https://www.udemy.com/course/ai-103/', facts, 'Does the course cover agents?').length,
+      Y.ytReplyProblems('Yes, it comes with a certificate and 20 hours of labs.', facts, 'Is there a certificate?').length > 0,
+      Y.ytReplyProblems('Follow the course and you will pass the exam.', facts, 'Will this help me pass?').length > 0,
+    ], [0, true, true])
     const src = readFileSync(join(process.cwd(), 'src/lib/youtube-comments.ts'), 'utf8')
     is('the run posts only through postReply, after the switch, the age window and ytReplyProblems; spam is skipped before any model', [
       (src.match(/insertReply\(/g) || []).length, /if \(!a\.on\) return 'auto: off'[\s\S]*YT_AUTO_WINDOW_MS[\s\S]*ytReplyProblems\(c\.draft![\s\S]*postReply\(s, c, c\.draft!/.test(src),
-      /ytSpamReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\)\)/.test(src),
-    ], [1, true, true, true, true])
+      /ytSpamReason\(c\.text\)[\s\S]*ytNoReplyReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\)\)/.test(src),
+      /!x\.needsOwner && x\.draft/.test(src), /const invented = ytUnsupported\(clean/.test(src) && /c\.needsOwner = true; c\.held = `Needs the owner/.test(src),
+    ], [1, true, true, true, true, true, true])
     const yRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/youtube/comments/route.ts'), 'utf8')
     const yCron = readFileSync(join(process.cwd(), 'src/app/api/cron/youtube-comments/route.ts'), 'utf8')
     is('the admin address is behind verifyAdmin twice and the switch takes only true or false; the daily address needs the cron secret', [
