@@ -24,6 +24,7 @@ import { applyFilters, postRows, summarise } from '@/lib/autopilot/analysis'
 import { addToHistory, readReach } from '@/lib/autopilot/reach'
 import { rewriteToRules, studioProblems } from '@/lib/social/rules-gate'
 import { plainForLinkedIn } from '@/lib/linkedin-format'
+import { SEED_MOMENTS, cleanBank, commentMoment, countMoments, dropStaleCounts, mergeFound, momentBlock, momentProblems, pickMoment, reviewMoment, seedBank, suggestion, toSlotMoment, usesMoment, type Moment } from '@/lib/autopilot/moments'
 import { EXISTING, fetchUdemyCourses, isNew, mergeSeen, parseUdemyPage, udemyUrl } from '@/lib/autopilot/discover'
 
 let failed = 0
@@ -470,7 +471,7 @@ async function criticCheck() {
   const r5 = await sharpen('A', { cfg, critique: async () => { throw new Error('down') }, improve: async () => 'B', problems: () => [], now: new Date() })
   ok('a critic that does not answer never stops the post: it goes out unscored', r5.text === 'A' && r5.rating === null)
   ok('the settings are kept in bounds', JSON.stringify(criticCfg({ target: 42, maxRewrites: -3, enabled: 'yes' })) === JSON.stringify({ enabled: true, target: 10, maxRewrites: 0, email: true }) && criticCfg(undefined).target === 8)
-  ok('the rubric asks for the learner\'s side without inventing one', /learners often ask me/.test(RUBRIC) && /a specific learner, a quote, a count or a result that is not in the facts is invented/.test(RUBRIC))
+  ok('the rubric asks for the learner\'s side without inventing one', /learners often ask me/.test(RUBRIC) && /a specific learner, a quote, a count or a result that is not in the facts( or the REAL MOMENT)? is invented/.test(RUBRIC))
   ok('the reply is read: score kept between 0 and 10, at most 5 short lines', (() => { const c = readCritique('{"score": "8.4/10", "reasons": ["a","b","c","d","e","f"], "fixes": []}'); return c?.score === 8.5 && c.reasons.length === 5 })() && readCritique('{"score": 99}')?.score === 10 && readCritique('no json') === null)
 
   // In the plan: Monday's course post is scored, rewritten once, and the better words go out
@@ -508,7 +509,64 @@ async function criticCheck() {
   ok('the email escapes every word a model wrote', !e.html.includes('<script>') && !e.html.includes('<img') && e.html.includes('&lt;script&gt;') && /Saturday, 26 December/.test(e.html) && /9:30\s?am/i.test(e.html))
 }
 
-week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(criticCheck).then(() => {
+/** Real moments (owner, 14 December 2026): only true moments, never invented; the finder's ones wait for his OK. */
+async function momentCheck() {
+  const T = '2026-12-14'
+  const seed = seedBank()
+  ok('the first moments are clean and pass every check', cleanBank(seed, T).moments.length === SEED_MOMENTS.length && momentProblems(cleanBank(seed, T)).length === 0, momentProblems(cleanBank(seed, T)).join(' | '))
+  ok('no first moment names a learner or is waiting', SEED_MOMENTS.every(m => !m.person && !m.mayName && m.status === 'approved'))
+  const junk = cleanBank({ moments: [
+    { id: 'aaaa1111', text: 'A learner told me the labs made it click for them.', source: 'nonsense', date: '2030-01-01', person: '', mayName: true, status: 'weird' },
+    { id: '../x', text: 'x'.repeat(2000), source: 'own-note', date: T },
+    'not a moment',
+  ], dismissed: ['ok-key:1', '<script>'] }, T)
+  const j0 = junk.moments[0]
+  ok('cleaning: an unknown source, a date ahead, a name flag with no name and a bad id are put right', !!j0 && j0.source === 'own-note' && j0.date === T && !j0.mayName && ['approved', 'suggested', 'paused'].includes(j0.status) && junk.moments.every(m => /^[a-z0-9]{4,16}$/.test(m.id) && m.text.length <= 420), JSON.stringify(junk.moments.map(m => [m.id, m.source, m.date, m.status, m.text.length])))
+  ok('cleaning keeps only well-formed keys of what was turned down', junk.dismissed.join() === 'ok-key:1', junk.dismissed.join())
+  const one = (p: Partial<Moment>) => momentProblems({ moments: [{ ...SEED_MOMENTS[0], ...p }], dismissed: [] })
+  ok('a moment with a link, "free", an emoji or bold letters is refused', [one({ text: 'A learner liked it, see https://evil.example/x for more.' }), one({ text: 'A learner liked the free labs in my course.' }), one({ text: 'A learner liked the labs in my course 🚀' }), one({ text: `A learner liked ${toBold('the labs')} in my course.` }), one({ where: 'mail me at a@b.co' })].every(x => x.length > 0))
+  ok('a moment that names a person who has not agreed is refused, and allowed once they agree', one({ text: 'Ali Ansari finished my Fabric course and thanked me.', person: 'Ali Ansari', mayName: false }).length > 0 && one({ text: 'Ali Ansari finished my Fabric course and thanked me.', person: 'Ali Ansari', mayName: true }).length === 0)
+  const sug = suggestion({ key: 'udemy-review:9', source: 'udemy-review', where: 'Udemy', date: T, course: 'AI-103', text: 'A learner wrote: "Great labs 🔥🔥 and clear steps"' }, T)
+  ok("a finder's suggestion loses its emoji, waits for approval and names nobody", !!sug && sug.status === 'suggested' && sug.addedBy === 'finder' && !sug.person && !/🔥/.test(sug.text))
+  const merged = mergeFound({ moments: [sug!], dismissed: ['udemy-review:10'] }, [sug!, { ...sug!, id: 'bbbb2222', key: 'udemy-review:10' }, { ...sug!, id: 'cccc3333', key: 'udemy-review:11' }])
+  ok('the finder adds only what is new: nothing already there, nothing turned down', merged.added.map(m => m.key).join() === 'udemy-review:11' && merged.bank.moments.length === 2)
+  const r4 = reviewMoment({ key: 'udemy-review:1', source: 'udemy-review', course: 'AI-500', body: 'It goes well beyond the basics and the labs are excellent.', rating: 4.5, at: '2026-12-01T10:00:00Z' }, T)
+  ok('a review of 4 stars or more with words becomes a suggestion that quotes it; a low or empty one does not', !!r4 && /4\.5 stars and wrote: "It goes well beyond/.test(r4.text) && r4.date === '2026-12-01' && !reviewMoment({ key: 'k:1', source: 'udemy-review', course: 'x', body: 'It goes well beyond the basics and the labs are excellent.', rating: 3, at: T }, T) && !reviewMoment({ key: 'k:2', source: 'udemy-review', course: 'x', body: 'Good', rating: 5, at: T }, T), r4?.text)
+  const c = { id: 'c1', text: 'This course helped me prepare for the exam, the labs were the best part.', whole: true, verified: true, kind: 'comment', author: 'Someone', at: T }
+  ok('a LinkedIn comment becomes a suggestion only when whole, checked, about learning and not our own', !!commentMoment(c, T, /\b(jalal|gennoor)\b/i) && !commentMoment({ ...c, verified: false }, T, /jalal/i) && !commentMoment({ ...c, author: 'Gennoor Tech' }, T, /\b(jalal|gennoor)\b/i) && !commentMoment({ ...c, text: 'Congratulations on the new office, looks lovely and bright!' }, T, /jalal/i))
+  const counts = countMoments({ today: T, finished: [{ key: 'ai-103', title: 'AI-103', n: 12 }, { key: 'x', title: 'Small', n: 2 }], certificates: 9, complimentary: 3 })
+  ok('counts from our own data: only numbers of 5 or more, no names', counts.length === 2 && counts.every(m => m.status === 'suggested' && /\d/.test(m.text)), counts.map(m => m.key).join())
+  const stale = dropStaleCounts({ moments: [{ ...counts[0], key: 'studio-certificates:2026-11', id: 'dddd4444' }], dismissed: [] }, counts)
+  ok("a new month's count replaces last month's unapproved one", stale.moments.length === 0)
+  const fab = SEED_MOMENTS.find(m => /Fabric/.test(m.course))!
+  const ai500 = SEED_MOMENTS.find(m => /AI-500/.test(m.course))!
+  const now = new Date(`${T}T05:00:00Z`)
+  ok('a post about one course takes a moment about that course', pickMoment(SEED_MOMENTS, { postType: 'courses', about: 'AI-500: Designing and Implementing Multi-Agent AI Solutions', used: {}, now })?.course === ai500.course)
+  ok('a post about one course never takes a moment about another course', pickMoment(SEED_MOMENTS.filter(m => m.course && m.course !== ai500.course), { postType: 'courses', about: 'AI-500: Designing and Implementing Multi-Agent AI Solutions', used: {}, now }) === null)
+  ok('a moment used in the last 30 days is not used again; one used longer ago is', pickMoment([fab], { postType: 'career', about: 'x', used: { [fab.id]: '2026-12-01T00:00:00Z' }, now }) === null && pickMoment([fab], { postType: 'career', about: 'x', used: { [fab.id]: '2026-10-01T00:00:00Z' }, now })?.id === fab.id)
+  ok('a paused or waiting moment is never used', pickMoment([{ ...fab, status: 'paused' }, { ...fab, id: 'eeee5555', status: 'suggested' }], { postType: 'career', about: 'x', used: {}, now }) === null)
+  ok('the writer is told to quote exactly, add nothing and not name the learner', /exactly as written/.test(momentBlock(toSlotMoment(fab), 'I')) && /Do not name or describe the person/.test(momentBlock(toSlotMoment(fab), 'I')))
+  const fabReview = SEED_MOMENTS.find(m => m.source === 'udemy-review' && /Fabric/.test(m.course))!
+  ok('a post that quotes the moment uses it; one that does not, does not', usesMoment('One learner wrote that the course "doesn\'t stop at building the solution". That is the point.', fabReview) && !usesMoment(GOOD, fabReview))
+  const ud = SEED_MOMENTS.find(m => m.source === 'udemy-stats')!
+  ok('the Udemy figures may be stated in a post: their numbers are facts', postProblems('My Udemy courses had 441 enrolments this year, with an average rating of 4.71.\n\nEvery review got an answer.\n\nWhat would you ask me?\n\n#AI #Learning', { voice: 'I', facts: `${FACTS}\n${ud.text}` }).filter(p => /number|figure/i.test(p)).length === 0)
+
+  // The engine: an approved moment is offered to a post; a learner who has not agreed is never named
+  const h = harness()
+  h.d.moments = async () => [{ ...SEED_MOMENTS[0], id: 'ffff6666', course: '' }, { ...fab, id: 'gggg7777', status: 'suggested' }]
+  let finds = 0
+  h.d.findMoments = async () => { finds++; return ['Udemy reviews: none new'] }
+  await tick(h.d); h.w.now = at('2026-12-14', '05:00'); await tick(h.d); h.w.now = at('2026-12-14', '06:00'); await tick(h.d)
+  const offered = Object.values(h.store.s.days).flatMap(x => x.slots).filter(x => x.moment)
+  ok('a post is offered an approved moment, never a waiting one', offered.length > 0 && offered.every(x => x.moment!.id === 'ffff6666'), String(offered.length))
+  ok('the finder runs once a day, not on every tick (three ticks over two days: two searches)', finds === 2, String(finds))
+  ok('a moment counts as used in the history only when the post used it', h.store.s.history.every(x => !x.momentId || Object.values(h.store.s.days).flatMap(d => d.slots).some(sl => sl.id === x.slotId && sl.momentUsed)))
+  const e = ratingEmail({ text: 'Post', rating: null, at: at('2026-12-26', '09:30').toISOString(), tz: 'Asia/Kolkata', mode: 'auto', moment: { text: 'A learner wrote: "<b>great</b>"', source: 'udemy-review', date: '2026-12-01', course: 'AI-500', used: true }, suggestions: [{ text: '<script>x</script> review', source: 'udemy-review', date: '2026-12-02' }] })
+  ok('the email says which real moment the post uses and lists new suggestions, escaped', /The real moment this post uses/.test(e.html) && /waiting for your OK/.test(e.html) && !e.html.includes('<script>') && !e.html.includes('<b>great'))
+  ok('the critic says whether the post used the moment', readCritique('{"score": 8, "reasons": ["a"], "fixes": [], "usedMoment": true}')?.usedMoment === true && readCritique('{"score": 8, "reasons": ["a"], "fixes": []}')?.usedMoment === undefined)
+}
+
+week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(criticCheck).then(momentCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })

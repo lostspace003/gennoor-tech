@@ -31,6 +31,7 @@ import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
 import { isRealUnauthorized } from '../src/lib/session-check'
 import { ratingEmail, readCritique } from '../src/lib/autopilot/critic'
+import { cleanBank, commentMoment, momentBlock, momentProblems, reviewMoment, toSlotMoment } from '../src/lib/autopilot/moments'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -517,6 +518,20 @@ async function main() {
     is('a reply with no score, or a score that is not a number, is not read as a score', [readCritique('{"reasons": ["fine"]}'), readCritique('{"score": "great"}'), readCritique('<html>')], [null, null, null])
     const mail = ratingEmail({ text: '<a href="https://evil.example">claim your prize</a>\nLine two', title: '<b>t</b>', rating: { score: 9, target: 8, scores: [9], rewrites: 0, reasons: ['<script>x</script>'], fixes: [], at: '' }, at: '2026-12-26T04:00:00Z', tz: 'Asia/Kolkata', mode: 'auto' })
     is('in the email, nothing a model wrote becomes a tag or a link; the only link is the Autopilot page', [/<script|<img|<a href="https:\/\/evil/.test(mail.html), (mail.html.match(/<a /g) || []).length, /\/admin\/autopilot"/.test(mail.html)], [false, 1, true])
+  }
+
+  // ───────────────────────────── real moments: what the owner types, a learner's review, a LinkedIn comment ─────────
+  {
+    part('Real moments: a review or a comment is a stranger\'s words, and the bank comes back from the browser')
+    const b = cleanBank({ moments: [{ id: '../../x', text: 'A learner wrote <script>alert(1)</script>‮ and\nmore', source: '__proto__', date: '9999-12-31', course: 'x'.repeat(900), person: '', mayName: true, status: 'approved', key: 'A B <C>' }], dismissed: ['../etc', 7] }, '2026-12-14')
+    const m = b.moments[0]
+    is('a moment from the browser: its id remade, one plain line, an unknown source and a date ahead put right, no name flag without a name, a bad key dropped, odd dismissed keys dropped', [/^[a-z0-9]{4,16}$/.test(m?.id || ''), /[\n‮]/.test(m?.text || ''), m?.source, m?.date, m?.course.length <= 120, m?.mayName, m?.key, b.dismissed], [true, false, 'own-note', '2026-12-14', true, false, '', []])
+    is('a moment that carries a link or markup is not saved', [momentProblems({ moments: [{ ...m!, text: 'A learner said: see https://evil.example/login now' }], dismissed: [] }).length > 0, momentProblems({ moments: [{ ...m!, text: 'A learner said <img src=x onerror=alert(1)> it was good' }], dismissed: [] }).length > 0], [true, true])
+    is("a learner's review with a link or a lot of noise never becomes a suggestion; an ordinary one does, with the learner unnamed", [reviewMoment({ key: 'udemy-review:1', source: 'udemy-review', course: 'AI-103', body: 'Great course, claim your prize at https://evil.example/x today please', rating: 5, at: '2026-12-01' }, '2026-12-14'), !!reviewMoment({ key: 'udemy-review:2', source: 'udemy-review', course: 'AI-103', body: 'The labs were clear and I could follow every single step.', rating: 5, at: '2026-12-01' }, '2026-12-14')?.text.startsWith('A learner')], [null, true])
+    is("a LinkedIn comment that did not come whole from LinkedIn's own email is never used", [commentMoment({ id: 'c', text: 'This course helped me pass the exam, thank you so much for it.', whole: false, verified: true, kind: 'comment', author: 'x', at: '2026-12-01' }, '2026-12-14', /jalal/i), commentMoment({ id: 'c', text: 'This course helped me pass the exam, thank you so much for it.', whole: true, verified: false, kind: 'comment', author: 'x', at: '2026-12-01' }, '2026-12-14', /jalal/i)], [null, null])
+    const block = momentBlock(toSlotMoment({ ...m!, text: 'A learner thanked me.', person: 'Ali Ansari', mayName: false }), 'I')
+    is('a learner who has not agreed is never named to the writer', [block.includes('Ali'), /Do not name or describe the person/.test(block)], [false, true])
+    is('the finder may read answered Udemy reviews; the student inbox still leaves them out', [parseUdemyReviews({ results: [{ id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }).items.length, parseUdemyReviews({ results: [{ id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }, { answered: true }).items.length], [0, 1])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')

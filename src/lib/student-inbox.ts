@@ -70,15 +70,18 @@ export function parseUdemyQuestions(json: unknown): { items: Omit<InboxItem, 'st
   return { items, next: nextUdemy(j?.next) }
 }
 
-/** Pure: one page of Udemy's taught-courses/reviews answer. Only reviews with words, and none already answered. */
-export function parseUdemyReviews(json: unknown): { items: Omit<InboxItem, 'status'>[]; next: string | null } {
+/**
+ * Pure: one page of Udemy's taught-courses/reviews answer. Only reviews with words, and none already answered, unless
+ * `answered` is set (the autopilot's real moments read every review with words: lib/autopilot/moments-live.ts).
+ */
+export function parseUdemyReviews(json: unknown, o: { answered?: boolean } = {}): { items: Omit<InboxItem, 'status'>[]; next: string | null } {
   const j = json as { results?: unknown[]; next?: unknown } | null
   const items: Omit<InboxItem, 'status'>[] = []
   for (const x of Array.isArray(j?.results) ? j!.results!.slice(0, 200) : []) {
     const r = x as Record<string, any>
     const id = digits(r?.id), courseId = digits(r?.course?.id)
     const body = line(htmlToPlain(r?.content), INBOX_LIMITS.body)
-    if (!id || !courseId || !body || r.response) continue
+    if (!id || !courseId || !body || (r.response && !o.answered)) continue
     const rating = typeof r.rating === 'number' && r.rating >= 0 && r.rating <= 5 ? r.rating : undefined
     items.push({ key: `udemy-review:${id}`, source: 'udemy-review', course: line(r.course?.title, 160) || 'A Udemy course', courseRef: courseId, ref: id,
       who: shortName(r.user?.display_name || r.user?.title), title: rating !== undefined ? `${rating} stars` : 'Review', body, ...(rating !== undefined ? { rating } : {}), at: line(r.created, 40) })

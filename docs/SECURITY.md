@@ -155,6 +155,21 @@ goes into a request only when it matches `urn:li:share:<digits>` or `urn:li:ugcP
 kept from the answers, a Udemy link is kept only for a udemy.com course page, and a Udemy title loses markup and
 control characters. `npx tsx scripts/attack-check.ts`, part 9.
 
+**Real moments** (admin centre, Autopilot, "Real moments"; owner, 14 December 2026) are true moments from teaching
+that a post may use as its proof: a learner's review, a learner's post, a number from our own data. Only ADMIN_USERS
+may read, change or search (`verifyAdmin` on every door of `/api/admin/autopilot/moments`; a search at most once a
+minute). What arrives goes through `cleanBank` in `src/lib/autopilot/moments.ts`: known fields only, one plain line
+each, cut to length, at most 150 moments, an id and a key of our own shape, a source from our list, a date not in the
+future, and a "may be named" mark only where a name is given. `momentProblems` then refuses a link or an email address,
+"free", restyled letters, emoji and symbols, and a moment that names a person who has not agreed. What the daily search
+finds (Udemy reviews through the instructor API, Learning Studio reviews and completion feedback, LinkedIn comments
+read whole and checked from LinkedIn's own emails, counts from our learner data with staff and test accounts left out)
+goes through `suggestion`: emoji taken out, the person never named, and it waits as "suggested" until the owner
+approves it; a suggestion he turns down is never suggested again. Nothing is read from LinkedIn's site or any other
+site. The moment given to a writer says not to name the person unless they agreed, and `ruleProblems` in the engine
+holds a post that names them. **What this does not do:** a learner's words are quoted as written, so the owner reads
+each suggestion before approving it. `npx tsx scripts/attack-check.ts`, "Real moments".
+
 ### What students write, and the replies (Student inbox)
 
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour

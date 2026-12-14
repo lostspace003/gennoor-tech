@@ -16,6 +16,8 @@ import { ENDINGS, SHAPES } from './weekly'
 import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 import { IMPROVE_NOTES, criticInstructions, readCritique, type Critique } from './critic'
+import { momentBlock } from './moments'
+import { findMoments, loadMoments } from './moments-live'
 
 const FILE = 'autopilot/state.json'
 const TEXT_MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
@@ -255,6 +257,8 @@ export function weeklyRequest(slot: Slot, factSheetIn: string[], notes: string[]
     slot.topic ? `THE NEWS STORY:\n${sourcesText(slot.topic)}` : '',
     recentWork.length ? `\nWHAT IS NEW IN MY WORK (for the angle; facts you may use):\n${recentWork.map(f => `- ${f}`).join('\n')}` : '',
     slot.context?.length ? `\nTHE MARKET THIS WEEK (for the angle; facts you may use, with their dates):\n${slot.context.map(c => `- ${c.title} (${c.date || 'recent'}): ${(c.facts || []).join(' ')}`).join('\n')}` : '',
+    // The one real moment this post may use (moments.ts): no other learner story, quote or number of that kind.
+    slot.moment ? `\n${momentBlock(slot.moment, voice)}` : '\nNo real learner moment is given for this post: speak of learners only as a general pattern from teaching, with no particular learner, quote or learner number.',
   ].filter(x => x !== undefined).join('\n')
   const shape = `Opening: ${SHAPES[slot.shape || ''] || SHAPES.tension}\nEnding: ${ENDINGS[slot.ending || ''] || ENDINGS.question}`
   const brief = buildBrief({ rules: `Kind of post: ${POST_TYPE_BRIEF[slot.postType || ''] || ''}\nPosted on: ${voice === 'I' ? "the owner's own LinkedIn profile" : 'the Gennoor Tech company page'}.\n${shape}`, notes, openings: recentHooks }, BRIEF_MAX)
@@ -392,6 +396,9 @@ export function liveDeps(): Deps {
     critique: ({ slot, text }) => retry(() => critiqueWeekly(slot, text), sleep, 2),
     improve: ({ slot, text, critique }) => retry(() => improveWeekly(slot, text, critique), sleep, 2),
     setText: async (id, text) => { if (!(await mutateDraft(id, x => { x.text = text }))) throw new Error('draft not found') },
+    // Real moments (owner, 14 December 2026): the bank, and the daily search of the owner's own sources.
+    moments: async () => (await loadMoments()).moments,
+    findMoments: now => findMoments(now),
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null

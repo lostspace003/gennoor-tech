@@ -279,6 +279,19 @@ who already work with AI, in plain text, and short.
   out (India time) and where to edit it. In review mode the email carries the Approve and Skip buttons. The score shows
   on the post on the Autopilot page. A critic that does not answer never stops a post: it goes out unscored, and the
   email says so. Settings: `Config.critic` (on, target, rewrites, email), changed through the Autopilot address.
+- **Real moments** (owner, 14 December 2026: "we want to use this real moment from the autopilot", then "It can search
+  for the moment also"). A post may use one true moment from teaching as its proof: a learner's review, a learner's
+  post, a number from the owner's own data. They are kept on the Autopilot page, under "Real moments"
+  (`src/lib/autopilot/moments.ts`, stored in `autopilot/moments.json`). The owner adds, edits, pauses or removes them; a
+  person is named only when he ticks that they agreed. Once a day, at the research time, the autopilot searches his own
+  sources (`findMoments` in `moments-live.ts`): Udemy reviews of 4 stars or more with words, Learning Studio reviews
+  and completion feedback, LinkedIn comments read from LinkedIn's own emails, and counts from the Learning Studio and
+  complimentary access. What it finds waits as a suggestion, anonymised, until he presses Approve; the post email lists
+  new suggestions. A post is offered at most one approved moment, about its own course when it is about one, and never
+  one used in the last 30 days (`pickMoment`). The writer must quote it exactly or retell it with nothing added; the
+  critic scores a faithful use highest and anything invented as a broken rule, and says whether the post used it; the
+  email names the moment. With no moment, a post speaks of learners only as a general pattern. The first four moments
+  were seeded on 14 December 2026 from the owner's Udemy dashboard and a learner's LinkedIn post, unnamed.
 - **Planned 7 days ahead** (`planWeek` in `src/lib/autopilot/engine.ts`), and each day's plan is shown on the Autopilot page.
   The kinds take turns (`nextProfileType` in `src/lib/autopilot/weekly.ts`). No two posts of the same kind come in a row.
   News is at most one post in any three. Courses and the partner network come up most. A news post finds its story
