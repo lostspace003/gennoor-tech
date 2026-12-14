@@ -26,6 +26,8 @@ import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/st
 import { cleanFirstComment, commentHasLink } from '../src/lib/social/first-comment'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
+import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
+import { isRealUnauthorized } from '../src/lib/session-check'
 
 let bad = 0
 const is = (what: string, got: unknown, want: unknown) => {
@@ -417,6 +419,21 @@ async function main() {
   is('a run report is two whole numbers, passed never more than total', [cleanRunReport({ total: 6, passed: 7 }), cleanRunReport({ total: '6', passed: '6' }), cleanRunReport({ total: 1e9, passed: 0 }), cleanRunReport({ total: 6, passed: 1.5 })], [null, { total: 6, passed: 6 }, null, null])
   const codingItem = (files: unknown) => { try { parseCodingItem({ id: 'c1', type: 'coding', title: 'T', language: 'python', instructions: 'x', starter: files, tests: [{ name: 'test_x.py', content: '' }], solution: [{ name: 'exercise.py', content: '' }] }); return 'accepted' } catch { return 'refused' } }
   is('a package file name is a Python module name, never a path', ['../x.py', 'a/b.py', 'C:\\x.py', '.env', 'exercise.py'].map(n => codingItem([{ name: n, content: '' }])), ['refused', 'refused', 'refused', 'refused', 'accepted'])
+
+  // ───────────────────────────────────────── 15. the course import job ─────────────────────────────────────────
+  part('15. A course import job names only its own blob, keeps no SAS, and reads only its own container')
+  is('a job id cannot name another blob', ['../lms-catalog/ai-103', 'x/y', '', 'job-1234abcd'].map(isJobId), [false, false, false, true])
+  {
+    const j = newJob({ id: 'job-1234abcd', source: { account: 'acct', container: 'genai-eng' }, options: { slug: 'genai-eng' }, now: 0 })
+    const stored = JSON.stringify(j)
+    is('the stored job holds no SAS token', /sig=|sv=|\?s[pert]=/.test(stored), false)
+    is('the job view shows no lock and no options', Object.keys(jobView({ ...j, lockId: 'l', lockUntil: 1 }, 0)).filter(k => ['lockId', 'lockUntil', 'options', 'source'].includes(k)), [])
+    const job = readFileSync(join(process.cwd(), 'src/lib/lms-import-job.ts'), 'utf8')
+    is('a round refuses a link to another container', /container !== job\.source\.container \|\| account !== job\.source\.account/.test(job), true)
+    const routes = ['src/app/api/admin/lms/import/route.ts', 'src/app/api/admin/lms/import/run/route.ts', 'src/app/api/admin/lms/courses/copy/route.ts'].map(f => readFileSync(join(process.cwd(), f), 'utf8'))
+    is('every import and count address is behind verifyAdmin', routes.map(r => (r.match(/const \{ authorized \} = await verifyAdmin\(req\)/g) || []).length), [2, 1, 1])
+  }
+  is('only our own 401 signs an admin out (a timeout page never does)', [isRealUnauthorized(401, '{"error":"Unauthorized"}'), isRealUnauthorized(401, '<html/>'), isRealUnauthorized(504, '')], [true, false, false])
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)

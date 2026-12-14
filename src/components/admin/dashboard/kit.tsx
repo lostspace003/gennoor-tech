@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Download } from 'lucide-react'
 import { Section, Tile, btn, small } from '@/components/admin/ui'
 import { ADMIN_GLOSSARY as GLOSSARY_BY_NAME } from '@/lib/admin-glossary'
+import { isRealUnauthorized } from '@/lib/session-check'
 import { AreaChart, BarChart, StackedBar, type Point } from '@/components/admin/charts'
 
 /**
@@ -33,8 +34,12 @@ export function useFigures<T>(url: string, body: unknown = undefined, opts: { me
       const r = await fetch(url, method === 'POST'
         ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gn-Read': '1' }, body: key, cache: 'no-store' }
         : { cache: 'no-store' })
-      if (r.status === 401) { window.location.assign(`/admin/login?callbackUrl=${encodeURIComponent(window.location.pathname)}`); return }
-      const j = await r.json().catch(() => null)
+      const text = await r.text().catch(() => '')
+      // Only our own "Unauthorized" signs out; a timeout page, a 5xx or a proxy's 401 is an error on the card
+      if (isRealUnauthorized(r.status, text)) { window.location.assign(`/admin/login?callbackUrl=${encodeURIComponent(window.location.pathname)}`); return }
+      let j: any = null
+      try { j = JSON.parse(text) } catch { j = null }
+      if (!j && mine === seq.current && r.status >= 500) { setError('The server took too long or restarted. Press Retry, nothing is lost.'); return }
       if (mine !== seq.current) return
       if (!r.ok || !j) { setError((j && (j.error as string)) || `the server answered ${r.status}`); return }
       setData(j as T); setError(''); setReadAt(new Date().toISOString())

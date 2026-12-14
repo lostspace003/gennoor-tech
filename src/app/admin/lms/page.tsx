@@ -4,6 +4,40 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronRight, GraduationCap, Loader2, RefreshCw, SearchX, UploadCloud } from 'lucide-react'
 import { AdminPage, EmptyState, Notice, Pill, Segmented, askFor, btn, btnPrimary, card, field, small } from '@/components/admin/ui'
 import { EMPTY_CUSTOM, TRACKS, mergedOptions, type CustomTaxonomy, type Facet } from '@/lib/lms-taxonomy'
+import ImportProgress from '@/components/admin/ImportProgress'
+import { AdminFetchError, adminJson } from '@/lib/admin-fetch'
+import type { JobView } from '@/lib/lms-import-progress'
+
+/** What a lost or cut-off import answer says (App Service's timeout page, a restart): the job itself is safe. */
+const IMPORT_SLOW = 'The server took too long or restarted; press Continue, nothing is lost.'
+/** Imports started in this browser, by course slug: { [slug]: { id, at } }. Reloading the page shows the import again. */
+const IMPORTS_KEY = 'gennoor.admin.lmsImports'
+/** The container link of an import, kept in this tab only (never on the server): rounds need it to read the package. */
+const sasKey = (id: string) => `gennoor.admin.lmsImport.sas.${id}`
+/** A finished import stays on the page this long after a reload, so its summary is not lost. */
+const SHOW_DONE_MS = 30 * 60_000
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
+
+type Remembered = Record<string, { id: string; at: number }>
+function readRemembered(): Remembered {
+  try { return JSON.parse(localStorage.getItem(IMPORTS_KEY) || '{}') || {} } catch { return {} }
+}
+function remember(job: JobView) {
+  try {
+    const m = readRemembered()
+    for (const k of Object.keys(m)) if (m[k].id === job.id) delete m[k]
+    m[job.slug] = { id: job.id, at: job.createdAt }
+    localStorage.setItem(IMPORTS_KEY, JSON.stringify(m))
+  } catch { /* private window: the import still runs, it is just not shown again after a reload */ }
+}
+function forget(id: string) {
+  try {
+    const m = readRemembered()
+    for (const k of Object.keys(m)) if (m[k].id === id) delete m[k]
+    localStorage.setItem(IMPORTS_KEY, JSON.stringify(m))
+    sessionStorage.removeItem(sasKey(id))
+  } catch { /* nothing kept */ }
+}
 
 interface Row {
   slug: string
@@ -21,7 +55,11 @@ interface Row {
   builtIn?: boolean
   lessons?: { id: string; title: string; section: string }[]
   copy: { total: number; success: number; pending: number; failed: number; missing: number } | null
+  /** the file count has been asked for (a null copy after that = could not be counted) */
+  copyRead?: boolean
 }
+
+const finishedCopy = (r: Row) => !!r.copy && r.copy.total > 0 && r.copy.success === r.copy.total
 
 /** "+ Add new" box for one filter: creates a custom value, saves it, and hands the new value back. */
 function AddNew({ facet, noun, onAdded }: { facet: Facet; noun: string; onAdded: (name: string, id: string, custom: CustomTaxonomy) => void }) {
@@ -33,9 +71,7 @@ function AddNew({ facet, noun, onAdded }: { facet: Facet; noun: string; onAdded:
     setBusy(true)
     setNote(null)
     try {
-      const r = await fetch('/api/admin/lms/taxonomy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ facet, name }) })
-      const d = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(d.error || 'Could not add it.')
+      const d = await adminJson('/api/admin/lms/taxonomy', { json: { facet, name } })
       setNote({ ok: true, text: `Added "${d.name}". It is now in this list, and in the public filters once a course uses it.` })
       setName('')
       onAdded(d.name, d.id, d.custom)
@@ -99,6 +135,8 @@ function Checks({ label, options, value, onChange }: { label: string; options: r
 
 export default function AdminLmsPage() {
   const [rows, setRows] = useState<Row[]>([])
+  const rowsRef = useRef<Row[]>([])
+  rowsRef.current = rows
   const [topMsg, setTopMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [courseQ, setCourseQ] = useState('')
   const [pubShown, setPubShown] = useState<'all' | 'published' | 'draft'>('all')
@@ -120,8 +158,15 @@ export default function AdminLmsPage() {
   const [assetUrl, setAssetUrl] = useState('')
   const [assetMsg, setAssetMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [assetBusy, setAssetBusy] = useState(false)
-  const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  // The import job on screen, whether this tab is driving its rounds, and what went wrong in this tab
+  const [job, setJob] = useState<JobView | null>(null)
+  const [driving, setDriving] = useState(false)
+  const [driveError, setDriveError] = useState<string | null>(null)
+  const drivingRef = useRef(false)
+  const unmounted = useRef(false)
+  const [starting, setStarting] = useState(false)
+  const busy = starting || driving || job?.status === 'running'
   const [custom, setCustom] = useState<CustomTaxonomy>(EMPTY_CUSTOM)
   const opts = mergedOptions(custom)
   const [lessonSlug, setLessonSlug] = useState('')
@@ -129,16 +174,41 @@ export default function AdminLmsPage() {
   const [lessonTitle, setLessonTitle] = useState('')
   const [lessonMsg, setLessonMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
+  // One course counted per request, one request at a time: counting is the slow part (lms-copy-status.ts)
+  const countingNow = useRef(false)
+  const countCopies = useCallback(async (list: Row[]) => {
+    if (countingNow.current || !list.length) return
+    countingNow.current = true
+    try {
+      for (const r of list) {
+        let copy: Row['copy'] = null
+        try {
+          copy = (await adminJson<{ copy: Row['copy'] }>(`/api/admin/lms/courses/copy?slug=${encodeURIComponent(r.slug)}`)).copy
+        } catch { /* shown as "storage status unavailable" */ }
+        setRows(rs => rs.map(x => (x.slug === r.slug ? { ...x, copy: copy ?? x.copy, copyRead: true } : x)))
+      }
+    } finally {
+      countingNow.current = false
+    }
+  }, [])
+
   const load = useCallback(async () => {
     // One request at a time: a slow answer is never overtaken by the next one
     if (loadingNow.current) return
     loadingNow.current = true
     setRefreshing(true)
     try {
-      const r = await fetch('/api/admin/lms/courses', { cache: 'no-store' })
-      if (!r.ok) throw new Error(String(r.status))
-      setRows((await r.json()).courses)
+      const d = await adminJson<{ courses: Row[] }>('/api/admin/lms/courses')
+      // The list comes at once; counts of courses still copying are filled in afterwards, one course at a time
+      const prev = rowsRef.current
+      const next = d.courses.map(c => {
+        if (c.copy) return { ...c, copyRead: true }
+        const old = prev.find(p => p.slug === c.slug)
+        return old ? { ...c, copy: old.copy, copyRead: old.copyRead } : c
+      })
+      setRows(next)
       setListState('ready')
+      void countCopies(next.filter(r => !finishedCopy(r)))
     } catch {
       // Keep a list that is already on screen; only an empty page says it failed
       setListState(s => (s === 'ready' ? s : 'failed'))
@@ -146,7 +216,7 @@ export default function AdminLmsPage() {
       loadingNow.current = false
       setRefreshing(false)
     }
-  }, [])
+  }, [countCopies])
 
   useEffect(() => {
     fetch('/api/admin/lms/taxonomy', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(d => d && setCustom(d.custom)).catch(() => {})
@@ -154,43 +224,119 @@ export default function AdminLmsPage() {
 
   useEffect(() => { load() }, [load])
 
-  // Ask again every 15 seconds only while files are being copied; a finished list does not change by itself
-  const copying = busy || rows.some(r => !!r.copy && r.copy.pending > 0)
+  // Count again every 15 seconds only the courses whose files are still copying (the server counts each at most
+  // once per 30 s); a finished course is never counted again, and the list itself is not read again
+  const stillCopying = rows.filter(r => !!r.copy && r.copy.pending > 0)
+  const copyingKey = stillCopying.map(r => r.slug).join(',')
   useEffect(() => {
-    if (!copying) return
-    const t = setInterval(load, 15_000)
+    if (!copyingKey) return
+    const t = setInterval(() => { void countCopies(rowsRef.current.filter(r => !!r.copy && r.copy.pending > 0)) }, 15_000)
     return () => clearInterval(t)
-  }, [copying, load])
+  }, [copyingKey, countCopies])
+
+  /**
+   * Drive an import: one round after another (each under 90 s on the server) until it is done or stops.
+   * A cut-off answer (timeout page, restart) is tried again by itself a few times: the job resumes where it was.
+   */
+  const drive = useCallback(async (id: string, link: string, resume: boolean) => {
+    if (drivingRef.current) return
+    drivingRef.current = true
+    setDriving(true)
+    setDriveError(null)
+    let lost = 0
+    let resumeNext = resume
+    try {
+      while (!unmounted.current) {
+        try {
+          const r = await adminJson<{ job: JobView; busy: boolean; waitMs: number }>('/api/admin/lms/import/run', { json: { jobId: id, sasUrl: link, resume: resumeNext }, slowMessage: IMPORT_SLOW })
+          resumeNext = false
+          lost = 0
+          setJob(r.job)
+          remember(r.job)
+          if (r.job.status === 'done') { load(); break }
+          if (r.job.status !== 'running') break
+          if (r.busy || r.waitMs) await sleep(r.waitMs || 3000)
+        } catch (e: any) {
+          if (e instanceof AdminFetchError && e.notJson && ++lost <= 3) { await sleep(5000); continue }
+          setDriveError(e?.message || IMPORT_SLOW)
+          break
+        }
+      }
+    } finally {
+      drivingRef.current = false
+      setDriving(false)
+    }
+  }, [load])
 
   const importCourse = async () => {
-    setBusy(true)
+    setStarting(true)
     setMsg(null)
+    setDriveError(null)
     try {
-      // Big courses are thousands of small files: keep calling until nothing is left to start.
-      let d: any
-      for (let round = 1; round <= 200; round++) {
-        const r = await fetch('/api/admin/lms/import', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sasUrl, slug: slug || undefined, vendor: vendor || undefined, kind: kind || undefined, topics: impTopics.length ? impTopics : undefined, domains: impDomains }),
-        })
-        d = await r.json()
-        if (!r.ok) throw new Error(d.error || 'Import failed')
-        setMsg({ ok: true, text: `Copying ${d.title}… ${d.remaining > 0 ? `${d.remaining} files still to start` : 'all files started'}` })
-        if (!d.remaining) break
-      }
-      setMsg({
-        ok: true,
-        text: `${d.title}: ${d.stats.lectures} lectures, ${d.stats.quizzes} quizzes, ${d.stats.coding ? `${d.stats.coding} coding exercises, ` : ''}${d.files} files. ${d.protected ? 'Video is encrypted.' : 'Older package: video is NOT encrypted - rebuild it with the Studio package tool.'} Saved as a draft - publish it when every file shows as copied.`,
+      const d = await adminJson<{ job: JobView }>('/api/admin/lms/import', {
+        json: { sasUrl, slug: slug || undefined, vendor: vendor || undefined, kind: kind || undefined, topics: impTopics.length ? impTopics : undefined, domains: impDomains },
+        slowMessage: IMPORT_SLOW,
       })
+      const link = sasUrl.trim()
+      try { sessionStorage.setItem(sasKey(d.job.id), link) } catch { /* kept in memory for this run only */ }
+      remember(d.job)
+      setJob(d.job)
       setSasUrl('')
-      load()
+      void drive(d.job.id, link, false)
     } catch (e: any) {
       setMsg({ ok: false, text: e.message })
     } finally {
-      setBusy(false)
+      setStarting(false)
     }
   }
+
+  const linkFor = (id: string) => {
+    try { return sessionStorage.getItem(sasKey(id)) || '' } catch { return '' }
+  }
+
+  const continueImport = () => {
+    if (!job) return
+    const link = linkFor(job.id) || sasUrl.trim()
+    if (!link) { setDriveError('Paste the container link under "Add a new course", then press Continue import.'); return }
+    try { sessionStorage.setItem(sasKey(job.id), link) } catch { /* memory only */ }
+    void drive(job.id, link, true)
+  }
+
+  // After a reload: show the import started in this browser that is still going, stopped, or just finished
+  useEffect(() => {
+    unmounted.current = false
+    ;(async () => {
+      const list = Object.values(readRemembered()).sort((a, b) => b.at - a.at).slice(0, 5)
+      for (const { id } of list) {
+        try {
+          const d = await adminJson<{ job: JobView }>(`/api/admin/lms/import?id=${encodeURIComponent(id)}`)
+          const j = d.job
+          if (j.status === 'done' && Date.now() - (j.createdAt + j.elapsedMs) > SHOW_DONE_MS) { forget(id); continue }
+          setJob(j)
+          const link = linkFor(id)
+          if (j.status === 'running' && link) void drive(id, link, false)
+          return
+        } catch (e: any) {
+          if (e instanceof AdminFetchError && e.status === 404) forget(id)
+        }
+      }
+    })()
+    return () => { unmounted.current = true }
+  }, [drive])
+
+  // While an import runs, read where it stands every 2.5 seconds (a round saves its progress as it goes)
+  const jobId = job?.id
+  const jobRunning = job?.status === 'running'
+  useEffect(() => {
+    if (!jobId || !jobRunning) return
+    const t = setInterval(async () => {
+      try {
+        const d = await adminJson<{ job: JobView }>(`/api/admin/lms/import?id=${encodeURIComponent(jobId)}`)
+        setJob(cur => (cur && cur.id === d.job.id && cur.updatedAt > d.job.updatedAt ? cur : d.job))
+      } catch { /* the next reading tries again */ }
+    }, 2500)
+    return () => clearInterval(t)
+  }, [jobId, jobRunning])
 
   const publish = async (row: Row, published: boolean) => {
     await fetch('/api/admin/lms/publish', {
@@ -209,13 +355,12 @@ export default function AdminLmsPage() {
       field: { label: `Type ${row.slug} to confirm`, placeholder: row.slug, mustBe: row.slug },
     })
     if (typed === null) return
-    const res = await fetch('/api/admin/lms/delete', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: row.slug, confirm: typed.trim() }),
-    })
-    const body = await res.json().catch(() => ({}))
-    setTopMsg(res.ok ? { ok: true, text: `Deleted ${row.title}.` } : { ok: false, text: body.error || 'Could not delete.' })
+    try {
+      await adminJson('/api/admin/lms/delete', { json: { slug: row.slug, confirm: typed.trim() } })
+      setTopMsg({ ok: true, text: `Deleted ${row.title}.` })
+    } catch (e: any) {
+      setTopMsg({ ok: false, text: e.message || 'Could not delete.' })
+    }
     load()
   }
 
@@ -253,7 +398,7 @@ export default function AdminLmsPage() {
                       ? done
                         ? `all ${r.copy.total} files in storage`
                         : `${r.copy.success}/${r.copy.total} files copied${r.copy.pending ? `, ${r.copy.pending} copying` : ''}${r.copy.failed ? `, ${r.copy.failed} failed` : ''}${r.copy.missing ? `, ${r.copy.missing} not started` : ''}`
-                      : 'storage status unavailable'}
+                      : r.copyRead ? 'storage status unavailable' : 'counting files…'}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -290,6 +435,17 @@ export default function AdminLmsPage() {
           {rows.length === 0 && listState === 'ready' && <EmptyState icon={GraduationCap} title="No courses yet." hint="Add one below from a finished course package." />}
         </div>
       </section>
+
+      {job && (
+        <ImportProgress
+          job={job}
+          moving={driving || job.working}
+          error={driveError}
+          needLink={!driving && !linkFor(job.id) && !sasUrl.trim()}
+          onContinue={continueImport}
+          onClose={() => { forget(job.id); setJob(null); setDriveError(null) }}
+        />
+      )}
 
       <details className="mt-4 group rounded-xl border border-gray-200 bg-raised">
         <summary className="cursor-pointer list-none px-4 py-3.5 rounded-xl hover:bg-gray-50 flex items-center justify-between after:!content-none [&::-webkit-details-marker]:hidden">
@@ -340,8 +496,8 @@ export default function AdminLmsPage() {
           disabled={busy || !sasUrl.trim()}
           className={`${btnPrimary} mt-5`}
         >
-          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
-          {busy ? 'Importing - this can take a minute…' : 'Import course'}
+          {starting ? <Loader2 className="w-4 h-4 animate-spin" /> : <UploadCloud className="w-4 h-4" />}
+          {starting ? 'Starting…' : busy ? 'An import is running - see its steps above' : 'Import course'}
         </button>
         {msg && <p className={`mt-4 text-xs break-words ${msg.ok ? 'text-emerald-700' : 'text-red-700'}`}>{msg.text}</p>}
         </div>
@@ -372,9 +528,7 @@ export default function AdminLmsPage() {
             setAssetBusy(true)
             setAssetMsg(null)
             try {
-              const r = await fetch('/api/admin/lms/asset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: assetSlug, kind: assetKind, sasUrl: assetUrl }) })
-              const d = await r.json()
-              if (!r.ok) throw new Error(d.error || 'Upload failed')
+              await adminJson('/api/admin/lms/asset', { json: { slug: assetSlug, kind: assetKind, sasUrl: assetUrl } })
               setAssetMsg({ ok: true, text: `Saved. The ${assetKind} is live on the ${assetSlug.toUpperCase()} page.` })
               setAssetUrl('')
             } catch (e: any) {
@@ -483,9 +637,12 @@ export default function AdminLmsPage() {
                 type="button"
                 disabled={!lessonTitle.trim()}
                 onClick={async () => {
-                  const res = await fetch('/api/admin/lms/lesson', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: lessonSlug, itemId: lessonId, title: lessonTitle }) })
-                  const d = await res.json().catch(() => ({}))
-                  setLessonMsg(res.ok ? { ok: true, text: `Renamed to "${d.title}".` } : { ok: false, text: d.error || 'Could not rename.' })
+                  try {
+                    const d = await adminJson('/api/admin/lms/lesson', { json: { slug: lessonSlug, itemId: lessonId, title: lessonTitle } })
+                    setLessonMsg({ ok: true, text: `Renamed to "${d.title}".` })
+                  } catch (e: any) {
+                    setLessonMsg({ ok: false, text: e.message || 'Could not rename.' })
+                  }
                   load()
                 }}
                 className={btnPrimary}

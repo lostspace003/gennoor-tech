@@ -4,6 +4,7 @@ import { parseAbout } from '@/lib/lms-about'
 import { parseSasUrl, blobSource } from '@/lib/lms-import'
 import { KEYS_CONTAINER, hlsContainer } from '@/lib/lms-hls'
 import { parseCodingItem, type LmsCodingBank } from '@/lib/lms-coding'
+import type { CopyEntry } from '@/lib/lms-import-progress'
 
 /**
  * Reader for the "Learning Studio package" the Course Factory builds (Stage 4):
@@ -14,7 +15,7 @@ import { parseCodingItem, type LmsCodingBank } from '@/lib/lms-coding'
  *   the rest   -> container <slug>
  */
 
-export interface CopyEntry { from: string; container: string; to: string }
+export type { CopyEntry }
 
 export interface StudioPackage {
   course: LmsCourse & { published: boolean }
@@ -105,9 +106,10 @@ export async function readStudioPackage(sasUrl: string, slugIn?: string): Promis
   const hls = hlsContainer(slug)
   for await (const b of source.listBlobsFlat({ prefix: base })) {
     const rel = b.name.slice(base.length)
-    if (rel.startsWith('hls/')) entries.push({ from: b.name, container: hls, to: rel.slice(4) })
-    else if (rel.startsWith('keys/')) entries.push({ from: b.name, container: KEYS_CONTAINER, to: `${slug}/${rel.slice(5)}` })
-    else if (/^(captions|docs|_public)\//.test(rel)) entries.push({ from: b.name, container: slug, to: rel })
+    const size = b.properties.contentLength ?? undefined
+    if (rel.startsWith('hls/')) entries.push({ from: b.name, container: hls, to: rel.slice(4), size })
+    else if (rel.startsWith('keys/')) entries.push({ from: b.name, container: KEYS_CONTAINER, to: `${slug}/${rel.slice(5)}`, size })
+    else if (/^(captions|docs|_public)\//.test(rel)) entries.push({ from: b.name, container: slug, to: rel, size })
   }
 
   const course = {
@@ -174,7 +176,8 @@ export async function copyEntries(opts: {
     }
   }
 
-  const deadline = Date.now() + (opts.budgetMs ?? 240_000)
+  // Well under App Service's ~230 s front-end limit (the admin import itself runs as a job: lms-import-job.ts)
+  const deadline = Date.now() + (opts.budgetMs ?? 90_000)
   const queue = opts.entries.filter(e => !existing.has(`${e.container}/${e.to}`))
   let started = 0
   let failed = 0

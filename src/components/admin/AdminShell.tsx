@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
@@ -10,6 +10,7 @@ import AdminThemeSwitch from '@/components/admin/AdminThemeSwitch'
 import AdminJump, { type JumpItem } from '@/components/admin/AdminJump'
 import { AskHost } from '@/components/admin/ui'
 import { isAdminUser, isCrmManager } from '@/lib/crm/users'
+import { confirmSession } from '@/lib/session-check'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Search, Globe, Lock, LogOut, MessageCircle, Award, Star,
@@ -170,24 +171,55 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return <Gate path={path}>{children}</Gate>
 }
 
-/** Signed in, and allowed here: otherwise to the sign-in page, or (CRM only) to the CRM. */
+/**
+ * Signed in, and allowed here: otherwise to the sign-in page, or (CRM only) to the CRM.
+ * A failed or slow session check never signs the person out (14 December 2026: the owner was sent to the sign-in
+ * page mid-work while the server was slow): the page stays, the server is asked again a few times
+ * (confirmSession), and only a clear "no session" from the server leads to the sign-in page.
+ */
 function Gate({ path, children }: { path: string; children: React.ReactNode }) {
-  const { data: session, status } = useSession()
+  const { data: liveSession, status, update } = useSession()
   const router = useRouter()
+  // The last session seen: kept on screen while a re-check is under way
+  const lastGood = useRef<typeof liveSession>(null)
+  if (status === 'authenticated' && liveSession) lastGood.current = liveSession
+  const session = status === 'authenticated' ? liveSession : lastGood.current
+  const [checkFailed, setCheckFailed] = useState(false)
   const email = session?.user?.email || ''
   const admin = isAdminUser(email)
-  const crmOnlyOnAdmin = status === 'authenticated' && !admin && path.startsWith('/admin')
+  const known = !!session
+  const crmOnlyOnAdmin = known && !admin && path.startsWith('/admin')
 
   useEffect(() => {
-    if (status === 'unauthenticated') {
-      const back = `${window.location.pathname}${window.location.search}`
-      router.replace(`/admin/login?callbackUrl=${encodeURIComponent(back || '/admin')}`)
-    } else if (crmOnlyOnAdmin) {
-      router.replace('/crm/queue')
+    if (status !== 'unauthenticated') { setCheckFailed(false); return }
+    let stop = false
+    let again: ReturnType<typeof setTimeout> | undefined
+    const check = async () => {
+      const answer = await confirmSession()
+      if (stop) return
+      if (answer === 'signed-out') {
+        const back = `${window.location.pathname}${window.location.search}`
+        router.replace(`/admin/login?callbackUrl=${encodeURIComponent(back || '/admin')}`)
+      } else if (answer === 'signed-in') {
+        setCheckFailed(false)
+        void update() // the session is there: refresh useSession
+      } else {
+        setCheckFailed(true) // the server is slow: keep the page, ask again in 20 s
+        again = setTimeout(check, 20_000)
+      }
     }
-  }, [status, crmOnlyOnAdmin, router])
+    void check()
+    return () => { stop = true; if (again) clearTimeout(again) }
+  }, [status, router, update])
 
-  if (status !== 'authenticated' || crmOnlyOnAdmin) return <Waiting text={path.startsWith('/crm') ? 'Loading Gennoor CRM…' : 'Loading the admin centre…'} />
+  useEffect(() => {
+    if (crmOnlyOnAdmin) router.replace('/crm/queue')
+  }, [crmOnlyOnAdmin, router])
+
+  if (!known || crmOnlyOnAdmin) {
+    const text = checkFailed ? 'The server is slow to confirm your sign-in. Trying again…' : path.startsWith('/crm') ? 'Loading Gennoor CRM…' : 'Loading the admin centre…'
+    return <Waiting text={text} />
+  }
   return <Frame path={path} admin={admin} manager={isCrmManager(email)}>{children}</Frame>
 }
 
@@ -197,9 +229,9 @@ function Frame({ path, admin, manager, children }: { path: string; admin: boolea
   const [collapsed, setCollapsed] = useState(false) // desktop: icons only
   const [badges, setBadges] = useState<Record<string, number>>({})
   const [record, setRecordState] = useState('')
-  // Phone and tablet drawer: each group folds under its title (owner, 19 November 2026: "the menu in the
-  // hamburger should be collapsable"). Only the group of the page you are on is open at first. On a desktop
-  // the groups are always open: the rail is short enough and folds to icons instead.
+  // Every group folds under its title, on phones AND on the desktop (owner, 19 November and 14 December 2026:
+  // "a drop down opens and then we can see the things"; scrolling only when needed). The group of the page you
+  // are on opens by itself; what you open or close is remembered in this browser. Icons-only mode shows all rows.
   const [unfolded, setUnfolded] = useState<Set<string>>(new Set())
   const [jump, setJump] = useState(false) // the "Go to" window
   const [mac, setMac] = useState(false)
@@ -217,11 +249,21 @@ function Frame({ path, admin, manager, children }: { path: string; admin: boolea
   const api = useMemo(() => ({ setBadge, setRecord }), [setBadge, setRecord])
 
   useEffect(() => { try { setCollapsed(localStorage.getItem('admin-rail') === 'collapsed') } catch { /* default open */ } }, [])
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('admin-menu-open') || '[]')
+      if (Array.isArray(saved)) setUnfolded(s => new Set([...s, ...saved.filter((x: unknown) => typeof x === 'string')]))
+    } catch { /* nothing saved */ }
+  }, [])
   useEffect(() => { setOpen(false); setRecordState('') }, [path])
   useEffect(() => {
     if (hereGroup) setUnfolded(s => (s.has(hereGroup) ? s : new Set(s).add(hereGroup)))
   }, [hereGroup])
-  const fold = (title: string) => setUnfolded(s => { const n = new Set(s); if (n.has(title)) n.delete(title); else n.add(title); return n })
+  const fold = (title: string) => setUnfolded(s => {
+    const n = new Set(s); if (n.has(title)) n.delete(title); else n.add(title)
+    try { localStorage.setItem('admin-menu-open', JSON.stringify([...n])) } catch { /* ignore */ }
+    return n
+  })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
@@ -297,16 +339,15 @@ function Frame({ path, admin, manager, children }: { path: string; admin: boolea
                 <div key={g.title} className={gi > 0 ? 'mt-1.5 pt-1.5 border-t border-gray-200' : ''}>
                   {labels && (
                     <>
-                      {/* Phone and tablet: the title folds the group */}
+                      {/* The title folds the group (every screen size) */}
                       <button type="button" onClick={() => fold(g.title)} aria-expanded={isOpen} aria-controls={listId}
-                        className="lg:hidden w-full flex items-center justify-between rounded-lg px-3 py-2 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-gray-500 hover:bg-gray-100">
+                        className="w-full flex items-center justify-between rounded-lg px-3 py-2 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-gray-500 hover:bg-gray-100">
                         <span>{g.title}</span>
                         <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`} strokeWidth={2} aria-hidden="true" />
                       </button>
-                      <div className="hidden lg:block px-3 pt-1.5 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-gray-500">{g.title}</div>
                     </>
                   )}
-                  <ul id={listId} className={`space-y-0.5 ${labels && !isOpen ? 'hidden lg:block' : ''}`}>
+                  <ul id={listId} className={`space-y-0.5 ${labels && !isOpen ? 'hidden' : ''}`}>
                     {g.items.map(n => {
                       const on = here?.item.href === n.href
                       const count = badges[n.href] || 0

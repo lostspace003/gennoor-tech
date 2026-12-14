@@ -305,6 +305,9 @@ write the blog". And of a link shared in a chat: "very blackish, and does not ma
 - **One level.** A section with more than one page is itself the link to its main page; its other pages
   are listed under it on a thin line and are always visible.
 - Nothing in a menu only opens another menu. No arrows to unfold a group, no pop-out lists.
+- **Exception, the admin centre (owner, 14 December 2026):** its group titles fold and unfold their pages, on every
+  screen size, so the menu fits without scrolling. The group of the open page opens by itself; what the person opens
+  or closes is remembered in the browser (`admin-menu-open`). Folded to icons, every page icon shows.
 - Folded to icons, every icon is one link, with its name beside it on hover.
 - The admin centre follows the same rule: groups of pages, one level. The sections of a page
   (the dashboard's tabs) belong at the top of that page, not in the menu.
@@ -380,6 +383,11 @@ never says "nothing yet" before the answer has arrived.
   group folds under its title, and only the group of the page you are on is open at first (owner, 19 November
   2026). A new page is one new row in `GROUPS`, nothing more. Old addresses (`/admin?tab=traffic`,
   `/admin/tech-calls`, `/admin/costs`) are redirected in `next.config.js`, so links in old emails still work.
+- **A slow sign-in check never signs anyone out** (owner signed out mid-work, 14 December 2026). next-auth says
+  "unauthenticated" also when its session request fails or times out, so the frame (`Gate` in `AdminShell.tsx`) keeps the page,
+  asks `/api/auth/session` again with waits of 1, 3 and 7 s (`confirmSession`, `src/lib/session-check.ts`), and goes to the
+  sign-in page only when the server answers clearly with no session. A page of figures (`useFigures`) goes there only on our own
+  `{"error":"Unauthorized"}` 401 (`isRealUnauthorized`), never on a timeout or a 5xx.
 - **One page, one job.** The dashboard (`/admin`) shows the headline figures only; each former tab is its own page
   with its own address, its own data and its own loading and error state (Traffic, SEO health, Indexing, Calls &
   bookings, Cowork sign-ups, Email log, Certificates, Course feedback, Setup, Storage, Auth log). A thing is shown

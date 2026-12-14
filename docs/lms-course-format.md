@@ -138,3 +138,42 @@ npx tsx scripts/coding-pyodide-check.ts "<CODE> Studio/studio.json" --samples "<
 `solution.py`) into items; `make_studio_package.py` adds them to studio.json at the end of their module, and writes
 `coding_items.json` next to it. For a course that is already live, `recording\tools\studio_add_coding.py <slug> <studio.json>` adds the
 items to the imported course without importing it again (backup first, `--dry-run` by default, published state kept).
+
+## Importing a course: a job in rounds, with progress (`/admin/lms`, 14 December 2026)
+
+The import used to be one request. A big course (GENAI-ENG: 5,200 HLS pieces, 235 keys, ~150 documents, 2.2 GB) ran past App
+Service's ~230 s front-end limit and the page showed "Unexpected non-whitespace character after JSON". Now it is a job:
+
+| Call | What it does |
+|---|---|
+| `POST /api/admin/lms/import` `{ sasUrl, slug?, vendor?, kind?, topics?, domains? }` | checks the link, creates the job, returns `{ job }` at once (nothing copied yet) |
+| `POST /api/admin/lms/import/run` `{ jobId, sasUrl, resume? }` | ONE round: works for at most 90 s (`ROUND_MS`), saves its progress every few seconds, returns `{ job, busy, waitMs }` |
+| `GET /api/admin/lms/import?id=` | where the job stands (the page reads it every 2.5 s) |
+
+- **Steps** (`src/lib/lms-import-progress.ts`, `STEPS`): 1 Read the package (studio.json), 2 Course outline, quizzes and coding
+  exercises (saved as a draft), 3 Video keys, 4 Video pieces, 5 Documents and images, 6 Promo and thumbnail, 7 Check that every file
+  arrived. Each step is waiting, running, done or failed, with counts (`done / total`), bytes where the size is known, files skipped
+  because they were already there, and a short note.
+- **Time left** (`estimate`): measured from the files this run copied (files found already in place do not count as speed); hidden
+  until 10 s and at least 5 files (or 2% of the step) have been measured; shown as "about N min left".
+- **Rounds, not one long request.** The page calls `/run` again and again until the job is done. Each round first lists what is
+  already in the destination (`planCopies`: same size, or a copy still running, counts as there; a failed copy is copied again), so
+  a round cut off by a restart or a lost answer costs nothing. Step 7 waits while Azure finishes copies (`waitMs`), copies again any
+  file that did not arrive, and stops with a message after 6 such rounds.
+- **One round at a time.** A round holds the job (`lockUntil`, written with the blob's ETag) for at most 150 s; another tab or a
+  repeated click gets `busy` and waits. A round killed by a restart lets go by itself when the hold runs out.
+- **Where it is kept.** The job and its list of files are JSON blobs in the private container `lms-import-jobs`
+  (`<id>.json`, `<id>.entries.json`). The SAS URL is **never** stored on the server: the page keeps it in the tab's sessionStorage
+  and sends it with every round. A round with a link to another container is refused.
+- **The page** (`src/components/admin/ImportProgress.tsx`): a vertical list of the steps, a tick when done, a turning circle for the
+  step at work, grey while waiting, red with a plain message and **Continue import** when a step stopped; the step at work has a bar
+  with its per cent and the time left. The job id is remembered per course slug in localStorage (`gennoor.admin.lmsImports`), so a
+  reload shows the import again and carries on (in a new tab, paste the link and press Continue import). At the end: "Imported:
+  N lessons, N quizzes, N coding exercises, N files - now press Publish."
+- **A non-JSON answer** anywhere on the page (a timeout page, a restart) is turned into one sentence by `adminJson`
+  (`src/lib/admin-fetch.ts`): "The server took too long or restarted; press Continue, nothing is lost." A cut-off round is tried
+  again by itself three times before the page shows that.
+- **File counts in the course list** (`src/lib/lms-copy-status.ts`). The list returns at once; a course whose copy has finished is
+  counted once and remembered in `lms-import-jobs/copy-status.json` (a job whose check passes writes it, a new import of the course
+  clears it). A course still copying is counted on demand, one course per request (`GET /api/admin/lms/courses/copy?slug=`), at
+  most once per 30 s. Counting every course on every load took > 40 s and stalled the whole site (sign-in included) on 14 Dec 2026.
