@@ -12,7 +12,7 @@ import { AskHost } from '@/components/admin/ui'
 import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Activity, BookOpen, Send, Calendar, Settings, HardDrive, Search, Globe, Lock, LogOut, Briefcase, MessageCircle,
-  Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, Inbox, BellRing, } from 'lucide-react'
+  Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, Inbox, BellRing, PieChart, } from 'lucide-react'
 
 /**
  * The frame of the admin centre: the menu on the left, where you are at the top.
@@ -46,6 +46,7 @@ const GROUPS = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/sessions', label: 'Work history', icon: History },
     { href: '/admin/costs', label: 'Costs', icon: BarChart3 },
+    { href: '/admin/azure-costs', label: 'Azure costs', icon: PieChart },
   ] },
   { title: 'Sales', items: [
     { href: '/crm', label: 'CRM', icon: Briefcase },
