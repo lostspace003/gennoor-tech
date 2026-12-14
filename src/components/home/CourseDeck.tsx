@@ -25,8 +25,7 @@ function Body({ card }: { card: DeckCard }) {
       return <p className="mt-4 text-[15px] leading-[1.5]">{card.body}</p>
     case 'steps':
       return (
-        <ol className="mt-4 relative space-y-[7px] pl-[18px]">
-          <span className="absolute left-[3px] top-[6px] bottom-[6px] w-px bg-[var(--deck-line)]" aria-hidden="true" />
+        <ol className="mt-4 relative space-y-[7px] pl-[18px] before:content-[''] before:absolute before:left-[3px] before:top-[6px] before:bottom-[6px] before:w-px before:bg-[var(--deck-line)]">
           {card.items.map(s => (
             <li key={s} className="relative flex items-center gap-3 text-[14.5px] leading-snug">
               <span className="st-deck-dot absolute -left-[18px]" aria-hidden="true" />
@@ -128,7 +127,7 @@ export default function CourseDeck({ title, line, href, cards }: { title: string
                   key={c.heading}
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${cards.length}`}
-                  className="snap-start shrink-0 w-[80%] max-w-[300px] sm:w-[290px] lg:w-[calc((100%-48px)/4)] lg:max-w-none"
+                  className="snap-start shrink-0 w-[80%] max-w-[300px] sm:w-[290px] lg:w-[calc((100%_-_48px)/4)] lg:max-w-none"
                 >
                   {/* Every card opens the course. Only the last is a stop for the keyboard, so Tab does not walk through eight links to the same page. */}
                   <Link href={href} tabIndex={last ? 0 : -1} className="st-deck min-h-[372px] px-5 pt-7 pb-4 sm:px-6">
