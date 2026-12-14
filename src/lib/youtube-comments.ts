@@ -1,6 +1,7 @@
 import { readBlob, writeBlob, foundry, recordSpend, textUsd, tokensOf, TEXT_MODEL } from '@/lib/social/studio'
 import { TRUTH, PLAIN } from '@/lib/writing-rules'
 import { cut } from '@/lib/safe-text'
+import { sendEmail } from '@/lib/email-service'
 import { YOUTUBE_CHANNEL_ID, youtubeConfigured, listChannelThreads, listReplies, getVideos, insertReply, updateReply, type YtThread } from '@/lib/youtube-api'
 import {
   YT_AUTO_WINDOW_MS, YT_CODE, cleanYtDraft, cleanYtTyped, isVideoId, isYtCommentId, readDecision, ytNoReplyReason, ytReplyProblems, ytSpamReason, ytUnsupported,
@@ -72,6 +73,8 @@ export interface YtStore {
   auto?: { on: boolean; since: string }
   /** Titles and descriptions of the videos the comments are on: the description is what a reply may point to. */
   videos?: Record<string, { title: string; description: string }>
+  /** The email after the morning run: the India day it was last sent for, and when. */
+  digest?: { day: string; at: string }
 }
 
 export async function loadYtComments(): Promise<YtStore> {
@@ -294,6 +297,7 @@ export async function youtubeCommentsRun(by: 'schedule' | 'button' = 'schedule',
     const n = (st: YtStatus) => toDraft.filter(c => c.status === st).length
     out.push(`looked at ${todo.length}: ${toDraft.filter(c => c.status === 'new' && c.draft && !c.needsOwner).length} replies written, ${toDraft.filter(c => c.needsOwner).length} need the owner, ${plain.length + n('no_reply')} need no reply, ${spam.length + n('skipped')} skipped as spam or abuse`)
     try { out.push(await autoReply(s, now)) } catch (e) { out.push(`auto replies failed: ${why(e)}`) }
+    if (by === 'schedule') { try { out.push(await morningEmail(s, now)) } catch (e) { out.push(`email failed: ${why(e)}`) } }
   } finally {
     s.items.sort((a, b) => b.at.localeCompare(a.at))
     s.running = undefined
@@ -301,6 +305,37 @@ export async function youtubeCommentsRun(by: 'schedule' | 'button' = 'schedule',
     await save(s)
   }
   return out
+}
+
+const INDIA_MS = 330 * 60_000
+const indiaDay = (t: Date) => new Date(t.getTime() + INDIA_MS).toISOString().slice(0, 10)
+const esc = (x: string) => x.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!)
+
+/**
+ * Once a day, after the morning run (owner, 14 December 2026: "Set up YouTube too", like the LinkedIn comments' evening
+ * email): every reply posted by itself since the last email, and the comments that wait for the owner. Nothing is sent
+ * on a day with neither. The comment and the reply are a stranger's and the writer's words, so every one is escaped.
+ */
+export async function morningEmail(s: YtStore, now: Date, send: typeof sendEmail = sendEmail): Promise<string> {
+  const today = indiaDay(now)
+  if (s.digest?.day === today) return 'email: already sent today'
+  const from = s.digest?.at ? Date.parse(s.digest.at) : now.getTime() - 86_400_000
+  const posted = s.items.filter(c => c.auto && c.repliedAt && Date.parse(c.repliedAt) > from)
+  const waiting = s.items.filter(c => (c.status === 'new' || c.status === 'failed') && (c.held || c.needsOwner || c.status === 'failed') && Date.parse(c.at) > from - 86_400_000)
+  s.digest = { day: today, at: now.toISOString() }
+  if (!posted.length && !waiting.length) return 'email: nothing to report'
+  const row = (c: YtComment, body: string) => {
+    const link = ytWithLink(c).link
+    return `<tr><td style="padding:10px 0;border-top:1px solid #e5e7eb;vertical-align:top"><b>${esc(c.author)}</b>${c.videoTitle ? ` on <i>${esc(cut(c.videoTitle, 120))}</i>` : ''}: ${esc(cut(c.text, 300))}${body}${link ? `<br><a href="${esc(link)}">Open on YouTube</a>` : ''}</td></tr>`
+  }
+  const why_ = (c: YtComment) => c.status === 'failed' ? `YouTube did not take our reply${c.error ? `: ${c.error}` : '.'}` : c.held || 'Needs the owner.'
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#111">
+<p>${posted.length} ${posted.length === 1 ? 'reply was' : 'replies were'} posted by themselves on YouTube today${waiting.length ? `, and ${waiting.length} ${waiting.length === 1 ? 'comment waits' : 'comments wait'} for you` : ''}.</p>
+${posted.length ? `<table style="width:100%;border-collapse:collapse">${posted.map(c => row(c, `<br>Our reply: ${esc(c.reply || '')}`)).join('')}</table>` : ''}
+${waiting.length ? `<p style="margin-top:18px"><b>Waiting for you</b> (in Admin centre, YouTube comments):</p><table style="width:100%;border-collapse:collapse">${waiting.map(c => row(c, `<br><span style="color:#555">${esc(why_(c))}</span>${c.draft ? `<br>Drafted reply: ${esc(c.draft)}` : ''}`)).join('')}</table>` : ''}
+<p style="color:#666;font-size:12px">Automatic replies can be switched off on the YouTube comments page of the admin centre.</p></div>`
+  await send({ from: process.env.EMAIL_FROM_INFO || 'info@gennoor.com', to: process.env.EMAIL_ADMIN || 'admin@gennoor.com', subject: `YouTube: ${posted.length} ${posted.length === 1 ? 'reply' : 'replies'} posted today${waiting.length ? `, ${waiting.length} waiting` : ''}`, html })
+  return `email: ${posted.length} posted, ${waiting.length} waiting`
 }
 
 /** The switch on the admin page. Turning it on answers only comments from now on. */

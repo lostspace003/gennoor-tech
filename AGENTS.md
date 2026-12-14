@@ -78,7 +78,8 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    comments page, and an email each evening lists them). Replies to students on Udemy and in the Learning Studio (the
    Student inbox) are drafted, and posted only when a person presses Approve.
    **Comments on the Gennoor Tech YouTube channel** are answered once a day, in the morning run (owner, 14 December 2026):
-   `src/lib/youtube-comments.ts`, the admin page "YouTube comments" (switch, Run now, edit a reply). Spam and abuse are
+   `src/lib/youtube-comments.ts`, the admin page "YouTube comments" (switch, Run now, edit a reply). After that run, an email to
+   admin@gennoor.com lists the replies posted and the comments that wait for the owner (owner, 14 December 2026: "Set up YouTube too"). Spam and abuse are
    skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
    is the code YOUTUBE80 (80% off on the Learning Studio), never "free" or "bonus" (`src/lib/youtube-comment-gates.ts`).
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
