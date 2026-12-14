@@ -15,7 +15,7 @@ import {
   LayoutDashboard, Linkedin, Sparkles, GraduationCap, MessageSquare, Users, PhoneCall, Mail, Menu, X, ExternalLink, Wallet, PenLine, Bot, Network, History,
   ChevronLeft, ChevronRight, ChevronDown, PanelLeftOpen, BarChart3, TrendingUp, Search, Globe, Lock, LogOut, MessageCircle, Award, Star,
   Film, CalendarDays, LineChart, Megaphone, MailCheck, MessagesSquare, Inbox, BellRing, Zap, Calendar, BadgeCheck, Handshake, FolderOpen, UsersRound,
-  Phone, Settings, HardDrive, PieChart, ScrollText, ClipboardList,
+  Phone, Settings, HardDrive, PieChart, ScrollText, ClipboardList, TvMinimalPlay,
 } from 'lucide-react'
 
 /**
@@ -85,6 +85,7 @@ export const GROUPS: NavGroup[] = [
     { href: '/admin/autopilot', label: 'Autopilot', icon: Bot },
     { href: '/admin/autopilot-analysis', label: 'Autopilot analysis', icon: BarChart3 },
     { href: '/admin/linkedin-comments', label: 'LinkedIn comments', icon: MessagesSquare },
+    { href: '/admin/youtube-comments', label: 'YouTube comments', icon: TvMinimalPlay },
     { href: '/admin/campaign', label: 'Film campaign', icon: Megaphone },
     { href: '/admin/emails', label: 'Email log', icon: ScrollText },
   ] },
