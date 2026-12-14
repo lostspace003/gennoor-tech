@@ -9,7 +9,8 @@ name: Twice a day
 #               (src/instrumentation.ts), so posts still go at their own times between these runs.
 #   Morning     the CRM morning digest (Monday to Saturday), the YouTube comment replies (once a day, owner,
 #               14 December 2026), the sitemap to Bing and Google, and on the 1st of the month the assistant's site index.
-#   Evening     the daily report (src/app/api/admin/daily-report).
+#   Evening     the daily report (src/app/api/admin/daily-report), and the YouTube comments again only when the morning
+#               read failed (YouTube's daily allowance starts again at 1:30 PM India time, after the morning run).
 # The deploy (deploy.yml) still runs on every merge to main: that is how a change goes live, not a schedule.
 # One part failing does not stop the others; the run is marked failed at the end if any part did.
 
@@ -67,6 +68,13 @@ jobs:
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 60 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/cron/youtube-comments")
           cat /tmp/out.json
           [ "$STATUS" = "200" ] || { echo "::error::YouTube comments answered $STATUS"; exit 1; }
+
+      - name: YouTube comments, catch-up (only when the morning read failed)
+        if: ${{ !cancelled() && steps.which.outputs.which == 'evening' }}
+        run: |
+          STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 60 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/cron/youtube-comments?catchUp=1")
+          cat /tmp/out.json
+          [ "$STATUS" = "200" ] || { echo "::error::YouTube comments catch-up answered $STATUS"; exit 1; }
 
       - name: Assistant's site index (1st of the month)
         if: ${{ !cancelled() && steps.which.outputs.which == 'morning' && steps.which.outputs.day == '01' }}

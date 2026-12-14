@@ -50,6 +50,12 @@ async function call(method: 'GET' | 'POST' | 'PUT', path: string, params: Record
   return j
 }
 
+/**
+ * YouTube refused because the Google project's daily allowance of API units is used up (10,000 a day unless raised).
+ * It starts again at midnight Pacific time (1:30 PM India time in winter, 12:30 PM in summer).
+ */
+export const isQuotaError = (e: unknown) => /quotaExceeded|dailyLimitExceeded|rateLimitExceeded/.test(String((e as any)?.message ?? e ?? ''))
+
 export interface YtReply { id: string; authorChannelId: string; text: string }
 export interface YtThread {
   /** The top comment's id: a reply names it as its parent. */
