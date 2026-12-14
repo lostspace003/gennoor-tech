@@ -17,7 +17,8 @@ import { cut } from '@/lib/safe-text'
 import { linksHtml } from './email-actions'
 import { IMPROVE_NOTES, criticInstructions, readCritique, type Critique } from './critic'
 import { momentBlock } from './moments'
-import { findMoments, loadMoments } from './moments-live'
+import { loadMoments, searchMoments } from './moments-live'
+import { momentsEmail } from './moment-actions'
 
 const FILE = 'autopilot/state.json'
 const TEXT_MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
@@ -398,7 +399,20 @@ export function liveDeps(): Deps {
     setText: async (id, text) => { if (!(await mutateDraft(id, x => { x.text = text }))) throw new Error('draft not found') },
     // Real moments (owner, 14 December 2026): the bank, and the daily search of the owner's own sources.
     moments: async () => (await loadMoments()).moments,
-    findMoments: now => findMoments(now),
+    // New suggestions are emailed to the alert address, each with Approve and Not useful buttons (owner, 14 December
+    // 2026: "send to me over an email. I can tap it over the email and it will be approved"; moment-actions.ts).
+    findMoments: async now => {
+      const r = await searchMoments(now)
+      if (r.added.length) {
+        const mail = momentsEmail(r.added)
+        const s = await loadState()
+        try {
+          await sendEmail({ from: process.env.EMAIL_FROM_INFO || 'info@gennoor.com', to: s.config.alertEmail, subject: `[Gennoor autopilot] ${mail.subject}`, html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">${mail.html}</div>` })
+          r.notes.push('emailed to you')
+        } catch (e) { console.error('autopilot moments email failed', e); r.notes.push('the email could not be sent') }
+      }
+      return r.notes
+    },
     draft: async id => {
       const d = await getDraft(id)
       return d ? { text: d.text, publishedAs: d.published.map(p => p.as) as TargetKey[] } : null

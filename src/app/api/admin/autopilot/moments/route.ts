@@ -54,7 +54,13 @@ export async function PUT(req: NextRequest) {
   const now = await loadMoments()
   const ids = new Set(incoming.moments.map(m => m.id)), keys = new Set([...incoming.moments.map(m => m.key), ...incoming.dismissed].filter(Boolean))
   const arrived = now.moments.filter(m => m.status === 'suggested' && !ids.has(m.id) && !(m.key && keys.has(m.key)))
-  const saved = cleanBank({ ...incoming, moments: [...arrived, ...incoming.moments], dismissed: [...new Set([...now.dismissed, ...incoming.dismissed])], foundAt: now.foundAt, findNotes: now.findNotes, updatedAt: new Date().toISOString() })
+  // A suggestion approved or turned down from the email meanwhile keeps that answer; the page still showed it waiting.
+  const before = new Map(now.moments.map(m => [m.id, m]))
+  const answered = new Set(now.dismissed)
+  const fromPage = incoming.moments
+    .filter(m => !(m.status === 'suggested' && m.key && answered.has(m.key) && !before.has(m.id)))
+    .map(m => (m.status === 'suggested' && before.get(m.id)?.status === 'approved' && before.get(m.id)?.text === m.text ? { ...m, status: 'approved' as const } : m))
+  const saved = cleanBank({ ...incoming, moments: [...arrived, ...fromPage], dismissed: [...new Set([...now.dismissed, ...incoming.dismissed])], foundAt: now.foundAt, findNotes: now.findNotes, updatedAt: new Date().toISOString() })
   await saveMoments(saved)
   return answer(saved)
 }
