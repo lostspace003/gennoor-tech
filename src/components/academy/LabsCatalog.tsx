@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Filter, Layers, Play, X } from 'lucide-react'
+import Image from 'next/image'
+import { Filter, Layers, Play, Star, X } from 'lucide-react'
 import { money } from '@/lib/money'
 import { useIndia } from '@/hooks/useIndia'
 import { FilterBar, Pagination, usePage, type SortKey } from './CatalogControls'
 import type { LmsCourseCard } from '@/lib/lms'
 import PromoPlayer from './PromoPlayer'
-import { Stars } from './Stars'
 import { OfferRibbon } from './Offer'
 import { EMPTY_CUSTOM, TRACKS, mergedOptions, type CustomTaxonomy } from '@/lib/lms-taxonomy'
 
@@ -65,7 +65,7 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
     return list
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vendor, kind, area, level, topic, domain, courses, sort, desc, KINDS])
-  const pg = usePage(`${vendor}|${kind}|${area}|${level}|${topic}|${domain}|${sort}|${desc}`, ordered.length, 9)
+  const pg = usePage(`${vendor}|${kind}|${area}|${level}|${topic}|${domain}|${sort}|${desc}`, ordered.length, 12)
   const pageItems = ordered.slice(pg.start, pg.end)
   // A preview stops when its card leaves the page, so it never comes back playing with sound.
   const previewShown = pageItems.some(c => c.slug === preview)
@@ -84,7 +84,7 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
   return (
     <section className="section-padding relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
+        <div className="text-center mb-6 sm:mb-10">
           <h2 className="font-heading text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Available Courses</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
             {courses.length} video courses: certification prep, projects and use cases. Filter by type, company, level or topic.
@@ -100,6 +100,8 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
           desc={desc}
           onSort={s => { setSort(s); setDesc(s === 'date') }}
           onDirection={() => setDesc(d => !d)}
+          phoneSheet
+          resultCount={filtered.length}
           groups={[
             { key: 'kind', label: 'Type', allLabel: 'All types', value: kind, onChange: setKind, options: kinds.map(k => ({ id: k.id, label: k.label })) },
             ...(areas.length > 0 ? [{ key: 'area', label: 'Area', allLabel: 'All areas', value: area, onChange: setArea, options: areas.map(t => ({ id: t.id as string, label: t.label as string })) }] : []),
@@ -110,8 +112,8 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
           ]}
         />
 
-        <div className="max-w-6xl mx-auto mb-6 text-sm text-gray-500 text-center">
-          {filtered.length === courses.length ? `${courses.length} courses` : `${filtered.length} of ${courses.length} courses match`}{ordered.length > 9 ? `, showing ${pg.start + 1}-${Math.min(pg.end, ordered.length)}` : ''}
+        <div className="max-w-6xl mx-auto -mt-3 sm:mt-0 mb-4 sm:mb-6 text-[13px] sm:text-sm text-gray-600 text-center">
+          {filtered.length === courses.length ? `${courses.length} courses` : `${filtered.length} of ${courses.length} courses match`}{ordered.length > 12 ? `, showing ${pg.start + 1}-${Math.min(pg.end, ordered.length)}` : ''}
         </div>
 
         {filtered.length === 0 ? (
@@ -129,88 +131,116 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
             </button>
           </div>
         ) : (
-          <div className="max-w-6xl mx-auto space-y-12">
-            {grouped.map(group => (
+          <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
+            {grouped.map((group, gi) => (
               <div key={group.id}>
-                <div className="flex items-center gap-3 mb-7">
+                <div className="flex items-center gap-3 mb-3 sm:mb-6">
                   <span className="st-ico" style={{ ['--s' as string]: '32px' }} aria-hidden="true">
                     <Layers fill="none" stroke="currentColor" strokeWidth={1.9} />
                   </span>
                   <div>
                     <h3 className="font-heading text-lg font-bold text-gray-900">{group.label}</h3>
-                    <p className="text-xs text-gray-500">{KIND_LINE[group.id]} · {group.items.length} course{group.items.length > 1 ? 's' : ''}</p>
+                    <p className="text-xs text-gray-600">{KIND_LINE[group.id]} · {group.items.length} course{group.items.length > 1 ? 's' : ''}</p>
                   </div>
                 </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {group.items.map(c => (
-                    <div
-                      key={c.slug}
-                      className="group relative bg-raised rounded-2xl overflow-hidden border border-gray-200 flex flex-col transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(15,24,36,.35)] focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-primary-600"
-                    >
-                      <div className="relative aspect-video bg-[#0f1824] overflow-hidden">
-                        {preview === c.slug && c.promoUrl ? (
-                          // Above the card's stretched link, so clicks reach the player
-                          <div className="relative z-10">
-                            <PromoPlayer src={c.promoUrl} poster={c.thumbnailUrl} startMuted={false} framed={false} />
-                          </div>
-                        ) : (
-                          <>
-                            {c.thumbnailUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={c.thumbnailUrl} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                {/* Phones: one course per row, picture left. From 640 wide: a grid of short cards, four in a row from 1280. */}
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                  {group.items.map((c, i) => {
+                    const playing = preview === c.slug && !!c.promoUrl
+                    // The first row of the first group on the first page loads at once; every other picture when it comes near.
+                    const firstRow = pg.page === 1 && gi === 0 && i < 4
+                    const meta = [sort === 'default' ? '' : KIND_LABEL[c.kind] || c.kind, c.level, `${c.lectures} lessons`, c.hours ? `${c.hours} h` : ''].filter(Boolean)
+                    return (
+                      <div
+                        key={c.slug}
+                        className={`group relative bg-raised rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200 flex transition duration-300 hover:shadow-[0_14px_32px_-16px_rgba(15,24,36,.35)] sm:hover:-translate-y-0.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary-600 ${
+                          playing ? 'flex-col' : 'flex-row sm:flex-col'
+                        }`}
+                      >
+                        <div className={`relative shrink-0 ${playing ? 'w-full' : 'w-[40%] p-2 pr-0 sm:p-0 sm:w-full'}`}>
+                          <div className={`relative aspect-video bg-[#0f1824] overflow-hidden ${playing ? '' : 'rounded-lg sm:rounded-none'}`}>
+                            {playing ? (
+                              // Above the card's stretched link, so clicks reach the player. The video loads only now.
+                              <div className="relative z-10">
+                                <PromoPlayer src={c.promoUrl!} poster={c.thumbnailUrl} startMuted={false} framed={false} />
+                              </div>
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-white/80 text-3xl font-bold tracking-tight">{c.code}</div>
+                              <>
+                                {c.thumbnailUrl ? (
+                                  <Image
+                                    src={c.thumbnailUrl}
+                                    alt=""
+                                    fill
+                                    sizes="(max-width: 639px) 40vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 290px"
+                                    loading={firstRow ? 'eager' : 'lazy'}
+                                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center text-white/80 text-lg sm:text-2xl font-bold tracking-tight">{c.code}</div>
+                                )}
+                                <span className="hidden sm:inline absolute left-2.5 top-2.5 rounded-full bg-black/55 backdrop-blur px-2.5 py-0.5 text-[11.5px] font-medium text-white">{c.vendor}</span>
+                                {c.offer && <OfferRibbon percent={c.offer.percent} compact />}
+                                {c.promoUrl && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreview(c.slug)}
+                                    aria-label={`Watch the preview of ${c.title}`}
+                                    title="Watch the preview"
+                                    className="st-play st-play-foot !z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                  >
+                                    <Play className="fill-current" aria-hidden="true" />
+                                  </button>
+                                )}
+                              </>
                             )}
-                            <span className="absolute left-3 top-3 rounded-full bg-black/55 backdrop-blur px-3 py-1 text-[12px] font-medium text-white">{c.vendor}</span>
-                            {c.offer && <OfferRibbon percent={c.offer.percent} />}
-                          </>
-                        )}
-                      </div>
-                      {c.promoUrl && (
-                        <button
-                          type="button"
-                          onClick={() => setPreview(preview === c.slug ? null : c.slug)}
-                          className="relative z-10 flex items-center justify-center gap-2 py-2.5 border-b border-gray-100 bg-gray-50 text-[13.5px] font-semibold text-gray-900 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                        >
-                          {preview === c.slug ? <><X className="w-4 h-4" /> Close preview</> : <><Play className="w-4 h-4 fill-current" /> Watch preview</>}
-                        </button>
-                      )}
-                      <div className="p-6 sm:p-7 flex flex-col flex-1">
-                        <p className="text-[12.5px] text-gray-500">{KIND_LABEL[c.kind] || c.kind}, {c.level.toLowerCase()}</p>
-                        <h4 className="font-heading font-bold text-[19px] leading-[1.3] tracking-[-0.01em] text-gray-900 mt-2.5">
-                          <Link href={`/studio/${c.slug}`} className="after:absolute after:inset-0 focus:outline-none">{c.title}</Link>
-                        </h4>
-                        <p className="text-[14.5px] leading-[1.6] text-gray-500 mt-3 line-clamp-3">{c.subtitle}</p>
-                        {c.rating && (
-                          <p className="mt-3 flex items-center gap-1.5 text-[13px] text-gray-500">
-                            <span className="font-semibold text-gray-900 tabular-nums">{c.rating.average.toFixed(1)}</span>
-                            <Stars value={c.rating.average} size={13} />
-                            <span>({c.rating.count})</span>
-                          </p>
-                        )}
-                        <p className="text-[13.5px] text-gray-400 mt-auto pt-6 tabular-nums">
-                          {c.lectures} lessons{c.hours ? `, ${c.hours} hours` : ''}
-                        </p>
-                        {/* What it costs, and what can be watched before paying */}
-                        <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                          {c.priceUsd ? (
-                            <span className="flex items-baseline gap-2">
-                              {/* One currency, by where the visitor is; nothing until the browser has said (src/lib/money.ts) */}
-                              <span className="text-[18px] sm:text-[20px] font-bold tracking-tight text-gray-900 tabular-nums">{india === null ? '\u00a0' : india && c.priceInr ? money(c.priceInr, 'INR') : money(c.priceUsd, 'USD')}</span>
-                              {c.offer && india !== null && <s className="text-[14px] text-gray-400 tabular-nums">{india && c.offer.regularInr ? money(c.offer.regularInr, 'INR') : money(c.offer.regularUsd, 'USD')}</s>}
-                            </span>
-                          ) : (
-                            <span className="text-[15px] font-semibold text-emerald-700">Included</span>
+                          </div>
+                        </div>
+                        <div className={`min-w-0 flex flex-col flex-1 ${playing ? 'p-4 sm:p-5' : 'px-3 py-2 sm:p-4'}`}>
+                          {playing && (
+                            <button
+                              type="button"
+                              onClick={() => setPreview(null)}
+                              className="relative z-10 -mt-1 mb-2 self-start min-h-11 inline-flex items-center gap-1.5 rounded-full px-3 -ml-3 text-[13.5px] font-semibold text-gray-800 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600"
+                            >
+                              <X className="w-4 h-4" aria-hidden="true" /> Close preview
+                            </button>
                           )}
-                          {c.priceUsd && c.previews ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 text-primary-700 text-[12.5px] font-semibold px-2.5 py-1 whitespace-nowrap">
-                              <Play className="w-3 h-3 fill-current" /> {c.previews} preview lessons
+                          <h4 className="font-heading font-bold text-[15px] sm:text-[16.5px] leading-[1.3] tracking-[-0.01em] text-gray-900 line-clamp-2">
+                            {/* The description is on the course page; here it is what a screen reader hears after the title */}
+                            <Link href={`/studio/${c.slug}`} aria-describedby={`d-${c.slug}`} className="after:absolute after:inset-0 after:z-[1] focus:outline-none">{c.title}</Link>
+                          </h4>
+                          <span id={`d-${c.slug}`} className="sr-only">{c.subtitle}</span>
+                          <p className="mt-1 text-[12.5px] sm:text-[13px] text-gray-600 truncate tabular-nums">{meta.join(' · ')}</p>
+                          {/* What it costs, and what can be watched before paying */}
+                          <div className="mt-auto pt-1.5 sm:pt-3 flex items-center justify-between gap-x-2 gap-y-1 flex-wrap">
+                            {c.priceUsd ? (
+                              <span className="flex items-baseline gap-1.5 sm:gap-2">
+                                {/* One currency, by where the visitor is; nothing until the browser has said (src/lib/money.ts) */}
+                                <span className="text-[16px] sm:text-[18px] font-bold tracking-tight text-gray-900 tabular-nums">{india === null ? '\u00a0' : india && c.priceInr ? money(c.priceInr, 'INR') : money(c.priceUsd, 'USD')}</span>
+                                {c.offer && india !== null && <s className="text-[12.5px] sm:text-[13.5px] text-gray-500 tabular-nums">{india && c.offer.regularInr ? money(c.offer.regularInr, 'INR') : money(c.offer.regularUsd, 'USD')}</s>}
+                              </span>
+                            ) : (
+                              <span className="text-[14px] sm:text-[15px] font-semibold text-emerald-700">Included</span>
+                            )}
+                            <span className="flex items-center gap-2 text-[12px] text-gray-600">
+                              {c.rating && (
+                                <span className="inline-flex items-center gap-0.5 tabular-nums" aria-label={`Rated ${c.rating.average.toFixed(1)} out of 5 by ${c.rating.count}`}>
+                                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+                                  <span className="font-semibold text-gray-900">{c.rating.average.toFixed(1)}</span>
+                                  <span>({c.rating.count})</span>
+                                </span>
+                              )}
+                              {c.priceUsd && c.previews ? (
+                                <span className="hidden sm:inline-flex items-center gap-1 font-semibold text-primary-700 whitespace-nowrap">
+                                  <Play className="w-3 h-3 fill-current" aria-hidden="true" /> {c.previews} previews<span className="sr-only"> lessons to watch before buying</span>
+                                </span>
+                              ) : null}
                             </span>
-                          ) : null}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
             ))}

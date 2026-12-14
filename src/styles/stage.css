@@ -587,6 +587,10 @@ html:is(.stage, .day)::-webkit-scrollbar-thumb:hover { background: var(--st-scro
 /* Where the gold "% off" ribbon lies across that corner (the top of a course page), the button sits just
    under the ribbon, on the same right edge: in the corner the ribbon covered half of it. */
 .st-play.st-play-low { top: 86px; }
+/* On a course card of the catalog the picture is a still one (no slider, no spoken words at its foot) and the gold
+   ribbon takes the top right corner, so the play button sits in the bottom right corner, on the same edge. */
+.st-play.st-play-foot { top: auto; bottom: 6px; right: 6px; }
+@media (min-width: 640px) { .st-play.st-play-foot { bottom: 10px; right: 10px; } }
 
 /* ── A lit ground: navy with glows on the dark theme, a deeper tint of the page with soft glows on the light one.
       It follows the theme, so the words inside are written with the colour names. */

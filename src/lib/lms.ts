@@ -243,9 +243,13 @@ function credential() {
  * A read-only, expiring link to one blob. `inline` makes the browser render
  * the file (PDF viewer) instead of offering a save dialog.
  */
-export function signBlobUrl(container: string, blob: string, minutes = 120, opts: { inline?: boolean; contentType?: string; filename?: string } = {}): string {
+export function signBlobUrl(container: string, blob: string, minutes = 120, opts: { inline?: boolean; contentType?: string; filename?: string; stableMinutes?: number } = {}): string {
   const { cred, account, suffix } = credential()
-  const now = Date.now()
+  // stableMinutes: the link is the same for everyone within that window (the clock rounded down to it), so the
+  // image optimizer (next/image) and the browser can keep one copy instead of fetching it again on every visit.
+  // It still lasts at least `minutes - stableMinutes` from now.
+  const bucket = (opts.stableMinutes || 0) * 60_000
+  const now = bucket ? Math.floor(Date.now() / bucket) * bucket : Date.now()
   const sas = generateBlobSASQueryParameters(
     {
       containerName: container,
@@ -412,7 +416,7 @@ export function toCard(c: LmsCourse): LmsCourseCard {
   for (const s of c.sections) for (const i of s.items) if (i.type === 'lecture') seconds += i.durationSec || 0
   let thumbnailUrl: string | null = null
   try {
-    if (c.thumbnail) thumbnailUrl = signBlobUrl(c.container, c.thumbnail, 180, { contentType: /\.jpe?g$/i.test(c.thumbnail) ? 'image/jpeg' : 'image/png' })
+    if (c.thumbnail) thumbnailUrl = signBlobUrl(c.container, c.thumbnail, 180, { contentType: /\.jpe?g$/i.test(c.thumbnail) ? 'image/jpeg' : 'image/png', stableMinutes: 60 })
   } catch {
     // storage not configured
   }
