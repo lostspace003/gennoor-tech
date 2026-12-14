@@ -258,6 +258,13 @@ who already work with AI, in plain text, and short.
   enough and the owner did not want it. A plan made before the change is put right on the next check: the page's own
   posts still to go are set aside, and only one repost a week is kept.
 
+- **Quiet days** (owner, 14 December 2026: when a post of the owner's own is already scheduled in LinkedIn, the autopilot
+  posts nothing that day, "as of now"). `Config.quietDates` holds the dates; the default holds 15 to 24 December 2026
+  (not the 20th), the days of the owner's own scheduled posts. A quiet day is not planned, a slot already planned for it
+  is neither drafted nor posted (not even late the next day), and the page's weekly repost goes to another post. Settings
+  on the Autopilot page, "Quiet days", one date a line: take a date off and the autopilot plans and posts that day again.
+  **Why:** on Monday 14 December the owner's own scheduled post went out at 08:30 and the autopilot's course post at
+  08:42; both stayed near 100 impressions, while a single post on Friday and Saturday had reached over 7,000 each.
 - **Planned 7 days ahead** (`planWeek` in `src/lib/autopilot/engine.ts`), and each day's plan is shown on the Autopilot page.
   The kinds take turns (`nextProfileType` in `src/lib/autopilot/weekly.ts`). No two posts of the same kind come in a row.
   News is at most one post in any three. Courses and the partner network come up most. A news post finds its story

@@ -6,7 +6,7 @@
  *
  * No secret, no network, nothing is posted.
  */
-import { tick, planWeek, assignPageReposts, ONE_A_WEEK, type Deps } from '@/lib/autopilot/engine'
+import { tick, planWeek, assignPageReposts, ONE_A_WEEK, QUIET, type Deps } from '@/lib/autopilot/engine'
 import { forPage } from '@/lib/autopilot/live'
 import { realSiteLinks } from '@/lib/article-html'
 import { readFileSync } from 'fs'
@@ -209,7 +209,8 @@ const PAGE_GOOD = 'One lab, one working agent, one afternoon.\n\nWe built "Build
 const NEWS_GOOD = `A bank let an agent approve small loans.\n\nHere is what I would do: start with one task and a person who checks it.\n\nWhich task would you hand over first?\n\n#AIAgents #AzureAI`
 
 function harness() {
-  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG } } }
+  // No quiet days here (the live default holds the owner's December dates); quietCheck tests them.
+  const store: { s: State } = { s: { ...emptyState(), config: { ...DEFAULT_CONFIG, quietDates: [] } } }
   const w = { now: at('2026-12-13', '05:00'), published: [] as { id: string; t: TargetKey; reshareOf?: string }[], alerts: [] as string[], texts: {} as Record<string, string>, bad: 0, n: 0, research: 0 }
   const d: Deps = {
     now: () => w.now,
@@ -415,7 +416,42 @@ async function week() {
   ok('switching the plan back to daily plans no weekly posts', (await planWeek(h.d, h.store.s, h.w.now)) === 0)
 }
 
-week().then(reachCheck).then(gateCheck).then(blogCheck).then(() => {
+/** Quiet days (owner, 14 December 2026): a post of the owner's own is booked, so the autopilot posts nothing that day. */
+async function quietCheck() {
+  const all = (h: ReturnType<typeof harness>) => Object.values(h.store.s.days).flatMap(x => x.slots)
+  ok('the live default keeps out of the days with the owner\'s own December posts', ['2026-12-15', '2026-12-19', '2026-12-21', '2026-12-24'].every(x => DEFAULT_CONFIG.quietDates.includes(x)) && !DEFAULT_CONFIG.quietDates.includes('2026-12-20') && !DEFAULT_CONFIG.quietDates.includes('2026-12-14'))
+  // A quiet day is not planned; the others are.
+  let h = harness(); h.store.s.config.quietDates = ['2026-12-15', '2026-12-17']
+  await tick(h.d)
+  const prof = all(h).filter(x => x.stream === 'profile')
+  ok('a quiet day is not planned, the other days are', !prof.some(x => ['2026-12-15', '2026-12-17'].includes(x.date)) && prof.length === 2 && !h.store.s.days['2026-12-15']?.weekly, prof.map(x => x.date).join(' '))
+  // A slot planned before the day became quiet: nothing drafted, nothing posted, not even late the next day.
+  h = harness(); await tick(h.d)
+  const tue = all(h).find(x => x.date === '2026-12-15' && x.stream === 'profile')!
+  h.store.s.config.quietDates = ['2026-12-15']
+  const written = h.w.n
+  for (const [dt, hm] of [['2026-12-15', '05:00'], ['2026-12-15', '08:31'], ['2026-12-15', '10:30'], ['2026-12-16', '05:00']]) { h.w.now = at(dt, hm); await tick(h.d) }
+  const t2 = all(h).find(x => x.id === tue.id)!
+  ok('a slot on a quiet day is neither drafted nor posted, then or the next day', h.w.n === written && !h.w.published.some(p => p.id === t2.draftId) && !t2.draftId && t2.reason === QUIET, `${t2.status} ${t2.reason}`)
+  // Taken off the list in time: the slot carries on as before.
+  h = harness(); await tick(h.d)
+  h.store.s.config.quietDates = ['2026-12-15']
+  h.w.now = at('2026-12-15', '03:00'); await tick(h.d)
+  h.store.s.config.quietDates = []
+  h.w.now = at('2026-12-15', '05:00'); await tick(h.d)
+  h.w.now = at('2026-12-15', '08:31'); await tick(h.d)
+  const t3 = all(h).find(x => x.date === '2026-12-15' && x.stream === 'profile')!
+  ok('a day taken off the list is drafted again (and goes through the usual checks)', !!t3.draftId && t3.reason !== QUIET && h.w.n > 0, `${t3.status} ${t3.reason || ''}`)
+  // The week's one page repost never goes to a post on a quiet day, even one that already held it.
+  h = harness(); await tick(h.d)
+  const had = all(h).filter(x => x.stream === 'profile' && x.targets.organization?.status === 'pending').map(x => x.date)
+  h.store.s.config.quietDates = [...had]
+  assignPageReposts(h.store.s, h.w.now)
+  const reps = all(h).filter(x => x.stream === 'profile' && x.targets.organization?.status === 'pending')
+  ok('the page repost moves off a day that turns quiet, to a post that is not', had.length === 1 && reps.length === 1 && reps[0].date !== had[0], `${had.join(' ')} -> ${reps.map(x => x.date).join(' ')}`)
+}
+
+week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })
