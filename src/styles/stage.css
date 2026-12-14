@@ -739,6 +739,63 @@ a.st-chip:hover { background: var(--st-chip-hover); }
 .st-link { color: var(--st-link); font-weight: 600; transition: color 0.15s ease; }
 .st-link:hover { color: var(--st-link-hover); }
 
+/* ── A deck card: one card of a course's carousel, as posted on LinkedIn (CourseDeck.tsx) ───────
+   The owner (14 December 2026), of the carousel's own white and blue: "I like this color. Why to match?
+   ... We can just add a shade." So on the light look it keeps the carousel's colours (paper #fbfbfc, the
+   blue bar, the pale blue number disc), with a hairline and a soft shade to lift it off the page. On the
+   dark look the same card in the stage's colours. Every word measured: 4.5 to 1 or better on its card. */
+.st-deck {
+  --deck-bg: #fbfbfc;
+  --deck-line: #d9e0ea;
+  --deck-bar: #2f7bd8;    /* the carousel's blue: the bar, the rule, the dots, the large numbers */
+  --deck-tint: #e3edfb;   /* the disc behind a card's number */
+  --deck-ink: #2565c0;    /* the same blue, one shade deeper, for small blue words: 5.5 to 1 on the card */
+  --deck-head: #111827;
+  --deck-text: #1f2937;
+  --deck-quiet: #5a6882;  /* 5.4 to 1 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--deck-line);
+  background: var(--deck-bg);
+  color: var(--deck-text);
+  box-shadow: 0 1px 2px rgba(15, 24, 44, 0.05), 0 14px 32px -18px rgba(15, 24, 44, 0.28);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stage .st-deck {
+  --deck-bg: #0e162b;
+  --deck-line: #24314f;
+  --deck-bar: #4d94e8;
+  --deck-tint: #13284d;
+  --deck-ink: #6fb4ff;    /* 8.3 to 1 */
+  --deck-head: #f5f8ff;
+  --deck-text: #cfd9ec;
+  --deck-quiet: #9fb0cf;  /* 8.2 to 1 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+}
+.st-deck::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--deck-bar); }
+a.st-deck:hover { border-color: var(--deck-bar); transform: translateY(-2px); }
+a.st-deck:focus-visible { outline: 2px solid var(--deck-bar); outline-offset: 3px; }
+.st-deck-num {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--deck-tint); color: var(--deck-ink);
+  font-size: 19px; font-weight: 700; line-height: 1;
+}
+/* The small blue label beside the number. The one other all-capitals label besides st-kicker: it is the carousel's own. */
+.st-deck-label { font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--deck-ink); }
+.st-deck-head { color: var(--deck-head); }
+.st-deck-quiet { color: var(--deck-quiet); }
+.st-deck-blue { color: var(--deck-bar); }
+.st-deck-ink { color: var(--deck-ink); }
+.st-deck-rule { display: block; width: 36px; height: 3px; border-radius: 2px; background: var(--deck-bar); }
+.st-deck-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--deck-bar); }
+.st-deck-sq { flex: none; width: 7px; height: 7px; border-radius: 1.5px; background: var(--deck-bar); }
+@media (prefers-reduced-motion: reduce) { a.st-deck:hover { transform: none; } }
+
 /* ── Windows drawn in scenes: a lesson, a process, a platform. They follow the theme. ───── */
 .st-win {
   border-radius: 18px;
