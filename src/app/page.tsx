@@ -6,6 +6,8 @@ import { Award, BotMessageSquare, Ear, FlaskConical, KeyRound, ListChecks, Penci
 import { PersonJsonLd, VideoJsonLd } from '@/components/JsonLd'
 import { ClaudePartnerInline } from '@/components/ClaudePartner'
 import CourseCarousel from '@/components/home/CourseCarousel'
+import CourseDeck from '@/components/home/CourseDeck'
+import { HOME_COURSE_DECK } from '@/data/home-course-deck'
 import { allCards } from '@/lib/catalogue'
 import WalkthroughVideo from '@/components/WalkthroughVideo'
 import CertPromoButton from '@/components/home/CertPromoButton'
@@ -89,6 +91,10 @@ export default async function HomePage() {
           </div>
         </div>
       </Ground>
+
+      {/* ===== The featured course, pinned under the top: its carousel as cards to swipe through (owner, 14 December 2026).
+           What it shows is one file, src/data/home-course-deck.ts. ===== */}
+      <CourseDeck {...HOME_COURSE_DECK} />
 
       {/* ===== What is in every course: the five things the film names ===== */}
       <section className="px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="in-a-course">

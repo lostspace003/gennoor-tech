@@ -101,6 +101,7 @@ React pieces are in `src/components/stage/`; their classes start with `st-`.
 | `st-num` | The large pale number behind a step. Only when the steps really are a sequence. |
 | `st-win`, `st-win-bar` | A window drawn in a picture (a lesson, a process). It follows the theme. |
 | `<BlogArt post main />` | The picture of a blog post: its icon tile with two smaller tiles on a band in its colour (`st-art`). Give it a height with a class. |
+| `st-deck` (`<CourseDeck>`) | One card of a course's carousel, as posted on LinkedIn: the carousel's own paper white and blue on the light look (owner, 14 December 2026: "I like this color"), the stage's colours on the dark one. With `st-deck-num`, `st-deck-label`, `st-deck-rule`. Only in the featured-course strip at the top of the home page. |
 
 **Sound on a video.** Every player uses the one sound button, `src/components/media/VolumeControl.tsx`,
 with `useBoostedVolume` (`src/hooks/useBoostedVolume.ts`). The owner's words (2026-11-13): "rather than
@@ -237,6 +238,18 @@ place. Like, it looks bigger." Until that day the site was set in whatever face 
 - Few words. If a section needs a paragraph to explain a picture, the picture is wrong.
 - No prices on marketing pages except where someone pays (the AI Weekend, a course's own page).
 - The AI Weekend is "the last weekend of every month, Saturday & Sunday". Exact dates only where people register.
+
+### The featured course on the home page (`src/components/home/CourseDeck.tsx`)
+
+The owner (14 December 2026): the course's LinkedIn carousel "on the website homepage at the start ... Pinned like thing",
+"It should not look clumsy". So, right under the top of the home page, one strip:
+
+- A small "New course" chip, the course's name, one line, the two arrows (from tablet width) and "View the course".
+- The carousel's eight cards in a row that slides sideways: swipe on a phone (one card and the edge of the next),
+  the arrows, or arrow keys once the row has focus. Four cards in view on a desktop. Nothing moves by itself.
+- Every card opens the course page; only the last card is a stop for Tab. The foot of a card is the logo, small,
+  never a person's name. The last card opens the course here, never "link in the first comment".
+- What it shows is one file, `src/data/home-course-deck.ts`; its figures must match the course page.
 
 ### The Learning Studio catalog (`src/components/academy/LabsCatalog.tsx`)
 
@@ -601,5 +614,5 @@ words. Two things went wrong once, and the rules now cover them:
 - No shine, glow or shadow on an icon, no solid colour square behind one, and no tile larger than the
   sizes in section 3. The tiles are calm on purpose.
 - No tile beside every line of text; no three identical cards where a sentence would do.
-- No all-capitals labels except `st-kicker`; no accented word in every heading.
+- No all-capitals labels except `st-kicker` (and `st-deck-label`, which is the carousel's own); no accented word in every heading.
 - No number shown large unless it is impressive and true.
