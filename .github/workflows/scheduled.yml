@@ -7,8 +7,8 @@ name: Twice a day
 #   Both runs   the heartbeat: LinkedIn autopilot, the daily blog and its publishing, scheduled posts, the film campaign,
 #               lead replies, the weekly email of new posts. The site also beats by itself every 15 minutes
 #               (src/instrumentation.ts), so posts still go at their own times between these runs.
-#   Morning     the CRM morning digest (Monday to Saturday), the sitemap to Bing and Google, and on the 1st of the
-#               month the assistant's site index.
+#   Morning     the CRM morning digest (Monday to Saturday), the YouTube comment replies (once a day, owner,
+#               14 December 2026), the sitemap to Bing and Google, and on the 1st of the month the assistant's site index.
 #   Evening     the daily report (src/app/api/admin/daily-report).
 # The deploy (deploy.yml) still runs on every merge to main: that is how a change goes live, not a schedule.
 # One part failing does not stop the others; the run is marked failed at the end if any part did.
@@ -60,6 +60,13 @@ jobs:
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 120 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/admin/crm-digest")
           cat /tmp/out.json
           [ "$STATUS" = "200" ] || { echo "::error::Digest answered $STATUS"; exit 1; }
+
+      - name: YouTube comments (read, draft, reply; once a day)
+        if: ${{ !cancelled() && steps.which.outputs.which == 'morning' }}
+        run: |
+          STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 60 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/cron/youtube-comments")
+          cat /tmp/out.json
+          [ "$STATUS" = "200" ] || { echo "::error::YouTube comments answered $STATUS"; exit 1; }
 
       - name: Assistant's site index (1st of the month)
         if: ${{ !cancelled() && steps.which.outputs.which == 'morning' && steps.which.outputs.day == '01' }}

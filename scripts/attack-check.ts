@@ -8,6 +8,7 @@
  *   - the CRM document library              (src/lib/crm/documents.ts)
  *   - the chatbot's links or saved answers  (src/lib/bot/links.ts, src/lib/bot/store.ts)
  *   - what an article's HTML may hold       (src/lib/article-html.ts)
+ *   - the YouTube comment replies           (src/lib/youtube-comment-gates.ts, youtube-comments.ts)
  * The rules behind each part are in docs/SECURITY.md. It ends with ALL OK or says what is wrong.
  */
 import { readFileSync, readdirSync } from 'fs'
@@ -434,6 +435,51 @@ async function main() {
     is('every import and count address is behind verifyAdmin', routes.map(r => (r.match(/const \{ authorized \} = await verifyAdmin\(req\)/g) || []).length), [2, 1, 1])
   }
   is('only our own 401 signs an admin out (a timeout page never does)', [isRealUnauthorized(401, '{"error":"Unauthorized"}'), isRealUnauthorized(401, '<html/>'), isRealUnauthorized(504, '')], [true, false, false])
+
+  // ───────────────────────────────────────── 16. YouTube comments ─────────────────────────────────────────
+  part('16. YouTube comments answered once a day (owner, 14 December 2026; lib/youtube-comment-gates.ts)')
+  {
+    const Y = await import('../src/lib/youtube-comment-gates')
+    is('a comment id or a video id is only YouTube\'s own shape, never a path or an address',
+      [Y.isYtCommentId('UgzAbC_def-123456'), Y.isYtCommentId('UgzAbC_def-123456.9xYz_AbCdE'), Y.isYtCommentId('../lms-catalog/x'), Y.isYtCommentId('https://evil.example'), Y.isYtCommentId(5),
+        Y.isVideoId('dQw4w9WgXcQ'), Y.isVideoId('dQw4w9WgXcQ/../x'), Y.isChannelId('UC_J-GKdhUa7YpXEdt-6fDWQ'), Y.isChannelId('UCx')],
+      [true, true, false, false, false, true, false, true, false])
+    const desc = 'Get the course: https://www.udemy.com/course/ai-103/?couponCode=X1. Or on the Gennoor Learning Studio: https://gennoor.com/studio/ai-103 (code YOUTUBE80). Also https://evil.example/x'
+    is('the links a reply may carry: ours, from the description, read by their host', [...Y.descriptionLinks(desc)], ['https://www.udemy.com/course/ai-103/?couponCode=X1', 'https://gennoor.com/studio/ai-103'])
+    is('a drafted reply keeps only our links from the description; another link, a look-alike host and hidden characters go', [
+      Y.cleanYtDraft('The course is here: https://gennoor.com/studio/ai-103.', desc),
+      Y.cleanYtDraft('See https://evil.example/x and https://gennoor.com.evil.example/a‮ ok', desc),
+      Y.cleanYtDraft('Try https://www.udemy.com/course/other/ now', desc),
+      Y.cleanYtDraft('Visit www.evil.example today', desc),
+    ], ['The course is here: https://gennoor.com/studio/ai-103.', 'See and ok', 'Try now', 'Visit today'])
+    is('a typed reply: kept as written, hidden characters out, empty, too long or not text refused', [Y.cleanYtTyped(' Thanks​! '), Y.cleanYtTyped('  '), Y.cleanYtTyped('x'.repeat(1001)), Y.cleanYtTyped({})], ['Thanks!', null, null, null])
+    is('spam is skipped without a model: a foreign link, a bare address, WhatsApp or Telegram, a phone number; a plain question is not', [
+      !!Y.ytSpamReason('Earn $500 a day https://scam.example'), !!Y.ytSpamReason('visit www.scam.example'), !!Y.ytSpamReason('message me on WhatsApp'), !!Y.ytSpamReason('call +91 98765 43210'),
+      !!Y.ytSpamReason(''), Y.ytSpamReason('Does this cover the new exam?'), Y.ytSpamReason('I bought it at https://gennoor.com/studio/ai-103'),
+    ], [true, true, true, true, true, null, null])
+    is('a reply that goes by itself: no "free", "bonus", foreign link, other code or discount, amount, "I", hashtag, or length over 500', [
+      Y.ytReplyProblems('Glad it helped. The full course is on the Gennoor Learning Studio with code YOUTUBE80 for 80% off: https://gennoor.com/studio/ai-103', desc).length,
+      Y.ytReplyProblems('It is free this week', desc).length > 0, Y.ytReplyProblems('There is a bonus lesson', desc).length > 0,
+      Y.ytReplyProblems('See https://evil.example/x', desc).length > 0, Y.ytReplyProblems('See https://www.udemy.com/course/other/', desc).length > 0,
+      Y.ytReplyProblems('Use code SAVE50 for 50% off', desc).length > 0, Y.ytReplyProblems('Only $19.99 today', desc).length > 0,
+      Y.ytReplyProblems('I think so', desc).length > 0, Y.ytReplyProblems('Great #AI', desc).length > 0, Y.ytReplyProblems('x'.repeat(501), desc).length > 0,
+      Y.ytReplyProblems('Code YOUTUBE80 gives 80% off', 'A video with no studio link').length > 0, Y.ytReplyProblems('Yes, it covers AZ900 too.', desc).length,
+    ], [0, true, true, true, true, true, true, true, true, true, true, 0])
+    const src = readFileSync(join(process.cwd(), 'src/lib/youtube-comments.ts'), 'utf8')
+    is('the run posts only through postReply, after the switch, the age window and ytReplyProblems; spam is skipped before any model', [
+      (src.match(/insertReply\(/g) || []).length, /if \(!a\.on\) return 'auto: off'[\s\S]*YT_AUTO_WINDOW_MS[\s\S]*ytReplyProblems\(c\.draft![\s\S]*postReply\(s, c, c\.draft!/.test(src),
+      /ytSpamReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\)\)/.test(src),
+    ], [1, true, true, true, true])
+    const yRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/youtube/comments/route.ts'), 'utf8')
+    const yCron = readFileSync(join(process.cwd(), 'src/app/api/cron/youtube-comments/route.ts'), 'utf8')
+    is('the admin address is behind verifyAdmin twice and the switch takes only true or false; the daily address needs the cron secret', [
+      (yRoute.match(/const \{ authorized \} = await verifyAdmin\(req\)/g) || []).length, /typeof b\.on !== 'boolean'/.test(yRoute),
+      /if \(!secret \|\| req\.headers\.get\('x-cron-secret'\) !== secret\)/.test(yCron),
+    ], [2, true, true])
+    const wf = readFileSync(join(process.cwd(), '.github/workflows/scheduled.yml'), 'utf8')
+    const step = /- name: YouTube comments[^\n]*\n\s+if: ([^\n]+)\n[\s\S]*?api\/cron\/youtube-comments/.exec(wf)
+    is('it runs once a day: only in the morning run', [!!step && /which == 'morning'/.test(step[1]), (wf.match(/api\/cron\/youtube-comments/g) || []).length], [true, 1])
+  }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
   process.exit(bad ? 1 : 0)
