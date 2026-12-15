@@ -100,7 +100,10 @@ async function check(png: Buffer, words: string[], recent: Buffer[] = []): Promi
   })
   const r = jsonOf(textOf(j))
   const list = (x: unknown) => (Array.isArray(x) ? x : [])
-  const v: Verdict = { pass: false, score: Number(r.score) || 0, misspelled: list(r.misspelled), missing: list(r.missing).map(String), layout: list(r.layout).map(String), repeated: list(r.repeated).map(String), tooSimilar: recent.length > 0 && r.tooSimilar === true, fix: String(r.fix || '') }
+  // The checker sometimes gives an object in place of a phrase; turned into its words, never into "[object Object]",
+  // which the next drawing would copy onto the picture.
+  const said = (x: unknown): string => typeof x === 'string' ? x : x && typeof x === 'object' ? Object.values(x as Record<string, unknown>).filter(y => typeof y === 'string' || typeof y === 'number').join(': ') : String(x ?? '')
+  const v: Verdict = { pass: false, score: Number(r.score) || 0, misspelled: list(r.misspelled), missing: list(r.missing).map(said).filter(Boolean), layout: list(r.layout).map(said).filter(Boolean), repeated: list(r.repeated).map(said).filter(Boolean), tooSimilar: recent.length > 0 && r.tooSimilar === true, fix: String(r.fix || '') }
   // The pass is decided here from what was found, not taken from the checker's own word.
   v.pass = !v.misspelled.length && !v.missing.length && !v.repeated.length && !v.tooSimilar && v.score >= 7
   return { v, usd: textUsd(j), tokens: tokensOf(j) }

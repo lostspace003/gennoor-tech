@@ -207,6 +207,10 @@ async function main() {
   is('personal stories are never changed by the news', (await freshOpening(story, site({ news: [item], opening: 'Anything. Part 1 of 5.' }).deps, 'x')).text, story.text)
 }
 
+  // Every still picture is drawn ahead of time and kept with the site; the two GIFs are drawn by code.
+  const { existsSync } = await import('fs')
+  const stills = PLAN.filter(p => !p.style.startsWith('gif'))
+  is('every still post has its picture drawn ahead', stills.filter(p => !existsSync(`plan-pictures/${p.id}.png`)).map(p => p.id), [])
 }
 
 main().then(() => {
