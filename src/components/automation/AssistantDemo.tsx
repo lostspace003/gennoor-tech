@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, GraduationCap, Pause, Play, Presentation, Workflow } from 'lucide-react'
 import { Ico } from '@/components/stage/Ico'
+import BotFace from '@/components/GennoorCare/BotFace'
 import { SCENES, type DemoKind } from '@/data/assistant-poc'
 
 const LOOK = { course: { icon: GraduationCap, tone: 'blue' }, training: { icon: Presentation, tone: 'violet' }, automation: { icon: Workflow, tone: 'cyan' } } as const satisfies Record<DemoKind, unknown>
@@ -38,8 +39,7 @@ export default function AssistantDemo({ small }: { small?: boolean }) {
       <figcaption className="sr-only">The assistant answering real questions. {SCENES.map((x) => `Asked: ${x.question}. Answer: ${x.answer} It then shows: ${x.card}.`).join(' ')}</figcaption>
       <div className="st-card overflow-hidden !p-0" aria-hidden="true">
         <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/gennoorbot-face-live.webp" alt="" className="w-9 h-9 rounded-full object-cover" />
+          <BotFace className="w-9 h-9" />
           <div className="text-[15px] font-semibold leading-tight text-gray-900">GennoorCare</div>
         </div>
         <div className={`px-4 py-5 ${small ? 'h-[384px]' : 'h-[384px] sm:h-[330px]'} overflow-hidden`}>
