@@ -205,6 +205,15 @@ words unless the new opening keeps the series part and passes `postProblems` wit
 link, no "free", nothing the facts do not say). The first comment is never written by a model: the approved one goes
 out. The picture's words are checked one by one against the brief before it is used. Attack-check: "The 30-day plan".
 
+### The plan's switch and the Social studio's fresh post (15 December 2026)
+
+`api/admin/autopilot/plan` (the 30-day plan's list and its switch) and `api/admin/social/fresh` (one fresh picture
+post) refuse anyone not on `ADMIN_USERS`. The switch takes one field and only `true` turns it on; a switch that cannot
+be read counts as off, so nothing is scheduled by mistake. The fresh post's notes reach the news search only as a topic
+(300 characters, no control characters), 6 an hour; what the model writes is checked in code (`freshProblems`), and its
+first comment may link only to our own course pages, judged with `new URL()`. A draft opened from a link
+(`/admin/social?draft=`) is selected only when that id is in the list.
+
 ### Models on the Autopilot page (an address, a key, deployment names)
 
 The owner can point the autopilot at another Azure resource and other models (owner, 15 December 2026). The address,

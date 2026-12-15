@@ -43,7 +43,7 @@ const LOOK_TEXT: Record<Look, string> = {
   grid: 'Paper: light squared graph paper, highlighter headers in green and blue, a red underline for the key point.',
   dots: 'Paper: dotted bullet-journal paper, highlighter headers in pink and yellow, sticky-note boxes for the key points.',
 }
-const RULES = 'Every word in double quotes must be spelled exactly as given and be sharp and readable on a phone. Add no other words, numbers or labels beyond section numbers. No logos, no website, no people, no photographs.'
+const RULES = 'Every word in double quotes must be spelled exactly as given and be sharp and readable on a phone. Draw each quoted word or phrase exactly once: never the same label in several boxes. Add no other words, numbers or labels beyond section numbers. No logos, no website, no people, no photographs.'
 
 /** The words the picture must carry: everything in double quotes in the brief, each once. */
 export function quotedWords(brief: string): string[] {
@@ -59,7 +59,7 @@ ${brief}`
 const textOf = (j: any): string => j?.output_text || (j?.output || []).flatMap((o: any) => o.content || []).map((c: any) => c.text || '').join('')
 const jsonOf = (s: string): any => { const m = String(s).match(/\{[\s\S]*\}/); try { return m ? JSON.parse(m[0]) : {} } catch { return {} } }
 
-export interface Verdict { pass: boolean; score: number; misspelled: { seen?: string; expected?: string }[]; missing: string[]; layout: string[]; tooSimilar: boolean; fix: string }
+export interface Verdict { pass: boolean; score: number; misspelled: { seen?: string; expected?: string }[]; missing: string[]; layout: string[]; repeated: string[]; tooSimilar: boolean; fix: string }
 
 const CHECKER = `You are a strict proofreader and art director for LinkedIn infographics. You are given a picture and the exact words it must contain.
 Read every word in the picture, one by one. Report:
@@ -67,11 +67,12 @@ Read every word in the picture, one by one. Report:
 - missing: any given word or phrase that is not in the picture;
 - extra: text in the picture that was not given (ignore section numbers);
 - layout: overlapping or cut-off text, text too small to read on a phone 390 pixels wide, a cramped or confusing layout;
+- repeated: every label or phrase drawn in more than one box or place when the given words list it only once (for example the same "Not yet" beside every step), and any boxes that carry the same words and so say nothing new;
 - score: 1 to 10, how well it would stop a scroll and be saved on LinkedIn.
 - tooSimilar: after the picture to check you may be given earlier pictures from the same account. true if a reader scrolling past could take the picture for one of them: the same background colour AND the same layout AND the same kind of diagram. Different words alone do not make it different.
-pass is true only if misspelled and missing are empty, tooSimilar is false and score is 7 or more.
+pass is true only if misspelled, missing and repeated are empty, tooSimilar is false and score is 7 or more.
 fix: if not pass, one short instruction for the image editor that lists exactly what to change, quoting the correct words.
-Reply as JSON only: {"pass": boolean, "score": number, "misspelled": [], "missing": [], "extra": [], "layout": [], "tooSimilar": boolean, "fix": string}`
+Reply as JSON only: {"pass": boolean, "score": number, "misspelled": [], "missing": [], "extra": [], "layout": [], "repeated": [], "tooSimilar": boolean, "fix": string}`
 
 async function draw(prompt: string, editFrom?: Buffer): Promise<{ png: Buffer; usd: number }> {
   const m = await aiModels()
@@ -99,14 +100,14 @@ async function check(png: Buffer, words: string[], recent: Buffer[] = []): Promi
   })
   const r = jsonOf(textOf(j))
   const list = (x: unknown) => (Array.isArray(x) ? x : [])
-  const v: Verdict = { pass: false, score: Number(r.score) || 0, misspelled: list(r.misspelled), missing: list(r.missing).map(String), layout: list(r.layout).map(String), tooSimilar: recent.length > 0 && r.tooSimilar === true, fix: String(r.fix || '') }
+  const v: Verdict = { pass: false, score: Number(r.score) || 0, misspelled: list(r.misspelled), missing: list(r.missing).map(String), layout: list(r.layout).map(String), repeated: list(r.repeated).map(String), tooSimilar: recent.length > 0 && r.tooSimilar === true, fix: String(r.fix || '') }
   // The pass is decided here from what was found, not taken from the checker's own word.
-  v.pass = !v.misspelled.length && !v.missing.length && !v.tooSimilar && v.score >= 7
+  v.pass = !v.misspelled.length && !v.missing.length && !v.repeated.length && !v.tooSimilar && v.score >= 7
   return { v, usd: textUsd(j), tokens: tokensOf(j) }
 }
 
 /** Wrong or missing words, or a near copy of a recent post, make a picture unusable; a low score alone does not. */
-const usable = (v: Verdict) => !v.misspelled.length && !v.missing.length && !v.tooSimilar
+const usable = (v: Verdict) => !v.misspelled.length && !v.missing.length && !v.repeated.length && !v.tooSimilar
 
 /** Where a cost is written: the Social studio's ledger, or a test's own list. */
 export type SpendFn = (draftId: string, label: string, usd: number, tokens?: number) => Promise<void>
@@ -132,7 +133,7 @@ export async function makePicture(spendId: string, brief: string, style: Picture
     verdicts.push(c.v)
     if (usable(c.v) && (!best || c.v.score > best.v.score)) best = { png: img.png, v: c.v }
     if (c.v.pass || n >= maxPictures) break
-    const fix = c.v.fix || [...c.v.misspelled.map(m => `write "${m.expected}"`), ...c.v.missing.map(m => `add "${m}"`)].join('; ')
+    const fix = [c.v.fix || [...c.v.misspelled.map(m => `write "${m.expected}"`), ...c.v.missing.map(m => `add "${m}"`)].join('; '), ...c.v.repeated.map(r => `draw "${r}" only once`)].filter(Boolean).join('; ')
     if (c.v.tooSimilar) {
       // A near copy of a recent post is drawn again from the start, not patched.
       img = await draw(`${prompt}\n\nMake it look clearly different from the account's recent posts: another layout and another kind of diagram.${fix ? ` Also: ${fix}` : ''}`)

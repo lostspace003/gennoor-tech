@@ -77,6 +77,9 @@ export default function SocialStudioPage() {
     if (j.spend) setSpend(j.spend)
   }, [])
   useEffect(() => { load() }, [load])
+  // A link from the Autopilot page's 30-day plan opens its draft (only an id that is in the list is used).
+  const [wanted] = useState(() => (typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('draft') || ''))
+  useEffect(() => { if (wanted && drafts?.some(d => d.id === wanted)) setSel(wanted) }, [wanted, drafts])
   const loadTasks = useCallback(async () => {
     const from = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10)
     const r = await fetch(`/api/admin/autopilot?from=${from}`).catch(() => null)
@@ -198,6 +201,40 @@ export default function SocialStudioPage() {
     }
     setBusy('')
     setRun(r => (r ? { ...r, done: true } : r))
+  }
+  // The same route as the autopilot (owner, 15 December 2026): news of this week, one of our courses, a fresh format
+  // and look, the picture checked word by word, the first comment. Saved as a draft; nothing is scheduled.
+  async function freshPost() {
+    const startedAt = Date.now()
+    setBusy('fresh'); setError(''); setNotice("Looking for this week's news"); setSel('')
+    try {
+      const res = await fetch('/api/admin/social/fresh', json({ brief }))
+      if (!res.ok || !res.body) { const j = await res.json().catch(() => ({})); throw new Error(j.error || `Failed (${res.status})`) }
+      const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buf += dec.decode(value, { stream: true })
+        const lines = buf.split('\n'); buf = lines.pop() || ''
+        for (const line of lines) {
+          if (!line.trim()) continue
+          const ev = JSON.parse(line)
+          if (ev.type === 'step') setNotice(`Working: ${String(ev.label).replace(/^Fresh post: |^Plan: /, '')}`)
+          else if (ev.type === 'error') throw new Error(ev.message)
+          else if (ev.type === 'result') {
+            setBrief('')
+            try { await load() } catch { /* the list refreshes by itself shortly */ }
+            setSel(ev.draftId)
+            setNotice(`The fresh post is ready ($${Number(ev.usd || 0).toFixed(2)}). Read it, approve it and schedule it when you want it to go out.`)
+          }
+        }
+      }
+    } catch (e: any) {
+      const id = await recoverDraft(startedAt)
+      if (id) { setSel(id); setNotice('The connection dropped, but the fresh post was saved. Review it below.') }
+      else { setNotice(''); setError(e?.message || 'The fresh post failed.') }
+    }
+    setBusy('')
   }
   async function recoverDraft(since: number): Promise<string | null> {
     for (let i = 0; i < 10; i++) {
@@ -346,6 +383,11 @@ export default function SocialStudioPage() {
             <button disabled={(kind === 'webinar' ? !wb.title.trim() || !wb.when.trim() : !topic.trim()) || !!busy} onClick={() => (team && kind !== 'poll' ? runTeam() : create())} className={`${primary} w-full justify-center`}>
               {team && kind !== 'poll' ? <Bot className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}{busy === 'create' ? 'Writing…' : busy === 'team' ? 'Team working…' : team && kind !== 'poll' ? 'Run the team' : 'Draft with AI'}
             </button>
+            {kind === 'post' && (
+              <button disabled={!!busy} onClick={freshPost} title="From this week's news, linked to one of our courses, with a checked picture and the first comment. Saved as a draft: you schedule it." className={`${btn} w-full justify-center mt-2`}>
+                <Sparkles className="w-3.5 h-3.5" />{busy === 'fresh' ? 'Making a fresh post…' : "Fresh picture post from this week's news"}
+              </button>
+            )}
             </div>
           </Fold>
           {tasks.length > 0 && (

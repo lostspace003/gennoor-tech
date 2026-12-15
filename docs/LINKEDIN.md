@@ -459,9 +459,13 @@ page, post by post, with its words, its picture and its first comment.
      word is never used, it is redrawn, at most 3 pictures (`makePicture` in `src/lib/social/infographic.ts`). The
      logo strip is added below. The two GIFs are drawn by code (`levelsScene`, `loopScene`), so their words are always
      right;
-  4. it is scheduled in the Social studio as an approved draft (`plan-NN-name`), with its first comment. The Social
-     studio's own scheduler posts it, checks the rules once more and adds the first comment.
-- **The autopilot is kept quiet** on every plan day (`Config.quietDates`), so the two never post on one day.
+  4. it waits in the Social studio as a draft (`plan-NN-name`), its name saying the suggested time, with its picture
+     and first comment. **Nothing is scheduled by itself** (owner, 15 December 2026: "I don't want you to schedule"):
+     the owner opens it, approves it and schedules it. The Autopilot page lists the 28 posts and where each stands,
+     with a link to each draft. Its switch "Schedule them by themselves" (`social/plan-settings.json`, off; a switch
+     that cannot be read counts as off) makes the plan schedule each post as an approved draft instead; the Social
+     studio's scheduler then posts it, checks the rules once more and adds the first comment.
+- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on.
 - **Cost** goes to the Social studio's spend ledger, per post. The two tests on 15 December cost $0.37 and $0.78.
 - **When something fails**, a post is tried 3 times, then set aside, and the owner gets one email. Later posts go ahead.
 - **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled
@@ -476,6 +480,22 @@ After the plan, `writeFreshPost` (`src/lib/social/fresh-post.ts`) plans a post f
 recent posts with their format, kind of opening and look, must pick another of each, and is checked in code
 (`freshProblems`) before its picture is drawn. `npx tsx scripts/fresh-sample.ts <folder>` makes two for real, saving
 nothing.
+
+**Weak spots made rules** (owner, 15 December 2026: "Just add those weak spots so that it does not occur again"),
+from the two test posts:
+- the opening must be about the news item's subject. A number from the owner's record that is not about it is refused
+  by a reviewer step (`fitProblems`, the writing model, a few cents);
+- the course linked in the first comment must teach what the post names: a post that names AI-103 but links another
+  course is refused in code, and the reviewer also judges whether the course fits;
+- a feature the news calls a preview is called a preview in the post (checked in code);
+- every word of a picture appears once: a brief that gives a word twice is refused, and the picture check refuses a
+  label drawn in several boxes (`repeated`), which is drawn again;
+- the logo strip is always added: by the agent service, or else on this server from the real logo file (`localBrand`
+  in `src/lib/social/studio.ts`).
+
+**In the Social studio** (owner, 15 December 2026: "Same process"): "Fresh picture post from this week's news", under
+New, runs the same route (`makeFreshDraft` in `src/lib/social/fresh-live.ts`, `api/admin/social/fresh`) and saves a
+draft with its picture and first comment. Nothing is scheduled. It costs about half a dollar, at most 6 an hour.
 
 **Models** (owner, 15 December 2026). The Autopilot page has a Models section: the Azure address, an API key (no Entra
 ID needed) and the deployment names of the writing model, the picture check model and the image model, with Test

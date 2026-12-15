@@ -50,7 +50,10 @@ export function nextLook(style: PictureStyle, recent: RecentPost[]): Look {
 }
 
 /** What is wrong with a drafted fresh post, in words the writer can act on. Empty means it may go on to its picture. */
-export function freshProblems(p: Partial<FreshPost> & { newsIndex?: number }, o: { facts: string; recent: RecentPost[]; courses: Course[]; newsCount: number }): string[] {
+/** Exam codes named in a text, like AI-103 or AB-620. */
+export const examCodes = (t: string): string[] => [...new Set((String(t).match(/\b[A-Z]{2,4}-\d{3}\b/g) || []))]
+
+export function freshProblems(p: Partial<FreshPost> & { newsIndex?: number }, o: { facts: string; recent: RecentPost[]; courses: Course[]; newsCount: number; news?: NewsItem[] }): string[] {
   const out: string[] = []
   const text = String(p.text || '')
   out.push(...postProblems(text, { voice: 'I', facts: o.facts, hasLink: true }))
@@ -74,6 +77,17 @@ export function freshProblems(p: Partial<FreshPost> & { newsIndex?: number }, o:
     if (!ok) out.push(`The first comment links to ${l.slice(0, 80)}. Link only to one of our course pages as given.`)
   }
   if (/\bfree\b/i.test(fc.text)) out.push('The first comment says "free". Say "complimentary".')
+  // The course linked must teach what the post names (owner, 15 December 2026: the weak spots must not come back).
+  const linked = o.courses.find(c => links.some(l => { try { return c.url === `https://gennoor.com${new URL(l.replace(/[).,]+$/, '')).pathname}` } catch { return false } }))
+  const covers = (c: Course, code: string) => `${c.title} ${c.url}`.toLowerCase().includes(code.toLowerCase())
+  const taught = examCodes(text).filter(code => o.courses.some(c => covers(c, code)))
+  if (linked && taught.length && !taught.some(code => covers(linked, code))) out.push(`The post names ${taught.join(' and ')} but the first comment links "${linked.title}". Link the course for one of them, or leave the exam out of the post.`)
+  // A feature the news calls a preview is called a preview in the post.
+  const item = o.news && Number.isInteger(p.newsIndex) ? o.news[(p.newsIndex as number) - 1] : undefined
+  if (item && /\bpreview\b/i.test(`${item.title} ${item.what}`) && !/\bpreview\b/i.test(text)) out.push('The news says some of this is in preview. Say "in preview" in the post for those features.')
+  const words = quotedWords(String(p.picture || ''))
+  const twice = words.filter((w, i) => words.findIndex(x => x.toLowerCase() === w.toLowerCase()) !== i)
+  if (twice.length) out.push(`The picture brief gives "${twice[0]}" more than once. Every word in the picture appears once.`)
   if (quotedWords(String(p.picture || '')).length < 4) out.push('The picture brief must give every word of the picture in double quotes, at least 4.')
   if (String(p.picture || '').length > 2500) out.push('The picture brief is too long. Keep it under 2,500 characters.')
   return out
@@ -94,9 +108,34 @@ Freshness is the point. You are shown the recent posts with their format, kind o
 The picture brief describes one portrait infographic: its layout for the chosen format, its sections, and EVERY word
 the picture carries, each in double quotes, short (a title of at most 8 words, labels of at most 6 words, at most
 40 words in all). No logos, website, people or photographs. Do not choose colours: the look is chosen for you.
+The first line is about the chosen news item's own subject: a number from the facts may open the post only when that number is about this subject.
+Name an exam code (like AI-103) only if the first comment links that exam's own course; otherwise leave exam codes out.
+If the news says a feature is in preview, call it a preview in the post.
+In the picture, every word appears once: no label repeated in several boxes.
 The first comment is one or two plain sentences that say what the course gives the reader, then the course page's address, exactly as given.
 "hook" is the kind of opening you chose, written exactly as in its list. "newsIndex" is the number of the news item the post starts from.
 Reply as JSON only: {"idea": string, "newsIndex": number, "format": string, "hook": string, "style": "clean" or "notebook", "text": string, "firstComment": string, "picture": string}`
+
+const FIT = `You review one LinkedIn post before it is drawn. You are given the post, the news item it starts from and the course its first comment links.
+Answer two questions strictly:
+- openingFits: does the first line speak about the news item's own subject, so a reader knows at once what the post is about? A number or a story from the author's record that is not about this subject is false.
+- courseFits: does the linked course teach the thing the post is about, so a reader who clicks finds it?
+Reply as JSON only: {"openingFits": boolean, "openingWhy": string, "courseFits": boolean, "courseWhy": string}`
+
+/** The reviewer's two judgements that code cannot make: the opening is about the subject, the course fits it. */
+async function fitProblems(draft: any, item: NewsItem | undefined, courses: Course[], call: (label: string, body: Record<string, unknown>) => Promise<any>): Promise<string[]> {
+  if (!item) return []
+  const fc = cleanFirstComment(draft.firstComment).text
+  const course = courses.find(c => fc.includes(c.url))
+  const r = await call('Fresh post: reviewed', {
+    reasoning: { effort: 'low' }, instructions: FIT,
+    input: `NEWS: ${item.date}, ${item.source}: ${item.title}. ${item.what}\n\nCOURSE LINKED: ${course ? course.title : 'none'}\n\nPOST:\n${draft.text}`,
+  })
+  const out: string[] = []
+  if (r.openingFits !== true) out.push(`The first line is not about the news item's subject (${String(r.openingWhy || 'reviewer').slice(0, 160)}). Open on the subject itself.`)
+  if (r.courseFits !== true) out.push(`The linked course does not fit the post (${String(r.courseWhy || 'reviewer').slice(0, 160)}). Link the course that teaches this.`)
+  return out
+}
 
 /** Writes, checks and draws one fresh post. */
 export async function writeFreshPost(spendId: string, o: {
@@ -113,7 +152,7 @@ export async function writeFreshPost(spendId: string, o: {
   // 1. This week's news, from the publishers' own pages.
   const found = await call('Fresh post: news search', {
     tools: [{ type: 'web_search' }], reasoning: { effort: 'low' },
-    instructions: 'You find current news for a LinkedIn post. Use web search. Only items from the publisher\'s own site (Microsoft, Azure, GitHub, Anthropic, OpenAI), published in the 14 days before the date given. Give the date the page itself shows. Reply as JSON only: {"items": [{"title": string, "date": "YYYY-MM-DD", "what": string (one plain sentence of what happened), "source": string (publisher), "url": string (the page)}]} with 3 to 6 items, newest first.',
+    instructions: 'You find current news for a LinkedIn post. Use web search. Only items from the publisher\'s own site (Microsoft, Azure, GitHub, Anthropic, OpenAI), published in the 14 days before the date given. Give the date the page itself shows. Reply as JSON only: {"items": [{"title": string, "date": "YYYY-MM-DD", "what": string (one plain sentence of what happened; say "in preview" for each feature the page calls a preview), "source": string (publisher), "url": string (the page)}]} with 3 to 6 items, newest first.',
     input: `Today is ${o.today}. Find this week's news about: ${o.topics}.`,
   })
   const news = usableNews(found.items, new Date(`${o.today}T12:00:00Z`))
@@ -129,14 +168,15 @@ export async function writeFreshPost(spendId: string, o: {
     `THE RECENT POSTS, newest first:\n${o.recent.slice(0, 12).map(r => `- [${r.format || 'unknown format'}; opening: ${r.hook || 'unknown'}; look: ${r.look || 'unknown'}] ${firstLine(r.text)}`).join('\n') || '- none'}`,
   ].join('\n\n')
   let draft: any = {}, problems: string[] = [], rounds = 0
-  for (rounds = 1; rounds <= (o.maxRounds ?? 2); rounds++) {
+  for (rounds = 1; rounds <= (o.maxRounds ?? 3); rounds++) {
     draft = await call(`Fresh post: written (round ${rounds})`, {
       reasoning: { effort: 'medium' }, instructions: WRITER(proPostRules('I')),
       input: rounds === 1 ? input : `${input}\n\nYOUR LAST DRAFT:\n${JSON.stringify(draft)}\n\nWHAT IS WRONG WITH IT (fix every point):\n${problems.map(p => `- ${p}`).join('\n')}`,
     })
     draft.text = plainForLinkedIn(String(draft.text || ''))
     draft.newsIndex = Number(draft.newsIndex)
-    problems = freshProblems(draft, { facts: `${facts}\n${news.map(n => `${n.date} ${n.title}. ${n.what}`).join('\n')}`, recent: o.recent, courses: o.courses, newsCount: news.length })
+    problems = freshProblems(draft, { facts: `${facts}\n${news.map(n => `${n.date} ${n.title}. ${n.what}`).join('\n')}`, recent: o.recent, courses: o.courses, newsCount: news.length, news })
+    if (!problems.length) problems = await fitProblems(draft, news[draft.newsIndex - 1], o.courses, call)
     log.push(`round ${rounds}: ${problems.length ? problems.join(' / ') : 'every check passed'}`)
     if (!problems.length) break
   }

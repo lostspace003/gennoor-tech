@@ -61,7 +61,9 @@ export interface Draft {
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
   /** A post of the 30-day plan (src/lib/social/plan.ts): made two days ahead, then scheduled once and never touched again. */
-  plan?: { postId: string; state: 'making' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string }
+  plan?: { postId: string; state: 'making' | 'ready' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string }
+  /** A fresh picture post (src/lib/social/fresh-post.ts): its format, kind of opening, look and news, so the next one differs. */
+  fresh?: { format: string; hook: string; look: string; news: string; newsUrl: string }
 }
 
 function container() {
@@ -266,13 +268,39 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
 /** Image agent: renders imagePrompt with gpt-image and stores the PNG. */
 /** Adds the Gennoor logo + website strip under an image (same as generated images). Returns the original if the service is unreachable. */
 export async function brandImageBuffer(image: Buffer): Promise<{ data: Buffer; branded: boolean }> {
-  if (!agentServiceConfigured()) return { data: image, branded: false }
+  if (!agentServiceConfigured()) return localBrand(image)
   try {
     const r = await agentFetch('/brand', { image: image.toString('base64') }, AbortSignal.timeout(120_000))
     const j = await r.json().catch(() => ({}))
     if (r.ok && j.image) return { data: Buffer.from(j.image, 'base64'), branded: true }
-  } catch { /* keep the unbranded image */ }
-  return { data: image, branded: false }
+  } catch { /* the strip is added here instead */ }
+  return localBrand(image)
+}
+
+/**
+ * The logo strip drawn on this server, when the agent service cannot add it (owner, 15 December 2026: no post goes
+ * out without the logo). A white band under the picture with the real logo file, never drawn by a model.
+ */
+export async function localBrand(image: Buffer): Promise<{ data: Buffer; branded: boolean }> {
+  try {
+    const sharp = (await import('sharp')).default
+    const { readFile } = await import('fs/promises')
+    const { join } = await import('path')
+    const logo = await readFile(join(process.cwd(), 'public', 'logos', 'gennoor-tech-horizontal-white_1200x410_email-signature.png'))
+    const meta = await sharp(image).metadata()
+    const w = meta.width || 1024, h = meta.height || 1536, band = Math.round(w * 0.11)
+    const mark = await sharp(logo).trim().resize({ height: Math.round(band * 0.8) }).png().toBuffer()
+    const mm = await sharp(mark).metadata()
+    const data = await sharp({ create: { width: w, height: h + band, channels: 4, background: '#ffffff' } })
+      .composite([
+        { input: await sharp(image).png().toBuffer(), top: 0, left: 0 },
+        { input: await sharp({ create: { width: w, height: 2, channels: 4, background: '#e5e7eb' } }).png().toBuffer(), top: h, left: 0 },
+        { input: mark, top: h + Math.round((band - (mm.height || 0)) / 2), left: Math.round((w - (mm.width || 0)) / 2) },
+      ]).png().toBuffer()
+    return { data, branded: true }
+  } catch {
+    return { data: image, branded: false }
+  }
 }
 
 export async function generateImage(id: string): Promise<Draft | null> {

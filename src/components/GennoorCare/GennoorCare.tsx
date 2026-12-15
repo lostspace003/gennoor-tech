@@ -7,6 +7,7 @@ import type { LucideIcon } from 'lucide-react'
 import { isChromelessRoute, isLearnRoute } from '@/lib/chrome'
 import { botLink } from '@/lib/bot/links'
 import { Ico, type Tone } from '@/components/stage/Ico'
+import BotFace from './BotFace'
 
 /**
  * GennoorCare: the website's assistant, as a calm window at the foot of every public page.
@@ -30,7 +31,6 @@ interface Msg {
   next?: 'none' | 'book' | 'callback'
 }
 
-const FACE = '/logos/gennoorbot-face-live.webp'
 const STORE = 'gcare.chat'
 const KEEP_MS = 2 * 60 * 60_000
 /** A link to a page opens beside the chat; a mail address or a phone number opens its own program. */
@@ -207,8 +207,7 @@ export default function GennoorCare() {
         className="fixed bottom-6 right-6 z-40 rounded-full transition-transform motion-safe:hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
         aria-label={msgs.length ? 'Continue your chat with GennoorCare' : 'Chat with GennoorCare'}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={FACE} alt="" className="w-10 h-10 rounded-full object-cover drop-shadow-lg" />
+        <BotFace className="w-10 h-10 drop-shadow-lg" />
       </button>
     )
   }
@@ -220,8 +219,7 @@ export default function GennoorCare() {
       className="gcare-in fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-4 sm:right-4 z-50 sm:w-[290px] h-[50dvh] min-h-[min(360px,100dvh)] sm:h-[442px] sm:max-h-[calc(100dvh-32px)] bg-raised text-gray-900 rounded-t-[18px] sm:rounded-[18px] shadow-2xl border-t sm:border border-gray-200 flex flex-col overflow-hidden"
     >
       <header className="flex items-center gap-2 px-3 py-2 border-b border-gray-200 shrink-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={FACE} alt="" className="w-7 h-7 rounded-full object-cover" />
+        <BotFace className="w-7 h-7" />
         <div className="min-w-0 flex-1">
           <h2 className="text-[13.5px] font-semibold leading-tight text-gray-900">GennoorCare</h2>
         </div>

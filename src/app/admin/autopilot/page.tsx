@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/admin/ui'
 import AutopilotRecord from '@/components/admin/AutopilotRecord'
 import AutopilotMoments from '@/components/admin/AutopilotMoments'
 import AutopilotModels from '@/components/admin/AutopilotModels'
+import AutopilotPlan from '@/components/admin/AutopilotPlan'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
@@ -209,6 +210,7 @@ export default function AutopilotPage() {
 
       <AutopilotMoments />
       <AutopilotRecord />
+      <AutopilotPlan />
       <AutopilotModels />
 
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>

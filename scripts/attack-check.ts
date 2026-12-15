@@ -639,6 +639,17 @@ async function main() {
       bad('https://gennoor.com/studio/ai-500'),
     ], [false, true, true, true, true])
     is('a news number outside the list, an unknown opening kind or format is refused', freshProblems({ ...base, newsIndex: 9, hook: 'whatever', format: 'poster', text, firstComment: 'The course walks you through it step by step: https://gennoor.com/studio/ai-500' }, o).length >= 3, true)
+    const fc = 'The course walks you through it step by step: https://gennoor.com/studio/ai-500'
+    const o2 = { ...o, courses: [...o.courses, { title: 'AI-103', url: 'https://gennoor.com/studio/ai-103' }, { title: 'Agent ops', url: 'https://gennoor.com/studio/agent-ops' }], news: [{ title: 'Memory and MCP apps', date: '2026-12-09', what: 'MCP apps are in preview.', source: 'Microsoft', url: 'https://www.microsoft.com/x' }, { title: 'Other', date: '2026-12-10', what: 'Generally available.', source: 'Azure', url: 'https://azure.microsoft.com/x' }] }
+    const has = (over: Record<string, unknown>, bit: string) => freshProblems({ ...base, text, firstComment: fc, ...over }, o2).some(p => p.includes(bit))
+    is('weak spots of 15 December are refused: an exam named but another course linked, a preview not called one, a word twice in the picture', [
+      has({ firstComment: 'The course walks you through it step by step: https://gennoor.com/studio/agent-ops' }, 'first comment links'),
+      has({}, 'first comment links'),
+      has({ newsIndex: 1 }, 'preview'),
+      has({ newsIndex: 1, text: text.replace('I teach', 'MCP apps are in preview. I teach') }, 'preview'),
+      has({ newsIndex: 2 }, 'preview'),
+      has({ picture: 'Title "A B" then "Not yet" "C" "not yet"' }, 'more than once'),
+    ], [true, false, true, false, false, true])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
