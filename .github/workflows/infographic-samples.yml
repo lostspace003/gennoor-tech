@@ -24,7 +24,7 @@ jobs:
           FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
           FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
           FOUNDRY_WEB_MODEL: gpt-5.4
-        run: mkdir -p plan && (npx tsx scripts/plan-pictures.ts plan ${{ matrix.shard }} 1 26-claude-certs 2>&1 | tee plan/run-${{ matrix.shard }}.txt) || true
+        run: mkdir -p plan && (npx tsx scripts/plan-pictures.ts plan ${{ matrix.shard }} 1 13-ccarf 26-claude-certs 2>&1 | tee plan/run-${{ matrix.shard }}.txt) || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'plan-${{ matrix.shard }}', path: plan/ }
