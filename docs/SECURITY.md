@@ -196,6 +196,15 @@ moment's exact words, and expires after 7 days; opening it only shows the moment
 links), and the button acts only while the moment still waits for approval with the same words, so a link acts once.
 No secret set, no buttons. `npx tsx scripts/attack-check.ts`, "Real moments from email".
 
+### The 30-day LinkedIn plan (news and a new opening written by a model)
+
+A model searches the news two days before each plan post and may rewrite its first paragraph. Both are a stranger's
+words. `usableNews` in `src/lib/social/plan.ts` keeps an item only when its link, read with `new URL()`, is https on a
+known publisher's host (or a subdomain of one), and it is dated in the last 14 days. `freshOpening` keeps the approved
+words unless the new opening keeps the series part and passes `postProblems` with the facts and the news item (no
+link, no "free", nothing the facts do not say). The first comment is never written by a model: the approved one goes
+out. The picture's words are checked one by one against the brief before it is used. Attack-check: "The 30-day plan".
+
 ### What students write, and the replies (Student inbox)
 
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour

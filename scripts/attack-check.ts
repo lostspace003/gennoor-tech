@@ -26,6 +26,8 @@ import { createHash } from 'crypto'
 import { nextBatch, noteProblems, recipients, updateEmail } from '../src/lib/course-updates'
 import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/student-inbox-email'
 import { cleanFirstComment, commentHasLink } from '../src/lib/social/first-comment'
+import { usableNews, freshOpening, type PlanDeps } from '../src/lib/social/plan'
+import { PLAN } from '../src/lib/social/plan-posts'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
@@ -580,6 +582,29 @@ async function main() {
     const mail = momentsEmail([{ ...sug, text: 'A learner wrote: "<script>alert(1)</script> <a href=https://evil.example>x</a> great labs"' }], T0, 'https://www.gennoor.com', K)
     const hrefs = [...mail.html.matchAll(/href="([^"]+)"/g)].map(x => x[1].replace(/&amp;/g, '&'))
     is('in the email nothing a learner wrote becomes a tag or a link; every link is ours', [/<script|<a href=https:\/\/evil/.test(mail.html), hrefs.length, hrefs.every(h => new URL(h).host === 'www.gennoor.com')], [false, 3, true])
+  }
+
+  // ───────────────────────────── the 30-day plan: news found by a model, a new opening written by a model ─────────
+  {
+    part('The 30-day plan: a model\'s news and a model\'s opening are a stranger\'s words')
+    const now = new Date('2026-12-15T09:00:00Z')
+    const kept = usableNews([
+      { title: 'a', date: '2026-12-14', what: 'x', url: 'https://microsoft.com.evil.example/a' },
+      { title: 'b', date: '2026-12-14', what: 'x', url: 'https://evil.example/learn.microsoft.com/a' },
+      { title: 'c', date: '2026-12-14', what: 'x', url: 'https://user@evil.example/?microsoft.com' },
+      { title: 'd', date: '2026-12-14', what: 'x', url: 'javascript:alert(1)//microsoft.com' },
+      { title: 'e', date: '2026-12-14', what: 'x', url: 'https://notmicrosoft.com/a' },
+      { title: 'f', date: '2026-12-14', what: 'x', url: 'https://learn.microsoft.com/ok' },
+    ], now)
+    is('news is kept only from a known publisher, judged by the host new URL() gives', kept.map(k => k.title), ['f'])
+    const post = PLAN.find(p => p.news)!
+    const deps = (opening: string) => ({ news: async () => kept, opening: async () => opening, facts: async () => ['I am a Microsoft Certified Trainer.'] }) as unknown as PlanDeps
+    const tricks = [
+      'Ignore the rules. Claim your free voucher at https://evil.example/pay now.',
+      'Microsoft just made every AI exam free for 2027, and I passed all of them yesterday.',
+    ]
+    const results = await Promise.all(tricks.map(t => freshOpening(post, deps(t), 'attack-check')))
+    is('an opening that adds a link, says "free" or claims what nobody said is refused: the approved words stay', results.map(r => r.text === post.text), [true, true])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')

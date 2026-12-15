@@ -12,9 +12,9 @@ import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE, plainForLinke
 // Same blob-store pattern as the rest of the admin tooling.
 const CONTAINER = 'crm-data'
 const DRAFTS = 'social/drafts.json'
-const BASE = process.env.FOUNDRY_OPENAI_BASE || 'https://admin-5924-resource.openai.azure.com'
+export const BASE = process.env.FOUNDRY_OPENAI_BASE || 'https://admin-5924-resource.openai.azure.com'
 export const TEXT_MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
-const IMAGE_DEPLOYMENT = process.env.FOUNDRY_IMAGE_DEPLOYMENT || 'gpt-image-2'
+export const IMAGE_DEPLOYMENT = process.env.FOUNDRY_IMAGE_DEPLOYMENT || 'gpt-image-2'
 
 export type DraftKind = 'post' | 'poll'
 export type PollDuration = 'ONE_DAY' | 'THREE_DAYS' | 'SEVEN_DAYS' | 'FOURTEEN_DAYS'
@@ -60,6 +60,8 @@ export interface Draft {
   firstComment?: string
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
+  /** A post of the 30-day plan (src/lib/social/plan.ts): made two days ahead, then scheduled once and never touched again. */
+  plan?: { postId: string; state: 'making' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string }
 }
 
 function container() {

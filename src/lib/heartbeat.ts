@@ -15,6 +15,7 @@ import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
 import { inboxTick } from '@/lib/student-inbox-live'
 import { courseUpdatesTick } from '@/lib/course-updates-live'
 import { dailyRuns } from '@/lib/daily-runs-live'
+import { livePlanTick } from '@/lib/social/plan-live'
 
 let running = false
 
@@ -53,6 +54,9 @@ export async function runHeartbeat(): Promise<void> {
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))
     await run('social-scheduled', () => socialScheduleTick())
     await run('blog-scheduled', () => blogScheduleTick())
+    // The 30-day LinkedIn plan (owner, 15 December 2026): two days before each post, its picture is drawn and checked
+    // and it is scheduled above. After the scheduled posts, so a slow picture never makes a post late.
+    await run('linkedin-plan', () => livePlanTick())
     await run('linkedin-warm', () => warmTick())
     await run('linkedin-jobs', () => jobsTick())
     if (adsAppConfigured()) await run('linkedin-leadgen', async () => { const r = await syncLeadGenLeads(); return [`imported ${r.imported} of ${r.scanned}`] })
