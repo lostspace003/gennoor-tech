@@ -372,7 +372,9 @@ or a filter on the same page, a mail address, a phone number, a download or `/ap
 the CRM and the lesson players. `data-same-tab` on a link opts it out; use it only when the owner asks.
 
 **The assistant's window** (GennoorCare) is small: 290 x 442 on a desktop, the lower half of the screen on a phone, words of
-12.5 pixels (owner, same day: half the size it was). Its name stands alone at the top, with no line under it. The line puts
+12.5 pixels (owner, same day: half the size it was). Its name stands alone at the top, with no line under it.
+Its face is an illustration of the owner (`avatars/`) that blinks, never a photograph: always `<BotFace>`, which gives a still
+picture to anyone who asked for less movement. The line puts
 it away, the cross ends the chat, and until the cross is pressed the conversation stays, on every page and in every tab.
 Check both with `node scripts/links-check.mjs`.
 
