@@ -79,6 +79,25 @@ owned the first mailbox could reset "their" password and then sign in as the sec
   WhatsApp number. `botLink` decides, on the server before an answer leaves and again in the widget before a
   link is drawn. It reads the address the way a browser does. The test that stood there before looked for
   "gennoor.com" anywhere in the text and passed `https://gennoor.com.another-site/login`.
+- **The chat is kept on the server** (`src/lib/bot/chats.ts`, 15 December 2026), under an id the server makes. The
+  browser sends one question and that id. Before, it sent the whole chat back, so anyone could write what the
+  assistant "had said" and have it carry on from there.
+- **The model never writes a link, a course or a price.** It picks an offer by its number from a list the code makes,
+  and answers in fixed fields that `readDecision` (`src/lib/bot/policy.ts`) reads as a stranger's words. Then
+  `answerProblems` checks the words: nothing free, no amount, no Microsoft partnership, the Claude line word for
+  word, no promise, nothing "booked" or "noted" that was not. A second try that still breaks a rule loses the sentence.
+- **What stands before the model**, cheapest first: the switch, a limit for one visitor (minute and day), for one chat,
+  and for the whole site (questions and tokens a day); fixed lines for attempts and insults; a pause after three
+  attempts; a fixed line after four questions that are not for us. The numbers are set on the GennoorCare page,
+  Controls, by a manager, inside the bounds of `src/lib/bot/settings.ts`.
+- **A visitor's address is the LAST one in `x-forwarded-for`** (`clientIp` in `src/lib/rate-limit.ts`): Azure adds it
+  there. The first one, read until 15 December 2026, is written by the caller, so a made-up one for each request
+  went round every limit on the site. If a proxy of ours is put before the site, read this again.
+- The details form: 3 a day for one visitor, 25 an hour for the whole site, no link in a name, one note a day on a lead
+  that is already there.
+- **What this does not do.** Someone with many real addresses can still use up the day's questions: the assistant then
+  rests until the next day and gives our email address. And a checked answer can still be wrong about a fact.
+- The check: `npx tsx scripts/bot-check.ts` (no network) must end with ALL OK; with `--live` it asks real questions.
 - When the rules for what may be saved are tightened, change the mark in `questionKey` (`src/lib/bot/store.ts`),
   so answers saved under the old rules are not read again.
 

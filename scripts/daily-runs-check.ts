@@ -21,7 +21,7 @@ function site(fail: DailyJobId[] = []) {
     now: () => now,
     claim: async (day, job) => { const k = `${day}/${job}`; if (claims.has(k)) return false; claims.add(k); return true },
     finish: async (_d, job, ok) => { notes.push(`${job}:${ok}`) },
-    run: { 'crm-digest': run('crm-digest'), 'youtube-comments': run('youtube-comments'), 'daily-report': run('daily-report'), 'youtube-catch-up': run('youtube-catch-up') },
+    run: { 'site-index': run('site-index'), 'crm-digest': run('crm-digest'), 'youtube-comments': run('youtube-comments'), 'daily-report': run('daily-report'), 'youtube-catch-up': run('youtube-catch-up') },
   }
   return { d, ran, notes, at: async (t: string) => { now = ist(t); return dailyRunsTick(d) } }
 }
@@ -34,9 +34,9 @@ async function main() {
 
   const s = site()
   for (let m = 0; m < 24 * 60; m += 15) await s.at(`2026-12-15 ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`)
-  is('a whole day of heartbeats runs each job once', s.ran, ['crm-digest', 'youtube-comments', 'daily-report', 'youtube-catch-up'])
+  is('a whole day of heartbeats runs each job once', s.ran, ['site-index', 'crm-digest', 'youtube-comments', 'daily-report', 'youtube-catch-up'])
   await s.at('2026-12-16 10:40')
-  is('the next day starts again', s.ran.slice(4), ['crm-digest', 'youtube-comments'])
+  is('the next day starts again', s.ran.slice(5), ['crm-digest', 'youtube-comments'])
 
   const two = site()
   await Promise.all([two.at('2026-12-15 10:31'), two.at('2026-12-15 10:31')])

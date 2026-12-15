@@ -17,7 +17,7 @@ const MORNING = at(10, 30)
 const EVENING = at(19, 30)
 const MIDNIGHT = at(24, 0)
 
-export type DailyJobId = 'crm-digest' | 'youtube-comments' | 'daily-report' | 'youtube-catch-up'
+export type DailyJobId = 'crm-digest' | 'youtube-comments' | 'daily-report' | 'youtube-catch-up' | 'site-index'
 
 interface DailyJob {
   id: DailyJobId
@@ -29,6 +29,8 @@ interface DailyJob {
 }
 
 export const DAILY_JOBS: DailyJob[] = [
+  // What the website's assistant knows, read again before the day starts (only changed pages cost anything)
+  { id: 'site-index', from: at(5, 0), until: at(9, 0) },
   { id: 'crm-digest', from: MORNING, until: EVENING, notSunday: true },
   { id: 'youtube-comments', from: MORNING, until: EVENING },
   { id: 'daily-report', from: EVENING, until: MIDNIGHT },

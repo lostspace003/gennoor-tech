@@ -1,11 +1,14 @@
 import { BlobServiceClient, ContainerClient } from '@azure/storage-blob'
 import crypto from 'crypto'
+import { chatDay, isChatId, type Chat } from './chats'
 
 // Storage layer for the public website GennoorBot.
 //   site-index/meta.json    — chunks (url, title, text, hash) without vectors
 //   site-index/vectors.bin  — one concatenated Float32Array (chunk order = meta order)
 //   bot-usage/YYYY-MM-DD.json — daily request/token counters (budget breaker)
 //   bot-cache/<sha1>.json   — 24h cached answers for repeated questions
+//   bot-settings.json       — the controls on the GennoorCare page (./settings.ts)
+//   bot-chats/YYYY-MM-DD/<id>.json — one chat: its turns, what the visitor wants, a one-line summary (./chats.ts)
 //   bot-logs/YYYY-MM-DD.json — conversation log (rendered in CRM, AI-summarized weekly)
 const CONTAINER = 'gennoorbot'
 // Dimension of the active embedding model. nomic-embed-text-v2-moe = 768,
@@ -49,10 +52,46 @@ async function writeBlob(name: string, body: Buffer | string, contentType: strin
   await container.getBlockBlobClient(name).upload(data, data.length, { blobHTTPHeaders: { blobContentType: contentType } })
 }
 
+export const readBotJson = readJson
+export const writeBotJson = (name: string, value: unknown) => writeBlob(name, JSON.stringify(value), 'application/json')
+
+/* ---------- chats ---------- */
+
+export const newChatId = () => `${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(12).toString('hex')}`
+
+/** Null for an id that is not one of ours, so no name from outside ever becomes a path. */
+export async function loadChat(id: unknown): Promise<Chat | null> {
+  return isChatId(id) ? readJson<Chat>(`bot-chats/${chatDay(id)}/${id}.json`) : null
+}
+
+export async function saveChat(c: Chat): Promise<void> {
+  if (!isChatId(c.id)) throw new Error('not a chat id')
+  await writeBotJson(`bot-chats/${chatDay(c.id)}/${c.id}.json`, c)
+}
+
+/** The chats that began on these UTC days: the latest 500. */
+export async function readChats(from: string, to: string): Promise<Chat[]> {
+  const names: string[] = []
+  const end = new Date(`${to}T00:00:00Z`).getTime()
+  for (let t = new Date(`${from}T00:00:00Z`).getTime(), n = 0; t <= end && n < 92; t += 86_400_000, n++) {
+    for await (const b of getContainer().listBlobsFlat({ prefix: `bot-chats/${new Date(t).toISOString().slice(0, 10)}/` })) names.push(b.name)
+  }
+  const last = names.slice(-500)
+  const out: Chat[] = []
+  for (let i = 0; i < last.length; i += 20) out.push(...(await Promise.all(last.slice(i, i + 20).map((n) => readJson<Chat>(n)))).filter((c): c is Chat => !!c))
+  return out
+}
+
 /* ---------- index ---------- */
 
-export async function loadIndexMeta(): Promise<SiteIndexMeta | null> {
-  return readJson<SiteIndexMeta>('site-index/meta.json')
+// The index is several megabytes and changes once a day: kept in memory for a few minutes, not read for each question
+let metaCache: { at: number; meta: SiteIndexMeta } | null = null
+
+export async function loadIndexMeta(fresh = false): Promise<SiteIndexMeta | null> {
+  if (!fresh && metaCache && Date.now() - metaCache.at < 5 * 60_000) return metaCache.meta
+  const meta = await readJson<SiteIndexMeta>('site-index/meta.json')
+  if (meta) metaCache = { at: Date.now(), meta }
+  return meta
 }
 
 export async function saveIndex(meta: SiteIndexMeta, vectors: Float32Array) {
@@ -131,9 +170,14 @@ export async function writeIndexStatus(status: IndexStatus) {
 
 /* ---------- daily usage / budget breaker ---------- */
 
-interface DayUsage { requests: number; tokens: number }
+/**
+ * What a day cost, and what was kept from costing anything. `requests` are the questions the model answered.
+ * Every field but the first two may be missing on an older day.
+ */
+export interface DayUsage { requests: number; tokens: number; saved?: number; fixed?: number; blocked?: number; limited?: number; offTopic?: number; mended?: number }
+export type UsageBump = Partial<Omit<DayUsage, 'tokens'>>
 
-export async function addUsage(tokens: number): Promise<DayUsage> {
+export async function addUsage(tokens: number, bump: UsageBump = { requests: 1 }): Promise<DayUsage> {
   const name = `bot-usage/${new Date().toISOString().slice(0, 10)}.json`
   const container = getContainer()
   await container.createIfNotExists()
@@ -148,7 +192,7 @@ export async function addUsage(tokens: number): Promise<DayUsage> {
       usage = JSON.parse(Buffer.concat(chunks).toString())
       etag = dl.etag
     } catch { /* first request of the day */ }
-    usage.requests += 1
+    for (const k of Object.keys(bump) as Array<keyof UsageBump>) usage[k] = (usage[k] || 0) + (bump[k] || 0)
     usage.tokens += tokens
     try {
       const body = JSON.stringify(usage)
@@ -186,11 +230,11 @@ function normalizeQuestion(q: string): string {
     .trim()
 }
 
-// "v2": an answer saved before 20 November 2026 was saved under looser rules (a visitor could shape what the
+// "v3" since 15 December 2026 (an answer is a checked decision now, not a text). "v2": an answer saved before 20 November 2026 was saved under looser rules (a visitor could shape what the
 // next visitor was told: see isPlainQuestion in ./links.ts). The mark gives every question a new key, so none of
 // those is read again. Change the mark whenever the rules for what may be saved are tightened.
-export function questionKey(q: string): string {
-  return crypto.createHash('sha1').update('v2\n' + normalizeQuestion(q)).digest('hex')
+export function questionKey(q: string, version = 1): string {
+  return crypto.createHash('sha1').update(`v3.${version}\n` + normalizeQuestion(q)).digest('hex')
 }
 
 /**
@@ -203,15 +247,15 @@ export function isCacheableQuestion(q: string): boolean {
   return norm.length >= 12 && norm.split(' ').filter(Boolean).length >= 3
 }
 
-export async function getCachedAnswer(key: string): Promise<{ answer: string; links: any[] } | null> {
-  const hit = await readJson<{ answer: string; links: any[]; at: string }>(`bot-cache/${key}.json`)
-  if (!hit) return null
-  if (Date.now() - new Date(hit.at).getTime() > 24 * 3600_000) return null
-  return hit
+/** An answer kept for a day. The whole decision is kept, so the card and the quick replies come back with the words. */
+export async function getCachedAnswer<T>(key: string): Promise<T | null> {
+  const hit = await readJson<{ answer: T; at: string }>(`bot-cache/${key}.json`)
+  if (!hit || Date.now() - new Date(hit.at).getTime() > 24 * 3600_000) return null
+  return hit.answer
 }
 
-export async function setCachedAnswer(key: string, answer: string, links: any[]) {
-  await writeBlob(`bot-cache/${key}.json`, JSON.stringify({ answer, links, at: new Date().toISOString() }), 'application/json')
+export async function setCachedAnswer(key: string, answer: unknown) {
+  await writeBotJson(`bot-cache/${key}.json`, { answer, at: new Date().toISOString() })
 }
 
 /* ---------- conversation log ---------- */

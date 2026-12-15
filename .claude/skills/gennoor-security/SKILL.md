@@ -37,6 +37,8 @@ before a pull request.
    | HTML a learner typed (community, discussions) | `sanitizeHtml` | `src/lib/rich-text.ts` |
    | A visitor's text going into the HTML of an email | `escapeHtml` | `src/lib/escape-html.ts` |
    | A link the chatbot is about to show | `botLink` | `src/lib/bot/links.ts` |
+   | What the chatbot's model answered | `readDecision`, then `answerProblems` | `src/lib/bot/policy.ts` |
+   | Who is calling, for a limit | `clientIp` with `rateLimit` | `src/lib/rate-limit.ts` |
    | A link inside an article, a source under it | `articleHref`, `referenceUrl` | `src/lib/article-html.ts` |
    | Who an email goes to, and its subject | one address checked by the form; `sendEmail` is the last gate | `src/lib/email-service.ts` |
    | Data written into a `<script>` tag | `ldJson` | `src/components/JsonLd.tsx` |

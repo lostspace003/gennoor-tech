@@ -46,17 +46,6 @@ export async function getStudioCourses(): Promise<StudioCourse[]> {
   return courses
 }
 
-/** Prompt block listing every Studio course with its link. */
-export function studioBlock(courses: StudioCourse[]): string {
-  if (!courses.length) return ''
-  const lines = courses.map(
-    (c) => `- ${c.title} — ${[c.vendor, c.level, c.lessons ? `${c.lessons} lessons` : ''].filter(Boolean).join(', ')}. ${c.subtitle} [${c.url}]`
-  )
-  return `LEARNING STUDIO — CERTIFICATIONS & PROJECTS (hands-on video courses with labs, quizzes and certificates; browse all at /studio):
-${lines.join('\n')}
-When someone wants to learn, build or prepare for an exam in a topic one of these covers (agents, Foundry, Azure AI, certification prep), recommend the best-matching course BY NAME with its link, written as a markdown link like [${courses[0].title}](${courses[0].url}). When one of these courses fits what they ask, it is THE link of your answer: name it and link it instead of a workshop or another page. Never describe a course's content beyond what is listed here. Send complete beginners to the free AI Essentials courses at /ai-academy. Claude courses by domain are being prepared and will appear in the Learning Studio: for Claude questions link [Claude at Gennoor](/claude) and mention live Claude training for teams.`
-}
-
 const STOP = new Set(['the', 'and', 'for', 'with', 'how', 'can', 'you', 'have', 'does', 'what', 'which', 'want', 'build', 'building', 'learn', 'course', 'courses', 'about', 'your', 'that', 'this', 'from', 'into', 'will', 'need', 'some', 'any', 'are', 'there', 'please', 'tell', 'show', 'make', 'using', 'use', 'help', 'get'])
 
 function words(s: string): string[] {
@@ -99,16 +88,4 @@ export function matchStudioCourses(question: string, courses: StudioCourse[]): S
   // One clear winner, or two when they are close
   const best = hits[0].score
   return hits.filter((h) => h.score >= best - 1).slice(0, 2).map((h) => h.c)
-}
-
-/** Make sure the reply carries the link to each matched course. */
-export function ensureStudioLinks(
-  reply: string,
-  matches: StudioCourse[]
-): { reply: string; links: Array<{ title: string; url: string }> } {
-  const links = matches.map((m) => ({ title: m.title, url: m.url }))
-  const missing = matches.filter((m) => !reply.includes(m.url) && !reply.includes(`gennoor.com${m.url}`))
-  if (!missing.length) return { reply, links }
-  const tail = missing.map((m) => `[${m.title}](${m.url})`).join(' · ')
-  return { reply: `${reply.trim()}\n\n▸ ${tail}`, links }
 }

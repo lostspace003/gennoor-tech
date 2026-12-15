@@ -23,20 +23,19 @@
 
 ---
 
-## 🤖 GennoorCare — the public website bot (LIVE & VERIFIED)
+## 🤖 GennoorCare — the public website assistant (rebuilt 15 December 2026)
 
-**Knowledge**: 752 pages of gennoor.com → 1,464 vectorized chunks in Azure Blob. Refreshes automatically on the 1st of every month (only changed pages re-process); manual "Reindex now" button in CRM → GennoorCare → Knowledge index.
+**What it is for**: to understand what a visitor wants and bring them to the one thing of ours that fits: a course, training made for a team, or automation with a proof of concept. Then the booking calendar or the details form.
 
-**Visitor journey**: greets → asks name (skippable) → answers grounded ONLY in your website with clickable links, bullets, proper formatting → offers a callback at the right moment → captured leads land in your CRM pool as **high-priority "Website Bot" leads** → skippable 👍/👎 feedback on ending. **Minimize (–) keeps the chat** across pages; **X ends it**.
+**How it answers** (`src/lib/bot/agent.ts`): finds the course they mean, reads our own pages (by meaning; by words if that service is away), lets the model decide, checks the answer (`policy.ts`), and shows it with one card and one next step. It does not search the internet.
 
-**Verified today (real transcripts)**:
-- *"AI training for non-technical teams?"* → recommended the exact course (2-day, 16-hour AI Literacy program) with correct link ✅
-- *"Your Tokyo office address?"* → **"I don't have that on the website"** + your contacts — no invention ✅
-- *Saudi bank, 50 managers* → Vision-2030-aligned program, discovery call, free-webinar offer ✅
+**Knowledge**: our pages, courses and documents, read again every morning (`site-index` in `src/lib/daily-runs.ts`) and after each deploy. A reading where more than one page in ten failed is thrown away and the one before is kept.
 
-**Protection (all live)**: 8 msg/min & 40/day per visitor · 500-char input · 450-token replies · 24-h answer cache · daily token budget breaker (degrades into lead capture, never silence) · kill switch (`GENNOORBOT_ENABLED=false` app setting) · topic guard · full audit log. **The website never depends on the bot — worst case is a quiet chat button.**
+**Protection**: limits for a visitor, a chat and the whole site, saved answers, fixed lines for attempts. `docs/SECURITY.md`, "The chatbot".
 
-**Manager view (CRM → GennoorCare)**: every conversation (leads green, feedback purple) · **weekly business report in Markdown** — demand signals, buying intent, content gaps, leads, recommended actions — you can *interact with it* ("which sector asked most about POCs?"), copy it, and **forward it to the team by email** in one click.
+**Manager view (CRM → GennoorCare chats)**: Overview (what people wanted, in short and in numbers), Chats (a one-line summary and the whole chat), Report, Controls (the switch, saved answers, limits, who changed what), Knowledge.
+
+**Checks**: `npx tsx scripts/bot-check.ts`.
 
 ---
 

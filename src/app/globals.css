@@ -203,3 +203,11 @@ nav a {
 .rich-body blockquote { border-left: 3px solid #d2d2d7; padding-left: .9em; color: #6e6e73; margin: .6em 0; }
 .rich-body a { color: #0071e3; text-decoration: underline; }
 .rich-body code, .rich-body pre { font-family: ui-monospace, monospace; background: #f5f5f7; border-radius: 6px; padding: .1em .35em; }
+
+/* GennoorCare, the website's assistant (src/components/GennoorCare): it arrives softly, and stands still for anyone who asks for less movement */
+@keyframes gcare-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes gcare-dot { 0%, 60%, 100% { opacity: .35; transform: none } 30% { opacity: 1; transform: translateY(-3px) } }
+.gcare-in { animation: gcare-in .28s ease-out both }
+.gcare-dot { animation: gcare-dot 1.2s ease-in-out infinite }
+.gcare-field { field-sizing: content }
+@media (prefers-reduced-motion: reduce) { .gcare-in, .gcare-dot { animation: none } }

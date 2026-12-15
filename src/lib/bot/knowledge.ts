@@ -149,7 +149,7 @@ function webinarSources(): Source[] {
       url: '/webinars',
       title: 'Gennoor webinars and live workshops',
       body: [
-        'Gennoor runs free webinars and live workshops. Every prospective client can also request a free 2-hour webinar tailored to their organisation, and a free 1-day online training — both no-obligation.',
+        'Gennoor runs webinars and live workshops. An organisation can ask for a session tailored to its own work.',
         rows.length ? rows.join(' | ') : 'No sessions are listed on the public schedule right now; tailored sessions are arranged on request by writing to admin@gennoor.com.',
       ].join('\n'),
     },
