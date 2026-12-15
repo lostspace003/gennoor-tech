@@ -1,0 +1,7 @@
+npm warn exec The following package was not found and will be installed: tsx@4.23.16
+Error: Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.
+    at foundry (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/studio.ts:149:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async call (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/fresh-post.ts:104:15)
+    at async writeFreshPost (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/fresh-post.ts:110:17)
+    at async main (/home/runner/work/gennoor-tech/gennoor-tech/scripts/fresh-sample.ts:43:15)
