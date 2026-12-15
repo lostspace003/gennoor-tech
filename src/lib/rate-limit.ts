@@ -38,9 +38,14 @@ export function rateLimit(key: string, max: number, windowMs: number): boolean {
   return w.count <= max
 }
 
-/** Best-effort client IP from proxy headers (Azure App Service). */
+/**
+ * The address a request really came from. Azure App Service ADDS the caller's address at the END of x-forwarded-for;
+ * everything before it was written by the caller. Until 15 December 2026 the FIRST one was read, so one person could
+ * send a new made-up address with each request and no limit on the site ever applied to them.
+ * If a proxy of ours (Front Door, Cloudflare) is ever put before the site, this must be read again.
+ */
 export function clientIp(headers: { get(name: string): string | null }): string {
-  const fwd = headers.get('x-forwarded-for')
-  if (fwd) return fwd.split(',')[0].trim()
+  const last = headers.get('x-forwarded-for')?.split(',').map((s) => s.trim()).filter(Boolean).pop()
+  if (last) return last.replace(/^\[([^\]]+)\](?::\d+)?$/, '$1').replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1')
   return headers.get('x-real-ip') || headers.get('x-client-ip') || 'unknown'
 }

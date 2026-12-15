@@ -44,7 +44,7 @@ export function aiConfigured(): boolean {
 async function callCandidate(
   c: AiCandidate,
   messages: Array<{ role: string; content: string }>,
-  options?: { json?: boolean; maxTokens?: number }
+  options?: { json?: boolean; maxTokens?: number; onUsage?: (tokens: number) => void }
 ): Promise<string> {
   const base = c.endpoint.endsWith('/') ? c.endpoint : `${c.endpoint}/`
   const url = `${base}openai/deployments/${c.deployment}/chat/completions?api-version=${c.apiVersion}`
@@ -83,12 +83,13 @@ async function callCandidate(
     }
   }
   const data = await response.json()
+  if (data.usage?.total_tokens) options?.onUsage?.(Number(data.usage.total_tokens))
   return data.choices?.[0]?.message?.content || ''
 }
 
 export async function chatCompletion(
   messages: Array<{ role: string; content: string }>,
-  options?: { json?: boolean; maxTokens?: number }
+  options?: { json?: boolean; maxTokens?: number; onUsage?: (tokens: number) => void }
 ): Promise<string> {
   const list = workingCandidate ? [workingCandidate, ...candidates().filter((c) => c.endpoint !== workingCandidate!.endpoint)] : candidates()
   if (list.length === 0) {

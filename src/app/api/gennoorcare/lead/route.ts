@@ -1,24 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { mutateLeads } from '@/lib/crm/store'
 import { newLead } from '@/lib/crm/types'
-import { appendLog } from '@/lib/bot/store'
+import { appendLog, loadChat, saveChat } from '@/lib/bot/store'
+import { clientIp, rateLimit } from '@/lib/rate-limit'
 import { sendEmail } from '@/lib/email-service'
 import { emailShell } from '@/lib/crm/email-theme'
 import { escapeHtml } from '@/lib/escape-html'
 
 // PUBLIC lead capture from the website bot → straight into the CRM pool.
-// Protections: honeypot field, per-IP daily cap, strict validation.
-const dayHits = new Map<string, { date: string; n: number }>()
+// Protections: honeypot field, 3 a day for one visitor, 25 an hour for the whole site (each one is an email to the
+// team and a lead in the CRM), strict validation, and one note a day on a lead that is already there.
+const DAY = 24 * 60 * 60_000
 
 export async function POST(req: NextRequest) {
   try {
-    const ip = (req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim()
-    const today = new Date().toISOString().slice(0, 10)
-    const day = dayHits.get(ip)
-    if (day?.date === today && day.n >= 3) {
+    const ip = clientIp(req.headers)
+    if (!rateLimit(`bot-lead:${ip}`, 3, DAY)) {
       return NextResponse.json({ success: true }) // silently absorb — no oracle for abusers
     }
-    dayHits.set(ip, { date: today, n: (day?.date === today ? day.n : 0) + 1 })
+    // Never silent for a real person caught in someone else's flood: they are told where to write
+    if (!rateLimit('bot-lead:site', 25, 60 * 60_000)) {
+      return NextResponse.json({ error: 'We could not save this right now. Please write to admin@gennoor.com.' }, { status: 429 })
+    }
 
     const body = await req.json()
     if (body.website_hp) return NextResponse.json({ success: true }) // honeypot
@@ -29,7 +32,7 @@ export async function POST(req: NextRequest) {
     const phone = String(body.phone || '').trim().slice(0, 30)
     const interest = String(body.interest || '').trim().slice(0, 600)
 
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!name || /https?:|www\.|[<>]/i.test(`${name} ${company}`) || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
       return NextResponse.json({ error: 'Please give us your name and a valid email.' }, { status: 400 })
     }
 
@@ -46,13 +49,18 @@ export async function POST(req: NextRequest) {
       // Don't duplicate an existing lead — refresh its note instead
       const existing = leads.find((l) => l.email === email)
       if (existing) {
+        // Anyone can type anyone's address: one note a day, so nobody can fill a lead's record from outside
+        const today = new Date().toISOString().slice(0, 10)
+        if ((existing.notes || '').includes(`Re-enquired via GennoorBot ${today}`)) return
         existing.notes = `${existing.notes ? existing.notes + ' | ' : ''}Re-enquired via GennoorBot ${new Date().toISOString().slice(0, 10)}${interest ? `: ${interest}` : ''}`
         existing.activities.unshift({ at: new Date().toISOString(), by: 'gennoorbot', type: 'note', description: 'Visitor re-enquired via website bot' })
         return
       }
       leads.unshift(lead)
     })
-    await appendLog({ at: new Date().toISOString(), sessionId: String(body.sessionId || 'anon').slice(0, 40), q: '[lead captured]', a: `${name} <${email}> ${company}`, links: [], leadCaptured: true })
+    const chat = await loadChat(body.chatId)
+    if (chat) { chat.lead = true; await saveChat(chat).catch(() => {}) }
+    await appendLog({ at: new Date().toISOString(), sessionId: chat?.id || 'anon', q: '[lead captured]', a: `${name} <${email}> ${company}`, links: [], leadCaptured: true })
 
     // Instant heads-up to the team — a website visitor asked for a callback
     sendEmail({

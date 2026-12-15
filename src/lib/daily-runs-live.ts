@@ -1,6 +1,7 @@
 import { BlobServiceClient } from '@azure/storage-blob'
 import { runCrmDigest } from '@/lib/crm/digest'
 import { sendDailyReport } from '@/lib/daily-report-live'
+import { startSiteIndex } from '@/lib/bot/site-index'
 import { youtubeCommentsRun } from '@/lib/youtube-comments'
 import { dailyRunsTick, type DailyJobId } from './daily-runs'
 
@@ -36,6 +37,7 @@ export const dailyRuns = () => dailyRunsTick({
   claim,
   finish,
   run: {
+    'site-index': async () => ((await startSiteIndex()).started ? 'started' : 'already running'),
     'crm-digest': async () => {
       const r = await runCrmDigest()
       if (!r.success) throw new Error('The email service did not take the digest')

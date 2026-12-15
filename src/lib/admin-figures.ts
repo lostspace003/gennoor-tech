@@ -64,6 +64,7 @@ export function botFigures(logs: readonly BotLogLike[], range?: { from: string; 
   for (const l of logs) {
     if (range && !inRange(l.at, range)) continue
     if (isSyntheticBotRow(l)) { leads++; continue }
+    if (l.q === '[feedback]') continue // a thumb up or down is not a question
     questions++
     const id = String(l.sessionId || '')
     if (!id || id === 'anon') anon++

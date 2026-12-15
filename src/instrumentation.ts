@@ -30,16 +30,10 @@ export async function register() {
     }
 
     // 2. The assistant's site index picks up new and changed pages. It only re-embeds pages that
-    //    changed, and answers 409 when a run is already going, so a restart without changes is cheap.
-    const secret = process.env.CRM_CRON_SECRET
-    if (!secret) return
+    //    changed, and does nothing when a run is already going, so a restart without changes is cheap.
     try {
-      const res = await fetch(`http://127.0.0.1:${process.env.PORT || 3000}/api/admin/site-index`, {
-        method: 'POST',
-        headers: { 'x-cron-secret': secret },
-        signal: AbortSignal.timeout(60_000),
-      })
-      console.log(`site-index: refresh after start answered ${res.status}`)
+      const { startSiteIndex } = await import('@/lib/bot/site-index')
+      console.log(`site-index: refresh after start ${(await startSiteIndex()).started ? 'started' : 'already running'}`)
     } catch (e) {
       console.error('site-index: refresh after start failed -', e instanceof Error ? e.message : e)
     }
