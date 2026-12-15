@@ -9,6 +9,7 @@ import BusyPointer from '@/components/BusyPointer'
 import AdminThemeSwitch from '@/components/admin/AdminThemeSwitch'
 import AdminJump, { type JumpItem } from '@/components/admin/AdminJump'
 import { AskHost } from '@/components/admin/ui'
+import BrandName from '@/components/BrandName'
 import { isAdminUser, isCrmManager } from '@/lib/crm/users'
 import { confirmSession } from '@/lib/session-check'
 import {
@@ -135,19 +136,9 @@ const ROW_ACTIVE = 'bg-primary-100 text-primary-600 font-semibold'
 
 /** The Gennoor Tech logo, drawn inline in the brand colours so it sits cleanly on the rail. */
 function RailLogo({ home, sub }: { home: string; sub: string }) {
-  const arc: Array<[number, number]> = [[105.8, 84.0], [93.4, 99.9], [75.4, 108.8], [55.3, 108.9], [37.1, 100.3], [24.5, 84.6], [20.0, 65.0], [24.5, 45.4], [37.1, 29.7], [55.3, 21.1], [75.4, 21.2], [93.4, 30.1], [105.8, 46.0]]
   return (
-    <Link href={home} aria-label={`Gennoor Tech ${sub.toLowerCase()} home`} className="flex select-none items-center gap-2.5">
-      <svg viewBox="10 10 110 110" className="h-[42px] w-[42px] flex-shrink-0" aria-hidden="true">
-        {arc.map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={6.4} fill="#2563EB" />)}
-        <circle cx={80} cy={65} r={6.4} fill="#F59E0B" /><circle cx={95} cy={65} r={6.4} fill="#F59E0B" /><circle cx={110} cy={65} r={6.4} fill="#2563EB" />
-      </svg>
-      <div className="min-w-0">
-        <div className="text-[20px] font-extrabold leading-none tracking-[-0.01em] whitespace-nowrap">
-          <span className="text-gray-800">Ge</span><span className="text-primary-600">nn</span><span className="text-amber-500">oo</span><span className="text-primary-600">r</span><span className="text-gray-800"> Tech</span>
-        </div>
-        <div className="mt-1 whitespace-nowrap text-[10.5px] font-bold uppercase tracking-[0.1em] text-gray-500">{sub}</div>
-      </div>
+    <Link href={home} aria-label={`Gennoor Tech ${sub.toLowerCase()} home`} className="inline-flex select-none">
+      <BrandName under={sub} className="text-[27px]" underClassName="text-[10.5px]" />
     </Link>
   )
 }

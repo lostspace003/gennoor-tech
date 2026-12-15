@@ -86,6 +86,8 @@ React pieces are in `src/components/stage/`; their classes start with `st-`.
 | `<Ground glow>` | A lit part of a page: the top, and one or two bands that should be noticed. Navy with glows on the stage, a deeper tint with soft glows on the day look. |
 | `<Reveal>` | Holds the arrival of what is inside until it is on screen. |
 | `<Ring>`, `<Mark>` | The dotted ring of the logo. The only ornament. Behind a statement, never behind a list. |
+| `<BrandName>` (`src/components/BrandName.tsx`) | The logo in words, on the menu, the phone's top bar, the admin menu and the sign-in page: the ring of dots is the G of "Gennoor", on one line with the other letters and resting on their line. Never a ring beside a second G. Emails, films and the catalogue still carry the older drawing. |
+| `<StudioButton>` | The small round way into the Learning Studio on the home page, above the chat button. It comes and goes; it does not turn. |
 | `<ProcessFlow>` | The picture of a process done by hand, then running by itself. |
 | `st-run` | The green bar of such a picture ("now it runs by itself"): deep green on the stage, a light green tint on the day look, with the look's own words on it. |
 | `st-card` | A card. `st-gold` for the AI Weekend, `st-lit` for the one to notice, `st-solid` for one with more weight (navy on the stage, a deeper tint on the day look). |

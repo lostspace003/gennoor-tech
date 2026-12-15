@@ -4,6 +4,7 @@ import { useState, Suspense, useEffect, useRef } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AlertCircle, Sparkles, Shield } from 'lucide-react'
+import BrandName from '@/components/BrandName'
 
 function LoginContent() {
   const router = useRouter()
@@ -53,8 +54,7 @@ function LoginContent() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
         <div className="text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/gennoor-tech-horizontal-transparent.svg" alt="Gennoor Tech" className="h-16 w-auto mx-auto mb-5" />
+          <p role="img" aria-label="Gennoor Tech" className="mb-5"><BrandName className="text-[34px]" /></p>
           <div className="w-8 h-8 border-4 border-primary-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="text-sm text-gray-600">Signing you in with Microsoft…</p>
           <button onClick={() => setAutoSigning(false)} className="mt-4 text-xs text-gray-400 hover:text-gray-600 underline">
@@ -69,9 +69,7 @@ function LoginContent() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/gennoor-tech-horizontal-transparent.svg" alt="Gennoor Tech" className="h-16 w-auto mx-auto" />
-          <p className="text-xs text-gray-500 tracking-widest mt-2">TRAIN. INNOVATE. BUILD.</p>
+          <p role="img" aria-label="Gennoor Tech"><BrandName under="Train. Innovate. Build." className="text-[34px]" underClassName="text-[12px]" /></p>
         </div>
 
         <div className="bg-raised rounded-xl border border-gray-200 shadow-sm p-6">

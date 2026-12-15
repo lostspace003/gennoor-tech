@@ -9,6 +9,7 @@ import WhatsAppIcon from '@/components/icons/WhatsAppIcon'
 import { cn } from '@/lib/utils'
 import { portalNav, isItemActive, type PortalNavSection } from '@/lib/portal-nav'
 import type { Theme } from '@/lib/theme'
+import BrandName from '@/components/BrandName'
 import ThemeSwitch from './ThemeSwitch'
 
 /**
@@ -79,23 +80,11 @@ function WhatsAppLink({ compact }: { compact?: boolean }) {
   )
 }
 
-/** The Gennoor Tech logo drawn inline: the brand's blue and gold; the quiet letters follow the theme, so it reads on the dark rail. */
+/** The logo of the menu and of the phone's top bar. The quiet letters follow the theme, so it reads on the dark rail. */
 export function RailLogo({ compact = false }: { compact?: boolean }) {
-  const arc: Array<[number, number]> = [[105.8, 84.0], [93.4, 99.9], [75.4, 108.8], [55.3, 108.9], [37.1, 100.3], [24.5, 84.6], [20.0, 65.0], [24.5, 45.4], [37.1, 29.7], [55.3, 21.1], [75.4, 21.2], [93.4, 30.1]]
   return (
-    <Link href="/" aria-label="Gennoor Tech home" className="flex select-none items-center gap-2.5">
-      <svg viewBox="10 10 110 110" className={cn('flex-shrink-0', compact ? 'h-[34px] w-[34px]' : 'h-[46px] w-[46px]')} aria-hidden="true">
-        {arc.map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={6.4} fill="#3d94ff" />)}
-        <circle cx={80} cy={65} r={6.4} fill="#ffb02e" />
-        <circle cx={95} cy={65} r={6.4} fill="#ffb02e" />
-        <circle cx={110} cy={65} r={6.4} fill="#3d94ff" />
-      </svg>
-      <div className="min-w-0">
-        <div className={cn('font-sans font-extrabold leading-none tracking-[-0.01em] whitespace-nowrap', compact ? 'text-[17px]' : 'text-[21px]')}>
-          <span className="text-gray-900">Ge</span><span className="text-[#3d94ff]">nn</span><span className="text-[#ffb02e]">oo</span><span className="text-[#3d94ff]">r</span><span className="text-gray-700"> Tech</span>
-        </div>
-        <div className={cn('font-heading whitespace-nowrap font-bold uppercase tracking-[0.1em] text-gray-500', compact ? 'mt-1 text-[8.5px]' : 'mt-1.5 text-[10.5px]')}>Train. Innovate. Build.</div>
-      </div>
+    <Link href="/" aria-label="Gennoor Tech home" className="inline-flex select-none">
+      <BrandName under="Train. Innovate. Build." className={compact ? 'text-[22px]' : 'text-[28px]'} underClassName={compact ? 'mt-1 text-[8.5px]' : 'text-[10.5px]'} />
     </Link>
   )
 }
