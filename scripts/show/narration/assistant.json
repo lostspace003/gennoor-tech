@@ -1,0 +1,18 @@
+{
+  "_about": "What is said in the film about GennoorCare, the website assistant (the proof of concept at /automation/ai-assistant). One entry is one breath. The facts are those of src/data/assistant-poc.ts. `lead` holds the opening picture; the long `tail` is the closing picture, where YouTube puts its own clickable boxes. No price, and the company name is not spoken.",
+  "lead": 2.6,
+  "tail": 17,
+  "lines": [
+    { "id": "a01", "text": "In testing, the assistant on our website promised a phone call. Nobody was going to make it.", "pad": 0.7 },
+    { "id": "a02", "text": "It sounded helpful. It was not true. So now, every answer is checked first.", "pad": 1.1 },
+    { "id": "a03", "text": "Let's follow one question. We are forty people in finance, and we need AI training.", "pad": 0.9 },
+    { "id": "a04", "text": "First, a guard at the door. Tricks, and floods of questions, stop here.", "pad": 0.7 },
+    { "id": "a05", "text": "Then it looks for an answer it already has. If there is none, it reads our own pages. Not the internet.", "pad": 0.9 },
+    { "id": "a06", "text": "Next, it fills in a form. Who is asking. What they need. And one offer, picked from a list we made.", "pad": 0.9 },
+    { "id": "a07", "text": "Now plain code checks the answer. Is there a promise? A price? Is it off the subject? Then it is written again.", "pad": 0.9 },
+    { "id": "a08", "text": "And the visitor gets one clear answer, with one next step.", "pad": 1.0 },
+    { "id": "a09", "text": "After a change, we ask it the same twenty seven questions, and mark every answer.", "pad": 1.0 },
+    { "id": "a10", "text": "The ideas come from one course. Evaluation. Quality gates. Structured output. Retrieval. And guardrails.", "pad": 1.0 },
+    { "id": "a11", "text": "It is live. Ask it something. Learn to build one. Or have one built, around your own pages.", "pad": 0 }
+  ]
+}

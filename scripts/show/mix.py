@@ -34,8 +34,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = HERE / ".work"
 film = sys.argv[1] if len(sys.argv) > 1 else "overview"
-NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel"}[film]
-POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6}[film]     # the moment used as the still picture before it plays
+NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant"}[film]
+POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0}[film]     # the moment used as the still picture before it plays
 TALL = film.endswith("-reel")
 SOUND = film[:-5] if TALL else film        # whose voice, music and word timings the film uses
 COVER = {"weekend-reel": "cta", "overview-reel": "vision"}.get(film)    # the scene whose finished still is the cover picture
@@ -86,7 +86,7 @@ for line in timing["lines"]:
 (PUBLIC / f"{NAME}.vtt").write_text("WEBVTT\n\n" + "\n\n".join(f"{stamp(a)} --> {stamp(b)}\n{t}" for a, b, t in cues) + "\n", encoding="utf-8")
 
 # What the website needs to know about the film: where it is, how long, and its words (for screen readers)
-TITLE = {"overview": "What we do", "weekend": "The Gennoor AI Weekend"}[SOUND]
+TITLE = {"overview": "What we do", "weekend": "The Gennoor AI Weekend", "assistant": "An AI assistant that checks its answers"}[SOUND]
 facts = ROOT / "src" / "data" / "films.json"
 films = json.loads(facts.read_text(encoding="utf-8")) if facts.exists() else {}
 KEY = f"{SOUND}Reel" if TALL else film
