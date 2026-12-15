@@ -32,8 +32,8 @@ jobs:
             samples/model
             samples/model-branded
             samples/code
-      - name: Put the samples on this test branch
-        if: always() (the artifact store is not reachable from the review machine)
+      - name: Put the samples on this test branch (the artifact store is not reachable from the review machine)
+        if: always()
         run: |
           rm -rf samples-out/agent && mkdir -p samples-out/agent && cp -r samples/model samples/model-branded samples-out/agent/ 2>/dev/null || true
           git config user.name "github-actions" && git config user.email "actions@github.com"
