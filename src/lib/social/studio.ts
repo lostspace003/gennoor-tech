@@ -2,7 +2,7 @@ import { BlobServiceClient } from '@azure/storage-blob'
 import { randomBytes } from 'crypto'
 import { agentFetch, agentServiceConfigured } from '@/lib/social/agent-service'
 import { refSourceUrls, sourceImageFromUrl, withReferences, type Ref } from '@/lib/social/references'
-import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
+import { aiModels } from '@/lib/ai-models'
 import { safeJson } from '@/lib/safe-text'
 import { shortRules } from '@/lib/writing-rules'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
@@ -12,9 +12,9 @@ import { extractHashtags, formatForLinkedIn, LINKEDIN_STYLE_GUIDE, plainForLinke
 // Same blob-store pattern as the rest of the admin tooling.
 const CONTAINER = 'crm-data'
 const DRAFTS = 'social/drafts.json'
-const BASE = process.env.FOUNDRY_OPENAI_BASE || 'https://admin-5924-resource.openai.azure.com'
+export const BASE = process.env.FOUNDRY_OPENAI_BASE || 'https://admin-5924-resource.openai.azure.com'
 export const TEXT_MODEL = process.env.FOUNDRY_POST_MODEL || process.env.FOUNDRY_WEB_MODEL || 'gpt-5.4'
-const IMAGE_DEPLOYMENT = process.env.FOUNDRY_IMAGE_DEPLOYMENT || 'gpt-image-2'
+export const IMAGE_DEPLOYMENT = process.env.FOUNDRY_IMAGE_DEPLOYMENT || 'gpt-image-2'
 
 export type DraftKind = 'post' | 'poll'
 export type PollDuration = 'ONE_DAY' | 'THREE_DAYS' | 'SEVEN_DAYS' | 'FOURTEEN_DAYS'
@@ -60,6 +60,10 @@ export interface Draft {
   firstComment?: string
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
+  /** A post of the 30-day plan (src/lib/social/plan.ts): made two days ahead, then scheduled once and never touched again. */
+  plan?: { postId: string; state: 'making' | 'ready' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string }
+  /** A fresh picture post (src/lib/social/fresh-post.ts): its format, kind of opening, look and news, so the next one differs. */
+  fresh?: { format: string; hook: string; look: string; news: string; newsUrl: string }
 }
 
 function container() {
@@ -136,10 +140,13 @@ export const textUsd = (j: any) => (j?.usage?.input_tokens || 0) * USD_IN + (j?.
 export const tokensOf = (j: any) => (j?.usage?.input_tokens || 0) + (j?.usage?.output_tokens || 0)
 
 export async function foundry(path: string, body: unknown): Promise<any> {
-  if (!foundryConfigured()) throw new Error('Foundry is not configured (FOUNDRY_API_KEY).')
-  const res = await fetch(`${BASE}${path}`, {
+  // The models chosen on the Autopilot page, or the site's own settings (src/lib/ai-models.ts).
+  const m = await aiModels()
+  if (!m.configured) throw new Error('Foundry is not configured (FOUNDRY_API_KEY, or a key on the Autopilot page).')
+  if (body && typeof body === 'object' && (body as { model?: string }).model === TEXT_MODEL) body = { ...(body as object), model: m.text }
+  const res = await fetch(`${m.base}${path}`, {
     method: 'POST',
-    headers: { ...(await foundryAuthHeader()), 'Content-Type': 'application/json' },
+    headers: { ...(await m.header()), 'Content-Type': 'application/json' },
     // safeJson: text taken from an earlier post can hold half a letter, which Azure refuses (see lib/safe-text.ts)
     body: safeJson(body),
   })
@@ -261,20 +268,47 @@ export async function reviseDraft(id: string, instruction: string, target: 'post
 /** Image agent: renders imagePrompt with gpt-image and stores the PNG. */
 /** Adds the Gennoor logo + website strip under an image (same as generated images). Returns the original if the service is unreachable. */
 export async function brandImageBuffer(image: Buffer): Promise<{ data: Buffer; branded: boolean }> {
-  if (!agentServiceConfigured()) return { data: image, branded: false }
+  if (!agentServiceConfigured()) return localBrand(image)
   try {
     const r = await agentFetch('/brand', { image: image.toString('base64') }, AbortSignal.timeout(120_000))
     const j = await r.json().catch(() => ({}))
     if (r.ok && j.image) return { data: Buffer.from(j.image, 'base64'), branded: true }
-  } catch { /* keep the unbranded image */ }
-  return { data: image, branded: false }
+  } catch { /* the strip is added here instead */ }
+  return localBrand(image)
+}
+
+/**
+ * The logo strip drawn on this server, when the agent service cannot add it (owner, 15 December 2026: no post goes
+ * out without the logo). A white band under the picture with the real logo file, never drawn by a model.
+ */
+export async function localBrand(image: Buffer): Promise<{ data: Buffer; branded: boolean }> {
+  try {
+    const sharp = (await import('sharp')).default
+    const { readFile } = await import('fs/promises')
+    const { join } = await import('path')
+    const logo = await readFile(join(process.cwd(), 'public', 'logos', 'gennoor-tech-horizontal-white_1200x410_email-signature.png'))
+    const meta = await sharp(image).metadata()
+    const w = meta.width || 1024, h = meta.height || 1536, band = Math.round(w * 0.11)
+    const mark = await sharp(logo).trim().resize({ height: Math.round(band * 0.8) }).png().toBuffer()
+    const mm = await sharp(mark).metadata()
+    const data = await sharp({ create: { width: w, height: h + band, channels: 4, background: '#ffffff' } })
+      .composite([
+        { input: await sharp(image).png().toBuffer(), top: 0, left: 0 },
+        { input: await sharp({ create: { width: w, height: 2, channels: 4, background: '#e5e7eb' } }).png().toBuffer(), top: h, left: 0 },
+        { input: mark, top: h + Math.round((band - (mm.height || 0)) / 2), left: Math.round((w - (mm.width || 0)) / 2) },
+      ]).png().toBuffer()
+    return { data, branded: true }
+  } catch {
+    return { data: image, branded: false }
+  }
 }
 
 export async function generateImage(id: string): Promise<Draft | null> {
   const d = await getDraft(id)
   if (!d) return null
   if (!d.imagePrompt.trim()) throw new Error('Write an image prompt first.')
-  const url = `/openai/deployments/${IMAGE_DEPLOYMENT}/images/generations?api-version=2025-04-01-preview`
+  const m = await aiModels()
+  const url = `/openai/deployments/${encodeURIComponent(m.image)}/images/generations?api-version=2025-04-01-preview`
   const REAL = 'Make it a realistic, natural-looking professional photograph with true-to-life lighting and proportions. No text, no logos, no illustration or CGI look.'
   let json: any
   // 1) Build on the real picture from the source page (when it has one): edit it into a clean, realistic hero image.
@@ -289,7 +323,7 @@ export async function generateImage(id: string): Promise<Draft | null> {
 
 Use the supplied photo as the real subject and setting; keep it recognisable and true to life, improve framing and lighting, extend it to a wide landscape composition. ${REAL}`)
       form.append('size', '1536x1024')
-      const res = await fetch(`${BASE}/openai/deployments/${IMAGE_DEPLOYMENT}/images/edits?api-version=2025-04-01-preview`, { method: 'POST', headers: await foundryAuthHeader(), body: form })
+      const res = await fetch(`${m.base}/openai/deployments/${encodeURIComponent(m.image)}/images/edits?api-version=2025-04-01-preview`, { method: 'POST', headers: await m.header(), body: form })
       const j = await res.json().catch(() => ({}))
       if (res.ok && j.data?.[0]?.b64_json) { json = j; break }
     } catch { /* try the next source, then plain generation */ }

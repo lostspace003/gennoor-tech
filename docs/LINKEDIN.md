@@ -436,3 +436,69 @@ who already work with AI, in plain text, and short.
   in `src/lib/autopilot/live.ts`).
 - `npx tsx scripts/autopilot-week-check.ts` checks all of this on made-up data, and must end with ALL OK.
 - To go back to the old daily news: set `plan` to `daily` through the Autopilot API (`PATCH /api/admin/autopilot`).
+
+## 8. The 30-day plan: one picture post a day, 16 December 2026 to 15 January 2027 (15 December 2026)
+
+The owner's words: "prepare everything ... for the next 30 days and then run it on the specified time where there will
+be a maximum reach", "the first comment also will be made by you", and "see the real world scenario and then link it to
+our thing". The owner approved the whole calendar on 15 December 2026 ("Yes, build and schedule"); it was shown on one
+page, post by post, with its words, its picture and its first comment.
+
+- **The posts** are data: `src/lib/social/plan-posts.ts`, 28 posts, at most one a day, at 9:00 or 10:30 India time. Each
+  teaches one thing on one picture (an infographic, a cheat sheet, a notebook page, or a GIF drawn by code) and its
+  first comment points to the course that covers it. Four are reposted by the company page with one line, at most one
+  a week. 5 January belongs to a carousel the owner had already booked, so that post moved to 15 January.
+- **Two days before each post** (`planTick` in `src/lib/social/plan.ts`, called by the heartbeat, one post a turn):
+  1. the news is searched once more (gpt-5.4 with web search). Only an item from a known publisher (Microsoft, Azure,
+     GitHub, Anthropic, Claude, OpenAI, judged by the host `new URL()` gives), https and dated in the last 14 days is
+     used (`usableNews`);
+  2. only the first paragraph may be rewritten from that news, and only if it keeps "Part N of 5" and passes every
+     writing rule with the facts and the news item (`freshOpening`). Otherwise the approved words go out. A personal
+     story (no news topic) is never changed;
+  3. its picture is drawn by gpt-image-2 and read back by the model, word by word: a picture with a misspelt or missing
+     word is never used, it is redrawn, at most 3 pictures (`makePicture` in `src/lib/social/infographic.ts`). The
+     logo strip is added below. The two GIFs are drawn by code (`levelsScene`, `loopScene`), so their words are always
+     right;
+  4. it waits in the Social studio as a draft (`plan-NN-name`), its name saying the suggested time, with its picture
+     and first comment. **Nothing is scheduled by itself** (owner, 15 December 2026: "I don't want you to schedule"):
+     the owner opens it, approves it and schedules it. The Autopilot page lists the 28 posts and where each stands,
+     with a link to each draft. Its switch "Schedule them by themselves" (`social/plan-settings.json`, off; a switch
+     that cannot be read counts as off) makes the plan schedule each post as an approved draft instead; the Social
+     studio's scheduler then posts it, checks the rules once more and adds the first comment.
+- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on.
+- **Cost** goes to the Social studio's spend ledger, per post. The two tests on 15 December cost $0.37 and $0.78.
+- **When something fails**, a post is tried 3 times, then set aside, and the owner gets one email. Later posts go ahead.
+- **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled
+  is never scheduled again. `npx tsx scripts/plan-check.ts` checks the data and the turn, with made-up services.
+
+**Fresh, never repetitive** (owner, 15 December 2026: "Fresh idea fresh design will be created rather then
+repetitive?"). Every picture post wears one of seven looks (four for clean pictures: white, navy, cream, blueprint;
+three for notebook pages: plain, squared, dotted), taken in turn so two posts in a row never look alike (`planLooks`).
+No two posts in a row share a format. The reviewer is shown the last two pictures and refuses a near copy, which is
+then drawn again from the start. A new opening from the news is refused when it reads like a recent post (`tooClose`).
+After the plan, `writeFreshPost` (`src/lib/social/fresh-post.ts`) plans a post from this week's news: it is shown the
+recent posts with their format, kind of opening and look, must pick another of each, and is checked in code
+(`freshProblems`) before its picture is drawn. `npx tsx scripts/fresh-sample.ts <folder>` makes two for real, saving
+nothing.
+
+**Weak spots made rules** (owner, 15 December 2026: "Just add those weak spots so that it does not occur again"),
+from the two test posts:
+- the opening must be about the news item's subject. A number from the owner's record that is not about it is refused
+  by a reviewer step (`fitProblems`, the writing model, a few cents);
+- the course linked in the first comment must teach what the post names: a post that names AI-103 but links another
+  course is refused in code, and the reviewer also judges whether the course fits;
+- a feature the news calls a preview is called a preview in the post (checked in code);
+- every word of a picture appears once: a brief that gives a word twice is refused, and the picture check refuses a
+  label drawn in several boxes (`repeated`), which is drawn again;
+- the logo strip is always added: by the agent service, or else on this server from the real logo file (`localBrand`
+  in `src/lib/social/studio.ts`).
+
+**In the Social studio** (owner, 15 December 2026: "Same process"): "Fresh picture post from this week's news", under
+New, runs the same route (`makeFreshDraft` in `src/lib/social/fresh-live.ts`, `api/admin/social/fresh`) and saves a
+draft with its picture and first comment. Nothing is scheduled. It costs about half a dollar, at most 6 an hour.
+
+**Models** (owner, 15 December 2026). The Autopilot page has a Models section: the Azure address, an API key (no Entra
+ID needed) and the deployment names of the writing model, the picture check model and the image model, with Test
+connection. An empty field keeps the site's own setting. They are used by the Social studio, the autopilot's writing,
+the pictures and their check. The research search (shared with the CRM) and the agent service keep their own settings.
+

@@ -7,6 +7,8 @@ import InfoTip from '@/components/admin/InfoTip'
 import { PageHeader } from '@/components/admin/ui'
 import AutopilotRecord from '@/components/admin/AutopilotRecord'
 import AutopilotMoments from '@/components/admin/AutopilotMoments'
+import AutopilotModels from '@/components/admin/AutopilotModels'
+import AutopilotPlan from '@/components/admin/AutopilotPlan'
 import { StepLogButton } from '@/components/admin/StepLogModal'
 import { DateRangeFilter, daysAgoYMD, todayYMD, type DateRange } from '@/components/crm/shared'
 
@@ -208,6 +210,8 @@ export default function AutopilotPage() {
 
       <AutopilotMoments />
       <AutopilotRecord />
+      <AutopilotPlan />
+      <AutopilotModels />
 
       <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group" open={dirty}>
         <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><Settings2 className="w-4 h-4 text-gray-500" />Settings<span className="text-xs font-normal text-gray-500">times, topics, rules</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>

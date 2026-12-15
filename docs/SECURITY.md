@@ -196,6 +196,36 @@ moment's exact words, and expires after 7 days; opening it only shows the moment
 links), and the button acts only while the moment still waits for approval with the same words, so a link acts once.
 No secret set, no buttons. `npx tsx scripts/attack-check.ts`, "Real moments from email".
 
+### The 30-day LinkedIn plan (news and a new opening written by a model)
+
+A model searches the news two days before each plan post and may rewrite its first paragraph. Both are a stranger's
+words. `usableNews` in `src/lib/social/plan.ts` keeps an item only when its link, read with `new URL()`, is https on a
+known publisher's host (or a subdomain of one), and it is dated in the last 14 days. `freshOpening` keeps the approved
+words unless the new opening keeps the series part and passes `postProblems` with the facts and the news item (no
+link, no "free", nothing the facts do not say). The first comment is never written by a model: the approved one goes
+out. The picture's words are checked one by one against the brief before it is used. Attack-check: "The 30-day plan".
+
+### The plan's switch and the Social studio's fresh post (15 December 2026)
+
+`api/admin/autopilot/plan` (the 30-day plan's list and its switch) and `api/admin/social/fresh` (one fresh picture
+post) refuse anyone not on `ADMIN_USERS`. The switch takes one field and only `true` turns it on; a switch that cannot
+be read counts as off, so nothing is scheduled by mistake. The fresh post's notes reach the news search only as a topic
+(300 characters, no control characters), 6 an hour; what the model writes is checked in code (`freshProblems`), and its
+first comment may link only to our own course pages, judged with `new URL()`. A draft opened from a link
+(`/admin/social?draft=`) is selected only when that id is in the list.
+
+### Models on the Autopilot page (an address, a key, deployment names)
+
+The owner can point the autopilot at another Azure resource and other models (owner, 15 December 2026). The address,
+the key and the names come from a browser, so `src/lib/ai-models.ts` checks them: the address is read with `new URL()`
+and kept only when it is https, with no name, password or port, on an Azure AI host (`…openai.azure.com`,
+`…services.ai.azure.com`, `…cognitiveservices.azure.com`), and only its origin is kept (`cleanEndpoint`). A
+deployment name is letters, digits, dot, dash and underscore (`cleanDeployment`), so it cannot add a path. The key is
+one line of key characters (`cleanKey`), kept sealed with AES-256-GCM under a key made from the site's secret
+(`sealKey`), and never sent back: the page gets `viewOf`, which says only that a key is saved and its last four
+characters. A key is used only with the address saved beside it. `/api/admin/autopilot/models` answers only people on
+`ADMIN_USERS`; its test makes one small call to each model, at most 6 tests in 10 minutes. Attack-check: "Models".
+
 ### What students write, and the replies (Student inbox)
 
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour

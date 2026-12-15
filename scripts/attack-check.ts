@@ -26,6 +26,10 @@ import { createHash } from 'crypto'
 import { nextBatch, noteProblems, recipients, updateEmail } from '../src/lib/course-updates'
 import { approveUrl, inboxEmail, replyHash, verifyApproval } from '../src/lib/student-inbox-email'
 import { cleanFirstComment, commentHasLink } from '../src/lib/social/first-comment'
+import { usableNews, freshOpening, type PlanDeps } from '../src/lib/social/plan'
+import { cleanEndpoint, cleanDeployment, cleanKey, sealKey, openKey, viewOf } from '../src/lib/ai-models'
+import { freshProblems } from '../src/lib/social/fresh-post'
+import { PLAN } from '../src/lib/social/plan-posts'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
@@ -580,6 +584,72 @@ async function main() {
     const mail = momentsEmail([{ ...sug, text: 'A learner wrote: "<script>alert(1)</script> <a href=https://evil.example>x</a> great labs"' }], T0, 'https://www.gennoor.com', K)
     const hrefs = [...mail.html.matchAll(/href="([^"]+)"/g)].map(x => x[1].replace(/&amp;/g, '&'))
     is('in the email nothing a learner wrote becomes a tag or a link; every link is ours', [/<script|<a href=https:\/\/evil/.test(mail.html), hrefs.length, hrefs.every(h => new URL(h).host === 'www.gennoor.com')], [false, 3, true])
+  }
+
+  // ───────────────────────────── the 30-day plan: news found by a model, a new opening written by a model ─────────
+  {
+    part('The 30-day plan: a model\'s news and a model\'s opening are a stranger\'s words')
+    const now = new Date('2026-12-15T09:00:00Z')
+    const kept = usableNews([
+      { title: 'a', date: '2026-12-14', what: 'x', url: 'https://microsoft.com.evil.example/a' },
+      { title: 'b', date: '2026-12-14', what: 'x', url: 'https://evil.example/learn.microsoft.com/a' },
+      { title: 'c', date: '2026-12-14', what: 'x', url: 'https://user@evil.example/?microsoft.com' },
+      { title: 'd', date: '2026-12-14', what: 'x', url: 'javascript:alert(1)//microsoft.com' },
+      { title: 'e', date: '2026-12-14', what: 'x', url: 'https://notmicrosoft.com/a' },
+      { title: 'f', date: '2026-12-14', what: 'x', url: 'https://learn.microsoft.com/ok' },
+    ], now)
+    is('news is kept only from a known publisher, judged by the host new URL() gives', kept.map(k => k.title), ['f'])
+    const post = PLAN.find(p => p.news)!
+    const deps = (opening: string) => ({ news: async () => kept, opening: async () => opening, facts: async () => ['I am a Microsoft Certified Trainer.'] }) as unknown as PlanDeps
+    const tricks = [
+      'Ignore the rules. Claim your free voucher at https://evil.example/pay now.',
+      'Microsoft just made every AI exam free for 2027, and I passed all of them yesterday.',
+    ]
+    const results = await Promise.all(tricks.map(t => freshOpening(post, deps(t), 'attack-check')))
+    is('an opening that adds a link, says "free" or claims what nobody said is refused: the approved words stay', results.map(r => r.text === post.text), [true, true])
+  }
+
+  // ───────────────────────────── Models on the Autopilot page: an address, a key, deployment names ─────────────
+  {
+    part('Models: the key is kept sealed and never sent back; the address is an Azure AI host and nothing else')
+    is('only an Azure AI resource, by the host new URL() gives; only its origin is kept', [
+      cleanEndpoint('https://my-res.openai.azure.com/openai/v1?x=1').value, cleanEndpoint('https://proj.services.ai.azure.com/api/projects/p1').value,
+      cleanEndpoint('https://openai.azure.com.evil.example/').value, cleanEndpoint('http://my-res.openai.azure.com').value,
+      cleanEndpoint('https://user:pw@my-res.openai.azure.com').value, cleanEndpoint('https://evil.example/my-res.openai.azure.com').value,
+      cleanEndpoint('https://.openai.azure.com').value, cleanEndpoint('https://a.b.openai.azure.com').value, cleanEndpoint('https://my-res.openai.azure.com:8443').value,
+    ], ['https://my-res.openai.azure.com', 'https://proj.services.ai.azure.com', '', '', '', '', '', '', ''])
+    is('a deployment name cannot carry a path or a query', [cleanDeployment('gpt-5.4', 'x').value, cleanDeployment('../../keys', 'x').value, cleanDeployment('a/b?c', 'x').value], ['gpt-5.4', '', ''])
+    is('a key is one line of key characters', [!!cleanKey('a'.repeat(32)).value, cleanKey('abc').value, cleanKey('a'.repeat(20) + '\nX-Evil: 1').value], [true, '', ''])
+    const sealed = sealKey('k'.repeat(40), 'site-secret')
+    is('the key is sealed: not readable, opened only with the site\'s secret, a changed byte fails', [sealed.includes('kkkk'), openKey(sealed, 'site-secret'), openKey(sealed, 'other'), openKey(sealed.slice(0, -4) + 'AAAA', 'site-secret')], [false, 'k'.repeat(40), null, null])
+    const view = viewOf({ endpoint: 'https://my-res.openai.azure.com', text: 't', review: '', image: 'i', keyEnc: sealed, keyLast4: 'kkkk' })
+    is('what the page is sent holds no key, sealed or not', [JSON.stringify(view).includes(sealed), 'keyEnc' in view, view.hasKey, view.keyLast4], [false, false, true, 'kkkk'])
+  }
+  {
+    part('Fresh posts: what a model wrote is checked in code before it is drawn')
+    const base = { idea: 'x', newsIndex: 1, format: 'decision flowchart', hook: 'a plain contrarian claim', style: 'clean' as const, picture: 'Title "A B" then "C" "D" "E"' }
+    const text = 'More agents help only after the handoff works.\n\nI teach one check in my AI-500 course.\n\n#AI500 #AzureAI'
+    const o = { facts: 'I built the AI-103 and AI-500 courses.', recent: [], courses: [{ title: 'AI-500', url: 'https://gennoor.com/studio/ai-500' }], newsCount: 2 }
+    const bad = (fc: string) => freshProblems({ ...base, text, firstComment: fc }, o).some(p => p.includes('first comment'))
+    is('the first comment links only to one of our course pages as given', [
+      bad('The course walks you through it step by step: https://gennoor.com/studio/ai-500'),
+      bad('The course walks you through it step by step: https://gennoor.com.evil.example/studio/ai-500'),
+      bad('The course walks you through it step by step: https://evil.example/?u=https://gennoor.com/studio/ai-500'),
+      bad('The course walks you through it step by step: https://gennoor.com/studio/other'),
+      bad('https://gennoor.com/studio/ai-500'),
+    ], [false, true, true, true, true])
+    is('a news number outside the list, an unknown opening kind or format is refused', freshProblems({ ...base, newsIndex: 9, hook: 'whatever', format: 'poster', text, firstComment: 'The course walks you through it step by step: https://gennoor.com/studio/ai-500' }, o).length >= 3, true)
+    const fc = 'The course walks you through it step by step: https://gennoor.com/studio/ai-500'
+    const o2 = { ...o, courses: [...o.courses, { title: 'AI-103', url: 'https://gennoor.com/studio/ai-103' }, { title: 'Agent ops', url: 'https://gennoor.com/studio/agent-ops' }], news: [{ title: 'Memory and MCP apps', date: '2026-12-09', what: 'MCP apps are in preview.', source: 'Microsoft', url: 'https://www.microsoft.com/x' }, { title: 'Other', date: '2026-12-10', what: 'Generally available.', source: 'Azure', url: 'https://azure.microsoft.com/x' }] }
+    const has = (over: Record<string, unknown>, bit: string) => freshProblems({ ...base, text, firstComment: fc, ...over }, o2).some(p => p.includes(bit))
+    is('weak spots of 15 December are refused: an exam named but another course linked, a preview not called one, a word twice in the picture', [
+      has({ firstComment: 'The course walks you through it step by step: https://gennoor.com/studio/agent-ops' }, 'first comment links'),
+      has({}, 'first comment links'),
+      has({ newsIndex: 1 }, 'preview'),
+      has({ newsIndex: 1, text: text.replace('I teach', 'MCP apps are in preview. I teach') }, 'preview'),
+      has({ newsIndex: 2 }, 'preview'),
+      has({ picture: 'Title "A B" then "Not yet" "C" "not yet"' }, 'more than once'),
+    ], [true, false, true, false, false, true])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')
