@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:02.680 --> 00:00:06.837
+In testing, the assistant on our website promised a phone call.
+
+00:00:07.137 --> 00:00:08.703
+Nobody was going to make it.
+
+00:00:09.319 --> 00:00:10.886
+It sounded helpful.
+
+00:00:11.186 --> 00:00:12.290
+It was not true.
+
+00:00:12.590 --> 00:00:15.059
+So now, every answer is checked first.
+
+00:00:16.025 --> 00:00:17.732
+Let's follow one question.
+
+00:00:18.032 --> 00:00:21.747
+We are forty people in finance, and we need AI training.
+
+00:00:22.474 --> 00:00:24.679
+First, a guard at the door.
+
+00:00:24.979 --> 00:00:28.346
+Tricks, and floods of questions, stop here.
+
+00:00:28.812 --> 00:00:31.722
+Then it looks for an answer it already has.
+
+00:00:32.022 --> 00:00:35.112
+If there is none, it reads our own pages.
+
+00:00:35.412 --> 00:00:36.475
+Not the internet.
+
+00:00:37.241 --> 00:00:39.246
+Next, it fills in a form.
+
+00:00:39.546 --> 00:00:40.990
+Who is asking.
+
+00:00:41.290 --> 00:00:42.433
+What they need.
+
+00:00:42.733 --> 00:00:45.661
+And one offer, picked from a list we made.
+
+00:00:46.387 --> 00:00:48.434
+Now plain code checks the answer.
+
+00:00:48.734 --> 00:00:49.857
+Is there a promise?
+
+00:00:50.207 --> 00:00:50.949
+A price?
+
+00:00:51.299 --> 00:00:52.703
+Is it off the subject?
+
+00:00:53.053 --> 00:00:54.397
+Then it is written again.
+
+00:00:55.093 --> 00:00:58.775
+And the visitor gets one clear answer, with one next step.
+
+00:00:59.611 --> 00:01:04.775
+After a change, we ask it the same twenty seven questions, and mark every answer.
+
+00:01:05.561 --> 00:01:07.745
+The ideas come from one course.
+
+00:01:08.045 --> 00:01:09.046
+Evaluation.
+
+00:01:09.346 --> 00:01:10.387
+Quality gates.
+
+00:01:10.687 --> 00:01:11.889
+Structured output.
+
+00:01:12.189 --> 00:01:12.990
+Retrieval.
+
+00:01:13.290 --> 00:01:14.391
+And guardrails.
+
+00:01:15.237 --> 00:01:16.239
+It is live.
+
+00:01:16.539 --> 00:01:17.742
+Ask it something.
+
+00:01:18.042 --> 00:01:19.385
+Learn to build one.
+
+00:01:19.685 --> 00:01:22.553
+Or have one built, around your own pages.

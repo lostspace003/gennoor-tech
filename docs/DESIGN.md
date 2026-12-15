@@ -363,6 +363,19 @@ write the blog". And of a link shared in a chat: "very blackish, and does not ma
   (the dashboard's tabs) belong at the top of that page, not in the menu.
 - The site menu is `portalNav` in `src/lib/portal-nav.ts`; the admin's is `GROUPS` in `src/components/admin/AdminShell.tsx`.
 
+## 5a. A link opens a new tab
+
+Owner, 15 December 2026: "when they click on any hyperlink, it should open up in a new tab ... For anything on the
+website." Every link to another page of the public site, the menu's too, opens a new tab. One rule, `src/lib/new-tab.ts`,
+applied in one place, `src/components/NewTabLinks.tsx`: write a plain `<Link>` or `<a>` and it is done. Not for a place
+or a filter on the same page, a mail address, a phone number, a download or `/api/...`, and not inside the admin centre,
+the CRM and the lesson players. `data-same-tab` on a link opts it out; use it only when the owner asks.
+
+**The assistant's window** (GennoorCare) is small: 290 x 442 on a desktop, the lower half of the screen on a phone, words of
+12.5 pixels (owner, same day: half the size it was). Its name stands alone at the top, with no line under it. The line puts
+it away, the cross ends the chat, and until the cross is pressed the conversation stays, on every page and in every tab.
+Check both with `node scripts/links-check.mjs`.
+
 ## 6. Motion
 
 - Things arrive once, in order, and then stay still: `st-rise`, `st-fade`, `st-pop`, `st-left`, `st-right`,

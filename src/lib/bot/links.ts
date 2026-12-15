@@ -16,7 +16,7 @@ const isOurHost = (host: string) => /(^|\.)gennoor\.com$/.test(host)
 export interface BotLink {
   /** The address to put in the link, tidied (always https for our own site). */
   href: string
-  /** A page of this website: it opens in the same tab. */
+  /** A page of this website. (In the chat every page opens in a new tab, ours too, so the chat stays.) */
   internal: boolean
 }
 

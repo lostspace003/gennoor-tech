@@ -52,5 +52,16 @@
     "captions": "/videos/website-assistant.vtt",
     "seconds": 99,
     "transcript": "In testing, the assistant on our website promised a phone call. Nobody was going to make it. It sounded helpful. It was not true. So now, every answer is checked first. Let's follow one question. We are forty people in finance, and we need AI training. First, a guard at the door. Tricks, and floods of questions, stop here. Then it looks for an answer it already has. If there is none, it reads our own pages. Not the internet. Next, it fills in a form. Who is asking. What they need. And one offer, picked from a list we made. Now plain code checks the answer. Is there a promise? A price? Is it off the subject? Then it is written again. And the visitor gets one clear answer, with one next step. After a change, we ask it the same twenty seven questions, and mark every answer. The ideas come from one course. Evaluation. Quality gates. Structured output. Retrieval. And guardrails. It is live. Ask it something. Learn to build one. Or have one built, around your own pages."
+  },
+  "assistantReel": {
+    "title": "An AI assistant that checks its answers",
+    "src": "/media/videos/website-assistant-reel.mp4",
+    "poster": "/videos/website-assistant-reel-poster.jpg",
+    "captions": "/videos/website-assistant-reel.vtt",
+    "seconds": 87,
+    "transcript": "In testing, the assistant on our website promised a phone call. Nobody was going to make it. It sounded helpful. It was not true. So now, every answer is checked first. Let's follow one question. We are forty people in finance, and we need AI training. First, a guard at the door. Tricks, and floods of questions, stop here. Then it looks for an answer it already has. If there is none, it reads our own pages. Not the internet. Next, it fills in a form. Who is asking. What they need. And one offer, picked from a list we made. Now plain code checks the answer. Is there a promise? A price? Is it off the subject? Then it is written again. And the visitor gets one clear answer, with one next step. After a change, we ask it the same twenty seven questions, and mark every answer. The ideas come from one course. Evaluation. Quality gates. Structured output. Retrieval. And guardrails. It is live. Ask it something. Learn to build one. Or have one built, around your own pages.",
+    "cover": "/videos/website-assistant-reel-cover.jpg",
+    "width": 1080,
+    "height": 1920
   }
 }
