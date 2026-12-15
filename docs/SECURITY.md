@@ -207,6 +207,10 @@ out. The picture's words are checked one by one against the brief before it is u
 Since 15 December 2026 the plan no longer calls `freshOpening`: every post goes out with the words written in the plan.
 Its pictures are read from `plan-pictures/` by the post's id from our own list (`PLAN`), never by a name that came in.
 
+**Complimentary codes are given once.** Anyone may ask, so nothing in the form proves who they are. `earlierRequest` in
+`src/lib/complimentary.ts` refuses a second request from the same mailbox ("+" and Gmail dots are seen through) or the same
+company domain, on the form and again at Approve. The answer never says who asked before.
+
 ### The plan's switch and the Social studio's fresh post (15 December 2026)
 
 `api/admin/autopilot/plan` (the 30-day plan's list and its switch) and `api/admin/social/fresh` (one fresh picture

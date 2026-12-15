@@ -74,6 +74,57 @@ export function cleanRequest(input: unknown, allowed: string[]): { ok: true; req
   return { ok: true, machine: oneLineText(p.website, 200) !== '', req: { name, title, email, org, place, courses, notes: manyLinesText(p.notes, 1500).trim() } }
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Once for a person and once for a company (owner, 15 December 2026): whoever has asked, or has had codes, does not get
+// them again, and neither does a colleague on the same company or university domain. Personal mail (Gmail, Outlook,
+// Yahoo and the like) is shared by strangers, so there only the address itself counts.
+
+/** Names of personal mail services under any ending: yahoo.com, yahoo.co.in, hotmail.fr. */
+const PERSONAL_NAMES = new Set(['gmail', 'googlemail', 'outlook', 'hotmail', 'live', 'msn', 'yahoo', 'ymail', 'rocketmail', 'icloud', 'aol', 'gmx', 'proton', 'protonmail', 'yandex', 'rediffmail', 'zohomail', 'tutanota', 'fastmail', 'hey'])
+const PERSONAL_DOMAINS = new Set(['me.com', 'mac.com', 'pm.me', 'mail.com', 'zoho.com', 'zoho.in', 'mail.ru', 'web.de', 'tuta.io', 'qq.com', '163.com', '126.com', 'naver.com', 'comcast.net', 'att.net', 'verizon.net', 'sbcglobal.net', 'btinternet.com', 'sify.com', 'indiatimes.com', 'in.com'])
+const SECOND_LEVEL = new Set(['co', 'com', 'ac', 'edu', 'org', 'net', 'gov', 'res', 'nic', 'gen', 'firm', 'ind', 'sch', 'mil', 'or', 'ne', 'go'])
+
+/** The part of an address a company owns: mail.acme.co.in and acme.co.in are one company, acme.onmicrosoft.com is its own. */
+function ownedDomain(email: string): string {
+  const parts = email.slice(email.lastIndexOf('@') + 1).toLowerCase().replace(/\.+$/, '').split('.')
+  const last = parts[parts.length - 1] || '', second = parts[parts.length - 2] || ''
+  const three = (last.length === 2 && SECOND_LEVEL.has(second)) || (second === 'onmicrosoft' && last === 'com')
+  return parts.slice(three ? -3 : -2).join('.')
+}
+
+/** The company or university domain of an address, or '' for a personal mail service. */
+export function companyDomain(email: string): string {
+  const d = ownedDomain(email)
+  return PERSONAL_DOMAINS.has(d) || PERSONAL_NAMES.has(d.split('.')[0]) ? '' : d
+}
+
+/** One mailbox, however it is written: "+anything" is dropped everywhere, and the dots of a Gmail name. */
+export function sameMailbox(email: string): string {
+  const e = email.trim().toLowerCase(), at = e.lastIndexOf('@')
+  let name = e.slice(0, at).split('+')[0], host = e.slice(at + 1)
+  if (host === 'gmail.com' || host === 'googlemail.com') { name = name.replace(/\./g, ''); host = 'gmail.com' }
+  return `${name}@${host}`
+}
+
+/**
+ * The earlier request that stands in the way of this one, or null. One that was approved always counts. One still
+ * waiting counts for seven days, as long as its Approve button works. One that was rejected never does.
+ */
+export function earlierRequest(rows: AccessRequest[], email: string, opts: { exceptId?: string; approvedOnly?: boolean; now?: number } = {}): { by: 'email' | 'company'; row: AccessRequest } | null {
+  const now = opts.now ?? Date.now(), box = sameMailbox(email), company = companyDomain(email)
+  const open = rows.filter((r) => r.id !== opts.exceptId && (r.status === 'approved' || (!opts.approvedOnly && r.status === 'pending' && now - Date.parse(r.at) < TTL_MS)))
+  const mine = open.find((r) => sameMailbox(r.email) === box)
+  if (mine) return { by: 'email', row: mine }
+  const colleague = company ? open.find((r) => companyDomain(r.email) === company) : undefined
+  return colleague ? { by: 'company', row: colleague } : null
+}
+
+/** What the person is told. It never says who asked before. */
+export const ALREADY_ASKED = {
+  email: 'We already have a request from this email address. Complimentary access is given once to each person. If you need help, write to admin@gennoor.com.',
+  company: 'Your organisation has already asked for complimentary access, and it is given once to each organisation. To train more of your team, write to admin@gennoor.com.',
+} as const
+
 const CONTAINER = 'crm-data'
 const BLOB = 'complimentary/requests.json'
 const blob = () => BlobServiceClient.fromConnectionString(process.env.AZURE_STORAGE_CONNECTION_STRING || '').getContainerClient(CONTAINER).getBlockBlobClient(BLOB)

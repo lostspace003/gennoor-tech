@@ -3,7 +3,7 @@ import { escapeHtml } from '@/lib/escape-html'
 import { emailShell } from '@/lib/crm/email-theme'
 import { sendFromOutlook } from '@/lib/crm/graph'
 import { CAMPAIGN_CC, CAMPAIGN_FROM } from '@/lib/crm/universities-types'
-import { COMPLIMENTARY_NOTE, accessRows, codesFor, courseChoices, mutateRequests, verifyDecision } from '@/lib/complimentary'
+import { COMPLIMENTARY_NOTE, accessRows, codesFor, courseChoices, earlierRequest, mutateRequests, verifyDecision } from '@/lib/complimentary'
 
 // Approve or Reject a complimentary-access request: the button on /complimentary-access/decide, reached from the signed
 // link in the team's email. Who may call it: whoever holds that signed link (one request, one action, seven days);
@@ -20,11 +20,15 @@ export async function POST(request: Request) {
     const req = await mutateRequests((rows) => {
       const r = rows.find((x) => x.id === id)
       if (!r || r.status !== 'pending') return null
+      // Codes go once to each person and each company, also when two requests were already waiting.
+      const had = ok.action === 'approve' ? earlierRequest(rows, r.email, { exceptId: r.id, approvedOnly: true }) : null
+      if (had) return { had: had.row.email, to: r.email }
       r.status = ok.action === 'approve' ? 'approved' : 'rejected'
       r.decidedAt = new Date().toISOString()
       return { ...r }
     })
     if (!req) return back('This request was already decided.')
+    if ('had' in req) return back(`Not approved. ${req.had} already has codes${req.had === req.to ? '' : ', from the same person or the same company'}. Nothing was sent to ${req.to}.`)
     if (ok.action === 'reject') return back(`Rejected. Nothing was sent to ${req.email}.`)
 
     const live = await courseChoices()
