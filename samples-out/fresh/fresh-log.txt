@@ -1,7 +1,13 @@
 npm warn exec The following package was not found and will be installed: tsx@4.23.16
-Error: Access denied due to invalid subscription key or wrong API endpoint. Make sure to provide a valid key for an active subscription and use a correct regional API endpoint for your resource.
-    at foundry (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/studio.ts:149:22)
-    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at async call (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/fresh-post.ts:104:15)
-    at async writeFreshPost (/home/runner/work/gennoor-tech/gennoor-tech/src/lib/social/fresh-post.ts:110:17)
-    at async main (/home/runner/work/gennoor-tech/gennoor-tech/scripts/fresh-sample.ts:43:15)
+
+=== Sample 1: made in 161 s, $0.385
+  news: 3 usable item(s): 2026-12-14 The path from AI spend to AI value runs through your infrastructure | 2026-12-09 Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications | 2026-12-08 Study guide for Exam PL-900: Microsoft Power Platform Fundamentals
+  round 1: every check passed
+  picture: 1 drawn, cream look, passed (score 8), logo strip not added
+
+=== Sample 2: made in 160 s, $0.320
+  news: 3 usable item(s): 2026-12-15 Evidence from scaling agents at Anthropic | 2026-12-09 New and improved: MCP apps, msagent CLI, and other powerful agent capabilities in Microsoft Copilot Studio | 2026-12-09 Delivering the next wave of agentic business processes in Dynamics 365
+  round 1: every check passed
+  picture: 1 drawn, blueprint look, passed (score 8), logo strip not added
+
+Total: $0.705

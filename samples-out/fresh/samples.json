@@ -1,0 +1,141 @@
+{
+  "today": "2026-12-15",
+  "results": [
+    {
+      "post": {
+        "idea": "Azure Storage updates make this timely: for many agent issues, the first fix is infrastructure, not prompting. I share the three storage checks I teach in AI-103.",
+        "format": "numbered steps",
+        "hook": "I check storage before I touch prompts.",
+        "style": "clean",
+        "look": "cream",
+        "text": "I check storage before I touch prompts.\n\nThis week Azure highlighted Storage updates built for AI workloads and agents.\n\nThe habit I teach in AI-103 is simple:\ncheck storage before you debug the model.\n\nI start with 3 things:\n- latency between compute and the data the agent reads\n- concurrency on files, queues, or tables the agent updates\n- retention rules that can remove working state too early\n\nIn labs, I keep seeing “agent problems” that are really storage problems: slow reads, stale context, or state that disappeared.\n\nThat is why I built AI-103 in the Gennoor Learning Studio around building and shipping agents on Azure, not just prompting them.\n\nLink in the first comment.\n\n#AI103 #AzureAI #AzureStorage",
+        "firstComment": "https://gennoor.com/studio/ai-103",
+        "picture": "Portrait infographic, clean, with a top title and three stacked numbered panels. Words on the picture: \"Check storage first\" \"1 Latency\" \"Data near compute\" \"2 Concurrency\" \"Files queues tables\" \"3 Retention\" \"Keep agent state\"",
+        "news": {
+          "title": "The path from AI spend to AI value runs through your infrastructure",
+          "date": "2026-12-14",
+          "what": "Microsoft said its latest Ignite 2026 stack updates are aimed at tying AI spending to business value, including new capabilities spanning Microsoft Foundry, Microsoft Copilot for Azure, and cost management.",
+          "source": "Azure",
+          "url": "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/"
+        }
+      },
+      "problems": [],
+      "rounds": 1,
+      "usd": 0.38459000000000004,
+      "seconds": 160.83,
+      "picture": {
+        "pictures": 1,
+        "verdicts": [
+          {
+            "pass": true,
+            "score": 8,
+            "misspelled": [],
+            "missing": [],
+            "layout": [],
+            "tooSimilar": false,
+            "fix": ""
+          }
+        ],
+        "usd": 0.17771750000000003,
+        "note": "cream look, passed (score 8), logo strip not added"
+      },
+      "log": [
+        "news: 3 usable item(s): 2026-12-14 The path from AI spend to AI value runs through your infrastructure | 2026-12-09 Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications | 2026-12-08 Study guide for Exam PL-900: Microsoft Power Platform Fundamentals",
+        "round 1: every check passed",
+        "picture: 1 drawn, cream look, passed (score 8), logo strip not added"
+      ]
+    },
+    {
+      "post": {
+        "idea": "Anthropic’s new evidence on larger agent teams matters this week because many teams still add agents before they make handoffs testable. I link that lesson to the AI-500 course I built.",
+        "format": "decision flowchart",
+        "hook": "More agents speed up research only after the handoff works.",
+        "style": "clean",
+        "look": "blueprint",
+        "text": "More agents speed up research only after the handoff works.\n\nAnthropic reported this week that larger Claude agent teams completed complex research tasks faster.\n\nThe useful part is not \"add more agents.\"\nIt is \"make the handoff testable.\"\n\nIn the AI-500 course I built in the Gennoor Learning Studio, I teach this check before splitting a workflow:\n\n- Can an agent produce an output schema\n- Can another agent verify it without rereading the whole task\n- Can you log where the handoff failed\n\nIf any answer is no, I keep the workflow consolidated.\n\nThat simple check saves messy orchestration later.\n\nLink in the first comment.\n\n#AI500 #AzureAI #ClaudeCode",
+        "firstComment": "https://gennoor.com/studio/ai-500",
+        "picture": "Portrait decision flowchart. Top title \"Split the workflow?\". Three stacked boxes: \"Output schema?\", \"Verifier ready?\", \"Failure logged?\". Side exit label: \"No: keep consolidated\". Bottom exit label: \"Yes: split\".",
+        "news": {
+          "title": "Evidence from scaling agents at Anthropic",
+          "date": "2026-12-15",
+          "what": "Anthropic reported that internal Claude agent teams are now widely used in its R&D and product work, with evidence that larger agent teams complete complex research tasks faster.",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        }
+      },
+      "problems": [],
+      "rounds": 1,
+      "usd": 0.32009750000000003,
+      "seconds": 159.522,
+      "picture": {
+        "pictures": 1,
+        "verdicts": [
+          {
+            "pass": true,
+            "score": 8,
+            "misspelled": [],
+            "missing": [],
+            "layout": [],
+            "tooSimilar": false,
+            "fix": ""
+          }
+        ],
+        "usd": 0.17817,
+        "note": "blueprint look, passed (score 8), logo strip not added"
+      },
+      "log": [
+        "news: 3 usable item(s): 2026-12-15 Evidence from scaling agents at Anthropic | 2026-12-09 New and improved: MCP apps, msagent CLI, and other powerful agent capabilities in Microsoft Copilot Studio | 2026-12-09 Delivering the next wave of agentic business processes in Dynamics 365",
+        "round 1: every check passed",
+        "picture: 1 drawn, blueprint look, passed (score 8), logo strip not added"
+      ]
+    }
+  ],
+  "spend": [
+    {
+      "sample": 1,
+      "label": "Fresh post: news search",
+      "usd": 0.17625500000000002,
+      "tokens": 61094
+    },
+    {
+      "sample": 1,
+      "label": "Fresh post: written (round 1)",
+      "usd": 0.030617500000000006,
+      "tokens": 4735
+    },
+    {
+      "sample": 1,
+      "label": "Plan: picture drawn",
+      "usd": 0.16562000000000002
+    },
+    {
+      "sample": 1,
+      "label": "Plan: picture 1 checked (pass, score 8)",
+      "usd": 0.0120975,
+      "tokens": 3828
+    },
+    {
+      "sample": 2,
+      "label": "Fresh post: news search",
+      "usd": 0.09462000000000001,
+      "tokens": 31566
+    },
+    {
+      "sample": 2,
+      "label": "Fresh post: written (round 1)",
+      "usd": 0.0473075,
+      "tokens": 6389
+    },
+    {
+      "sample": 2,
+      "label": "Plan: picture drawn",
+      "usd": 0.165575
+    },
+    {
+      "sample": 2,
+      "label": "Plan: picture 1 checked (pass, score 8)",
+      "usd": 0.012595000000000002,
+      "tokens": 3871
+    }
+  ]
+}
