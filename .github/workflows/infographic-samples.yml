@@ -18,6 +18,8 @@ jobs:
       - name: Two fresh posts with the autopilot's own code
         env:
           FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
+          FOUNDRY_WEB_MODEL: gpt-5.4
         run: mkdir -p samples && (npx tsx scripts/fresh-sample.ts samples/fresh 2>&1 | tee samples/fresh-log.txt) || true
       - name: Put the samples on this test branch
         if: always()
