@@ -465,7 +465,7 @@ page, post by post, with its words, its picture and its first comment.
      with a link to each draft. Its switch "Schedule them by themselves" (`social/plan-settings.json`, off; a switch
      that cannot be read counts as off) makes the plan schedule each post as an approved draft instead; the Social
      studio's scheduler then posts it, checks the rules once more and adds the first comment.
-- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on.
+- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on. Turned on later, it also schedules the drafts already made for their own times (owner, 15 December 2026: old posts in the evening, the plan in the daytime).
 - **Cost** goes to the Social studio's spend ledger, per post. The two tests on 15 December cost $0.37 and $0.78.
 - **When something fails**, a post is tried 3 times, then set aside, and the owner gets one email. Later posts go ahead.
 - **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled

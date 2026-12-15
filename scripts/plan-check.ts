@@ -108,6 +108,14 @@ async function main() {
   is('switch off: the run says it is ready to schedule', r.some(x => x.startsWith('01-patterns: ready to schedule')), true)
   await planTick(s.deps)
   is('switch off: a made draft is not made again, the next one is', s.drafts.map(x => x.id), ['plan-02-four-ways', 'plan-01-patterns'])
+  // He then turns the switch on: the drafts already made are scheduled for their own times, a set-aside one is not.
+  s.drafts.find(x => x.id === 'plan-02-four-ways')!.plan!.state = 'failed'
+  s.deps.auto = async () => true
+  const r2 = await planTick(s.deps)
+  const one = s.drafts.find(x => x.id === 'plan-01-patterns')!
+  is('switch on later: a draft made earlier is scheduled for its time, approved', [one.status, one.scheduled?.at, one.plan?.state], ['approved', '2026-12-16T03:30:00.000Z', 'scheduled'])
+  is('switch on later: a failed one is left alone', s.drafts.find(x => x.id === 'plan-02-four-ways')!.scheduled, undefined)
+  is('switch on later: the run says so', r2.some(x => x.startsWith('01-patterns: made earlier, now scheduled')), true)
   const broken = site({ auto: false }); broken.deps.auto = async () => { throw new Error('blob down') }
   await planTick(broken.deps)
   is('a switch that cannot be read counts as off', [broken.drafts[0].scheduled, broken.drafts[0].status], [undefined, 'draft'])

@@ -164,6 +164,20 @@ export async function planTick(deps: PlanDeps): Promise<string[]> {
   // The autopilot keeps quiet on plan days only while the plan posts by itself; drafts take no day from it.
   if (auto) try { const n = await deps.quiet(planDates(now.toISOString().slice(0, 10))); if (n) out.push(`autopilot kept quiet on ${n} more plan day(s)`) } catch (e: any) { out.push(`quiet days not set: ${String(e?.message || e).slice(0, 100)}`) }
   const drafts = await deps.drafts()
+  // Switched on later (owner, 15 December 2026: "other post, all the posts that we have, you can put it in the
+  // daytime"): a post already made as a draft while the switch was off is scheduled for its own time, if that time is
+  // still ahead and nobody has scheduled, posted or set it aside.
+  if (auto) for (const post of PLAN) {
+    const id = draftIdOf(post), at = Date.parse(post.at)
+    const d = drafts.find(x => x.id === id)
+    if (!d || d.plan?.state !== 'ready' || d.scheduled || d.published.length || at - now.getTime() < TOO_LATE_MS) continue
+    await deps.mutate(id, x => {
+      x.status = 'approved'
+      x.scheduled = { at: new Date(at).toISOString(), as: post.page ? ['member', 'organization'] : ['member'], media: x.motion ? 'gif' : 'still', state: 'pending', tries: 0 }
+      x.plan = { ...x.plan!, state: 'scheduled' }
+    })
+    out.push(`${post.id}: made earlier, now scheduled for ${post.at}`)
+  }
   for (const post of PLAN) {
     const at = Date.parse(post.at), id = draftIdOf(post)
     if (at - now.getTime() > LEAD_MS || at - now.getTime() < TOO_LATE_MS) continue
