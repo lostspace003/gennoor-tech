@@ -27,7 +27,7 @@ const FFMPEG = process.env.FFMPEG || (existsSync('C:/Users/losts/ffmpeg/bin/ffmp
 const [cmd = 'stills', show = 'overview', ...rest] = process.argv.slice(2)
 // A show is 1280 x 720 and has its own narration unless it says otherwise here.
 // The two "reel" shows are the films drawn tall: same words, same voice, their own scenes.
-const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' } }
+const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' } }
 const { size: [W, H] = [1280, 720], voice = show } = SHOWS[show] || {}
 mkdirSync(WORK, { recursive: true })
 const url = (p) => pathToFileURL(p).href
@@ -86,6 +86,9 @@ const art = {
   timing: existsSync(timingFile) ? JSON.parse(readFileSync(timingFile, 'utf8')) : standInTiming(),
   size: [W, H],
 }
+// A tall film may end sooner after its last word than the wide one ("reelTail" in the narration): Instagram has no end screen
+const reelTail = H > W && JSON.parse(readFileSync(path.join(HERE, 'narration', `${voice}.json`), 'utf8')).reelTail
+if (reelTail) art.timing.duration = art.timing.lines.at(-1).end + reelTail
 for (const [k, v] of Object.entries(art.files)) if (!v) console.warn(`missing picture: ${k} (run scripts/catalog/extract-site-data.ts)`)
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files', '--force-color-profile=srgb', '--font-render-hinting=none'] })

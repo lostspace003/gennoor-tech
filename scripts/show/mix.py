@@ -34,12 +34,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = HERE / ".work"
 film = sys.argv[1] if len(sys.argv) > 1 else "overview"
-NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant"}[film]
-POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0}[film]     # the moment used as the still picture before it plays
+NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant", "assistant-reel": "website-assistant-reel"}[film]
+POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0, "assistant-reel": 2.0}[film]     # the moment used as the still picture before it plays
 TALL = film.endswith("-reel")
 STORE = TALL or film == "assistant"     # over about 10 MB: kept in the website's media store, not in the repository (upload-reels.mjs)
 SOUND = film[:-5] if TALL else film        # whose voice, music and word timings the film uses
-COVER = {"weekend-reel": "cta", "overview-reel": "vision"}.get(film)    # the scene whose finished still is the cover picture
+COVER = {"weekend-reel": "cta", "overview-reel": "vision", "assistant-reel": "open"}.get(film)    # the scene whose finished still is the cover picture
 PUBLIC = ROOT / "public" / "videos"
 PUBLIC.mkdir(parents=True, exist_ok=True)
 
@@ -53,10 +53,17 @@ REELS = WORK / "reels"
 REELS.mkdir(parents=True, exist_ok=True)
 master, web = WORK / f"{NAME}.master.mp4", (REELS if STORE else PUBLIC) / f"{NAME}.mp4"
 
+timing = json.loads((WORK / f"{SOUND}.timing.json").read_text(encoding="utf-8"))
+# A tall film may end sooner than the wide one ("reelTail", see build.mjs): the music then fades at the new end
+reel_tail = TALL and json.loads((HERE / "narration" / f"{SOUND}.json").read_text(encoding="utf-8")).get("reelTail")
+if reel_tail:
+    timing["duration"] = timing["lines"][-1]["end"] + reel_tail
+fade = f",afade=t=out:st={timing['duration'] - 2.5:.2f}:d=2.5" if reel_tail else ""
+
 # Voice in the middle; music under it, ducked while the voice is speaking; a limiter so nothing clips.
 audio = (
     "[1:a]aresample=48000,pan=stereo|c0=0.8*c0|c1=0.8*c0,asplit=2[v][key];"
-    "[2:a]aresample=48000,volume=1.0[m];"
+    f"[2:a]aresample=48000,volume=1.0{fade}[m];"
     "[m][key]sidechaincompress=threshold=0.025:ratio=3:attack=60:release=700:makeup=1[bed];"
     "[v][bed]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]"
 )
@@ -75,7 +82,6 @@ if TALL:
         print(f"no cover: run  node scripts/show/build.mjs stills {film}  first")
 
 # Captions as a text file too, for players that show their own and for anyone who wants the words
-timing = json.loads((WORK / f"{SOUND}.timing.json").read_text(encoding="utf-8"))
 stamp = lambda s: f"{int(s // 3600):02d}:{int(s % 3600 // 60):02d}:{s % 60:06.3f}"
 cues = []
 for line in timing["lines"]:

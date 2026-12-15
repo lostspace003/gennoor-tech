@@ -2,6 +2,7 @@
   "_about": "What is said in the film about GennoorCare, the website assistant (the proof of concept at /automation/ai-assistant). One entry is one breath. The facts are those of src/data/assistant-poc.ts. `lead` holds the opening picture; the long `tail` is the closing picture, where YouTube puts its own clickable boxes. No price, and the company name is not spoken.",
   "lead": 2.6,
   "tail": 17,
+  "reelTail": 4.5,
   "lines": [
     { "id": "a01", "text": "In testing, the assistant on our website promised a phone call. Nobody was going to make it.", "pad": 0.7 },
     { "id": "a02", "text": "It sounded helpful. It was not true. So now, every answer is checked first.", "pad": 1.1 },
