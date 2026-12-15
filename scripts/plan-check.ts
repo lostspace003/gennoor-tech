@@ -4,7 +4,7 @@
  *   npx tsx scripts/plan-check.ts
  */
 import { PLAN, PLAN_FIRST, PLAN_LAST } from '../src/lib/social/plan-posts'
-import { LEAD_MS, MAX_TRIES, draftIdOf, freshOpening, planDates, planLooks, planTick, recentPictureIds, tooClose, usableNews, type NewsItem, type PlanDeps } from '../src/lib/social/plan'
+import { LEAD_MS, MAX_TRIES, draftIdOf, leadMs, freshOpening, planDates, planLooks, planTick, recentPictureIds, tooClose, usableNews, type NewsItem, type PlanDeps } from '../src/lib/social/plan'
 import { LEVELS, LOOKS, LOOP_STEPS, levelsScene, loopScene, pictureBrief, quotedWords } from '../src/lib/social/infographic'
 import { cleanFirstComment } from '../src/lib/social/first-comment'
 import { postProblems } from '../src/lib/writing-rules'
@@ -76,7 +76,7 @@ is('news: only known publishers, https, dated in the last two weeks', usableNews
 function site(o: { pictureFails?: boolean; opening?: string; news?: NewsItem[]; auto?: boolean } = {}) {
   let clock = now
   const looked: string[][] = []
-  const drafts: Draft[] = [], alerts: string[] = [], quiet = new Set<string>(['2026-12-15']), drawn: string[] = []
+  const drafts: Draft[] = [], alerts: string[] = [], quiet = new Set<string>(['2026-12-15']), drawn: string[] = [], saved: string[][] = []
   const deps: PlanDeps = {
     now: () => clock,
     drafts: async () => drafts.map(d => JSON.parse(JSON.stringify(d))),
@@ -85,15 +85,15 @@ function site(o: { pictureFails?: boolean; opening?: string; news?: NewsItem[]; 
     facts: async () => ['I am a Microsoft Certified Trainer.'],
     news: async () => o.news || [],
     opening: async () => o.opening || '',
-    picture: async (id, _b, _s, look, recent) => { drawn.push(id); looked.push([id, look, recent.join(',')]); return o.pictureFails ? { png: null, note: 'no picture had every word right', usd: 0.5 } : { png: Buffer.from('png'), note: 'passed (score 8)', usd: 0.37 } },
+    ownPicture: async postId => { drawn.push(draftIdOf(PLAN.find(p => p.id === postId)!)); looked.push([postId]); return o.pictureFails ? null : Buffer.from(`png ${postId}`) },
+    saveImage: async (id, png) => { saved.push([id, png.toString()]) },
     gif: async () => ({ gif: 'R0lG', seconds: 13, scene: {} }),
-    saveImage: async () => {},
     saveGif: async (id) => { const d = drafts.find(x => x.id === id); if (d) d.motion = { scene: {}, seconds: 13 } },
     alert: async (s) => { alerts.push(s) },
     quiet: async dates => { const n = dates.filter(d => !quiet.has(d)).length; dates.forEach(d => quiet.add(d)); return n },
     auto: async () => o.auto ?? true,
   }
-  return { deps, drafts, alerts, quiet, drawn, looked, at: (s: string) => { clock = ist(s) } }
+  return { deps, drafts, alerts, quiet, drawn, looked, saved, at: (s: string) => { clock = ist(s) } }
 }
 
 async function main() {
@@ -125,7 +125,8 @@ async function main() {
   const r1 = await planTick(s.deps)
   is('first tick: the autopilot is kept quiet on every plan day from today', [...s.quiet].sort(), ['2026-12-15', ...planDates('2026-12-15')].filter((v, i, a) => a.indexOf(v) === i).sort())
   is('first tick: one post made, the earliest due', s.drafts.map(d => [d.id, d.plan?.state, d.scheduled?.at, d.scheduled?.as]), [['plan-01-patterns', 'scheduled', '2026-12-16T03:30:00.000Z', ['member']]])
-  is('the picture is drawn in the planned look', s.looked[0].slice(0, 2), ['plan-01-patterns', planLooks()['01-patterns']])
+  is('the picture is the one drawn ahead of time, nothing is drawn here', s.saved[0], ['plan-01-patterns', 'png 01-patterns'])
+  is('it is marked as drawn ahead', s.drafts[0].plan?.picture, 'ahead')
   is('first tick reports it', r1.some(x => x.startsWith('01-patterns: scheduled')), true)
   is('the post keeps its approved words and first comment', [s.drafts[0].text === PLAN[0].text, s.drafts[0].firstComment === PLAN[0].firstComment, s.drafts[0].plain], [true, true, true])
   await planTick(s.deps)
@@ -154,6 +155,40 @@ async function main() {
   await planTick(s.deps)
   is('a post 20 minutes from its time is not made late', s.drafts.some(x => x.id === 'plan-01-patterns'), false)
   is('the lead is two days', LEAD_MS, 48 * 3600_000)
+  is('9 to 14 January are made eight days ahead, one extra a day from 1 to 6 January', PLAN.filter(p => leadMs(p) > LEAD_MS).map(p => new Date(Date.parse(p.at) - leadMs(p)).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })), ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06'])
+  is('15 January keeps two days', leadMs(PLAN.find(p => p.at.startsWith('2027-01-15'))!), LEAD_MS)
+}
+{
+  // On 1 January at 11:00 the 3 January post (two days) and the 9 January post (eight days) are both due: two turns.
+  const s = site({ auto: true })
+  s.at('2027-01-01 11:00')
+  for (let i = 0; i < 4; i++) await planTick(s.deps)
+  const made = s.drafts.map(d => d.id)
+  is('1 January: the 9 January post is made', made.includes(draftIdOf(PLAN.find(p => p.at.startsWith('2027-01-09'))!)), true)
+  is('1 January: the 10 January post is not made yet', made.includes(draftIdOf(PLAN.find(p => p.at.startsWith('2027-01-10'))!)), false)
+}
+{
+  // A draft whose picture the site drew earlier gets the one drawn ahead of time; a posted one is left.
+  const s = site({ auto: false })
+  await planTick(s.deps); await planTick(s.deps)
+  for (const d of s.drafts) d.plan!.picture = undefined
+  s.drafts.find(x => x.id === draftIdOf(PLAN[1]))!.published = [{ as: 'member', id: 'urn:li:share:2', at: '2026-12-17T03:30:00Z' } as any]
+  s.saved.length = 0
+  const r = await planTick(s.deps)
+  is('site-drawn picture: replaced by the one drawn ahead', [s.saved.some(x => x[0] === draftIdOf(PLAN[0])), s.drafts.find(x => x.id === draftIdOf(PLAN[0]))!.plan?.picture, r.some(x => x.includes('drawn ahead of time put in'))], [true, 'ahead', true])
+  is('site-drawn picture: a posted one is left', s.saved.some(x => x[0] === draftIdOf(PLAN[1])), false)
+}
+{
+  // A draft an earlier version opened with the week's news gets the plan's own words back; a posted one is left.
+  const s = site({ auto: false })
+  await planTick(s.deps); await planTick(s.deps)
+  const a = s.drafts.find(x => x.id === draftIdOf(PLAN[0]))!, b = s.drafts.find(x => x.id === draftIdOf(PLAN[1]))!
+  is('a new draft never asks for the news: the plan words are used', [a.text === PLAN[0].text, a.plan?.news], [true, "the plan's own words"])
+  a.text = 'Changed by the news.'; a.plan!.news = 'opens from Microsoft Foundry Blog, 2026-12-14: x'
+  b.text = 'Changed and posted.'; b.plan!.news = 'opens from X'; b.published = [{ as: 'member', id: 'urn:li:share:1', at: '2026-12-16T03:30:00Z' } as any]
+  const r = await planTick(s.deps)
+  is('news-changed words: put back to the plan', [s.drafts.find(x => x.id === draftIdOf(PLAN[0]))!.text === PLAN[0].text, r.some(x => x.includes("plan's own words put back"))], [true, true])
+  is('news-changed words: a posted one is left as posted', s.drafts.find(x => x.id === draftIdOf(PLAN[1]))!.text, 'Changed and posted.')
 }
 {
   const item: NewsItem = { title: 'Foundry agents in GitHub Copilot', date: '2026-12-14', what: 'Microsoft made the Foundry plugin generally available.', source: 'Microsoft Foundry Blog', url: 'https://devblogs.microsoft.com/foundry/x' }

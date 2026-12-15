@@ -2,7 +2,10 @@
 import { sendAdminAlert } from '@/lib/blog-publish'
 import { loadState, saveState } from '@/lib/autopilot/live'
 import { proPostRules } from '@/lib/writing-rules'
-import { levelsScene, loopScene, makePicture, renderGif } from './infographic'
+import { readFile } from 'fs/promises'
+import { join } from 'path'
+import { levelsScene, loopScene, renderGif } from './infographic'
+import { PLAN } from './plan-posts'
 import { ownerFacts } from './rules-gate'
 import { TEXT_MODEL, foundry, listDrafts, mutateDraft, recordSpend, saveDrafts, readBlob, saveMotion, textUsd, tokensOf, writeBlob } from './studio'
 import { planTick, usableNews, type PlanDeps } from './plan'
@@ -41,7 +44,12 @@ Reply as JSON only: {"fits": boolean, "opening": string}`,
       const r = jsonOf(textOf(j))
       return r.fits === true ? String(r.opening || '') : ''
     },
-    picture: async (spendId, brief, style, look, recent) => makePicture(spendId, brief, style, look, (await Promise.all(recent.map(id => readBlob(`social/${id}.png`).catch(() => null)))).filter((b): b is Buffer => !!b)),
+    ownPicture: async postId => {
+      // The id is one of our own posts, never a name that came in, so the file is always one of ours.
+      const post = PLAN.find(p => p.id === postId)
+      if (!post) return null
+      return readFile(join(process.cwd(), 'plan-pictures', `${post.id}.png`)).catch(() => null)
+    },
     gif: async style => { const scene = style === 'gif-levels' ? levelsScene() : loopScene(); return { ...(await renderGif(scene)), scene } },
     saveImage: (id, png) => writeBlob(`social/${id}.png`, png, 'image/png'),
     saveGif: async (id, gif, seconds, scene) => { await saveMotion(id, { gif, seconds }, scene) },
@@ -62,9 +70,12 @@ Reply as JSON only: {"fits": boolean, "opening": string}`,
 export const livePlanTick = () => planTick(livePlanDeps())
 
 const SETTINGS = 'social/plan-settings.json'
-/** The plan's one switch: off unless the owner turns it on on the Autopilot page. */
+/**
+ * The plan's one switch. On until the owner turns it off on the Autopilot page (owner, 15 December 2026, "Yes, go
+ * ahead" to the plan's posts going out in the daytime with their first comments). A switch that cannot be read is off.
+ */
 export async function planSettings(): Promise<{ autoSchedule: boolean; changedAt?: string; by?: string }> {
-  try { const raw = await readBlob(SETTINGS); const j = raw ? JSON.parse(raw.toString('utf-8')) : {}; return { autoSchedule: j.autoSchedule === true, changedAt: j.changedAt, by: j.by } } catch { return { autoSchedule: false } }
+  try { const raw = await readBlob(SETTINGS); if (!raw) return { autoSchedule: true }; const j = JSON.parse(raw.toString('utf-8')); return { autoSchedule: j.autoSchedule === true, changedAt: j.changedAt, by: j.by } } catch { return { autoSchedule: false } }
 }
 export async function setPlanAuto(on: boolean, by: string) {
   await writeBlob(SETTINGS, JSON.stringify({ autoSchedule: on === true, changedAt: new Date().toISOString(), by: String(by || '').slice(0, 120) }), 'application/json')
