@@ -73,7 +73,7 @@ is('news: only known publishers, https, dated in the last two weeks', usableNews
 ], now).map(n => n.title), ['Foundry thing', 'Claude'])
 
 // ---- The tick, with made-up services -------------------------------------------------------------------------------
-function site(o: { pictureFails?: boolean; opening?: string; news?: NewsItem[] } = {}) {
+function site(o: { pictureFails?: boolean; opening?: string; news?: NewsItem[]; auto?: boolean } = {}) {
   let clock = now
   const looked: string[][] = []
   const drafts: Draft[] = [], alerts: string[] = [], quiet = new Set<string>(['2026-12-15']), drawn: string[] = []
@@ -91,11 +91,27 @@ function site(o: { pictureFails?: boolean; opening?: string; news?: NewsItem[] }
     saveGif: async (id) => { const d = drafts.find(x => x.id === id); if (d) d.motion = { scene: {}, seconds: 13 } },
     alert: async (s) => { alerts.push(s) },
     quiet: async dates => { const n = dates.filter(d => !quiet.has(d)).length; dates.forEach(d => quiet.add(d)); return n },
+    auto: async () => o.auto ?? true,
   }
   return { deps, drafts, alerts, quiet, drawn, looked, at: (s: string) => { clock = ist(s) } }
 }
 
 async function main() {
+{
+  // The owner's choice (15 December 2026): the plan makes drafts and never schedules unless he turns it on.
+  const s = site({ auto: false })
+  const r = await planTick(s.deps)
+  const d = s.drafts[0]
+  is('switch off: the post is made with its picture and first comment, as a draft, not scheduled', [d.id, d.status, d.scheduled, d.plan?.state, d.firstComment === PLAN[0].firstComment, d.hasImage], ['plan-01-patterns', 'draft', undefined, 'ready', true, true])
+  is('switch off: its suggested time is in its name', /suggested for Wed 16 Dec, 9:00 AM/.test(d.topic), true)
+  is('switch off: the autopilot keeps every day it had', [...s.quiet], ['2026-12-15'])
+  is('switch off: the run says it is ready to schedule', r.some(x => x.startsWith('01-patterns: ready to schedule')), true)
+  await planTick(s.deps)
+  is('switch off: a made draft is not made again, the next one is', s.drafts.map(x => x.id), ['plan-02-four-ways', 'plan-01-patterns'])
+  const broken = site({ auto: false }); broken.deps.auto = async () => { throw new Error('blob down') }
+  await planTick(broken.deps)
+  is('a switch that cannot be read counts as off', [broken.drafts[0].scheduled, broken.drafts[0].status], [undefined, 'draft'])
+}
 {
   const s = site()
   const r1 = await planTick(s.deps)
