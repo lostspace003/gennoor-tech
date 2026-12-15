@@ -14,6 +14,7 @@ import { commentsTick } from '@/lib/linkedin-comments'
 import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
 import { inboxTick } from '@/lib/student-inbox-live'
 import { courseUpdatesTick } from '@/lib/course-updates-live'
+import { dailyRuns } from '@/lib/daily-runs-live'
 
 let running = false
 
@@ -29,6 +30,9 @@ export async function runHeartbeat(): Promise<void> {
     const run = async (name: string, fn: () => Promise<string[]>) => {
       try { console.log(`[${name}]`, (await fn()).join(' | ')) } catch (e) { console.error(`[${name}] failed`, e) }
     }
+    // First, so nothing slow makes them late: the CRM digest and YouTube comments at 10:30, the daily report and YouTube
+    // catch-up at 19:30 India time, each once a day whoever calls (lib/daily-runs.ts)
+    await run('daily-runs', () => dailyRuns())
     // Replies from leads: a reply moves the lead to Talking and a "stop" stops the emails, whether or not anyone has the CRM open
     await run('crm-replies', () => replyTick())
     // The autopilot is back (owner, 12 December 2026: "automatic post is required ... it should be viral, relevant to the
