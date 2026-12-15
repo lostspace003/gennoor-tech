@@ -11,9 +11,9 @@
  * `loopScene`) and rendered by the agent service, so their words are exact by construction.
  * Every step's cost goes on the Social studio's spend ledger under the post's draft.
  */
-import { foundryAuthHeader } from '@/lib/crm/foundry'
+import { aiModels } from '@/lib/ai-models'
 import { agentFetch, agentServiceConfigured } from '@/lib/social/agent-service'
-import { BASE, IMAGE_DEPLOYMENT, TEXT_MODEL, brandImageBuffer, foundry, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
+import { TEXT_MODEL, brandImageBuffer, foundry, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
 
 const API = 'api-version=2025-04-01-preview'
 // gpt-image-2 list prices per 1M tokens (Azure, December 2026); the Azure invoice is the final word.
@@ -74,14 +74,15 @@ fix: if not pass, one short instruction for the image editor that lists exactly 
 Reply as JSON only: {"pass": boolean, "score": number, "misspelled": [], "missing": [], "extra": [], "layout": [], "tooSimilar": boolean, "fix": string}`
 
 async function draw(prompt: string, editFrom?: Buffer): Promise<{ png: Buffer; usd: number }> {
+  const m = await aiModels()
   let res: Response
   if (editFrom) {
     const form = new FormData()
     form.append('image', new Blob([new Uint8Array(editFrom)], { type: 'image/png' }), 'current.png')
     form.append('prompt', prompt); form.append('size', '1024x1536'); form.append('quality', 'high'); form.append('n', '1')
-    res = await fetch(`${BASE}/openai/deployments/${IMAGE_DEPLOYMENT}/images/edits?${API}`, { method: 'POST', headers: await foundryAuthHeader(), body: form, signal: AbortSignal.timeout(400_000) })
+    res = await fetch(`${m.base}/openai/deployments/${encodeURIComponent(m.image)}/images/edits?${API}`, { method: 'POST', headers: await m.header(), body: form, signal: AbortSignal.timeout(400_000) })
   } else {
-    res = await fetch(`${BASE}/openai/deployments/${IMAGE_DEPLOYMENT}/images/generations?${API}`, { method: 'POST', headers: { ...(await foundryAuthHeader()), 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, size: '1024x1536', quality: 'high', n: 1 }), signal: AbortSignal.timeout(400_000) })
+    res = await fetch(`${m.base}/openai/deployments/${encodeURIComponent(m.image)}/images/generations?${API}`, { method: 'POST', headers: { ...(await m.header()), 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, size: '1024x1536', quality: 'high', n: 1 }), signal: AbortSignal.timeout(400_000) })
   }
   const j = await res.json().catch(() => ({}))
   const b64 = j?.data?.[0]?.b64_json
@@ -93,7 +94,7 @@ async function draw(prompt: string, editFrom?: Buffer): Promise<{ png: Buffer; u
 async function check(png: Buffer, words: string[], recent: Buffer[] = []): Promise<{ v: Verdict; usd: number; tokens: number }> {
   const earlier = recent.slice(0, 2).flatMap((b, i) => [{ type: 'input_text', text: `Earlier picture ${i + 1} (only to judge tooSimilar):` }, { type: 'input_image', image_url: `data:image/png;base64,${b.toString('base64')}` }])
   const j = await foundry('/openai/v1/responses', {
-    model: TEXT_MODEL, instructions: CHECKER, reasoning: { effort: 'medium' },
+    model: (await aiModels()).review, instructions: CHECKER, reasoning: { effort: 'medium' },
     input: [{ role: 'user', content: [{ type: 'input_text', text: `The exact words:\n${words.map(w => `- ${w}`).join('\n')}` }, { type: 'input_image', image_url: `data:image/png;base64,${png.toString('base64')}` }, ...earlier] }],
   })
   const r = jsonOf(textOf(j))

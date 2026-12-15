@@ -205,6 +205,18 @@ words unless the new opening keeps the series part and passes `postProblems` wit
 link, no "free", nothing the facts do not say). The first comment is never written by a model: the approved one goes
 out. The picture's words are checked one by one against the brief before it is used. Attack-check: "The 30-day plan".
 
+### Models on the Autopilot page (an address, a key, deployment names)
+
+The owner can point the autopilot at another Azure resource and other models (owner, 15 December 2026). The address,
+the key and the names come from a browser, so `src/lib/ai-models.ts` checks them: the address is read with `new URL()`
+and kept only when it is https, with no name, password or port, on an Azure AI host (`…openai.azure.com`,
+`…services.ai.azure.com`, `…cognitiveservices.azure.com`), and only its origin is kept (`cleanEndpoint`). A
+deployment name is letters, digits, dot, dash and underscore (`cleanDeployment`), so it cannot add a path. The key is
+one line of key characters (`cleanKey`), kept sealed with AES-256-GCM under a key made from the site's secret
+(`sealKey`), and never sent back: the page gets `viewOf`, which says only that a key is saved and its last four
+characters. A key is used only with the address saved beside it. `/api/admin/autopilot/models` answers only people on
+`ADMIN_USERS`; its test makes one small call to each model, at most 6 tests in 10 minutes. Attack-check: "Models".
+
 ### What students write, and the replies (Student inbox)
 
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour

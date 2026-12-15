@@ -2,7 +2,7 @@ import { BlobServiceClient } from '@azure/storage-blob'
 import { randomBytes } from 'crypto'
 import { agentFetch, agentServiceConfigured } from '@/lib/social/agent-service'
 import { refSourceUrls, sourceImageFromUrl, withReferences, type Ref } from '@/lib/social/references'
-import { foundryAuthHeader, foundryConfigured } from '@/lib/crm/foundry'
+import { aiModels } from '@/lib/ai-models'
 import { safeJson } from '@/lib/safe-text'
 import { shortRules } from '@/lib/writing-rules'
 import { artBrief, artInstruction, pickArt, type Art } from '@/lib/social/art-direction'
@@ -138,10 +138,13 @@ export const textUsd = (j: any) => (j?.usage?.input_tokens || 0) * USD_IN + (j?.
 export const tokensOf = (j: any) => (j?.usage?.input_tokens || 0) + (j?.usage?.output_tokens || 0)
 
 export async function foundry(path: string, body: unknown): Promise<any> {
-  if (!foundryConfigured()) throw new Error('Foundry is not configured (FOUNDRY_API_KEY).')
-  const res = await fetch(`${BASE}${path}`, {
+  // The models chosen on the Autopilot page, or the site's own settings (src/lib/ai-models.ts).
+  const m = await aiModels()
+  if (!m.configured) throw new Error('Foundry is not configured (FOUNDRY_API_KEY, or a key on the Autopilot page).')
+  if (body && typeof body === 'object' && (body as { model?: string }).model === TEXT_MODEL) body = { ...(body as object), model: m.text }
+  const res = await fetch(`${m.base}${path}`, {
     method: 'POST',
-    headers: { ...(await foundryAuthHeader()), 'Content-Type': 'application/json' },
+    headers: { ...(await m.header()), 'Content-Type': 'application/json' },
     // safeJson: text taken from an earlier post can hold half a letter, which Azure refuses (see lib/safe-text.ts)
     body: safeJson(body),
   })
@@ -276,7 +279,8 @@ export async function generateImage(id: string): Promise<Draft | null> {
   const d = await getDraft(id)
   if (!d) return null
   if (!d.imagePrompt.trim()) throw new Error('Write an image prompt first.')
-  const url = `/openai/deployments/${IMAGE_DEPLOYMENT}/images/generations?api-version=2025-04-01-preview`
+  const m = await aiModels()
+  const url = `/openai/deployments/${encodeURIComponent(m.image)}/images/generations?api-version=2025-04-01-preview`
   const REAL = 'Make it a realistic, natural-looking professional photograph with true-to-life lighting and proportions. No text, no logos, no illustration or CGI look.'
   let json: any
   // 1) Build on the real picture from the source page (when it has one): edit it into a clean, realistic hero image.
@@ -291,7 +295,7 @@ export async function generateImage(id: string): Promise<Draft | null> {
 
 Use the supplied photo as the real subject and setting; keep it recognisable and true to life, improve framing and lighting, extend it to a wide landscape composition. ${REAL}`)
       form.append('size', '1536x1024')
-      const res = await fetch(`${BASE}/openai/deployments/${IMAGE_DEPLOYMENT}/images/edits?api-version=2025-04-01-preview`, { method: 'POST', headers: await foundryAuthHeader(), body: form })
+      const res = await fetch(`${m.base}/openai/deployments/${encodeURIComponent(m.image)}/images/edits?api-version=2025-04-01-preview`, { method: 'POST', headers: await m.header(), body: form })
       const j = await res.json().catch(() => ({}))
       if (res.ok && j.data?.[0]?.b64_json) { json = j; break }
     } catch { /* try the next source, then plain generation */ }

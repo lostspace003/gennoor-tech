@@ -50,14 +50,16 @@ export function nextLook(style: PictureStyle, recent: RecentPost[]): Look {
 }
 
 /** What is wrong with a drafted fresh post, in words the writer can act on. Empty means it may go on to its picture. */
-export function freshProblems(p: Partial<FreshPost>, o: { facts: string; recent: RecentPost[]; courses: Course[] }): string[] {
+export function freshProblems(p: Partial<FreshPost> & { newsIndex?: number }, o: { facts: string; recent: RecentPost[]; courses: Course[]; newsCount: number }): string[] {
   const out: string[] = []
   const text = String(p.text || '')
   out.push(...postProblems(text, { voice: 'I', facts: o.facts, hasLink: true }))
   const last = o.recent[0]
   if (!FORMATS.includes(p.format as any)) out.push(`The format must be one of: ${FORMATS.join(', ')}.`)
   else if (last?.format && p.format === last.format) out.push(`The last post was a ${last.format}. Pick another format.`)
-  if (last?.hook && p.hook === last.hook) out.push(`The last post opened with ${last.hook}. Open another way.`)
+  if (!HOOKS.includes(p.hook as any)) out.push(`"hook" must name the kind of opening, one of: ${HOOKS.join('; ')}.`)
+  else if (last?.hook && p.hook === last.hook) out.push(`The last post opened with ${last.hook}. Open another way.`)
+  if (!Number.isInteger(p.newsIndex) || (p.newsIndex as number) < 1 || (p.newsIndex as number) > o.newsCount) out.push(`"newsIndex" must be the number of the news item the post starts from, 1 to ${o.newsCount}.`)
   const near = o.recent.find(r => tooClose(firstLine(text), firstLine(r.text)))
   if (near) out.push(`The first line reads like a recent post ("${firstLine(near.text).slice(0, 80)}"). Write a new one.`)
   const fc = cleanFirstComment(p.firstComment)
@@ -65,6 +67,7 @@ export function freshProblems(p: Partial<FreshPost>, o: { facts: string; recent:
   const links = fc.text.match(/https?:\/\/\S+/g) || []
   const ours = new Set(o.courses.map(c => c.url))
   if (!links.length) out.push('The first comment must link to the course that covers this.')
+  if (fc.text.replace(/https?:\/\/\S+/g, ' ').trim().split(/\s+/).filter(Boolean).length < 6) out.push('The first comment needs a sentence or two that says what the course gives, beside the link.')
   for (const l of links) {
     let ok = false
     try { const u = new URL(l.replace(/[).,]+$/, '')); ok = u.protocol === 'https:' && (u.hostname === 'gennoor.com' || u.hostname === 'www.gennoor.com') && ours.has(`https://gennoor.com${u.pathname}`) } catch { ok = false }
@@ -91,8 +94,9 @@ Freshness is the point. You are shown the recent posts with their format, kind o
 The picture brief describes one portrait infographic: its layout for the chosen format, its sections, and EVERY word
 the picture carries, each in double quotes, short (a title of at most 8 words, labels of at most 6 words, at most
 40 words in all). No logos, website, people or photographs. Do not choose colours: the look is chosen for you.
-The first comment is one or two plain sentences with the course page's address, exactly as given, and nothing else.
-Reply as JSON only: {"idea": string, "format": string, "hook": string, "style": "clean" or "notebook", "text": string, "firstComment": string, "picture": string}`
+The first comment is one or two plain sentences that say what the course gives the reader, then the course page's address, exactly as given.
+"hook" is the kind of opening you chose, written exactly as in its list. "newsIndex" is the number of the news item the post starts from.
+Reply as JSON only: {"idea": string, "newsIndex": number, "format": string, "hook": string, "style": "clean" or "notebook", "text": string, "firstComment": string, "picture": string}`
 
 /** Writes, checks and draws one fresh post. */
 export async function writeFreshPost(spendId: string, o: {
@@ -131,7 +135,8 @@ export async function writeFreshPost(spendId: string, o: {
       input: rounds === 1 ? input : `${input}\n\nYOUR LAST DRAFT:\n${JSON.stringify(draft)}\n\nWHAT IS WRONG WITH IT (fix every point):\n${problems.map(p => `- ${p}`).join('\n')}`,
     })
     draft.text = plainForLinkedIn(String(draft.text || ''))
-    problems = freshProblems(draft, { facts: `${facts}\n${news.map(n => `${n.date} ${n.title}. ${n.what}`).join('\n')}`, recent: o.recent, courses: o.courses })
+    draft.newsIndex = Number(draft.newsIndex)
+    problems = freshProblems(draft, { facts: `${facts}\n${news.map(n => `${n.date} ${n.title}. ${n.what}`).join('\n')}`, recent: o.recent, courses: o.courses, newsCount: news.length })
     log.push(`round ${rounds}: ${problems.length ? problems.join(' / ') : 'every check passed'}`)
     if (!problems.length) break
   }
@@ -140,7 +145,7 @@ export async function writeFreshPost(spendId: string, o: {
   // 4. The picture, in the next look, compared with the last pictures.
   const style: PictureStyle = draft.style === 'notebook' ? 'notebook' : 'clean'
   const look = nextLook(style, o.recent)
-  const item = news.find(n => draft.text.includes(n.title.split(' ')[0])) || news[0]
+  const item = news[Number(draft.newsIndex) - 1]
   const pic = await makePicture(spendId, String(draft.picture), style, look, o.recentPictures || [], { spend: o.spend })
   usd += pic.usd
   log.push(`picture: ${pic.pictures} drawn, ${pic.note}`)
