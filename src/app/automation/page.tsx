@@ -50,6 +50,14 @@ const BUILT = [
     tags: ['Policy answers', 'Live HR numbers', 'Fair shortlisting', 'Documents filed'],
     poster: films.hrIntelligence.poster,
   },
+  {
+    href: '/automation/ai-assistant',
+    name: 'Website assistant',
+    line: 'It understands what people came for. Live on this site.',
+    body: 'Answers from our own pages, checks every answer, and shows one useful next step.',
+    tags: ['Own pages only', 'Every answer checked', 'Limits and controls'],
+    poster: '/videos/ai-assistant-poster.jpg',
+  },
 ] as const
 
 const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
@@ -79,7 +87,7 @@ export default function AutomationPage() {
         <div className="max-w-[1120px] mx-auto">
           <h2 id="built" className="display-section">See one working.</h2>
           <p className="lede mt-3.5 max-w-[640px]">Proofs of concept we built. Your team can learn to build one, or we build it on your process.</p>
-          <ul className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4 mt-7">
+          <ul className="grid md:grid-cols-2 gap-4 mt-7">
             {BUILT.map(b => (
               <li key={b.href}>
                 <Link href={b.href} className="st-card group flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 h-full hover:border-primary-600 transition-colors">
@@ -96,7 +104,7 @@ export default function AutomationPage() {
                 </Link>
               </li>
             ))}
-            <li>
+            <li className="md:col-span-2">
               <a href="#poc" className="st-card flex items-center gap-4 p-4 h-full border-dashed hover:border-primary-600 transition-colors">
                 <Ico icon={Hammer} tone="violet" size={40} />
                 <div className="min-w-0">

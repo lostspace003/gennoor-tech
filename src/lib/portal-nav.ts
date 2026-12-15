@@ -122,6 +122,7 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/training': 'Training',
   '/automation': 'Automation',
   '/automation/hr-intelligence': 'HR Intelligence',
+  '/automation/ai-assistant': 'Website assistant',
   '/services/training': 'Training programs',
   '/services/training/curriculum': 'Curriculum',
   '/services/certifications': 'Exam Prep',
