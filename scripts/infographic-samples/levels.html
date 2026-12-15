@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: #f6f3ec; font-family: Inter, Arial, sans-serif; color: #0b1f3a; }
+  .wrap { padding: 46px 44px 0; height: 1350px; position: relative; }
+  h1 { font-size: 64px; font-weight: 900; letter-spacing: -1px; line-height: 1; text-align: center; }
+  h1 span { color: #2a78d6; }
+  .sub { text-align: center; font-size: 25px; font-weight: 700; letter-spacing: 2px; margin-top: 12px; color: #3b4a60; text-transform: uppercase; }
+  .stairs { margin-top: 34px; display: flex; flex-direction: column; gap: 12px; }
+  .step { display: grid; grid-template-columns: 92px 1fr; align-items: center; transition: none; }
+  .lvl { font-weight: 900; font-size: 30px; line-height: 1; text-align: right; padding-right: 14px; }
+  .lvl small { display: block; font-size: 15px; font-weight: 700; color: #5b6a80; letter-spacing: .5px; margin-top: 4px; }
+  .bar { position: relative; border-radius: 12px; padding: 30px 18px 12px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; align-items: center; box-shadow: 0 5px 0 rgba(11,31,58,.18); min-height: 104px; }
+  .role { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #0b1f3a; color: #fff; font-weight: 800; font-size: 17px; padding: 5px 16px; border-radius: 999px; white-space: nowrap; }
+  .k { display: inline-block; background: #0b1f3a; color: #fff; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 5px; margin-bottom: 5px; letter-spacing: .4px; }
+  .v { font-size: 19px; font-weight: 600; line-height: 1.2; }
+  .tools .v { color: #1c5cab; font-weight: 700; }
+  .out { text-align: right; }
+  .s1 { background: #dfeefc; } .s2 { background: #fbe7c6; } .s3 { background: #dff3ee; } .s4 { background: #ece6fb; }
+  .hidden { visibility: hidden; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: #0C1426; display: flex; align-items: center; justify-content: space-between; padding: 0 44px; color: #fff; }
+  .foot img { height: 66px; }
+  .foot b { font-size: 22px; letter-spacing: .5px; }
+  .note { position: absolute; left: 44px; right: 44px; bottom: 96px; text-align: center; font-size: 20px; font-weight: 700; color: #3b4a60; }
+</style></head>
+<body><div class="wrap">
+  <h1>8 LEVELS OF <span>AI AGENTS</span><br>ON AZURE</h1>
+  <div class="sub">From your first prompt to production</div>
+  <div class="stairs" id="stairs"></div>
+  <div class="note">Most teams stall between level 3 and level 5. Which level are you on?</div>
+  <div class="foot"><img src="../../public/logos/gennoor-tech-horizontal-dark-bright.svg" alt=""><b>gennoor.com</b></div>
+</div>
+<script>
+const L = [
+  ['L8','Expert','The Shipper','Monitor and scale','Tracing, Azure Monitor','An agent in production','s4'],
+  ['L7','Expert','The Guardian','Safety and evaluation','Content Safety, Evaluations','Answers you can trust','s4'],
+  ['L6','Expert','The Orchestrator','Agents working together','Microsoft Agent Framework','A multi-agent system','s4'],
+  ['L5','Builder','The Agent Builder','Goals, tools, memory','Foundry Agent Service','A working agent','s3'],
+  ['L4','Builder','The Tool User','Let the model call functions','Function calling','An assistant that acts','s3'],
+  ['L3','Builder','The RAG Engineer','Answer from your documents','Azure AI Search','Answers with sources','s2'],
+  ['L2','Starter','The App Builder','Call a model from code','Foundry SDK, Python','A working chat app','s1'],
+  ['L1','Starter','The Prompt Writer','Role, context, format','Foundry playground','Reliable answers','s1'],
+]
+const n = Number(new URLSearchParams(location.search).get('n') || 8)
+const box = document.getElementById('stairs')
+L.forEach((r, i) => {
+  const idx = 8 - i // level number
+  const indent = (idx - 1) * 0 // full width bars, staircase by right inset
+  const el = document.createElement('div')
+  el.className = 'step' + (idx > n ? ' hidden' : '')
+  el.innerHTML = `<div class="lvl">${r[0]}<small>${r[1]}</small></div>
+    <div class="bar ${r[6]}" style="margin-left:${(idx - 1) * 22}px">
+      <div class="role">${r[2]}</div>
+      <div><span class="k">FOCUS</span><div class="v">${r[3]}</div></div>
+      <div class="tools"><span class="k">TOOLS</span><div class="v">${r[4]}</div></div>
+      <div class="out"><span class="k">OUTCOME</span><div class="v">${r[5]}</div></div>
+    </div>`
+  box.appendChild(el)
+})
+</script></body></html>

@@ -1,0 +1,43 @@
+# Temporary test on this branch only: never merged. Runs the Azure image model and the code-drawn route side by side.
+name: Infographic samples (test)
+on:
+  push:
+    branches: [claude/project-thread-86jfwp]
+    paths: ['scripts/infographic-samples/**', '.github/workflows/infographic-samples.yml']
+permissions:
+  contents: read
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22.x' }
+      - name: Image model (gpt-image-2 on Azure)
+        env:
+          FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          ONLY: ${{ vars.ONLY_SAMPLES }}
+        run: node scripts/infographic-samples/gen.mjs samples/model || true
+      - name: Code route (HTML drawn by headless Chrome)
+        run: |
+          set -e
+          mkdir -p samples/code samples/frames samples/model-branded
+          D="$PWD/scripts/infographic-samples"
+          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          shot() { "$CHROME" --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1350 --virtual-time-budget=8000 --screenshot="$2" "$1"; }
+          shot "file://$D/compare.html" samples/code/B-comparison-table-code.png
+          shot "file://$D/levels.html?n=8" samples/code/A-levels-staircase-code.png
+          for n in 0 1 2 3 4 5 6 7 8; do shot "file://$D/levels.html?n=$n" samples/frames/levels-$n.png; done
+      - name: Brand strip and GIF
+        run: |
+          pip install pillow >/dev/null
+          python3 scripts/infographic-samples/finish.py samples public/logos/gennoor-tech-horizontal-dark-bright_1200x410_email-signature.png
+          ls -la samples/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infographic-samples
+          path: |
+            samples/model
+            samples/model-branded
+            samples/code

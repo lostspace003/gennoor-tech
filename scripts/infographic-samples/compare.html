@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; background: #ffffff; font-family: Inter, Arial, sans-serif; color: #0b1f3a; }
+  .wrap { padding: 44px 40px 0; height: 1350px; position: relative; }
+  h1 { font-size: 50px; font-weight: 900; text-align: center; letter-spacing: -.5px; line-height: 1.05; }
+  h1 .vs { color: #8a97aa; font-weight: 800; font-size: 34px; }
+  .sub { text-align: center; font-size: 24px; font-weight: 600; color: #3b4a60; margin-top: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .card { border-radius: 16px; padding: 18px 16px 16px; border: 2px solid; }
+  .card h2 { font-size: 25px; font-weight: 900; margin-bottom: 10px; }
+  .card .ic { font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
+  .card li { list-style: none; font-size: 18px; font-weight: 600; line-height: 1.25; padding: 6px 0 6px 18px; position: relative; }
+  .card li::before { content: ''; position: absolute; left: 0; top: 13px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .c1 { background: #e7f1fd; border-color: #2a78d6; } .c1 h2, .c1 li::before { color: #1c5cab; }
+  .c2 { background: #e2f4f1; border-color: #14857a; } .c2 h2 { color: #0f6b62; }
+  .c3 { background: #fbf0d9; border-color: #a87208; } .c3 h2 { color: #855a06; }
+  .c4 { background: #efe9fb; border-color: #7a5cd6; } .c4 h2 { color: #5d43b3; }
+  .t-title { margin-top: 30px; background: #0b1f3a; color: #fff; text-align: center; font-weight: 800; font-size: 24px; padding: 10px; border-radius: 12px 12px 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  th, td { border: 1.5px solid #d5dbe5; padding: 11px 10px; text-align: left; vertical-align: middle; line-height: 1.25; }
+  th { background: #f1f4f8; font-weight: 800; font-size: 18px; }
+  td:first-child { font-weight: 800; background: #f8f9fb; width: 200px; }
+  .rule { margin-top: 22px; border: 2px dashed #2a78d6; background: #f3f8fe; border-radius: 14px; padding: 16px 20px; font-size: 21px; font-weight: 700; line-height: 1.35; }
+  .rule b { color: #1c5cab; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: #0C1426; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; color: #fff; }
+  .foot img { height: 66px; } .foot b { font-size: 22px; }
+</style></head>
+<body><div class="wrap">
+  <h1>PROMPTING <span class="vs">vs</span> RAG <span class="vs">vs</span> FINE-TUNING <span class="vs">vs</span> AGENTS</h1>
+  <div class="sub">Which one does your problem actually need?</div>
+  <div class="cards">
+    <div class="card c1"><div class="ic">1</div><h2>Prompting</h2><ul><li>Change the instructions</li><li>Minutes to try</li><li>Start here, always</li></ul></div>
+    <div class="card c2"><div class="ic">2</div><h2>RAG</h2><ul><li>Answer from your documents</li><li>Needs a search index</li><li>Shows its sources</li></ul></div>
+    <div class="card c3"><div class="ic">3</div><h2>Fine-tuning</h2><ul><li>Teach a style or format</li><li>Needs hundreds of examples</li><li>Not for new facts</li></ul></div>
+    <div class="card c4"><div class="ic">4</div><h2>Agents</h2><ul><li>Take steps and use tools</li><li>Needs limits and approvals</li><li>Most power, most risk</li></ul></div>
+  </div>
+  <div class="t-title">Side by side</div>
+  <table>
+    <tr><th>Question</th><th>Prompting</th><th>RAG</th><th>Fine-tuning</th><th>Agents</th></tr>
+    <tr><td>Uses your own data?</td><td>No</td><td>Yes</td><td>Partly</td><td>Yes, through tools</td></tr>
+    <tr><td>Effort to start</td><td>Low</td><td>Medium</td><td>High</td><td>Medium to high</td></tr>
+    <tr><td>Keeps facts current?</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Azure service</td><td>Foundry playground</td><td>Azure AI Search</td><td>Foundry fine-tuning</td><td>Foundry Agent Service</td></tr>
+    <tr><td>Best first use</td><td>Drafts and summaries</td><td>Policy questions</td><td>A fixed output format</td><td>Multi-step tasks</td></tr>
+  </table>
+  <div class="rule"><b>Rule of thumb:</b> try prompting first, add RAG for facts, fine-tune for style, and use agents only when the task needs actions.</div>
+  <div class="foot"><img src="../../public/logos/gennoor-tech-horizontal-dark-bright.svg" alt=""><b>gennoor.com</b></div>
+</div></body></html>
