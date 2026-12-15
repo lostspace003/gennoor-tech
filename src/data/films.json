@@ -47,7 +47,7 @@
   },
   "assistant": {
     "title": "An AI assistant that checks its answers",
-    "src": "/videos/website-assistant.mp4",
+    "src": "/media/videos/website-assistant.mp4",
     "poster": "/videos/website-assistant-poster.jpg",
     "captions": "/videos/website-assistant.vtt",
     "seconds": 99,

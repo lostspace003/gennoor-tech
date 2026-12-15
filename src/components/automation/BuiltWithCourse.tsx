@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import FilmPlayer from '@/components/home/FilmPlayer'
+import films from '@/data/films.json'
 import AssistantDemo from './AssistantDemo'
 import { ASSISTANT_COURSE, ASSISTANT_PAGE, CONCEPTS } from '@/data/assistant-poc'
 
@@ -16,6 +18,10 @@ export default function BuiltWithCourse({ slug }: { slug: string }) {
           <p className="mt-4 text-[13.5px] leading-[1.5] text-gray-600">An example of ours. The course has its own projects, in Python.</p>
         </div>
         <AssistantDemo small />
+      </div>
+      <div className="mt-8 pt-7 border-t border-gray-200">
+        <h3 className="text-[18px] font-bold tracking-[-0.01em] text-gray-900 mb-4">Watch how it works</h3>
+        <FilmPlayer src={films.assistant.src} poster={films.assistant.poster} title={films.assistant.title} transcript={films.assistant.transcript} seconds={films.assistant.seconds} />
       </div>
     </section>
   )

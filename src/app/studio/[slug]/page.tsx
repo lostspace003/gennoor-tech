@@ -204,6 +204,8 @@ export default async function LabsCoursePage({ params }: PageProps) {
 
       <div className="max-w-[1240px] mx-auto px-5 sm:px-6 py-10 lg:py-14 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-x-12 gap-y-12">
         <div className="min-w-0 space-y-14">
+          <BuiltWithCourse slug={slug} />
+
           <section>
             <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-6">What you will be able to do</h2>
             <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
@@ -215,8 +217,6 @@ export default async function LabsCoursePage({ params }: PageProps) {
               ))}
             </ul>
           </section>
-
-          <BuiltWithCourse slug={slug} />
 
           <section id="curriculum" className="scroll-mt-24">
             <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-2">Curriculum</h2>

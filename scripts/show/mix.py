@@ -37,6 +37,7 @@ film = sys.argv[1] if len(sys.argv) > 1 else "overview"
 NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant"}[film]
 POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0}[film]     # the moment used as the still picture before it plays
 TALL = film.endswith("-reel")
+STORE = TALL or film == "assistant"     # over about 10 MB: kept in the website's media store, not in the repository (upload-reels.mjs)
 SOUND = film[:-5] if TALL else film        # whose voice, music and word timings the film uses
 COVER = {"weekend-reel": "cta", "overview-reel": "vision"}.get(film)    # the scene whose finished still is the cover picture
 PUBLIC = ROOT / "public" / "videos"
@@ -50,7 +51,7 @@ def ff(*args):
 silent, voice, music = WORK / f"{film}.silent.mp4", WORK / f"{SOUND}.voice.wav", WORK / f"{SOUND}.music.wav"
 REELS = WORK / "reels"
 REELS.mkdir(parents=True, exist_ok=True)
-master, web = WORK / f"{NAME}.master.mp4", (REELS if TALL else PUBLIC) / f"{NAME}.mp4"
+master, web = WORK / f"{NAME}.master.mp4", (REELS if STORE else PUBLIC) / f"{NAME}.mp4"
 
 # Voice in the middle; music under it, ducked while the voice is speaking; a limiter so nothing clips.
 audio = (
@@ -90,7 +91,7 @@ TITLE = {"overview": "What we do", "weekend": "The Gennoor AI Weekend", "assista
 facts = ROOT / "src" / "data" / "films.json"
 films = json.loads(facts.read_text(encoding="utf-8")) if facts.exists() else {}
 KEY = f"{SOUND}Reel" if TALL else film
-films[KEY] = {"title": TITLE, "src": f"/media/videos/{NAME}.mp4" if TALL else f"/videos/{NAME}.mp4", "poster": f"/videos/{NAME}-poster.jpg", "captions": f"/videos/{NAME}.vtt",
+films[KEY] = {"title": TITLE, "src": f"/media/videos/{NAME}.mp4" if STORE else f"/videos/{NAME}.mp4", "poster": f"/videos/{NAME}-poster.jpg", "captions": f"/videos/{NAME}.vtt",
                "seconds": round(timing["duration"]), "transcript": " ".join(line["text"] for line in timing["lines"])}
 if TALL:
     films[KEY].update({"cover": f"/videos/{NAME}-cover.jpg", "width": 1080, "height": 1920})
