@@ -253,6 +253,16 @@ async function main() {
 
   const { cleanRequest, pickCourses, verifyDecision } = await import('../src/lib/complimentary')
   is('a complimentary request takes only real courses, two at most', [pickCourses(['ai-103', '../x', 'ai-103', 'ai-500', 'agent-ops'], ['ai-103', 'ai-500', 'agent-ops'])], [['ai-103', 'ai-500']])
+  const { earlierRequest, companyDomain } = await import('../src/lib/complimentary')
+  const asked = (email: string, status: string, at = '2026-12-10T08:00:00Z', id = email) => ({ id, at, name: 'n', title: '', email, org: 'o', place: '', courses: [], notes: '', status }) as any
+  const had = [asked('asha@acme.co.in', 'approved'), asked('r.k@gmail.com', 'approved'), asked('no@refused.com', 'rejected'), asked('new@waiting.org', 'pending'), asked('old@forgotten.org', 'pending', '2026-11-01T08:00:00Z')]
+  const stops = (email: string, o = {}) => earlierRequest(had, email, { now: Date.parse('2026-12-12T08:00:00Z'), ...o })?.by ?? null
+  is('a second complimentary request from one mailbox is stopped, however it is written', ['asha@acme.co.in', 'asha+2@acme.co.in', 'RK@gmail.com', 'r.k+new@googlemail.com'].map((e) => stops(e)), ['email', 'email', 'email', 'email'])
+  is('a colleague on the same company domain is stopped, also on its other mail servers', ['ravi@acme.co.in', 'ravi@mail.acme.co.in'].map((e) => stops(e)), ['company', 'company'])
+  is('another person on personal mail, and another company, may ask', ['other@gmail.com', 'x@yahoo.co.in', 'a@other.co.in', 'a@notacme.co.in'].map((e) => stops(e)), [null, null, null, null])
+  is('a rejected request, and one left waiting for over seven days, stop nobody', [stops('no@refused.com'), stops('old@forgotten.org'), stops('b@waiting.org')], [null, null, 'company'])
+  is('at Approve only codes really given count, never the request itself', [stops('b@waiting.org', { approvedOnly: true }), stops('asha@acme.co.in', { approvedOnly: true, exceptId: 'asha@acme.co.in' })], [null, null])
+  is('personal mail has no company domain', ['a@gmail.com', 'a@outlook.com', 'a@hotmail.co.uk', 'a@live.in', 'a@rediffmail.com', 'a@icloud.com', 'a@acme.onmicrosoft.com', 'a@cs.iitb.ac.in'].map(companyDomain), ['', '', '', '', '', '', 'acme.onmicrosoft.com', 'iitb.ac.in'])
   is('a complimentary request refuses a list in place of an address', cleanRequest({ name: 'n', email: 'a@x.edu, b@y.com', org: 'o', courses: ['ai-103'] }, ['ai-103']).ok, false)
   is('a decision link that was not signed by us decides nothing', [verifyDecision('CA-0123456789ab', 'approve', String(Date.now() + 9e6), 'f'.repeat(40)).ok, verifyDecision('../x', 'approve', '1', 'x').ok, verifyDecision('CA-0123456789ab', 'delete', '1', 'x').ok], [false, false, false])
 

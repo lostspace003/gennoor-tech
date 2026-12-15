@@ -55,6 +55,7 @@ before a pull request.
    | A fresh post a model planned and wrote (its first comment's link, its news, its format) | `freshProblems` | `src/lib/social/fresh-post.ts` |
    | News a model found, and a new opening it wrote, for a 30-day plan post | `usableNews`, `freshOpening` | `src/lib/social/plan.ts` |
 | A link to approve or turn down a real moment from email | `verifyMomentLink`, `applyMomentAction`, `momentsEmail` | `src/lib/autopilot/moment-actions.ts` |
+| Who may have complimentary codes: once for a person, once for a company domain | `earlierRequest`, `companyDomain`, `sameMailbox` | `src/lib/complimentary.ts` |
 
    If there is no gate for what you have, write ONE in `src/lib/`, add it to this table and to
    `docs/SECURITY.md`, and use it everywhere.

@@ -4,11 +4,11 @@ import { escapeHtml } from '@/lib/escape-html'
 import { emailDetails, emailShell } from '@/lib/crm/email-theme'
 import { graphConfigured, sendFromOutlook } from '@/lib/crm/graph'
 import { CAMPAIGN_CC, CAMPAIGN_FROM, oneLineText } from '@/lib/crm/universities-types'
-import { cleanRequest, courseChoices, decisionUrl, mutateRequests, newRequestId, type AccessRequest } from '@/lib/complimentary'
+import { ALREADY_ASKED, cleanRequest, courseChoices, decisionUrl, earlierRequest, mutateRequests, newRequestId, type AccessRequest } from '@/lib/complimentary'
 
 // A request for complimentary access to the Learning Studio (/complimentary-access). Anyone may call it: five per visitor
 // in half an hour, 10,000 characters at most, every field rebuilt by `cleanRequest`, the courses only from the live list.
-// The request is kept; admin@ (Jalal and Yusuf in copy) gets it with Approve and Reject; the person gets a short note.
+// One request for each person and each company domain (`earlierRequest`). The request is kept; admin@ (Jalal and Yusuf in copy) gets it with Approve and Reject; the person gets a short note.
 
 export async function POST(request: Request) {
   if (!rateLimit(`complimentary:${clientIp(request.headers)}`, 5, 30 * 60_000)) return NextResponse.json({ error: 'Too many requests from here. Please try again in a little while.' }, { status: 429 })
@@ -22,7 +22,9 @@ export async function POST(request: Request) {
     if (!clean.ok) return NextResponse.json({ error: clean.error }, { status: 400 })
     if (clean.machine) return NextResponse.json({ success: true })
     const req: AccessRequest = { id: newRequestId(), at: new Date().toISOString(), status: 'pending', ...clean.req }
-    await mutateRequests((rows) => { rows.push(req) })
+    // Looked at and saved in one step, so two requests sent together cannot both get in.
+    const earlier = await mutateRequests((rows) => { const e = earlierRequest(rows, req.email); if (!e) rows.push(req); return e?.by ?? null })
+    if (earlier) return NextResponse.json({ error: ALREADY_ASKED[earlier] }, { status: 409 })
 
     if (graphConfigured()) {
       const titles = req.courses.map((s) => live.find((c) => c.slug === s)?.title || s)

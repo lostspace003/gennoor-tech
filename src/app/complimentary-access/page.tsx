@@ -15,6 +15,7 @@ export const metadata = pageMeta({
 const QUESTIONS = [
   { q: 'Is there anything to pay?', a: 'No. Complimentary access opens the whole course: every lesson, lab and quiz. You are not asked for a card.' },
   { q: 'How long until I get my code?', a: 'Our team looks at each request and usually replies by email within one working day, with a code for each course you chose.' },
+  { q: 'Can my colleague ask too?', a: 'Complimentary access is given once to each person, and once to each company or university. To train more of your team, write to admin@gennoor.com.' },
   { q: 'Can I see a course before I ask?', a: 'Yes. Every course has preview lessons you can watch without signing in. Open any course from the Learning Studio to see what is inside.' },
 ]
 
