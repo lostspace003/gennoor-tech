@@ -5,6 +5,9 @@ import { pageMeta } from '@/lib/seo'
 import Ground from '@/components/stage/Ground'
 import Reveal from '@/components/stage/Reveal'
 import { Ico } from '@/components/stage/Ico'
+import FilmPlayer from '@/components/home/FilmPlayer'
+import { VideoJsonLd } from '@/components/JsonLd'
+import films from '@/data/films.json'
 import PocRequestForm from '@/components/automation/PocRequestForm'
 import AssistantDemo from '@/components/automation/AssistantDemo'
 import AssistantSteps from '@/components/automation/AssistantSteps'
@@ -18,6 +21,7 @@ export const metadata: Metadata = pageMeta({
   image: 'ai-assistant',
 })
 
+const film = films.assistant
 const turn = (i: number) => ({ '--i': i }) as React.CSSProperties
 
 const TRY = ['Can you build a chatbot for our website?', 'I know nothing about AI. Where do I start?', 'What is the weather in Dubai today?']
@@ -31,6 +35,7 @@ const TEAM = [
 export default function AiAssistantPage() {
   return (
     <div>
+      <VideoJsonLd name={film.title} description={film.transcript} thumbnail={film.poster} contentPath={film.src} seconds={Number(film.seconds)} uploaded="2026-12-15" pagePath={ASSISTANT_PAGE} />
       {/* ===== Top: the promise, and the assistant answering ===== */}
       <Ground glow="green" mx={66} my={40} className="px-4 sm:px-6 pt-8 lg:pt-12 pb-10 lg:pb-14">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-9 lg:gap-14 items-center">
@@ -51,6 +56,17 @@ export default function AiAssistantPage() {
           </div>
         </div>
       </Ground>
+
+      {/* ===== The film ===== */}
+      <section className="px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="film">
+        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] gap-7 lg:gap-12 items-center">
+          <div>
+            <h2 id="film" className="display-section">Watch how it works.</h2>
+            <p className="lede mt-3.5">A film of a minute and a half. It starts with the promise the assistant should not have made.</p>
+          </div>
+          <FilmPlayer src={film.src} poster={film.poster} title={film.title} transcript={film.transcript} seconds={film.seconds} />
+        </div>
+      </section>
 
       {/* ===== One question, step by step ===== */}
       <section className="bg-gray-50 px-4 sm:px-6 py-10 lg:py-14" aria-labelledby="steps">

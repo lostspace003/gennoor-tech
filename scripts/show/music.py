@@ -99,6 +99,7 @@ CHORDS = {
 }
 STYLE = {
     "overview": dict(order=["C", "Am", "F", "G"], bar=4.8, steps=8, pattern=[1, 0, 1, 1, 0, 1, 0, 1], pluck=0.14),
+    "assistant": dict(order=["C", "Am", "F", "G"], bar=4.8, steps=8, pattern=[1, 0, 0, 1, 0, 1, 0, 0], pluck=0.11),
     "weekend": dict(order=["C", "G", "Am", "F"], bar=4.0, steps=8, pattern=[1, 1, 0, 1, 1, 0, 1, 1], pluck=0.16),
 }[film]
 bar, order = STYLE["bar"], STYLE["order"]

@@ -6,6 +6,7 @@
  *   node scripts/show/build.mjs film overview              the film without sound (.work/overview.silent.mp4), then run mix.py
  *   node scripts/show/build.mjs film weekend 12 20         only seconds 12 to 20 of it, to check a passage quickly
  *   node scripts/show/build.mjs film weekend-reel          the same film drawn tall (1080 x 1920) for Instagram, LinkedIn and phones
+ *   node scripts/show/build.mjs film assistant            the website assistant, the proof of concept (scenes-assistant.js)
  *   node scripts/show/build.mjs film overview-reel         "What we do" drawn tall, the same way
  *
  * Needs Chrome and ffmpeg on this machine, the course pictures that scripts/catalog/extract-site-data.ts
@@ -34,7 +35,7 @@ const url = (p) => pathToFileURL(p).href
 // ---------------------------------------------------------------- what the page is given
 const ICONS = ['play', 'flask-conical', 'blocks', 'award', 'bot-message-square', 'list-checks', 'messages-square', 'captions', 'file-text', 'rocket', 'sparkles', 'users', 'workflow',
   'ear', 'pencil-ruler', 'presentation', 'monitor-play', 'book-open', 'badge-check', 'life-buoy', 'zap', 'bot', 'video', 'calendar-days', 'eye', 'package-open', 'repeat', 'table-2',
-  'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line']
+  'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line', 'shield-check', 'clipboard-check', 'history', 'file-search']
 function lucide(name) {
   const file = path.join(ROOT, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons', `${name}.js`)
   if (!existsSync(file)) throw new Error(`No lucide icon called ${name}`)

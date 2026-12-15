@@ -9,7 +9,8 @@
  * They are too large for the repository, so they are not in public/videos like the wide
  * films. Run it after `python scripts/show/mix.py <film>-reel`:
  *
- *   node scripts/show/upload-reels.mjs
+ *   node scripts/show/upload-reels.mjs                          every film in .work/reels
+ *   node scripts/show/upload-reels.mjs website-assistant        only that one
  *
  * Needs AZURE_STORAGE_CONNECTION_STRING in .env.local. A film that is already there is replaced.
  */
@@ -29,9 +30,9 @@ if (!conn) {
   process.exit(1)
 }
 const dir = path.join(HERE, '.work', 'reels')
-const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('-reel.mp4')) : []
+const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.mp4') && (!process.argv[2] || f === `${process.argv[2]}.mp4`)) : []
 if (!files.length) {
-  console.error(`Nothing to upload: ${dir} has no tall film. Run mix.py first.`)
+  console.error(`Nothing to upload: ${dir} has no such film. Run mix.py first.`)
   process.exit(1)
 }
 
