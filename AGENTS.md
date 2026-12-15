@@ -66,7 +66,9 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
 
 9. **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
    `.github/workflows/scheduled.yml`: 10:30 and 19:30 India time. Do not add another scheduled workflow; add a step there.
-   The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between.
+   The site's own 15-minute heartbeat (`src/instrumentation.ts`) keeps posts on their times in between. GitHub starts its
+   runs many hours late, so the jobs with a set hour (CRM digest, YouTube comments, daily report) are started by the
+   heartbeat, once a day each: `src/lib/daily-runs.ts`. Add a job with a set hour there, not to the workflow.
    **The autopilot plans the week** (owner, 13 December 2026, see `docs/LINKEDIN.md`, section 7): 3 or 4 posts a week
    on the owner's profile, in the owner's voice. The company page posts once a week: a repost, with one line, of the
    profile post that fits it best, and nothing of its own (owner, 13 December 2026). No more daily news on the page.
@@ -103,6 +105,7 @@ npx tsx scripts/autopilot-check.ts                     # the autopilot: what it 
 npx tsx scripts/autopilot-week-check.ts                # the weekly plan: the kinds take turns, the rules are checked, profile first then the page reposts (no network)
 npx tsx scripts/crm-check.ts                           # the CRM: what a reply does, the Today lists, the hourly limit, has an email really gone (made-up leads)
 npx tsx scripts/daily-report-check.ts <folder>         # the evening report from made-up people: the numbers, the email and the Excel file to look at
+npx tsx scripts/daily-runs-check.ts                     # the daily jobs: at their hour, never twice, a late trigger does nothing (made-up clock, nothing sent)
 npx tsx scripts/customers-check.ts                     # paid customers: one row a person, their lead marked, the series stopped once (made-up people)
 npx tsx scripts/universities-check.ts                   # the university partnership campaign: the toolkit's data, the email, replies, next steps, the dashboard's numbers (made-up mail, nothing sent)
 npx tsx scripts/newsletter-check.ts                    # new posts by email: which Thursday, which posts, who, never twice, the confirm link (made-up posts and people)

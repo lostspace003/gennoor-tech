@@ -2,7 +2,10 @@ name: Twice a day
 
 # Everything the site does on a schedule, in two runs a day (owner, 27 November 2026: "one GitHub action at 10:30 a.m.
 # in the morning IST, another 7:30 p.m. IST. That's it ... everything should accumulate during that time only").
-# 10:30 IST is 05:00 UTC; 19:30 IST is 14:00 UTC. GitHub may start a scheduled run some minutes late.
+# 10:30 IST is 05:00 UTC; 19:30 IST is 14:00 UTC. GitHub starts these HOURS late (15 to 17 hours in December 2026).
+# So the digest, the YouTube comments and the daily report are started on time by the site itself (src/lib/daily-runs.ts,
+# part of the heartbeat), once a day each. A scheduled run here only calls the heartbeat, which is their backup; the
+# steps of those jobs below run only when someone starts this workflow by hand, and then they always send.
 #
 #   Both runs   the heartbeat: LinkedIn autopilot, the daily blog and its publishing, scheduled posts, the film campaign,
 #               lead replies, the weekly email of new posts. The site also beats by itself every 15 minutes
@@ -56,21 +59,21 @@ jobs:
           [ "$STATUS" = "200" ] || { echo "::error::Heartbeat answered $STATUS"; exit 1; }
 
       - name: CRM morning digest (Monday to Saturday)
-        if: ${{ !cancelled() && steps.which.outputs.which == 'morning' && steps.which.outputs.weekday != '7' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.which.outputs.which == 'morning' && steps.which.outputs.weekday != '7' }}
         run: |
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 120 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/admin/crm-digest")
           cat /tmp/out.json
           [ "$STATUS" = "200" ] || { echo "::error::Digest answered $STATUS"; exit 1; }
 
       - name: YouTube comments (read, draft, reply; once a day)
-        if: ${{ !cancelled() && steps.which.outputs.which == 'morning' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.which.outputs.which == 'morning' }}
         run: |
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 60 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/cron/youtube-comments")
           cat /tmp/out.json
           [ "$STATUS" = "200" ] || { echo "::error::YouTube comments answered $STATUS"; exit 1; }
 
       - name: YouTube comments, catch-up (only when the morning read failed)
-        if: ${{ !cancelled() && steps.which.outputs.which == 'evening' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.which.outputs.which == 'evening' }}
         run: |
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" -m 60 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/cron/youtube-comments?catchUp=1")
           cat /tmp/out.json
@@ -103,7 +106,7 @@ jobs:
           GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
 
       - name: Daily report
-        if: ${{ !cancelled() && steps.which.outputs.which == 'evening' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && steps.which.outputs.which == 'evening' }}
         run: |
           STATUS=$(curl -s -o /tmp/out.json -w "%{http_code}" --max-time 280 -X POST -H "x-cron-secret: ${{ secrets.CRM_CRON_SECRET }}" "$SITE/api/admin/daily-report")
           # Only the numbers are printed; the answer holds no names
