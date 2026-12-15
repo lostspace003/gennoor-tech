@@ -448,24 +448,26 @@ page, post by post, with its words, its picture and its first comment.
   teaches one thing on one picture (an infographic, a cheat sheet, a notebook page, or a GIF drawn by code) and its
   first comment points to the course that covers it. Four are reposted by the company page with one line, at most one
   a week. 5 January belongs to a carousel the owner had already booked, so that post moved to 15 January.
-- **Two days before each post** (`planTick` in `src/lib/social/plan.ts`, called by the heartbeat, one post a turn):
-  1. the news is searched once more (gpt-5.4 with web search). Only an item from a known publisher (Microsoft, Azure,
-     GitHub, Anthropic, Claude, OpenAI, judged by the host `new URL()` gives), https and dated in the last 14 days is
-     used (`usableNews`);
-  2. only the first paragraph may be rewritten from that news, and only if it keeps "Part N of 5" and passes every
-     writing rule with the facts and the news item (`freshOpening`). Otherwise the approved words go out. A personal
-     story (no news topic) is never changed;
-  3. its picture is drawn by gpt-image-2 and read back by the model, word by word: a picture with a misspelt or missing
-     word is never used, it is redrawn, at most 3 pictures (`makePicture` in `src/lib/social/infographic.ts`). The
-     logo strip is added below. The two GIFs are drawn by code (`levelsScene`, `loopScene`), so their words are always
-     right;
-  4. it waits in the Social studio as a draft (`plan-NN-name`), its name saying the suggested time, with its picture
-     and first comment. **Nothing is scheduled by itself** (owner, 15 December 2026: "I don't want you to schedule"):
-     the owner opens it, approves it and schedules it. The Autopilot page lists the 28 posts and where each stands,
-     with a link to each draft. Its switch "Schedule them by themselves" (`social/plan-settings.json`, off; a switch
-     that cannot be read counts as off) makes the plan schedule each post as an approved draft instead; the Social
-     studio's scheduler then posts it, checks the rules once more and adds the first comment.
-- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on.
+- **Two days before each post** (`planTick` in `src/lib/social/plan.ts`, called by the heartbeat, one post a turn; the
+  posts of 9 to 14 January eight days before, so they are made one extra a day from 1 to 6 January, `leadMs`; owner,
+  15 December 2026: "The batch starting from 9th of Jan till 14th of Jan should be written prior to 9th of Jan"):
+  1. the draft gets the words and first comment written in the plan, exactly as written. Nothing rewrites them, the
+     news included (owner, 15 December 2026: "All of the posts are written by you"). A draft that an earlier version
+     opened with the week's news gets the plan's words back, unless it has been posted. `freshOpening` and
+     `usableNews` stay in the file, but the plan no longer calls them;
+  2. its picture is the one drawn ahead of time, in `plan-pictures/<post id>.png` (owner, 15 December 2026: "all the
+     28th post picture will be drawn by you"). They were drawn once with `scripts/plan-pictures.ts` (gpt-image-2, read
+     back word by word, `makePicture`) and looked at one by one before they were added. No model writes or draws
+     anything when a post is made. The deploy copies the folder next to the server; it is never served to visitors.
+     A draft made before that, with a picture the site drew, gets the one drawn ahead, unless it has been posted. A
+     missing picture counts as a failure. The two GIFs are drawn by code (`levelsScene`, `loopScene`);
+  3. it is scheduled in the Social studio at its time as an approved draft (`plan-NN-name`), with its first comment,
+     the page reposting it where the plan says so, while the switch "Schedule them by themselves" on the Autopilot page
+     is on (`social/plan-settings.json`; on until the owner turns it off: owner, 15 December 2026, "Yes, go ahead" to
+     the plan going out in the daytime; a switch that cannot be read counts as off). With the switch off, it waits as a
+     draft for the owner to approve and schedule. The Social studio's scheduler posts it, checks the rules once more
+     and adds the first comment. The Autopilot page lists the 28 posts and where each stands, with a link to each draft.
+- **The autopilot is kept quiet** on plan days (`Config.quietDates`) only while that switch is on. Turned on later, it also schedules the drafts already made for their own times (owner, 15 December 2026: old posts in the evening, the plan in the daytime).
 - **Cost** goes to the Social studio's spend ledger, per post. The two tests on 15 December cost $0.37 and $0.78.
 - **When something fails**, a post is tried 3 times, then set aside, and the owner gets one email. Later posts go ahead.
 - **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled

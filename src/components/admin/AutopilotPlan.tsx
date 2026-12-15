@@ -43,7 +43,7 @@ export default function AutopilotPlan() {
     <details className="rounded-xl border border-gray-200 bg-raised shadow-sm mb-4 group">
       <summary className="px-4 py-3 text-sm font-semibold cursor-pointer list-none flex items-center gap-2"><CalendarDays className="w-4 h-4 text-gray-500" />30-day LinkedIn plan<span className="text-xs font-normal text-gray-500">{posts ? `${posts.length} posts${ready ? `, ${ready} ready to schedule` : ''}` : ''}</span><ChevronDown className="w-4 h-4 ml-auto text-gray-400 group-open:rotate-180 transition-transform" /></summary>
       <div className="px-4 pb-4 border-t border-gray-100 pt-4 space-y-3">
-        <p className="text-xs text-gray-600">Each post is made two days before its suggested time, from that week's news: the words, the picture and the first comment. It waits in the Social studio as a draft. Open it there, approve it and schedule it.</p>
+        <p className="text-xs text-gray-600">Each post is made two days before its suggested time, with the words, first comment and picture made for it ahead of time. It waits in the Social studio as a draft. Open it there, approve it and schedule it.</p>
         <label className="flex items-center gap-2 text-xs font-medium cursor-pointer w-fit">
           <input type="checkbox" checked={auto} disabled={busy} onChange={flip} />
           Schedule them by themselves

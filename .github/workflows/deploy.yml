@@ -66,6 +66,8 @@ jobs:
           mkdir -p deploy/.next/static deploy/public
           cp -r .next/static/. deploy/.next/static/
           cp -r public/. deploy/public/
+          # The 30-day plan's pictures, drawn ahead of time; read by the server only, never served (src/lib/social/plan-live.ts)
+          mkdir -p deploy/plan-pictures && cp -r plan-pictures/. deploy/plan-pictures/
           # Stop here rather than ship a site without its pictures
           test -f deploy/public/favicon.ico || { echo "::error::public/ did not land in deploy/public"; exit 1; }
           test ! -e deploy/public/public || { echo "::error::deploy/public/public exists: public/ was copied one level too deep"; exit 1; }

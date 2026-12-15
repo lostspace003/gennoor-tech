@@ -204,6 +204,8 @@ known publisher's host (or a subdomain of one), and it is dated in the last 14 d
 words unless the new opening keeps the series part and passes `postProblems` with the facts and the news item (no
 link, no "free", nothing the facts do not say). The first comment is never written by a model: the approved one goes
 out. The picture's words are checked one by one against the brief before it is used. Attack-check: "The 30-day plan".
+Since 15 December 2026 the plan no longer calls `freshOpening`: every post goes out with the words written in the plan.
+Its pictures are read from `plan-pictures/` by the post's id from our own list (`PLAN`), never by a name that came in.
 
 ### The plan's switch and the Social studio's fresh post (15 December 2026)
 

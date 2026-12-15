@@ -61,7 +61,7 @@ export interface Draft {
   /** Set when the editor chose a time: the heartbeat posts it then. Cleared once posted or cancelled. */
   scheduled?: { at: string; as: ('member' | 'organization')[]; media: 'gif' | 'still'; state: 'pending' | 'publishing' | 'failed'; tries: number; error?: string; busyAt?: string }
   /** A post of the 30-day plan (src/lib/social/plan.ts): made two days ahead, then scheduled once and never touched again. */
-  plan?: { postId: string; state: 'making' | 'ready' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string }
+  plan?: { postId: string; state: 'making' | 'ready' | 'scheduled' | 'failed'; tries: number; error?: string; news?: string; picture?: 'ahead' }
   /** A fresh picture post (src/lib/social/fresh-post.ts): its format, kind of opening, look and news, so the next one differs. */
   fresh?: { format: string; hook: string; look: string; news: string; newsUrl: string }
 }

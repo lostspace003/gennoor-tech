@@ -1,16 +1,19 @@
 /**
  * The 30-day LinkedIn plan, made and scheduled by the heartbeat (owner, 15 December 2026: "Yes, build and schedule").
  *
- * Two days before each post's time (`LEAD_MS`), one post per heartbeat:
- *   1. a Social studio draft is made with the post's words and first comment, exactly as the owner approved them;
- *   2. the news is looked at again, and only the post's opening may change to a newer item, and only when the new
- *      opening passes the writing rules (`freshOpening`);
- *   3. its picture is drawn and checked word by word (src/lib/social/infographic.ts), or its GIF drawn by code;
- *   4. it is scheduled in the Social studio at its time, the page reposting it where the plan says so.
+ * Two days before each post's time (`LEAD_MS`; the posts of 9 to 14 January eight days before, so they are made one
+ * extra a day from 1 to 6 January: owner, 15 December 2026), one post per heartbeat:
+ *   1. a Social studio draft is made with the post's words and first comment exactly as written in the plan
+ *      (`plan-posts.ts`); nothing rewrites them (owner, 15 December 2026: "All of the posts are written by you");
+ *   2. its picture is the one drawn ahead of time and checked word by word (`plan-pictures/`, made with
+ *      `scripts/plan-pictures.ts`; owner, 15 December 2026: "all the 28th post picture will be drawn by you"), so
+ *      no model writes or draws anything here; the two GIFs are drawn by code;
+ *   3. it is scheduled in the Social studio at its time, the page reposting it where the plan says so, only when the
+ *      owner has turned "Schedule them by themselves" on; otherwise it waits as a draft.
  * The Social studio's own scheduler then posts it, checks the rules once more, and adds the first comment.
  *
  * Once a post is scheduled it is never touched again: an edit or a cancel made in the Social studio stands.
- * A post whose picture fails three heartbeats in a row is left unscheduled and the owner is emailed once.
+ * A post whose picture is missing three heartbeats in a row is left unscheduled and the owner is emailed once.
  * The autopilot keeps quiet on every day of the plan (`ensureQuietDays`), so there is one post a day at most.
  */
 import { postProblems } from '@/lib/writing-rules'
@@ -20,6 +23,15 @@ import type { Draft } from './studio'
 import { LOOKS, type Look } from './infographic'
 
 export const LEAD_MS = 48 * 3600_000
+/**
+ * How long before its time a post is made. The posts of 9 to 14 January are made eight days before, from 1 to 6
+ * January, one extra a day (owner, 15 December 2026: "The batch starting from 9th of Jan till 14th of Jan should be
+ * written prior to 9th of Jan").
+ */
+export function leadMs(post: PlanPost): number {
+  const day = post.at.slice(0, 10)
+  return day >= '2027-01-09' && day <= '2027-01-14' ? 8 * 24 * 3600_000 : LEAD_MS
+}
 /** Too close to its time to make it now: the Social studio would miss its window. */
 export const TOO_LATE_MS = 20 * 60_000
 export const MAX_TRIES = 3
@@ -36,8 +48,8 @@ export interface PlanDeps {
   facts: () => Promise<string[]>
   news: (topic: string, spendId: string) => Promise<NewsItem[]>
   opening: (post: PlanPost, item: NewsItem, spendId: string) => Promise<string>
-  /** Draws and checks the picture in the given look; `recent` are the draft ids of the last pictures posted before it. */
-  picture: (spendId: string, brief: string, style: 'clean' | 'notebook', look: Look, recent: string[]) => Promise<{ png: Buffer | null; note: string; usd: number }>
+  /** The post's picture, drawn and checked ahead of time (`plan-pictures/<post id>.png`), or null when it is not there. */
+  ownPicture: (postId: string) => Promise<Buffer | null>
   gif: (style: 'gif-levels' | 'gif-loop') => Promise<{ gif: string; seconds: number; scene: Record<string, unknown> }>
   saveImage: (id: string, png: Buffer) => Promise<void>
   saveGif: (id: string, gif: string, seconds: number, scene: Record<string, unknown>) => Promise<void>
@@ -164,38 +176,82 @@ export async function planTick(deps: PlanDeps): Promise<string[]> {
   // The autopilot keeps quiet on plan days only while the plan posts by itself; drafts take no day from it.
   if (auto) try { const n = await deps.quiet(planDates(now.toISOString().slice(0, 10))); if (n) out.push(`autopilot kept quiet on ${n} more plan day(s)`) } catch (e: any) { out.push(`quiet days not set: ${String(e?.message || e).slice(0, 100)}`) }
   const drafts = await deps.drafts()
+  // A draft whose opening an earlier version changed to the week's news gets the plan's own words back, unless it
+  // has been posted (owner, 15 December 2026: the posts are the plan's, used as written).
+  for (const post of PLAN) {
+    const id = draftIdOf(post), d = drafts.find(x => x.id === id)
+    if (!d || d.published.length || !d.plan?.news?.startsWith('opens from') || d.text === post.text) continue
+    await deps.mutate(id, x => {
+      x.text = post.text
+      x.firstComment = post.firstComment
+      x.trace = [...(x.trace || []), { agent: 'plan', label: 'Words', output: "the plan's own words put back", usd: 0 }]
+      x.plan = { ...x.plan!, news: "the plan's own words" }
+    })
+    d.text = post.text
+    out.push(`${post.id}: the plan's own words put back`)
+  }
+  // A draft made before the pictures were drawn ahead of time gets the one drawn ahead in place of the picture the
+  // site drew, unless it has been posted (owner, 15 December 2026: "all the 28th post picture will be drawn by you").
+  for (const post of PLAN) {
+    const id = draftIdOf(post), d = drafts.find(x => x.id === id)
+    if (!d || d.published.length || !d.plan || d.plan.picture === 'ahead' || (post.style !== 'clean' && post.style !== 'notebook')) continue
+    if (d.plan.state !== 'ready' && d.plan.state !== 'scheduled') continue
+    const png = await deps.ownPicture(post.id).catch(() => null)
+    if (!png) continue
+    await deps.saveImage(id, png)
+    await deps.mutate(id, x => {
+      x.hasImage = true
+      x.trace = [...(x.trace || []), { agent: 'plan', label: 'Picture', output: 'the picture drawn ahead of time put in', usd: 0 }]
+      x.plan = { ...x.plan!, picture: 'ahead' }
+    })
+    out.push(`${post.id}: the picture drawn ahead of time put in`)
+  }
+  // Switched on later (owner, 15 December 2026: "other post, all the posts that we have, you can put it in the
+  // daytime"): a post already made as a draft while the switch was off is scheduled for its own time, if that time is
+  // still ahead and nobody has scheduled, posted or set it aside.
+  if (auto) for (const post of PLAN) {
+    const id = draftIdOf(post), at = Date.parse(post.at)
+    const d = drafts.find(x => x.id === id)
+    if (!d || d.plan?.state !== 'ready' || d.scheduled || d.published.length || at - now.getTime() < TOO_LATE_MS) continue
+    await deps.mutate(id, x => {
+      x.status = 'approved'
+      x.scheduled = { at: new Date(at).toISOString(), as: post.page ? ['member', 'organization'] : ['member'], media: x.motion ? 'gif' : 'still', state: 'pending', tries: 0 }
+      x.plan = { ...x.plan!, state: 'scheduled' }
+    })
+    out.push(`${post.id}: made earlier, now scheduled for ${post.at}`)
+  }
   for (const post of PLAN) {
     const at = Date.parse(post.at), id = draftIdOf(post)
-    if (at - now.getTime() > LEAD_MS || at - now.getTime() < TOO_LATE_MS) continue
+    if (at - now.getTime() > leadMs(post) || at - now.getTime() < TOO_LATE_MS) continue
     const d = drafts.find(x => x.id === id)
     // Scheduled, failed or posted: never touched again (an edit or a cancel in the Social studio stands).
     if (d && (!d.plan || d.plan.state !== 'making' || d.published.length)) continue
     if (!d) await deps.create(newDraft(post, now, auto))
     const tries = (d?.plan?.tries || 0) + 1
     try {
-      const fresh = await freshOpening(post, deps, id)
+      const fresh = { text: post.text, note: "the plan's own words" }
       let media: 'gif' | 'still' = 'still', note = ''
       if (post.style === 'gif-levels' || post.style === 'gif-loop') {
         const g = await deps.gif(post.style)
         await deps.saveGif(id, g.gif, g.seconds, g.scene)
         media = 'gif'; note = 'GIF drawn by code'
       } else {
-        const look = planLooks()[post.id]
-        const p = await deps.picture(id, post.picture, post.style, look, recentPictureIds(post))
-        if (!p.png) throw new Error(`picture: ${p.note}`)
-        await deps.saveImage(id, p.png)
-        note = `picture ${p.note}, $${p.usd.toFixed(2)}`
+        const png = await deps.ownPicture(post.id)
+        if (!png) throw new Error('picture: the picture drawn ahead of time is not there')
+        await deps.saveImage(id, png)
+        note = `picture drawn ahead of time, ${planLooks()[post.id]} look`
       }
       await deps.mutate(id, x => {
         x.text = fresh.text
+        x.firstComment = post.firstComment
         x.hasImage = media === 'still' || x.hasImage
-        x.trace = [...(x.trace || []), { agent: 'plan', label: 'News check', output: fresh.note, usd: 0 }, { agent: 'plan', label: 'Picture', output: note, usd: 0 }]
+        x.trace = [...(x.trace || []), { agent: 'plan', label: 'Words', output: fresh.note, usd: 0 }, { agent: 'plan', label: 'Picture', output: note, usd: 0 }]
         if (auto) {
           x.scheduled = { at: new Date(at).toISOString(), as: post.page ? ['member', 'organization'] : ['member'], media, state: 'pending', tries: 0 }
-          x.plan = { postId: post.id, state: 'scheduled', tries, news: fresh.note }
+          x.plan = { postId: post.id, state: 'scheduled', tries, news: fresh.note, picture: media === 'still' ? 'ahead' : undefined }
         } else {
           x.status = 'draft'
-          x.plan = { postId: post.id, state: 'ready', tries, news: fresh.note }
+          x.plan = { postId: post.id, state: 'ready', tries, news: fresh.note, picture: media === 'still' ? 'ahead' : undefined }
         }
       })
       out.push(`${post.id}: ${auto ? `scheduled for ${post.at}` : `ready to schedule for ${post.at}`} (${fresh.note}; ${note})`)
