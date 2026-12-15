@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'openai-academy-ai-training-buying-checklist',
+    title: 'OpenAI Academy: Should AI Training Affect Your Purchase Decision?',
+    excerpt: 'A practical guide for managers to assess whether OpenAI Academy makes AI training part of software rollout, change management, and workforce adoption.',
+    tldr: 'OpenAI Academy puts role-based learning paths, courses, and live events alongside its AI product offer. That shifts the buying conversation beyond tool access alone. Managers should assess whether training supports rollout, role-specific adoption, and ongoing work habits before treating it as part of an AI purchase decision.',
+    author: 'Gennoor Tech',
+    date: '2026-12-15',
+    readTime: '11 min read',
+    category: 'AI Strategy',
+    tags: ['AI Strategy', 'AI Procurement', 'Workforce Transformation', 'Future of Work', 'ChatGPT Enterprise', 'Education'],
+    hashtags: ['#OpenAIAcademy', '#AITraining', '#AIProcurement', '#WorkforceTransformation', '#ChatGPTEnterprise'],
+    coverColor: '#2F3A2E',
+    icon: '🎓',
+  },
+  {
     slug: 'copilot-studio-memory-mcp-safe-testing',
     title: 'Copilot Studio Memory and Tool Testing',
     excerpt: 'A practical guide to testing Copilot Studio memory, Model Context Protocol apps, and the msagent command-line tool safely before agents remember user context or access business systems.',
@@ -1361,6 +1375,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'openai-academy-ai-training-buying-checklist': () => import('./content/openai-academy-ai-training-buying-checklist'),
   'copilot-studio-memory-mcp-safe-testing': () => import('./content/copilot-studio-memory-mcp-safe-testing'),
   'google-search-query-growth-ai-search': () => import('./content/google-search-query-growth-ai-search'),
   'google-gemini-agent-300-connectors-work': () => import('./content/google-gemini-agent-300-connectors-work'),
