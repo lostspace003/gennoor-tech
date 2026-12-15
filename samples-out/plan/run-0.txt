@@ -1,0 +1,27 @@
+npm warn exec The following package was not found and will be installed: tsx@4.23.16
+01-patterns: ok paper look, passed (score 7) $0.18 94s
+02-four-ways: ok white look, passed (score 7) $0.19 100s
+03-timeline: ok navy look, passed (score 8) $0.19 97s
+05-golive: ok grid look, passed (score 8) $0.18 85s
+06-ai103-30days: ok cream look, passed (score 8) $0.19 95s
+07-ai500-page: ok blueprint look, passed (score 8) $0.19 95s
+08-mcp: ok dots look, passed (score 8) $0.39 193s
+09-cs-vs-foundry: ok white look, passed (score 8) $0.19 98s
+10-az400: ok navy look, passed (score 8) $0.19 95s
+11-rag-mistakes: ok paper look, passed (score 8) $0.19 102s
+12-claude-levels: ok cream look, passed (score 8) $0.18 84s
+13-ccarf: ok blueprint look, passed (score 8) $0.39 203s
+14-memory: ok grid look, passed (score 8) $0.18 86s
+15-year: ok white look, passed (score 8) $0.38 190s
+17-paths: ok navy look, passed (score 9) $0.18 79s
+18-data-levels: ok cream look, passed (score 8) $0.18 83s
+20-security: ok dots look, passed (score 8) $0.19 91s
+21-one-vs-many: ok blueprint look, passed (score 7) $0.19 98s
+22-learn-hours: ok white look, passed (score 8) $0.18 83s
+23-azure-map: ok navy look, passed (score 8) $0.18 83s
+24-prompt: ok paper look, passed (score 8) $0.18 90s
+25-copilot-levels: ok cream look, passed (score 8) $0.18 83s
+26-claude-certs: NO PICTURE no picture had every word right $0.61 323s
+27-observability: ok grid look, passed (score 8) $0.18 88s
+28-103-vs-500: ok white look, passed (score 8) $0.19 95s
+19-ai103-page: ok navy look, passed (score 8) $0.18 80s

@@ -1,0 +1,969 @@
+[
+  {
+    "id": "01-patterns",
+    "at": "2026-12-16T09:00:00+05:30",
+    "look": "paper",
+    "ok": true,
+    "note": "paper look, passed (score 7)",
+    "pictures": 1,
+    "usd": 0.182,
+    "seconds": 94,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 7,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "Body text is too small to read comfortably on a 390px-wide phone.",
+          "The 3-column, 6-box layout feels cramped for the amount of copy."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": "Remove the extra headings \"SEQUENTIAL\", \"CONCURRENT\", \"HANDOFF\", \"GROUP CHAT\", \"MAGENTIC\", and \"KEY TAKEAWAY\", and enlarge the required body text so all exact copy is readable on a 390px-wide phone."
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166945
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 7)",
+        "usd": 0.014745000000000001
+      }
+    ]
+  },
+  {
+    "id": "02-four-ways",
+    "at": "2026-12-17T09:00:00+05:30",
+    "look": "white",
+    "ok": true,
+    "note": "white look, passed (score 7)",
+    "pictures": 1,
+    "usd": 0.195,
+    "seconds": 100,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 7,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The comparison table and the bottom 'Rule of thumb' line are a bit too small to read comfortably on a phone 390 pixels wide."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.167115
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 7)",
+        "usd": 0.0274375
+      }
+    ]
+  },
+  {
+    "id": "03-timeline",
+    "at": "2026-12-18T09:00:00+05:30",
+    "look": "navy",
+    "ok": true,
+    "note": "navy look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.193,
+    "seconds": 97,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The long labels \"Agentic AI Business Solutions Architect\" and \"Azure AI Apps and Agents Developer\" are very small and borderline hard to read on a 390 px phone screen."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16699
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.026070000000000003
+      }
+    ]
+  },
+  {
+    "id": "05-golive",
+    "at": "2026-12-20T10:30:00+05:30",
+    "look": "grid",
+    "ok": true,
+    "note": "grid look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.182,
+    "seconds": 85,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.1668
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.015152500000000003
+      }
+    ]
+  },
+  {
+    "id": "06-ai103-30days",
+    "at": "2026-12-21T09:00:00+05:30",
+    "look": "cream",
+    "ok": true,
+    "note": "cream look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.195,
+    "seconds": 95,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16667500000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.0278975
+      }
+    ]
+  },
+  {
+    "id": "07-ai500-page",
+    "at": "2026-12-22T09:00:00+05:30",
+    "look": "blueprint",
+    "ok": true,
+    "note": "blueprint look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.189,
+    "seconds": 95,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "Several labels, especially in the CONNECT and OPERATE rows, are likely too small to read comfortably on a 390 px-wide phone."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16648500000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.022552500000000003
+      }
+    ]
+  },
+  {
+    "id": "08-mcp",
+    "at": "2026-12-23T09:00:00+05:30",
+    "look": "dots",
+    "ok": true,
+    "note": "dots look, passed (score 8)",
+    "pictures": 2,
+    "usd": 0.386,
+    "seconds": 193,
+    "verdicts": [
+      {
+        "pass": false,
+        "score": 7,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The small handwritten step labels and checklist text may be hard to read on a 390px-wide phone.",
+          "\"Write the description for the model, not for you.\" is visually detached on the sticky note, making the checklist feel split."
+        ],
+        "repeated": [
+          "[object Object]"
+        ],
+        "tooSimilar": false,
+        "fix": "Keep only one label reading \"Tool\", move \"Write the description for the model, not for you.\" so it clearly belongs with \"BEFORE AN AGENT USES A SERVER\", and enlarge the small step and checklist text for mobile readability."
+      },
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16668
+      },
+      {
+        "label": "Plan: picture 1 checked (fix, score 7)",
+        "usd": 0.027987500000000002
+      },
+      {
+        "label": "Plan: picture 2 drawn",
+        "usd": 0.17303500000000002
+      },
+      {
+        "label": "Plan: picture 2 checked (pass, score 8)",
+        "usd": 0.018417500000000003
+      }
+    ]
+  },
+  {
+    "id": "09-cs-vs-foundry",
+    "at": "2026-12-24T09:00:00+05:30",
+    "look": "white",
+    "ok": true,
+    "note": "white look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.188,
+    "seconds": 98,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The comparison table is a bit dense; on a 390px-wide phone the body text will be small and harder to scan quickly."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16673000000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.021407500000000003
+      }
+    ]
+  },
+  {
+    "id": "10-az400",
+    "at": "2026-12-26T10:30:00+05:30",
+    "look": "navy",
+    "ok": true,
+    "note": "navy look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.187,
+    "seconds": 95,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "Bottom-right caption \"What AZ-400 taught me, applied to agents\" is too small to read on a phone 390 pixels wide."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166515
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.0204125
+      }
+    ]
+  },
+  {
+    "id": "11-rag-mistakes",
+    "at": "2026-12-27T10:30:00+05:30",
+    "look": "paper",
+    "ok": true,
+    "note": "paper look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.192,
+    "seconds": 102,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The subtitle and the green 'Fix:' lines are quite small for a 390 px wide phone, and the 3x3 grid feels a bit dense at mobile size."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166625
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.025530000000000004
+      }
+    ]
+  },
+  {
+    "id": "12-claude-levels",
+    "at": "2026-12-28T09:00:00+05:30",
+    "look": "cream",
+    "ok": true,
+    "note": "cream look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.184,
+    "seconds": 84,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166435
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.017182500000000003
+      }
+    ]
+  },
+  {
+    "id": "13-ccarf",
+    "at": "2026-12-29T09:00:00+05:30",
+    "look": "blueprint",
+    "ok": true,
+    "note": "blueprint look, passed (score 8)",
+    "pictures": 2,
+    "usd": 0.388,
+    "seconds": 203,
+    "verdicts": [
+      {
+        "pass": false,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [
+          "\"30%\" appears multiple times (in the donut and in two section badges) but is listed once.",
+          "\"25%\" appears multiple times (in the donut and in a section badge) but is listed once.",
+          "\"15%\" appears multiple times (in the donut and in a section badge) but is listed once."
+        ],
+        "tooSimilar": false,
+        "fix": "Remove the duplicated percentage labels so each approved term appears only once: keep \"30%\", \"25%\" and \"15%\" in just one place each, not both in the donut and the section badges."
+      },
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16643000000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (fix, score 8)",
+        "usd": 0.029857500000000002
+      },
+      {
+        "label": "Plan: picture 2 drawn",
+        "usd": 0.173325
+      },
+      {
+        "label": "Plan: picture 2 checked (pass, score 8)",
+        "usd": 0.018687500000000003
+      }
+    ]
+  },
+  {
+    "id": "14-memory",
+    "at": "2026-12-30T09:00:00+05:30",
+    "look": "grid",
+    "ok": true,
+    "note": "grid look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.183,
+    "seconds": 86,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166625
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.0161175
+      }
+    ]
+  },
+  {
+    "id": "15-year",
+    "at": "2026-12-31T09:00:00+05:30",
+    "look": "white",
+    "ok": true,
+    "note": "white look, passed (score 8)",
+    "pictures": 2,
+    "usd": 0.38,
+    "seconds": 190,
+    "verdicts": [
+      {
+        "pass": false,
+        "score": 6,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "Five certification cards per row makes the card subtitles too small for comfortable reading on a 390px-wide phone, especially labels like 'AI Business Professional', 'AI Transformation Leader', and the bottom summary boxes.",
+          "The graphic feels dense and a bit cramped because there are 15 certification boxes plus 4 summary panels on one canvas."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": "Improve mobile readability: reduce the certifications grid to 3–4 cards per row, enlarge the small subtitle text and bottom summary text, and keep the wording exactly as shown, including 'active Microsoft and GitHub certifications' and 'Rule for 2027: fewer new exams, more depth in agents in production.'"
+      },
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16698000000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (fix, score 6)",
+        "usd": 0.02466
+      },
+      {
+        "label": "Plan: picture 2 drawn",
+        "usd": 0.17307
+      },
+      {
+        "label": "Plan: picture 2 checked (pass, score 8)",
+        "usd": 0.015360000000000002
+      }
+    ]
+  },
+  {
+    "id": "17-paths",
+    "at": "2027-01-03T10:30:00+05:30",
+    "look": "navy",
+    "ok": true,
+    "note": "navy look, passed (score 9)",
+    "pictures": 1,
+    "usd": 0.183,
+    "seconds": 79,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 9,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16650500000000001
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 9)",
+        "usd": 0.016685000000000002
+      }
+    ]
+  },
+  {
+    "id": "18-data-levels",
+    "at": "2027-01-04T09:00:00+05:30",
+    "look": "cream",
+    "ok": true,
+    "note": "cream look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.184,
+    "seconds": 83,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16650500000000001
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.01779
+      }
+    ]
+  },
+  {
+    "id": "20-security",
+    "at": "2027-01-06T09:00:00+05:30",
+    "look": "dots",
+    "ok": true,
+    "note": "dots look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.187,
+    "seconds": 91,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166615
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.020875000000000005
+      }
+    ]
+  },
+  {
+    "id": "21-one-vs-many",
+    "at": "2027-01-07T09:00:00+05:30",
+    "look": "blueprint",
+    "ok": true,
+    "note": "blueprint look, passed (score 7)",
+    "pictures": 1,
+    "usd": 0.192,
+    "seconds": 98,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 7,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The comparison table is dense, and the smaller row text will be borderline on a 390 px wide phone."
+        ],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16650500000000001
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 7)",
+        "usd": 0.025007500000000002
+      }
+    ]
+  },
+  {
+    "id": "22-learn-hours",
+    "at": "2027-01-08T09:00:00+05:30",
+    "look": "white",
+    "ok": true,
+    "note": "white look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.181,
+    "seconds": 83,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16627
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.015065000000000002
+      }
+    ]
+  },
+  {
+    "id": "23-azure-map",
+    "at": "2027-01-09T10:30:00+05:30",
+    "look": "navy",
+    "ok": true,
+    "note": "navy look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.182,
+    "seconds": 83,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16648500000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.0151325
+      }
+    ]
+  },
+  {
+    "id": "24-prompt",
+    "at": "2027-01-10T10:30:00+05:30",
+    "look": "paper",
+    "ok": true,
+    "note": "paper look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.182,
+    "seconds": 90,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16650500000000001
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.015047500000000002
+      }
+    ]
+  },
+  {
+    "id": "25-copilot-levels",
+    "at": "2027-01-11T09:00:00+05:30",
+    "look": "cream",
+    "ok": true,
+    "note": "cream look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.181,
+    "seconds": 83,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16634000000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.015040000000000001
+      }
+    ]
+  },
+  {
+    "id": "26-claude-certs",
+    "at": "2027-01-12T09:00:00+05:30",
+    "look": "blueprint",
+    "ok": false,
+    "note": "no picture had every word right",
+    "pictures": 3,
+    "usd": 0.613,
+    "seconds": 323,
+    "verdicts": [
+      {
+        "pass": false,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "Four narrow columns make the body text and skill chips a bit small for comfortable reading on a 390px-wide phone."
+        ],
+        "repeated": [
+          "\"Foundations\" appears in 3 different cards even though it is listed once.",
+          "\"Architect\" appears in 2 different card headers even though it is listed once."
+        ],
+        "tooSimilar": false,
+        "fix": "Remove the duplicate labels so \"Foundations\" appears only once and \"Architect\" appears only once; the 4th card should not also say \"Architect\"."
+      },
+      {
+        "pass": false,
+        "score": 6,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The 4-column card layout is cramped for mobile; the pill labels and especially the red/green note text will be too small to read clearly on a 390 px phone."
+        ],
+        "repeated": [
+          "[object Object]",
+          "[object Object]"
+        ],
+        "tooSimilar": false,
+        "fix": "Delete the two proofing-note boxes, keep \"Architect\" only in its card header, and keep \"Foundations\" only once so the graphic contains only the approved text."
+      },
+      {
+        "pass": false,
+        "score": 6,
+        "misspelled": [],
+        "missing": [],
+        "layout": [
+          "The four-column card layout is too dense for a phone 390 pixels wide; the role descriptions and skill chips are too small to read comfortably.",
+          "The two bottom placeholder boxes with '[object Object]' make the footer look broken and confusing."
+        ],
+        "repeated": [
+          "'Foundations' appears in three boxes (Associate, Developer, Architect) even though it is listed only once.",
+          "'[object Object]' is repeated in both bottom boxes."
+        ],
+        "tooSimilar": false,
+        "fix": "Remove both '[object Object]' boxes, make the four columns readable on mobile, and delete the extra repeated 'Foundations' labels so 'Foundations' appears only where intended."
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166575
+      },
+      {
+        "label": "Plan: picture 1 checked (fix, score 8)",
+        "usd": 0.0343875
+      },
+      {
+        "label": "Plan: picture 2 drawn",
+        "usd": 0.173125
+      },
+      {
+        "label": "Plan: picture 2 checked (fix, score 6)",
+        "usd": 0.034377500000000005
+      },
+      {
+        "label": "Plan: picture 3 drawn",
+        "usd": 0.17300500000000002
+      },
+      {
+        "label": "Plan: picture 3 checked (fix, score 6)",
+        "usd": 0.0318475
+      }
+    ]
+  },
+  {
+    "id": "27-observability",
+    "at": "2027-01-13T09:00:00+05:30",
+    "look": "grid",
+    "ok": true,
+    "note": "grid look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.183,
+    "seconds": 88,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.16667500000000002
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.016792500000000002
+      }
+    ]
+  },
+  {
+    "id": "28-103-vs-500",
+    "at": "2027-01-14T09:00:00+05:30",
+    "look": "white",
+    "ok": true,
+    "note": "white look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.187,
+    "seconds": 95,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166575
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.020007500000000004
+      }
+    ]
+  },
+  {
+    "id": "19-ai103-page",
+    "at": "2027-01-15T09:00:00+05:30",
+    "look": "navy",
+    "ok": true,
+    "note": "navy look, passed (score 8)",
+    "pictures": 1,
+    "usd": 0.182,
+    "seconds": 80,
+    "verdicts": [
+      {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "layout": [],
+        "repeated": [],
+        "tooSimilar": false,
+        "fix": ""
+      }
+    ],
+    "spent": [
+      {
+        "label": "Plan: picture drawn",
+        "usd": 0.166625
+      },
+      {
+        "label": "Plan: picture 1 checked (pass, score 8)",
+        "usd": 0.014925
+      }
+    ]
+  }
+]
