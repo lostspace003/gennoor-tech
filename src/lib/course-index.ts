@@ -110,8 +110,14 @@ async function embedAll(texts: string[]): Promise<number[][]> {
   return out
 }
 
-async function write(slug: string, prepared: Prepared[]) {
+/** `lessons` is every lesson the course has now: what the index still holds of a lesson taken out of the course goes. */
+async function write(slug: string, prepared: Prepared[], lessons: string[]) {
   await ensureCollection()
+  if (lessons.length) {
+    await q(`/collections/${COLLECTION()}/points/delete?wait=true`, {
+      body: { filter: { must: [{ key: 'courseSlug', match: { value: slug } }], must_not: [{ key: 'lessonId', match: { any: lessons } }] } },
+    })
+  }
   for (const lesson of prepared) {
     // replace this lesson's old points first, so edited lessons never leave stale chunks behind
     await q(`/collections/${COLLECTION()}/points/delete?wait=true`, {
@@ -164,7 +170,7 @@ export async function indexLmsCourse(course: LmsCourse, opts: { dryRun?: boolean
   }
   const chunkCount = prepared.reduce((n, p) => n + p.payloads.length, 0)
   const tokens = prepared.reduce((n, p) => n + p.payloads.reduce((m, c) => m + estimateTokens(c.text), 0), 0)
-  if (!opts.dryRun) await write(course.slug, prepared)
+  if (!opts.dryRun) await write(course.slug, prepared, items.map(i => i.id))
   return {
     slug: course.slug, kind: 'lms', lessons: items.length, lessonsWithText: prepared.length, chunks: chunkCount, tokens,
     source: withCaptions && withDescriptions ? 'mixed' : withCaptions ? 'captions' : 'descriptions', skipped, written: !opts.dryRun,
@@ -201,7 +207,7 @@ export async function indexInteractiveCourse(course: Course, opts: { dryRun?: bo
   }
   const chunkCount = prepared.reduce((n, p) => n + p.payloads.length, 0)
   const tokens = prepared.reduce((n, p) => n + p.payloads.reduce((m, c) => m + estimateTokens(c.text), 0), 0)
-  if (!opts.dryRun) await write(slug, prepared)
+  if (!opts.dryRun) await write(slug, prepared, course.chapters.map(c => c.id))
   return { slug, kind: 'interactive', lessons: course.chapters.length, lessonsWithText: prepared.length, chunks: chunkCount, tokens, source: 'chapters', skipped, written: !opts.dryRun }
 }
 

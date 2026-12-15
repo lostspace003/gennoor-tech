@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { BarChart3, Check, EyeOff, HelpCircle, Heart, Loader2, Lock, Megaphone, MessageSquare, Plus, ShieldCheck, Trash2, X } from 'lucide-react'
+import { BarChart3, Check, EyeOff, HelpCircle, Heart, Loader2, Lock, Megaphone, MessageSquare, Plus, Search, ShieldCheck, Trash2, X } from 'lucide-react'
 import LearnerAuthModal from './LearnerAuthModal'
 import RichEditor, { RichText } from './RichEditor'
 
@@ -14,6 +14,13 @@ interface Post {
 }
 interface Thread extends Post { replies: number; lastAt: string }
 interface AdminView { voters: { email: string; option: number }[] }
+/** The filter above the list. A choice with nothing in it is not shown. */
+const SHOW: Array<{ id: string; label: string; has: (t: Thread) => boolean }> = [
+  { id: 'all', label: 'All', has: () => true },
+  { id: 'team', label: 'From the Gennoor team', has: t => t.isTeam },
+  { id: 'learners', label: 'From learners', has: t => !t.isTeam },
+  { id: 'votes', label: 'Polls and quizzes', has: t => t.kind === 'poll' || t.kind === 'quiz' },
+]
 type Composing = 'topic' | 'poll' | 'announcement' | 'quiz'
 
 const ago = (iso: string) => {
@@ -105,6 +112,8 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
   const [reply, setReply] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [show, setShow] = useState('all')
+  const [find, setFind] = useState('')
 
   const api = `/api/lms/discussion?scope=${encodeURIComponent(scope)}`
   const loadList = useCallback(async () => {
@@ -256,6 +265,10 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
     )
   }
 
+  const words = find.toLowerCase().split(/\s+/).filter(Boolean)
+  const wanted = SHOW.find(s => s.id === show) ?? SHOW[0]
+  const listed = (threads ?? []).filter(t => wanted.has(t) && words.every(w => `${t.title} ${t.body}`.toLowerCase().includes(w)))
+
   const canPost = composing === 'poll' || composing === 'quiz'
     ? !!title.trim() && pollOptions.filter(o => o.trim()).length >= 2
     : !!title.trim() && !!html.replace(/<[^>]*>/g, '').trim()
@@ -305,14 +318,34 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
       {threads === null && <p className="mt-8 text-gray-400 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</p>}
       {error && !composing && threads?.length === 0 && <p className="mt-6 text-[14px] text-red-600">{error}</p>}
       {threads && threads.length === 0 && !error && <p className="mt-8 text-gray-500">{emptyText || 'No topics yet. Start the first one.'}</p>}
-      {threads && threads.length > 0 && (
-        <ul className="mt-8 divide-y divide-gray-200 border-t border-gray-200">
-          {threads.map(t => (
+      {threads && threads.length > 1 && (
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <label className="relative w-full sm:w-[220px]">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" aria-hidden />
+            <input type="search" value={find} onChange={e => setFind(e.target.value)} placeholder="Search topics" aria-label="Search topics"
+              className="w-full h-9 rounded-full border border-gray-300 bg-raised pl-9 pr-3 text-[13.5px] text-gray-900 placeholder:text-gray-500 focus:outline-none focus:border-primary-600" />
+          </label>
+          <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
+            {SHOW.map(s => ({ ...s, n: threads.filter(s.has).length })).filter(s => s.id === 'all' || s.id === show || (s.n > 0 && s.n < threads.length)).map(s => (
+              <button key={s.id} type="button" aria-pressed={show === s.id} onClick={() => setShow(s.id)}
+                className={`h-9 px-3.5 rounded-full border text-[13px] font-medium transition-colors ${show === s.id ? 'border-primary-600 bg-primary-50 text-primary-700' : 'border-gray-300 bg-raised text-gray-700 hover:border-primary-600'}`}>
+                {s.label} <span className="text-gray-600">{s.n}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {threads && threads.length > 0 && listed.length === 0 && (
+        <p className="mt-6 text-[14.5px] text-gray-600">Nothing matches. <button type="button" onClick={() => { setShow('all'); setFind('') }} className="text-primary-600 hover:underline">Show all</button></p>
+      )}
+      {listed.length > 0 && (
+        <ul className="mt-5 divide-y divide-gray-200 border-t border-gray-200">
+          {listed.map(t => (
             <li key={t.id}>
               <button type="button" onClick={() => openThread(t.id)} className={`w-full text-left py-4 hover:bg-gray-50 -mx-3 px-3 rounded-lg transition-colors ${t.kind === 'announcement' ? 'bg-amber-50/40' : ''}`}>
                 <div className="flex items-center gap-2"><KindBadge kind={t.kind} /><span className="text-[16px] font-semibold text-gray-900">{t.title}</span></div>
                 <div className="mt-1 flex items-center gap-3 text-[13px] text-gray-400">
-                  <span>{t.author}{t.isTeam ? ' (team)' : ''}</span>
+                  <span>{t.author}</span>
                   <span className="inline-flex items-center gap-1"><MessageSquare className="w-3.5 h-3.5" />{t.replies}</span>
                   <span className="inline-flex items-center gap-1"><Heart className="w-3.5 h-3.5" />{t.likes ?? 0}</span>
                   {t.results && <span>{t.results.total} {t.results.total === 1 ? 'answer' : 'answers'}</span>}

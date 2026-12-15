@@ -1,13 +1,16 @@
 /**
  * The assistant's face: an illustration of the owner that blinks (owner, 15 December 2026). A moving picture cannot be stopped
- * by a style, so a visitor whose device asks for less movement is given the still one instead.
+ * by a style, so a visitor whose device asks for less movement is given the still one instead. `large` is for a face
+ * drawn wider than 48 pixels.
  */
-export default function BotFace({ className }: { className?: string }) {
+export default function BotFace({ className, large }: { className?: string; large?: boolean }) {
+  const file = large ? '/logos/gennoorcare-face-large' : '/logos/gennoorcare-face'
+  const size = large ? 240 : 96
   return (
     <picture className="contents">
-      <source media="(prefers-reduced-motion: reduce)" srcSet="/logos/gennoorcare-face.webp" />
+      <source media="(prefers-reduced-motion: reduce)" srcSet={`${file}.webp`} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logos/gennoorcare-face-live.webp" alt="" width={96} height={96} className={`rounded-full object-cover ${className || ''}`} />
+      <img src={`${file}-live.webp`} alt="" width={size} height={size} className={`rounded-full object-cover ${className || ''}`} />
     </picture>
   )
 }

@@ -12,7 +12,7 @@ const out = process.argv[2]
 if (!out) { console.error('Give a folder.'); process.exit(1) }
 mkdirSync(out, { recursive: true })
 const puppeteer = (await import('puppeteer').catch(() => import('puppeteer-core'))).default
-const face = `data:image/webp;base64,${readFileSync('public/logos/gennoorbot-face-live.webp').toString('base64')}`
+const face = `data:image/png;base64,${readFileSync('avatars/avatar-2-illustration.png').toString('base64')}`
 
 const me = (t) => `<div class="q">${t}</div>`
 const bot = (t) => `<div class="a"><img src="${face}"><p>${t}</p></div>`
@@ -33,7 +33,7 @@ const css = `
  *{box-sizing:border-box;margin:0} .lkcard{width:1080px;height:1350px;padding:96px 88px 84px;display:flex;flex-direction:column;background:radial-gradient(900px 700px at 92% 0%,#d9e8ff 0,transparent 70%),radial-gradient(800px 700px at 0% 100%,#def6ea 0,transparent 70%),#f7f9fd;color:#0c1426;font-family:var(--bf)}
  .k{font-size:31px;font-weight:600;color:#1a56c4} h2{font-family:var(--hf);font-size:82px;line-height:1.07;letter-spacing:-.03em;font-weight:700;margin-top:22px;color:#0c1426} .big h2{font-size:108px}
  .b{font-size:41px;line-height:1.45;color:#3c4860;margin-top:36px} .art{margin:auto 0} .q{margin-left:auto;width:fit-content;max-width:84%;background:#d9e8ff;border-radius:44px 44px 12px 44px;padding:30px 42px;font-size:42px;line-height:1.35}
- .a{display:flex;gap:28px;align-items:center;margin-top:46px;background:#fff;border:2px solid #d5deee;border-radius:40px;padding:38px} .a img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none} .a p{font-size:44px;line-height:1.35;font-weight:500}
+ .a{display:flex;gap:28px;align-items:center;margin-top:46px;background:#fff;border:2px solid #d5deee;border-radius:40px;padding:38px} .a img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-view-box:inset(5.9% 18.75% 31.6% 18.75%);flex:none} .a p{font-size:44px;line-height:1.35;font-weight:500}
  .rows{background:#fff;border:2px solid #d5deee;border-radius:40px;padding:10px 44px} .rows div{display:flex;justify-content:space-between;gap:30px;padding:34px 0;font-size:39px;border-top:2px solid #e6ecf6} .rows div:first-child{border:0} .rows span{color:#4b5873} .rows b{font-weight:650;text-align:right}
  .pill{width:fit-content;background:#0b63f3;color:#fff;border-radius:99px;padding:32px 46px;font-size:40px;font-weight:600}
  .f{display:flex;justify-content:space-between;align-items:center;font-size:29px;color:#4b5873;padding-top:30px} .f b{color:#0c1426}`
