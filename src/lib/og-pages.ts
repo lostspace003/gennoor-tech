@@ -52,6 +52,14 @@ export const OG_PAGES: Record<string, OgCard> = {
     icon: Users, tone: 'green',
     beside: [{ icon: ClipboardCheck, tone: 'rose' }, { icon: Workflow, tone: 'cyan' }],
   },
+  'ai-assistant': {
+    kicker: 'A proof of concept, live on our website',
+    title: 'An assistant that understands what people came for',
+    line: 'It answers from our own pages, and every answer is checked first.',
+    foot: 'gennoor.com/automation',
+    icon: Bot, tone: 'green',
+    beside: [{ icon: ClipboardCheck, tone: 'rose' }, { icon: GraduationCap, tone: 'blue' }],
+  },
   claude: {
     kicker: 'Claude',
     title: 'Claude training and automation for teams',

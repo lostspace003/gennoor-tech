@@ -6,7 +6,7 @@ import { renderCarouselPdf, type CarouselPlan } from '@/lib/social/carousel'
 import { foundry, TEXT_MODEL } from '@/lib/social/studio'
 import { plainForLinkedIn } from '@/lib/linkedin-format'
 import { HELD, ownerFacts, rewriteToRules, voiceOf } from '@/lib/social/rules-gate'
-import { addFirstComment } from '@/lib/linkedin-engage'
+import { addFirstComment, commentWithRetry } from '@/lib/linkedin-engage'
 import { proPostRules } from '@/lib/writing-rules'
 import { sendAdminAlert } from '@/lib/blog-publish'
 import { getAsset, putAsset } from '@/lib/assets'
@@ -27,7 +27,7 @@ export interface Job {
   at: string
   as: Target
   title: string
-  payload: { plan?: CarouselPlan; eventId?: string; pdfKey?: string; caption?: string; docTitle?: string }
+  payload: { plan?: CarouselPlan; eventId?: string; pdfKey?: string; caption?: string; docTitle?: string; comment?: string }
   state: 'pending' | 'publishing' | 'done' | 'failed' | 'deleted'
   tries: number
   error?: string
@@ -144,26 +144,32 @@ export async function publishCarousel(plan: CarouselPlan, as: Target): Promise<s
   return publishDocument({ token, author, commentary: caption.slice(0, 3000), pdf: await renderCarouselPdf(plan), title: plan.title.slice(0, 100) })
 }
 
-/** Posts a PDF the editor uploaded (their own carousel). */
-export async function publishUploadedPdf(pdf: Buffer, title: string, caption: string, as: Target): Promise<string> {
+/**
+ * Posts a PDF the editor uploaded (their own carousel). `comment` is the first comment, posted word for word: it is where
+ * the links go. Without one, a caption that promises a link in the first comment is held, as everywhere else.
+ */
+export async function publishUploadedPdf(pdf: Buffer, title: string, caption: string, as: Target, comment?: string): Promise<string> {
   const { token, author } = await auth(as)
-  const text = await toRules(caption, as, [title, caption], false, 'carousel-upload')
-  return publishDocument({ token, author, commentary: text.slice(0, 3000), pdf, title: title.slice(0, 100) })
+  const text = await toRules(caption, as, [title, caption], !!comment, 'carousel-upload')
+  const urn = await publishDocument({ token, author, commentary: text.slice(0, 3000), pdf, title: title.slice(0, 100) })
+  // Never throws: a comment that fails must not make the queue post the cards a second time.
+  if (comment) { const c = await commentWithRetry({ token, actor: author, postUrn: urn, text: comment }); if (c.error) console.error('[linkedin-queue] first comment:', c.error) }
+  return urn
 }
 
 /** Keeps an uploaded PDF until its scheduled time, then queues the post. */
-export async function scheduleUploadedPdf(pdf: Buffer, title: string, caption: string, as: Target, when: unknown): Promise<Job> {
+export async function scheduleUploadedPdf(pdf: Buffer, title: string, caption: string, as: Target, when: unknown, comment?: string): Promise<Job> {
   parseWhen(when)
   const pdfKey = `linkedin-uploads/${randomBytes(6).toString('hex')}.pdf`
   await putAsset(pdfKey, pdf, 'application/pdf')
-  return schedule('carousel', as, title, { pdfKey, caption, docTitle: title }, when)
+  return schedule('carousel', as, title, { pdfKey, caption, docTitle: title, ...(comment ? { comment } : {}) }, when)
 }
 
 async function run(job: Job): Promise<string> {
   if (job.kind === 'carousel' && job.payload.pdfKey) {
     const f = await getAsset(job.payload.pdfKey)
     if (!f) throw new Error('The uploaded PDF is no longer in storage.')
-    return publishUploadedPdf(f.data, job.payload.docTitle || job.title, job.payload.caption || job.title, job.as)
+    return publishUploadedPdf(f.data, job.payload.docTitle || job.title, job.payload.caption || job.title, job.as, job.payload.comment)
   }
   if (job.kind === 'carousel') return publishCarousel(job.payload.plan!, job.as)
   const ev = await getEvent(job.payload.eventId || '')

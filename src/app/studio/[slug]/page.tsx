@@ -15,6 +15,7 @@ import AcademyBar from '@/components/academy/AcademyBar'
 import EnrollButton from '@/components/academy/EnrollButton'
 import PromoPlayer from '@/components/academy/PromoPlayer'
 import CourseAbout from '@/components/academy/CourseAbout'
+import BuiltWithCourse from '@/components/automation/BuiltWithCourse'
 import { ComplimentaryTile } from '@/components/academy/ComplimentaryInvite'
 import { notesFor } from '@/lib/course-updates-live'
 import { LessonLine } from '@/components/academy/LessonLine'
@@ -214,6 +215,8 @@ export default async function LabsCoursePage({ params }: PageProps) {
               ))}
             </ul>
           </section>
+
+          <BuiltWithCourse slug={slug} />
 
           <section id="curriculum" className="scroll-mt-24">
             <h2 className="font-heading text-[23px] sm:text-[28px] font-bold tracking-[-0.02em] text-gray-900 mb-2">Curriculum</h2>
