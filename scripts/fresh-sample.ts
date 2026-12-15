@@ -15,6 +15,7 @@ import { planLooks } from '../src/lib/social/plan'
 import { PLAN } from '../src/lib/social/plan-posts'
 import { FACT_SHEET } from '../src/data/autopilot-record'
 import { UNI_COURSES } from '../src/lib/crm/universities-types'
+import { aiModels, testModels } from '../src/lib/ai-models'
 
 async function main() {
   const out = process.argv[2] || 'samples/fresh'
@@ -38,6 +39,10 @@ async function main() {
     'Microsoft Foundry, Azure AI and Microsoft Copilot announcements, Microsoft certification exam changes',
     'Anthropic Claude releases and Claude Code, GitHub Copilot updates, AI agents in the enterprise',
   ]
+  // The Models section's Test connection, with the settings in use (no page settings here, so the site's own).
+  const m = await aiModels()
+  const tests = await testModels(m)
+  console.log(`Models (${m.source}): ${tests.map(t => `${t.model} ${t.deployment}: ${t.ok ? `ok ${(t.ms / 1000).toFixed(1)} s` : t.note}`).join(' | ')}`)
   const results = []
   for (let i = 0; i < 2; i++) {
     const r = await writeFreshPost(`fresh-sample-${i + 1}`, {
@@ -54,7 +59,7 @@ async function main() {
       if (r.picture?.png) earlier.unshift(r.picture.png)
     }
   }
-  writeFileSync(join(out, 'samples.json'), JSON.stringify({ today, results, spend: spendLog }, null, 2))
+  writeFileSync(join(out, 'samples.json'), JSON.stringify({ today, tests, results, spend: spendLog }, null, 2))
   console.log(`\nTotal: $${spendLog.reduce((a, s) => a + s.usd, 0).toFixed(3)}`)
 }
 

@@ -467,3 +467,18 @@ page, post by post, with its words, its picture and its first comment.
 - **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled
   is never scheduled again. `npx tsx scripts/plan-check.ts` checks the data and the turn, with made-up services.
 
+**Fresh, never repetitive** (owner, 15 December 2026: "Fresh idea fresh design will be created rather then
+repetitive?"). Every picture post wears one of seven looks (four for clean pictures: white, navy, cream, blueprint;
+three for notebook pages: plain, squared, dotted), taken in turn so two posts in a row never look alike (`planLooks`).
+No two posts in a row share a format. The reviewer is shown the last two pictures and refuses a near copy, which is
+then drawn again from the start. A new opening from the news is refused when it reads like a recent post (`tooClose`).
+After the plan, `writeFreshPost` (`src/lib/social/fresh-post.ts`) plans a post from this week's news: it is shown the
+recent posts with their format, kind of opening and look, must pick another of each, and is checked in code
+(`freshProblems`) before its picture is drawn. `npx tsx scripts/fresh-sample.ts <folder>` makes two for real, saving
+nothing.
+
+**Models** (owner, 15 December 2026). The Autopilot page has a Models section: the Azure address, an API key (no Entra
+ID needed) and the deployment names of the writing model, the picture check model and the image model, with Test
+connection. An empty field keeps the site's own setting. They are used by the Social studio, the autopilot's writing,
+the pictures and their check. The research search (shared with the CRM) and the agent service keep their own settings.
+
