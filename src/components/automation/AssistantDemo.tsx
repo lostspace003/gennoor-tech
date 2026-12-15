@@ -40,7 +40,7 @@ export default function AssistantDemo({ small }: { small?: boolean }) {
         <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logos/gennoorbot-face-live.webp" alt="" className="w-9 h-9 rounded-full object-cover" />
-          <div><div className="text-[15px] font-semibold leading-tight text-gray-900">GennoorCare</div><div className="text-[12.5px] text-gray-600">Gennoor&apos;s AI assistant</div></div>
+          <div className="text-[15px] font-semibold leading-tight text-gray-900">GennoorCare</div>
         </div>
         <div className={`px-4 py-5 ${small ? 'h-[384px]' : 'h-[384px] sm:h-[330px]'} overflow-hidden`}>
           <div className="flex justify-end min-h-[70px] items-start">
