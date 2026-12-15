@@ -103,6 +103,7 @@ python scripts/stage-codemod.py --admin                # fixed colours in the ad
 npx tsx scripts/campaign-check.ts                      # the LinkedIn film campaign: the plan and all its posts
 npx tsx scripts/autopilot-check.ts                     # the autopilot: what it sends is whole and fits, the day's plan, the writing rules (no network)
 npx tsx scripts/autopilot-week-check.ts                # the weekly plan: the kinds take turns, the rules are checked, profile first then the page reposts (no network)
+npx tsx scripts/plan-check.ts                          # the 30-day LinkedIn plan: the posts, the news gate, two days ahead, a bad picture never used (no network)
 npx tsx scripts/crm-check.ts                           # the CRM: what a reply does, the Today lists, the hourly limit, has an email really gone (made-up leads)
 npx tsx scripts/daily-report-check.ts <folder>         # the evening report from made-up people: the numbers, the email and the Excel file to look at
 npx tsx scripts/daily-runs-check.ts                     # the daily jobs: at their hour, never twice, a late trigger does nothing (made-up clock, nothing sent)

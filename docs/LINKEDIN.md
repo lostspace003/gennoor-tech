@@ -436,3 +436,34 @@ who already work with AI, in plain text, and short.
   in `src/lib/autopilot/live.ts`).
 - `npx tsx scripts/autopilot-week-check.ts` checks all of this on made-up data, and must end with ALL OK.
 - To go back to the old daily news: set `plan` to `daily` through the Autopilot API (`PATCH /api/admin/autopilot`).
+
+## 8. The 30-day plan: one picture post a day, 16 December 2026 to 15 January 2027 (15 December 2026)
+
+The owner's words: "prepare everything ... for the next 30 days and then run it on the specified time where there will
+be a maximum reach", "the first comment also will be made by you", and "see the real world scenario and then link it to
+our thing". The owner approved the whole calendar on 15 December 2026 ("Yes, build and schedule"); it was shown on one
+page, post by post, with its words, its picture and its first comment.
+
+- **The posts** are data: `src/lib/social/plan-posts.ts`, 28 posts, at most one a day, at 9:00 or 10:30 India time. Each
+  teaches one thing on one picture (an infographic, a cheat sheet, a notebook page, or a GIF drawn by code) and its
+  first comment points to the course that covers it. Four are reposted by the company page with one line, at most one
+  a week. 5 January belongs to a carousel the owner had already booked, so that post moved to 15 January.
+- **Two days before each post** (`planTick` in `src/lib/social/plan.ts`, called by the heartbeat, one post a turn):
+  1. the news is searched once more (gpt-5.4 with web search). Only an item from a known publisher (Microsoft, Azure,
+     GitHub, Anthropic, Claude, OpenAI, judged by the host `new URL()` gives), https and dated in the last 14 days is
+     used (`usableNews`);
+  2. only the first paragraph may be rewritten from that news, and only if it keeps "Part N of 5" and passes every
+     writing rule with the facts and the news item (`freshOpening`). Otherwise the approved words go out. A personal
+     story (no news topic) is never changed;
+  3. its picture is drawn by gpt-image-2 and read back by the model, word by word: a picture with a misspelt or missing
+     word is never used, it is redrawn, at most 3 pictures (`makePicture` in `src/lib/social/infographic.ts`). The
+     logo strip is added below. The two GIFs are drawn by code (`levelsScene`, `loopScene`), so their words are always
+     right;
+  4. it is scheduled in the Social studio as an approved draft (`plan-NN-name`), with its first comment. The Social
+     studio's own scheduler posts it, checks the rules once more and adds the first comment.
+- **The autopilot is kept quiet** on every plan day (`Config.quietDates`), so the two never post on one day.
+- **Cost** goes to the Social studio's spend ledger, per post. The two tests on 15 December cost $0.37 and $0.78.
+- **When something fails**, a post is tried 3 times, then set aside, and the owner gets one email. Later posts go ahead.
+- **To stop or change one**: open it in the Social studio and cancel or edit its schedule. A post the owner cancelled
+  is never scheduled again. `npx tsx scripts/plan-check.ts` checks the data and the turn, with made-up services.
+
