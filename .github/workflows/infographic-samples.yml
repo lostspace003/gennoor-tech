@@ -1,29 +1,43 @@
-# Temporary test on this branch only: never merged. Runs the autopilot's fresh-post code on the Azure models.
+# Temporary, on this test branch only: never merged. Draws the 26 pictures of the 30-day plan ahead of time.
 name: Infographic samples (test)
 on:
   push:
     branches: [claude/project-thread-86jfwp]
-    paths: ['scripts/fresh-sample.ts', 'src/lib/social/**', '.github/workflows/infographic-samples.yml']
+    paths: ['scripts/plan-pictures.ts', '.github/workflows/infographic-samples.yml']
 permissions:
   contents: write
 jobs:
-  samples:
+  draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22.x', cache: npm }
       - run: npm ci --ignore-scripts
-      - name: Two fresh posts with the autopilot's own code
+      - name: Draw this shard's pictures
         env:
           FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
           FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
           FOUNDRY_WEB_MODEL: gpt-5.4
-        run: mkdir -p samples && (npx tsx scripts/fresh-sample.ts samples/fresh 2>&1 | tee samples/fresh-log.txt) || true
-      - name: Put the samples on this test branch
+        run: mkdir -p plan && (npx tsx scripts/plan-pictures.ts plan ${{ matrix.shard }} 6 2>&1 | tee plan/run-${{ matrix.shard }}.txt) || true
+      - uses: actions/upload-artifact@v4
         if: always()
+        with: { name: 'plan-${{ matrix.shard }}', path: plan/ }
+  collect:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got, pattern: 'plan-*', merge-multiple: true }
+      - name: Put the pictures on this test branch
         run: |
-          mkdir -p samples-out/fresh && cp -r samples/fresh/* samples/fresh-log.txt samples-out/fresh/ 2>/dev/null || true
+          mkdir -p samples-out/plan && cp -r got/. samples-out/plan/
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add samples-out && git commit -m "Fresh samples [skip ci]" && git push origin HEAD:${{ github.ref_name }}
+          git add samples-out/plan && git commit -m "Plan pictures [skip ci]" && git push origin HEAD:${{ github.ref_name }}
