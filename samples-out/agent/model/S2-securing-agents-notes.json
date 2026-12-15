@@ -1,0 +1,125 @@
+{
+  "sample": "S2-securing-agents-notes",
+  "news": [
+    {
+      "title": "AI Agent Runtime Protection with Microsoft Defender for Endpoint (Preview)",
+      "date": "2026-12-11",
+      "what": "Microsoft published a preview of Defender for Endpoint runtime protection that inspects local AI agent activity to detect and sometimes block prompt injection and harmful tool actions.",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"
+    },
+    {
+      "title": "Agent ID for discovered agents (preview)",
+      "date": "2026-12-11",
+      "what": "Microsoft published new Entra Agent ID documentation for automatically assigning identifiers to discovered local and third-party cloud agents so admins can audit and apply runtime governance to them.",
+      "source": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/agent-id/discovered-agents"
+    },
+    {
+      "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+      "date": "2026-12-02",
+      "what": "TechCrunch reported that Perplexity said it fended off an AI-powered attack that tried to gather credentials, escalate privileges, and hijack access to frontier-model infrastructure.",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+    }
+  ],
+  "passed": false,
+  "textRounds": 3,
+  "pictures": 3,
+  "seconds": 379,
+  "usd": 0.784,
+  "text": "Defender now watches local AI agents.\n\nThis week, Microsoft published preview runtime protection in Defender for Endpoint for local AI agents, and new Entra Agent ID docs for discovering and governing them. TechCrunch also reported that Perplexity fended off an AI-powered attack aimed at credentials, privilege escalation, and model access.\n\nMy rule for production agents is still boring on purpose:\n- one identity per agent\n- least access to tools and data\n- a person in the loop for risky actions\n- prompt injection treated as a runtime risk\n\nI built modules 10 to 12 of my AI-500 course around Zero-Trust Security, Responsible AI Governance, and Agent Lifecycle Governance because these checks are where agent projects get real.\n\nI teach these checks in modules 10 to 12 of my AI-500 course. Save this one-page cheat sheet before your next agent security review.\nLink in the first comment.\n\n#AI500 #AzureAI #AgentSecurity",
+  "firstComment": "I built AI-500 in the Gennoor Learning Studio, and modules 10 to 12 are where I teach these controls in practice. https://gennoor.com/studio/ai-500",
+  "visual": {
+    "title": "SECURING AI AGENTS",
+    "subtitle": "One-page checks for production agents",
+    "sections": [
+      {
+        "heading": "Own Identity",
+        "lines": [
+          "One agent, one identity",
+          "Prefer keyless sign-in",
+          "Avoid shared secrets"
+        ],
+        "icon": "hand-drawn ID badge with crossed-out key"
+      },
+      {
+        "heading": "Least Access",
+        "lines": [
+          "Grant only needed tools",
+          "Scope data and actions",
+          "Review permissions often"
+        ],
+        "icon": "small lock on a toolbox"
+      },
+      {
+        "heading": "Human Loop",
+        "lines": [
+          "Approve risky tool actions",
+          "Escalate external changes",
+          "Log reviewer decisions"
+        ],
+        "icon": "person beside a robot with clipboard"
+      },
+      {
+        "heading": "Prompt Injection",
+        "lines": [
+          "Treat prompts as untrusted input",
+          "Watch tool calls at runtime",
+          "Block harmful actions when possible"
+        ],
+        "icon": "shield stopping a speech bubble"
+      },
+      {
+        "heading": "Runtime Governance",
+        "lines": [
+          "Inventory every discovered agent",
+          "Audit local and cloud agents",
+          "Apply admin policy consistently"
+        ],
+        "icon": "clipboard connected to small agent nodes"
+      }
+    ],
+    "tip": "Save this before your next agent security review."
+  },
+  "verdicts": [
+    {
+      "picture": 1,
+      "pass": false,
+      "score": 8,
+      "misspelled": [],
+      "missing": [],
+      "extra": [],
+      "layout": [
+        "Bottom callout bar uses the bottom edge, so the bottom safe area is not clear.",
+        "Footer sentence is slightly small for comfortable reading on a 390 px-wide phone."
+      ],
+      "bottomClear": false,
+      "fix": "Move the yellow callout with \"Save this before your next agent security review.\" upward and leave the bottom 6% completely empty; slightly enlarge that line if needed."
+    },
+    {
+      "picture": 2,
+      "pass": false,
+      "score": 8,
+      "misspelled": [],
+      "missing": [],
+      "extra": [],
+      "layout": [],
+      "bottomClear": false,
+      "fix": "Move the bottom panel up slightly so the bottom 6% is completely blank, keeping all text unchanged, including 'Runtime Governance' and 'Apply admin policy consistently'."
+    },
+    {
+      "picture": 3,
+      "pass": false,
+      "score": 8,
+      "misspelled": [],
+      "missing": [],
+      "extra": [],
+      "layout": [
+        "Bottom content is too close to the edge; there is no safe blank footer area, and the last panel occupies the bottom margin."
+      ],
+      "bottomClear": false,
+      "fix": "Move the entire \"Runtime Governance\" section upward so the bottom 6% of the image is completely blank, keeping \"Inventory every discovered agent\", \"Audit local and cloud agents\", and \"Apply admin policy consistently\" fully visible."
+    }
+  ]
+}

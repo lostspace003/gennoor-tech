@@ -1,0 +1,107 @@
+{
+  "sample": "S1-ai500-one-page",
+  "news": [
+    {
+      "title": "Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app",
+      "date": "2026-12-14",
+      "what": "Microsoft announced general availability of the Microsoft Foundry plugin in the GitHub Copilot app, adding in-chat agent configuration, testing, deployment, and support for prompt agents with the Microsoft Copilot harness in preview.",
+      "source": "Microsoft Foundry Blog",
+      "url": "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/"
+    },
+    {
+      "title": "Beyond RAG: Building a Governed Multi-Agent Support Assistant on Azure",
+      "date": "2026-12-10",
+      "what": "Microsoft published a new Azure architecture example showing a governed multi-agent support assistant built with Microsoft Agent Framework, Azure App Service, Azure Functions, Azure AI Search, and Microsoft Foundry model deployments.",
+      "source": "Microsoft Community Hub",
+      "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/beyond-rag-building-a-governed-multi-agent-support-assistant-on-azure/4575898"
+    },
+    {
+      "title": "Engineering Durable AI Agents for Production: Design Decisions Behind the GA Release of the Durable Extension for Microsoft Agent Framework",
+      "date": "2026-12-01",
+      "what": "Microsoft detailed the general availability of the Durable Task extension for Microsoft Agent Framework in .NET and Python, aimed at running stateful agents and durable multi-step workflows in production.",
+      "source": "Microsoft Agent Framework Blog",
+      "url": "https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/"
+    }
+  ],
+  "passed": true,
+  "textRounds": 3,
+  "pictures": 1,
+  "seconds": 181,
+  "usd": 0.37,
+  "text": "GitHub Copilot now configures and deploys Foundry agents.\n\nThis week Microsoft made the Foundry plugin in the GitHub Copilot app generally available, with in-chat agent configuration, testing, and deployment.\n\nIf you are studying AI-500, use that release as a study cue: map each topic to a real production step, not an isolated feature.\n\nI passed AI-500 in October 2026, and I built my AI-500 course in the Gennoor Learning Studio as 17 modules in Python on Microsoft Foundry with the Microsoft Agent Framework.\n\nThis one-page graphic maps the exam to the production work Microsoft is shipping right now.\n\nIf AI-500 is on your desk this week, save this page.\n\nLink in the first comment.\n#AI500 #MicrosoftFoundry #GitHubCopilot",
+  "firstComment": "I put the AI-500 course page here. It has the full 17-module breakdown I built in the Gennoor Learning Studio: https://gennoor.com/studio/ai-500",
+  "visual": {
+    "title": "AI-500 STUDY MAP",
+    "subtitle": "Whole exam on one page",
+    "sections": [
+      {
+        "heading": "Design",
+        "lines": [
+          "Stateful agentic loops",
+          "Task decomposition",
+          "Agent-to-agent communication"
+        ],
+        "icon": "loop arrow around an agent card"
+      },
+      {
+        "heading": "Orchestrate",
+        "lines": [
+          "Multi-agent orchestration",
+          "Durable Task workflows",
+          "People in the loop"
+        ],
+        "icon": "connected boxes with arrows"
+      },
+      {
+        "heading": "Tools & Knowledge",
+        "lines": [
+          "MCP tool ecosystems",
+          "RAG with AI Search",
+          "Memory with Cosmos DB"
+        ],
+        "icon": "toolbox beside stacked documents"
+      },
+      {
+        "heading": "Prompt & Cost",
+        "lines": [
+          "Production prompting",
+          "Tool selection",
+          "Back within budget"
+        ],
+        "icon": "chat window with a small gauge"
+      },
+      {
+        "heading": "Security & Governance",
+        "lines": [
+          "Zero-trust security",
+          "Responsible AI governance",
+          "Agent lifecycle governance"
+        ],
+        "icon": "shield over a node graph"
+      },
+      {
+        "heading": "Delivery & Ops",
+        "lines": [
+          "CI-CD with GitHub Actions",
+          "Observability across agents",
+          "Evaluate whole claims"
+        ],
+        "icon": "pipeline flowing into a dashboard"
+      }
+    ],
+    "tip": "Save this and revise from your weakest section first."
+  },
+  "verdicts": [
+    {
+      "picture": 1,
+      "pass": true,
+      "score": 8,
+      "misspelled": [],
+      "missing": [],
+      "extra": [],
+      "layout": [],
+      "bottomClear": true,
+      "fix": ""
+    }
+  ]
+}

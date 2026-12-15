@@ -1,0 +1,364 @@
+{
+  "prices": {
+    "textIn": 2.5,
+    "textOut": 15,
+    "imageIn": 5,
+    "imageOut": 30
+  },
+  "base": "admin-0564-resource.openai.azure.com",
+  "textModel": "gpt-5.4",
+  "imageModel": "gpt-image-2",
+  "steps": [
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "research: 3 news item(s) found",
+      "seconds": 12.4,
+      "usd": 0.0602,
+      "tokensIn": 17184,
+      "tokensOut": 1151,
+      "news": [
+        {
+          "title": "Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app",
+          "date": "2026-12-14",
+          "what": "Microsoft announced general availability of the Microsoft Foundry plugin in the GitHub Copilot app, adding in-chat agent configuration, testing, deployment, and support for prompt agents with the Microsoft Copilot harness in preview.",
+          "source": "Microsoft Foundry Blog",
+          "url": "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/"
+        },
+        {
+          "title": "Beyond RAG: Building a Governed Multi-Agent Support Assistant on Azure",
+          "date": "2026-12-10",
+          "what": "Microsoft published a new Azure architecture example showing a governed multi-agent support assistant built with Microsoft Agent Framework, Azure App Service, Azure Functions, Azure AI Search, and Microsoft Foundry model deployments.",
+          "source": "Microsoft Community Hub",
+          "url": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/beyond-rag-building-a-governed-multi-agent-support-assistant-on-azure/4575898"
+        },
+        {
+          "title": "Engineering Durable AI Agents for Production: Design Decisions Behind the GA Release of the Durable Extension for Microsoft Agent Framework",
+          "date": "2026-12-01",
+          "what": "Microsoft detailed the general availability of the Durable Task extension for Microsoft Agent Framework in .NET and Python, aimed at running stateful agents and durable multi-step workflows in production.",
+          "source": "Microsoft Agent Framework Blog",
+          "url": "https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/"
+        }
+      ]
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "writer: post, first comment, picture words",
+      "seconds": 38.5,
+      "usd": 0.0496,
+      "tokensIn": 1628,
+      "tokensOut": 3036
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "reviewer round 1: revise; code check clean",
+      "seconds": 4,
+      "usd": 0.0084,
+      "tokensIn": 1770,
+      "tokensOut": 265,
+      "notes": [
+        "Number not in the facts: \"study the exam in 5 buckets\"",
+        "Unsupported claim about the exam: \"the exam is about building agents that survive production, not just demos.\"",
+        "Story/asset not in the facts: \"I turned that into a one-page map. Save the graphic for your next revision block.\""
+      ]
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "writer revision 2",
+      "seconds": 19.3,
+      "usd": 0.0318,
+      "tokensIn": 2159,
+      "tokensOut": 1760
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "reviewer round 2: revise; code check clean",
+      "seconds": 3.5,
+      "usd": 0.0085,
+      "tokensIn": 1761,
+      "tokensOut": 274,
+      "notes": [
+        "\"I use this one-page study map to keep the domains connected while revising.\" is not in the FACTS given.",
+        "\"Save it before your next AI-500 session.\" depends on a study map that is not proved by the record."
+      ]
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "writer revision 3",
+      "seconds": 16.1,
+      "usd": 0.0268,
+      "tokensIn": 2130,
+      "tokensOut": 1430
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "reviewer round 3: revise; code check clean",
+      "seconds": 3,
+      "usd": 0.0069,
+      "tokensIn": 1767,
+      "tokensOut": 166,
+      "notes": [
+        "\"This one-page graphic maps the exam to the production work Microsoft is shipping right now.\" is not supported by the facts given."
+      ]
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "image model: first picture",
+      "seconds": 77.5,
+      "usd": 0.1667,
+      "usage": {
+        "input_tokens": 421,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 421
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5909
+      }
+    },
+    {
+      "sample": "S1-ai500-one-page",
+      "step": "evaluator on picture 1: pass (score 8)",
+      "seconds": 7,
+      "usd": 0.0111,
+      "tokensIn": 1480,
+      "tokensOut": 494,
+      "verdict": {
+        "pass": true,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "extra": [],
+        "layout": [],
+        "bottomClear": true,
+        "fix": ""
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "research: 3 news item(s) found",
+      "seconds": 23,
+      "usd": 0.1056,
+      "tokensIn": 32203,
+      "tokensOut": 1676,
+      "news": [
+        {
+          "title": "AI Agent Runtime Protection with Microsoft Defender for Endpoint (Preview)",
+          "date": "2026-12-11",
+          "what": "Microsoft published a preview of Defender for Endpoint runtime protection that inspects local AI agent activity to detect and sometimes block prompt injection and harmful tool actions.",
+          "source": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview"
+        },
+        {
+          "title": "Agent ID for discovered agents (preview)",
+          "date": "2026-12-11",
+          "what": "Microsoft published new Entra Agent ID documentation for automatically assigning identifiers to discovered local and third-party cloud agents so admins can audit and apply runtime governance to them.",
+          "source": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/agent-id/discovered-agents"
+        },
+        {
+          "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+          "date": "2026-12-02",
+          "what": "TechCrunch reported that Perplexity said it fended off an AI-powered attack that tried to gather credentials, escalate privileges, and hijack access to frontier-model infrastructure.",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+        }
+      ]
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "writer: post, first comment, picture words",
+      "seconds": 27.6,
+      "usd": 0.0417,
+      "tokensIn": 1537,
+      "tokensOut": 2525
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "reviewer round 1: revise; code check clean",
+      "seconds": 3.9,
+      "usd": 0.0085,
+      "tokensIn": 1678,
+      "tokensOut": 287,
+      "notes": [
+        "\"I turned that into one hand-drawn page. Save it for your next agent review.\""
+      ]
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "writer revision 2",
+      "seconds": 15.9,
+      "usd": 0.0302,
+      "tokensIn": 2019,
+      "tokensOut": 1674
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "reviewer round 2: revise; code check clean",
+      "seconds": 2.3,
+      "usd": 0.0062,
+      "tokensIn": 1683,
+      "tokensOut": 134,
+      "notes": [
+        "Quote exact words to remove or replace: \"I sketched those checks into one page of hand-drawn notes. Save it before your next agent security review.\"",
+        "Reason: that story and asset are not in the FACTS given."
+      ]
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "writer revision 3",
+      "seconds": 13.1,
+      "usd": 0.0256,
+      "tokensIn": 2052,
+      "tokensOut": 1368
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "reviewer round 3: revise; code check clean",
+      "seconds": 2.6,
+      "usd": 0.0066,
+      "tokensIn": 1691,
+      "tokensOut": 156,
+      "notes": [
+        "\"Save this one-page cheat sheet before your next agent security review.\" — the cheat sheet is not in the FACTS given."
+      ]
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "image model: first picture",
+      "seconds": 80.9,
+      "usd": 0.1666,
+      "usage": {
+        "input_tokens": 390,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 390
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5878
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "evaluator on picture 1: fix (score 8)",
+      "seconds": 12.6,
+      "usd": 0.017,
+      "tokensIn": 1469,
+      "tokensOut": 888,
+      "verdict": {
+        "pass": false,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "extra": [],
+        "layout": [
+          "Bottom callout bar uses the bottom edge, so the bottom safe area is not clear.",
+          "Footer sentence is slightly small for comfortable reading on a 390 px-wide phone."
+        ],
+        "bottomClear": false,
+        "fix": "Move the yellow callout with \"Save this before your next agent security review.\" upward and leave the bottom 6% completely empty; slightly enlarge that line if needed."
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "image model: edit 1",
+      "seconds": 87.7,
+      "usd": 0.1729,
+      "usage": {
+        "input_tokens": 1651,
+        "input_tokens_details": {
+          "image_tokens": 1536,
+          "text_tokens": 115
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 7139
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "evaluator on picture 2: fix (score 8)",
+      "seconds": 12.8,
+      "usd": 0.0171,
+      "tokensIn": 1469,
+      "tokensOut": 895,
+      "verdict": {
+        "pass": false,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "extra": [],
+        "layout": [],
+        "bottomClear": false,
+        "fix": "Move the bottom panel up slightly so the bottom 6% is completely blank, keeping all text unchanged, including 'Runtime Governance' and 'Apply admin policy consistently'."
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "image model: edit 2",
+      "seconds": 87,
+      "usd": 0.1729,
+      "usage": {
+        "input_tokens": 1650,
+        "input_tokens_details": {
+          "image_tokens": 1536,
+          "text_tokens": 114
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 7138
+      }
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "step": "evaluator on picture 3: fix (score 8)",
+      "seconds": 9.5,
+      "usd": 0.013,
+      "tokensIn": 1469,
+      "tokensOut": 625,
+      "verdict": {
+        "pass": false,
+        "score": 8,
+        "misspelled": [],
+        "missing": [],
+        "extra": [],
+        "layout": [
+          "Bottom content is too close to the edge; there is no safe blank footer area, and the last panel occupies the bottom margin."
+        ],
+        "bottomClear": false,
+        "fix": "Move the entire \"Runtime Governance\" section upward so the bottom 6% of the image is completely blank, keeping \"Inventory every discovered agent\", \"Audit local and cloud agents\", and \"Apply admin policy consistently\" fully visible."
+      }
+    }
+  ],
+  "summary": [
+    {
+      "sample": "S1-ai500-one-page",
+      "passed": true,
+      "textRounds": 3,
+      "pictures": 1,
+      "seconds": 181,
+      "usd": 0.37
+    },
+    {
+      "sample": "S2-securing-agents-notes",
+      "passed": false,
+      "textRounds": 3,
+      "pictures": 3,
+      "seconds": 379,
+      "usd": 0.784
+    }
+  ]
+}
