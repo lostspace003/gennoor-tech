@@ -26,7 +26,17 @@ async function main() {
     const started = Date.now()
     const spent: { label: string; usd: number }[] = []
     try {
-      const r = await makePicture(`plan-${p.id}`, p.picture, p.style as 'clean' | 'notebook', looks[p.id], recent.slice(-2), { spend: async (_id, label, usd) => { spent.push({ label, usd }) } })
+      // The image model allows only a few pictures a minute: a refusal for the rate is waited out and tried again.
+      let r: Awaited<ReturnType<typeof makePicture>> | null = null
+      for (let attempt = 1; !r; attempt++) {
+        try {
+          r = await makePicture(`plan-${p.id}`, p.picture, p.style as 'clean' | 'notebook', looks[p.id], recent.slice(-2), { spend: async (_id, label, usd) => { spent.push({ label, usd }) } })
+        } catch (e: any) {
+          if (!/\(429\)/.test(String(e?.message)) || attempt >= 8) throw e
+          console.log(`${p.id}: rate limit, waiting (${attempt})`)
+          await new Promise(res => setTimeout(res, 75_000))
+        }
+      }
       if (r.png) { writeFileSync(join(out, `${p.id}.png`), r.png); recent.push(r.png) }
       log.push({ id: p.id, at: p.at, look: looks[p.id], ok: !!r.png, note: r.note, pictures: r.pictures, usd: Number(r.usd.toFixed(3)), seconds: Math.round((Date.now() - started) / 1000), verdicts: r.verdicts, spent })
       console.log(`${p.id}: ${r.png ? 'ok' : 'NO PICTURE'} ${r.note} $${r.usd.toFixed(2)} ${Math.round((Date.now() - started) / 1000)}s`)
