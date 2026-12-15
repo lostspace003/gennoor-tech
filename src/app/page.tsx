@@ -10,7 +10,7 @@ import CourseDeck from '@/components/home/CourseDeck'
 import { HOME_COURSE_DECK } from '@/data/home-course-deck'
 import { allCards } from '@/lib/catalogue'
 import WalkthroughVideo from '@/components/WalkthroughVideo'
-import CertPromoButton from '@/components/home/CertPromoButton'
+import StudioButton from '@/components/home/StudioButton'
 import FilmPlayer from '@/components/home/FilmPlayer'
 import films from '@/data/films.json'
 import Ground from '@/components/stage/Ground'
@@ -67,7 +67,7 @@ export default async function HomePage() {
       {/* The two films on this page, for video results in search. The dates are when each was first put on the site. */}
       <VideoJsonLd name={`Gennoor Tech: ${films.overview.title}`} description={films.overview.transcript} thumbnail={films.overview.poster} contentPath={films.overview.src} seconds={Number(films.overview.seconds)} uploaded="2026-11-12" pagePath="/" />
       <VideoJsonLd name="How to use the Gennoor Learning Studio" description="A walkthrough of the Gennoor Learning Studio, from the first click to the first lesson: finding a course, asking questions and starting to learn." thumbnail="/videos/learning-studio-walkthrough-poster.jpg" contentPath="/videos/learning-studio-walkthrough.mp4" seconds={532} uploaded="2026-10-24" pagePath="/" />
-      <CertPromoButton />
+      <StudioButton />
 
       {/* ===== Hero: what we do, as a film. The film is the centre of the page; the words beside it are few. ===== */}
       <Ground glow="blue" mx={70} my={45} className="px-4 sm:px-6 pt-6 lg:pt-9 pb-9 lg:pb-12">
