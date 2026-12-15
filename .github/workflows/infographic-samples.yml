@@ -9,42 +9,33 @@ permissions:
 jobs:
   samples:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22.x' }
-      - name: Image model (gpt-image-2 on Azure)
+      - name: Agent route (writer, checks, image model, vision evaluator) on Azure
         env:
           FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
-          ONLY: ${{ vars.ONLY_SAMPLES }}
-        run: node scripts/infographic-samples/gen.mjs samples/model || true
-      - name: Code route (HTML drawn by headless Chrome)
+        run: node --experimental-strip-types scripts/infographic-samples/agent.mjs samples/model
+      - name: Brand strip
+        if: always()
         run: |
-          set -e
-          mkdir -p samples/code samples/frames samples/model-branded
-          D="$PWD/scripts/infographic-samples"
-          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
-          shot() { "$CHROME" --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1350 --virtual-time-budget=8000 --screenshot="$2" "$1"; }
-          shot "file://$D/compare.html" samples/code/B-comparison-table-code.png
-          shot "file://$D/levels.html?n=8" samples/code/A-levels-staircase-code.png
-          for n in 0 1 2 3 4 5 6 7 8; do shot "file://$D/levels.html?n=$n" samples/frames/levels-$n.png; done
-      - name: Brand strip and GIF
-        run: |
+          mkdir -p samples/model-branded samples/code
           pip install pillow >/dev/null
           python3 scripts/infographic-samples/finish.py samples public/logos/gennoor-tech-horizontal-dark-bright_1200x410_email-signature.png
-          ls -la samples/*
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: infographic-samples
           path: |
             samples/model
             samples/model-branded
             samples/code
-      - name: Put the samples on this test branch (the artifact store is not reachable from the review machine)
+      - name: Put the samples on this test branch
+        if: always() (the artifact store is not reachable from the review machine)
         run: |
-          mkdir -p samples-out && cp -r samples/model samples/model-branded samples/code samples-out/ 2>/dev/null || true
-          cp samples/model/report.txt samples-out/ 2>/dev/null || true
+          rm -rf samples-out/agent && mkdir -p samples-out/agent && cp -r samples/model samples/model-branded samples-out/agent/ 2>/dev/null || true
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add samples-out && git commit -m "Test samples [skip ci]" && git push origin HEAD:${{ github.ref_name }}
 
