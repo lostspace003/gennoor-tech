@@ -49,7 +49,6 @@ export default function ChapterViewer({ courseId, chapter: initialChapter, allCh
   const chapter = activeChapter
 
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [askOpen, setAskOpen] = useState(false)
   const [stageReady, setStageReady] = useState(false)
   const [slideInfo, setSlideInfo] = useState('')
   const [slidePercent, setSlidePercent] = useState(0)
@@ -82,6 +81,7 @@ export default function ChapterViewer({ courseId, chapter: initialChapter, allCh
 
   const course = useMemo(() => allCourses.find(c => c.id === courseId), [courseId])
   const ask = useAcademyAsk(courseId, chapter.id)
+  const { open: askOpen, setOpen: setAskOpen } = ask
   const theme = course?.theme
 
   // The next course in the catalog order — powers course-to-course movement

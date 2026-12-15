@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, ArrowUp, BookOpen, CalendarDays, GraduationCap, Mail, Minus, Presentation, ThumbsDown, ThumbsUp, Workflow, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { isChromelessRoute, isLearnRoute } from '@/lib/chrome'
+import { isChromelessRoute } from '@/lib/chrome'
 import { botLink } from '@/lib/bot/links'
 import { Ico, type Tone } from '@/components/stage/Ico'
 import BotFace from './BotFace'
@@ -187,8 +187,41 @@ export default function GennoorCare() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, close])
 
-  // The admin centre, the CRM and the lesson player have helpers of their own
-  if (isChromelessRoute(pathname) && !isLearnRoute(pathname)) return null
+  // Every film has its button in its top right corner, and this one rides over the same edge. While a film's button
+  // passes underneath, this one steps to the left of it, so that both can be pressed.
+  const [aside, setAside] = useState(0)
+  useEffect(() => {
+    if (open) return
+    let frame = 0
+    const look = () => {
+      frame = 0
+      // This button is 40 wide and 24 from both edges; 10 is the air kept around it
+      const top = window.innerHeight - 24 - 40 - 10
+      let right = document.documentElement.clientWidth - 24
+      const home = right
+      const level = [...document.querySelectorAll('.st-play')].map((b) => b.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.bottom > top && r.top < window.innerHeight)
+        .sort((a, b) => b.right - a.right)
+      for (const r of level) if (r.left < right + 10 && r.right > right - 40 - 10) right = r.left - 10
+      setAside(right >= 40 + 10 ? home - right : 0)
+    }
+    const soon = () => { frame = frame || requestAnimationFrame(look) }
+    soon()
+    // Films and pictures arrive after the page does, and push what is under them down
+    const grown = new ResizeObserver(soon)
+    grown.observe(document.body)
+    window.addEventListener('scroll', soon, { passive: true, capture: true })
+    window.addEventListener('resize', soon)
+    return () => {
+      cancelAnimationFrame(frame)
+      grown.disconnect()
+      window.removeEventListener('scroll', soon, { capture: true })
+      window.removeEventListener('resize', soon)
+    }
+  }, [open, pathname])
+
+  // The admin centre, the CRM and the lesson player have helpers of their own: one assistant to a page
+  if (isChromelessRoute(pathname)) return null
 
   const tell = (body: object) => { if (chatId.current) fetch('/api/gennoorcare/feedback', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: chatId.current, ...body }) }).catch(() => {}) }
   const end = () => {
@@ -204,7 +237,8 @@ export default function GennoorCare() {
       <button
         ref={launcher}
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 rounded-full transition-transform motion-safe:hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
+        style={{ translate: `${-aside}px 0` }}
+        className="fixed bottom-6 right-6 z-40 rounded-full motion-safe:transition-all motion-safe:hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
         aria-label={msgs.length ? 'Continue your chat with GennoorCare' : 'Chat with GennoorCare'}
       >
         <BotFace className="w-10 h-10 drop-shadow-lg" />

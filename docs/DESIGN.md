@@ -377,6 +377,12 @@ Its face is an illustration of the owner (`avatars/`) that blinks, never a photo
 picture to anyone who asked for less movement. The line puts
 it away, the cross ends the chat, and until the cross is pressed the conversation stays, on every page and in every tab.
 Check both with `node scripts/links-check.mjs`.
+Its button steps to the left while a film's button passes under it, so that both can be pressed.
+
+**The Ask section inside a course** (`CourseChat`, `AcademyAsk`) follows the same rules (owner, same day): the name alone at
+the top with the same face, links in a new tab, the line puts it away, and the conversation stays, in the next lesson and in
+another tab, until the cross ends it (`src/lib/kept-chat.ts`, two hours). It opens with the face large (`<BotFace large>`,
+112 pixels). It answers about the course only, and it is the only assistant on a lesson page.
 
 ## 6. Motion
 

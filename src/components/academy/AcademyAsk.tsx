@@ -1,7 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, FormEvent } from 'react'
-import { Loader2, MessageCircle, Send, X } from 'lucide-react'
+import { Loader2, Minus, Send, X } from 'lucide-react'
+import BotFace from '@/components/GennoorCare/BotFace'
+import { useKeptChat } from '@/lib/kept-chat'
+import AskWelcome from './AskWelcome'
 import ChatMarkdown from './ChatMarkdown'
 import { CopyPairButton, ExportChatMenu } from './ChatTools'
 
@@ -9,16 +12,28 @@ interface Msg { id: string; role: 'learner' | 'assistant'; text: string; at: str
 
 /**
  * Ask for the interactive courses: course questions only, answered for the chapter the learner
- * is on. Same look as the Ask in the video-course player. No discussion here.
+ * is on. Same look as the Ask in the video-course player. No discussion here. The conversation is
+ * kept for the whole course until the cross ends it (src/lib/kept-chat.ts).
  */
 export function useAcademyAsk(courseId: string, chapterId?: string) {
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [open, setOpen] = useState(false)
+  const round = useRef(0)   // goes up when a chat is ended: an answer still on its way is then dropped
+
+  const clear = () => { round.current++; setMsgs([]); setError(''); setBusy(false); setOpen(false) }
+  const forget = useKeptChat<Msg>({
+    course: `academy.${courseId}`, msgs, open, busy,
+    onFound: (was, wasOpen, first) => { setMsgs(was); if (first) setOpen(wasOpen) },
+    onEnded: clear,
+  })
+  const end = () => { clear(); forget() }
 
   const send = useCallback(async (q: string): Promise<boolean> => {
     q = q.trim()
     if (!q || busy) return false
+    const mine = round.current
     setBusy(true); setError('')
     const temp: Msg = { id: `tmp-${Date.now()}`, role: 'learner', text: q, at: new Date().toISOString() }
     setMsgs(m => [...m, temp])
@@ -28,18 +43,20 @@ export function useAcademyAsk(courseId: string, chapterId?: string) {
         body: JSON.stringify({ courseId, chapterId, message: q }),
       })
       const d = await r.json().catch(() => ({}))
+      if (mine !== round.current) return true
       if (!r.ok) throw new Error(d.error || 'Could not send your question.')
       const now = new Date().toISOString()
       setMsgs(m => [...m.filter(x => x.id !== temp.id), ...(d.messages as Msg[]).map(x => ({ ...x, at: x.at || now }))])
       return true
     } catch (err) {
+      if (mine !== round.current) return true
       setMsgs(m => m.filter(x => x.id !== temp.id))
       setError(err instanceof Error ? err.message : 'Could not send your question.')
       return false
-    } finally { setBusy(false) }
+    } finally { if (mine === round.current) setBusy(false) }
   }, [courseId, chapterId, busy])
 
-  return { msgs, busy, error, send }
+  return { msgs, busy, error, send, open, setOpen, end }
 }
 
 type Ask = ReturnType<typeof useAcademyAsk>
@@ -67,8 +84,8 @@ function AskBody({ ask, autoFocus, suggestions = SUGGESTIONS }: { ask: Ask; auto
       <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-4">
         {ask.msgs.length === 0 && !ask.busy && (
           <div className="space-y-3">
-            <p className="text-[14px] leading-relaxed text-gray-500">Ask about the lesson you are on or the topics this course teaches.</p>
-            <div className="flex flex-wrap gap-2">
+            <AskWelcome title="Ask me about this course">The lesson you are on, or any topic this course teaches.</AskWelcome>
+            <div className="flex flex-wrap justify-center gap-2">
               {suggestions.map(s => (
                 <button key={s} type="button" onClick={() => ask.send(s)}
                   className="text-[13px] text-primary-600 bg-primary-50 hover:bg-primary-100 rounded-full px-3 py-1.5 transition-colors text-left">
@@ -81,11 +98,11 @@ function AskBody({ ask, autoFocus, suggestions = SUGGESTIONS }: { ask: Ask; auto
         {ask.msgs.map((m, i) => (
           m.role === 'learner' ? (
             <div key={m.id} className="flex justify-end">
-              <div className="max-w-[88%] rounded-2xl rounded-br-md bg-primary-600 text-white px-3.5 py-2 text-[14px] leading-relaxed whitespace-pre-wrap break-words">{m.text}</div>
+              <div className="max-w-[88%] rounded-2xl rounded-br-md bg-primary-600 text-white px-3.5 py-2 text-[13px] leading-relaxed whitespace-pre-wrap break-words">{m.text}</div>
             </div>
           ) : (
             <div key={m.id} className="flex">
-              <div className="max-w-full rounded-2xl rounded-bl-md px-3.5 py-2.5 text-[14px] leading-relaxed break-words bg-gray-50 text-gray-900">
+              <div className="max-w-full rounded-2xl rounded-bl-md px-3.5 py-2.5 text-[13px] leading-relaxed break-words bg-gray-50 text-gray-900">
                 <ChatMarkdown text={m.text} />
                 <div><CopyPairButton msgs={ask.msgs} index={i} /></div>
               </div>
@@ -111,18 +128,18 @@ function AskBody({ ask, autoFocus, suggestions = SUGGESTIONS }: { ask: Ask; auto
   )
 }
 
-function AskHeader({ subtitle, onClose, msgs, courseTitle }: { subtitle: string; onClose?: () => void; msgs: Msg[]; courseTitle: string }) {
+function AskHeader({ ask, onClose, courseTitle }: { ask: Ask; onClose?: () => void; courseTitle: string }) {
   return (
     <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 shrink-0 bg-surface">
-      <MessageCircle className="w-[18px] h-[18px] text-primary-600" />
-      <div className="min-w-0">
-        <div className="font-semibold text-[14.5px] text-gray-900 leading-tight">Ask about this course</div>
-        <div className="text-[11.5px] text-gray-400 truncate">{subtitle}</div>
-      </div>
+      <BotFace className="w-9 h-9" />
+      <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">GennoorCare</div>
       <div className="ml-auto flex items-center gap-0.5">
-        <ExportChatMenu msgs={msgs} courseTitle={courseTitle} />
+        <ExportChatMenu msgs={ask.msgs} courseTitle={courseTitle} />
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close" title="Close" className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"><X className="w-4 h-4" /></button>
+          <button type="button" onClick={onClose} aria-label="Put the chat away. It is kept" title="Put away, keep the chat" className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"><Minus className="w-4 h-4" /></button>
+        )}
+        {(onClose || ask.msgs.length > 0) && (
+          <button type="button" onClick={ask.end} aria-label="End this chat" title="End the chat" className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"><X className="w-4 h-4" /></button>
         )}
       </div>
     </div>
@@ -134,7 +151,7 @@ export function AskTab({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-label="Ask about this course"
       className="absolute z-20 left-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 bg-[#0f1824] text-white pl-2 pr-2.5 py-3.5 rounded-r-2xl shadow-lg hover:bg-[#1b2a3f] transition-colors">
-      <MessageCircle className="w-5 h-5" />
+      <BotFace className="w-8 h-8" />
       <span className="text-[11px] font-semibold [writing-mode:vertical-rl] rotate-180">Ask</span>
     </button>
   )
@@ -145,7 +162,7 @@ export function AskDock({ ask, chapterTitle, courseTitle, onClose }: { ask: Ask;
   return (
     <aside role="dialog" aria-label="Ask about this course"
       className="z-30 flex flex-col bg-raised border-gray-200 absolute inset-x-0 bottom-0 h-[62%] rounded-t-2xl border-t shadow-[0_-12px_30px_-12px_rgba(0,0,0,.4)] lg:static lg:h-auto lg:w-[360px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none">
-      <AskHeader subtitle={`You are on: ${chapterTitle}`} onClose={onClose} msgs={ask.msgs} courseTitle={courseTitle || chapterTitle} />
+      <AskHeader ask={ask} onClose={onClose} courseTitle={courseTitle || chapterTitle} />
       <AskBody ask={ask} autoFocus />
     </aside>
   )
@@ -157,7 +174,7 @@ export function AskCard({ courseId, title }: { courseId: string; title: string }
   return (
     <section aria-label="Ask about this course"
       className="flex flex-col rounded-2xl bg-raised text-gray-900 shadow-[0_20px_50px_-20px_rgba(0,0,0,.6)] overflow-hidden h-[400px] lg:h-[420px]">
-      <AskHeader subtitle={title} msgs={ask.msgs} courseTitle={title} />
+      <AskHeader ask={ask} courseTitle={title} />
       <AskBody ask={ask} suggestions={['What will I learn?', 'Who is this course for?', 'Where should I start?']} />
     </section>
   )
