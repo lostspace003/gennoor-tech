@@ -1,12 +1,17 @@
 ---
 name: gennoor-films
-description: Make or change Gennoor's films, presentation and social videos - the "What we do" film, the AI Weekend film, their tall Instagram/LinkedIn versions (1080x1920) and the PowerPoint presentation, all drawn from the scenes in scripts/show with the owner's own voice. Use when asked to change a film or the presentation, add a slide or a scene, re-record a line, make an Instagram/Reel/LinkedIn/vertical version, update the catalogue workbook, or put the videos in the Desktop "Videos" folder.
+description: Make or change Gennoor's films, presentation and social videos (YouTube Shorts too) in the house style (the AB-620 Short's voice and light look) - the "What we do" film, the AI Weekend film, their tall Instagram/LinkedIn versions (1080x1920) and the PowerPoint presentation, all drawn from the scenes in scripts/show with the owner's own voice. Use when asked to change a film or the presentation, add a slide or a scene, re-record a line, make an Instagram/Reel/LinkedIn/vertical version, update the catalogue workbook, or put the videos in the Desktop "Videos" folder.
 ---
 
 # Films, presentation and social videos
 
 Everything is drawn from one set of HTML scenes in `scripts/show/`. Read `scripts/show/README.md`
 first: it lists every file and every command. This file is the order of work and the owner's rules.
+
+**Anything new is made in the house style: read `scripts/show/HOUSE-STYLE.md` first** (owner, 16 December 2026:
+"Any content that we need to create, we need to use this kind of presentation style only"). The voice is
+`house_voice.py`, the script is one continuous talk, the look is the light "paper" one of the AB-620 Short. The steps
+below for `voice.py` and the dark scenes are for changing the films made before that.
 
 ## What exists
 
@@ -58,8 +63,10 @@ and, on the first version: "I don't want click by click, I want slide by slide."
 
 ## The owner's rules
 
-- **The voice is the owner's**, from the Course Factory voice project. It runs on this machine only.
-  Never change its recipe or its files; never use another voice or a paid service.
+- **The voice is the house voice** (`house_voice.py`, owner, 16 December 2026: "the voice, the pitch ... everything is
+  so perfect"): the course voice imitated from two Course Factory lines, with the AB-620 Short's calm settings. Keep
+  its settings and its reference; never use another person's voice or a paid service. The films made before it keep
+  the Course Factory recipe (`voice.py`): never change that recipe or its files.
 - **The company name is not spoken** (the logo shows it). "Claude" is said through the voice lexicon.
 - **No prices** in films or the presentation. **No dates**: the AI Weekend is "the last weekend of every
   month, Saturday & Sunday".

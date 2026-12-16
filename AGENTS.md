@@ -10,7 +10,7 @@ guide before doing that kind of work.
 | Doing this | Read first | Claude Code skill |
 |---|---|---|
 | Anything a visitor or a member of staff sees: a page, a component, a menu, a style | `docs/DESIGN.md` | `gennoor-site-design` |
-| A film, the presentation, an Instagram or LinkedIn video, the catalogue | `scripts/show/README.md` | `gennoor-films` |
+| A film, the presentation, an Instagram or LinkedIn video, a YouTube Short, the catalogue; the voice and look of anything made to be watched (also for the Course Factory) | `scripts/show/HOUSE-STYLE.md`, then `scripts/show/README.md` | `gennoor-films` |
 | A new page, a title or a description, the picture a shared link shows, a blog post, the sitemap | `docs/SEO.md` | `gennoor-site-design` |
 | A LinkedIn post, a blog article, the autopilot, the film campaign, what any writer or reviewer is told | `docs/LINKEDIN.md` and `src/lib/writing-rules.ts` | |
 | The CRM: leads, replies, the email series, the Today page | `docs/CRM.md` | |

@@ -1,5 +1,8 @@
 # The Gennoor show: one set of scenes, the presentation and the films
 
+**New work is made in the house style: `HOUSE-STYLE.md`** (the AB-620 Short's voice, script and light look, owner,
+16 December 2026). What follows also covers the films made before it.
+
 The scenes in this folder are drawn once, as HTML, and become:
 
 | Result | Where it ends up | What it is for |
@@ -20,7 +23,10 @@ The scenes in this folder are drawn once, as HTML, and become:
 | `js/engine.js` | How things move, in a film and in the presentation |
 | `build.mjs` | Opens the scenes in Chrome and photographs them (stills, deck pieces, film frames) |
 | `deck.py` | Builds the PowerPoint, with its click animations and links |
-| `voice.py` | Records the narration in the course voice (uses the Course Factory voice project) |
+| `house_voice.py` | **The house voice**: voices a narration as the AB-620 Short was voiced (Chatterbox, imitating the course voice from `voice-reference/house-voice.wav`), and writes the same files as `voice.py`. `HOUSE-STYLE.md` says how |
+| `HOUSE-STYLE.md` | The house style: the voice, how a script is written, the light "paper" look, and how the Course Factory uses them |
+| `css/paper.css`, `js/paper-kit.js` | The light "paper" look and its building blocks (`PAPER`), used by `js/scenes-ab620-reel.js` |
+| `voice.py` | Records the narration in the Course Factory's older recipe (the films made before 16 December 2026) |
 | `music.py` | Makes the music bed from scratch, so there is no licence question |
 | `mix.py` | Joins picture, voice and music, and writes the website's copy |
 | `check-deck.ps1` | Opens the deck in PowerPoint and saves a picture of every slide |
