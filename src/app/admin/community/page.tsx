@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
-import { Plus, Users, Star } from 'lucide-react'
+import { Ban, Plus, Users, Star } from 'lucide-react'
 import { AdminPage, EmptyState, Loading, Notice, Pill, Segmented, ask, btnGhost, btnPrimary, field, label, small, card } from '@/components/admin/ui'
 import RichEditor, { RichText } from '@/components/academy/RichEditor'
 
@@ -13,6 +13,7 @@ interface Post {
   author: string; isTeam: boolean; createdAt: string; hidden: boolean; email: string; results?: AdminResults
 }
 interface Review { id: string; slug: string; email: string; name: string; rating: number; text: string; updatedAt: string; hidden: boolean }
+interface Refused { key: string; email: string; name: string; refused: number; blocked: boolean; reason: string; words: string; place: string; at: string }
 interface Space { scope: string; name: string }
 
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
@@ -24,9 +25,10 @@ const PRIMARY = btnPrimary
 const CARD = card
 
 export default function CommunityAdminPage() {
-  const [tab, setTab] = useState<'discussion' | 'publish' | 'reviews'>('discussion')
+  const [tab, setTab] = useState<'discussion' | 'publish' | 'reviews' | 'refused'>('discussion')
   const [posts, setPosts] = useState<Post[] | null>(null)
   const [reviews, setReviews] = useState<Review[]>([])
+  const [refused, setRefused] = useState<Refused[]>([])
   const [spaces, setSpaces] = useState<Space[]>([{ scope: 'community', name: 'Community' }])
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
@@ -47,7 +49,7 @@ export default function CommunityAdminPage() {
     const r = await fetch('/api/admin/community')
     if (!r.ok) { setError(`Could not load (${r.status})`); return }
     const d = await r.json()
-    setPosts(d.posts); setReviews(d.reviews); if (d.spaces) setSpaces(d.spaces)
+    setPosts(d.posts); setReviews(d.reviews); setRefused(d.refused || []); if (d.spaces) setSpaces(d.spaces)
   }, [])
   useEffect(() => { load() }, [load])
 
@@ -77,7 +79,7 @@ export default function CommunityAdminPage() {
     <AdminPage title="Community" description="Publish announcements, polls and quizzes, answer learners as the team, see every result, and hide or delete anything that should not be shown.">
       <div className="mb-4">
         <Segmented ariaLabel="Community sections" value={tab} onChange={t => { setTab(t); setNote('') }}
-          options={[{ key: 'discussion', label: 'Discussion', count: posts ? threads.length : undefined }, { key: 'publish', label: 'Publish' }, { key: 'reviews', label: 'Course reviews', count: posts ? reviews.length : undefined }]} />
+          options={[{ key: 'discussion', label: 'Discussion', count: posts ? threads.length : undefined }, { key: 'publish', label: 'Publish' }, { key: 'reviews', label: 'Course reviews', count: posts ? reviews.length : undefined }, { key: 'refused', label: 'Blocked', count: posts ? refused.filter(x => x.blocked).length : undefined }]} />
       </div>
       <Notice tone="error" onClose={() => setError('')}>{error}</Notice>
       <Notice tone="success" onClose={() => setNote('')}>{note}</Notice>
@@ -173,6 +175,24 @@ export default function CommunityAdminPage() {
             </article>
           ))}
           <Pager v={vt} />
+        </div>
+      )}
+
+      {posts && tab === 'refused' && (
+        <div className={`${CARD} divide-y divide-gray-200`}>
+          {refused.length === 0 && <EmptyState icon={Ban} title="Nobody is blocked." hint="Obscene and abusive words are refused by a fixed list before they appear. Who wrote them is shown here." />}
+          {refused.map(x => (
+            <div key={x.key} className="px-4 py-3.5">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-semibold text-gray-900">{x.name || x.email}</span>
+                <Pill tone={x.blocked ? 'bad' : 'neutral'}>{x.blocked ? 'Blocked' : x.refused ? 'Refused once' : 'Allowed again'}</Pill>
+                <span className="text-xs text-gray-500 break-all">{x.email} · {x.place} · {when(x.at)}</span>
+                {x.blocked && <button disabled={busy} onClick={async () => { if (await ask({ title: `Let ${x.name || x.email} write again?`, body: 'They can post in the community and leave reviews again.', yes: 'Allow again' })) act({ action: 'allowAgain', id: x.key }) }} className={`ml-auto ${btnGhost} ${small}`}>Allow again</button>}
+              </div>
+              <p className="mt-1 text-xs text-gray-600">{x.reason}</p>
+              <p className="text-sm text-gray-700 mt-1 whitespace-pre-line break-words">{x.words}</p>
+            </div>
+          ))}
         </div>
       )}
 

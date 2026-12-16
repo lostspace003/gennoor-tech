@@ -6,6 +6,7 @@ import { COMMUNITY_SCOPE, addPost, adminResults, castVote, deletePost, getPostRa
 import { htmlToText, sanitizeHtml } from '@/lib/rich-text'
 import { rateLimit } from '@/lib/rate-limit'
 import { noStore } from '@/lib/lms-guard'
+import { refuseWriting } from '@/lib/comment-blocks'
 
 export const dynamic = 'force-dynamic'
 
@@ -74,6 +75,11 @@ export async function POST(req: NextRequest) {
   if (parentId) {
     const parent = await getPostRaw(scope!, parentId)
     if (!parent || parent.parentId || parent.hidden) return NextResponse.json({ error: 'That topic is not available.' }, { status: 404 })
+  }
+  if (!admin) {
+    // Everything that would be shown, before it is cut: nothing may hide past the limit
+    const refused = await refuseWriting({ email: learner.email, name: learner.name, place: scope!, text: [title, html ? htmlToText(html) : String(b.body ?? ''), ...options].join('\n') })
+    if (refused) return NextResponse.json({ error: refused }, { status: 403 })
   }
   const post = await addPost({
     scope: scope!, parentId, title, body, html, email: learner.email, name: admin ? 'Gennoor team' : learner.name, kind, options,

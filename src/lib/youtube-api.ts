@@ -123,6 +123,15 @@ export async function insertReply(parentId: string, text: string): Promise<strin
   return String(j.id || '')
 }
 
+/**
+ * Takes a comment off our videos (comments.setModerationStatus, "rejected"), and with `ban` hides its writer from the
+ * channel: whatever they write later is rejected by YouTube itself. Neither can be undone from here: a hidden person is
+ * let back in YouTube Studio (Settings, Community moderation, Hidden users). 50 units.
+ */
+export async function removeComment(id: string, ban: boolean): Promise<void> {
+  await call('POST', 'comments/setModerationStatus', { id, moderationStatus: 'rejected', ...(ban ? { banAuthor: 'true' } : {}) })
+}
+
 /** Changes the words of a reply of ours (comments.update). */
 export async function updateReply(id: string, text: string): Promise<void> {
   await call('PUT', 'comments', { part: 'snippet' }, { id, snippet: { textOriginal: text } })

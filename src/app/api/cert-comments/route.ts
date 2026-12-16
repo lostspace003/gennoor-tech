@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCommentsBySlug, saveComment } from '@/lib/azure-storage'
 import { verifyLearnerSession } from '@/lib/learner-auth'
+import { refuseWriting } from '@/lib/comment-blocks'
 
 /**
  * Discussion threads under the practice-exam questions of the Claude certification courses.
@@ -65,6 +66,8 @@ export async function POST(req: NextRequest) {
     }
 
     const cleanContent = text.replace(/<[^>]*>/g, '')
+    const refused = await refuseWriting({ email: learner.email, name: learner.name, place: `exam question ${topic}`, text: `${text}\n${cleanContent}` })
+    if (refused) return NextResponse.json({ error: refused }, { status: 403 })
     const comment = await saveComment({
       slug: `cert-${topic}`,
       parentId: parentId ? String(parentId).slice(0, 64) : undefined,

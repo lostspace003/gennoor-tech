@@ -11,6 +11,7 @@ import { weeklyEmailTick } from '@/lib/newsletter-live'
 import { tick } from '@/lib/autopilot/engine'
 import { liveDeps } from '@/lib/autopilot/live'
 import { commentsTick } from '@/lib/linkedin-comments'
+import { youtubeGuardTick } from '@/lib/youtube-comments'
 import { snapshotReachDaily } from '@/lib/autopilot/reach-live'
 import { inboxTick } from '@/lib/student-inbox-live'
 import { courseUpdatesTick } from '@/lib/course-updates-live'
@@ -51,6 +52,9 @@ export async function runHeartbeat(): Promise<void> {
     // Comments on our LinkedIn posts: read new ones, draft replies, and post those that pass every check (owner, 13 December
     // 2026: "Fully automatic"; the switch is on the LinkedIn comments page). The rest wait for Approve.
     await run('linkedin-comments', () => commentsTick())
+    // Once an hour: obscene and abusive comments are taken off our YouTube videos by a fixed word rule, with no model
+    // (owner, 16 December 2026). Answers are still given once a day, by the morning run.
+    await run('youtube-guard', () => youtubeGuardTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))
     await run('social-scheduled', () => socialScheduleTick())
     await run('blog-scheduled', () => blogScheduleTick())

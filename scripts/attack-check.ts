@@ -544,6 +544,26 @@ async function main() {
       ['a', 'b', 'c', 'd'].every(id => Y.ytReplyProblems(Y.thanksLine(id), '', 'nice').length === 0), Y.ytThanks('hello sir', 'x'), Y.ytThanks('\u{1F621}', 'x'),
     ], [true, true, null, null])
     const C = await import('../src/lib/youtube-comments')
+    const M = await import('../src/lib/comment-rules')
+    const lv = (t: string) => M.commentRule(t)?.level || ''
+    is('the word rule: filth, abuse, slurs and threats block, in disguise and in Hindi too', ['Fuck you', 'f.u.c.k y.o.u', 'FUUUCK YOU', 'fu\u200bck you', 'you are a wh0re', 'send me nudes', 'I will kill you', 'madarchod', 'bhenchod hai tu', 'chutiya', '\u092E\u093E\u0926\u0930\u091A\u094B\u0926', 'suck my d1ck'].map(lv).filter(x => x !== 'block').length, 0)
+    is('a swear word alone only removes the comment; the second one blocks', [lv('this is fucking hard'), lv('sh1t audio'), lv('f**k'), M.verdictFor('what the fuck', 0)?.block, M.verdictFor('what the fuck', 1)?.block], ['remove', 'remove', 'remove', false, true])
+    is('criticism, technical words, names and places are never touched', ['Worst course ever, waste of money', 'This is stupid and useless', 'No video. Just audio', 'kill the process and restart', 'This exam will kill you', 'Can Content Safety detect porn and hate speech?', 'the FK column', 'Scunthorpe and Fukuoka', 'I am from Lund', 'Niki Lauda', 'Dick Smith, hello', 'sex ratio dataset', 'a b c d options', 'cockpit class assignment', 'Damn, this is good', 'Great assistant, thanks', 'Randi asked a question', '\u092C\u0939\u0941\u0924 \u0905\u091A\u094D\u091B\u093E'].filter(t => lv(t)), [])
+    const yc = (id: string, text: string, who: string, over = {}) => ({ id, videoId: 'abcdefghijk', author: 'V', authorChannelId: who, text, at: `2026-12-0${id.slice(-1)}`, status: 'new' as const, ...over })
+    const bad = { items: [yc('Ugobscene001', 'what the fuck', 'A'), yc('Ugobscene002', 'shit again', 'A'), yc('Ugobscene003', 'Fuck you', 'B'), yc('Ugobscene004', 'Nice video', 'C'), yc('Ugobscene005', 'what the fuck', 'D', { forced: true })] } as Parameters<typeof C.removeObscene>[0]
+    const calls: string[] = []
+    await C.removeObscene(bad, new Date(), async (id, ban) => { calls.push(`${id.slice(-1)}:${ban}`) })
+    await C.removeObscene(bad, new Date(), async id => { calls.push(`again ${id}`) })
+    is('YouTube: the obscene ones are removed once, a second swear or plain abuse blocks, the rest and what a person chose to answer stay', [calls, bad.items.map(c => c.status), bad.replies?.removed], [['1:false', '2:true', '3:true'], ['removed', 'removed', 'removed', 'new', 'new'], 3])
+    const stuck = { items: [yc('Ugobscene001', 'Fuck you', 'B')] } as typeof bad
+    let tries = 0
+    for (let i = 0; i < 5; i++) await C.removeObscene(stuck, new Date(), async () => { tries++; throw new Error('YouTube answered 400 (processingFailure)') })
+    is('one YouTube will not take is tried three times, never answered, and the page says so', [tries, stuck.items[0].status, /remove it on YouTube/.test(stuck.items[0].skipReason || '')], [3, 'skipped', true])
+    const rd = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
+    is('every place people write on our site asks the word rule before it saves, and an open form never blocks an address', [
+      ...['src/app/api/lms/discussion/route.ts', 'src/app/api/lms/reviews/route.ts', 'src/app/api/cert-comments/route.ts'].map(f => /refuseWriting\([\s\S]*(?:addPost|saveReview|saveComment)\(/.test(rd(f))),
+      /commentRule\([\s\S]*saveComment\(\{/.test(rd('src/app/api/blog-comments/route.ts')), /refuseWriting/.test(rd('src/app/api/blog-comments/route.ts')),
+    ], [true, true, true, true, false])
     const me = 'UC_J-GKdhUa7YpXEdt-6fDWQ', rep = (id: string, who: string, at: string, text: string) => ({ id: `Ugtop1234567.${id}`, authorChannelId: who, authorName: 'V', text, at })
     const thr = (who: string) => ({ id: 'Ugtop1234567', videoId: 'abcdefghijk', authorName: 'V', authorChannelId: who, text: 'Start', at: '2026-12-01', canReply: true, totalReplyCount: 3, replies: [] })
     const rs = [rep('aaaaaa', 'other', '2026-12-02', 'Where is lab 2?'), rep('bbbbbb', me, '2026-12-03', 'In chapter 3.'), rep('cccccc', 'other', '2026-12-04', 'And lab 4?')]

@@ -9,11 +9,11 @@ import { Play, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCi
 // are read and, with automatic replies on, a reply that passes every check is posted by itself; the rest wait here.
 // Spam and abuse are kept as skipped and never answered. The rules: lib/youtube-comment-gates.ts.
 
-type Status = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed'
+type Status = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed' | 'removed'
 interface Item {
   id: string; thread?: string; videoId: string; videoTitle?: string; author: string; text: string; at: string; status: Status
   draft?: string; draftError?: string; reply?: string; repliedAt?: string; editedAt?: string; auto?: boolean; held?: string
-  skipReason?: string; needsOwner?: boolean; error?: string; link: string
+  skipReason?: string; blocked?: boolean; needsOwner?: boolean; error?: string; link: string
 }
 interface Data {
   items: Item[]; checkedAt?: string; checkError?: string; running?: string
@@ -36,8 +36,9 @@ const STATUS: Record<Status, { l: string; c: string }> = {
   replied: { l: 'Replied', c: 'bg-emerald-100 text-emerald-800' },
   skipped: { l: 'Skipped', c: 'bg-gray-100 text-gray-700' },
   no_reply: { l: 'No reply needed', c: 'bg-gray-100 text-gray-700' },
+  removed: { l: 'Removed', c: 'bg-red-100 text-red-800' },
 }
-const TABS = [{ k: 'all', l: 'All' }, { k: 'open', l: 'To answer' }, { k: 'owner', l: 'Needs the owner' }, { k: 'replied', l: 'Replied' }, { k: 'no_reply', l: 'No reply needed' }, { k: 'skipped', l: 'Skipped' }] as const
+const TABS = [{ k: 'all', l: 'All' }, { k: 'open', l: 'To answer' }, { k: 'owner', l: 'Needs the owner' }, { k: 'replied', l: 'Replied' }, { k: 'no_reply', l: 'No reply needed' }, { k: 'skipped', l: 'Skipped' }, { k: 'removed', l: 'Removed' }] as const
 const isOpen = (s: Status) => s === 'new' || s === 'failed'
 
 export default function YouTubeCommentsPage() {
@@ -119,7 +120,7 @@ export default function YouTubeCommentsPage() {
           <div className="min-w-0 flex-1 text-xs text-gray-600 leading-relaxed">
             <p className="font-semibold text-gray-900 text-[13px]">Automatic replies: {data.auto.on ? 'on' : 'off'}</p>
             <p className="mt-0.5">{data.auto.on
-              ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Praise gets a short thank-you. Anything else waits below.'
+              ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Praise gets a short thank-you. Anything else waits below. Obscene and abusive comments are removed within the hour by a fixed list of words.'
               : 'Every reply waits below until you press Post reply.'}</p>
             {data.lastRun && <p className="mt-1 text-gray-500">Last run {ago(data.lastRun.at)} ({data.lastRun.by === 'button' ? 'Run now' : data.lastRun.by === 'catch-up' ? 'evening run' : 'morning run'}): {data.lastRun.summary.join(' · ') || 'nothing to do'}</p>}
             {data.checkError && <p className="mt-1 text-red-700">Last read failed: {data.checkError}</p>}
@@ -169,6 +170,8 @@ export default function YouTubeCommentsPage() {
                   <p className="mt-1 whitespace-pre-wrap break-words">{c.reply}</p>
                   <button onClick={() => setEditing(e => ({ ...e, [c.id]: true }))} disabled={!!busy} className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50"><PenLine className="w-3.5 h-3.5" />Edit reply</button>
                 </div>
+              ) : c.status === 'removed' ? (
+                <p className="mt-3 text-xs text-gray-600">Taken off YouTube by the word rule. {c.skipReason}{c.blocked ? ' The writer is blocked. To let them back: YouTube Studio, Settings, Community moderation, Hidden users.' : ' A second one blocks the writer.'}</p>
               ) : c.status === 'skipped' || c.status === 'no_reply' ? (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {c.skipReason && <p className="text-xs text-gray-600">{c.skipReason}</p>}

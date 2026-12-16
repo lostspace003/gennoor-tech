@@ -1,8 +1,9 @@
 import { readBlob, writeBlob, foundry, recordSpend, textUsd, tokensOf, TEXT_MODEL } from '@/lib/social/studio'
 import { TRUTH, PLAIN } from '@/lib/writing-rules'
 import { cut } from '@/lib/safe-text'
+import { commentRule, verdictFor } from '@/lib/comment-rules'
 import { sendEmail } from '@/lib/email-service'
-import { YOUTUBE_CHANNEL_ID, isQuotaError, youtubeConfigured, listChannelThreads, listReplies, getVideos, insertReply, updateReply, type YtReply, type YtThread } from '@/lib/youtube-api'
+import { YOUTUBE_CHANNEL_ID, isQuotaError, youtubeConfigured, listChannelThreads, listReplies, getVideos, insertReply, removeComment, updateReply, type YtReply, type YtThread } from '@/lib/youtube-api'
 import {
   YT_AUTO_WINDOW_MS, YT_CODE, cleanYtDraft, cleanYtTyped, isVideoId, isYtCommentId, readDecision, thanksLine, ytNoReplyReason, ytReplyProblems, ytSpamReason, ytThanks, ytUnsupported,
 } from '@/lib/youtube-comment-gates'
@@ -22,15 +23,23 @@ const FIRST_LOOK_DAYS = 30
 /** Pages of 100 threads read per run, at most. */
 const MAX_PAGES = 5
 /** Drafts written per run, so a burst of comments does not become a burst of model calls. */
-const DRAFTS_PER_RUN = 40
+const DRAFTS_PER_RUN = 190
+/** How many are written at the same time, so a full day's run ends well within its lock. */
+const DRAFTS_AT_ONCE = 6
 /** Replies posted by themselves per run. */
-const AUTO_PER_RUN = 30
-/** Replies a day, by itself and by a person together: this only stops a runaway. */
-export const YT_REPLIES_A_DAY = 50
+const AUTO_PER_RUN = 190
+/**
+ * Replies a day, by itself and by a person together (owner, 16 December 2026: 190). A reply costs 50 of the 10,000 units a
+ * day, so 190 is 9,500 and leaves a little for reading. A comment taken away costs 50 too and counts in the same 190.
+ */
+export const YT_REPLIES_A_DAY = 190
+/** Comments taken away per run, and how often one that YouTube does not take is tried. */
+const REMOVALS_PER_RUN = 50
+const REMOVE_TRIES = 3
 /** A run that started this long ago and never finished is taken as dead. */
 const RUN_LOCK_MS = 15 * 60_000
 
-export type YtStatus = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed'
+export type YtStatus = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed' | 'removed'
 
 export interface YtComment {
   /** The comment's id on YouTube. */
@@ -63,6 +72,10 @@ export interface YtComment {
   /** The owner pressed "Answer after all": the writer may only reply or hand it to the owner. */
   forced?: boolean
   error?: string
+  /** Taken off YouTube by the fixed word rule (lib/comment-rules.ts), and whether its writer was hidden from the channel. */
+  removedAt?: string
+  blocked?: boolean
+  removeTries?: number
 }
 
 /** Who started a run: the morning run, the evening catch-up (only after a morning read that failed), or "Run now". */
@@ -81,7 +94,9 @@ export interface YtStore {
   checkError?: string
   lastRun?: { at: string; by: YtRunBy; summary: string[] }
   running?: string
-  replies?: { day: string; count: number }
+  replies?: { day: string; count: number; removed?: number }
+  /** The hourly look for obscene comments. */
+  guardAt?: string
   /** Automatic replies: on unless switched off; only comments from `since` on are answered by themselves. */
   auto?: { on: boolean; since: string }
   /** Titles and descriptions of the videos the comments are on: the description is what a reply may point to. */
@@ -120,12 +135,12 @@ const ours = (channelId?: string) => channelId === YOUTUBE_CHANNEL_ID
  * All of it is listed (owner, 16 December 2026), whatever its age; what we already answered on YouTube is listed as
  * replied. Every page is read each time (a page costs 1 unit of 10,000), because a new reply can come in an old thread.
  */
-async function sweep(s: YtStore, now: Date): Promise<string> {
+async function collect(s: YtStore, now: Date, pages: number): Promise<string> {
   // Which comment each reply of ours was written for
   const given = new Map(s.items.filter(x => x.replyId).map(x => [x.replyId!, x.id]))
   let pageToken: string | undefined
   let added = 0, seen = 0, answeredOnYoutube = 0
-  for (let page = 0; page < MAX_PAGES; page++) {
+  for (let page = 0; page < pages; page++) {
     const { threads, next } = await listChannelThreads(pageToken)
     for (const t of threads) {
       seen++
@@ -135,7 +150,7 @@ async function sweep(s: YtStore, now: Date): Promise<string> {
         const known = s.items.find(x => x.id === c.id)
         if (!known) { s.items.unshift(c); added++; continue }
         // Answered on YouTube itself in the meantime: take it as replied, and do not answer twice.
-        if (c.status === 'replied' && known.status !== 'replied') {
+        if (c.status === 'replied' && known.status !== 'replied' && known.status !== 'removed') {
           Object.assign(known, { status: 'replied', reply: c.reply, replyId: c.replyId, repliedAt: c.repliedAt, auto: false, held: undefined, error: undefined, skipReason: undefined, needsOwner: undefined })
           answeredOnYoutube++
         }
@@ -144,9 +159,65 @@ async function sweep(s: YtStore, now: Date): Promise<string> {
     if (!next) break
     pageToken = next
   }
+  return `read ${seen} threads: ${added} new${answeredOnYoutube ? `, ${answeredOnYoutube} answered on YouTube meanwhile` : ''}`
+}
+
+/** The whole reading of the daily run. */
+async function sweep(s: YtStore, now: Date): Promise<string> {
+  const said = await collect(s, now, MAX_PAGES)
   s.checkedAt = now.toISOString()
   s.checkError = undefined
-  return `read ${seen} threads: ${added} new${answeredOnYoutube ? `, ${answeredOnYoutube} answered on YouTube meanwhile` : ''}`
+  return said
+}
+
+/** Is this one for the fixed word rule? Not when it is gone already, or a person chose to answer it. */
+const obscene = (c: YtComment) => c.status !== 'removed' && !c.forced && !!commentRule(c.text)
+
+/**
+ * The fixed rule for obscene and abusive comments (owner, 16 December 2026), with no model: the comment is taken off
+ * YouTube, and its writer is hidden from the channel, at once for filth, abuse, slurs and threats, and at the second
+ * swear word. Changes `s` only. Exported for the checks, which give their own `remove`.
+ */
+export async function removeObscene(s: YtStore, now: Date, remove: (id: string, ban: boolean) => Promise<void> = removeComment): Promise<string> {
+  let gone = 0, blocked = 0, failed = 0
+  for (const c of s.items.filter(x => obscene(x) && (x.removeTries || 0) < REMOVE_TRIES).sort((a, b) => a.at.localeCompare(b.at))) {
+    if (gone + failed >= REMOVALS_PER_RUN) break
+    const before = c.authorChannelId ? s.items.filter(x => x.status === 'removed' && x.authorChannelId === c.authorChannelId).length : 0
+    const v = verdictFor(c.text, before)!
+    try {
+      await remove(c.id, v.block)
+      Object.assign(c, { status: 'removed', removedAt: now.toISOString(), blocked: v.block, skipReason: v.reason, draft: '', held: undefined, needsOwner: undefined, error: undefined })
+      const today = day(now), r = s.replies?.day === today ? s.replies : { day: today, count: 0 }
+      s.replies = { ...r, removed: (r.removed || 0) + 1 }
+      gone++; if (v.block) blocked++
+    } catch (e) {
+      // Never answered either way. A used-up allowance is not a try: the next look does it.
+      c.status = 'skipped'; c.draft = ''; c.skipReason = `${v.reason} YouTube has not taken it away yet.`
+      if (isQuotaError(e)) return `removed ${gone}, the rest wait (YouTube's daily allowance is used up)`
+      c.removeTries = (c.removeTries || 0) + 1
+      if (c.removeTries >= REMOVE_TRIES) c.skipReason = `${v.reason} YouTube did not take it away: remove it on YouTube.`
+      failed++
+    }
+  }
+  return `removed ${gone} obscene, ${blocked} writers blocked${failed ? `, ${failed} not taken by YouTube` : ''}`
+}
+
+/**
+ * Once an hour, from the heartbeat: the newest comments are read and the obscene ones taken away, so they do not stand
+ * until the next morning's run. Nothing is answered here, and the daily run's own marks are left alone.
+ */
+export async function youtubeGuardTick(now = new Date()): Promise<string[]> {
+  if (!youtubeConfigured()) return ['not set up']
+  const s = await loadYtComments()
+  if (s.guardAt && now.getTime() - Date.parse(s.guardAt) < 55 * 60_000) return ['looked within the hour']
+  if (s.running && now.getTime() - Date.parse(s.running) < RUN_LOCK_MS) return ['a run is going']
+  s.guardAt = now.toISOString()
+  const out: string[] = []
+  try { out.push(await collect(s, now, 1)) } catch (e) { out.push(`reading failed: ${why(e)}`) }
+  out.push(await removeObscene(s, now))
+  s.items.sort((a, b) => b.at.localeCompare(a.at))
+  await save(s)
+  return out
 }
 
 /**
@@ -262,7 +333,8 @@ async function postReply(s: YtStore, c: YtComment, words: string, now = new Date
   const edit = c.status === 'replied' && !!c.replyId
   const today = day(now)
   const used = s.replies?.day === today ? s.replies.count : 0
-  if (!edit && used >= YT_REPLIES_A_DAY) return { error: `${YT_REPLIES_A_DAY} replies today already. Try again tomorrow.` }
+  const removed = s.replies?.day === today ? s.replies.removed || 0 : 0
+  if (!edit && used + removed >= YT_REPLIES_A_DAY) return { error: `${YT_REPLIES_A_DAY} replies today already. Try again tomorrow.` }
   try {
     if (edit) {
       if (!isYtCommentId(c.replyId)) return { error: 'Our reply cannot be named to YouTube.' }
@@ -273,7 +345,7 @@ async function postReply(s: YtStore, c: YtComment, words: string, now = new Date
     const id = await insertReply(c.threadId || c.id, words)
     c.status = 'replied'; c.reply = words; c.repliedAt = now.toISOString(); c.error = undefined; c.held = undefined; c.skipReason = undefined; c.needsOwner = undefined
     if (isYtCommentId(id)) c.replyId = id
-    s.replies = { day: today, count: used + 1 }
+    s.replies = { day: today, count: used + 1, ...(removed ? { removed } : {}) }
     return {}
   } catch (e) {
     c.error = why(e)
@@ -324,12 +396,13 @@ export async function youtubeCommentsRun(by: YtRunBy = 'schedule', now = new Dat
   const out: string[] = []
   try {
     try { out.push(await sweep(s, now)) } catch (e) { s.checkError = isQuotaError(e) ? YT_QUOTA_NOTE : why(e); out.push(`reading failed: ${s.checkError}`) }
+    out.push(await removeObscene(s, now))
     const todo = s.items.filter(c => c.status === 'new' && c.draft === undefined && !c.draftError).slice(0, DRAFTS_PER_RUN)
     const spam = todo.filter(c => { const r = ytSpamReason(c.text); if (r) { c.status = 'skipped'; c.skipReason = r; c.draft = '' } return !!r })
     const plain = todo.filter(c => { if (spam.includes(c)) return false; const r = ytNoReplyReason(c.text); if (!r) return false; const thanks = ytThanks(c.text, c.id); if (thanks) c.draft = thanks; else { c.status = 'no_reply'; c.skipReason = r; c.draft = '' } return true })
     const toDraft = todo.filter(c => !spam.includes(c) && !plain.includes(c))
     try { await readVideos(s, s.items.filter(c => c.status !== 'skipped').slice(0, 200).map(c => c.videoId)) } catch (e) { out.push(`video details failed: ${isQuotaError(e) ? YT_QUOTA_NOTE : why(e)}`) }
-    for (const c of toDraft) await draftOne(c, s.videos?.[c.videoId], !!c.forced)
+    for (let i = 0; i < toDraft.length; i += DRAFTS_AT_ONCE) await Promise.all(toDraft.slice(i, i + DRAFTS_AT_ONCE).map(c => draftOne(c, s.videos?.[c.videoId], !!c.forced)))
     const n = (st: YtStatus) => toDraft.filter(c => c.status === st).length
     out.push(`looked at ${todo.length}: ${toDraft.filter(c => c.status === 'new' && c.draft && !c.needsOwner).length} replies written, ${toDraft.filter(c => c.needsOwner).length} need the owner, ${plain.length + n('no_reply')} need no reply, ${spam.length + n('skipped')} skipped as spam or abuse`)
     try { out.push(await autoReply(s, now)) } catch (e) { out.push(`auto replies failed: ${why(e)}`) }
@@ -359,8 +432,9 @@ export async function morningEmail(s: YtStore, now: Date, send: typeof sendEmail
   const from = s.digest?.at ? Date.parse(s.digest.at) : now.getTime() - 86_400_000
   const posted = s.items.filter(c => c.auto && c.repliedAt && Date.parse(c.repliedAt) > from)
   const waiting = s.items.filter(c => (c.status === 'new' || c.status === 'failed') && (c.held || c.needsOwner || c.status === 'failed') && Date.parse(c.at) > from - 86_400_000)
+  const removed = s.items.filter(c => c.status === 'removed' && c.removedAt && Date.parse(c.removedAt) > from)
   s.digest = { day: today, at: now.toISOString() }
-  if (!posted.length && !waiting.length) return 'email: nothing to report'
+  if (!posted.length && !waiting.length && !removed.length) return 'email: nothing to report'
   const row = (c: YtComment, body: string) => {
     const link = ytWithLink(c).link
     return `<tr><td style="padding:10px 0;border-top:1px solid #e5e7eb;vertical-align:top"><b>${esc(c.author)}</b>${c.videoTitle ? ` on <i>${esc(cut(c.videoTitle, 120))}</i>` : ''}: ${esc(cut(c.text, 300))}${body}${link ? `<br><a href="${esc(link)}">Open on YouTube</a>` : ''}</td></tr>`
@@ -370,6 +444,7 @@ export async function morningEmail(s: YtStore, now: Date, send: typeof sendEmail
 <p>${posted.length} ${posted.length === 1 ? 'reply was' : 'replies were'} posted by themselves on YouTube today${waiting.length ? `, and ${waiting.length} ${waiting.length === 1 ? 'comment waits' : 'comments wait'} for you` : ''}.</p>
 ${posted.length ? `<table style="width:100%;border-collapse:collapse">${posted.map(c => row(c, `<br>Our reply: ${esc(c.reply || '')}`)).join('')}</table>` : ''}
 ${waiting.length ? `<p style="margin-top:18px"><b>Waiting for you</b> (in Admin centre, YouTube comments):</p><table style="width:100%;border-collapse:collapse">${waiting.map(c => row(c, `<br><span style="color:#555">${esc(why_(c))}</span>${c.draft ? `<br>Drafted reply: ${esc(c.draft)}` : ''}`)).join('')}</table>` : ''}
+${removed.length ? `<p style="margin-top:18px"><b>Taken away by the word rule</b>. To let a blocked person back: YouTube Studio, Settings, Community moderation, Hidden users.</p><table style="width:100%;border-collapse:collapse">${removed.map(c => row(c, `<br><span style="color:#555">${esc(c.skipReason || '')}${c.blocked ? ' The writer is blocked.' : ''}</span>`)).join('')}</table>` : ''}
 <p style="color:#666;font-size:12px">Automatic replies can be switched off on the YouTube comments page of the admin centre.</p></div>`
   await send({ from: process.env.EMAIL_FROM_INFO || 'info@gennoor.com', to: process.env.EMAIL_ADMIN || 'admin@gennoor.com', subject: `YouTube: ${posted.length} ${posted.length === 1 ? 'reply' : 'replies'} posted today${waiting.length ? `, ${waiting.length} waiting` : ''}`, html })
   return `email: ${posted.length} posted, ${waiting.length} waiting`
@@ -398,6 +473,7 @@ export async function ytCommentAction(id: unknown, action: YtAction, text?: unkn
   const s = await loadYtComments()
   const c = s.items.find(x => x.id === id)
   if (!c) return { ok: false, error: 'Unknown comment.' }
+  if (c.status === 'removed') return { ok: false, error: 'This comment was taken off YouTube. That cannot be undone.' }
 
   if (action === 'skip') { if (c.status === 'replied') return { ok: false, error: 'This comment already has our reply.' }; c.status = 'skipped'; c.skipReason = c.skipReason || 'Left alone by a person.' }
   else if (action === 'restore') {
