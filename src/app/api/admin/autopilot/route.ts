@@ -55,6 +55,7 @@ export async function PATCH(req: NextRequest) {
   if (b.profileMode === 'reshare' || b.profileMode === 'own') c.profileMode = b.profileMode
   // The weekly plan (owner, 13 December 2026): which days and times, checked like the slots above.
   if (b.plan === 'weekly' || b.plan === 'daily') c.plan = b.plan
+  if (typeof b.moreSources === 'boolean') c.moreSources = b.moreSources
   if (b.week && typeof b.week === 'object') {
     const times = (v: unknown) => (Array.isArray(v) ? v : []).filter((x: any) => x && Number.isInteger(x.dow) && x.dow >= 0 && x.dow <= 6 && typeof x.time === 'string' && HHMM.test(x.time)).slice(0, 7).map((x: any) => ({ dow: x.dow as number, time: x.time as string }))
     const w = { ...c.week }

@@ -18,7 +18,7 @@ interface Config {
   enabled: boolean; mode: 'auto' | 'review'; tz: string; weekdaySlots: SlotCfg[]; weekendSlots: SlotCfg[]; targets: { organization: boolean; member: boolean }
   profileMode?: 'reshare' | 'own'; staggerMinutes: number; researchTime: string; digestTime: string; draftLeadMinutes: number; missedGraceMinutes: number
   topics: string[]; avoid: string[]; avoidKeywords: string[]; weekendTheme: string; alertEmail: string; dailyMax: number; minGapMinutes: number; maxRegens: number
-  quietDates?: string[]
+  quietDates?: string[]; moreSources?: boolean
 }
 interface Target { status: string; at: string; attempts: number; urn?: string; reason?: string; commentError?: string; commentTries?: number }
 interface Slot { id: string; date: string; at: string; kind: Kind; weekend: boolean; topic?: { title: string; angle: string; hook?: string; vendor?: string; heat?: number; sources: { title: string; url: string }[] }; draftId?: string; status: string; reason?: string; manual?: boolean; ownDraft?: boolean; regens: number; targets: Partial<Record<'organization' | 'member', Target>>; stream?: 'profile' | 'page'; postType?: string; subject?: { title: string }; rating?: { score: number; target: number; scores: number[]; rewrites: number; reasons: string[]; fixes: string[] } }
@@ -235,6 +235,7 @@ export default function AutopilotPage() {
             <label>Skip a post if later than (min)<input type="number" value={cfg.missedGraceMinutes} onChange={e => set({ missedGraceMinutes: Number(e.target.value) })} className={field} /></label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.organization} onChange={e => set({ targets: { ...cfg.targets, organization: e.target.checked } })} />Post to the company page</label>
             <label className="flex items-center gap-2 col-span-1 text-xs text-gray-700"><input type="checkbox" checked={cfg.targets.member} onChange={e => set({ targets: { ...cfg.targets, member: e.target.checked } })} />Post to my profile</label>
+            <label className="flex items-center gap-2 col-span-2 text-xs text-gray-700"><input type="checkbox" checked={cfg.moreSources === true} onChange={e => set({ moreSources: e.target.checked })} />Also read my Microsoft Learn transcript and the AI Academy courses<InfoTip text="Off unless you turn it on. When on, the weekly plan reads your public Microsoft Learn transcript once a day (exams passed, certifications, modules and hours, and new exams as career posts) and adds the AI Academy courses on gennoor.com after your own courses. It applies within half an hour." /></label>
           </div>
           <div className="space-y-3">
             <label className="block text-xs text-gray-500">Topic areas (one per line)<textarea rows={7} value={cfg.topics.join('\n')} onChange={e => set({ topics: e.target.value.split('\n') })} className={field} /></label>

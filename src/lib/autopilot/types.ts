@@ -83,6 +83,12 @@ export interface Config {
    * See `src/lib/autopilot/critic.ts`.
    */
   critic: CriticCfg
+  /**
+   * More sources for the weekly plan (owner, 16 December 2026: add them "but don't enable"): the Microsoft Learn
+   * transcript, read once a day for the fact sheet and new exams, and the AI Academy courses on gennoor.com. Off unless
+   * the owner turns it on, on the Autopilot page. See `src/lib/autopilot/catalogue.ts` and `learn.ts`.
+   */
+  moreSources?: boolean
 }
 
 export const DEFAULT_CONFIG: Config = {
