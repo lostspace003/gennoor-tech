@@ -31,7 +31,7 @@ The sources of the Short are `narration/ab620.json` (its words) and `js/scenes-a
 | Whose voice | The course voice, imitated from two lines the Course Factory recorded: `voice-reference/house-voice.wav` (14 seconds, 24 kHz mono). Never another person's voice, never a paid service. |
 | The model | Chatterbox (Resemble AI, MIT licence: free for any use). Runs on a graphics card if there is one, otherwise on the processor. |
 | The read | `exaggeration 0.35`, `cfg_weight 0.35`, `temperature 0.7`: calm and unhurried. Lower numbers read calmer and slower. Keep them. |
-| The check | Every take is listened back to with Whisper. Up to three takes; the one heard closest to its words is kept. `imperfect` in the report must be empty. |
+| The check | Every take is listened back to with Whisper. Up to three takes; the one heard closest to its words is kept. `imperfect` in the report must be empty, or list only a spelling (Whisper writes American English: "practise" is heard as "practice"). |
 | The pauses | 0.7 s before the first line, 0.3 to 0.4 s between lines (0.35 unless a line says `pad`), 3 s after the last. |
 | The finish | Rumble out, a little warmth, gentle compression, -16 LUFS, 44.1 kHz mono. Then the music from `music.py` under it. |
 
@@ -126,7 +126,7 @@ owner or by Claude Code running in that folder.
     .venv-house\Scripts\python -m pip install chatterbox-tts faster-whisper soundfile
 
 - Without an NVIDIA graphics card, use `https://download.pytorch.org/whl/cpu` in the first install instead. It works,
-  more slowly (on GitHub's machines, about a minute a line).
+  more slowly: on GitHub's machines each take of a line took about a minute and a half.
 - `ffmpeg` must be on the PATH (`C:\Users\losts\ffmpeg\bin`).
 - The first run downloads the two models (Chatterbox and Whisper, several gigabytes) from Hugging Face, once.
 - Check it, in the repository: `<Course Factory>\voice\.venv-house\Scripts\python scripts\show\house_voice.py house-sample`,
