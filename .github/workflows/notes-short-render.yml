@@ -29,7 +29,9 @@ jobs:
           python-version: '3.11'
       - name: Voice (the course voice imitated from its own recorded lines; the owner's PC is not reachable)
         run: |
-          python -m pip install --quiet chatterbox-tts faster-whisper soundfile numpy
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
           python scripts/show/voice-sample.py notes
       - name: Stills, film, music, mix
         env:
