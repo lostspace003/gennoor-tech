@@ -1,0 +1,596 @@
+{
+ "film": "promo-fabric",
+ "duration": 46.1,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "f1",
+   "text": "Your data arrives all day, but most reports only tell you what happened yesterday.",
+   "start": 0.7,
+   "end": 5.919,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.7,
+     "end": 0.9
+    },
+    {
+     "w": "data",
+     "start": 0.9,
+     "end": 1.16
+    },
+    {
+     "w": "arrives",
+     "start": 1.16,
+     "end": 1.78
+    },
+    {
+     "w": "all",
+     "start": 1.78,
+     "end": 2.16
+    },
+    {
+     "w": "day,",
+     "start": 2.16,
+     "end": 2.5
+    },
+    {
+     "w": "but",
+     "start": 2.72,
+     "end": 3.0
+    },
+    {
+     "w": "most",
+     "start": 3.0,
+     "end": 3.28
+    },
+    {
+     "w": "reports",
+     "start": 3.28,
+     "end": 3.74
+    },
+    {
+     "w": "only",
+     "start": 3.74,
+     "end": 4.16
+    },
+    {
+     "w": "tell",
+     "start": 4.16,
+     "end": 4.42
+    },
+    {
+     "w": "you",
+     "start": 4.42,
+     "end": 4.64
+    },
+    {
+     "w": "what",
+     "start": 4.64,
+     "end": 4.82
+    },
+    {
+     "w": "happened",
+     "start": 4.82,
+     "end": 5.16
+    },
+    {
+     "w": "yesterday.",
+     "start": 5.16,
+     "end": 5.58
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "text": "What if an AI model could work on that data as it arrives, and show you what it finds, live?",
+   "start": 6.269,
+   "end": 13.335,
+   "words": [
+    {
+     "w": "What",
+     "start": 6.269,
+     "end": 6.509
+    },
+    {
+     "w": "if",
+     "start": 6.509,
+     "end": 6.849
+    },
+    {
+     "w": "an",
+     "start": 6.849,
+     "end": 7.149
+    },
+    {
+     "w": "AI",
+     "start": 7.149,
+     "end": 7.609
+    },
+    {
+     "w": "model",
+     "start": 7.609,
+     "end": 8.009
+    },
+    {
+     "w": "could",
+     "start": 8.009,
+     "end": 8.389
+    },
+    {
+     "w": "work",
+     "start": 8.389,
+     "end": 8.709
+    },
+    {
+     "w": "on",
+     "start": 8.709,
+     "end": 8.969
+    },
+    {
+     "w": "that",
+     "start": 8.969,
+     "end": 9.169
+    },
+    {
+     "w": "data",
+     "start": 9.169,
+     "end": 9.549
+    },
+    {
+     "w": "as",
+     "start": 9.549,
+     "end": 10.129
+    },
+    {
+     "w": "it",
+     "start": 10.129,
+     "end": 10.309
+    },
+    {
+     "w": "arrives,",
+     "start": 10.309,
+     "end": 10.649
+    },
+    {
+     "w": "and",
+     "start": 10.649,
+     "end": 11.289
+    },
+    {
+     "w": "show",
+     "start": 11.289,
+     "end": 11.529
+    },
+    {
+     "w": "you",
+     "start": 11.529,
+     "end": 11.709
+    },
+    {
+     "w": "what",
+     "start": 11.709,
+     "end": 11.889
+    },
+    {
+     "w": "it",
+     "start": 11.889,
+     "end": 12.069
+    },
+    {
+     "w": "finds,",
+     "start": 12.069,
+     "end": 12.549
+    },
+    {
+     "w": "live?",
+     "start": 12.549,
+     "end": 13.089
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "text": "That's what this course builds, on Microsoft Fabric, as one real project.",
+   "start": 13.735,
+   "end": 19.437,
+   "words": [
+    {
+     "w": "That's",
+     "start": 13.735,
+     "end": 14.235
+    },
+    {
+     "w": "what",
+     "start": 14.235,
+     "end": 14.435
+    },
+    {
+     "w": "this",
+     "start": 14.435,
+     "end": 14.735
+    },
+    {
+     "w": "course",
+     "start": 14.735,
+     "end": 15.055
+    },
+    {
+     "w": "builds,",
+     "start": 15.055,
+     "end": 15.495
+    },
+    {
+     "w": "on",
+     "start": 15.495,
+     "end": 16.115
+    },
+    {
+     "w": "Microsoft",
+     "start": 16.115,
+     "end": 16.695
+    },
+    {
+     "w": "Fabric,",
+     "start": 16.695,
+     "end": 17.295
+    },
+    {
+     "w": "as",
+     "start": 17.295,
+     "end": 18.035
+    },
+    {
+     "w": "one",
+     "start": 18.035,
+     "end": 18.335
+    },
+    {
+     "w": "real",
+     "start": 18.335,
+     "end": 18.715
+    },
+    {
+     "w": "project.",
+     "start": 18.715,
+     "end": 19.155
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "text": "And it takes you there in three steps.",
+   "start": 19.787,
+   "end": 22.227,
+   "words": [
+    {
+     "w": "And",
+     "start": 19.787,
+     "end": 20.007
+    },
+    {
+     "w": "it",
+     "start": 20.007,
+     "end": 20.127
+    },
+    {
+     "w": "takes",
+     "start": 20.127,
+     "end": 20.407
+    },
+    {
+     "w": "you",
+     "start": 20.407,
+     "end": 20.647
+    },
+    {
+     "w": "there",
+     "start": 20.647,
+     "end": 20.967
+    },
+    {
+     "w": "in",
+     "start": 20.967,
+     "end": 21.227
+    },
+    {
+     "w": "three",
+     "start": 21.227,
+     "end": 21.527
+    },
+    {
+     "w": "steps.",
+     "start": 21.527,
+     "end": 21.907
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "text": "First, you train a model on your data, inside Fabric.",
+   "start": 22.578,
+   "end": 26.617,
+   "words": [
+    {
+     "w": "First,",
+     "start": 22.578,
+     "end": 23.018
+    },
+    {
+     "w": "you",
+     "start": 23.518,
+     "end": 23.617
+    },
+    {
+     "w": "train",
+     "start": 23.617,
+     "end": 23.957
+    },
+    {
+     "w": "a",
+     "start": 23.957,
+     "end": 24.137
+    },
+    {
+     "w": "model",
+     "start": 24.137,
+     "end": 24.378
+    },
+    {
+     "w": "on",
+     "start": 24.378,
+     "end": 24.678
+    },
+    {
+     "w": "your",
+     "start": 24.678,
+     "end": 24.837
+    },
+    {
+     "w": "data,",
+     "start": 24.837,
+     "end": 25.218
+    },
+    {
+     "w": "inside",
+     "start": 25.498,
+     "end": 25.878
+    },
+    {
+     "w": "Fabric.",
+     "start": 25.878,
+     "end": 26.277
+    }
+   ]
+  },
+  {
+   "id": "f6",
+   "text": "Then, you serve it live, so it's ready the moment new data comes in.",
+   "start": 26.967,
+   "end": 32.236,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 26.967,
+     "end": 27.347
+    },
+    {
+     "w": "you",
+     "start": 27.647,
+     "end": 27.987
+    },
+    {
+     "w": "serve",
+     "start": 27.987,
+     "end": 28.307
+    },
+    {
+     "w": "it",
+     "start": 28.307,
+     "end": 28.467
+    },
+    {
+     "w": "live,",
+     "start": 28.467,
+     "end": 28.847
+    },
+    {
+     "w": "so",
+     "start": 29.347,
+     "end": 29.607
+    },
+    {
+     "w": "it's",
+     "start": 29.607,
+     "end": 29.947
+    },
+    {
+     "w": "ready",
+     "start": 29.947,
+     "end": 30.187
+    },
+    {
+     "w": "the",
+     "start": 30.187,
+     "end": 30.427
+    },
+    {
+     "w": "moment",
+     "start": 30.427,
+     "end": 30.687
+    },
+    {
+     "w": "new",
+     "start": 30.687,
+     "end": 31.167
+    },
+    {
+     "w": "data",
+     "start": 31.167,
+     "end": 31.427
+    },
+    {
+     "w": "comes",
+     "start": 31.427,
+     "end": 31.767
+    },
+    {
+     "w": "in.",
+     "start": 31.767,
+     "end": 32.087
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "text": "And finally, you track what it does on a real-time dashboard.",
+   "start": 32.586,
+   "end": 36.928,
+   "words": [
+    {
+     "w": "And",
+     "start": 32.586,
+     "end": 32.806
+    },
+    {
+     "w": "finally,",
+     "start": 32.806,
+     "end": 33.246
+    },
+    {
+     "w": "you",
+     "start": 33.466,
+     "end": 33.806
+    },
+    {
+     "w": "track",
+     "start": 33.806,
+     "end": 34.146
+    },
+    {
+     "w": "what",
+     "start": 34.146,
+     "end": 34.426
+    },
+    {
+     "w": "it",
+     "start": 34.426,
+     "end": 34.606
+    },
+    {
+     "w": "does",
+     "start": 34.606,
+     "end": 34.946
+    },
+    {
+     "w": "on",
+     "start": 34.946,
+     "end": 35.466
+    },
+    {
+     "w": "a",
+     "start": 35.466,
+     "end": 35.626
+    },
+    {
+     "w": "real-time",
+     "start": 35.651,
+     "end": 35.876
+    },
+    {
+     "w": "dashboard.",
+     "start": 36.126,
+     "end": 36.606
+    }
+   ]
+  },
+  {
+   "id": "f8",
+   "text": "The whole course is on our YouTube channel, and the playlist link is in the description.",
+   "start": 37.328,
+   "end": 42.75,
+   "words": [
+    {
+     "w": "The",
+     "start": 37.328,
+     "end": 37.548
+    },
+    {
+     "w": "whole",
+     "start": 37.548,
+     "end": 37.868
+    },
+    {
+     "w": "course",
+     "start": 37.868,
+     "end": 38.328
+    },
+    {
+     "w": "is",
+     "start": 38.328,
+     "end": 38.828
+    },
+    {
+     "w": "on",
+     "start": 38.828,
+     "end": 39.028
+    },
+    {
+     "w": "our",
+     "start": 39.028,
+     "end": 39.188
+    },
+    {
+     "w": "YouTube",
+     "start": 39.188,
+     "end": 39.528
+    },
+    {
+     "w": "channel,",
+     "start": 39.528,
+     "end": 39.988
+    },
+    {
+     "w": "and",
+     "start": 39.988,
+     "end": 40.608
+    },
+    {
+     "w": "the",
+     "start": 40.608,
+     "end": 40.748
+    },
+    {
+     "w": "playlist",
+     "start": 40.748,
+     "end": 41.048
+    },
+    {
+     "w": "link",
+     "start": 41.048,
+     "end": 41.428
+    },
+    {
+     "w": "is",
+     "start": 41.428,
+     "end": 41.748
+    },
+    {
+     "w": "in",
+     "start": 41.748,
+     "end": 41.888
+    },
+    {
+     "w": "the",
+     "start": 41.888,
+     "end": 41.988
+    },
+    {
+     "w": "description.",
+     "start": 41.988,
+     "end": 42.348
+    }
+   ]
+  }
+ ]
+}

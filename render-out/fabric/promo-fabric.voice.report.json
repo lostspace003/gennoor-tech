@@ -1,0 +1,24 @@
+{
+ "film": "promo-fabric",
+ "narration": "1fc44a53a0f0c142",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "f1": 1,
+  "f2": 1,
+  "f3": 3,
+  "f4": 2,
+  "f5": 1,
+  "f6": 1,
+  "f7": 1,
+  "f8": 1
+ },
+ "imperfect": []
+}
