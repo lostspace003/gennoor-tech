@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.960
+One AI agent is doing well, and now the business wants it to take on five more jobs.
+
+00:00:07.387 --> 00:00:14.567
+What if, instead of one overloaded agent, you had a team of agents that work together, safely?
+
+00:00:15.061 --> 00:00:22.801
+That's what Microsoft's AI-500 is about: designing multi-agent solutions on Azure.
+
+00:00:23.161 --> 00:00:28.861
+And the course takes one insurance company's claims platform through three stages.
+
+00:00:29.258 --> 00:00:36.198
+First, you design the team: agents that keep their state, split the work, and talk to each other.
+
+00:00:36.430 --> 00:00:45.470
+Then, you connect them to tools and data, through MCP servers, search and memory, and you secure every step.
+
+00:00:45.658 --> 00:00:53.938
+And finally, you run it in production: you trace it, check it, keep it within budget, and handle the bad night.
+
+00:00:54.305 --> 00:01:01.765
+The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.
