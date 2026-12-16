@@ -109,7 +109,7 @@ ab.push({
         <polygon points="150,30 254,90 254,210 150,270 46,210 46,90" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/></svg>
       <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff">
         <div><div style="font:700 18px/1 var(--pp-sans);letter-spacing:.24em;opacity:.85">MICROSOFT</div>
-        <div style="font:850 74px/1 var(--pp-sans);letter-spacing:-.04em;margin:10px 0 8px">AB-620</div>
+        <div style="font:850 58px/1 var(--pp-sans);letter-spacing:-.035em;margin:10px 0 8px">AB-620</div>
         <div style="font:650 18px/1 var(--pp-sans);opacity:.9">Course and exam</div></div></div>
       <div data-loop="spin" data-speed="18" style="position:absolute;inset:-26px"><svg viewBox="0 0 352 352" width="352" height="352"><circle cx="176" cy="176" r="170" fill="none" stroke="${PT.blue}" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"/></svg></div></div>
     <div class="abs pp-h3 center" data-b="4" data-fx="fade" style="left:${AX}px;width:${AW}px;top:572px;font-size:30px;line-height:1.22"><span class="type" data-dur="1.6" data-delay=".05">Designing and Building Integrated AI Solutions in Copilot Studio</span></div>
@@ -134,7 +134,7 @@ ab.push({
     <div class="abs pp-h1" data-b="0" data-fx="none" style="left:${AX - 2}px;top:230px">3 parts.</div>
     <div class="abs" data-b="1" data-fx="none" data-pad="40" style="left:${360 - CX}px;top:330px;width:364px;height:364px">
       <svg viewBox="0 0 364 364" width="364" height="364" style="overflow:visible"><circle cx="${CX}" cy="${CY}" r="${R0}" fill="none" stroke="rgba(29,36,51,.06)" stroke-width="46"/>${arcs}</svg>
-      <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:850 54px/1 var(--pp-sans);color:var(--pp-ink)">AB-620</div><div class="pp-p" style="font-size:18px;margin-top:6px">share of the exam</div></div></div></div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div style="font:850 38px/1 var(--pp-sans);letter-spacing:-.03em;color:var(--pp-ink)">AB-620</div><div class="pp-p" style="font-size:17px;margin-top:6px">share of<br>the exam</div></div></div></div>
     <div class="abs seq" data-b="1" data-o="1" data-fx="none" data-gap=".45" data-delay=".2" style="left:${AX}px;top:712px;width:${AW}px;display:grid;gap:10px">
       ${PARTS.map(([name, pct, tone], i) => `<div class="pp-row" style="gap:14px;height:42px"><span class="pp-num" style="width:38px;height:38px;font-size:19px;background:${PT[tone]}">${i + 1}</span><span class="pp-h3" style="font-size:25px">${name}</span><span style="margin-left:auto;font:800 24px/1 var(--pp-sans);color:${PT[tone]}">${pct}</span></div>`).join('')}</div>`,
 })
@@ -176,8 +176,8 @@ ab.push({
     ${partBar(2)}
     <div class="abs pp-h2" data-b="1" data-fx="rise" style="left:${AX - 2}px;top:228px">Integrate <span style="color:var(--pp-teal)">and extend</span></div>
     <div class="abs" data-b="2" data-fx="pop" style="left:${hub.x - 150}px;top:${hub.y - 150}px;width:300px;height:300px">
-      <div data-loop="spin" data-speed="-10" style="position:absolute;inset:0"><svg viewBox="0 0 300 300" width="300" height="300"><circle cx="150" cy="150" r="146" fill="none" stroke="${PT.teal}" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="6 12" stroke-linecap="round"/></svg></div>
-      <div style="position:absolute;left:150px;top:-24px;transform:translateX(-50%);white-space:nowrap" class="pp-chip">Your real systems</div></div>
+      <div data-loop="spin" data-speed="-10" style="position:absolute;inset:0"><svg viewBox="0 0 300 300" width="300" height="300"><circle cx="150" cy="150" r="146" fill="none" stroke="${PT.teal}" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="6 12" stroke-linecap="round"/></svg></div></div>
+    <div class="abs pp-p" data-b="2" data-fx="fade" style="left:${AX}px;top:290px;font-size:22px">Connect it to your <b style="color:var(--pp-ink)">real systems</b>.</div>
     ${node(3, 'plug', 'blue', 'Connectors', 180, 396)}
     ${node(4, 'server', 'violet', 'MCP servers', 534, 396)}
     ${node(5, 'brain-circuit', 'amber', 'Foundry IQ', 360, 712)}
