@@ -170,7 +170,7 @@ const node = (b, icon, tone, title, x, y) => `
       <div>${ppi(icon, 54, tone)}<div class="pp-h3" style="font-size:22px;margin-top:8px">${title}</div></div></div>`
 ab.push({
   id: 'integrate',
-  cues: [['a08', { 1: 'integrate', 2: 'systems', 3: 'connectors', 4: 'MCP', 5: 'Foundry' }], ['a09', { 6: 'several', 7: 'team' }]],
+  cues: [['a08', { 1: 'integrating', 2: 'systems', 3: 'connectors', 4: 'MCP', 5: 'Foundry' }], ['a09', { 6: 'several', 7: 'team' }]],
   bg: paper('#d5f3ee', 'blue'),
   fg: `
     ${partBar(2)}

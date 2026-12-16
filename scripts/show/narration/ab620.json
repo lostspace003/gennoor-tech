@@ -1,25 +1,82 @@
 {
   "film": "ab620",
-  "about": "YouTube Short that introduces Microsoft's AB-620 course and exam (Copilot Studio) and points to the AB-620 exam prep course. Facts from Microsoft's AB-620 study guide. 'text' is what the voice says; 'words' is how it is written in the timing and the captions file.",
+  "about": "YouTube Short that introduces Microsoft's AB-620 course and exam (Copilot Studio) and points to the AB-620 exam prep course. Facts from Microsoft's AB-620 study guide. 'text' is what the voice says; 'words' is how it is written in the timing and the captions file. Written as one continuous talk (owner, 16 December 2026: 'continuation of the speech'): each line leads into the next, with short pauses.",
   "lead": 0.7,
   "tail": 3.0,
   "reelTail": 3.4,
-  "voice": { "exaggeration": 0.35, "cfg_weight": 0.35, "temperature": 0.7, "takes": 3 },
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
   "lines": [
-    { "id": "a01", "pad": 0.6, "text": "Every day, your team answers the same questions. Where is my order? How many leave days do I have? How do I raise a request?" },
-    { "id": "a02", "pad": 0.7, "text": "What if an agent answered them for you, inside Teams, and could actually do the work, not just chat?" },
-    { "id": "a03", "pad": 0.6, "text": "You can build that agent yourself, in Microsoft Copilot Studio. You give it instructions, knowledge, and tools, right in your browser." },
-    { "id": "a04", "pad": 0.6, "text": "And Microsoft has a course and an exam just for this. A B six twenty: designing and building integrated AI solutions in Copilot Studio.",
-      "words": "And Microsoft has a course and an exam just for this. AB-620: designing and building integrated AI solutions in Copilot Studio." },
-    { "id": "a05", "pad": 0.5, "text": "It covers three parts." },
-    { "id": "a06", "pad": 0.55, "text": "Part one, and about half the exam: plan and configure. Decide who the agent signs in as, where it lives, and when a person must approve." },
-    { "id": "a07", "pad": 0.6, "text": "Then build workflows that handle errors, give the agent skills and memory, and choose the right model." },
-    { "id": "a08", "pad": 0.55, "text": "Part two: integrate and extend. Connect the agent to your real systems, with connectors, MCP servers, and Foundry IQ." },
-    { "id": "a09", "pad": 0.6, "text": "And when one agent is not enough, several agents can work together as a team." },
-    { "id": "a10", "pad": 0.55, "text": "Part three: test and manage. Build a test set, check the answers, and compare models before you switch." },
-    { "id": "a11", "pad": 0.7, "text": "Then ship it properly: inside a solution, with environment variables, and a pipeline from test to live." },
-    { "id": "a12", "pad": 0.7, "text": "That is the step from a chatbot that only talks, to an agent that does real work, safely." },
-    { "id": "a13", "pad": 0, "text": "Our A B six twenty exam prep course gets you ready for all three parts, step by step. The link is on your screen, and in the description.",
-      "words": "Our AB-620 exam prep course gets you ready for all three parts, step by step. The link is on your screen, and in the description." }
+    {
+      "id": "a01",
+      "pad": 0.35,
+      "text": "Every day, your team answers the same questions: where is my order, how many leave days do I have, how do I raise a request?"
+    },
+    {
+      "id": "a02",
+      "pad": 0.4,
+      "text": "Now imagine an agent that answers them for you, right inside Teams, and doesn't just chat, but gets the work done."
+    },
+    {
+      "id": "a03",
+      "pad": 0.35,
+      "text": "And the good news is, you can build that agent yourself, in Microsoft Copilot Studio, by giving it instructions, knowledge, and tools, right in your browser."
+    },
+    {
+      "id": "a04",
+      "pad": 0.35,
+      "text": "To learn it properly, Microsoft has a course and an exam just for this, called A B six twenty: designing and building integrated AI solutions in Copilot Studio.",
+      "words": "To learn it properly, Microsoft has a course and an exam just for this, called AB-620: designing and building integrated AI solutions in Copilot Studio."
+    },
+    {
+      "id": "a05",
+      "pad": 0.3,
+      "text": "It's built around three parts, so let's walk through them."
+    },
+    {
+      "id": "a06",
+      "pad": 0.3,
+      "text": "The first part is about half the exam, and it's all about planning and configuring: who the agent signs in as, where it lives, and when a person must approve."
+    },
+    {
+      "id": "a07",
+      "pad": 0.4,
+      "text": "From there, you build workflows that handle errors, give the agent skills and memory, and choose the right model for the job."
+    },
+    {
+      "id": "a08",
+      "pad": 0.3,
+      "text": "The second part is about integrating and extending, which means connecting the agent to your real systems, through connectors, MCP servers, and Foundry IQ."
+    },
+    {
+      "id": "a09",
+      "pad": 0.4,
+      "text": "And when one agent isn't enough, several agents can work together as a team."
+    },
+    {
+      "id": "a10",
+      "pad": 0.3,
+      "text": "The third part is testing and managing, where you build a test set, check the answers, and compare models before you switch."
+    },
+    {
+      "id": "a11",
+      "pad": 0.45,
+      "text": "And once it's ready, you ship it properly, inside a solution, with environment variables, and a pipeline that takes it from test to live."
+    },
+    {
+      "id": "a12",
+      "pad": 0.45,
+      "text": "Put together, that's the step from a chatbot that only talks, to an agent that does real work, safely."
+    },
+    {
+      "id": "a13",
+      "pad": 0,
+      "text": "So, to get there, our A B six twenty exam prep course gets you ready for all three parts, step by step, and the link is on your screen and in the description.",
+      "words": "So, to get there, our AB-620 exam prep course gets you ready for all three parts, step by step, and the link is on your screen and in the description."
+    }
   ]
 }
