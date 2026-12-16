@@ -3,7 +3,8 @@ import { isChromelessRoute, isEvaluateRoute } from '@/lib/chrome'
 /**
  * Links on the public website open in the same tab (owner, 16 December 2026: "any link i click on website it opens in
  * new tab, this should not happen ... only open link in new tab in main chatbot"). This takes back the rule of the day
- * before. The one exception is Buzz, the website's assistant: its links are marked data-new-tab.
+ * before. Two exceptions, marked data-new-tab: the links of Buzz, the website's
+ * assistant, and the course links inside a form (CoursePicker), so that what was typed is not lost (owner, same day).
  *
  * Does this page follow the rule? Not the admin centre, the CRM and the lesson players: they keep what each link says.
  */
