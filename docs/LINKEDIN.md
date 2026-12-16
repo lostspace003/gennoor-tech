@@ -389,6 +389,9 @@ who already work with AI, in plain text, and short.
   With no page app, or with `LINKEDIN_MEMBER_FEED=off`, the profile connection stays on the member app and asks for no
   feed scope (no first comments on the profile). The LinkedIn connection page says "Reconnect LinkedIn to enable first
   comments" while a saved token lacks the feed scope and a reconnect would bring it.
+  **One sign-in serves both** (16 December 2026): LinkedIn cancels an app's earlier approval when it is approved again with
+  other permissions, so connecting the page killed the profile's token ("Could not authenticate"). `withLiveMember` now uses
+  the page's token for the profile, and either Connect button asks for everything the page has.
 - **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner
   types there is posted exactly as written, right after the post, on the profile (`firstComment` on the draft,
   `src/lib/social/first-comment.ts`). Only its shape is checked: at most 1,250 characters, hidden characters taken out,

@@ -49,9 +49,12 @@ export async function GET(req: NextRequest) {
     const prev = await getLinkedInState()
     const expiresAt = new Date(Date.now() + token.expires_in * 1000).toISOString()
     if (forPage) {
-      // Page app: keep the member connection as is, add the page token and page.
+      // Page app: add the page token and page. When the profile is on the same app, this sign-in has just cancelled its
+      // older one, so the new token serves the profile too (the same person only: withLiveMember).
       const org = await fetchAdminOrg(token.access_token)
-      await saveLinkedInState({ ...prev, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgScope: token.scope || '', orgUrn: org?.urn || prev.orgUrn, orgName: org?.name || prev.orgName })
+      const who = await fetchMember(token.access_token).catch(() => null)
+      const first = who && !prev.accessToken ? { accessToken: token.access_token, expiresAt, scope: token.scope, memberApp: app, memberUrn: who.urn, memberName: who.name } : {}
+      await saveLinkedInState({ ...prev, ...first, pageMemberUrn: who?.urn, orgAccessToken: token.access_token, orgExpiresAt: expiresAt, orgScope: token.scope || '', orgUrn: org?.urn || prev.orgUrn, orgName: org?.name || prev.orgName })
     } else {
       const member = await fetchMember(token.access_token)
       const org = (token.scope || '').includes('w_organization_social') ? await fetchAdminOrg(token.access_token) : null
