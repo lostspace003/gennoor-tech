@@ -11,6 +11,8 @@
   What must be read sits between 180 and 866 down and 48 and 632 across: YouTube puts its own title, channel and buttons
   over the bottom and the right edge. Links cannot be pressed in a Short, so the course address is written out.
 */
+// Wrapped, so its helpers do not meet the other scene files' names (they all share one page)
+;(() => {
 const ab = []
 const AX = 48, AW = 584
 const PT = { blue: '#2563eb', teal: '#0f9b8e', violet: '#6d4fd8', amber: '#d98a00', rose: '#d9466f', green: '#2f9e5a', ink: '#1d2433' }
@@ -248,3 +250,4 @@ ab.push({
 })
 
 window.SHOWS = { ...(window.SHOWS || {}), 'ab620-reel': { scenes: ab, paper: '#fbf9f4', fadeOut: 1.4 } }
+})()
