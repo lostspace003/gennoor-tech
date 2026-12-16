@@ -11,7 +11,7 @@ import { Play, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCi
 
 type Status = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed'
 interface Item {
-  id: string; videoId: string; videoTitle?: string; author: string; text: string; at: string; status: Status
+  id: string; thread?: string; videoId: string; videoTitle?: string; author: string; text: string; at: string; status: Status
   draft?: string; draftError?: string; reply?: string; repliedAt?: string; editedAt?: string; auto?: boolean; held?: string
   skipReason?: string; needsOwner?: boolean; error?: string; link: string
 }
@@ -37,7 +37,7 @@ const STATUS: Record<Status, { l: string; c: string }> = {
   skipped: { l: 'Skipped', c: 'bg-gray-100 text-gray-700' },
   no_reply: { l: 'No reply needed', c: 'bg-gray-100 text-gray-700' },
 }
-const TABS = [{ k: 'open', l: 'To answer' }, { k: 'owner', l: 'Needs the owner' }, { k: 'replied', l: 'Replied' }, { k: 'no_reply', l: 'No reply needed' }, { k: 'skipped', l: 'Skipped' }, { k: 'all', l: 'All' }] as const
+const TABS = [{ k: 'all', l: 'All' }, { k: 'open', l: 'To answer' }, { k: 'owner', l: 'Needs the owner' }, { k: 'replied', l: 'Replied' }, { k: 'no_reply', l: 'No reply needed' }, { k: 'skipped', l: 'Skipped' }] as const
 const isOpen = (s: Status) => s === 'new' || s === 'failed'
 
 export default function YouTubeCommentsPage() {
@@ -45,7 +45,7 @@ export default function YouTubeCommentsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [tab, setTab] = useState<(typeof TABS)[number]['k']>('open')
+  const [tab, setTab] = useState<(typeof TABS)[number]['k']>('all')
   const [busy, setBusy] = useState<string | null>(null)
   const [texts, setTexts] = useState<Record<string, string>>({})
   const [editing, setEditing] = useState<Record<string, boolean>>({})
@@ -119,7 +119,7 @@ export default function YouTubeCommentsPage() {
           <div className="min-w-0 flex-1 text-xs text-gray-600 leading-relaxed">
             <p className="font-semibold text-gray-900 text-[13px]">Automatic replies: {data.auto.on ? 'on' : 'off'}</p>
             <p className="mt-0.5">{data.auto.on
-              ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Anything else waits below.'
+              ? 'Once a day, a reply is posted by itself when the comment needs an answer, is under 30 days old, has no reply from the channel, and the reply passes the rules: short, nothing that is not in the video description, no link except the ones there, only the code YOUTUBE80, never "free" or "bonus". Praise gets a short thank-you. Anything else waits below.'
               : 'Every reply waits below until you press Post reply.'}</p>
             {data.lastRun && <p className="mt-1 text-gray-500">Last run {ago(data.lastRun.at)} ({data.lastRun.by === 'button' ? 'Run now' : data.lastRun.by === 'catch-up' ? 'evening run' : 'morning run'}): {data.lastRun.summary.join(' · ') || 'nothing to do'}</p>}
             {data.checkError && <p className="mt-1 text-red-700">Last read failed: {data.checkError}</p>}
@@ -160,6 +160,7 @@ export default function YouTubeCommentsPage() {
                 <span className="text-xs text-gray-500" title={when(c.at)}>{when(c.at)}</span>
                 {c.link && <a href={c.link} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1 text-xs text-primary-600 hover:underline">Open on YouTube<ExternalLink className="w-3 h-3" /></a>}
               </div>
+              {c.thread && <p className="text-xs text-gray-600 mt-2 break-words line-clamp-2">A reply in the thread: {c.thread}</p>}
               <p className="text-sm text-gray-700 mt-2 whitespace-pre-wrap break-words leading-relaxed">{c.text}</p>
 
               {c.status === 'replied' && !isEdit ? (

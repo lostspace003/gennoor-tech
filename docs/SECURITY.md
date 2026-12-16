@@ -237,12 +237,15 @@ characters. A key is used only with the address saved beside it. `/api/admin/aut
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour
 and drafts a reply to each. Only ADMIN_USERS may use it (`verifyAdmin` on both doors of `/api/admin/student-inbox`).
 What a student wrote is a stranger's words: `parseUdemyQuestions`, `parseUdemyReviews` and `studioItems` in
-`src/lib/student-inbox.ts` keep ids only as digits (Udemy) or our own shapes (Studio), take out markup and control
+`src/lib/student-inbox.ts` keep ids only in Udemy's shape (`udemyId`: letters, digits, `_ = : -`; never a path) or our own (Studio), take out markup and control
 characters, cut to length, shorten a name to a first name and an initial, and never put a learner's email address in a
 key. An item is acted on only by a key that matches our pattern and an action from our list. A drafted or edited
 reply goes through `cleanReply`: a link only to gennoor.com or udemy.com (read with `new URL()`, judged by its host),
-never the word "free", not empty, cut to length. The hourly check never posts. A reply goes out only when a person
-presses "Approve and post" and confirms; to Udemy it is escaped and sent to an address built from digits only.
+never the word "free", not empty, cut to length. The hourly check never posts words; it may put the team's heart on a
+learner's post (`teamHeartFits`: not on spam, anger or a problem). Everything read is listed: what needs no answer is
+'noted' with the reason, and a row that could not be read is counted and said on the page, never dropped in silence
+(until 16 December 2026 ids were taken as digits only, and every Udemy review was lost while the check said OK). A reply goes out only when a person
+presses "Approve and post" and confirms; to Udemy it is escaped and sent to an address built from checked, encoded ids.
 Reviews are never posted from here: the reply is copied and pasted by hand. `npx tsx scripts/attack-check.ts`, part 10.
 **Approving from the email** (`/api/inbox-approve`, `src/lib/student-inbox-email.ts`). Each newly drafted item is
 emailed to the owner once (at most 8 a run, only items of the last two weeks). A question's email has an Approve

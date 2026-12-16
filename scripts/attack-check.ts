@@ -30,7 +30,7 @@ import { usableNews, freshOpening, type PlanDeps } from '../src/lib/social/plan'
 import { cleanEndpoint, cleanDeployment, cleanKey, sealKey, openKey, viewOf } from '../src/lib/ai-models'
 import { freshProblems } from '../src/lib/social/fresh-post'
 import { PLAN } from '../src/lib/social/plan-posts'
-import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
+import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems, teamHeartFits, udemyId } from '../src/lib/student-inbox'
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
 import { opensEveryCourse, type LearnerPayload } from '../src/lib/learner-auth'
@@ -326,23 +326,38 @@ async function main() {
   part('10. Student inbox: what students write on Udemy and the Studio, and the replies (api/admin/student-inbox)')
   const qs = parseUdemyQuestions({ results: [
     { id: '991', course: { id: '77', title: 'AI-900<script>' }, title: '<b>How</b> do I\u0007 pass?', body: '<p>Help <img src=x onerror=alert(1)></p>', user: { display_name: 'Asha Rao Kumar' }, created: '2026-12-12T10:00:00Z' },
-    { id: '../x', course: { id: '77' } }, { id: '992', course: { id: 'abc' } }, { id: '993', course: { id: '77' }, is_instructor_replied: true },
+    { id: '../x', course: { id: '77' } }, { id: '992', course: { id: 'a/b' } }, { id: '993', course: { id: '77' }, is_instructor_replied: true },
   ], next: 'https://evil.example/instructor-api/v1/taught-courses/questions/?page=2' })
-  is('Udemy questions: digits for ids, no markup, a short name, answered ones left out, the next page only on Udemy', [qs.items.length, qs.items[0]?.key, /[<>]/.test(qs.items[0]?.title + qs.items[0]?.body), qs.items[0]?.who, qs.next], [1, 'udemy-question:991', false, 'Asha K.', null])
+  is('Udemy questions: ids without a path in them, no markup, a short name, answered ones left out, the next page only on Udemy', [qs.items.length, qs.items[0]?.key, /[<>]/.test(qs.items[0]?.title + qs.items[0]?.body), qs.items[0]?.who, qs.next], [1, 'udemy-question:991', false, 'Asha K.', null])
+  is('Udemy ids: letters and digits as Udemy sends them; nothing that is a path, a query or markup', ['012f3Z4c', '5521', 42, '../x', 'a/b', 'a?b', 'a%2Fb', '<b>', '', null, '.', 'x'.repeat(81)].map(v => !!udemyId(v)), [true, true, true, false, false, false, false, false, false, false, false, false])
+  const allRv = parseUdemyReviews({ results: [{ id: '0a5', course: { id: '0b7' }, content: 'Great', rating: 5 }, { id: '0a6', course: { id: '0b7' }, content: '', rating: 4 }, { id: '0a8', course: { id: '0b7' }, content: 'Ok', response: { id: 1 } }, { id: '../x' }] }, { all: true })
+  is('every Udemy review is listed; stars only and answered ones need nothing; a row that cannot be read is counted, not lost in silence', [allRv.items.map(i => i.settled || ''), allRv.rows, allRv.unread.length], [['', 'Stars only, no words.', 'Already answered on Udemy.'], 4, 1])
   is('Udemy reviews: only with words and not already answered', parseUdemyReviews({ results: [{ id: '5', course: { id: '7' }, content: 'Great', rating: 5 }, { id: '6', course: { id: '7' }, content: '' }, { id: '8', course: { id: '7' }, content: 'Ok', response: { id: 1 } }] }).items.map(i => i.key), ['udemy-review:5'])
   is('a reply may link only to gennoor.com or udemy.com, and never says "free"', [cleanReply('See https://evil.example/x').problems.length, cleanReply('See www.gennoor.com.evil.io/x').problems.length, cleanReply('See https://www.gennoor.com/studio and udemy.com/course/x/').problems.length, cleanReply('It is free').problems.length, cleanReply('   ').problems.length], [1, 1, 0, 1, 1])
   const sent: { url: string; body: string }[] = []
   await postUdemyReply('t', '77', '991', 'Use <script>alert(1)</script> & see\n\nlesson 3', (async (url: string, init?: RequestInit) => { sent.push({ url, body: String(init?.body) }); return new Response('{}', { status: 201 }) }) as unknown as typeof fetch)
   let replyRefused = 0
   for (const [c, q] of [['../77', '991'], ['77', '991/../../x']]) { try { await postUdemyReply('t', c, q, 'x', (async () => new Response('{}')) as unknown as typeof fetch) } catch { replyRefused++ } }
-  is('a reply goes to Udemy escaped, to an address built from digits only', [sent[0]?.url, sent[0]?.body.includes('<script>'), sent[0]?.body.includes('&lt;script&gt;'), replyRefused], ['https://www.udemy.com/instructor-api/v1/courses/77/questions/991/replies/', false, true, 2])
+  is('a reply goes to Udemy escaped, to an address built from checked ids only', [sent[0]?.url, sent[0]?.body.includes('<script>'), sent[0]?.body.includes('&lt;script&gt;'), replyRefused], ['https://www.udemy.com/instructor-api/v1/courses/77/questions/991/replies/', false, true, 2])
   const st = studioItems([
     { id: 't1', scope: 'ai-103', parentId: '', title: 'Lab 3 fails', body: 'Error at step 2', author: 'Ravi Shah', isTeam: false, createdAt: '2026-12-12', hidden: false, kind: 'topic' },
     { id: 't2', scope: 'ai-103', parentId: '', title: 'Answered', body: 'x', author: 'A B', isTeam: false, createdAt: '2026-12-11', hidden: false, kind: 'topic' },
     { id: 'r1', scope: 'ai-103', parentId: 't2', title: '', body: 'y', author: 'Gennoor team', isTeam: true, createdAt: '2026-12-11', hidden: false, kind: 'topic' },
     { id: 't3', scope: '../x', parentId: '', title: 'bad', body: 'x', author: 'A', isTeam: false, createdAt: '', hidden: false, kind: 'topic' },
   ], [{ id: 'asha@example.com', slug: 'ai-103', name: 'Asha Rao', rating: 4, text: 'Good labs', updatedAt: '2026-12-10', hidden: false }], { 'ai-103': 'AI-103' }, (x: string) => createHash('sha256').update(x).digest('hex'))
-  is('Studio: questions the team has not answered, reviews with words; a learner\'s address is never in a key', [st.map(i => i.source).join(','), st.some(i => i.key.includes('@') || i.ref.includes('@')), st[0]?.who], ['studio-thread,studio-review', false, 'Ravi S.'])
+  is('Studio: everything learners wrote, an answered one needing nothing; a learner\'s address is never in a key', [st.map(i => `${i.source}:${i.settled || ''}`), st.some(i => i.key.includes('@') || i.ref.includes('@')), st[0]?.who], [['studio-thread:', 'studio-thread:Already answered by the team.', 'studio-review:'], false, 'Ravi S.'])
+  const post = (id: string, parentId: string, isTeam: boolean, createdAt: string, body: string, hidden = false) => ({ id, scope: 'community', parentId, title: parentId ? '' : 'Welcome', body, author: 'Asha Rao', isTeam, createdAt, hidden, kind: 'topic' })
+  const th = studioItems([post('a', '', true, '1', 'Hello all'), post('b', 'a', false, '2', 'How do I start?'), post('c', 'a', true, '3', 'Here is how'), post('d', 'a', false, '4', 'And the lab files?'), post('e', 'a', false, '5', 'Thank you!'), post('f', 'a', false, '6', 'hidden', true)], [], {}, x => x)
+  is('a learner\'s reply under our own post, and a second question after our answer, wait for us; the answer goes into the thread', th.map(i => [i.key, i.ref, i.settled || '']), [['studio-thread:community:b', 'a', 'Already answered by the team.'], ['studio-thread:community:d', 'a', ''], ['studio-thread:community:e', 'a', 'Thanks or a greeting: nothing to answer.']])
+  const rvItem = { ...allRv.items[0] }, waitingStore = mergeInbox({ items: [] }, [rvItem]).store
+  const answeredLater = mergeInbox(waitingStore, [{ ...rvItem, settled: 'Already answered on Udemy.' }]).store
+  is('answered elsewhere: it stops waiting; opened by a person: it stays open; given words later: it waits', [
+    waitingStore.items[0].status, answeredLater.items[0].status,
+    mergeInbox({ items: [{ ...waitingStore.items[0], kept: true }] }, [{ ...rvItem, settled: 'Stars only, no words.' }]).store.items[0].status,
+    mergeInbox(answeredLater, [rvItem]).store.items[0].status,
+  ], ['new', 'noted', 'new', 'new'])
+  const heart = (body: string, over = {}) => teamHeartFits({ title: 'My project', body, isTeam: false, hidden: false, ...over })
+  is('the team\'s heart goes on what a learner shares, never on spam, anger, a broken lab, a hidden post or our own', [heart('I built my first agent today'), heart('DM me for crypto trading'), heart('See https://evil.example/x'), heart('This is a scam'), heart('Lab 3 fails at step 2'), heart('Nice', { hidden: true }), heart('Nice', { isTeam: true })], [true, false, false, false, false, false, false])
   is('a new check keeps what was already drafted or answered', mergeInbox({ items: [{ ...qs.items[0], status: 'posted', draft: 'done' }] }, [qs.items[0]]).store.items[0].status, 'posted')
   const inboxSrc = readFileSync(join(process.cwd(), 'src/app/api/admin/student-inbox/route.ts'), 'utf8')
   is('both doors of the inbox address start with verifyAdmin; keys and actions are from our lists', [(inboxSrc.match(/const \{ authorized \} = await verifyAdmin\(req\)\s*\n\s*if \(!authorized\) return unauthorizedResponse\(\)/g) || []).length, /KEY\.test\(key\) \|\| !ACTIONS\.includes/.test(inboxSrc)], [2, true])
@@ -509,10 +524,23 @@ async function main() {
       Y.ytReplyProblems('Yes, it comes with a certificate and 20 hours of labs.', facts, 'Is there a certificate?').length > 0,
       Y.ytReplyProblems('Follow the course and you will pass the exam.', facts, 'Will this help me pass?').length > 0,
     ], [0, true, true])
+    is('praise gets one of our own fixed thank-yous, which pass every rule; a bare hello and other emojis get none', [
+      ['Nice video!', 'Thank you sir', '\u{1F525}\u{1F44D}'].every(t => { const r = Y.ytThanks(t, 'Ugabc1234567'); return !!r && Y.ytReplyProblems(r, '', t).length === 0 }),
+      ['a', 'b', 'c', 'd'].every(id => Y.ytReplyProblems(Y.thanksLine(id), '', 'nice').length === 0), Y.ytThanks('hello sir', 'x'), Y.ytThanks('\u{1F621}', 'x'),
+    ], [true, true, null, null])
+    const C = await import('../src/lib/youtube-comments')
+    const me = 'UC_J-GKdhUa7YpXEdt-6fDWQ', rep = (id: string, who: string, at: string, text: string) => ({ id: `Ugtop1234567.${id}`, authorChannelId: who, authorName: 'V', text, at })
+    const thr = (who: string) => ({ id: 'Ugtop1234567', videoId: 'abcdefghijk', authorName: 'V', authorChannelId: who, text: 'Start', at: '2026-12-01', canReply: true, totalReplyCount: 3, replies: [] })
+    const rs = [rep('aaaaaa', 'other', '2026-12-02', 'Where is lab 2?'), rep('bbbbbb', me, '2026-12-03', 'In chapter 3.'), rep('cccccc', 'other', '2026-12-04', 'And lab 4?')]
+    is('every viewer\'s words are listed: a comment we answered as replied, a question under our own comment, and one asked after our answer', [
+      C.commentsOf(thr('other'), rs, new Date()).map(c => c.status), C.commentsOf(thr(me), rs, new Date()).map(c => `${c.status}:${c.threadId}`),
+    ], [['replied', 'replied', 'new'], ['replied:Ugtop1234567', 'new:Ugtop1234567']])
+    const two = [rep('aaaaaa', 'other', '2026-12-02', 'Where is lab 2?'), rep('dddddd', 'third', '2026-12-02', 'Is there a certificate?'), rep('bbbbbb', me, '2026-12-03', 'In chapter 3.')]
+    is('two people ask in one thread and one is answered: the other still waits', C.commentsOf(thr(me), two, new Date(), new Map([['Ugtop1234567.bbbbbb', 'Ugtop1234567.aaaaaa']])).map(c => c.status), ['replied', 'new'])
     const src = readFileSync(join(process.cwd(), 'src/lib/youtube-comments.ts'), 'utf8')
     is('the run posts only through postReply, after the switch, the age window and ytReplyProblems; spam is skipped before any model', [
       (src.match(/insertReply\(/g) || []).length, /if \(!a\.on\) return 'auto: off'[\s\S]*YT_AUTO_WINDOW_MS[\s\S]*ytReplyProblems\(c\.draft![\s\S]*postReply\(s, c, c\.draft!/.test(src),
-      /ytSpamReason\(c\.text\)[\s\S]*ytNoReplyReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\)\)/.test(src),
+      /ytSpamReason\(c\.text\)[\s\S]*ytNoReplyReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\) && isFor/.test(src),
       /!x\.needsOwner && x\.draft/.test(src), /const invented = ytUnsupported\(clean/.test(src) && /c\.needsOwner = true; c\.held = `Needs the owner/.test(src),
     ], [1, true, true, true, true, true, true])
     const yRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/youtube/comments/route.ts'), 'utf8')

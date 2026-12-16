@@ -6,7 +6,7 @@
 // names no amount, and offers only the one code the owner gave for YouTube (owner, 14 December 2026).
 //
 // Only comments that need an answer get one (owner, 14 December 2026): a question, a problem, a request for help or for the
-// course's details. Praise, thanks and small talk are NO_REPLY; spam, scams and bots are SKIP. And nothing fake: a reply
+// course's details. Praise gets a short fixed thank-you (`ytThanks`, owner, 16 December 2026); small talk is NO_REPLY; spam, scams and bots are SKIP. And nothing fake: a reply
 // states only what the video's title and description say, plus the comment itself (`ytUnsupported`). What those facts
 // cannot answer is OWNER: "Needs the owner", held on the page, never guessed.
 
@@ -115,7 +115,28 @@ export function ytNoReplyReason(text: string): string | null {
   return null
 }
 
-export type YtDecision = 'REPLY' | 'NO_REPLY' | 'SKIP' | 'OWNER'
+const HAPPY = /[\u{1F44D}\u{1F525}\u2764\u{1F64F}\u{1F44F}\u{1F4AF}\u{1F60D}\u{1F389}\u{1F64C}\u{1F44C}\u{1F60A}\u{1F970}\u{1F929}\u2B50\u{1F31F}\u{1F4AA}\u{1F499}-\u{1F49C}]/u
+const THANKS = [
+  'Thank you for watching! We are glad you liked it.',
+  'Thank you for the kind words. It means a lot to the team.',
+  'Thank you! We are happy you enjoyed this one.',
+  'Thanks for taking the time to write. We are glad you are here.',
+]
+/** One of our fixed thank-yous. The same comment always gets the same line. */
+export const thanksLine = (id: string) => THANKS[[...String(id)].reduce((n, c) => n + c.charCodeAt(0), 0) % THANKS.length]
+/**
+ * The short thank-you for praise (owner, 16 December 2026), in our own fixed words, so nothing can be invented. Null for
+ * a bare "hi", and for emojis that are not plainly happy.
+ */
+export function ytThanks(text: string, id: string): string | null {
+  const t = String(text || '')
+  const words = t.replace(EMOJI_ALL, '').trim()
+  const praise = words ? /\b(?:great|good|nice|awesome|amazing|excellent|superb|wonderful|helpful|useful|informative|clear|best|cool|wow|love|loved|thanks|thank|thx|ty)\b/i.test(words) : HAPPY.test(t)
+  return praise ? thanksLine(id) : null
+}
+
+/** THANKS: praise in more words than `ytNoReplyReason` knows. It gets one of our fixed thank-yous, never the model's words. */
+export type YtDecision = 'REPLY' | 'NO_REPLY' | 'SKIP' | 'OWNER' | 'THANKS'
 
 /**
  * The writer's answer, read and checked: one decision from the fixed list, a short reason, and for REPLY the words.
@@ -125,7 +146,7 @@ export function readDecision(out: unknown): { decision: YtDecision; reason: stri
   const raw = String(out || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')
   let j: any
   try { j = JSON.parse(raw) } catch { const m = /\{[\s\S]*\}/.exec(raw); if (!m) return null; try { j = JSON.parse(m[0]) } catch { return null } }
-  const decision = (['REPLY', 'NO_REPLY', 'SKIP', 'OWNER'] as const).find(d => d === String(j?.decision || '').toUpperCase().trim())
+  const decision = (['REPLY', 'NO_REPLY', 'SKIP', 'OWNER', 'THANKS'] as const).find(d => d === String(j?.decision || '').toUpperCase().trim())
   if (!decision) return null
   const reason = String(j?.reason || '').replace(HIDDEN, '').replace(/\s+/g, ' ').trim().slice(0, 200)
   const reply = decision === 'REPLY' ? String(j?.reply || '').trim() : ''

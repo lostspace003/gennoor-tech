@@ -154,7 +154,12 @@ export interface Post {
   /** how many learners liked it, and whether the viewer did */
   likes: number
   liked?: boolean
+  /** the Gennoor team has put its heart on it */
+  teamLiked?: boolean
 }
+
+/** The team's own name among those who liked a post. */
+const TEAM = 'team'
 
 interface PostRow extends Post { email: string; likers: string[]; votes: Record<string, number>; answer: number; explanation: string }
 
@@ -168,7 +173,7 @@ function toPost(e: Record<string, unknown>): PostRow {
     body: String(e.body || ''), html: String(e.html || ''), kind, options: parseJson<string[]>(e.options, []),
     closed: e.closed === true || e.closed === 'true', author: String(e.author || 'Learner'), isTeam: e.isTeam === true || e.isTeam === 'true',
     createdAt: String(e.createdAt || ''), hidden: e.hidden === true || e.hidden === 'true', email: String(e.email || ''),
-    likers, likes: likers.length, votes: parseJson<Record<string, number>>(e.votes, {}),
+    likers, likes: likers.length, teamLiked: likers.includes(TEAM), votes: parseJson<Record<string, number>>(e.votes, {}),
     answer: e.answer === undefined || e.answer === '' ? -1 : Number(e.answer), explanation: String(e.explanation || ''),
   }
 }
@@ -252,6 +257,16 @@ export async function toggleLike(scope: string, id: string, email: string): Prom
   likers = liked ? [...likers, me] : likers.filter(x => x !== me)
   await t.updateEntity({ partitionKey: scope, rowKey: id, likes: JSON.stringify(likers) }, 'Merge')
   return { likes: likers.length, liked }
+}
+
+/** The team's heart on a learner's post: put on once, never taken off by a second call. True when it was put on now. */
+export async function heartAsTeam(scope: string, id: string): Promise<boolean> {
+  const t = await table(POSTS)
+  const e = (await t.getEntity(scope, id)) as Record<string, unknown>
+  const likers = parseJson<string[]>(e.likes, [])
+  if (likers.includes(TEAM)) return false
+  await t.updateEntity({ partitionKey: scope, rowKey: id, likes: JSON.stringify([...likers, TEAM]) }, 'Merge')
+  return true
 }
 
 /** Answer a poll (the vote can be changed) or a quiz (one answer). Returns the viewer's results. */

@@ -11,7 +11,7 @@ import { actOnItem, inboxTick, loadInbox, type InboxAction } from '@/lib/student
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
 
-const KEY = /^(?:udemy-(?:question|review):\d{1,20}|studio-thread:[\w-]{1,80}:[\w-]{1,40}|studio-review:[\w-]{1,80}:[0-9a-f]{16})$/
+const KEY = /^(?:udemy-(?:question|review):[A-Za-z0-9][A-Za-z0-9_=:-]{0,79}|studio-thread:[\w-]{1,80}:[\w-]{1,40}|studio-review:[\w-]{1,80}:[0-9a-f]{16})$/
 const ACTIONS: InboxAction[] = ['save', 'post', 'copied', 'dismiss', 'reopen', 'redraft']
 const MAX_BODY = 16_000
 

@@ -12,7 +12,7 @@ import type { InboxItem, InboxSource, InboxStatus, InboxStore } from '@/lib/stud
 const SOURCE: Record<InboxSource, string> = { 'udemy-question': 'Udemy question', 'udemy-review': 'Udemy review', 'studio-thread': 'Studio question', 'studio-review': 'Studio review' }
 const STATUS: Record<InboxStatus, { label: string; tone: 'neutral' | 'good' | 'warn' | 'bad' | 'accent' }> = {
   new: { label: 'New', tone: 'accent' }, drafted: { label: 'Reply drafted', tone: 'warn' }, posted: { label: 'Answered', tone: 'good' },
-  copied: { label: 'Copied to Udemy', tone: 'good' }, dismissed: { label: 'Dismissed', tone: 'neutral' }, failed: { label: 'Not posted', tone: 'bad' },
+  copied: { label: 'Copied to Udemy', tone: 'good' }, dismissed: { label: 'Dismissed', tone: 'neutral' }, failed: { label: 'Not posted', tone: 'bad' }, noted: { label: 'No answer needed', tone: 'neutral' },
 }
 type View = 'waiting' | 'done' | 'all'
 const when = (iso: string) => (Number.isNaN(Date.parse(iso)) ? '' : new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))
@@ -46,6 +46,7 @@ function Item({ it, onDone }: { it: InboxItem; onDone: (it: InboxItem) => void }
       {it.title && !review && <p className="mt-2 text-sm font-semibold text-gray-900">{it.title}</p>}
       {review && <p className="mt-2 text-sm font-semibold text-gray-900">{it.title}</p>}
       <p className="mt-1 whitespace-pre-wrap break-words text-sm text-gray-700">{it.body}</p>
+      {it.status === 'noted' && it.note && <p className="mt-1 text-xs text-gray-600">{it.note}</p>}
       {open ? (
         <div className="mt-3">
           <label className="block text-xs font-medium text-gray-600 mb-1" htmlFor={`r-${it.key}`}>{review ? 'Reply to copy onto the review' : 'Reply'} {it.draftedAt && <span className="font-normal text-gray-500">(drafted {when(it.draftedAt)}; change anything you like)</span>}</label>
@@ -63,7 +64,7 @@ function Item({ it, onDone }: { it: InboxItem; onDone: (it: InboxItem) => void }
       ) : (
         <div className="mt-3">
           {it.draft && <p className="whitespace-pre-wrap break-words rounded-lg bg-gray-50 p-3 text-sm text-gray-700">{it.draft}</p>}
-          <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">{it.postedAt && <span>{it.status === 'copied' ? 'Copied' : 'Posted'} {when(it.postedAt)}</span>}<button type="button" className={`${btnGhost} ${small}`} onClick={() => act('reopen')}>Open again</button></div>
+          <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">{it.postedAt && <span>{it.status === 'copied' ? 'Copied' : 'Posted'} {when(it.postedAt)}</span>}<button type="button" className={`${btnGhost} ${small}`} onClick={() => act('reopen')}>{it.status === 'noted' ? 'Answer anyway' : 'Open again'}</button></div>
         </div>
       )}
     </li>
@@ -74,7 +75,7 @@ export default function StudentInboxPage() {
   const [data, setData] = useState<InboxStore | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [view, setView] = useState<View>('waiting')
+  const [view, setView] = useState<View>('all')
   const [source, setSource] = useState<'all' | InboxSource>('all')
   const [course, setCourse] = useState('all')
   const [q, setQ] = useState('')
@@ -105,7 +106,7 @@ export default function StudentInboxPage() {
       info="Checked every hour. A Udemy question's reply is posted to Udemy's Q&A, a Studio question's in the course discussion as the Gennoor team. Each new item is also emailed to you: a question with an Approve button, a review with the reply to paste. A review is not answered from here, so its reply is copied for you to paste. Udemy's direct messages cannot be read by the site."
       actions={<button type="button" className={btn} onClick={check} disabled={busy}><RefreshCw className={`h-3.5 w-3.5 ${busy ? 'animate-spin' : ''}`} />{busy ? 'Checking…' : 'Check now'}</button>}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Segmented ariaLabel="Show" value={view} onChange={setView} options={[{ key: 'waiting' as const, label: `Waiting (${n(waiting)})` }, { key: 'done' as const, label: 'Done' }, { key: 'all' as const, label: 'All' }]} />
+        <Segmented ariaLabel="Show" value={view} onChange={setView} options={[{ key: 'all' as const, label: `All (${items.length})` }, { key: 'waiting' as const, label: `Waiting (${n(waiting)})` }, { key: 'done' as const, label: 'Done' }]} />
         <select aria-label="Where" value={source} onChange={e => setSource(e.target.value as 'all' | InboxSource)} className={`${field} !w-auto pr-9`}><option value="all">Udemy and Studio</option>{(Object.keys(SOURCE) as InboxSource[]).map(s => <option key={s} value={s}>{SOURCE[s]}s</option>)}</select>
         <select aria-label="Course" value={course} onChange={e => setCourse(e.target.value)} className={`${field} !w-auto max-w-[16rem] pr-9`}><option value="all">Every course</option>{courses.map(c => <option key={c} value={c}>{c}</option>)}</select>
         <input type="search" aria-label="Search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" className={`${field} !w-auto min-w-[10rem]`} />
@@ -113,6 +114,7 @@ export default function StudentInboxPage() {
       {only && <Notice tone="info" className="mb-3" onClose={() => setOnly('')}>Showing the one item from your email. Close this to see the whole inbox.</Notice>}
       {error && <Notice tone="error" className="mb-3">{error}</Notice>}
       {data?.udemy && !data.udemy.ok && <Notice tone="warning" className="mb-3">Udemy was not read at the last check: {data.udemy.note}</Notice>}
+      {data?.udemy?.ok && data.udemy.note && <Notice tone="warning" className="mb-3">Something from Udemy may be missing here. {data.udemy.note}</Notice>}
       {!data ? <Loading rows={4} label="Reading the inbox" /> : !shown.length
         ? <EmptyState title={view === 'waiting' ? 'Nothing is waiting for a reply' : 'Nothing here'} hint={data.checkedAt ? `Last checked ${when(data.checkedAt)}.` : 'The first check runs within the hour, or press Check now.'} />
         : <ul className="space-y-3">{shown.slice(0, 100).map(it => <Item key={it.key} it={it} onDone={replace} />)}</ul>}

@@ -4,12 +4,12 @@
  */
 import { createHash } from 'crypto'
 import { readBlob, writeBlob, foundry, TEXT_MODEL, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
-import { addPost, listAllPostsForAdmin, listAllReviewsForAdmin } from '@/lib/lms-community'
+import { addPost, heartAsTeam, listAllPostsForAdmin, listAllReviewsForAdmin } from '@/lib/lms-community'
 import { listAllLmsCourses } from '@/lib/lms'
 import { groundingBlock, searchAllCourses, searchCourse } from '@/lib/course-index'
 import {
-  UDEMY_QUESTIONS, UDEMY_REVIEWS, cleanReply, draftInstructions, mergeInbox, parseUdemyQuestions, parseUdemyReviews,
-  postUdemyReply, readUdemyList, studioItems, type InboxItem, type InboxStore,
+  UDEMY_ALL_QUESTIONS, UDEMY_QUESTIONS, UDEMY_REVIEWS, cleanReply, draftInstructions, mergeInbox, parseUdemyQuestions, parseUdemyReviews,
+  postUdemyReply, readUdemyPages, studioItems, teamHeartFits, type FoundItem, type InboxItem, type InboxStore,
 } from '@/lib/student-inbox'
 import { inboxEmail, replyHash } from '@/lib/student-inbox-email'
 import { sendEmail } from '@/lib/email-service'
@@ -21,6 +21,18 @@ const DRAFTS_PER_RUN = 8
 const EMAILS_PER_RUN = 8
 /** Only questions and reviews of the last two weeks are emailed; older ones wait in the Student inbox. */
 const EMAIL_RECENT_MS = 14 * 86_400_000
+/** The team's hearts on learners' posts: only recent ones, a few a run. */
+const HEART_RECENT_MS = 30 * 86_400_000
+const HEARTS_PER_RUN = 20
+
+/** How many reviews Udemy itself counts on the courses (kept once a day by lib/autopilot/reach-live.ts), or undefined. */
+async function reviewsOnUdemy(): Promise<number | undefined> {
+  try {
+    const b = await readBlob('autopilot/reach.json')
+    const courses = b ? JSON.parse(b.toString('utf-8')).udemy : null
+    return Array.isArray(courses) && courses.length ? courses.reduce((n: number, c: any) => n + (Number(c?.reviews) || 0), 0) : undefined
+  } catch { return undefined }
+}
 
 /** Emails the owner one drafted item: what the student wrote, the reply, and Approve (questions) or Copy (reviews). */
 async function emailOwner(it: InboxItem, now: Date): Promise<boolean> {
@@ -61,13 +73,24 @@ export async function inboxTick(now = new Date(), force = false): Promise<string
   let store = await loadInbox()
   if (!force && store.checkedAt && now.getTime() - Date.parse(store.checkedAt) < HOUR - 5 * 60_000) return ['checked within the hour']
   const out: string[] = []
-  const found: Omit<InboxItem, 'status'>[] = []
+  const found: FoundItem[] = []
   const token = process.env.UDEMY_INSTRUCTOR_TOKEN
   if (token) {
     try {
-      found.push(...await readUdemyList(UDEMY_QUESTIONS, token, parseUdemyQuestions))
-      found.push(...await readUdemyList(UDEMY_REVIEWS, token, parseUdemyReviews))
-      store.udemy = { ok: true, at: now.toISOString() }
+      const open = await readUdemyPages(UDEMY_QUESTIONS, token, j => parseUdemyQuestions(j))
+      // The answered ones too, so the list is whole. Udemy not giving them does not stop the rest.
+      const all = await readUdemyPages(UDEMY_ALL_QUESTIONS, token, j => parseUdemyQuestions(j, { all: true })).catch(() => ({ items: [] as FoundItem[], rows: 0, unread: [] as string[] }))
+      const waiting = new Set(open.items.map(i => i.key))
+      const reviews = await readUdemyPages(UDEMY_REVIEWS, token, j => parseUdemyReviews(j, { all: true }))
+      found.push(...open.items, ...all.items.filter(i => !waiting.has(i.key)).map(i => ({ ...i, settled: i.settled || 'Already answered on Udemy.' })), ...reviews.items)
+      const unread = [...new Set([...open.unread, ...all.unread, ...reviews.unread])]
+      const onUdemy = await reviewsOnUdemy()
+      const notes = [
+        ...(unread.length ? ['Some of what Udemy sent could not be read.'] : []),
+        ...(onUdemy !== undefined && reviews.items.length < onUdemy ? [`Udemy counts ${onUdemy} reviews on your courses and sent us ${reviews.items.length}.`] : []),
+      ]
+      store.udemy = { ok: true, at: now.toISOString(), questions: Math.max(all.rows, open.rows), reviews: reviews.rows, unread: unread.length, unreadShapes: unread.slice(0, 5), ...(onUdemy !== undefined ? { reviewsOnUdemy: onUdemy } : {}), ...(notes.length ? { note: notes.join(' ') } : {}) }
+      out.push(`udemy: ${store.udemy.questions} questions, ${reviews.rows} reviews, ${unread.length} unread`)
     } catch (e: any) {
       store.udemy = { ok: false, note: String(e?.message || e).slice(0, 160), at: now.toISOString() }
       out.push(`udemy: ${store.udemy.note}`)
@@ -77,10 +100,17 @@ export async function inboxTick(now = new Date(), force = false): Promise<string
     const [posts, reviews, courses] = await Promise.all([listAllPostsForAdmin(), listAllReviewsForAdmin(), listAllLmsCourses().catch(() => [])])
     const titles = Object.fromEntries(courses.map(c => [c.slug, c.title || c.code]))
     found.push(...studioItems(posts, reviews, titles, sha))
+    let hearts = 0
+    for (const p of posts) {
+      if (hearts >= HEARTS_PER_RUN) break
+      if (p.teamLiked || !(now.getTime() - Date.parse(p.createdAt) < HEART_RECENT_MS) || !teamHeartFits(p)) continue
+      if (await heartAsTeam(p.scope, p.id).catch(() => false)) hearts++
+    }
+    if (hearts) out.push(`${hearts} hearts from the team`)
   } catch (e: any) { out.push(`studio: ${String(e?.message || e).slice(0, 160)}`) }
   const m = mergeInbox(store, found)
   store = { ...m.store, checkedAt: now.toISOString() }
-  out.push(`${m.added.length} new`)
+  out.push(`${m.added.filter(i => i.status === 'new').length} new to answer, ${m.added.filter(i => i.status === 'noted').length} noted`)
   for (const it of store.items.filter(i => i.status === 'new').slice(0, DRAFTS_PER_RUN)) {
     const d = await draftReply(it)
     if (d.text) { it.draft = d.text; it.draftedAt = now.toISOString(); it.status = 'drafted' } else it.error = d.error
@@ -124,7 +154,7 @@ export async function actOnItem(key: string, action: InboxAction, text?: string)
   const it = store.items.find(i => i.key === key)
   if (!it) return { error: 'Not found.' }
   if (action === 'dismiss') it.status = 'dismissed'
-  else if (action === 'reopen') it.status = it.draft ? 'drafted' : 'new'
+  else if (action === 'reopen') { it.status = it.draft ? 'drafted' : 'new'; it.kept = true; it.emailedAt ||= 'not emailed: opened by a person' }
   else if (action === 'redraft') {
     const d = await draftReply(it)
     if (!d.text) return { error: d.error || 'Could not draft a reply.' }
@@ -143,6 +173,8 @@ export async function actOnItem(key: string, action: InboxAction, text?: string)
           await postUdemyReply(token, it.courseRef, it.ref, c.text)
         } else if (it.source === 'studio-thread') {
           await addPost({ scope: it.courseRef, parentId: it.ref, body: c.text, email: 'team', name: 'Gennoor team', isTeam: true })
+          // This answers one learner: what others asked in the same thread still waits.
+          for (const o of store.items) if (o !== it && o.source === it.source && o.courseRef === it.courseRef && o.ref === it.ref && ['new', 'drafted', 'failed'].includes(o.status)) o.kept = true
         } else return { error: 'A review cannot be answered from here: copy the reply and paste it on the review.' }
         it.status = 'posted'; it.postedAt = new Date().toISOString(); it.error = undefined
       } catch (e: any) { it.status = 'failed'; it.error = String(e?.message || e).slice(0, 200) }
