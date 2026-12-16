@@ -175,6 +175,11 @@ What it reads from LinkedIn and Udemy for that page (`src/lib/autopilot/reach.ts
 goes into a request only when it matches `urn:li:share:<digits>` or `urn:li:ugcPost:<digits>`, only whole numbers are
 kept from the answers, a Udemy link is kept only for a udemy.com course page, and a Udemy title loses markup and
 control characters. `npx tsx scripts/attack-check.ts`, part 9.
+The Microsoft Learn transcript (only when the autopilot's "more sources" switch is on; `src/lib/autopilot/learn.ts`) is
+read from one fixed address on learn.microsoft.com, and an answer that lands on any other host is refused. Only numbers,
+exam codes that look like exam codes, titles without markup or control characters, and dates are kept: the name and
+email address the same answer carries are never read into anything. `npx tsx scripts/attack-check.ts`, the part on the
+transcript.
 
 **Real moments** (admin centre, Autopilot, "Real moments"; owner, 14 December 2026) are true moments from teaching
 that a post may use as its proof: a learner's review, a learner's post, a number from our own data. Only ADMIN_USERS

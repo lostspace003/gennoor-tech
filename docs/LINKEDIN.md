@@ -265,6 +265,14 @@ who already work with AI, in plain text, and short.
   on the Autopilot page, "Quiet days", one date a line: take a date off and the autopilot plans and posts that day again.
   **Why:** on Monday 14 December the owner's own scheduled post went out at 08:30 and the autopilot's course post at
   08:42; both stayed near 100 impressions, while a single post on Friday and Saturday had reached over 7,000 each.
+- **More sources, switched off** (owner, 16 December 2026: add them "but don't enable"). `Config.moreSources`, the box
+  "Also read my Microsoft Learn transcript and the AI Academy courses" in the Autopilot page's settings, is off unless the
+  owner ticks it. When on: the public Microsoft Learn transcript is read once a day (`src/lib/autopilot/learn.ts`; only the
+  totals, the exams and the active certifications, never the name or email address it also carries) and the fact sheet
+  uses its numbers (`factSheet` in `src/data/autopilot-record.ts`); an exam taken since `credentialsAsOf` that
+  `credentials.ts` does not hold becomes a career post of its own (`newExams`); and the 48 AI Academy courses on
+  gennoor.com join the course posts after the owner's own Studio and Udemy courses, never called the owner's own. When
+  Microsoft does not answer, the last copy read is used. Off, everything is exactly as before.
 - **The critic scores every post, and the owner gets it by email** (owner, 14 December 2026: "can't we have a critique
   who can reevaluate and make it better and better in the autopilot ... and then give me over an email the post in a
   proper format and the rating"; and "Add a flavor of student, learner ... Do not hallucinate"). After a post passes the

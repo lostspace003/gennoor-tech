@@ -18,7 +18,9 @@ import { ENDINGS, SHAPES, nextEnding, nextPageType, nextProfileType, nextShape, 
 import { PARTNER_LINE, lastLookRules, postProblems, proPostRules, proReviewRules, repostLineProblems } from '@/lib/writing-rules'
 import { plainForLinkedIn, toBold } from '@/lib/linkedin-format'
 import { TIER_LINE } from '@/components/ClaudePartner'
-import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, missingRecord } from '@/data/autopilot-record'
+import { FACT_SHEET, PARTNER_SERVICES, careerSubjects, factSheet, missingRecord, newExams } from '@/data/autopilot-record'
+import { fetchTranscript, parseTranscript } from '@/lib/autopilot/learn'
+import { credentials, learnStats } from '@/data/credentials'
 import { cleanRecord, recordSubjects } from '@/lib/autopilot/record'
 import { applyFilters, postRows, summarise } from '@/lib/autopilot/analysis'
 import { addToHistory, readReach } from '@/lib/autopilot/reach'
@@ -566,7 +568,47 @@ async function momentCheck() {
   ok('the critic says whether the post used the moment', readCritique('{"score": 8, "reasons": ["a"], "fixes": [], "usedMoment": true}')?.usedMoment === true && readCritique('{"score": 8, "reasons": ["a"], "fixes": []}')?.usedMoment === undefined)
 }
 
-week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(criticCheck).then(momentCheck).then(() => {
+// ---- More sources (owner, 16 December 2026: added "but don't enable"): the Microsoft Learn transcript and the AI Academy
+async function sourcesCheck() {
+  ok('more sources are off unless the owner turns them on', !DEFAULT_CONFIG.moreSources)
+  const made = {
+    totalModulesCompleted: 600, totalLearningPathsCompleted: 150, totalTrainingMinutes: 30_000, contactEmail: 'someone@example.com', userName: 'someone',
+    certificationData: {
+      legalName: 'Made Up Person', totalExamsPassed: 33, totalActiveCertifications: 29,
+      passedExams: [
+        { examNumber: 'ZZ-901', examTitle: 'A Made-Up Exam', examDateTaken: '2026-12-01T06:00:00+00:00' },
+        { examNumber: credentials[0].code, examTitle: 'Already stored', examDateTaken: '2026-10-02T06:00:00+00:00' },
+        { examNumber: '<script>', examTitle: 'bad code', examDateTaken: '2026-12-02T00:00:00Z' },
+        { examNumber: 'ZZ-902', examTitle: 'No date', examDateTaken: 'soon' },
+        { examNumber: 'ZZ-903', examTitle: 'An old one the stored list leaves out', examDateTaken: '2022-03-01T00:00:00Z' },
+      ],
+      activeCertifications: [{ name: 'Made-Up Certified: Something', dateEarned: '2026-12-01T00:00:00Z', status: 'Active' }, { name: 'Gone', dateEarned: '2020-01-01', status: 'Expired' }],
+    },
+  }
+  const l = parseTranscript(made, '2026-12-16')
+  ok('the transcript gives its totals', l.examsPassed === 33 && l.activeCount === 29 && l.modules === 600 && l.learningPaths === 150 && l.hours === 500)
+  ok('only exams with a real code and date are kept, newest first', l.exams.map(e => e.code).join() === `ZZ-901,${credentials[0].code},ZZ-903`, l.exams.map(e => e.code).join())
+  ok('an expired certification is not counted as active', l.certs.length === 1)
+  ok('the name, email and user name on the transcript are never kept', !/Made Up Person|someone/.test(JSON.stringify(l)))
+  ok('nonsense gives an empty record, not a crash', parseTranscript('x', '2026-12-16').exams.length === 0 && parseTranscript(null, '2026-12-16').examsPassed === undefined)
+  const sheet = factSheet(l)
+  ok('the fact sheet uses the transcript numbers when read', sheet.some(f => /passed 33 Microsoft exams/.test(f) && /December 2026/.test(f)) && sheet.some(f => /600 modules and 150 learning paths, about 500 hours/.test(f)) && sheet.some(f => /hold 29 active/.test(f)))
+  ok('without it, the stored numbers, exactly as before', factSheet().join('\n') === FACT_SHEET.join('\n') && FACT_SHEET.some(f => f.includes(`passed ${learnStats.examsPassed} Microsoft exams`)))
+  ok('an exam the stored record lacks becomes the first career post', newExams(l).map(e => e.code).join() === 'ZZ-901' && careerSubjects(l)[0].key === 'cert-ZZ-901' && /ZZ-901, "A Made-Up Exam", in December 2026/.test(careerSubjects(l)[0].facts[0]))
+  ok('without it, the career posts are as before', careerSubjects().map(c => c.key).join() === careerSubjects(null).map(c => c.key).join() && !careerSubjects().some(c => c.key === 'cert-ZZ-901'))
+  const POST = `I passed 33 Microsoft exams, and the newest one changed how I teach.\n\nZZ-901 was the hardest yet. I wrote every lab twice before it clicked, and that is the part I now teach first.\n\nWhat would you study next?\n\n#Microsoft #Learning`
+  ok('a post with the new number passes the rules with the new facts', !postProblems(POST, { voice: 'I', facts: [...sheet, ...careerSubjects(l)[0].facts].join('\n') }).some(p => /not in the facts/.test(p)), postProblems(POST, { voice: 'I', facts: [...sheet, ...careerSubjects(l)[0].facts].join('\n') }).join('; '))
+  ok('and is caught with the stored numbers only', postProblems(POST, { voice: 'I', facts: FACT_SHEET.join('\n') }).some(p => /not in the facts/.test(p)))
+  // The reader: only Microsoft's own host, and a size limit.
+  const res = (url: string, body: string, status = 200) => Object.assign(new Response(body, { status }), {}) as Response & { url: string }
+  const fake = (url: string, body: string, status = 200) => (async () => { const r = res(url, body, status); Object.defineProperty(r, 'url', { value: url }); return r }) as unknown as typeof fetch
+  ok('the transcript is read from Microsoft Learn', (await fetchTranscript('2026-12-16', fake('https://learn.microsoft.com/api/profiles/transcript/share/x', JSON.stringify(made)))).examsPassed === 33)
+  const refused = async (f: typeof fetch) => { try { await fetchTranscript('2026-12-16', f); return false } catch { return true } }
+  ok('an answer sent on from another site is refused', await refused(fake('https://learn.microsoft.com.evil.example/x', JSON.stringify(made))) && await refused(fake('https://evil.example/learn.microsoft.com', JSON.stringify(made))))
+  ok('a failed or oversized answer is refused', await refused(fake('https://learn.microsoft.com/x', '{}', 500)) && await refused(fake('https://learn.microsoft.com/x', ' '.repeat(2_000_001))))
+}
+
+week().then(reachCheck).then(gateCheck).then(blogCheck).then(quietCheck).then(criticCheck).then(momentCheck).then(sourcesCheck).then(() => {
   console.log(failed ? `\n${failed} FAILED` : '\nALL OK')
   process.exit(failed ? 1 : 0)
 })

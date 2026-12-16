@@ -18,6 +18,7 @@ import { credentials, learnStats, credentialsAsOf } from '@/data/credentials'
 // The tier line, word for word. The same words as TIER_LINE in src/components/ClaudePartner.tsx (scripts/autopilot-week-check.ts checks it).
 import { PARTNER_LINE as TIER_LINE } from '@/lib/writing-rules'
 import type { Subject } from '@/lib/autopilot/weekly'
+import type { LearnRecord } from '@/lib/autopilot/learn'
 export type { Subject }
 
 // ---- Career and certification (the owner's own record) -------------------------------------------------------------
@@ -26,20 +27,57 @@ const byDate = [...credentials].sort((a, b) => b.earned.localeCompare(a.earned))
 const month = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 const TRANSCRIPT = { label: 'My Microsoft Learn transcript', url: 'https://learn.microsoft.com/en-us/users/lostspace003/transcript/vjw63s4jxnmmwre?tab=credentials-tab' }
 
+/**
+ * The numbers of the record: the stored ones (credentials.ts), or the transcript as read today when the autopilot's
+ * "more sources" switch is on (src/lib/autopilot/learn.ts). A number the transcript does not give keeps the stored one.
+ */
+function numbers(learn?: LearnRecord | null) {
+  return {
+    asOf: learn ? learn.readOn : credentialsAsOf,
+    exams: learn?.examsPassed ?? learnStats.examsPassed,
+    active: learn?.activeCount ?? credentials.length,
+    modules: learn?.modules ?? learnStats.modules,
+    paths: learn?.learningPaths ?? learnStats.learningPaths,
+    hours: learn?.hours ?? learnStats.learningHours,
+  }
+}
+
 /** The short fact sheet every profile post is written from. Numbers come from the Microsoft Learn transcript. */
-export const FACT_SHEET: string[] = [
-  `I am a Microsoft Certified Trainer (MCT) since ${learnStats.mctSince}.`,
-  `I have passed ${learnStats.examsPassed} Microsoft exams (Microsoft Learn transcript, ${month(credentialsAsOf)}).`,
-  `I hold ${credentials.length} active Microsoft and GitHub certifications, among them ${credentials.filter(c => c.headline).map(c => `${c.code} ${c.name}`).join(', ')}.`,
-  `On Microsoft Learn I have completed ${learnStats.modules} modules and ${learnStats.learningPaths} learning paths, about ${learnStats.learningHours} hours of learning.`,
-  // Active on the owner's Credly (owner, 13 December 2026: 3, not 4).
-  'I hold 3 active Claude certifications from Anthropic.',
-  `I founded Gennoor Tech, an AI training company in Mumbai. ${TIER_LINE}`,
-  'I built the AI-103 and AI-500 courses in the Gennoor Learning Studio.',
-]
+export function factSheet(learn?: LearnRecord | null): string[] {
+  const n = numbers(learn)
+  return [
+    `I am a Microsoft Certified Trainer (MCT) since ${learnStats.mctSince}.`,
+    `I have passed ${n.exams} Microsoft exams (Microsoft Learn transcript, ${month(n.asOf)}).`,
+    `I hold ${n.active} active Microsoft and GitHub certifications, among them ${credentials.filter(c => c.headline).map(c => `${c.code} ${c.name}`).join(', ')}.`,
+    `On Microsoft Learn I have completed ${n.modules} modules and ${n.paths} learning paths, about ${n.hours} hours of learning.`,
+    // Active on the owner's Credly (owner, 13 December 2026: 3, not 4).
+    'I hold 3 active Claude certifications from Anthropic.',
+    `I founded Gennoor Tech, an AI training company in Mumbai. ${TIER_LINE}`,
+    'I built the AI-103 and AI-500 courses in the Gennoor Learning Studio.',
+  ]
+}
+export const FACT_SHEET: string[] = factSheet()
+
+/**
+ * Exams on the transcript taken since the stored record was last updated, and not in it, newest first: each is a career post of its own.
+ * Only the exam's code, title and month: which certification it led to is not guessed.
+ */
+export function newExams(learn?: LearnRecord | null) {
+  const known = new Set(credentials.map(c => c.code))
+  // Only exams taken after the stored list was last brought up to date: an older one it leaves out was left out on purpose.
+  return (learn?.exams || []).filter(e => !known.has(e.code) && e.date > credentialsAsOf)
+}
 
 /** One career post each: the most recent exams first, then the milestones. */
-export function careerSubjects(): Subject[] {
+export function careerSubjects(learn?: LearnRecord | null): Subject[] {
+  const sheet = factSheet(learn)
+  const n = numbers(learn)
+  const fresh = newExams(learn).slice(0, 8).map((e): Subject => ({
+    key: `cert-${e.code}`,
+    title: `I passed ${e.code} (${e.title})`,
+    facts: [`I passed the Microsoft exam ${e.code}, "${e.title}", in ${month(e.date)} (Microsoft Learn transcript).`],
+    link: TRANSCRIPT,
+  }))
   const recent = byDate.slice(0, 8).map((c): Subject => ({
     key: `cert-${c.code}`,
     title: `I passed ${c.code} (${c.name})`,
@@ -47,9 +85,10 @@ export function careerSubjects(): Subject[] {
     link: TRANSCRIPT,
   }))
   return [
+    ...fresh,
     ...recent,
-    { key: 'mct', title: `Teaching as a Microsoft Certified Trainer since ${learnStats.mctSince}`, facts: [FACT_SHEET[0], FACT_SHEET[1]], link: TRANSCRIPT },
-    { key: 'learn-stats', title: `${learnStats.examsPassed} Microsoft exams and what it took`, facts: [FACT_SHEET[1], FACT_SHEET[3]], link: TRANSCRIPT },
+    { key: 'mct', title: `Teaching as a Microsoft Certified Trainer since ${learnStats.mctSince}`, facts: [sheet[0], sheet[1]], link: TRANSCRIPT },
+    { key: 'learn-stats', title: `${n.exams} Microsoft exams and what it took`, facts: [sheet[1], sheet[3]], link: TRANSCRIPT },
     ...TRAININGS_DELIVERED.map((t, i): Subject => ({ key: `training-${i}`, title: t, facts: [t] })),
   ]
 }

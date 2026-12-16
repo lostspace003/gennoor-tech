@@ -17,7 +17,8 @@
 
 export interface FoundCourse {
   key: string
-  source: 'studio' | 'udemy'
+  /** 'academy': the AI Academy on gennoor.com, read only when the autopilot's "more sources" switch is on. */
+  source: 'studio' | 'udemy' | 'academy'
   title: string
   headline?: string
   /** The course page, for the first comment. A Udemy course on the way has none. */
