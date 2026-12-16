@@ -104,6 +104,8 @@ STYLE = {
     "weekend": dict(order=["C", "G", "Am", "F"], bar=4.0, steps=8, pattern=[1, 1, 0, 1, 1, 0, 1, 1], pluck=0.16),
     # The AB-620 Short: bright chords, unhurried, light plucks under a calm voice
     "ab620": dict(order=["C", "G", "Am", "F"], bar=4.0, steps=8, pattern=[1, 0, 1, 0, 1, 1, 0, 1], pluck=0.12),
+    # The course promos (under a minute): the same bright bed as the AB-620 Short
+    "promo-ab620": dict(order=["C", "G", "Am", "F"], bar=4.0, steps=8, pattern=[1, 0, 1, 0, 1, 1, 0, 1], pluck=0.12),
 }[film]
 bar, order = STYLE["bar"], STYLE["order"]
 bars = max(3, int(np.ceil((T - 4.2) / bar)))            # everything before the closing chord

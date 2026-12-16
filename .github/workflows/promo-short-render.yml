@@ -1,0 +1,84 @@
+# TEMPORARY, never merged: draws the course promo Shorts where Chrome exists, and commits the result to this branch.
+# Runs only on a push to this one branch. Removed from the branch once the promos are approved.
+name: Promo Short render (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-msl9p6]
+    paths-ignore: ['render-out/**']
+
+permissions:
+  contents: write
+
+env:
+  FILM: promo-ab620-reel
+  VOICE: promo-ab620
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v6
+      - name: The channel's playlists (public data, read with the site's own key), so the promo names the right one
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p render-out
+          curl -fsS "https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&channelId=UC_J-GKdhUa7YpXEdt-6fDWQ&maxResults=50&key=$YOUTUBE_API_KEY" \
+            | jq '[.items[] | {id, title: .snippet.title, videos: .contentDetails.itemCount, published: .snippet.publishedAt}]' > render-out/playlists.json
+          cat render-out/playlists.json
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add render-out/playlists.json && (git commit -qm "Channel playlists (temporary, not for main)" && git push) || true
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - name: Packages and fonts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          # Kalam, the hand lettering of the light look (SIL Open Font License)
+          mkdir -p ~/.local/share/fonts
+          for w in Regular Bold; do curl -fsSL -o ~/.local/share/fonts/Kalam-$w.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-$w.ttf; done
+          fc-cache -f >/dev/null && fc-list | grep -i kalam
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preview stills first (stand-in timing), so the scenes can be looked at while the voice is made
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          node scripts/show/build.mjs stills $FILM
+          mkdir -p render-out/preview && rm -f render-out/preview/* && cp scripts/show/.work/stills/$FILM-* render-out/preview/
+          git add -A render-out/preview && git commit -qm "$FILM: preview stills (temporary, not for main)" && git pull -q --rebase origin ${GITHUB_REF_NAME} && git push
+          rm -rf scripts/show/.work/stills/$FILM-*
+      - name: Voice (reused when the narration has not changed since the last render)
+        run: |
+          H=$(python -c "import hashlib;print(hashlib.sha256(open('scripts/show/narration/$VOICE.json','rb').read()).hexdigest()[:16])")
+          if [ -f render-out/$VOICE.voice.wav ] && grep -q "\"narration\": \"$H\"" render-out/$VOICE.voice.report.json 2>/dev/null; then
+            echo "narration unchanged: the voice is reused"; mkdir -p scripts/show/.work && cp render-out/$VOICE.voice.wav render-out/$VOICE.timing.json render-out/$VOICE.voice.report.json scripts/show/.work/
+          else
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
+            python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+            python scripts/show/house_voice.py $VOICE
+          fi
+      - name: Stills, film, music, mix
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python -m pip install --quiet numpy
+          node scripts/show/build.mjs stills $FILM
+          node scripts/show/build.mjs film $FILM nocaptions
+          python scripts/show/music.py $VOICE
+          python scripts/show/mix.py $FILM
+          mkdir -p out && cp scripts/show/.work/reels/$(python -c "import re;s=open('scripts/show/mix.py').read();print(re.search(r'\"$FILM\": \"([^\"]+)\"',s).group(1))")* out/
+          cp scripts/show/.work/stills/$FILM-* out/ && cp scripts/show/.work/$VOICE.voice.wav scripts/show/.work/$VOICE.timing.json scripts/show/.work/$VOICE.voice.report.json out/
+          ls -la out
+      # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
+      - name: Commit the result to this branch
+        run: |
+          find render-out -maxdepth 1 -type f ! -name playlists.json -delete; cp out/* render-out/
+          git add -A render-out && git commit -qm "$FILM: rendered (temporary, not for main)"
+          git pull -q --rebase origin ${GITHUB_REF_NAME} && git push
