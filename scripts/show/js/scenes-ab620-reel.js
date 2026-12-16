@@ -222,7 +222,7 @@ ab.push({
   fg: `
     <div class="abs pp-kicker" data-b="0" data-fx="none" style="left:${AX}px;top:196px">The step AB-620 is about</div>
     <div class="abs pp-card pp-row" data-b="1" data-fx="left" style="left:${AX}px;top:250px;width:${AW}px;height:190px;padding:0 26px;gap:22px;background:#f4f3f0">
-      ${ppi('message-circle-question', 86, 'ink')}<div><div class="pp-hand" style="font-size:24px;color:var(--pp-mute)">From</div><div class="pp-h2" style="font-size:44px;color:#59627a">A chatbot</div><div class="pp-p" style="font-size:21px">that only talks</div></div></div>
+      ${ppi('message-circle-question-mark', 86, 'ink')}<div><div class="pp-hand" style="font-size:24px;color:var(--pp-mute)">From</div><div class="pp-h2" style="font-size:44px;color:#59627a">A chatbot</div><div class="pp-p" style="font-size:21px">that only talks</div></div></div>
     <div class="abs" data-b="2" data-fx="drop" style="left:${360 - 30}px;top:462px">${ico('arrow-right', 60, PT.blue, 2.4).replace('style="', 'style="transform:rotate(90deg);')}</div>
     <div class="abs pp-card pp-row" data-b="2" data-o="2" data-fx="zoom" style="left:${AX}px;top:546px;width:${AW}px;height:230px;padding:0 26px;gap:22px;border:2px solid color-mix(in srgb, ${PT.blue} 40%, transparent)">
       ${ppi('bot', 96, 'blue', { solid: true })}<div><div class="pp-hand" style="font-size:24px;color:var(--pp-blue)">To</div><div class="pp-h2" style="font-size:44px">An agent</div><div class="pp-p" style="font-size:21px">that does real work</div></div></div>

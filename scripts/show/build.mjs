@@ -39,7 +39,7 @@ const ICONS = ['play', 'flask-conical', 'blocks', 'award', 'bot-message-square',
   'ear', 'pencil-ruler', 'presentation', 'monitor-play', 'book-open', 'badge-check', 'life-buoy', 'zap', 'bot', 'video', 'calendar-days', 'eye', 'package-open', 'repeat', 'table-2',
   'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line', 'shield-check', 'clipboard-check', 'history', 'file-search',
   'siren', 'wrench', 'database', 'gauge', 'bookmark', 'server', 'hand', 'search', 'brain', 'timer', 'id-card', 'lock', 'mail-warning', 'route', 'coins', 'repeat-2', 'book-open-check',
-  'message-circle-question', 'plug', 'network', 'circle-check', 'circle-x', 'user-check', 'key-round', 'mouse-pointer-click', 'arrow-right', 'layers', 'brain-circuit',
+  'message-circle-question-mark', 'plug', 'network', 'circle-check', 'circle-x', 'user-check', 'key-round', 'mouse-pointer-click', 'arrow-right', 'layers', 'brain-circuit',
   'sliders-horizontal', 'ticket', 'messages-square', 'bot-message-square', 'test-tube-diagonal', 'git-pull-request-arrow', 'package', 'calendar-check', 'shopping-bag', 'umbrella', 'cloud']
 function lucide(name) {
   const file = path.join(ROOT, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons', `${name}.js`)
