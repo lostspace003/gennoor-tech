@@ -50,7 +50,8 @@ for (const look of ['light', 'dark']) for (const width of [1366, 390]) {
   // Open a course and come back: the same list
   await page.evaluate(() => document.querySelector('h4 a[href^="/studio/"]').click())
   await page.waitForFunction(() => /^\/studio\/./.test(location.pathname), { timeout: 120000 }); await wait(1500)
-  await page.goBack(); await page.waitForFunction(() => location.pathname === '/studio', { timeout: 60000 }); await wait(2500)
+  // history.back(), as the browser's button does: puppeteer's own goBack waits for a page load that a kept page never has
+  await page.evaluate(() => { setTimeout(() => history.back(), 0) }); await wait(500); await page.waitForFunction(() => location.pathname === '/studio', { timeout: 60000 }); await wait(2500)
   const back = await see()
   ok(`${at}: Back from a course brings the same list`, back.cards === mid.cards && back.search === mid.search, back.search)
   await go('/studio?company=Claude'); const claude = await see()
