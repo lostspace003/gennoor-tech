@@ -392,6 +392,12 @@ who already work with AI, in plain text, and short.
   **One sign-in serves both** (16 December 2026): LinkedIn cancels an app's earlier approval when it is approved again with
   other permissions, so connecting the page killed the profile's token ("Could not authenticate"). `withLiveMember` now uses
   the page's token for the profile, and either Connect button asks for everything the page has.
+  **The sign-in is tried before a post is due** (owner, 16 December 2026): when a scheduled post is due within 6 hours,
+  the heartbeat makes one read-only call with the sign-in it will use, profile and page apart, at most once an hour
+  (`src/lib/linkedin-signin-watch.ts`, `probeLinkedIn`). If LinkedIn answers 401, or the token runs out before the post,
+  admin@gennoor.com gets one email that day with the link to LinkedIn publishing. A 403 or no answer sends nothing. A
+  scheduled post that LinkedIn refuses for its sign-in is reported at the first try, not after the third.
+  Check: `npx tsx scripts/signin-watch-check.ts`.
   **Posting a draft by hand clears a schedule of it that had failed** (owner, 16 December 2026), so the studio shows it
   as published and not "schedule failed" (`src/lib/social/publisher.ts`).
 - **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner

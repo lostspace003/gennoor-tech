@@ -17,6 +17,7 @@ import { inboxTick } from '@/lib/student-inbox-live'
 import { courseUpdatesTick } from '@/lib/course-updates-live'
 import { dailyRuns } from '@/lib/daily-runs-live'
 import { livePlanTick } from '@/lib/social/plan-live'
+import { liveSignInWatchTick } from '@/lib/linkedin-signin-watch-live'
 
 let running = false
 
@@ -56,6 +57,9 @@ export async function runHeartbeat(): Promise<void> {
     // (owner, 16 December 2026). Answers are still given once a day, by the morning run.
     await run('youtube-guard', () => youtubeGuardTick())
     await run('blog-pipeline', () => pipelineTick(liveBlogPipelineDeps()))
+    // A post due in the next 6 hours: is the LinkedIn sign-in it will use still accepted? One read, at most hourly, and
+    // an email to reconnect if not (owner, 16 December 2026, after the 9:00 AM post failed on a cancelled sign-in).
+    await run('linkedin-signin', () => liveSignInWatchTick())
     await run('social-scheduled', () => socialScheduleTick())
     await run('blog-scheduled', () => blogScheduleTick())
     // The 30-day LinkedIn plan (owner, 15 December 2026): two days before each post, its picture is drawn and checked

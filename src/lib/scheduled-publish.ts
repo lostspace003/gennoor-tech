@@ -3,6 +3,9 @@ import { commentAgain, publishNew } from '@/lib/social/publisher'
 import { HELD } from '@/lib/social/rules-gate'
 import { listBlogDrafts, mutateBlogDraft } from '@/lib/blog-studio'
 import { sendAdminAlert, submitBlogPost } from '@/lib/blog-publish'
+import { isSignInError } from '@/lib/linkedin-signin-watch'
+
+const reconnectUrl = () => `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gennoor.com').replace(/\/$/, '')}/admin/linkedin`
 
 // Posts and blogs the editor scheduled by hand. The heartbeat calls these every few minutes.
 const BUSY_MS = 10 * 60_000
@@ -101,7 +104,9 @@ export async function socialScheduleTick(now = new Date()): Promise<string[]> {
     })
     if (errors.length) {
       out.push(`${d.id}: failed (${tries}/${MAX_TRIES}) ${errors.join(' | ')}`)
-      if (tries >= MAX_TRIES) await sendAdminAlert('A scheduled LinkedIn post failed', `<p>"${esc(name)}" failed ${tries} times: ${esc(errors.join(' | '))}.</p><p>Open the Social studio to fix it or post it now.</p>`, `sched-fail-${d.id}`)
+      // A refused sign-in does not mend itself between tries, so it is reported at the first one, with where to reconnect.
+      if (tries < MAX_TRIES && errors.some(isSignInError)) await sendAdminAlert('LinkedIn refused the sign-in for a scheduled post', `<p>"${esc(name)}" could not go out: ${esc(errors.join(' | '))}.</p><p>Open <a href="${esc(reconnectUrl())}">LinkedIn publishing</a> in the admin centre and press <b>Reconnect</b>. It is tried again at the next runs, until ${new Date(Date.parse(s.at) + SOCIAL_GRACE_MS).toUTCString()}.</p>`, `sched-signin-${d.id}`)
+      if (tries >= MAX_TRIES) await sendAdminAlert('A scheduled LinkedIn post failed', `<p>"${esc(name)}" failed ${tries} times: ${esc(errors.join(' | '))}.</p><p>${errors.some(isSignInError) ? `LinkedIn refused the sign-in: open <a href="${esc(reconnectUrl())}">LinkedIn publishing</a>, press <b>Reconnect</b>, then post it from the Social studio.` : 'Open the Social studio to fix it or post it now.'}</p>`, `sched-fail-${d.id}`)
     }
   }
   return out.length ? out : ['nothing to do']

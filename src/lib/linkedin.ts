@@ -513,6 +513,18 @@ export async function replyToComment(opts: { token: string; actor: string; paren
   throw new Error(last || 'LinkedIn rejected the reply.')
 }
 
+/**
+ * One read-only call to see whether LinkedIn still accepts a sign-in. Returns the HTTP status: 401 means the sign-in is
+ * dead; 200 or 403 (alive, without this read permission) mean it is not. 0 when LinkedIn could not be reached.
+ */
+export async function probeLinkedIn(target: 'member' | 'organization', token: string, orgUrn?: string): Promise<number> {
+  const url = target === 'member'
+    ? 'https://api.linkedin.com/v2/userinfo'
+    : `https://api.linkedin.com/rest/posts?author=${encodeURIComponent(orgUrn || '')}&q=author&count=1&sortBy=LAST_MODIFIED`
+  const headers = target === 'member' ? { Authorization: `Bearer ${token}` } : { ...restHeaders(token), 'X-RestLi-Method': 'FINDER' }
+  try { return (await fetch(url, { headers, signal: AbortSignal.timeout(20_000) })).status } catch { return 0 }
+}
+
 /** The page's latest posts (needs the page read permission). Returns their URNs, newest first. */
 export async function listOrgPosts(token: string, orgUrn: string, count = 10): Promise<string[]> {
   const res = await fetch(`https://api.linkedin.com/rest/posts?author=${encodeURIComponent(orgUrn)}&q=author&count=${count}&sortBy=LAST_MODIFIED`, { headers: { ...restHeaders(token), 'X-RestLi-Method': 'FINDER' } })
