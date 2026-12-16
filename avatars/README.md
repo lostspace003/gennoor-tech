@@ -11,7 +11,7 @@ Two drawn avatars of the owner, made on 15 December 2026 from the course-video p
 The PNGs are 1024 x 1024, still. The WebPs are 420 x 420, round, see-through outside the circle, and loop every six seconds.
 
 `bella.png` is Bella, the assistant inside a course (16 December 2026): a drawn character, nobody real, made with the same
-image model from words only. `bella-headscarf.png` is the other version offered. Neither blinks yet.
+image model from words only. The owner chose the headscarf. It does not blink yet.
 
 The website's own small copies are `public/logos/buzz-face*.webp` and `bella-face*.webp`, the whole picture in a circle,
 drawn by `<BotFace>`.
