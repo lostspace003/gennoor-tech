@@ -1,0 +1,26 @@
+{
+ "film": "house-sample",
+ "narration": "7f3f07b6a6c0d2cf",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s1": 1,
+  "s2": 2,
+  "s3": 3
+ },
+ "imperfect": [
+  {
+   "line": "s3",
+   "text": "So, the clearer you describe each tool, the better the agent chooses, and that's exactly what we'll practise next.",
+   "heard": "So, the clearer you describe each tool, the better the agent chooses and that's exactly what we'll practice next.",
+   "words_off": 1
+  }
+ ]
+}

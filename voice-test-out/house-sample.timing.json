@@ -1,0 +1,336 @@
+{
+ "film": "house-sample",
+ "duration": 28.061,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1",
+   "text": "In this lesson, we'll look at one simple question: how does an agent decide which tool to use?",
+   "start": 0.7,
+   "end": 7.244,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.7,
+     "end": 0.9
+    },
+    {
+     "w": "this",
+     "start": 0.9,
+     "end": 1.14
+    },
+    {
+     "w": "lesson,",
+     "start": 1.14,
+     "end": 1.6
+    },
+    {
+     "w": "we'll",
+     "start": 2.02,
+     "end": 2.26
+    },
+    {
+     "w": "look",
+     "start": 2.26,
+     "end": 2.4
+    },
+    {
+     "w": "at",
+     "start": 2.4,
+     "end": 2.62
+    },
+    {
+     "w": "one",
+     "start": 2.62,
+     "end": 2.92
+    },
+    {
+     "w": "simple",
+     "start": 2.92,
+     "end": 3.34
+    },
+    {
+     "w": "question:",
+     "start": 3.34,
+     "end": 3.8
+    },
+    {
+     "w": "how",
+     "start": 4.38,
+     "end": 4.62
+    },
+    {
+     "w": "does",
+     "start": 4.62,
+     "end": 4.84
+    },
+    {
+     "w": "an",
+     "start": 4.84,
+     "end": 5.02
+    },
+    {
+     "w": "agent",
+     "start": 5.02,
+     "end": 5.34
+    },
+    {
+     "w": "decide",
+     "start": 5.34,
+     "end": 5.84
+    },
+    {
+     "w": "which",
+     "start": 5.84,
+     "end": 6.18
+    },
+    {
+     "w": "tool",
+     "start": 6.18,
+     "end": 6.52
+    },
+    {
+     "w": "to",
+     "start": 6.52,
+     "end": 6.74
+    },
+    {
+     "w": "use?",
+     "start": 6.74,
+     "end": 7.06
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "First, it reads what the person is asking, and then, it looks at the tools you've given it, and what each one is for.",
+   "start": 7.594,
+   "end": 16.173,
+   "words": [
+    {
+     "w": "First,",
+     "start": 7.594,
+     "end": 8.034
+    },
+    {
+     "w": "it",
+     "start": 8.414,
+     "end": 8.614
+    },
+    {
+     "w": "reads",
+     "start": 8.614,
+     "end": 8.934
+    },
+    {
+     "w": "what",
+     "start": 8.934,
+     "end": 9.254
+    },
+    {
+     "w": "the",
+     "start": 9.254,
+     "end": 9.474
+    },
+    {
+     "w": "person",
+     "start": 9.474,
+     "end": 9.814
+    },
+    {
+     "w": "is",
+     "start": 9.814,
+     "end": 10.094
+    },
+    {
+     "w": "asking,",
+     "start": 10.094,
+     "end": 10.674
+    },
+    {
+     "w": "and",
+     "start": 11.054,
+     "end": 11.314
+    },
+    {
+     "w": "then,",
+     "start": 11.314,
+     "end": 11.654
+    },
+    {
+     "w": "it",
+     "start": 11.654,
+     "end": 12.254
+    },
+    {
+     "w": "looks",
+     "start": 12.254,
+     "end": 12.494
+    },
+    {
+     "w": "at",
+     "start": 12.494,
+     "end": 12.714
+    },
+    {
+     "w": "the",
+     "start": 12.714,
+     "end": 12.894
+    },
+    {
+     "w": "tools",
+     "start": 12.894,
+     "end": 13.234
+    },
+    {
+     "w": "you've",
+     "start": 13.234,
+     "end": 13.574
+    },
+    {
+     "w": "given",
+     "start": 13.574,
+     "end": 13.794
+    },
+    {
+     "w": "it,",
+     "start": 13.794,
+     "end": 14.234
+    },
+    {
+     "w": "and",
+     "start": 14.234,
+     "end": 14.554
+    },
+    {
+     "w": "what",
+     "start": 14.554,
+     "end": 14.814
+    },
+    {
+     "w": "each",
+     "start": 14.814,
+     "end": 15.154
+    },
+    {
+     "w": "one",
+     "start": 15.154,
+     "end": 15.454
+    },
+    {
+     "w": "is",
+     "start": 15.454,
+     "end": 15.654
+    },
+    {
+     "w": "for.",
+     "start": 15.654,
+     "end": 15.994
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "So, the clearer you describe each tool, the better the agent chooses, and that's exactly what we'll practise next.",
+   "start": 16.523,
+   "end": 24.711,
+   "words": [
+    {
+     "w": "So,",
+     "start": 16.523,
+     "end": 16.923
+    },
+    {
+     "w": "the",
+     "start": 17.383,
+     "end": 17.583
+    },
+    {
+     "w": "clearer",
+     "start": 17.583,
+     "end": 17.903
+    },
+    {
+     "w": "you",
+     "start": 17.903,
+     "end": 18.223
+    },
+    {
+     "w": "describe",
+     "start": 18.223,
+     "end": 18.723
+    },
+    {
+     "w": "each",
+     "start": 18.723,
+     "end": 19.143
+    },
+    {
+     "w": "tool,",
+     "start": 19.143,
+     "end": 19.563
+    },
+    {
+     "w": "the",
+     "start": 20.023,
+     "end": 20.083
+    },
+    {
+     "w": "better",
+     "start": 20.083,
+     "end": 20.383
+    },
+    {
+     "w": "the",
+     "start": 20.383,
+     "end": 20.623
+    },
+    {
+     "w": "agent",
+     "start": 20.623,
+     "end": 20.963
+    },
+    {
+     "w": "chooses,",
+     "start": 20.963,
+     "end": 21.383
+    },
+    {
+     "w": "and",
+     "start": 21.383,
+     "end": 22.023
+    },
+    {
+     "w": "that's",
+     "start": 22.023,
+     "end": 22.483
+    },
+    {
+     "w": "exactly",
+     "start": 22.483,
+     "end": 22.923
+    },
+    {
+     "w": "what",
+     "start": 22.923,
+     "end": 23.343
+    },
+    {
+     "w": "we'll",
+     "start": 23.343,
+     "end": 23.663
+    },
+    {
+     "w": "practise",
+     "start": 23.663,
+     "end": 23.943
+    },
+    {
+     "w": "next.",
+     "start": 23.943,
+     "end": 24.443
+    }
+   ]
+  }
+ ]
+}
