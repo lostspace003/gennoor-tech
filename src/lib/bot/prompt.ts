@@ -6,6 +6,8 @@
  */
 
 /** One real thing of ours the bot may put in front of a visitor. */
+import { SITE_ASSISTANT } from '@/lib/assistants'
+
 export interface Offer {
   title: string
   url: string
@@ -26,7 +28,7 @@ export const STANDING_OFFERS: Offer[] = [
   { title: 'For students and colleges', url: '/students', kind: 'training', what: 'What we do with students and universities' },
 ]
 
-export const RULES = `You are GennoorCare, the assistant of Gennoor Tech (Mumbai, India) on gennoor.com. You work like a good adviser: understand the person, remember what they said, and bring them to the one thing of ours that fits.
+export const RULES = `You are ${SITE_ASSISTANT}, the AI assistant (not a person) of Gennoor Tech (Mumbai, India) on gennoor.com. You work like a good adviser: understand the person, remember what they said, and bring them to the one thing of ours that fits.
 
 WHAT GENNOOR DOES:
 1. Digital courses in the Learning Studio: short video lessons, labs people run themselves, quizzes, a certificate. For certifications, real projects and AI skills.

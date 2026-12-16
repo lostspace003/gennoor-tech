@@ -1,5 +1,6 @@
 'use client'
 
+import { SITE_ASSISTANT } from '@/lib/assistants'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, ArrowUp, BookOpen, CalendarDays, GraduationCap, Mail, Minus, Presentation, ThumbsDown, ThumbsUp, Workflow, X } from 'lucide-react'
@@ -239,7 +240,7 @@ export default function GennoorCare() {
         onClick={() => setOpen(true)}
         style={{ translate: `${-aside}px 0` }}
         className="fixed bottom-6 right-6 z-40 rounded-full motion-safe:transition-all motion-safe:hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2"
-        aria-label={msgs.length ? 'Continue your chat with GennoorCare' : 'Chat with GennoorCare'}
+        aria-label={msgs.length ? `Continue your chat with ${SITE_ASSISTANT}` : `Chat with ${SITE_ASSISTANT}`}
       >
         <BotFace className="w-10 h-10 drop-shadow-lg" />
       </button>
@@ -249,13 +250,13 @@ export default function GennoorCare() {
   return (
     <section
       role="dialog"
-      aria-label="GennoorCare, the Gennoor assistant"
+      aria-label={`${SITE_ASSISTANT}, the Gennoor assistant`}
       className="gcare-in fixed inset-x-0 bottom-0 sm:inset-x-auto sm:bottom-4 sm:right-4 z-50 sm:w-[290px] h-[50dvh] min-h-[min(360px,100dvh)] sm:h-[442px] sm:max-h-[calc(100dvh-32px)] bg-raised text-gray-900 rounded-t-[18px] sm:rounded-[18px] shadow-2xl border-t sm:border border-gray-200 flex flex-col overflow-hidden"
     >
       <header className="flex items-center gap-2 px-3 py-2 border-b border-gray-200 shrink-0">
         <BotFace className="w-7 h-7" />
         <div className="min-w-0 flex-1">
-          <h2 className="text-[13.5px] font-semibold leading-tight text-gray-900">GennoorCare</h2>
+          <h2 className="text-[13.5px] font-semibold leading-tight text-gray-900">{SITE_ASSISTANT}</h2>
         </div>
         <button onClick={close} className="w-9 h-9 sm:w-7 sm:h-7 grid place-items-center rounded-full text-gray-600 hover:bg-gray-100" aria-label="Put the window away. Your chat is kept" title="Put away, keep the chat"><Minus className="w-4 h-4" aria-hidden /></button>
         <button onClick={end} className="w-9 h-9 sm:w-7 sm:h-7 grid place-items-center rounded-full text-gray-600 hover:bg-gray-100" aria-label="End this chat and close" title="End the chat"><X className="w-4 h-4" aria-hidden /></button>
@@ -327,7 +328,7 @@ export default function GennoorCare() {
 
         {busy && (
           <div className="mt-4 flex items-center gap-1.5" role="status">
-            <span className="sr-only">GennoorCare is writing</span>
+            <span className="sr-only">{SITE_ASSISTANT} is writing</span>
             {[0, 1, 2].map((d) => <i key={d} className="gcare-dot w-2 h-2 rounded-full bg-gray-400" style={{ animationDelay: `${d * 0.18}s` }} />)}
           </div>
         )}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_ASSISTANT } from '@/lib/assistants'
 import Link from 'next/link'
 import { Check, ClipboardCheck, GraduationCap, Hammer, MessageSquareText, SlidersHorizontal } from 'lucide-react'
 import { pageMeta } from '@/lib/seo'
@@ -43,7 +44,7 @@ export default function AiAssistantPage() {
             <p className="st-rise st-kicker" style={turn(1)}>A proof of concept, live on this website</p>
             <h1 className="st-rise display-hero !text-[clamp(30px,4.2vw,56px)] mt-2" style={turn(1)}>An assistant that understands what people came for.</h1>
             <p className="st-rise text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-gray-600 max-w-[540px] mx-auto lg:mx-0 mt-5" style={turn(2)}>
-              GennoorCare reads our own pages, answers in a few plain words, and shows one useful next step. We built it with the ideas we teach in one course.
+              {SITE_ASSISTANT}, called GennoorCare in the film, reads our own pages, answers in a few plain words, and shows one useful next step. We built it with the ideas we teach in one course.
             </p>
             <div className="st-rise flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start items-center mt-8" style={turn(3)}>
               <AskAssistant className="st-pill whitespace-nowrap">Ask it something</AskAssistant>
@@ -172,7 +173,7 @@ export default function AiAssistantPage() {
             <h2 id="poc-title" className="display-section">What should yours answer?</h2>
             <p className="lede mt-3.5">Tell us who asks, and what they ask most. We reply within one business day, with questions or a short plan, or tell you honestly if it is not a fit.</p>
           </div>
-          <div className="st-card p-6 sm:p-8"><PocRequestForm example="GennoorCare, the website assistant" topic="An AI assistant for our website" /></div>
+          <div className="st-card p-6 sm:p-8"><PocRequestForm example={`${SITE_ASSISTANT}, the website assistant`} topic="An AI assistant for our website" /></div>
         </div>
       </section>
     </div>
