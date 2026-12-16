@@ -13,7 +13,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -24,24 +24,22 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
-          python3 -m pip install --quiet numpy
-      - name: Stand-in clock and silent voice (the owner's voice is recorded on their own PC)
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Voice (the course voice imitated from its own recorded lines; the owner's PC is not reachable)
         run: |
-          node -e "
-          const fs=require('fs');const spec=JSON.parse(fs.readFileSync('scripts/show/narration/notes.json','utf8'));
-          let t=spec.lead||1;const lines=spec.lines.map(l=>{const words=l.text.split(/\s+/).map((w,i)=>({w,start:t+i*0.42,end:t+i*0.42+0.36}));const line={id:l.id,text:l.text,start:t,end:t+words.length*0.42,words};t=line.end+(l.pad??0.45);return line});
-          fs.writeFileSync('scripts/show/.work/notes.timing.json',JSON.stringify({duration:t+(spec.tail||2.5),lines,standIn:true},null,1))"
-          D=$(node -e "const t=require('./scripts/show/.work/notes.timing.json');console.log((t.lines.at(-1).end+5).toFixed(2))")
-          ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t $D scripts/show/.work/notes.voice.wav
+          python -m pip install --quiet chatterbox-tts faster-whisper soundfile numpy
+          python scripts/show/voice-sample.py notes
       - name: Stills, film, music, mix
         env:
           CHROME: /usr/bin/google-chrome
         run: |
           node scripts/show/build.mjs stills notes-reel
-          node scripts/show/build.mjs film notes-reel
-          python3 scripts/show/music.py notes
-          python3 scripts/show/mix.py notes-reel
-          mkdir -p out && cp scripts/show/.work/reels/agents-in-production-short* out/ && cp scripts/show/.work/stills/notes-reel-* out/ && cp scripts/show/.work/notes.music.wav out/
+          node scripts/show/build.mjs film notes-reel nocaptions
+          python scripts/show/music.py notes
+          python scripts/show/mix.py notes-reel
+          mkdir -p out && cp scripts/show/.work/reels/agents-in-production-short* out/ && cp scripts/show/.work/stills/notes-reel-* out/ && cp scripts/show/.work/notes.music.wav scripts/show/.work/notes.voice.wav scripts/show/.work/notes.timing.json scripts/show/.work/notes.voice.report.json out/
           ls -la out
       # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
       - name: Commit the result to this branch
