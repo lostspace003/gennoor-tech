@@ -5,6 +5,7 @@ import {
   setPostClosed, setPostHidden, setReviewHidden, type PostKind,
 } from '@/lib/lms-community'
 import { listLmsCourses } from '@/lib/lms'
+import { allowAgain, listRefused } from '@/lib/comment-blocks'
 import { htmlToText, sanitizeHtml } from '@/lib/rich-text'
 
 export const dynamic = 'force-dynamic'
@@ -13,10 +14,11 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)
   if (!authorized) return unauthorizedResponse()
-  const [posts, reviews, courses] = await Promise.all([listAllPostsForAdmin(), listAllReviewsForAdmin(), listLmsCourses().catch(() => [])])
+  const [posts, reviews, courses, refused] = await Promise.all([listAllPostsForAdmin(), listAllReviewsForAdmin(), listLmsCourses().catch(() => []), listRefused().catch(() => [])])
   return NextResponse.json({
     posts: posts.map(p => ({ ...p, likers: undefined, votes: undefined, results: adminResults(p) })),
     reviews,
+    refused,
     spaces: [{ scope: COMMUNITY_SCOPE, name: 'Community' }, ...courses.map(c => ({ scope: c.slug, name: c.code }))],
   })
 }
@@ -31,6 +33,8 @@ export async function POST(req: NextRequest) {
   const id = String(b.id || '')
 
   switch (action) {
+    case 'allowAgain':
+      if (!(await allowAgain(id))) return NextResponse.json({ error: 'Unknown person.' }, { status: 400 }); break
     case 'hide': case 'show':
       await setPostHidden(scope, id, action === 'hide'); break
     case 'close': case 'reopen':

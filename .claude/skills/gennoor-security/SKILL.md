@@ -46,6 +46,7 @@ before a pull request.
    | A LinkedIn comment email, a comment's id, a reply to a comment | `readNotice`, `commentRef`, `cleanDraft`, `cleanApproved`, `isCommentId` | `src/lib/linkedin-comment-gates.ts` |
    | What the owner types in My record for the autopilot (trainings, certifications, upcoming courses, milestones) | `cleanRecord`, then `recordProblems` | `src/lib/autopilot/record.ts` |
    | What LinkedIn and Udemy send back for the Autopilot analysis page (post figures, followers, Udemy courses) | `isPostUrn`, `count`, `pageStats`, `parseUdemyStats` | `src/lib/autopilot/reach.ts` |
+   | Anything people write that others will read (community, reviews, comments), and YouTube comments: obscene or abusive words | `refuseWriting` (a signed-in learner), `commentRule` (an open form), `removeObscene` (YouTube) | `src/lib/comment-rules.ts`, `src/lib/comment-blocks.ts` |
    | What students write on Udemy and in the Studio, and a reply to them (Student inbox) | `udemyId`, `parseUdemyQuestions`, `parseUdemyReviews`, `studioItems`, `cleanReply`, `teamHeartFits` | `src/lib/student-inbox.ts` |
    | A "what's new" note to a course's students, and who it goes to | `noteProblems`, `recipients`, `nextBatch` | `src/lib/course-updates.ts` |
    | The autopilot critic's score, reasons and fixes, and the email with the post | `readCritique`, `ratingEmail` | `src/lib/autopilot/critic.ts` |

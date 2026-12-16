@@ -234,6 +234,13 @@ characters. A key is used only with the address saved beside it. `/api/admin/aut
 
 ### What students write, and the replies (Student inbox)
 
+**Obscene and abusive words** (owner, 16 December 2026: "there should be a rule, not an AI model"). One fixed list,
+`src/lib/comment-rules.ts`, for YouTube and our own site. Every new place where people write something others can read
+asks it BEFORE saving: `refuseWriting` for a signed-in learner (it also keeps who may no longer write),
+`commentRule` for an open form. An address typed into an open form is never blocked: anyone could type somebody
+else's. Criticism is never on the list, nor a word that is also a name, a place or a technical term: a removal on
+YouTube cannot be undone.
+
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour
 and drafts a reply to each. Only ADMIN_USERS may use it (`verifyAdmin` on both doors of `/api/admin/student-inbox`).
 What a student wrote is a stranger's words: `parseUdemyQuestions`, `parseUdemyReviews` and `studioItems` in

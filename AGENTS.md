@@ -85,7 +85,10 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    admin@gennoor.com lists the replies posted and the comments that wait for the owner (owner, 14 December 2026: "Set up YouTube too"). When the morning read fails (YouTube's daily allowance of the Google project,
    shared with video uploads, was used up; it starts again at 1:30 PM India time) the evening run reads once more; otherwise it does nothing. Every
    comment is listed, answered or not, with the replies inside threads; praise gets one of our fixed thank-yous (owner,
-   16 December 2026: `ytThanks`). Spam and abuse are skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
+   16 December 2026: `ytThanks`). **Obscene and abusive comments**
+   are removed by a fixed list of words, never by a model (owner, 16 December 2026: `src/lib/comment-rules.ts`): on YouTube
+   within the hour, and the writer is hidden from the channel; on our own site they are refused before they appear, and the
+   learner may no longer write (Community, Blocked). At most 190 replies a day. Other spam is skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
    is the code YOUTUBE80 (80% off on the Learning Studio), never "free" or "bonus" (`src/lib/youtube-comment-gates.ts`).
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).

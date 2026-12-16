@@ -3,6 +3,7 @@ import { requireEnrolled, noStore } from '@/lib/lms-guard'
 import { verifyLearnerSession } from '@/lib/learner-auth'
 import { getReviews, saveReview } from '@/lib/lms-community'
 import { rateLimit } from '@/lib/rate-limit'
+import { refuseWriting } from '@/lib/comment-blocks'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,6 +23,10 @@ export async function POST(req: NextRequest) {
   const rating = Number(body.rating)
   if (!Number.isFinite(rating) || rating < 1 || rating > 5) return NextResponse.json({ error: 'Choose a rating from 1 to 5 stars.' }, { status: 400 })
   if (!rateLimit(`lms-review:${g.learner.email}`, 10, 60 * 60_000)) return NextResponse.json({ error: 'Please try again later.' }, { status: 429 })
-  await saveReview(g.course.slug, g.learner.email, g.learner.name, rating, String(body.text ?? '').trim())
+  const text = String(body.text ?? '').trim()
+  // Stars alone are always welcome; words go through the fixed rule, and a blocked writer leaves none
+  const refused = text ? await refuseWriting({ email: g.learner.email, name: g.learner.name, place: `review ${g.course.slug}`, text }) : null
+  if (refused) return NextResponse.json({ error: refused }, { status: 403 })
+  await saveReview(g.course.slug, g.learner.email, g.learner.name, rating, text)
   return NextResponse.json(await getReviews(g.course.slug, g.learner.email), { headers: noStore })
 }
