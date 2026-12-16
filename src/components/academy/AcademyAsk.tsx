@@ -1,5 +1,6 @@
 'use client'
 
+import { COURSE_ASSISTANT } from '@/lib/assistants'
 import { useCallback, useEffect, useRef, useState, FormEvent } from 'react'
 import { Loader2, Minus, Send, X } from 'lucide-react'
 import BotFace from '@/components/GennoorCare/BotFace'
@@ -132,7 +133,7 @@ function AskHeader({ ask, onClose, courseTitle }: { ask: Ask; onClose?: () => vo
   return (
     <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 shrink-0 bg-surface">
       <BotFace className="w-9 h-9" />
-      <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">GennoorCare</div>
+      <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">{COURSE_ASSISTANT}</div>
       <div className="ml-auto flex items-center gap-0.5">
         <ExportChatMenu msgs={ask.msgs} courseTitle={courseTitle} />
         {onClose && (

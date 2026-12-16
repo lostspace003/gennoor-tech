@@ -52,21 +52,21 @@ for (const width of [1366, 390]) {
   ok(`${width}: a place on the same page, and a mail address, open no tab`, same.every((x) => !x))
 
   // the chat
-  const chat = (p = page) => p.evaluate(() => ({ open: !!document.querySelector('.gcare-field'), said: document.querySelectorAll('[data-mine]').length, launcher: document.querySelector('button[aria-label*="GennoorCare"]')?.getAttribute('aria-label') || '' }))
+  const chat = (p = page) => p.evaluate(() => ({ open: !!document.querySelector('.gcare-field'), said: document.querySelectorAll('[data-mine]').length, launcher: document.querySelector('button[aria-label*="hat with Buzz"]')?.getAttribute('aria-label') || '' }))
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('gennoorcare:open')))
   await wait(500); if (out) await page.screenshot({ path: `${out}/chat-open-${width}.png` })
   await page.type('.gcare-field', 'We are 40 people and need AI training'); await page.keyboard.press('Enter'); await wait(1200)
   if (out) await page.screenshot({ path: `${out}/chat-answer-${width}.png` })
-  const box = await page.evaluate(() => { const b = document.querySelector('[role=dialog][aria-label^="GennoorCare"]').getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)] })
+  const box = await page.evaluate(() => { const b = document.querySelector('[role=dialog][aria-label^="Buzz,"]').getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)] })
   console.log(`      the window is ${box.join(' x ')}`)
   for (const [name, sel] of [['the card', 'a[href="/services/training"]'], ['a link in the words', 'a[href="/training"]'], ['"Pick a time"', 'a[href="/contact#book"]']]) {
-    const r = await press(`document.querySelector('[role=dialog][aria-label^="GennoorCare"] ${sel.replace(/"/g, '\\"').replace(/\\"/g, '"')}')`)
+    const r = await press(`document.querySelector('[role=dialog][aria-label^="Buzz,"] ${sel.replace(/"/g, '\\"').replace(/\\"/g, '"')}')`)
     const c = await chat()
     ok(`${width}: chat, ${name}: a new tab, or the same page`, r.found && r.to && r.stayed, r.to)
     ok(`${width}: chat, after ${name} the chat is still open with its words`, c.open && c.said === 1)
     if (r.tab && name === 'the card') {
       await prepare(r.tab)
-      await r.tab.waitForFunction(() => document.querySelector('.gcare-field') || /Continue/.test(document.querySelector('button[aria-label*="GennoorCare"]')?.getAttribute('aria-label') || ''), { timeout: 60000 }).catch(() => {})
+      await r.tab.waitForFunction(() => document.querySelector('.gcare-field') || /Continue/.test(document.querySelector('button[aria-label*="hat with Buzz"]')?.getAttribute('aria-label') || ''), { timeout: 60000 }).catch(() => {})
       const n = await chat(r.tab)
       ok(`${width}: the new tab has the chat too`, n.said === 1 || /Continue/.test(n.launcher), n.open ? 'open' : n.launcher)
     }

@@ -10,8 +10,8 @@ Two drawn avatars of the owner, made on 15 December 2026 from the course-video p
 
 The PNGs are 1024 x 1024, still. The WebPs are 420 x 420, round, see-through outside the circle, and loop every six seconds.
 
-The website's own small copies are `public/logos/gennoorcare-face-live.webp` (blinking) and `gennoorcare-face.webp`
-(still), drawn by `<BotFace>`. To change the face, replace those two files.
+The website's own small copies are `public/logos/buzz-face*.webp`, for Buzz (website) and Bell (inside a course) alike: the whole picture in a circle,
+drawn by `<BotFace>`.
 
 `blink.py` made the blinking with LivePortrait (MIT licence), run on the owner's machine:
 `python blink.py <picture> <folder for the frames> <how open the eyes are: 0.30 for the illustration, 0.38 for the 3D one>`.

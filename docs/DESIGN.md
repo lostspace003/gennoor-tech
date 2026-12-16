@@ -373,7 +373,9 @@ applied in one place, `src/components/NewTabLinks.tsx`: write a plain `<Link>` o
 or a filter on the same page, a mail address, a phone number, a download or `/api/...`, and not inside the admin centre,
 the CRM and the lesson players. `data-same-tab` on a link opts it out; use it only when the owner asks.
 
-**The assistant's window** (GennoorCare) is small: 290 x 442 on a desktop, the lower half of the screen on a phone, words of
+**The assistants' names** (owner, 16 December 2026): **Buzz** on the website, **Bell** inside a course (`src/lib/assistants.ts`), both with the same face.
+
+**The assistant's window** (Buzz; the system is called GennoorCare) is small: 290 x 442 on a desktop, the lower half of the screen on a phone, words of
 12.5 pixels (owner, same day: half the size it was). Its name stands alone at the top, with no line under it.
 Its face is an illustration of the owner (`avatars/`) that blinks, never a photograph: always `<BotFace>`, which gives a still
 picture to anyone who asked for less movement. The line puts

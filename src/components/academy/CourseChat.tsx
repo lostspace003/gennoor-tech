@@ -1,5 +1,6 @@
 'use client'
 
+import { COURSE_ASSISTANT } from '@/lib/assistants'
 import { useCallback, useEffect, useRef, useState, FormEvent } from 'react'
 import { Loader2, Maximize2, Minimize2, Minus, Send, X } from 'lucide-react'
 import BotFace from '@/components/GennoorCare/BotFace'
@@ -164,12 +165,12 @@ export default function CourseChat({ slug, itemId, courseTitle }: { slug: string
     <aside
       role="dialog" aria-label="Ask about this course"
       style={{ width: `min(${shown}px, 100vw)` }}
-      className="fixed z-40 left-0 top-12 bottom-0 flex flex-col bg-surface shadow-[8px_0_30px_-12px_rgba(0,0,0,.35)] border-r border-gray-200"
+      className="max-sm:!w-full fixed z-40 left-0 top-12 bottom-0 flex flex-col bg-surface shadow-[8px_0_30px_-12px_rgba(0,0,0,.35)] border-r border-gray-200"
     >
       <div onPointerDown={startResize} title="Drag to resize" className="hidden lg:block absolute right-0 top-0 bottom-0 w-1.5 z-10 cursor-col-resize hover:bg-primary-400/40 active:bg-primary-500/50 transition-colors" />
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 shrink-0">
         <BotFace className="w-9 h-9" />
-        <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">GennoorCare</div>
+        <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">{COURSE_ASSISTANT}</div>
         <div className="ml-auto flex items-center gap-0.5">
           <ExportChatMenu msgs={msgs} courseTitle={courseTitle || slug} />
           <button type="button" onClick={() => setMode('min')} aria-label="Put the chat away. It is kept" title="Put away, keep the chat" className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"><Minus className="w-4 h-4" /></button>

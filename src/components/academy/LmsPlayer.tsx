@@ -935,7 +935,8 @@ export function FullScreenInfo() {
 
   if (full) return null
   return (
-    <span className="relative shrink-0">
+    // Only where there is a keyboard to press F11 on
+    <span className="relative shrink-0 hidden lg:inline">
       <button
         type="button"
         aria-label="Tip: use full screen"
