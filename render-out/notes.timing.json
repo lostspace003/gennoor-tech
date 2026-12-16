@@ -1,0 +1,611 @@
+{
+ "film": "notes",
+ "duration": 52.169,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "n01",
+   "text": "At three forty-seven in the morning, an AI agent calls the same tool. Again. And again.",
+   "start": 0.6,
+   "end": 7.377,
+   "words": [
+    {
+     "w": "At",
+     "start": 0.6,
+     "end": 0.78
+    },
+    {
+     "w": "three",
+     "start": 0.78,
+     "end": 1.02
+    },
+    {
+     "w": "forty-seven",
+     "start": 1.02,
+     "end": 1.58
+    },
+    {
+     "w": "in",
+     "start": 1.58,
+     "end": 1.78
+    },
+    {
+     "w": "the",
+     "start": 1.78,
+     "end": 1.9
+    },
+    {
+     "w": "morning,",
+     "start": 1.9,
+     "end": 2.22
+    },
+    {
+     "w": "an",
+     "start": 2.66,
+     "end": 2.76
+    },
+    {
+     "w": "AI",
+     "start": 2.76,
+     "end": 3.2
+    },
+    {
+     "w": "agent",
+     "start": 3.2,
+     "end": 3.54
+    },
+    {
+     "w": "calls",
+     "start": 3.54,
+     "end": 3.88
+    },
+    {
+     "w": "the",
+     "start": 3.88,
+     "end": 4.1
+    },
+    {
+     "w": "same",
+     "start": 4.1,
+     "end": 4.3
+    },
+    {
+     "w": "tool.",
+     "start": 4.3,
+     "end": 4.62
+    },
+    {
+     "w": "Again.",
+     "start": 4.62,
+     "end": 5.74
+    },
+    {
+     "w": "And",
+     "start": 5.74,
+     "end": 6.72
+    },
+    {
+     "w": "again.",
+     "start": 6.72,
+     "end": 7.04
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "text": "Five things stop that. Save this.",
+   "start": 7.877,
+   "end": 11.004,
+   "words": [
+    {
+     "w": "Five",
+     "start": 7.877,
+     "end": 8.258
+    },
+    {
+     "w": "things",
+     "start": 8.258,
+     "end": 8.678
+    },
+    {
+     "w": "stop",
+     "start": 8.678,
+     "end": 9.217
+    },
+    {
+     "w": "that.",
+     "start": 9.217,
+     "end": 9.637
+    },
+    {
+     "w": "Save",
+     "start": 10.037,
+     "end": 10.357
+    },
+    {
+     "w": "this.",
+     "start": 10.357,
+     "end": 10.717
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "text": "One. Pick the pattern. Start with one agent, and add a second only when a test shows it helps.",
+   "start": 11.504,
+   "end": 18.041,
+   "words": [
+    {
+     "w": "One.",
+     "start": 11.504,
+     "end": 11.884
+    },
+    {
+     "w": "Pick",
+     "start": 12.344,
+     "end": 12.524
+    },
+    {
+     "w": "the",
+     "start": 12.524,
+     "end": 12.744
+    },
+    {
+     "w": "pattern.",
+     "start": 12.744,
+     "end": 13.084
+    },
+    {
+     "w": "Start",
+     "start": 13.684,
+     "end": 13.744
+    },
+    {
+     "w": "with",
+     "start": 13.744,
+     "end": 13.984
+    },
+    {
+     "w": "one",
+     "start": 13.984,
+     "end": 14.284
+    },
+    {
+     "w": "agent,",
+     "start": 14.284,
+     "end": 14.704
+    },
+    {
+     "w": "and",
+     "start": 14.704,
+     "end": 15.224
+    },
+    {
+     "w": "add",
+     "start": 15.224,
+     "end": 15.424
+    },
+    {
+     "w": "a",
+     "start": 15.424,
+     "end": 15.584
+    },
+    {
+     "w": "second",
+     "start": 15.584,
+     "end": 15.864
+    },
+    {
+     "w": "only",
+     "start": 15.864,
+     "end": 16.264
+    },
+    {
+     "w": "when",
+     "start": 16.264,
+     "end": 16.584
+    },
+    {
+     "w": "a",
+     "start": 16.584,
+     "end": 16.744
+    },
+    {
+     "w": "test",
+     "start": 16.744,
+     "end": 16.944
+    },
+    {
+     "w": "shows",
+     "start": 16.944,
+     "end": 17.244
+    },
+    {
+     "w": "it",
+     "start": 17.244,
+     "end": 17.464
+    },
+    {
+     "w": "helps.",
+     "start": 17.464,
+     "end": 17.724
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "text": "Two. Tools, with MCP. Any tool that changes data needs approval.",
+   "start": 18.591,
+   "end": 23.922,
+   "words": [
+    {
+     "w": "Two.",
+     "start": 18.591,
+     "end": 18.911
+    },
+    {
+     "w": "Tools,",
+     "start": 19.811,
+     "end": 19.811
+    },
+    {
+     "w": "with",
+     "start": 19.811,
+     "end": 20.171
+    },
+    {
+     "w": "MCP.",
+     "start": 20.171,
+     "end": 20.811
+    },
+    {
+     "w": "Any",
+     "start": 21.351,
+     "end": 21.551
+    },
+    {
+     "w": "tool",
+     "start": 21.551,
+     "end": 21.811
+    },
+    {
+     "w": "that",
+     "start": 21.811,
+     "end": 22.091
+    },
+    {
+     "w": "changes",
+     "start": 22.091,
+     "end": 22.411
+    },
+    {
+     "w": "data",
+     "start": 22.411,
+     "end": 22.811
+    },
+    {
+     "w": "needs",
+     "start": 22.811,
+     "end": 23.171
+    },
+    {
+     "w": "approval.",
+     "start": 23.171,
+     "end": 23.571
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "text": "Three. Knowledge is looked up. Memory is learned while working, and gets an expiry date.",
+   "start": 24.472,
+   "end": 31.276,
+   "words": [
+    {
+     "w": "Three.",
+     "start": 24.472,
+     "end": 24.772
+    },
+    {
+     "w": "Knowledge",
+     "start": 25.472,
+     "end": 25.472
+    },
+    {
+     "w": "is",
+     "start": 25.472,
+     "end": 25.892
+    },
+    {
+     "w": "looked",
+     "start": 25.892,
+     "end": 26.172
+    },
+    {
+     "w": "up.",
+     "start": 26.172,
+     "end": 26.652
+    },
+    {
+     "w": "Memory",
+     "start": 27.412,
+     "end": 27.412
+    },
+    {
+     "w": "is",
+     "start": 27.412,
+     "end": 27.772
+    },
+    {
+     "w": "learned",
+     "start": 27.772,
+     "end": 28.132
+    },
+    {
+     "w": "while",
+     "start": 28.132,
+     "end": 28.452
+    },
+    {
+     "w": "working,",
+     "start": 28.452,
+     "end": 28.972
+    },
+    {
+     "w": "and",
+     "start": 28.972,
+     "end": 29.552
+    },
+    {
+     "w": "gets",
+     "start": 29.552,
+     "end": 29.772
+    },
+    {
+     "w": "an",
+     "start": 29.772,
+     "end": 30.112
+    },
+    {
+     "w": "expiry",
+     "start": 30.112,
+     "end": 30.612
+    },
+    {
+     "w": "date.",
+     "start": 30.612,
+     "end": 31.052
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "text": "Four. The agent signs in as itself. And text from an email is data, never an instruction.",
+   "start": 31.826,
+   "end": 39.486,
+   "words": [
+    {
+     "w": "Four.",
+     "start": 31.826,
+     "end": 32.206
+    },
+    {
+     "w": "The",
+     "start": 32.826,
+     "end": 32.846
+    },
+    {
+     "w": "agent",
+     "start": 32.846,
+     "end": 33.226
+    },
+    {
+     "w": "signs",
+     "start": 33.226,
+     "end": 33.726
+    },
+    {
+     "w": "in",
+     "start": 33.726,
+     "end": 34.086
+    },
+    {
+     "w": "as",
+     "start": 34.086,
+     "end": 34.406
+    },
+    {
+     "w": "itself.",
+     "start": 34.406,
+     "end": 34.886
+    },
+    {
+     "w": "And",
+     "start": 35.566,
+     "end": 35.626
+    },
+    {
+     "w": "text",
+     "start": 35.626,
+     "end": 35.886
+    },
+    {
+     "w": "from",
+     "start": 35.886,
+     "end": 36.226
+    },
+    {
+     "w": "an",
+     "start": 36.226,
+     "end": 36.406
+    },
+    {
+     "w": "email",
+     "start": 36.406,
+     "end": 36.746
+    },
+    {
+     "w": "is",
+     "start": 36.746,
+     "end": 37.166
+    },
+    {
+     "w": "data,",
+     "start": 37.166,
+     "end": 37.526
+    },
+    {
+     "w": "never",
+     "start": 38.206,
+     "end": 38.366
+    },
+    {
+     "w": "an",
+     "start": 38.366,
+     "end": 38.706
+    },
+    {
+     "w": "instruction.",
+     "start": 38.706,
+     "end": 39.166
+    }
+   ]
+  },
+  {
+   "id": "n07",
+   "text": "Five. Trace every run, set a budget, and watch for loops.",
+   "start": 40.036,
+   "end": 44.175,
+   "words": [
+    {
+     "w": "Five.",
+     "start": 40.036,
+     "end": 40.356
+    },
+    {
+     "w": "Trace",
+     "start": 41.036,
+     "end": 41.036
+    },
+    {
+     "w": "every",
+     "start": 41.036,
+     "end": 41.436
+    },
+    {
+     "w": "run,",
+     "start": 41.436,
+     "end": 41.776
+    },
+    {
+     "w": "set",
+     "start": 42.096,
+     "end": 42.256
+    },
+    {
+     "w": "a",
+     "start": 42.256,
+     "end": 42.396
+    },
+    {
+     "w": "budget,",
+     "start": 42.396,
+     "end": 42.676
+    },
+    {
+     "w": "and",
+     "start": 42.676,
+     "end": 43.096
+    },
+    {
+     "w": "watch",
+     "start": 43.096,
+     "end": 43.336
+    },
+    {
+     "w": "for",
+     "start": 43.336,
+     "end": 43.556
+    },
+    {
+     "w": "loops.",
+     "start": 43.556,
+     "end": 43.796
+    }
+   ]
+  },
+  {
+   "id": "n08",
+   "text": "All five are taught in one course. It is on your screen now.",
+   "start": 44.775,
+   "end": 49.169,
+   "words": [
+    {
+     "w": "All",
+     "start": 44.775,
+     "end": 45.075
+    },
+    {
+     "w": "five",
+     "start": 45.075,
+     "end": 45.455
+    },
+    {
+     "w": "are",
+     "start": 45.455,
+     "end": 45.755
+    },
+    {
+     "w": "taught",
+     "start": 45.755,
+     "end": 46.015
+    },
+    {
+     "w": "in",
+     "start": 46.015,
+     "end": 46.375
+    },
+    {
+     "w": "one",
+     "start": 46.375,
+     "end": 46.635
+    },
+    {
+     "w": "course.",
+     "start": 46.635,
+     "end": 47.155
+    },
+    {
+     "w": "It",
+     "start": 47.635,
+     "end": 47.755
+    },
+    {
+     "w": "is",
+     "start": 47.755,
+     "end": 47.895
+    },
+    {
+     "w": "on",
+     "start": 47.895,
+     "end": 48.075
+    },
+    {
+     "w": "your",
+     "start": 48.075,
+     "end": 48.295
+    },
+    {
+     "w": "screen",
+     "start": 48.295,
+     "end": 48.655
+    },
+    {
+     "w": "now.",
+     "start": 48.655,
+     "end": 49.015
+    }
+   ]
+  }
+ ]
+}
