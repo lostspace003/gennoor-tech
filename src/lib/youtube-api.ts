@@ -56,7 +56,7 @@ async function call(method: 'GET' | 'POST' | 'PUT', path: string, params: Record
  */
 export const isQuotaError = (e: unknown) => /quotaExceeded|dailyLimitExceeded|rateLimitExceeded/.test(String((e as any)?.message ?? e ?? ''))
 
-export interface YtReply { id: string; authorChannelId: string; text: string }
+export interface YtReply { id: string; authorChannelId: string; authorName: string; text: string; at: string }
 export interface YtThread {
   /** The top comment's id: a reply names it as its parent. */
   id: string
@@ -71,7 +71,7 @@ export interface YtThread {
   replies: YtReply[]
 }
 
-const replyOf = (r: any): YtReply => ({ id: String(r?.id || ''), authorChannelId: String(r?.snippet?.authorChannelId?.value || ''), text: String(r?.snippet?.textOriginal ?? r?.snippet?.textDisplay ?? '') })
+const replyOf = (r: any): YtReply => ({ id: String(r?.id || ''), authorChannelId: String(r?.snippet?.authorChannelId?.value || ''), authorName: String(r?.snippet?.authorDisplayName || ''), text: String(r?.snippet?.textOriginal ?? r?.snippet?.textDisplay ?? ''), at: String(r?.snippet?.publishedAt || '') })
 
 /** One thread as YouTube sends it, reduced to what we use. Exported for the checks. */
 export function threadOf(t: any): YtThread | null {

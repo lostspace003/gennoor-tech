@@ -78,12 +78,14 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    against the rules as it goes out, and held if it still breaks one. Replies to comments on our LinkedIn posts are posted by
    themselves when they pass every check (owner, 13 December 2026: "Fully automatic"; the switch is on the LinkedIn
    comments page, and an email each evening lists them). Replies to students on Udemy and in the Learning Studio (the
-   Student inbox) are drafted, and posted only when a person presses Approve.
+   Student inbox) are drafted, and posted only when a person presses Approve. The inbox lists everything, also what needs no
+   answer, and the team's heart goes on learners' community posts by itself (owner, 16 December 2026).
    **Comments on the Gennoor Tech YouTube channel** are answered once a day, in the morning run (owner, 14 December 2026):
    `src/lib/youtube-comments.ts`, the admin page "YouTube comments" (switch, Run now, edit a reply). After that run, an email to
    admin@gennoor.com lists the replies posted and the comments that wait for the owner (owner, 14 December 2026: "Set up YouTube too"). When the morning read fails (YouTube's daily allowance of the Google project,
-   shared with video uploads, was used up; it starts again at 1:30 PM India time) the evening run reads once more; otherwise it does nothing. Spam and abuse are
-   skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
+   shared with video uploads, was used up; it starts again at 1:30 PM India time) the evening run reads once more; otherwise it does nothing. Every
+   comment is listed, answered or not, with the replies inside threads; praise gets one of our fixed thank-yous (owner,
+   16 December 2026: `ytThanks`). Spam and abuse are skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
    is the code YOUTUBE80 (80% off on the Learning Studio), never "free" or "bonus" (`src/lib/youtube-comment-gates.ts`).
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).

@@ -10,7 +10,7 @@ type Kind = 'topic' | 'announcement' | 'poll' | 'quiz'
 interface Results { counts: number[]; total: number; myVote: number | null; correct?: number; explanation?: string }
 interface Post {
   id: string; title: string; body: string; html?: string; kind?: Kind; options?: string[]; closed?: boolean; results?: Results
-  author: string; isTeam: boolean; createdAt: string; mine?: boolean; likes?: number; liked?: boolean
+  author: string; isTeam: boolean; createdAt: string; mine?: boolean; likes?: number; liked?: boolean; teamLiked?: boolean
 }
 interface Thread extends Post { replies: number; lastAt: string }
 interface AdminView { voters: { email: string; option: number }[] }
@@ -187,7 +187,7 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
   const Like = ({ p }: { p: Post }) => (
     <button type="button" onClick={e => { e.stopPropagation(); like(p.id) }} aria-pressed={!!p.liked} aria-label={p.liked ? 'Unlike' : 'Like'}
       className={`inline-flex items-center gap-1 text-[13px] ${p.liked ? 'text-rose-600' : 'text-gray-400 hover:text-gray-900'}`}>
-      <Heart className="w-4 h-4" fill={p.liked ? 'currentColor' : 'none'} strokeWidth={1.8} />{p.likes ? p.likes : ''}
+      <Heart className="w-4 h-4" fill={p.liked ? 'currentColor' : 'none'} strokeWidth={1.8} />{p.likes ? p.likes : ''}{p.teamLiked && <span className="text-gray-500">· Gennoor team</span>}
     </button>
   )
   const SignInButton = ({ label }: { label: string }) => (
