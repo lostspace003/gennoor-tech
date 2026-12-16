@@ -1,0 +1,37 @@
+{
+ "film": "promo-genai",
+ "narration": "e790eb3dd90d4773",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "g1": 1,
+  "g2": 1,
+  "g3": 1,
+  "g4": 3,
+  "g5": 1,
+  "g6": 3,
+  "g7": 1,
+  "g8": 1
+ },
+ "imperfect": [
+  {
+   "line": "g4",
+   "text": "And it gets you there in seven steps, in three stages.",
+   "heard": "and it gets you there in 7 steps, in 3 stages.",
+   "words_off": 2
+  },
+  {
+   "line": "g6",
+   "text": "Then, tools, LangGraph workflows, and several agents working together.",
+   "heard": "then tools, landcraft workflows and several agents working together.",
+   "words_off": 1
+  }
+ ]
+}

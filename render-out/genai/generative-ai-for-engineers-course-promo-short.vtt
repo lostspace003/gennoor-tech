@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:08.140
+Most engineers learn generative AI from scattered notebooks, and never see how the pieces fit together.
+
+00:00:08.425 --> 00:00:15.605
+What if you built one real project, step by step, from your first prompt to a team of AI agents?
+
+00:00:16.097 --> 00:00:23.257
+That's this course: an on-call assistant that reads runbooks, and answers with its sources.
+
+00:00:23.764 --> 00:00:27.684
+And it gets you there in seven steps, in three stages.
+
+00:00:28.112 --> 00:00:33.252
+First, prompts, and how to measure whether an answer is any good.
+
+00:00:33.515 --> 00:00:39.515
+Then, tools, LangGraph workflows, and several agents working together.
+
+00:00:39.794 --> 00:00:45.634
+And finally, answers from your own documents, with guardrails and an audit trail.
+
+00:00:45.932 --> 00:00:53.372
+The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.

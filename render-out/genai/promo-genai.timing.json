@@ -1,0 +1,641 @@
+{
+ "film": "promo-genai",
+ "duration": 56.789,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "g1",
+   "text": "Most engineers learn generative AI from scattered notebooks, and never see how the pieces fit together.",
+   "start": 0.7,
+   "end": 8.075,
+   "words": [
+    {
+     "w": "Most",
+     "start": 0.7,
+     "end": 1.08
+    },
+    {
+     "w": "engineers",
+     "start": 1.08,
+     "end": 1.58
+    },
+    {
+     "w": "learn",
+     "start": 1.58,
+     "end": 2.1
+    },
+    {
+     "w": "generative",
+     "start": 2.1,
+     "end": 2.86
+    },
+    {
+     "w": "AI",
+     "start": 2.86,
+     "end": 3.36
+    },
+    {
+     "w": "from",
+     "start": 3.36,
+     "end": 4.06
+    },
+    {
+     "w": "scattered",
+     "start": 4.06,
+     "end": 4.44
+    },
+    {
+     "w": "notebooks,",
+     "start": 4.44,
+     "end": 5.04
+    },
+    {
+     "w": "and",
+     "start": 5.04,
+     "end": 5.64
+    },
+    {
+     "w": "never",
+     "start": 5.64,
+     "end": 5.9
+    },
+    {
+     "w": "see",
+     "start": 5.9,
+     "end": 6.22
+    },
+    {
+     "w": "how",
+     "start": 6.22,
+     "end": 6.48
+    },
+    {
+     "w": "the",
+     "start": 6.48,
+     "end": 6.66
+    },
+    {
+     "w": "pieces",
+     "start": 6.66,
+     "end": 7.04
+    },
+    {
+     "w": "fit",
+     "start": 7.04,
+     "end": 7.38
+    },
+    {
+     "w": "together.",
+     "start": 7.38,
+     "end": 7.84
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "text": "What if you built one real project, step by step, from your first prompt to a team of AI agents?",
+   "start": 8.425,
+   "end": 15.697,
+   "words": [
+    {
+     "w": "What",
+     "start": 8.425,
+     "end": 8.685
+    },
+    {
+     "w": "if",
+     "start": 8.685,
+     "end": 8.885
+    },
+    {
+     "w": "you",
+     "start": 8.885,
+     "end": 9.045
+    },
+    {
+     "w": "built",
+     "start": 9.045,
+     "end": 9.305
+    },
+    {
+     "w": "one",
+     "start": 9.305,
+     "end": 9.645
+    },
+    {
+     "w": "real",
+     "start": 9.645,
+     "end": 10.005
+    },
+    {
+     "w": "project,",
+     "start": 10.005,
+     "end": 10.505
+    },
+    {
+     "w": "step",
+     "start": 10.785,
+     "end": 10.925
+    },
+    {
+     "w": "by",
+     "start": 10.925,
+     "end": 11.205
+    },
+    {
+     "w": "step,",
+     "start": 11.205,
+     "end": 11.565
+    },
+    {
+     "w": "from",
+     "start": 11.825,
+     "end": 12.125
+    },
+    {
+     "w": "your",
+     "start": 12.125,
+     "end": 12.305
+    },
+    {
+     "w": "first",
+     "start": 12.305,
+     "end": 12.565
+    },
+    {
+     "w": "prompt",
+     "start": 12.565,
+     "end": 13.025
+    },
+    {
+     "w": "to",
+     "start": 13.025,
+     "end": 13.365
+    },
+    {
+     "w": "a",
+     "start": 13.365,
+     "end": 13.505
+    },
+    {
+     "w": "team",
+     "start": 13.505,
+     "end": 13.785
+    },
+    {
+     "w": "of",
+     "start": 13.785,
+     "end": 14.165
+    },
+    {
+     "w": "AI",
+     "start": 14.165,
+     "end": 14.865
+    },
+    {
+     "w": "agents?",
+     "start": 14.865,
+     "end": 15.305
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "text": "That's this course: an on-call assistant that reads runbooks, and answers with its sources.",
+   "start": 16.097,
+   "end": 23.414,
+   "words": [
+    {
+     "w": "That's",
+     "start": 16.097,
+     "end": 16.617
+    },
+    {
+     "w": "this",
+     "start": 16.617,
+     "end": 16.777
+    },
+    {
+     "w": "course:",
+     "start": 16.777,
+     "end": 17.177
+    },
+    {
+     "w": "an",
+     "start": 17.757,
+     "end": 17.857
+    },
+    {
+     "w": "on-call",
+     "start": 17.887,
+     "end": 18.157
+    },
+    {
+     "w": "assistant",
+     "start": 18.457,
+     "end": 19.037
+    },
+    {
+     "w": "that",
+     "start": 19.037,
+     "end": 19.657
+    },
+    {
+     "w": "reads",
+     "start": 19.657,
+     "end": 20.017
+    },
+    {
+     "w": "runbooks,",
+     "start": 20.017,
+     "end": 20.637
+    },
+    {
+     "w": "and",
+     "start": 20.637,
+     "end": 21.257
+    },
+    {
+     "w": "answers",
+     "start": 21.257,
+     "end": 21.757
+    },
+    {
+     "w": "with",
+     "start": 21.757,
+     "end": 22.397
+    },
+    {
+     "w": "its",
+     "start": 22.397,
+     "end": 22.577
+    },
+    {
+     "w": "sources.",
+     "start": 22.577,
+     "end": 22.957
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "text": "And it gets you there in seven steps, in three stages.",
+   "start": 23.764,
+   "end": 27.762,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.764,
+     "end": 24.024
+    },
+    {
+     "w": "it",
+     "start": 24.024,
+     "end": 24.164
+    },
+    {
+     "w": "gets",
+     "start": 24.164,
+     "end": 24.444
+    },
+    {
+     "w": "you",
+     "start": 24.444,
+     "end": 24.684
+    },
+    {
+     "w": "there",
+     "start": 24.684,
+     "end": 24.984
+    },
+    {
+     "w": "in",
+     "start": 24.984,
+     "end": 25.224
+    },
+    {
+     "w": "seven",
+     "start": 25.224,
+     "end": 25.584
+    },
+    {
+     "w": "steps,",
+     "start": 25.584,
+     "end": 25.984
+    },
+    {
+     "w": "in",
+     "start": 26.604,
+     "end": 26.724
+    },
+    {
+     "w": "three",
+     "start": 26.724,
+     "end": 27.024
+    },
+    {
+     "w": "stages.",
+     "start": 27.024,
+     "end": 27.384
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "text": "First, prompts, and how to measure whether an answer is any good.",
+   "start": 28.112,
+   "end": 33.165,
+   "words": [
+    {
+     "w": "First,",
+     "start": 28.112,
+     "end": 28.612
+    },
+    {
+     "w": "prompts,",
+     "start": 29.152,
+     "end": 29.272
+    },
+    {
+     "w": "and",
+     "start": 29.272,
+     "end": 30.072
+    },
+    {
+     "w": "how",
+     "start": 30.072,
+     "end": 30.252
+    },
+    {
+     "w": "to",
+     "start": 30.252,
+     "end": 30.452
+    },
+    {
+     "w": "measure",
+     "start": 30.452,
+     "end": 30.852
+    },
+    {
+     "w": "whether",
+     "start": 30.852,
+     "end": 31.212
+    },
+    {
+     "w": "an",
+     "start": 31.212,
+     "end": 31.532
+    },
+    {
+     "w": "answer",
+     "start": 31.532,
+     "end": 31.972
+    },
+    {
+     "w": "is",
+     "start": 31.972,
+     "end": 32.372
+    },
+    {
+     "w": "any",
+     "start": 32.372,
+     "end": 32.672
+    },
+    {
+     "w": "good.",
+     "start": 32.672,
+     "end": 32.952
+    }
+   ]
+  },
+  {
+   "id": "g6",
+   "text": "Then, tools, LangGraph workflows, and several agents working together.",
+   "start": 33.515,
+   "end": 39.444,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 33.515,
+     "end": 33.915
+    },
+    {
+     "w": "tools,",
+     "start": 33.915,
+     "end": 34.735
+    },
+    {
+     "w": "LangGraph",
+     "start": 35.495,
+     "end": 35.835
+    },
+    {
+     "w": "workflows,",
+     "start": 35.835,
+     "end": 36.555
+    },
+    {
+     "w": "and",
+     "start": 36.555,
+     "end": 37.235
+    },
+    {
+     "w": "several",
+     "start": 37.235,
+     "end": 37.715
+    },
+    {
+     "w": "agents",
+     "start": 37.715,
+     "end": 38.315
+    },
+    {
+     "w": "working",
+     "start": 38.315,
+     "end": 38.795
+    },
+    {
+     "w": "together.",
+     "start": 38.795,
+     "end": 39.215
+    }
+   ]
+  },
+  {
+   "id": "g7",
+   "text": "And finally, answers from your own documents, with guardrails and an audit trail.",
+   "start": 39.794,
+   "end": 45.532,
+   "words": [
+    {
+     "w": "And",
+     "start": 39.794,
+     "end": 40.014
+    },
+    {
+     "w": "finally,",
+     "start": 40.014,
+     "end": 40.494
+    },
+    {
+     "w": "answers",
+     "start": 40.854,
+     "end": 41.154
+    },
+    {
+     "w": "from",
+     "start": 41.154,
+     "end": 41.554
+    },
+    {
+     "w": "your",
+     "start": 41.554,
+     "end": 41.734
+    },
+    {
+     "w": "own",
+     "start": 41.734,
+     "end": 41.994
+    },
+    {
+     "w": "documents,",
+     "start": 41.994,
+     "end": 42.554
+    },
+    {
+     "w": "with",
+     "start": 42.554,
+     "end": 43.254
+    },
+    {
+     "w": "guardrails",
+     "start": 43.254,
+     "end": 44.014
+    },
+    {
+     "w": "and",
+     "start": 44.014,
+     "end": 44.474
+    },
+    {
+     "w": "an",
+     "start": 44.474,
+     "end": 44.614
+    },
+    {
+     "w": "audit",
+     "start": 44.614,
+     "end": 44.934
+    },
+    {
+     "w": "trail.",
+     "start": 44.934,
+     "end": 45.334
+    }
+   ]
+  },
+  {
+   "id": "g8",
+   "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.",
+   "start": 45.932,
+   "end": 53.439,
+   "words": [
+    {
+     "w": "The",
+     "start": 45.932,
+     "end": 46.152
+    },
+    {
+     "w": "whole",
+     "start": 46.152,
+     "end": 46.472
+    },
+    {
+     "w": "course",
+     "start": 46.472,
+     "end": 46.932
+    },
+    {
+     "w": "is",
+     "start": 46.932,
+     "end": 47.452
+    },
+    {
+     "w": "on",
+     "start": 47.452,
+     "end": 47.652
+    },
+    {
+     "w": "our",
+     "start": 47.652,
+     "end": 47.832
+    },
+    {
+     "w": "YouTube",
+     "start": 47.832,
+     "end": 48.212
+    },
+    {
+     "w": "channel,",
+     "start": 48.212,
+     "end": 48.792
+    },
+    {
+     "w": "lesson",
+     "start": 48.792,
+     "end": 49.612
+    },
+    {
+     "w": "by",
+     "start": 49.612,
+     "end": 49.792
+    },
+    {
+     "w": "lesson,",
+     "start": 49.792,
+     "end": 50.492
+    },
+    {
+     "w": "and",
+     "start": 50.492,
+     "end": 50.972
+    },
+    {
+     "w": "the",
+     "start": 50.972,
+     "end": 51.132
+    },
+    {
+     "w": "playlist",
+     "start": 51.132,
+     "end": 51.432
+    },
+    {
+     "w": "link",
+     "start": 51.432,
+     "end": 51.872
+    },
+    {
+     "w": "is",
+     "start": 51.872,
+     "end": 52.372
+    },
+    {
+     "w": "in",
+     "start": 52.372,
+     "end": 52.572
+    },
+    {
+     "w": "the",
+     "start": 52.572,
+     "end": 52.692
+    },
+    {
+     "w": "description.",
+     "start": 52.692,
+     "end": 53.072
+    }
+   ]
+  }
+ ]
+}
