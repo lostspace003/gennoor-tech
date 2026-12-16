@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState, FormEvent } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { BarChart3, Check, EyeOff, HelpCircle, Heart, Loader2, Lock, Megaphone, MessageSquare, Plus, Search, ShieldCheck, Trash2, X } from 'lucide-react'
 import LearnerAuthModal from './LearnerAuthModal'
 import RichEditor, { RichText } from './RichEditor'
@@ -98,6 +98,8 @@ function Choices({ p, canVote, onVote }: { p: Post; canVote: boolean; onVote: (o
 /** Discussion for one scope: a course (its slug) or the whole community ("community"). */
 export default function Discussion({ scope, emptyText, signedIn = true }: { scope: string; emptyText?: string; signedIn?: boolean }) {
   const router = useRouter()
+  // A link from the bell names the topic to open
+  const topic = useSearchParams().get('topic')
   const [authOpen, setAuthOpen] = useState(false)
   const [threads, setThreads] = useState<Thread[] | null>(null)
   const [open, setOpen] = useState<{ thread: Post; replies: Post[]; adminResults?: AdminView } | null>(null)
@@ -129,6 +131,11 @@ export default function Discussion({ scope, emptyText, signedIn = true }: { scop
     const r = await fetch(`${api}&thread=${encodeURIComponent(id)}`, { cache: 'no-store' })
     if (r.ok) { setOpen(await r.json()); setReply(''); setError('') }
   }
+
+  useEffect(() => {
+    if (topic && /^[\w-]{1,40}$/.test(topic)) openThread(topic)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topic, api])
 
   const post = async (payload: Record<string, unknown>) => {
     setBusy(true); setError('')

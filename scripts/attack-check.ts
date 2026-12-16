@@ -390,6 +390,21 @@ async function main() {
   if (ns[0] !== undefined) process.env.NEXTAUTH_SECRET = ns[0]; if (ns[1] !== undefined) process.env.AUTH_SECRET = ns[1]
 
   // ─── "What's new in this course": an email to many students
+  part('10c. The bell in the Learning Studio (api/lms/bell)')
+  {
+    const B = await import('../src/lib/bell')
+    const now = new Date('2026-12-16T10:00:00Z'), cs = [{ slug: 'ai-103', code: 'AI-103', title: 'AI-103 course' }, { slug: 'ai-500', code: 'AI-500', title: 'AI-500 course' }]
+    const bp = (id: string, scope: string, parentId: string, email: string, at: string, o = {}) => ({ id, scope, parentId, title: parentId ? '' : `T ${id}`, body: 'words', kind: 'topic', author: 'Asha R.', email, isTeam: false, createdAt: `2026-12-${at}T00:00:00Z`, hidden: false, ...o })
+    const ps = [bp('a', 'community', '', 'me@x.com', '10'), bp('b', 'community', 'a', 'other@x.com', '14'), bp('c', 'community', 'a', 'me@x.com', '15'), bp('d', 'community', '', 'other@x.com', '09'), bp('e', 'community', 'd', 'third@x.com', '14'),
+      bp('f', 'ai-500', '', 'other@x.com', '14'), bp('g', 'ai-103', '', 'team', '15', { kind: 'announcement', isTeam: true }), bp('h', 'community', '', 'other@x.com', '15', { hidden: true }), bp('i', 'community', '', 'other@x.com', '01', { createdAt: '2026-10-01T00:00:00Z' })]
+    const st0 = B.noticeCourses(B.firstState(['ai-103'], now), ['ai-103', 'ai-500'], now).state
+    const bell = B.bellItems({ me: 'Me@x.com', state: { ...st0, seenAt: '2026-12-12T00:00:00Z' }, now, courses: cs, enrolled: ['ai-103'], posts: ps, updates: [{ id: 'u1', slug: 'ai-103', note: 'New lab', at: '2026-12-13T00:00:00Z' }, { id: 'u2', slug: 'ai-500', note: 'Not theirs', at: '2026-12-13T00:00:00Z' }] })
+    is('the bell: a new course, a reply to me, my courses\' news; never my own words, a hidden post, a course I am not in, or a thread I am not in', [bell.items.map(i => i.id), bell.unread], [['course:ai-500', 'post:ai-103:g', 'post:community:b', 'update:u1', 'post:community:d'], 4])
+    is('the bell gives no address of anybody, and links only to our own pages', [JSON.stringify(bell).includes('@'), bell.items.every(i => /^\/(?:community|studio\/[\w-]+(?:\/discussion)?)(?:\?topic=[\w-]+)?$/.test(i.href))], [false, true])
+    is('"seen" takes a real date, never in the future, and never goes back', [B.seenUntil('2026-12-15T00:00:00.000Z', st0, now), B.seenUntil('2099-01-01T00:00:00.000Z', st0, now), B.seenUntil('2020-01-01T00:00:00.000Z', st0, now) === st0.seenAt, B.seenUntil({ x: 1 }, st0, now)], ['2026-12-15T00:00:00.000Z', now.toISOString(), true, now.toISOString()])
+    const br = readFileSync(join(process.cwd(), 'src/app/api/lms/bell/route.ts'), 'utf8')
+    is('who the bell is for comes from the session on both doors', [(br.match(/await verifyLearnerSession\(\)\s*\n\s*if \(!learner\) return/g) || []).length, /b\?\.email|searchParams/.test(br)], [2, false])
+  }
   part('11. What\'s new emails: who gets one, what it may say (api/admin/course-updates)')
   is('a note never says "free", names no amount, links only to our own site, has no emoji', [noteProblems('New lab added. It is free.').length, noteProblems('Now ₹499 only').length, noteProblems('See https://evil.example/x').length, noteProblems('See https://www.gennoor.com/studio/ai-103').length, noteProblems('New lab 🎉').length, noteProblems('').length], [1, 1, 1, 0, 1, 1])
   is('it goes only to real addresses enrolled in the course, once each, never to anyone who unsubscribed', recipients(['A@x.com', 'a@x.com ', 'b@y.com', 'not-an-address', 'c@z.com'], ['B@Y.COM']), ['a@x.com', 'c@z.com'])

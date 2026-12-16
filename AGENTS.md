@@ -87,6 +87,8 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    comment is listed, answered or not, with the replies inside threads; praise gets one of our fixed thank-yous (owner,
    16 December 2026: `ytThanks`). Spam and abuse are skipped, never answered; a reply names no link but ours from the video's description, and the only offer it may name
    is the code YOUTUBE80 (80% off on the Learning Studio), never "free" or "bonus" (`src/lib/youtube-comment-gates.ts`).
+   **The bell in the Learning Studio** (owner, 16 December 2026: no email) shows a signed-in learner a red number and a list:
+   new courses, replies, new topics and announcements, and what is new in their courses. It fills itself: `src/lib/bell.ts`.
    **The look of what we send** is drawn line icons (`scripts/email-art/line-icons.mjs`), one ink and one blue, the
    Microsoft and Claude marks where they belong, few words, and the gently moving logo band (`header-motion.mjs`).
 

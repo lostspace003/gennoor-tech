@@ -5,6 +5,7 @@ import { LogOut, Settings, ChevronDown, Loader2, ShieldCheck } from 'lucide-reac
 import { useLearnerAuth } from '@/hooks/useLearnerAuth'
 import LearnerAuthModal from './LearnerAuthModal'
 import LearnerAccountModal from './LearnerAccountModal'
+import StudioBell from './StudioBell'
 import { fetchLearnerProfile } from './LearnerProfileSetupForm'
 
 /**
@@ -92,7 +93,9 @@ export default function LearnerAccountMenu({
   const initial = displayName.trim().charAt(0).toUpperCase() || 'L'
 
   return (
-    <div ref={wrapRef} className={`relative ${className}`}>
+    <div className={`inline-flex items-center gap-2 ${className}`}>
+    <StudioBell dark={dark} />
+    <div ref={wrapRef} className="relative">
       <button
         onClick={() => setOpen(o => !o)}
         aria-haspopup="menu"
@@ -159,6 +162,7 @@ export default function LearnerAccountMenu({
         onClose={() => setAccountOpen(false)}
         onSaved={() => { refreshSession(); loadUsername() }}
       />
+    </div>
     </div>
   )
 }
