@@ -1,0 +1,24 @@
+{
+ "film": "promo-ab620",
+ "narration": "4963bc702e523497",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "p1": 1,
+  "p2": 1,
+  "p3": 1,
+  "p4": 2,
+  "p5": 1,
+  "p6": 1,
+  "p7": 1,
+  "p8": 1
+ },
+ "imperfect": []
+}

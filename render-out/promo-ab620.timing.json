@@ -1,0 +1,651 @@
+{
+ "film": "promo-ab620",
+ "duration": 54.433,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "p1",
+   "text": "Your team answers the same questions every day, by hand, again and again.",
+   "start": 0.7,
+   "end": 6.295,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.7,
+     "end": 0.92
+    },
+    {
+     "w": "team",
+     "start": 0.92,
+     "end": 1.22
+    },
+    {
+     "w": "answers",
+     "start": 1.22,
+     "end": 1.74
+    },
+    {
+     "w": "the",
+     "start": 1.74,
+     "end": 2.02
+    },
+    {
+     "w": "same",
+     "start": 2.02,
+     "end": 2.26
+    },
+    {
+     "w": "questions",
+     "start": 2.26,
+     "end": 2.76
+    },
+    {
+     "w": "every",
+     "start": 2.76,
+     "end": 3.3
+    },
+    {
+     "w": "day,",
+     "start": 3.3,
+     "end": 3.68
+    },
+    {
+     "w": "by",
+     "start": 3.68,
+     "end": 4.16
+    },
+    {
+     "w": "hand,",
+     "start": 4.16,
+     "end": 4.66
+    },
+    {
+     "w": "again",
+     "start": 4.66,
+     "end": 5.34
+    },
+    {
+     "w": "and",
+     "start": 5.34,
+     "end": 5.76
+    },
+    {
+     "w": "again.",
+     "start": 5.76,
+     "end": 6.06
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "What if an agent answered them for you, right inside Microsoft Teams, and got the work done?",
+   "start": 6.645,
+   "end": 14.194,
+   "words": [
+    {
+     "w": "What",
+     "start": 6.645,
+     "end": 6.885
+    },
+    {
+     "w": "if",
+     "start": 6.885,
+     "end": 7.225
+    },
+    {
+     "w": "an",
+     "start": 7.225,
+     "end": 7.605
+    },
+    {
+     "w": "agent",
+     "start": 7.605,
+     "end": 8.085
+    },
+    {
+     "w": "answered",
+     "start": 8.085,
+     "end": 8.885
+    },
+    {
+     "w": "them",
+     "start": 8.885,
+     "end": 9.185
+    },
+    {
+     "w": "for",
+     "start": 9.185,
+     "end": 9.405
+    },
+    {
+     "w": "you,",
+     "start": 9.405,
+     "end": 9.825
+    },
+    {
+     "w": "right",
+     "start": 10.145,
+     "end": 10.525
+    },
+    {
+     "w": "inside",
+     "start": 10.525,
+     "end": 11.085
+    },
+    {
+     "w": "Microsoft",
+     "start": 11.085,
+     "end": 11.645
+    },
+    {
+     "w": "Teams,",
+     "start": 11.645,
+     "end": 12.125
+    },
+    {
+     "w": "and",
+     "start": 12.125,
+     "end": 12.925
+    },
+    {
+     "w": "got",
+     "start": 12.925,
+     "end": 13.165
+    },
+    {
+     "w": "the",
+     "start": 13.165,
+     "end": 13.365
+    },
+    {
+     "w": "work",
+     "start": 13.365,
+     "end": 13.585
+    },
+    {
+     "w": "done?",
+     "start": 13.585,
+     "end": 13.885
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "That's what Microsoft's AB-620 is about: building real agents in Copilot Studio.",
+   "start": 14.594,
+   "end": 20.959,
+   "words": [
+    {
+     "w": "That's",
+     "start": 14.594,
+     "end": 15.034
+    },
+    {
+     "w": "what",
+     "start": 15.034,
+     "end": 15.214
+    },
+    {
+     "w": "Microsoft's",
+     "start": 15.214,
+     "end": 16.034
+    },
+    {
+     "w": "AB-620",
+     "start": 16.069,
+     "end": 16.384
+    },
+    {
+     "w": "is",
+     "start": 16.734,
+     "end": 17.274
+    },
+    {
+     "w": "about:",
+     "start": 17.274,
+     "end": 17.734
+    },
+    {
+     "w": "building",
+     "start": 18.294,
+     "end": 18.534
+    },
+    {
+     "w": "real",
+     "start": 18.534,
+     "end": 18.954
+    },
+    {
+     "w": "agents",
+     "start": 18.954,
+     "end": 19.414
+    },
+    {
+     "w": "in",
+     "start": 19.414,
+     "end": 19.774
+    },
+    {
+     "w": "Copilot",
+     "start": 19.774,
+     "end": 20.294
+    },
+    {
+     "w": "Studio.",
+     "start": 20.294,
+     "end": 20.594
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "And the course walks you through it in three parts.",
+   "start": 21.309,
+   "end": 24.412,
+   "words": [
+    {
+     "w": "And",
+     "start": 21.309,
+     "end": 21.509
+    },
+    {
+     "w": "the",
+     "start": 21.509,
+     "end": 21.629
+    },
+    {
+     "w": "course",
+     "start": 21.629,
+     "end": 21.889
+    },
+    {
+     "w": "walks",
+     "start": 21.889,
+     "end": 22.369
+    },
+    {
+     "w": "you",
+     "start": 22.369,
+     "end": 22.629
+    },
+    {
+     "w": "through",
+     "start": 22.629,
+     "end": 22.909
+    },
+    {
+     "w": "it",
+     "start": 22.909,
+     "end": 23.089
+    },
+    {
+     "w": "in",
+     "start": 23.089,
+     "end": 23.449
+    },
+    {
+     "w": "three",
+     "start": 23.449,
+     "end": 23.669
+    },
+    {
+     "w": "parts.",
+     "start": 23.669,
+     "end": 24.089
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "First, you plan and set up your agent: who it signs in as, and when a person must approve.",
+   "start": 24.762,
+   "end": 31.845,
+   "words": [
+    {
+     "w": "First,",
+     "start": 24.762,
+     "end": 25.202
+    },
+    {
+     "w": "you",
+     "start": 25.582,
+     "end": 25.802
+    },
+    {
+     "w": "plan",
+     "start": 25.802,
+     "end": 26.142
+    },
+    {
+     "w": "and",
+     "start": 26.142,
+     "end": 26.482
+    },
+    {
+     "w": "set",
+     "start": 26.482,
+     "end": 26.702
+    },
+    {
+     "w": "up",
+     "start": 26.702,
+     "end": 26.882
+    },
+    {
+     "w": "your",
+     "start": 26.882,
+     "end": 27.042
+    },
+    {
+     "w": "agent:",
+     "start": 27.042,
+     "end": 27.462
+    },
+    {
+     "w": "who",
+     "start": 27.922,
+     "end": 28.202
+    },
+    {
+     "w": "it",
+     "start": 28.202,
+     "end": 28.422
+    },
+    {
+     "w": "signs",
+     "start": 28.422,
+     "end": 28.782
+    },
+    {
+     "w": "in",
+     "start": 28.782,
+     "end": 29.062
+    },
+    {
+     "w": "as,",
+     "start": 29.062,
+     "end": 29.502
+    },
+    {
+     "w": "and",
+     "start": 29.782,
+     "end": 30.082
+    },
+    {
+     "w": "when",
+     "start": 30.082,
+     "end": 30.322
+    },
+    {
+     "w": "a",
+     "start": 30.322,
+     "end": 30.542
+    },
+    {
+     "w": "person",
+     "start": 30.542,
+     "end": 30.882
+    },
+    {
+     "w": "must",
+     "start": 30.882,
+     "end": 31.202
+    },
+    {
+     "w": "approve.",
+     "start": 31.202,
+     "end": 31.602
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "text": "Then, you connect it to your real systems, through connectors and MCP servers.",
+   "start": 32.195,
+   "end": 38.223,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 32.195,
+     "end": 32.615
+    },
+    {
+     "w": "you",
+     "start": 32.795,
+     "end": 33.175
+    },
+    {
+     "w": "connect",
+     "start": 33.175,
+     "end": 33.495
+    },
+    {
+     "w": "it",
+     "start": 33.495,
+     "end": 33.715
+    },
+    {
+     "w": "to",
+     "start": 33.715,
+     "end": 33.875
+    },
+    {
+     "w": "your",
+     "start": 33.875,
+     "end": 34.095
+    },
+    {
+     "w": "real",
+     "start": 34.095,
+     "end": 34.355
+    },
+    {
+     "w": "systems,",
+     "start": 34.355,
+     "end": 34.915
+    },
+    {
+     "w": "through",
+     "start": 34.915,
+     "end": 35.575
+    },
+    {
+     "w": "connectors",
+     "start": 35.575,
+     "end": 36.075
+    },
+    {
+     "w": "and",
+     "start": 36.075,
+     "end": 36.615
+    },
+    {
+     "w": "MCP",
+     "start": 36.615,
+     "end": 37.175
+    },
+    {
+     "w": "servers.",
+     "start": 37.175,
+     "end": 37.795
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "text": "And finally, you test it, and take it safely from test to live.",
+   "start": 38.573,
+   "end": 43.176,
+   "words": [
+    {
+     "w": "And",
+     "start": 38.573,
+     "end": 38.813
+    },
+    {
+     "w": "finally,",
+     "start": 38.813,
+     "end": 39.233
+    },
+    {
+     "w": "you",
+     "start": 39.453,
+     "end": 39.773
+    },
+    {
+     "w": "test",
+     "start": 39.773,
+     "end": 40.073
+    },
+    {
+     "w": "it,",
+     "start": 40.073,
+     "end": 40.533
+    },
+    {
+     "w": "and",
+     "start": 40.533,
+     "end": 40.873
+    },
+    {
+     "w": "take",
+     "start": 40.873,
+     "end": 41.093
+    },
+    {
+     "w": "it",
+     "start": 41.093,
+     "end": 41.293
+    },
+    {
+     "w": "safely",
+     "start": 41.293,
+     "end": 41.713
+    },
+    {
+     "w": "from",
+     "start": 41.713,
+     "end": 42.153
+    },
+    {
+     "w": "test",
+     "start": 42.153,
+     "end": 42.493
+    },
+    {
+     "w": "to",
+     "start": 42.493,
+     "end": 42.833
+    },
+    {
+     "w": "live.",
+     "start": 42.833,
+     "end": 43.053
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.",
+   "start": 43.576,
+   "end": 51.083,
+   "words": [
+    {
+     "w": "The",
+     "start": 43.576,
+     "end": 43.796
+    },
+    {
+     "w": "whole",
+     "start": 43.796,
+     "end": 44.116
+    },
+    {
+     "w": "course",
+     "start": 44.116,
+     "end": 44.576
+    },
+    {
+     "w": "is",
+     "start": 44.576,
+     "end": 45.096
+    },
+    {
+     "w": "on",
+     "start": 45.096,
+     "end": 45.296
+    },
+    {
+     "w": "our",
+     "start": 45.296,
+     "end": 45.476
+    },
+    {
+     "w": "YouTube",
+     "start": 45.476,
+     "end": 45.856
+    },
+    {
+     "w": "channel,",
+     "start": 45.856,
+     "end": 46.416
+    },
+    {
+     "w": "lesson",
+     "start": 46.416,
+     "end": 47.256
+    },
+    {
+     "w": "by",
+     "start": 47.256,
+     "end": 47.436
+    },
+    {
+     "w": "lesson,",
+     "start": 47.436,
+     "end": 48.136
+    },
+    {
+     "w": "and",
+     "start": 48.136,
+     "end": 48.616
+    },
+    {
+     "w": "the",
+     "start": 48.616,
+     "end": 48.776
+    },
+    {
+     "w": "playlist",
+     "start": 48.776,
+     "end": 49.076
+    },
+    {
+     "w": "link",
+     "start": 49.076,
+     "end": 49.496
+    },
+    {
+     "w": "is",
+     "start": 49.496,
+     "end": 50.016
+    },
+    {
+     "w": "in",
+     "start": 50.016,
+     "end": 50.216
+    },
+    {
+     "w": "the",
+     "start": 50.216,
+     "end": 50.336
+    },
+    {
+     "w": "description.",
+     "start": 50.336,
+     "end": 50.736
+    }
+   ]
+  }
+ ]
+}
