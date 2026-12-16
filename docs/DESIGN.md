@@ -374,7 +374,8 @@ write the blog". And of a link shared in a chat: "very blackish, and does not ma
 
 Owner, 16 December 2026: "any link i click on website it opens in new tab, this should not happen ... only open link in
 new tab in main chatbot." This replaces the rule of 15 December. Every link of the public site, to our pages and to other
-sites, opens in the same tab; only the links inside Buzz's chat open a new one (they carry `data-new-tab`). The rule is
+sites, opens in the same tab; only the links inside Buzz's chat, and the course links inside a
+form (`CoursePicker`: a half-filled form must not be left; owner, same day), open a new one (they carry `data-new-tab`). The rule is
 `src/lib/same-tab.ts`, applied in one place, `src/components/SameTabLinks.tsx`: write a plain `<Link>` or `<a>`, without
 `target="_blank"`. The admin centre, the CRM and the lesson players keep what each link says.
 
