@@ -1,6 +1,6 @@
-# TEMPORARY, never merged: draws the YouTube Short of the notes series where Chrome exists, and keeps the file as an artifact.
+# TEMPORARY, never merged: draws a YouTube Short of the film kit where Chrome exists, and commits the result to this branch.
 # Runs only on a push to this one branch. Removed from the branch once the Short is approved.
-name: Notes Short render (temporary)
+name: Short render (temporary)
 
 on:
   push:
@@ -10,42 +10,67 @@ on:
 permissions:
   contents: write
 
+env:
+  FILM: ab620-reel
+  VOICE: ab620
+
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '22.x'
           cache: 'npm'
-      - name: Packages
+      - name: Packages and fonts
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          # Kalam, the hand lettering of the light look (SIL Open Font License)
+          mkdir -p ~/.local/share/fonts
+          for w in Regular Bold; do curl -fsSL -o ~/.local/share/fonts/Kalam-$w.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-$w.ttf; done
+          fc-cache -f >/dev/null && fc-list | grep -i kalam
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Voice (the course voice imitated from its own recorded lines; the owner's PC is not reachable)
+      - name: Preview stills first (stand-in timing), so the scenes can be looked at while the voice is made
+        env:
+          CHROME: /usr/bin/google-chrome
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
-          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
-          python scripts/show/voice-sample.py notes
+          node scripts/show/build.mjs stills $FILM
+          mkdir -p render-out/preview && cp scripts/show/.work/stills/$FILM-* render-out/preview/
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A render-out/preview && git commit -qm "$FILM: preview stills (temporary, not for main)" && git push
+          rm -rf scripts/show/.work/stills/$FILM-*
+      - name: Voice (reused when the narration has not changed since the last render)
+        run: |
+          H=$(python -c "import hashlib;print(hashlib.sha256(open('scripts/show/narration/$VOICE.json','rb').read()).hexdigest()[:16])")
+          if [ -f render-out/$VOICE.voice.wav ] && grep -q "\"narration\": \"$H\"" render-out/$VOICE.voice.report.json 2>/dev/null; then
+            echo "narration unchanged: the voice is reused"; cp render-out/$VOICE.voice.wav render-out/$VOICE.timing.json render-out/$VOICE.voice.report.json scripts/show/.work/
+          else
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
+            python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+            python scripts/show/voice-sample.py $VOICE
+          fi
       - name: Stills, film, music, mix
         env:
           CHROME: /usr/bin/google-chrome
         run: |
-          node scripts/show/build.mjs stills notes-reel
-          node scripts/show/build.mjs film notes-reel nocaptions
-          python scripts/show/music.py notes
-          python scripts/show/mix.py notes-reel
-          mkdir -p out && cp scripts/show/.work/reels/agents-in-production-short* out/ && cp scripts/show/.work/stills/notes-reel-* out/ && cp scripts/show/.work/notes.music.wav scripts/show/.work/notes.voice.wav scripts/show/.work/notes.timing.json scripts/show/.work/notes.voice.report.json out/
+          python -m pip install --quiet numpy
+          node scripts/show/build.mjs stills $FILM
+          node scripts/show/build.mjs film $FILM nocaptions
+          python scripts/show/music.py $VOICE
+          python scripts/show/mix.py $FILM
+          mkdir -p out && cp scripts/show/.work/reels/$(python -c "import re,sys;s=open('scripts/show/mix.py').read();print(re.search(r'\"$FILM\": \"([^\"]+)\"',s).group(1))")* out/
+          cp scripts/show/.work/stills/$FILM-* out/ && cp scripts/show/.work/$VOICE.music.wav scripts/show/.work/$VOICE.voice.wav scripts/show/.work/$VOICE.timing.json scripts/show/.work/$VOICE.voice.report.json out/
           ls -la out
       # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
       - name: Commit the result to this branch
         run: |
-          rm -rf render-out && mkdir render-out && cp out/* render-out/
+          find render-out -maxdepth 1 -type f -delete; cp out/* render-out/
           git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add render-out && git commit -qm "Notes Short: rendered (temporary, not for main)" && git push
+          git add -A render-out && git commit -qm "$FILM: rendered (temporary, not for main)"
+          git pull -q --rebase origin claude/project-thread-o9vgiy && git push

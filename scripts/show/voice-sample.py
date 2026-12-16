@@ -16,6 +16,8 @@ Writes the same files as voice.py, so build.mjs, music.py and mix.py work unchan
 """
 from __future__ import annotations
 
+import difflib
+import hashlib
 import json
 import re
 import subprocess
@@ -31,7 +33,13 @@ WORK = HERE / ".work"
 film = sys.argv[1] if len(sys.argv) > 1 else "notes"
 spec = json.loads((HERE / "narration" / f"{film}.json").read_text(encoding="utf-8"))
 SAMPLE = ["70bce5bbff9e70", "9698e6a70d83cf"]      # "In testing, the assistant ..." and "Now plain code checks the answer ..."
-TAKES = 4
+# How the voice is read can be set per film in its narration ("voice": {...}). Lower exaggeration and cfg read calmer and slower.
+VOICE = {"exaggeration": 0.45, "cfg_weight": 0.5, "temperature": 0.75, "takes": 4, **spec.get("voice", {})}
+TAKES = int(VOICE["takes"])
+# A line may be spoken one way and written another: "text" is what the voice says ("A B six twenty"), "words" what the
+# timing, the captions file and the scenes' cues use ("AB-620"). The listening check compares with "words" when given.
+written = lambda ln: ln.get("words") or ln["text"]
+SPEC_HASH = hashlib.sha256((HERE / "narration" / f"{film}.json").read_bytes()).hexdigest()[:16]
 
 
 def ff(*args):
@@ -39,6 +47,7 @@ def ff(*args):
 
 
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split()
+tok = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 
 
 def distance(a: list[str], b: list[str]) -> int:
@@ -69,12 +78,12 @@ tts = ChatterboxTTS.from_pretrained(device="cpu")
 ear = WhisperModel("small.en", device="cpu", compute_type="int8")
 SR = tts.sr
 
-lines_out, report = [], {"film": film, "lines": len(spec["lines"]), "voice": "imitated from Course Factory lines (Chatterbox)", "takes": {}, "imperfect": []}
+lines_out, report = [], {"film": film, "narration": SPEC_HASH, "lines": len(spec["lines"]), "voice": "imitated from Course Factory lines (Chatterbox)", "settings": VOICE, "takes": {}, "imperfect": []}
 for ln in spec["lines"]:
     best = None
     for take in range(TAKES):
         torch.manual_seed(1000 + take)
-        wav = tts.generate(ln["text"], audio_prompt_path=str(tmp / "sample.wav"), exaggeration=0.45, cfg_weight=0.5, temperature=0.75)
+        wav = tts.generate(ln["text"], audio_prompt_path=str(tmp / "sample.wav"), exaggeration=float(VOICE["exaggeration"]), cfg_weight=float(VOICE["cfg_weight"]), temperature=float(VOICE["temperature"]))
         y = wav.squeeze(0).cpu().numpy().astype(np.float32)
         # trim the silence the model leaves at both ends
         loud = np.where(np.abs(y) > 0.012)[0]
@@ -83,7 +92,7 @@ for ln in spec["lines"]:
         sf.write(tmp / "take.wav", y, SR)
         segs, _ = ear.transcribe(str(tmp / "take.wav"), language="en", word_timestamps=True, beam_size=5)
         words = [w for s in segs for w in s.words]
-        miss = distance(norm(ln["text"]), norm(" ".join(w.word for w in words)))
+        miss = distance(norm(written(ln)), norm(" ".join(w.word for w in words)))
         print(f"  {ln['id']} take {take + 1}: {miss} word(s) off, {len(y) / SR:.1f}s", flush=True)
         if best is None or miss < best[0]:
             best = (miss, y, words)
@@ -92,20 +101,36 @@ for ln in spec["lines"]:
     miss, y, heard = best
     report["takes"][ln["id"]] = take + 1
     if miss:
-        report["imperfect"].append({"line": ln["id"], "text": ln["text"], "heard": " ".join(w.word.strip() for w in heard), "words_off": miss})
+        report["imperfect"].append({"line": ln["id"], "text": written(ln), "heard": " ".join(w.word.strip() for w in heard), "words_off": miss})
     # the narration's own words, laid on the times Whisper heard (same count: one to one; otherwise spread evenly over the line)
-    said = ln["text"].split()
+    said = written(ln).split()
+    L = len(y) / SR
     if len(heard) == len(said):
         times = [(w.start, w.end) for w in heard]
     else:
-        n, L = len(said), len(y) / SR
-        times = [(L * i / n, L * (i + 0.9) / n) for i in range(n)]
+        # match the written words to the heard ones; a word not heard as such is placed evenly between its neighbours
+        a, b = [tok(w) for w in said], [tok(w.word) for w in heard]
+        got = {}
+        for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+            for k in range(blk.size):
+                got[blk.a + k] = (heard[blk.b + k].start, heard[blk.b + k].end)
+        times = []
+        for i in range(len(said)):
+            if i in got:
+                times.append(got[i])
+                continue
+            lo = max([j for j in got if j < i], default=-1)
+            hi = min([j for j in got if j > i], default=len(said))
+            t0 = got[lo][1] if lo >= 0 else 0.0
+            t1 = got[hi][0] if hi < len(said) else L
+            step = (t1 - t0) / (hi - lo)
+            times.append((t0 + step * (i - lo - 1) + step * 0.1, t0 + step * (i - lo)))
     lines_out.append((ln, y, [{"w": w, "start": float(a), "end": float(b)} for w, (a, b) in zip(said, times)]))
 
 # ---- on the film's clock: lead, each line, its pad, tail (as voice.py)
 t, timing, track = float(spec.get("lead", 1.0)), [], []
 for ln, y, words in lines_out:
-    timing.append({"id": ln["id"], "text": ln["text"], "start": round(t, 3), "end": round(t + len(y) / SR, 3),
+    timing.append({"id": ln["id"], "text": written(ln), "start": round(t, 3), "end": round(t + len(y) / SR, 3),
                    "words": [{"w": w["w"], "start": round(t + w["start"], 3), "end": round(t + w["end"], 3)} for w in words]})
     track.append((t, y))
     t += len(y) / SR + float(ln.get("pad", 0.45))

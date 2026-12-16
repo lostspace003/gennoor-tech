@@ -5,6 +5,7 @@
     python scripts/show/mix.py weekend-reel   -> .work/reels/gennoor-ai-weekend-reel.mp4, the tall one (1080 x 1920)
                                                  for Instagram Reels, LinkedIn and phones, with a cover picture
     python scripts/show/mix.py overview-reel  -> .work/reels/gennoor-what-we-do-reel.mp4, "What we do" drawn tall
+    python scripts/show/mix.py ab620-reel     -> .work/reels/ab-620-copilot-studio-short.mp4, the YouTube Short that introduces AB-620 (also not on the website)
     python scripts/show/mix.py notes-reel     -> .work/reels/agents-in-production-short.mp4, the YouTube Short of the
                                                  five-part notes series. Not on the website: its cover, poster and
                                                  captions stay in .work/reels too, and films.json is not touched.
@@ -37,13 +38,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = HERE / ".work"
 film = sys.argv[1] if len(sys.argv) > 1 else "overview"
-NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant", "assistant-reel": "website-assistant-reel", "notes-reel": "agents-in-production-short"}[film]
-POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0, "assistant-reel": 2.0, "notes-reel": 1.0}[film]     # the moment used as the still picture before it plays
+NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant", "assistant-reel": "website-assistant-reel", "notes-reel": "agents-in-production-short", "ab620-reel": "ab-620-copilot-studio-short"}[film]
+POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0, "assistant-reel": 2.0, "notes-reel": 1.0, "ab620-reel": 2.0}[film]     # the moment used as the still picture before it plays
 TALL = film.endswith("-reel")
 STORE = TALL or film == "assistant"     # over about 10 MB: kept in the website's media store, not in the repository (upload-reels.mjs)
 SOUND = film[:-5] if TALL else film        # whose voice, music and word timings the film uses
-COVER = {"weekend-reel": "cta", "overview-reel": "vision", "assistant-reel": "open", "notes-reel": "hook"}.get(film)    # the scene whose finished still is the cover picture
-SHORT = film == "notes-reel"            # a YouTube Short only: nothing of it goes to the website
+COVER = {"weekend-reel": "cta", "overview-reel": "vision", "assistant-reel": "open", "notes-reel": "hook", "ab620-reel": "ab620"}.get(film)    # the scene whose finished still is the cover picture
+SHORT = film in ("notes-reel", "ab620-reel")            # a YouTube Short only: nothing of it goes to the website
 PUBLIC = (HERE / ".work" / "reels") if SHORT else ROOT / "public" / "videos"
 PUBLIC.mkdir(parents=True, exist_ok=True)
 
