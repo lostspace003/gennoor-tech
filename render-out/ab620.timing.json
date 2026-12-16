@@ -1,0 +1,1571 @@
+{
+ "film": "ab620",
+ "duration": 129.435,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Every day, your team answers the same questions: where is my order, how many leave days do I have, how do I raise a request?",
+   "start": 0.7,
+   "end": 9.656,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.7,
+     "end": 1.06
+    },
+    {
+     "w": "day,",
+     "start": 1.06,
+     "end": 1.36
+    },
+    {
+     "w": "your",
+     "start": 1.36,
+     "end": 1.9
+    },
+    {
+     "w": "team",
+     "start": 1.9,
+     "end": 2.22
+    },
+    {
+     "w": "answers",
+     "start": 2.22,
+     "end": 2.76
+    },
+    {
+     "w": "the",
+     "start": 2.76,
+     "end": 3.0
+    },
+    {
+     "w": "same",
+     "start": 3.0,
+     "end": 3.24
+    },
+    {
+     "w": "questions:",
+     "start": 3.24,
+     "end": 3.72
+    },
+    {
+     "w": "where",
+     "start": 4.44,
+     "end": 4.56
+    },
+    {
+     "w": "is",
+     "start": 4.56,
+     "end": 4.74
+    },
+    {
+     "w": "my",
+     "start": 4.74,
+     "end": 4.94
+    },
+    {
+     "w": "order,",
+     "start": 4.94,
+     "end": 5.32
+    },
+    {
+     "w": "how",
+     "start": 5.94,
+     "end": 6.12
+    },
+    {
+     "w": "many",
+     "start": 6.12,
+     "end": 6.4
+    },
+    {
+     "w": "leave",
+     "start": 6.4,
+     "end": 6.66
+    },
+    {
+     "w": "days",
+     "start": 6.66,
+     "end": 6.9
+    },
+    {
+     "w": "do",
+     "start": 6.9,
+     "end": 7.12
+    },
+    {
+     "w": "I",
+     "start": 7.12,
+     "end": 7.28
+    },
+    {
+     "w": "have,",
+     "start": 7.28,
+     "end": 7.58
+    },
+    {
+     "w": "how",
+     "start": 8.1,
+     "end": 8.28
+    },
+    {
+     "w": "do",
+     "start": 8.28,
+     "end": 8.42
+    },
+    {
+     "w": "I",
+     "start": 8.42,
+     "end": 8.58
+    },
+    {
+     "w": "raise",
+     "start": 8.58,
+     "end": 8.82
+    },
+    {
+     "w": "a",
+     "start": 8.82,
+     "end": 8.96
+    },
+    {
+     "w": "request?",
+     "start": 8.96,
+     "end": 9.28
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "text": "Now imagine an agent that answers them for you, right inside Teams, and doesn't just chat, but gets the work done.",
+   "start": 10.006,
+   "end": 18.375,
+   "words": [
+    {
+     "w": "Now",
+     "start": 10.006,
+     "end": 10.306
+    },
+    {
+     "w": "imagine",
+     "start": 10.306,
+     "end": 10.846
+    },
+    {
+     "w": "an",
+     "start": 10.846,
+     "end": 11.126
+    },
+    {
+     "w": "agent",
+     "start": 11.126,
+     "end": 11.546
+    },
+    {
+     "w": "that",
+     "start": 11.546,
+     "end": 12.126
+    },
+    {
+     "w": "answers",
+     "start": 12.126,
+     "end": 12.606
+    },
+    {
+     "w": "them",
+     "start": 12.606,
+     "end": 12.926
+    },
+    {
+     "w": "for",
+     "start": 12.926,
+     "end": 13.226
+    },
+    {
+     "w": "you,",
+     "start": 13.226,
+     "end": 13.566
+    },
+    {
+     "w": "right",
+     "start": 13.566,
+     "end": 14.106
+    },
+    {
+     "w": "inside",
+     "start": 14.106,
+     "end": 14.626
+    },
+    {
+     "w": "Teams,",
+     "start": 14.626,
+     "end": 15.126
+    },
+    {
+     "w": "and",
+     "start": 15.126,
+     "end": 15.706
+    },
+    {
+     "w": "doesn't",
+     "start": 15.706,
+     "end": 16.126
+    },
+    {
+     "w": "just",
+     "start": 16.126,
+     "end": 16.346
+    },
+    {
+     "w": "chat,",
+     "start": 16.346,
+     "end": 16.666
+    },
+    {
+     "w": "but",
+     "start": 16.666,
+     "end": 17.206
+    },
+    {
+     "w": "gets",
+     "start": 17.206,
+     "end": 17.466
+    },
+    {
+     "w": "the",
+     "start": 17.466,
+     "end": 17.646
+    },
+    {
+     "w": "work",
+     "start": 17.646,
+     "end": 17.846
+    },
+    {
+     "w": "done.",
+     "start": 17.846,
+     "end": 18.186
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "text": "And the good news is, you can build that agent yourself, in Microsoft Copilot Studio, by giving it instructions, knowledge, and tools, right in your browser.",
+   "start": 18.775,
+   "end": 30.065,
+   "words": [
+    {
+     "w": "And",
+     "start": 18.775,
+     "end": 18.955
+    },
+    {
+     "w": "the",
+     "start": 18.955,
+     "end": 19.095
+    },
+    {
+     "w": "good",
+     "start": 19.095,
+     "end": 19.295
+    },
+    {
+     "w": "news",
+     "start": 19.295,
+     "end": 19.535
+    },
+    {
+     "w": "is,",
+     "start": 19.535,
+     "end": 19.935
+    },
+    {
+     "w": "you",
+     "start": 19.935,
+     "end": 20.415
+    },
+    {
+     "w": "can",
+     "start": 20.415,
+     "end": 20.635
+    },
+    {
+     "w": "build",
+     "start": 20.635,
+     "end": 21.015
+    },
+    {
+     "w": "that",
+     "start": 21.015,
+     "end": 21.315
+    },
+    {
+     "w": "agent",
+     "start": 21.315,
+     "end": 21.735
+    },
+    {
+     "w": "yourself,",
+     "start": 21.735,
+     "end": 22.315
+    },
+    {
+     "w": "in",
+     "start": 22.315,
+     "end": 23.035
+    },
+    {
+     "w": "Microsoft",
+     "start": 23.035,
+     "end": 23.595
+    },
+    {
+     "w": "Copilot",
+     "start": 23.595,
+     "end": 24.335
+    },
+    {
+     "w": "Studio,",
+     "start": 24.335,
+     "end": 24.715
+    },
+    {
+     "w": "by",
+     "start": 24.715,
+     "end": 25.495
+    },
+    {
+     "w": "giving",
+     "start": 25.495,
+     "end": 25.755
+    },
+    {
+     "w": "it",
+     "start": 25.755,
+     "end": 26.015
+    },
+    {
+     "w": "instructions,",
+     "start": 26.015,
+     "end": 26.675
+    },
+    {
+     "w": "knowledge,",
+     "start": 27.135,
+     "end": 27.315
+    },
+    {
+     "w": "and",
+     "start": 27.315,
+     "end": 27.895
+    },
+    {
+     "w": "tools,",
+     "start": 27.895,
+     "end": 28.375
+    },
+    {
+     "w": "right",
+     "start": 28.375,
+     "end": 29.015
+    },
+    {
+     "w": "in",
+     "start": 29.015,
+     "end": 29.275
+    },
+    {
+     "w": "your",
+     "start": 29.275,
+     "end": 29.455
+    },
+    {
+     "w": "browser.",
+     "start": 29.455,
+     "end": 29.675
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "text": "To learn it properly, Microsoft has a course and an exam just for this, called AB-620: designing and building integrated AI solutions in Copilot Studio.",
+   "start": 30.415,
+   "end": 43.179,
+   "words": [
+    {
+     "w": "To",
+     "start": 30.415,
+     "end": 30.555
+    },
+    {
+     "w": "learn",
+     "start": 30.555,
+     "end": 30.835
+    },
+    {
+     "w": "it",
+     "start": 30.835,
+     "end": 31.055
+    },
+    {
+     "w": "properly,",
+     "start": 31.055,
+     "end": 31.615
+    },
+    {
+     "w": "Microsoft",
+     "start": 32.195,
+     "end": 32.455
+    },
+    {
+     "w": "has",
+     "start": 32.455,
+     "end": 32.935
+    },
+    {
+     "w": "a",
+     "start": 32.935,
+     "end": 33.095
+    },
+    {
+     "w": "course",
+     "start": 33.095,
+     "end": 33.395
+    },
+    {
+     "w": "and",
+     "start": 33.395,
+     "end": 33.675
+    },
+    {
+     "w": "an",
+     "start": 33.675,
+     "end": 33.795
+    },
+    {
+     "w": "exam",
+     "start": 33.795,
+     "end": 34.255
+    },
+    {
+     "w": "just",
+     "start": 34.255,
+     "end": 34.615
+    },
+    {
+     "w": "for",
+     "start": 34.615,
+     "end": 34.955
+    },
+    {
+     "w": "this,",
+     "start": 34.955,
+     "end": 35.335
+    },
+    {
+     "w": "called",
+     "start": 35.615,
+     "end": 35.895
+    },
+    {
+     "w": "AB-620:",
+     "start": 36.011,
+     "end": 37.055
+    },
+    {
+     "w": "designing",
+     "start": 38.215,
+     "end": 38.735
+    },
+    {
+     "w": "and",
+     "start": 38.735,
+     "end": 38.895
+    },
+    {
+     "w": "building",
+     "start": 38.895,
+     "end": 39.335
+    },
+    {
+     "w": "integrated",
+     "start": 39.335,
+     "end": 39.975
+    },
+    {
+     "w": "AI",
+     "start": 39.975,
+     "end": 40.595
+    },
+    {
+     "w": "solutions",
+     "start": 40.595,
+     "end": 41.215
+    },
+    {
+     "w": "in",
+     "start": 41.215,
+     "end": 41.895
+    },
+    {
+     "w": "Copilot",
+     "start": 41.895,
+     "end": 42.435
+    },
+    {
+     "w": "Studio.",
+     "start": 42.435,
+     "end": 42.795
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "text": "It's built around three parts, so let's walk through them.",
+   "start": 43.529,
+   "end": 47.498,
+   "words": [
+    {
+     "w": "It's",
+     "start": 43.529,
+     "end": 43.789
+    },
+    {
+     "w": "built",
+     "start": 43.789,
+     "end": 44.129
+    },
+    {
+     "w": "around",
+     "start": 44.129,
+     "end": 44.629
+    },
+    {
+     "w": "three",
+     "start": 44.629,
+     "end": 45.089
+    },
+    {
+     "w": "parts,",
+     "start": 45.089,
+     "end": 45.549
+    },
+    {
+     "w": "so",
+     "start": 45.949,
+     "end": 46.169
+    },
+    {
+     "w": "let's",
+     "start": 46.169,
+     "end": 46.489
+    },
+    {
+     "w": "walk",
+     "start": 46.489,
+     "end": 46.789
+    },
+    {
+     "w": "through",
+     "start": 46.789,
+     "end": 47.069
+    },
+    {
+     "w": "them.",
+     "start": 47.069,
+     "end": 47.349
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "text": "The first part is about half the exam, and it's all about planning and configuring: who the agent signs in as, where it lives, and when a person must approve.",
+   "start": 47.798,
+   "end": 59.15,
+   "words": [
+    {
+     "w": "The",
+     "start": 47.798,
+     "end": 47.998
+    },
+    {
+     "w": "first",
+     "start": 47.998,
+     "end": 48.298
+    },
+    {
+     "w": "part",
+     "start": 48.298,
+     "end": 48.718
+    },
+    {
+     "w": "is",
+     "start": 48.718,
+     "end": 48.978
+    },
+    {
+     "w": "about",
+     "start": 48.978,
+     "end": 49.238
+    },
+    {
+     "w": "half",
+     "start": 49.238,
+     "end": 49.578
+    },
+    {
+     "w": "the",
+     "start": 49.578,
+     "end": 49.818
+    },
+    {
+     "w": "exam,",
+     "start": 49.818,
+     "end": 50.218
+    },
+    {
+     "w": "and",
+     "start": 50.218,
+     "end": 50.878
+    },
+    {
+     "w": "it's",
+     "start": 50.878,
+     "end": 51.098
+    },
+    {
+     "w": "all",
+     "start": 51.098,
+     "end": 51.358
+    },
+    {
+     "w": "about",
+     "start": 51.358,
+     "end": 51.678
+    },
+    {
+     "w": "planning",
+     "start": 51.678,
+     "end": 52.078
+    },
+    {
+     "w": "and",
+     "start": 52.078,
+     "end": 52.478
+    },
+    {
+     "w": "configuring:",
+     "start": 52.478,
+     "end": 53.338
+    },
+    {
+     "w": "who",
+     "start": 53.338,
+     "end": 53.818
+    },
+    {
+     "w": "the",
+     "start": 53.818,
+     "end": 54.018
+    },
+    {
+     "w": "agent",
+     "start": 54.018,
+     "end": 54.338
+    },
+    {
+     "w": "signs",
+     "start": 54.338,
+     "end": 54.738
+    },
+    {
+     "w": "in",
+     "start": 54.738,
+     "end": 55.098
+    },
+    {
+     "w": "as,",
+     "start": 55.098,
+     "end": 55.558
+    },
+    {
+     "w": "where",
+     "start": 55.878,
+     "end": 56.238
+    },
+    {
+     "w": "it",
+     "start": 56.238,
+     "end": 56.418
+    },
+    {
+     "w": "lives,",
+     "start": 56.418,
+     "end": 56.738
+    },
+    {
+     "w": "and",
+     "start": 56.738,
+     "end": 57.298
+    },
+    {
+     "w": "when",
+     "start": 57.298,
+     "end": 57.518
+    },
+    {
+     "w": "a",
+     "start": 57.518,
+     "end": 57.678
+    },
+    {
+     "w": "person",
+     "start": 57.678,
+     "end": 58.018
+    },
+    {
+     "w": "must",
+     "start": 58.018,
+     "end": 58.378
+    },
+    {
+     "w": "approve.",
+     "start": 58.378,
+     "end": 58.778
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "text": "From there, you build workflows that handle errors, give the agent skills and memory, and choose the right model for the job.",
+   "start": 59.45,
+   "end": 67.901,
+   "words": [
+    {
+     "w": "From",
+     "start": 59.45,
+     "end": 59.73
+    },
+    {
+     "w": "there,",
+     "start": 59.73,
+     "end": 60.09
+    },
+    {
+     "w": "you",
+     "start": 60.35,
+     "end": 60.59
+    },
+    {
+     "w": "build",
+     "start": 60.59,
+     "end": 60.87
+    },
+    {
+     "w": "workflows",
+     "start": 60.87,
+     "end": 61.51
+    },
+    {
+     "w": "that",
+     "start": 61.51,
+     "end": 62.03
+    },
+    {
+     "w": "handle",
+     "start": 62.03,
+     "end": 62.41
+    },
+    {
+     "w": "errors,",
+     "start": 62.41,
+     "end": 62.97
+    },
+    {
+     "w": "give",
+     "start": 63.35,
+     "end": 63.67
+    },
+    {
+     "w": "the",
+     "start": 63.67,
+     "end": 63.91
+    },
+    {
+     "w": "agent",
+     "start": 63.91,
+     "end": 64.21
+    },
+    {
+     "w": "skills",
+     "start": 64.21,
+     "end": 64.61
+    },
+    {
+     "w": "and",
+     "start": 64.61,
+     "end": 64.97
+    },
+    {
+     "w": "memory,",
+     "start": 64.97,
+     "end": 65.31
+    },
+    {
+     "w": "and",
+     "start": 65.31,
+     "end": 66.01
+    },
+    {
+     "w": "choose",
+     "start": 66.01,
+     "end": 66.25
+    },
+    {
+     "w": "the",
+     "start": 66.25,
+     "end": 66.51
+    },
+    {
+     "w": "right",
+     "start": 66.51,
+     "end": 66.71
+    },
+    {
+     "w": "model",
+     "start": 66.71,
+     "end": 67.13
+    },
+    {
+     "w": "for",
+     "start": 67.13,
+     "end": 67.37
+    },
+    {
+     "w": "the",
+     "start": 67.37,
+     "end": 67.53
+    },
+    {
+     "w": "job.",
+     "start": 67.53,
+     "end": 67.73
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "text": "The second part is about integrating and extending, which means connecting the agent to your real systems, through connectors, MCP servers, and Foundry IQ.",
+   "start": 68.301,
+   "end": 80.604,
+   "words": [
+    {
+     "w": "The",
+     "start": 68.301,
+     "end": 68.481
+    },
+    {
+     "w": "second",
+     "start": 68.481,
+     "end": 68.761
+    },
+    {
+     "w": "part",
+     "start": 68.761,
+     "end": 69.161
+    },
+    {
+     "w": "is",
+     "start": 69.161,
+     "end": 69.521
+    },
+    {
+     "w": "about",
+     "start": 69.521,
+     "end": 69.881
+    },
+    {
+     "w": "integrating",
+     "start": 69.881,
+     "end": 70.541
+    },
+    {
+     "w": "and",
+     "start": 70.541,
+     "end": 71.081
+    },
+    {
+     "w": "extending,",
+     "start": 71.081,
+     "end": 71.681
+    },
+    {
+     "w": "which",
+     "start": 72.181,
+     "end": 72.361
+    },
+    {
+     "w": "means",
+     "start": 72.361,
+     "end": 72.701
+    },
+    {
+     "w": "connecting",
+     "start": 72.701,
+     "end": 73.401
+    },
+    {
+     "w": "the",
+     "start": 73.401,
+     "end": 73.741
+    },
+    {
+     "w": "agent",
+     "start": 73.741,
+     "end": 74.121
+    },
+    {
+     "w": "to",
+     "start": 74.121,
+     "end": 74.701
+    },
+    {
+     "w": "your",
+     "start": 74.701,
+     "end": 74.921
+    },
+    {
+     "w": "real",
+     "start": 74.921,
+     "end": 75.201
+    },
+    {
+     "w": "systems,",
+     "start": 75.201,
+     "end": 75.741
+    },
+    {
+     "w": "through",
+     "start": 75.741,
+     "end": 76.461
+    },
+    {
+     "w": "connectors,",
+     "start": 76.461,
+     "end": 77.021
+    },
+    {
+     "w": "MCP",
+     "start": 77.721,
+     "end": 78.121
+    },
+    {
+     "w": "servers,",
+     "start": 78.121,
+     "end": 78.681
+    },
+    {
+     "w": "and",
+     "start": 79.381,
+     "end": 79.521
+    },
+    {
+     "w": "Foundry",
+     "start": 79.521,
+     "end": 80.001
+    },
+    {
+     "w": "IQ.",
+     "start": 80.001,
+     "end": 80.221
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "text": "And when one agent isn't enough, several agents can work together as a team.",
+   "start": 80.904,
+   "end": 87.1,
+   "words": [
+    {
+     "w": "And",
+     "start": 80.904,
+     "end": 81.304
+    },
+    {
+     "w": "when",
+     "start": 81.304,
+     "end": 81.544
+    },
+    {
+     "w": "one",
+     "start": 81.544,
+     "end": 81.904
+    },
+    {
+     "w": "agent",
+     "start": 81.904,
+     "end": 82.364
+    },
+    {
+     "w": "isn't",
+     "start": 82.364,
+     "end": 83.064
+    },
+    {
+     "w": "enough,",
+     "start": 83.064,
+     "end": 83.504
+    },
+    {
+     "w": "several",
+     "start": 84.124,
+     "end": 84.384
+    },
+    {
+     "w": "agents",
+     "start": 84.384,
+     "end": 84.864
+    },
+    {
+     "w": "can",
+     "start": 84.864,
+     "end": 85.224
+    },
+    {
+     "w": "work",
+     "start": 85.224,
+     "end": 85.524
+    },
+    {
+     "w": "together",
+     "start": 85.524,
+     "end": 85.944
+    },
+    {
+     "w": "as",
+     "start": 85.944,
+     "end": 86.444
+    },
+    {
+     "w": "a",
+     "start": 86.444,
+     "end": 86.604
+    },
+    {
+     "w": "team.",
+     "start": 86.604,
+     "end": 86.864
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "text": "The third part is testing and managing, where you build a test set, check the answers, and compare models before you switch.",
+   "start": 87.5,
+   "end": 96.244,
+   "words": [
+    {
+     "w": "The",
+     "start": 87.5,
+     "end": 87.7
+    },
+    {
+     "w": "third",
+     "start": 87.7,
+     "end": 87.94
+    },
+    {
+     "w": "part",
+     "start": 87.94,
+     "end": 88.36
+    },
+    {
+     "w": "is",
+     "start": 88.36,
+     "end": 88.88
+    },
+    {
+     "w": "testing",
+     "start": 88.88,
+     "end": 89.28
+    },
+    {
+     "w": "and",
+     "start": 89.28,
+     "end": 89.68
+    },
+    {
+     "w": "managing,",
+     "start": 89.68,
+     "end": 90.12
+    },
+    {
+     "w": "where",
+     "start": 90.62,
+     "end": 90.88
+    },
+    {
+     "w": "you",
+     "start": 90.88,
+     "end": 91.04
+    },
+    {
+     "w": "build",
+     "start": 91.04,
+     "end": 91.3
+    },
+    {
+     "w": "a",
+     "start": 91.3,
+     "end": 91.52
+    },
+    {
+     "w": "test",
+     "start": 91.52,
+     "end": 91.74
+    },
+    {
+     "w": "set,",
+     "start": 91.74,
+     "end": 92.12
+    },
+    {
+     "w": "check",
+     "start": 92.5,
+     "end": 92.66
+    },
+    {
+     "w": "the",
+     "start": 92.66,
+     "end": 92.94
+    },
+    {
+     "w": "answers,",
+     "start": 92.94,
+     "end": 93.3
+    },
+    {
+     "w": "and",
+     "start": 93.3,
+     "end": 94.04
+    },
+    {
+     "w": "compare",
+     "start": 94.04,
+     "end": 94.46
+    },
+    {
+     "w": "models",
+     "start": 94.46,
+     "end": 94.88
+    },
+    {
+     "w": "before",
+     "start": 94.88,
+     "end": 95.42
+    },
+    {
+     "w": "you",
+     "start": 95.42,
+     "end": 95.64
+    },
+    {
+     "w": "switch.",
+     "start": 95.64,
+     "end": 95.88
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "text": "And once it's ready, you ship it properly, inside a solution, with environment variables, and a pipeline that takes it from test to live.",
+   "start": 96.544,
+   "end": 105.389,
+   "words": [
+    {
+     "w": "And",
+     "start": 96.544,
+     "end": 96.744
+    },
+    {
+     "w": "once",
+     "start": 96.744,
+     "end": 97.064
+    },
+    {
+     "w": "it's",
+     "start": 97.064,
+     "end": 97.344
+    },
+    {
+     "w": "ready,",
+     "start": 97.344,
+     "end": 97.684
+    },
+    {
+     "w": "you",
+     "start": 98.044,
+     "end": 98.224
+    },
+    {
+     "w": "ship",
+     "start": 98.224,
+     "end": 98.444
+    },
+    {
+     "w": "it",
+     "start": 98.444,
+     "end": 98.604
+    },
+    {
+     "w": "properly,",
+     "start": 98.604,
+     "end": 99.064
+    },
+    {
+     "w": "inside",
+     "start": 99.064,
+     "end": 99.684
+    },
+    {
+     "w": "a",
+     "start": 99.684,
+     "end": 99.924
+    },
+    {
+     "w": "solution,",
+     "start": 99.924,
+     "end": 100.324
+    },
+    {
+     "w": "with",
+     "start": 100.324,
+     "end": 101.044
+    },
+    {
+     "w": "environment",
+     "start": 101.044,
+     "end": 101.684
+    },
+    {
+     "w": "variables,",
+     "start": 101.684,
+     "end": 102.364
+    },
+    {
+     "w": "and",
+     "start": 102.364,
+     "end": 102.984
+    },
+    {
+     "w": "a",
+     "start": 102.984,
+     "end": 103.124
+    },
+    {
+     "w": "pipeline",
+     "start": 103.124,
+     "end": 103.504
+    },
+    {
+     "w": "that",
+     "start": 103.504,
+     "end": 103.804
+    },
+    {
+     "w": "takes",
+     "start": 103.804,
+     "end": 104.044
+    },
+    {
+     "w": "it",
+     "start": 104.044,
+     "end": 104.284
+    },
+    {
+     "w": "from",
+     "start": 104.284,
+     "end": 104.464
+    },
+    {
+     "w": "test",
+     "start": 104.464,
+     "end": 104.744
+    },
+    {
+     "w": "to",
+     "start": 104.744,
+     "end": 104.984
+    },
+    {
+     "w": "live.",
+     "start": 104.984,
+     "end": 105.224
+    }
+   ]
+  },
+  {
+   "id": "a12",
+   "text": "Put together, that's the step from a chatbot that only talks, to an agent that does real work, safely.",
+   "start": 105.839,
+   "end": 114.318,
+   "words": [
+    {
+     "w": "Put",
+     "start": 105.839,
+     "end": 106.039
+    },
+    {
+     "w": "together,",
+     "start": 106.039,
+     "end": 106.619
+    },
+    {
+     "w": "that's",
+     "start": 106.999,
+     "end": 107.559
+    },
+    {
+     "w": "the",
+     "start": 107.559,
+     "end": 107.719
+    },
+    {
+     "w": "step",
+     "start": 107.719,
+     "end": 107.999
+    },
+    {
+     "w": "from",
+     "start": 107.999,
+     "end": 108.339
+    },
+    {
+     "w": "a",
+     "start": 108.339,
+     "end": 108.519
+    },
+    {
+     "w": "chatbot",
+     "start": 108.519,
+     "end": 109.119
+    },
+    {
+     "w": "that",
+     "start": 109.119,
+     "end": 109.659
+    },
+    {
+     "w": "only",
+     "start": 109.659,
+     "end": 110.059
+    },
+    {
+     "w": "talks,",
+     "start": 110.059,
+     "end": 110.459
+    },
+    {
+     "w": "to",
+     "start": 110.459,
+     "end": 111.199
+    },
+    {
+     "w": "an",
+     "start": 111.199,
+     "end": 111.419
+    },
+    {
+     "w": "agent",
+     "start": 111.419,
+     "end": 111.779
+    },
+    {
+     "w": "that",
+     "start": 111.779,
+     "end": 112.259
+    },
+    {
+     "w": "does",
+     "start": 112.259,
+     "end": 112.559
+    },
+    {
+     "w": "real",
+     "start": 112.559,
+     "end": 112.919
+    },
+    {
+     "w": "work,",
+     "start": 112.919,
+     "end": 113.439
+    },
+    {
+     "w": "safely.",
+     "start": 113.439,
+     "end": 113.899
+    }
+   ]
+  },
+  {
+   "id": "a13",
+   "text": "So, to get there, our AB-620 exam prep course gets you ready for all three parts, step by step, and the link is on your screen and in the description.",
+   "start": 114.768,
+   "end": 126.435,
+   "words": [
+    {
+     "w": "So,",
+     "start": 114.768,
+     "end": 115.028
+    },
+    {
+     "w": "to",
+     "start": 115.328,
+     "end": 115.608
+    },
+    {
+     "w": "get",
+     "start": 115.608,
+     "end": 115.788
+    },
+    {
+     "w": "there,",
+     "start": 115.788,
+     "end": 116.248
+    },
+    {
+     "w": "our",
+     "start": 116.688,
+     "end": 116.808
+    },
+    {
+     "w": "AB-620",
+     "start": 116.865,
+     "end": 117.378
+    },
+    {
+     "w": "exam",
+     "start": 117.948,
+     "end": 118.708
+    },
+    {
+     "w": "prep",
+     "start": 118.708,
+     "end": 118.968
+    },
+    {
+     "w": "course",
+     "start": 118.968,
+     "end": 119.508
+    },
+    {
+     "w": "gets",
+     "start": 119.508,
+     "end": 120.068
+    },
+    {
+     "w": "you",
+     "start": 120.068,
+     "end": 120.328
+    },
+    {
+     "w": "ready",
+     "start": 120.328,
+     "end": 120.508
+    },
+    {
+     "w": "for",
+     "start": 120.508,
+     "end": 120.828
+    },
+    {
+     "w": "all",
+     "start": 120.828,
+     "end": 121.168
+    },
+    {
+     "w": "three",
+     "start": 121.168,
+     "end": 121.388
+    },
+    {
+     "w": "parts,",
+     "start": 121.388,
+     "end": 121.908
+    },
+    {
+     "w": "step",
+     "start": 121.908,
+     "end": 122.468
+    },
+    {
+     "w": "by",
+     "start": 122.468,
+     "end": 122.748
+    },
+    {
+     "w": "step,",
+     "start": 122.748,
+     "end": 123.148
+    },
+    {
+     "w": "and",
+     "start": 123.148,
+     "end": 123.668
+    },
+    {
+     "w": "the",
+     "start": 123.668,
+     "end": 123.828
+    },
+    {
+     "w": "link",
+     "start": 123.828,
+     "end": 124.008
+    },
+    {
+     "w": "is",
+     "start": 124.008,
+     "end": 124.208
+    },
+    {
+     "w": "on",
+     "start": 124.208,
+     "end": 124.368
+    },
+    {
+     "w": "your",
+     "start": 124.368,
+     "end": 124.488
+    },
+    {
+     "w": "screen",
+     "start": 124.488,
+     "end": 124.848
+    },
+    {
+     "w": "and",
+     "start": 124.848,
+     "end": 125.308
+    },
+    {
+     "w": "in",
+     "start": 125.308,
+     "end": 125.488
+    },
+    {
+     "w": "the",
+     "start": 125.488,
+     "end": 125.648
+    },
+    {
+     "w": "description.",
+     "start": 125.648,
+     "end": 125.988
+    }
+   ]
+  }
+ ]
+}

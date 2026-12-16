@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:09.580
+Every day, your team answers the same questions: where is my order, how many leave days do I have, how do I raise a request?
+
+00:00:10.006 --> 00:00:18.486
+Now imagine an agent that answers them for you, right inside Teams, and doesn't just chat, but gets the work done.
+
+00:00:18.775 --> 00:00:29.975
+And the good news is, you can build that agent yourself, in Microsoft Copilot Studio, by giving it instructions, knowledge, and tools, right in your browser.
+
+00:00:30.415 --> 00:00:43.095
+To learn it properly, Microsoft has a course and an exam just for this, called AB-620: designing and building integrated AI solutions in Copilot Studio.
+
+00:00:43.529 --> 00:00:47.649
+It's built around three parts, so let's walk through them.
+
+00:00:47.798 --> 00:00:59.078
+The first part is about half the exam, and it's all about planning and configuring: who the agent signs in as, where it lives, and when a person must approve.
+
+00:00:59.450 --> 00:01:08.030
+From there, you build workflows that handle errors, give the agent skills and memory, and choose the right model for the job.
+
+00:01:08.301 --> 00:01:20.521
+The second part is about integrating and extending, which means connecting the agent to your real systems, through connectors, MCP servers, and Foundry IQ.
+
+00:01:20.904 --> 00:01:27.164
+And when one agent isn't enough, several agents can work together as a team.
+
+00:01:27.500 --> 00:01:36.180
+The third part is testing and managing, where you build a test set, check the answers, and compare models before you switch.
+
+00:01:36.544 --> 00:01:45.524
+And once it's ready, you ship it properly, inside a solution, with environment variables, and a pipeline that takes it from test to live.
+
+00:01:45.839 --> 00:01:54.199
+Put together, that's the step from a chatbot that only talks, to an agent that does real work, safely.
+
+00:01:54.768 --> 00:02:06.288
+So, to get there, our AB-620 exam prep course gets you ready for all three parts, step by step, and the link is on your screen and in the description.

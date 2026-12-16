@@ -1,0 +1,28 @@
+{
+ "film": "ab620",
+ "narration": "476f1f0db866ba3a",
+ "lines": 13,
+ "voice": "imitated from Course Factory lines (Chatterbox)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "takes": {
+  "a01": 1,
+  "a02": 1,
+  "a03": 1,
+  "a04": 1,
+  "a05": 1,
+  "a06": 1,
+  "a07": 1,
+  "a08": 1,
+  "a09": 1,
+  "a10": 1,
+  "a11": 1,
+  "a12": 1,
+  "a13": 3
+ },
+ "imperfect": []
+}
