@@ -1,0 +1,726 @@
+{
+ "film": "promo-ai103",
+ "duration": 63.642,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "q1",
+   "text": "You've built an AI demo that works on your laptop, but getting it into production feels like a different job.",
+   "start": 0.7,
+   "end": 8.991,
+   "words": [
+    {
+     "w": "You've",
+     "start": 0.7,
+     "end": 1.1
+    },
+    {
+     "w": "built",
+     "start": 1.1,
+     "end": 1.46
+    },
+    {
+     "w": "an",
+     "start": 1.46,
+     "end": 1.86
+    },
+    {
+     "w": "AI",
+     "start": 1.86,
+     "end": 2.38
+    },
+    {
+     "w": "demo",
+     "start": 2.38,
+     "end": 2.8
+    },
+    {
+     "w": "that",
+     "start": 2.8,
+     "end": 3.38
+    },
+    {
+     "w": "works",
+     "start": 3.38,
+     "end": 3.7
+    },
+    {
+     "w": "on",
+     "start": 3.7,
+     "end": 4.06
+    },
+    {
+     "w": "your",
+     "start": 4.06,
+     "end": 4.24
+    },
+    {
+     "w": "laptop,",
+     "start": 4.24,
+     "end": 4.68
+    },
+    {
+     "w": "but",
+     "start": 5.08,
+     "end": 5.48
+    },
+    {
+     "w": "getting",
+     "start": 5.48,
+     "end": 5.82
+    },
+    {
+     "w": "it",
+     "start": 5.82,
+     "end": 6.02
+    },
+    {
+     "w": "into",
+     "start": 6.02,
+     "end": 6.3
+    },
+    {
+     "w": "production",
+     "start": 6.3,
+     "end": 6.86
+    },
+    {
+     "w": "feels",
+     "start": 6.86,
+     "end": 7.46
+    },
+    {
+     "w": "like",
+     "start": 7.46,
+     "end": 7.94
+    },
+    {
+     "w": "a",
+     "start": 7.94,
+     "end": 8.1
+    },
+    {
+     "w": "different",
+     "start": 8.1,
+     "end": 8.42
+    },
+    {
+     "w": "job.",
+     "start": 8.42,
+     "end": 8.74
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "text": "What if you built one agent, step by step, and took it all the way to production on Azure?",
+   "start": 9.341,
+   "end": 15.085,
+   "words": [
+    {
+     "w": "What",
+     "start": 9.341,
+     "end": 9.601
+    },
+    {
+     "w": "if",
+     "start": 9.601,
+     "end": 9.801
+    },
+    {
+     "w": "you",
+     "start": 9.801,
+     "end": 9.961
+    },
+    {
+     "w": "built",
+     "start": 9.961,
+     "end": 10.221
+    },
+    {
+     "w": "one",
+     "start": 10.221,
+     "end": 10.541
+    },
+    {
+     "w": "agent,",
+     "start": 10.541,
+     "end": 11.001
+    },
+    {
+     "w": "step",
+     "start": 11.001,
+     "end": 11.501
+    },
+    {
+     "w": "by",
+     "start": 11.501,
+     "end": 11.761
+    },
+    {
+     "w": "step,",
+     "start": 11.761,
+     "end": 12.101
+    },
+    {
+     "w": "and",
+     "start": 12.101,
+     "end": 12.601
+    },
+    {
+     "w": "took",
+     "start": 12.601,
+     "end": 12.801
+    },
+    {
+     "w": "it",
+     "start": 12.801,
+     "end": 12.981
+    },
+    {
+     "w": "all",
+     "start": 12.981,
+     "end": 13.221
+    },
+    {
+     "w": "the",
+     "start": 13.221,
+     "end": 13.381
+    },
+    {
+     "w": "way",
+     "start": 13.381,
+     "end": 13.521
+    },
+    {
+     "w": "to",
+     "start": 13.521,
+     "end": 13.721
+    },
+    {
+     "w": "production",
+     "start": 13.721,
+     "end": 14.061
+    },
+    {
+     "w": "on",
+     "start": 14.061,
+     "end": 14.481
+    },
+    {
+     "w": "Azure?",
+     "start": 14.481,
+     "end": 14.761
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "text": "That's the path of Microsoft's AI-103: building AI apps and agents on Microsoft Foundry.",
+   "start": 15.485,
+   "end": 23.905,
+   "words": [
+    {
+     "w": "That's",
+     "start": 15.485,
+     "end": 15.885
+    },
+    {
+     "w": "the",
+     "start": 15.885,
+     "end": 16.025
+    },
+    {
+     "w": "path",
+     "start": 16.043,
+     "end": 16.205
+    },
+    {
+     "w": "of",
+     "start": 16.385,
+     "end": 16.785
+    },
+    {
+     "w": "Microsoft's",
+     "start": 16.785,
+     "end": 17.725
+    },
+    {
+     "w": "AI-103:",
+     "start": 17.841,
+     "end": 18.885
+    },
+    {
+     "w": "building",
+     "start": 20.045,
+     "end": 20.285
+    },
+    {
+     "w": "AI",
+     "start": 20.285,
+     "end": 20.865
+    },
+    {
+     "w": "apps",
+     "start": 20.865,
+     "end": 21.325
+    },
+    {
+     "w": "and",
+     "start": 21.325,
+     "end": 21.705
+    },
+    {
+     "w": "agents",
+     "start": 21.705,
+     "end": 22.165
+    },
+    {
+     "w": "on",
+     "start": 22.165,
+     "end": 22.645
+    },
+    {
+     "w": "Microsoft",
+     "start": 22.645,
+     "end": 23.205
+    },
+    {
+     "w": "Foundry.",
+     "start": 23.205,
+     "end": 23.725
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "text": "And the course follows one travel company's agent through three stages.",
+   "start": 24.255,
+   "end": 29.047,
+   "words": [
+    {
+     "w": "And",
+     "start": 24.255,
+     "end": 24.415
+    },
+    {
+     "w": "the",
+     "start": 24.415,
+     "end": 24.515
+    },
+    {
+     "w": "course",
+     "start": 24.515,
+     "end": 24.795
+    },
+    {
+     "w": "follows",
+     "start": 24.795,
+     "end": 25.255
+    },
+    {
+     "w": "one",
+     "start": 25.255,
+     "end": 25.675
+    },
+    {
+     "w": "travel",
+     "start": 25.675,
+     "end": 26.095
+    },
+    {
+     "w": "company's",
+     "start": 26.095,
+     "end": 26.815
+    },
+    {
+     "w": "agent",
+     "start": 26.815,
+     "end": 27.175
+    },
+    {
+     "w": "through",
+     "start": 27.175,
+     "end": 27.875
+    },
+    {
+     "w": "three",
+     "start": 27.875,
+     "end": 28.235
+    },
+    {
+     "w": "stages.",
+     "start": 28.235,
+     "end": 28.655
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "text": "First, you build a chat app in Python, with tools, search and guardrails.",
+   "start": 29.397,
+   "end": 35.6,
+   "words": [
+    {
+     "w": "First,",
+     "start": 29.397,
+     "end": 29.837
+    },
+    {
+     "w": "you",
+     "start": 30.237,
+     "end": 30.417
+    },
+    {
+     "w": "build",
+     "start": 30.417,
+     "end": 30.717
+    },
+    {
+     "w": "a",
+     "start": 30.717,
+     "end": 30.957
+    },
+    {
+     "w": "chat",
+     "start": 30.957,
+     "end": 31.217
+    },
+    {
+     "w": "app",
+     "start": 31.217,
+     "end": 31.617
+    },
+    {
+     "w": "in",
+     "start": 31.617,
+     "end": 31.897
+    },
+    {
+     "w": "Python,",
+     "start": 31.897,
+     "end": 32.357
+    },
+    {
+     "w": "with",
+     "start": 32.357,
+     "end": 32.957
+    },
+    {
+     "w": "tools,",
+     "start": 32.957,
+     "end": 33.437
+    },
+    {
+     "w": "search",
+     "start": 33.797,
+     "end": 34.157
+    },
+    {
+     "w": "and",
+     "start": 34.657,
+     "end": 34.817
+    },
+    {
+     "w": "guardrails.",
+     "start": 34.817,
+     "end": 35.337
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "text": "Then, it becomes an agent that acts, and it learns to listen, speak, translate and read documents.",
+   "start": 35.95,
+   "end": 43.742,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 35.95,
+     "end": 36.27
+    },
+    {
+     "w": "it",
+     "start": 36.27,
+     "end": 36.81
+    },
+    {
+     "w": "becomes",
+     "start": 36.81,
+     "end": 37.15
+    },
+    {
+     "w": "an",
+     "start": 37.15,
+     "end": 37.41
+    },
+    {
+     "w": "agent",
+     "start": 37.41,
+     "end": 37.85
+    },
+    {
+     "w": "that",
+     "start": 37.85,
+     "end": 38.25
+    },
+    {
+     "w": "acts,",
+     "start": 38.25,
+     "end": 38.65
+    },
+    {
+     "w": "and",
+     "start": 38.65,
+     "end": 39.25
+    },
+    {
+     "w": "it",
+     "start": 39.25,
+     "end": 39.37
+    },
+    {
+     "w": "learns",
+     "start": 39.37,
+     "end": 39.69
+    },
+    {
+     "w": "to",
+     "start": 39.69,
+     "end": 39.97
+    },
+    {
+     "w": "listen,",
+     "start": 39.97,
+     "end": 40.31
+    },
+    {
+     "w": "speak,",
+     "start": 40.69,
+     "end": 40.99
+    },
+    {
+     "w": "translate",
+     "start": 41.57,
+     "end": 41.87
+    },
+    {
+     "w": "and",
+     "start": 41.87,
+     "end": 42.43
+    },
+    {
+     "w": "read",
+     "start": 42.43,
+     "end": 42.71
+    },
+    {
+     "w": "documents.",
+     "start": 42.71,
+     "end": 43.27
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "text": "And finally, you ship it to production, with its own identity and a pipeline that deploys every change.",
+   "start": 44.092,
+   "end": 52.385,
+   "words": [
+    {
+     "w": "And",
+     "start": 44.092,
+     "end": 44.312
+    },
+    {
+     "w": "finally,",
+     "start": 44.312,
+     "end": 44.772
+    },
+    {
+     "w": "you",
+     "start": 45.192,
+     "end": 45.432
+    },
+    {
+     "w": "ship",
+     "start": 45.432,
+     "end": 45.692
+    },
+    {
+     "w": "it",
+     "start": 45.692,
+     "end": 45.892
+    },
+    {
+     "w": "to",
+     "start": 45.892,
+     "end": 46.092
+    },
+    {
+     "w": "production,",
+     "start": 46.092,
+     "end": 46.592
+    },
+    {
+     "w": "with",
+     "start": 46.592,
+     "end": 47.332
+    },
+    {
+     "w": "its",
+     "start": 47.332,
+     "end": 47.592
+    },
+    {
+     "w": "own",
+     "start": 47.592,
+     "end": 47.952
+    },
+    {
+     "w": "identity",
+     "start": 47.952,
+     "end": 48.632
+    },
+    {
+     "w": "and",
+     "start": 48.632,
+     "end": 49.112
+    },
+    {
+     "w": "a",
+     "start": 49.112,
+     "end": 49.252
+    },
+    {
+     "w": "pipeline",
+     "start": 49.252,
+     "end": 49.772
+    },
+    {
+     "w": "that",
+     "start": 49.772,
+     "end": 50.392
+    },
+    {
+     "w": "deploys",
+     "start": 50.392,
+     "end": 51.172
+    },
+    {
+     "w": "every",
+     "start": 51.172,
+     "end": 51.532
+    },
+    {
+     "w": "change.",
+     "start": 51.532,
+     "end": 51.932
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.",
+   "start": 52.785,
+   "end": 60.292,
+   "words": [
+    {
+     "w": "The",
+     "start": 52.785,
+     "end": 53.005
+    },
+    {
+     "w": "whole",
+     "start": 53.005,
+     "end": 53.325
+    },
+    {
+     "w": "course",
+     "start": 53.325,
+     "end": 53.785
+    },
+    {
+     "w": "is",
+     "start": 53.785,
+     "end": 54.305
+    },
+    {
+     "w": "on",
+     "start": 54.305,
+     "end": 54.505
+    },
+    {
+     "w": "our",
+     "start": 54.505,
+     "end": 54.685
+    },
+    {
+     "w": "YouTube",
+     "start": 54.685,
+     "end": 55.065
+    },
+    {
+     "w": "channel,",
+     "start": 55.065,
+     "end": 55.645
+    },
+    {
+     "w": "lesson",
+     "start": 55.645,
+     "end": 56.465
+    },
+    {
+     "w": "by",
+     "start": 56.465,
+     "end": 56.645
+    },
+    {
+     "w": "lesson,",
+     "start": 56.645,
+     "end": 57.345
+    },
+    {
+     "w": "and",
+     "start": 57.345,
+     "end": 57.825
+    },
+    {
+     "w": "the",
+     "start": 57.825,
+     "end": 57.985
+    },
+    {
+     "w": "playlist",
+     "start": 57.985,
+     "end": 58.285
+    },
+    {
+     "w": "link",
+     "start": 58.285,
+     "end": 58.725
+    },
+    {
+     "w": "is",
+     "start": 58.725,
+     "end": 59.225
+    },
+    {
+     "w": "in",
+     "start": 59.225,
+     "end": 59.425
+    },
+    {
+     "w": "the",
+     "start": 59.425,
+     "end": 59.545
+    },
+    {
+     "w": "description.",
+     "start": 59.545,
+     "end": 59.925
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "film": "promo-ai103",
+ "narration": "8f43d7560680ae4c",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "q1": 2,
+  "q2": 1,
+  "q3": 3,
+  "q4": 1,
+  "q5": 1,
+  "q6": 1,
+  "q7": 1,
+  "q8": 1
+ },
+ "imperfect": [
+  {
+   "line": "q3",
+   "text": "That's the path of Microsoft's AI-103: building AI apps and agents on Microsoft Foundry.",
+   "heard": "That's the part of Microsoft's AI 103, building AI apps and agents on Microsoft Foundry.",
+   "words_off": 1
+  }
+ ]
+}

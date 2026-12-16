@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:09.040
+You've built an AI demo that works on your laptop, but getting it into production feels like a different job.
+
+00:00:09.341 --> 00:00:15.061
+What if you built one agent, step by step, and took it all the way to production on Azure?
+
+00:00:15.485 --> 00:00:24.025
+That's the path of Microsoft's AI-103: building AI apps and agents on Microsoft Foundry.
+
+00:00:24.255 --> 00:00:28.955
+And the course follows one travel company's agent through three stages.
+
+00:00:29.397 --> 00:00:35.637
+First, you build a chat app in Python, with tools, search and guardrails.
+
+00:00:35.950 --> 00:00:43.570
+Then, it becomes an agent that acts, and it learns to listen, speak, translate and read documents.
+
+00:00:44.092 --> 00:00:52.232
+And finally, you ship it to production, with its own identity and a pipeline that deploys every change.
+
+00:00:52.785 --> 00:01:00.225
+The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description.
