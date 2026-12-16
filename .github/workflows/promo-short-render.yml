@@ -10,31 +10,20 @@ on:
 permissions:
   contents: write
 
-env:
-  FILM: promo-ab620-reel
-  VOICE: promo-ab620
-
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [ai103, ai500, fabric, genai]
+    env:
+      FILM: promo-${{ matrix.course }}-reel
+      VOICE: promo-${{ matrix.course }}
+      OUT: render-out/${{ matrix.course }}
     steps:
       - uses: actions/checkout@v6
-      - name: The channel's playlists (public data, read with the site's own key), so the promo names the right one
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: |
-          mkdir -p render-out
-          curl -fsS "https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&channelId=UC_J-GKdhUa7YpXEdt-6fDWQ&maxResults=50&key=$YOUTUBE_API_KEY" \
-            | jq '[.items[] | {id, title: .snippet.title, videos: .contentDetails.itemCount, published: .snippet.publishedAt}]' > render-out/playlists.json
-          cat render-out/playlists.json
-          # the first video of each course playlist (for the Short's "Related video" link)
-          for id in PLV75IUxEOmIQ PLN7zc56kuCqI PLH4LI4vzbbrA PLUpYGLD3hQ_E PLUK2bm8OZsv4; do
-            curl -fsS "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=$id&maxResults=1&key=$YOUTUBE_API_KEY" \
-              | jq --arg p "$id" '{playlist: $p, video: .items[0].snippet.resourceId.videoId, title: .items[0].snippet.title}'
-          done | jq -s . > render-out/first-videos.json && cat render-out/first-videos.json
-          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add render-out/playlists.json render-out/first-videos.json && (git commit -qm "Channel playlists (temporary, not for main)" && git push) || true
       - uses: actions/setup-node@v6
         with:
           node-version: '22.x'
@@ -47,6 +36,9 @@ jobs:
           mkdir -p ~/.local/share/fonts
           for w in Regular Bold; do curl -fsSL -o ~/.local/share/fonts/Kalam-$w.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-$w.ttf; done
           fc-cache -f >/dev/null && fc-list | grep -i kalam
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          # four jobs push to one branch: try again after a fresh pull when another got there first
+          printf '#!/bin/sh\nfor i in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1\n' > /tmp/push && chmod +x /tmp/push
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
@@ -55,14 +47,14 @@ jobs:
           CHROME: /usr/bin/google-chrome
         run: |
           node scripts/show/build.mjs stills $FILM
-          mkdir -p render-out/preview && rm -f render-out/preview/* && cp scripts/show/.work/stills/$FILM-* render-out/preview/
-          git add -A render-out/preview && git commit -qm "$FILM: preview stills (temporary, not for main)" && git pull -q --rebase origin ${GITHUB_REF_NAME} && git push
+          mkdir -p $OUT/preview && rm -f $OUT/preview/* && cp scripts/show/.work/stills/$FILM-* $OUT/preview/
+          git add -A $OUT/preview && git commit -qm "$FILM: preview stills (temporary, not for main)" && /tmp/push
           rm -rf scripts/show/.work/stills/$FILM-*
       - name: Voice (reused when the narration has not changed since the last render)
         run: |
           H=$(python -c "import hashlib;print(hashlib.sha256(open('scripts/show/narration/$VOICE.json','rb').read()).hexdigest()[:16])")
-          if [ -f render-out/$VOICE.voice.wav ] && grep -q "\"narration\": \"$H\"" render-out/$VOICE.voice.report.json 2>/dev/null; then
-            echo "narration unchanged: the voice is reused"; mkdir -p scripts/show/.work && cp render-out/$VOICE.voice.wav render-out/$VOICE.timing.json render-out/$VOICE.voice.report.json scripts/show/.work/
+          if [ -f $OUT/$VOICE.voice.wav ] && grep -q "\"narration\": \"$H\"" $OUT/$VOICE.voice.report.json 2>/dev/null; then
+            echo "narration unchanged: the voice is reused"; mkdir -p scripts/show/.work && cp $OUT/$VOICE.voice.wav $OUT/$VOICE.timing.json $OUT/$VOICE.voice.report.json scripts/show/.work/
           else
             sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
             python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
@@ -84,6 +76,5 @@ jobs:
       # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
       - name: Commit the result to this branch
         run: |
-          find render-out -maxdepth 1 -type f ! -name playlists.json ! -name first-videos.json -delete; cp out/* render-out/
-          git add -A render-out && git commit -qm "$FILM: rendered (temporary, not for main)"
-          git pull -q --rebase origin ${GITHUB_REF_NAME} && git push
+          mkdir -p $OUT && find $OUT -maxdepth 1 -type f -delete; cp out/* $OUT/
+          git add -A $OUT && git commit -qm "$FILM: rendered (temporary, not for main)" && /tmp/push

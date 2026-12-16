@@ -8,7 +8,7 @@
  *   node scripts/show/build.mjs film weekend-reel          the same film drawn tall (1080 x 1920) for Instagram, LinkedIn and phones
  *   node scripts/show/build.mjs film assistant            the website assistant, the proof of concept (scenes-assistant.js)
  *   node scripts/show/build.mjs film overview-reel         "What we do" drawn tall, the same way
- *   node scripts/show/build.mjs film promo-ab620-reel      a short promo for a course (under a minute, js/scenes-promo-reel.js, narration/promo-ab620.json)
+ *   node scripts/show/build.mjs film promo-ab620-reel      a short promo for a course (under a minute, js/scenes-promo-reel.js, narration/promo-ab620.json); also promo-ai103-reel, promo-ai500-reel, promo-fabric-reel, promo-genai-reel
  *   node scripts/show/build.mjs film ab620-reel            the YouTube Short that introduces AB-620, Copilot Studio (light, tall only, narration/ab620.json)
  *
  * Needs Chrome and ffmpeg on this machine, the course pictures that scripts/catalog/extract-site-data.ts
@@ -29,7 +29,8 @@ const FFMPEG = process.env.FFMPEG || (existsSync('C:/Users/losts/ffmpeg/bin/ffmp
 const [cmd = 'stills', show = 'overview', ...rest] = process.argv.slice(2)
 // A show is 1280 x 720 and has its own narration unless it says otherwise here.
 // The two "reel" shows are the films drawn tall: same words, same voice, their own scenes.
-const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' }, 'ab620-reel': { size: [720, 1280], voice: 'ab620' }, 'promo-ab620-reel': { size: [720, 1280], voice: 'promo-ab620' } }
+const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' }, 'ab620-reel': { size: [720, 1280], voice: 'ab620' }, 'promo-ab620-reel': { size: [720, 1280], voice: 'promo-ab620' },
+  'promo-ai103-reel': { size: [720, 1280], voice: 'promo-ai103' }, 'promo-ai500-reel': { size: [720, 1280], voice: 'promo-ai500' }, 'promo-fabric-reel': { size: [720, 1280], voice: 'promo-fabric' }, 'promo-genai-reel': { size: [720, 1280], voice: 'promo-genai' } }
 const { size: [W, H] = [1280, 720], voice = show } = SHOWS[show] || {}
 mkdirSync(WORK, { recursive: true })
 const url = (p) => pathToFileURL(p).href
@@ -40,7 +41,8 @@ const ICONS = ['play', 'flask-conical', 'blocks', 'award', 'bot-message-square',
   'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line', 'shield-check', 'clipboard-check', 'history', 'file-search',
   'siren', 'wrench', 'database', 'gauge', 'bookmark', 'server', 'hand', 'search', 'brain', 'timer', 'id-card', 'lock', 'mail-warning', 'route', 'coins', 'repeat-2', 'book-open-check',
   'message-circle-question-mark', 'plug', 'network', 'circle-check', 'circle-x', 'user-check', 'key-round', 'mouse-pointer-click', 'arrow-right', 'layers', 'brain-circuit',
-  'sliders-horizontal', 'ticket', 'messages-square', 'bot-message-square', 'test-tube-diagonal', 'git-pull-request-arrow', 'package', 'calendar-check', 'shopping-bag', 'umbrella', 'cloud', 'arrow-down', 'circle-play', 'list-video']
+  'sliders-horizontal', 'ticket', 'messages-square', 'bot-message-square', 'test-tube-diagonal', 'git-pull-request-arrow', 'package', 'calendar-check', 'shopping-bag', 'umbrella', 'cloud', 'arrow-down', 'circle-play', 'list-video',
+  'activity', 'file-check', 'laptop', 'layout-dashboard', 'message-square-text', 'notebook-pen', 'waves', 'code']
 function lucide(name) {
   const file = path.join(ROOT, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons', `${name}.js`)
   if (!existsSync(file)) throw new Error(`No lucide icon called ${name}`)

@@ -1,0 +1,56 @@
+{
+  "film": "promo-ai103",
+  "about": "A short YouTube promo for AI-103 (Build and Ship AI Agents on Azure). Facts from the course's own page in the Learning Studio (src/data/lms/ai-103.json). Under a minute; sends the viewer to the whole course on our YouTube channel (owner, 16 December 2026). 'text' is what the voice says; 'words' is how it is written. No price, never 'free', the company name is not spoken.",
+  "lead": 0.7,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "q1",
+      "pad": 0.35,
+      "text": "You've built an A I demo that works on your laptop, but getting it into production feels like a different job.",
+      "words": "You've built an AI demo that works on your laptop, but getting it into production feels like a different job."
+    },
+    {
+      "id": "q2",
+      "pad": 0.4,
+      "text": "What if you built one agent, step by step, and took it all the way to production on Azure?"
+    },
+    {
+      "id": "q3",
+      "pad": 0.35,
+      "text": "That's the path of Microsoft's A I one oh three: building A I apps and agents on Microsoft Foundry.",
+      "words": "That's the path of Microsoft's AI-103: building AI apps and agents on Microsoft Foundry."
+    },
+    {
+      "id": "q4",
+      "pad": 0.35,
+      "text": "And the course follows one travel company's agent through three stages."
+    },
+    {
+      "id": "q5",
+      "pad": 0.35,
+      "text": "First, you build a chat app in Python, with tools, search and guardrails."
+    },
+    {
+      "id": "q6",
+      "pad": 0.35,
+      "text": "Then, it becomes an agent that acts, and it learns to listen, speak, translate and read documents."
+    },
+    {
+      "id": "q7",
+      "pad": 0.4,
+      "text": "And finally, you ship it to production, with its own identity and a pipeline that deploys every change."
+    },
+    {
+      "id": "q8",
+      "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description."
+    }
+  ]
+}

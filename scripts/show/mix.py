@@ -35,12 +35,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = HERE / ".work"
 film = sys.argv[1] if len(sys.argv) > 1 else "overview"
-NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant", "assistant-reel": "website-assistant-reel", "ab620-reel": "ab-620-copilot-studio-short", "promo-ab620-reel": "ab-620-course-promo-short"}[film]
-POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0, "assistant-reel": 2.0, "ab620-reel": 2.0, "promo-ab620-reel": 2.0}[film]     # the moment used as the still picture before it plays
+NAME = {"overview": "gennoor-what-we-do", "weekend": "gennoor-ai-weekend", "weekend-reel": "gennoor-ai-weekend-reel", "overview-reel": "gennoor-what-we-do-reel", "assistant": "website-assistant", "assistant-reel": "website-assistant-reel", "ab620-reel": "ab-620-copilot-studio-short", "promo-ab620-reel": "ab-620-course-promo-short", "promo-ai103-reel": "ai-103-course-promo-short", "promo-ai500-reel": "ai-500-course-promo-short", "promo-fabric-reel": "fabric-real-time-ai-course-promo-short", "promo-genai-reel": "generative-ai-for-engineers-course-promo-short"}[film]
+POSTER_AT = {"overview": 30.5, "weekend": 55.0, "weekend-reel": 55.0, "overview-reel": 7.6, "assistant": 2.0, "assistant-reel": 2.0, "ab620-reel": 2.0, "promo-ab620-reel": 2.0, "promo-ai103-reel": 2.0, "promo-ai500-reel": 2.0, "promo-fabric-reel": 2.0, "promo-genai-reel": 2.0}[film]     # the moment used as the still picture before it plays
 TALL = film.endswith("-reel")
 STORE = TALL or film == "assistant"     # over about 10 MB: kept in the website's media store, not in the repository (upload-reels.mjs)
 SOUND = film[:-5] if TALL else film        # whose voice, music and word timings the film uses
-COVER = {"weekend-reel": "cta", "overview-reel": "vision", "assistant-reel": "open", "ab620-reel": "ab620", "promo-ab620-reel": "course"}.get(film)    # the scene whose finished still is the cover picture
+COVER = {"weekend-reel": "cta", "overview-reel": "vision", "assistant-reel": "open", "ab620-reel": "ab620", "promo-ab620-reel": "course", "promo-ai103-reel": "course", "promo-ai500-reel": "course", "promo-fabric-reel": "course", "promo-genai-reel": "course"}.get(film)    # the scene whose finished still is the cover picture
 SHORT = film in ("ab620-reel",) or film.startswith("promo-")            # a YouTube Short only: nothing of it goes to the website
 PUBLIC = (HERE / ".work" / "reels") if SHORT else ROOT / "public" / "videos"
 PUBLIC.mkdir(parents=True, exist_ok=True)

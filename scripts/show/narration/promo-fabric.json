@@ -1,0 +1,55 @@
+{
+  "film": "promo-fabric",
+  "about": "A short YouTube promo for Build Real-Time AI on Microsoft Fabric. Facts as the site states them: it trains a model, serves it live and tracks it on a real-time dashboard. Its playlist has 7 videos, so the close does not say 'lesson by lesson'. Under a minute; sends the viewer to the whole course on our YouTube channel (owner, 16 December 2026). 'text' is what the voice says; 'words' is how it is written. No price, never 'free', the company name is not spoken.",
+  "lead": 0.7,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "f1",
+      "pad": 0.35,
+      "text": "Your data arrives all day, but most reports only tell you what happened yesterday."
+    },
+    {
+      "id": "f2",
+      "pad": 0.4,
+      "text": "What if an A I model could work on that data as it arrives, and show you what it finds, live?",
+      "words": "What if an AI model could work on that data as it arrives, and show you what it finds, live?"
+    },
+    {
+      "id": "f3",
+      "pad": 0.35,
+      "text": "That's what this course builds, on Microsoft Fabric, as one real project."
+    },
+    {
+      "id": "f4",
+      "pad": 0.35,
+      "text": "And it takes you there in three steps."
+    },
+    {
+      "id": "f5",
+      "pad": 0.35,
+      "text": "First, you train a model on your data, inside Fabric."
+    },
+    {
+      "id": "f6",
+      "pad": 0.35,
+      "text": "Then, you serve it live, so it's ready the moment new data comes in."
+    },
+    {
+      "id": "f7",
+      "pad": 0.4,
+      "text": "And finally, you track what it does on a real-time dashboard."
+    },
+    {
+      "id": "f8",
+      "text": "The whole course is on our YouTube channel, and the playlist link is in the description."
+    }
+  ]
+}

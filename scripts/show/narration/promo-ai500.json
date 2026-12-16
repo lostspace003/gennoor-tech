@@ -1,0 +1,57 @@
+{
+  "film": "promo-ai500",
+  "about": "A short YouTube promo for AI-500 (Designing and Implementing Multi-Agent AI Solutions). Facts from the course's own page (src/data/lms/ai-500.json). The five jobs on screen in the first scene are an illustration. Under a minute; sends the viewer to the whole course on our YouTube channel (owner, 16 December 2026). 'text' is what the voice says; 'words' is how it is written. No price, never 'free', the company name is not spoken.",
+  "lead": 0.7,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r1",
+      "pad": 0.35,
+      "text": "One A I agent is doing well, and now the business wants it to take on five more jobs.",
+      "words": "One AI agent is doing well, and now the business wants it to take on five more jobs."
+    },
+    {
+      "id": "r2",
+      "pad": 0.4,
+      "text": "What if, instead of one overloaded agent, you had a team of agents that work together, safely?"
+    },
+    {
+      "id": "r3",
+      "pad": 0.35,
+      "text": "That's what Microsoft's A I five hundred is about: designing multi-agent solutions on Azure.",
+      "words": "That's what Microsoft's AI-500 is about: designing multi-agent solutions on Azure."
+    },
+    {
+      "id": "r4",
+      "pad": 0.35,
+      "text": "And the course takes one insurance company's claims platform through three stages."
+    },
+    {
+      "id": "r5",
+      "pad": 0.35,
+      "text": "First, you design the team: agents that keep their state, split the work, and talk to each other."
+    },
+    {
+      "id": "r6",
+      "pad": 0.35,
+      "text": "Then, you connect them to tools and data, through M C P servers, search and memory, and you secure every step.",
+      "words": "Then, you connect them to tools and data, through MCP servers, search and memory, and you secure every step."
+    },
+    {
+      "id": "r7",
+      "pad": 0.4,
+      "text": "And finally, you run it in production: you trace it, check it, keep it within budget, and handle the bad night."
+    },
+    {
+      "id": "r8",
+      "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description."
+    }
+  ]
+}

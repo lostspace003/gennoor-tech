@@ -1,0 +1,57 @@
+{
+  "film": "promo-genai",
+  "about": "A short YouTube promo for Generative AI for Engineers: From Prompts to AI Agents. Facts from the course's own card deck (src/data/home-course-deck.ts). Under a minute; sends the viewer to the whole course on our YouTube channel (owner, 16 December 2026). 'text' is what the voice says; 'words' is how it is written. No price, never 'free', the company name is not spoken.",
+  "lead": 0.7,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "g1",
+      "pad": 0.35,
+      "text": "Most engineers learn generative A I from scattered notebooks, and never see how the pieces fit together.",
+      "words": "Most engineers learn generative AI from scattered notebooks, and never see how the pieces fit together."
+    },
+    {
+      "id": "g2",
+      "pad": 0.4,
+      "text": "What if you built one real project, step by step, from your first prompt to a team of A I agents?",
+      "words": "What if you built one real project, step by step, from your first prompt to a team of AI agents?"
+    },
+    {
+      "id": "g3",
+      "pad": 0.35,
+      "text": "That's this course: an on-call assistant that reads runbooks, and answers with its sources."
+    },
+    {
+      "id": "g4",
+      "pad": 0.35,
+      "text": "And it gets you there in seven steps, in three stages."
+    },
+    {
+      "id": "g5",
+      "pad": 0.35,
+      "text": "First, prompts, and how to measure whether an answer is any good."
+    },
+    {
+      "id": "g6",
+      "pad": 0.35,
+      "text": "Then, tools, Lang Graph workflows, and several agents working together.",
+      "words": "Then, tools, LangGraph workflows, and several agents working together."
+    },
+    {
+      "id": "g7",
+      "pad": 0.4,
+      "text": "And finally, answers from your own documents, with guardrails and an audit trail."
+    },
+    {
+      "id": "g8",
+      "text": "The whole course is on our YouTube channel, lesson by lesson, and the playlist link is in the description."
+    }
+  ]
+}
