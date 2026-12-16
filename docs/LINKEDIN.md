@@ -398,6 +398,8 @@ who already work with AI, in plain text, and short.
   admin@gennoor.com gets one email that day with the link to LinkedIn publishing. A 403 or no answer sends nothing. A
   scheduled post that LinkedIn refuses for its sign-in is reported at the first try, not after the third.
   Check: `npx tsx scripts/signin-watch-check.ts`.
+  **Posting a draft by hand clears a schedule of it that had failed** (owner, 16 December 2026), so the studio shows it
+  as published and not "schedule failed" (`src/lib/social/publisher.ts`).
 - **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner
   types there is posted exactly as written, right after the post, on the profile (`firstComment` on the draft,
   `src/lib/social/first-comment.ts`). Only its shape is checked: at most 1,250 characters, hidden characters taken out,

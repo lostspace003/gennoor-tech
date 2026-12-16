@@ -49,7 +49,7 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
   if (opts.reshareOf && target === 'organization') {
     const line = await pageRepostLine(d.publishedText || d.text, id, repostLineProblems)
     const urn = await resharePost({ token, author, parentUrn: opts.reshareOf, commentary: line })
-    await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true, comment: line }); x.status = 'published' })
+    await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true, comment: line }); x.status = 'published'; if (x.scheduled?.state === 'failed') x.scheduled = undefined })
     return { urn }
   }
 
@@ -58,7 +58,7 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
     const note = (await prepareForPublish(await repostLine(d.text, id), id)).trim()
     const urn = await resharePost({ token, author, parentUrn: opts.reshareOf, commentary: note })
     const c = await firstCommentOf(d, { token, actor: author, postUrn: urn, post: d.text, spendId: id, link: sourceLink(d), extra: 'This is a repost of the company page post, so the comment should continue the conversation rather than repeat the page comment.' })
-    await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true, comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text })
+    await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), reshare: true, comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text; if (x.scheduled?.state === 'failed') x.scheduled = undefined })
     return { urn, ...(c.error ? { commentError: c.error } : {}) }
   }
 
@@ -69,7 +69,7 @@ export async function publishNew(id: string, target: 'member' | 'organization', 
   const urn = await publishPost({ token, author, commentary: text, image, altText: d.topic, poll: d.kind === 'poll' ? d.poll : undefined })
   // Every post gets a meaningful first comment from its own author. A failed comment never fails the post.
   const c = await firstCommentOf(d, { token, actor: author, postUrn: urn, post: text, spendId: id, link: sourceLink(d), ...(d.plain ? { voice: target === 'member' ? 'I' as const : 'we' as const } : {}) })
-  await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text })
+  await mutateDraft(id, x => { x.published.push({ as: target, urn, at: new Date().toISOString(), comment: c.text, commentError: c.error }); x.status = 'published'; x.publishedText = x.text; if (x.scheduled?.state === 'failed') x.scheduled = undefined })
   return { urn, ...(c.error ? { commentError: c.error } : {}) }
 }
 
