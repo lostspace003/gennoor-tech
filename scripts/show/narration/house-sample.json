@@ -1,0 +1,18 @@
+{
+  "film": "house-sample",
+  "about": "Three lines that show the house voice and the house way of writing a script: one continuous talk, each line leading into the next, short pauses. Played to the owner on 16 December 2026 when the Course Factory took up the AB-620 Short's voice. Use it to hear the voice on a new machine: python scripts/show/house_voice.py house-sample",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "In this lesson, we'll look at one simple question: how does an agent decide which tool to use?"
+    },
+    {
+      "id": "s2",
+      "text": "First, it reads what the person is asking, and then, it looks at the tools you've given it, and what each one is for."
+    },
+    {
+      "id": "s3",
+      "text": "So, the clearer you describe each tool, the better the agent chooses, and that's exactly what we'll practise next."
+    }
+  ]
+}

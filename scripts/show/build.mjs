@@ -8,6 +8,7 @@
  *   node scripts/show/build.mjs film weekend-reel          the same film drawn tall (1080 x 1920) for Instagram, LinkedIn and phones
  *   node scripts/show/build.mjs film assistant            the website assistant, the proof of concept (scenes-assistant.js)
  *   node scripts/show/build.mjs film overview-reel         "What we do" drawn tall, the same way
+ *   node scripts/show/build.mjs film ab620-reel            the YouTube Short that introduces AB-620, Copilot Studio (light, tall only, narration/ab620.json)
  *
  * Needs Chrome and ffmpeg on this machine, the course pictures that scripts/catalog/extract-site-data.ts
  * and scripts/email-art/fetch-assets.ts save, and (for a film) the narration timing that voice.py writes.
@@ -27,7 +28,7 @@ const FFMPEG = process.env.FFMPEG || (existsSync('C:/Users/losts/ffmpeg/bin/ffmp
 const [cmd = 'stills', show = 'overview', ...rest] = process.argv.slice(2)
 // A show is 1280 x 720 and has its own narration unless it says otherwise here.
 // The two "reel" shows are the films drawn tall: same words, same voice, their own scenes.
-const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' } }
+const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' }, 'ab620-reel': { size: [720, 1280], voice: 'ab620' } }
 const { size: [W, H] = [1280, 720], voice = show } = SHOWS[show] || {}
 mkdirSync(WORK, { recursive: true })
 const url = (p) => pathToFileURL(p).href
@@ -35,7 +36,10 @@ const url = (p) => pathToFileURL(p).href
 // ---------------------------------------------------------------- what the page is given
 const ICONS = ['play', 'flask-conical', 'blocks', 'award', 'bot-message-square', 'list-checks', 'messages-square', 'captions', 'file-text', 'rocket', 'sparkles', 'users', 'workflow',
   'ear', 'pencil-ruler', 'presentation', 'monitor-play', 'book-open', 'badge-check', 'life-buoy', 'zap', 'bot', 'video', 'calendar-days', 'eye', 'package-open', 'repeat', 'table-2',
-  'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line', 'shield-check', 'clipboard-check', 'history', 'file-search']
+  'folder-open', 'timer', 'app-window', 'target', 'check', 'mic', 'globe', 'graduation-cap', 'inbox', 'list-filter', 'file-pen-line', 'shield-check', 'clipboard-check', 'history', 'file-search',
+  'siren', 'wrench', 'database', 'gauge', 'bookmark', 'server', 'hand', 'search', 'brain', 'timer', 'id-card', 'lock', 'mail-warning', 'route', 'coins', 'repeat-2', 'book-open-check',
+  'message-circle-question-mark', 'plug', 'network', 'circle-check', 'circle-x', 'user-check', 'key-round', 'mouse-pointer-click', 'arrow-right', 'layers', 'brain-circuit',
+  'sliders-horizontal', 'ticket', 'messages-square', 'bot-message-square', 'test-tube-diagonal', 'git-pull-request-arrow', 'package', 'calendar-check', 'shopping-bag', 'umbrella', 'cloud']
 function lucide(name) {
   const file = path.join(ROOT, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons', `${name}.js`)
   if (!existsSync(file)) throw new Error(`No lucide icon called ${name}`)
@@ -80,6 +84,7 @@ const art = {
   files: {
     logo: url(await logoOnDark()),
     cpn: pic(ROOT, 'public', 'email', 'cpn-certified-horizontal.png'),
+    logoLight: pic(ROOT, 'public', 'logos', 'gennoor-tech-horizontal-transparent_1200x410_email-signature.png'),
     ...Object.fromEntries(['ai-103', 'ai-500', 'agent-ops', 'build-real-time-ai-on-microsoft-fabric'].map((s) => [`thumb-${s}`, pic(catalog, '.work', `thumb-${s}.jpg`)])),
   },
   data: JSON.parse(readFileSync(path.join(catalog, 'catalog-data.json'), 'utf8')),

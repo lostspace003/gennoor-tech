@@ -19,6 +19,8 @@ const stage = document.getElementById('stage')
 // The picture is 1280 x 720 unless the show is a tall one (720 x 1280: Instagram, phones)
 const [W, H] = ART.size || [1280, 720]
 const TALL = H > W
+// A light film (show.paper) sits on paper: the stage, the page behind it and the last fade are that colour, not black
+if (show.paper) { stage.style.background = show.paper; document.documentElement.style.background = show.paper; document.body.style.background = show.paper }
 stage.style.width = `${W}px`
 stage.style.height = `${H}px`
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))

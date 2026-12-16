@@ -1,0 +1,39 @@
+/*
+  The light look of the film kit ("paper"): for films the owner asked to be light and easy on the eyes (16 December 2026).
+  Used by scenes-ab620-reel.js. Everything here starts with pp, so the dark look of the other films is untouched.
+  Ink on warm paper, white cards with soft shadows, colour only where something should be noticed.
+  The hand lettering is Kalam (SIL Open Font License); where it is not installed, the system's own handwriting face is used.
+*/
+:root {
+  --pp-paper: #fbf9f4; --pp-ink: #1d2433; --pp-soft: #4f5a6e; --pp-mute: #8a93a5; --pp-line: #e6e1d6;
+  --pp-blue: #2563eb; --pp-teal: #0f9b8e; --pp-violet: #6d4fd8; --pp-amber: #d98a00; --pp-rose: #d9466f; --pp-green: #2f9e5a;
+  --pp-hl-yellow: #ffe45c; --pp-hl-pink: #ffc2d4; --pp-hl-green: #c3eca8; --pp-hl-blue: #bfdcff; --pp-hl-violet: #ddd2ff;
+  --pp-hand: Kalam, "Segoe Print", "Comic Neue", cursive;
+  --pp-sans: "Inter Display", Inter, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.pp-ground { position: absolute; inset: 0; background: var(--pp-paper); overflow: hidden; }
+.pp-ground .pp-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(29, 36, 51, .10) 1.1px, transparent 1.4px); background-size: 28px 28px; }
+.pp-ground .pp-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(37, 99, 235, .07) 1px, transparent 1px); background-size: 100% 38px; }
+.pp-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+
+.pp-kicker { font: 700 19px/1 var(--pp-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--pp-blue); white-space: nowrap; }
+.pp-h1 { font: 800 66px/1.02 var(--pp-sans); letter-spacing: -.035em; color: var(--pp-ink); }
+.pp-h2 { font: 750 46px/1.06 var(--pp-sans); letter-spacing: -.03em; color: var(--pp-ink); }
+.pp-h3 { font: 700 27px/1.15 var(--pp-sans); letter-spacing: -.015em; color: var(--pp-ink); }
+.pp-p { font: 500 21px/1.35 var(--pp-sans); color: var(--pp-soft); }
+.pp-hand { font-family: var(--pp-hand); font-weight: 700; color: var(--pp-ink); }
+.pp-mark { background: linear-gradient(transparent 52%, var(--hl, var(--pp-hl-yellow)) 52%, var(--hl, var(--pp-hl-yellow)) 92%, transparent 92%); padding: 0 4px; }
+.pp-hl { display: inline-block; padding: 2px 12px 4px; background: var(--hl, var(--pp-hl-yellow)); border-radius: 3px 10px 4px 12px / 10px 3px 12px 4px; }
+
+.pp-card { background: #fff; border-radius: 22px; border: 1px solid rgba(29, 36, 51, .08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 18px 40px -20px rgba(29, 36, 51, .28), 0 4px 10px -4px rgba(29, 36, 51, .10); }
+.pp-sketch { background: #fff; border: 2.6px solid var(--pp-ink); border-radius: 14px 18px 12px 20px / 18px 12px 20px 14px; box-shadow: 4px 5px 0 rgba(29, 36, 51, .9); }
+.pp-row { display: flex; align-items: center; }
+.pp-chip { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 999px; white-space: nowrap;
+  background: #fff; border: 1px solid rgba(29, 36, 51, .12); font: 650 19px/1 var(--pp-sans); color: var(--pp-ink); box-shadow: 0 6px 16px -10px rgba(29, 36, 51, .35); }
+.pp-pill { display: inline-flex; align-items: center; gap: 12px; height: 62px; padding: 0 28px; border-radius: 999px; white-space: nowrap;
+  background: var(--pp-blue); color: #fff; font: 750 24px/1 var(--pp-sans); box-shadow: 0 16px 34px -14px rgba(37, 99, 235, .7); }
+.pp-tile { display: inline-grid; place-items: center; flex: none; border-radius: 30%; }
+.pp-tile svg { width: 52%; height: 52%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pp-num { display: inline-grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; color: #fff; font: 800 22px/1 var(--pp-sans); }
+.pp-mono { font: 600 20px/1 "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace; }
