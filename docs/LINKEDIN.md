@@ -392,6 +392,8 @@ who already work with AI, in plain text, and short.
   **One sign-in serves both** (16 December 2026): LinkedIn cancels an app's earlier approval when it is approved again with
   other permissions, so connecting the page killed the profile's token ("Could not authenticate"). `withLiveMember` now uses
   the page's token for the profile, and either Connect button asks for everything the page has.
+  **Posting a draft by hand clears a schedule of it that had failed** (owner, 16 December 2026), so the studio shows it
+  as published and not "schedule failed" (`src/lib/social/publisher.ts`).
 - **The Social studio has a box for the first comment** (owner, 13 December 2026: "Yes, add both"). What the owner
   types there is posted exactly as written, right after the post, on the profile (`firstComment` on the draft,
   `src/lib/social/first-comment.ts`). Only its shape is checked: at most 1,250 characters, hidden characters taken out,
