@@ -1,0 +1,55 @@
+AB-620 IN COPILOT STUDIO (YouTube Short, about 2 minutes, 1080 x 1920, light)
+Facts about the exam are from Microsoft's AB-620 study guide. Nothing about the course beyond "exam prep".
+Read as one continuous talk: each line leads into the next, with short pauses.
+
+A01
+Said:  Every day, your team answers the same questions: where is my order, how many leave days do I have, how do I raise a request?
+Shown: Sound familiar? Every day, the same questions. A team chat fills with three questions. A sticky note: "Answered by hand. Again and again."
+
+A02
+Said:  Now imagine an agent that answers them for you, right inside Teams, and doesn't just chat, but gets the work done.
+Shown: What if... An agent answers "Where is my order?" in the chat, a "Tracking link sent" tick appears. "Inside Microsoft Teams". Not just chat. Real work.
+
+A03
+Said:  And the good news is, you can build that agent yourself, in Microsoft Copilot Studio, by giving it instructions, knowledge, and tools, right in your browser.
+Shown: Microsoft Copilot Studio: a builder window, and Instructions, Knowledge and Tools are clicked in one by one. "In your browser".
+
+A04
+Said:  To learn it properly, Microsoft has a course and an exam just for this, called AB-620: designing and building integrated AI solutions in Copilot Studio.
+Shown: From Microsoft: the AB-620 badge, its full title typing in, then two cards: the course (AB-620T00, 3 days, with labs) and the exam (AI Agent Builder).
+
+A05
+Said:  It's built around three parts, so let's walk through them.
+Shown: 3 parts: a chart of the exam's weights draws itself, with the three parts and their shares.
+
+A06
+Said:  The first part is about half the exam, and it's all about planning and configuring: who the agent signs in as, where it lives, and when a person must approve.
+Shown: Part 1 of 3, as a notebook page: PLAN & CONFIGURE. Identity, Channels, A person approves...
+
+A07
+Said:  From there, you build workflows that handle errors, give the agent skills and memory, and choose the right model for the job.
+Shown: ...Workflows, Skills and memory, The model, each box drawn as it is said.
+
+A08
+Said:  The second part is about integrating and extending, which means connecting the agent to your real systems, through connectors, MCP servers, and Foundry IQ.
+Shown: Part 2 of 3, as a diagram: your agent in the middle, lines drawn out to Connectors, MCP servers and Foundry IQ.
+
+A09
+Said:  And when one agent isn't enough, several agents can work together as a team.
+Shown: Several agents, one team.
+
+A10
+Said:  The third part is testing and managing, where you build a test set, check the answers, and compare models before you switch.
+Shown: Part 3 of 3, as a test report: the three questions from the start, each ticked. Model A vs Model B, compare before you switch.
+
+A11
+Said:  And once it's ready, you ship it properly, inside a solution, with environment variables, and a pipeline that takes it from test to live.
+Shown: Solution, Environment variables, and a pipeline Build, Test, Live that draws itself.
+
+A12
+Said:  Put together, that's the step from a chatbot that only talks, to an agent that does real work, safely.
+Shown: From a chatbot that only talks, to an agent that does real work. Safely.
+
+A13
+Said:  So, to get there, our AB-620 exam prep course gets you ready for all three parts, step by step, and the link is on your screen and in the description.
+Shown: The logo. Get ready for AB-620. The exam prep course card with the three parts ticked, and gennoor.com/studio/ab-620.

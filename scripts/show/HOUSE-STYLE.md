@@ -1,13 +1,26 @@
 # The house style: the voice, the script and the look
 
-From 16 December 2026, everything we make to be watched or heard is made the way the AB-620 Short was made:
-films, YouTube Shorts, Reels, presentations, and the lessons and explainers of the Course Factory.
+**This is the only style.** From 16 December 2026, everything we make to be watched or heard is made this way, and in
+no other style: PowerPoint presentations, promotional videos, films, YouTube Shorts and Reels, and the lessons,
+intros and explainers of the Course Factory.
 
-The owner, on hearing it: "the voice, the pitch ... everything is so perfect ... update the way the voice will be
-generated in future via the Course Factory", and on the picture: "Any content that we need to create, we need to use
-this kind of presentation style only. So teach that also to Course Factory."
+The owner, on hearing the AB-620 Short: "the voice, the pitch ... everything is so perfect ... update the way the voice
+will be generated in future via the Course Factory". On its picture: "Any content that we need to create, we need to
+use this kind of presentation style only." And: "this is the only presentation style that you will be following for
+creating the PPT, for creating promotional video, everything."
 
-The example to copy is the AB-620 Short: its words are `narration/ab620.json`, its scenes `js/scenes-ab620-reel.js`.
+## The samples
+
+`house-samples/` holds what to look at and listen to before making anything:
+
+| File | What it is |
+|---|---|
+| `ab620-short-sample.mp4` | The AB-620 Short, the example of the whole style: voice, music, script and picture (a smaller copy, 720 x 1280; the full one is 1080 x 1920) |
+| `ab620-short-script.txt` | Its script: what is said and what is shown, line by line |
+| `ab620-short-cover.jpg` | Its cover picture |
+| `house-voice-sample.wav` | Three lines of a lesson in the house voice (`narration/house-sample.json`) |
+
+The sources of the Short are `narration/ab620.json` (its words) and `js/scenes-ab620-reel.js` (its scenes).
 
 ## 1. The voice
 
@@ -83,6 +96,9 @@ Light, calm and easy on the eyes (owner: "not dark color ... nice, light, and ea
 - **Tall films**: what must be read sits between 180 and 866 down and 48 and 632 across (of 720 x 1280).
   A Short has no words burned in; its captions go in a separate `.vtt` for YouTube.
 
+- **A PowerPoint presentation** is made in the same look: the paper ground on every slide, the same colours, type
+  and pieces, one idea and one kind of picture per slide, and each piece arriving on a click in the order it is said.
+
 The older dark "stage" look stays on the films and the PowerPoint presentation made before this, until the owner
 asks for them to be made again.
 
@@ -113,15 +129,18 @@ owner or by Claude Code running in that folder.
   more slowly (on GitHub's machines, about a minute a line).
 - `ffmpeg` must be on the PATH (`C:\Users\losts\ffmpeg\bin`).
 - The first run downloads the two models (Chatterbox and Whisper, several gigabytes) from Hugging Face, once.
-- Check it: `.venv-house\Scripts\python <repo>\scripts\show\house_voice.py house-sample`, and listen to
-  `scripts\show\.work\house-sample.voice.wav`.
+- Check it, in the repository: `<Course Factory>\voice\.venv-house\Scripts\python scripts\show\house_voice.py house-sample`,
+  and listen to `scripts\show\.work\house-sample.voice.wav`. It should sound like `house-samples\house-voice-sample.wav`.
 
 ### What changes there
+
+The Course Factory keeps its own copy of the style in a folder called `house-style` (the setup request below makes it):
+`HOUSE-STYLE.md`, `house_voice.py`, `voice-reference\`, `house-samples\`, `css\paper.css` and `js\paper-kit.js`.
 
 1. **The lesson voice**: where the Course Factory voices a lesson's lines (today `speak.py` with `voice.json`), it calls
    the house voice instead, line by line, and keeps its own file names and timings:
 
-       import sys; sys.path.insert(0, r"<repo>\scripts\show")
+       import sys; sys.path.insert(0, r"C:\Users\losts\Desktop\Course Factory\house-style")
        import house_voice
        v = house_voice.Voice()                                   # once per lesson
        y, words, report = v.say(line_text)                       # each line: audio, word times, takes
@@ -135,10 +154,21 @@ owner or by Claude Code running in that folder.
    `css/paper.css` and `js/paper-kit.js` as the kit.
 4. Voicing on Kaggle (as `claude-thing/flows/voice_kaggle.py` does) needs the same two installs in that notebook.
 
-### A brief for Claude Code in the Course Factory folder
+### What to type in the Course Factory
 
-> Read `<repo>\scripts\show\HOUSE-STYLE.md`. Make the Course Factory voice every new lesson line with
-> `house_voice.py` from that repository (section 5), keeping its own file names, manifests and timings, and leaving
-> the old recipe and every published lesson untouched. Put sections 2 and 3 into the instructions it follows when it
-> writes narration and draws pictures. Voice one short lesson as a test, and tell me which files changed before
-> anything else is voiced.
+**Once**, to set it up (in Claude Code, in the Course Factory folder):
+
+> From now on the Course Factory has one house style for everything it makes: lessons, PowerPoint presentations,
+> promotional videos, Shorts and explainers, and no other style. The rules and the samples are in the gennoor-tech
+> repository, on this PC or at github.com/lostspace003/gennoor-tech, in scripts/show: HOUSE-STYLE.md, house_voice.py,
+> the folders house-samples and voice-reference, css/paper.css and js/paper-kit.js. Copy all of them into a folder
+> called house-style here, keeping their names. Set up the house voice as section 5 of
+> HOUSE-STYLE.md says, and make the Course Factory voice new lesson lines with house-style/house_voice.py, leaving the old
+> voice recipe and every published lesson as they are. Put this rule at the top of this folder's CLAUDE.md: "Every piece
+> of content follows house-style/HOUSE-STYLE.md and no other style." Then voice one short test line, and tell me which
+> files you changed before you change anything else.
+
+**Every time after that**, start a request like this, then say what you want made:
+
+> Use our house style. Read house-style/HOUSE-STYLE.md, look at the samples in house-style/house-samples, and tell me
+> back in five short lines how you will do the voice, the script and the look. Then make: ...
