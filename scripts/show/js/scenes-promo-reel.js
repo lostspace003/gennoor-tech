@@ -65,7 +65,7 @@ ab.push({
     <div class="abs" data-b="1" data-fx="left" style="left:${AX}px;top:450px;width:${AW}px">${bubble('R', 'teal', 'Where is my order?')}</div>
     <div class="abs" data-b="1" data-o="3" data-fx="right" style="left:${AX}px;top:552px;width:${AW}px">${bubble('S', 'violet', 'How many leave days do I have?', true)}</div>
     <div class="abs" data-b="2" data-fx="left" style="left:${AX}px;top:654px;width:${AW}px">${bubble('A', 'amber', 'How do I raise a request?')}</div>
-    <div class="abs pp-hand" data-b="3" data-fx="pop" style="left:360px;top:770px;width:260px;padding:16px 18px;background:#fff3a6;transform:rotate(3deg);box-shadow:0 10px 20px -10px rgba(0,0,0,.35);font-size:27px;line-height:1.15;text-align:center" data-tf="rotate(3deg)">Answered by hand.<br>Again and again.</div>`,
+    <div class="abs pp-hand" data-b="3" data-fx="pop" style="left:318px;top:770px;width:304px;padding:16px 18px;background:#fff3a6;transform:rotate(3deg);box-shadow:0 10px 20px -10px rgba(0,0,0,.35);font-size:27px;line-height:1.15;text-align:center" data-tf="rotate(3deg)">Answered by hand.<br>Again and again.</div>`,
 })
 ab.push({
   id: 'whatif',
@@ -85,7 +85,7 @@ ab.push({
 })
 ab.push({
   id: 'course',
-  cues: [['p3', { 1: 'AB-620', 2: 'Copilot' }], ['p4', { 3: 'three' }]],
+  cues: [['p3', { 1: 'Microsoft', 2: 'building' }], ['p4', { 3: 'three' }]],
   bg: paper('yellow', 'blue'),
   fg: `
     <div class="abs pp-kicker" data-b="0" data-fx="none" style="left:${AX}px;top:196px">From Microsoft</div>
@@ -104,7 +104,7 @@ ab.push({
     ${masterCard([4], 2, 'teal', 'plug', 'Connect your systems', [[5, 'blocks', 'Connectors'], [6, 'server', 'MCP servers']], 462)}
     ${masterCard([7], 3, 'violet', 'flask-conical', 'Test and ship', [[7, 'list-checks', 'Test it'], [8, 'rocket', 'Test to live']], 662)}`,
 })
-ab.push(ctaScene('p8', { 1: 'YouTube', 2: 'lesson', 3: 'description' }, 'AB-620', 'AB-620: Copilot Studio Agents'))
+ab.push(ctaScene('p8', { 1: 'YouTube', 2: 'lesson', 3: 'description' }, 'AB-620', 'Build AI Agents in Copilot Studio'))
 
 window.SHOWS = { ...(window.SHOWS || {}), 'promo-ab620-reel': { scenes: ab, paper: '#fbf9f4', fadeOut: 1.4 } }
 })()

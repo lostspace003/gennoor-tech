@@ -28,8 +28,13 @@ jobs:
           curl -fsS "https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&channelId=UC_J-GKdhUa7YpXEdt-6fDWQ&maxResults=50&key=$YOUTUBE_API_KEY" \
             | jq '[.items[] | {id, title: .snippet.title, videos: .contentDetails.itemCount, published: .snippet.publishedAt}]' > render-out/playlists.json
           cat render-out/playlists.json
+          # the first video of each course playlist (for the Short's "Related video" link)
+          for id in PLV75IUxEOmIQ PLN7zc56kuCqI PLH4LI4vzbbrA PLUpYGLD3hQ_E PLUK2bm8OZsv4; do
+            curl -fsS "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=$id&maxResults=1&key=$YOUTUBE_API_KEY" \
+              | jq --arg p "$id" '{playlist: $p, video: .items[0].snippet.resourceId.videoId, title: .items[0].snippet.title}'
+          done | jq -s . > render-out/first-videos.json && cat render-out/first-videos.json
           git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add render-out/playlists.json && (git commit -qm "Channel playlists (temporary, not for main)" && git push) || true
+          git add render-out/playlists.json render-out/first-videos.json && (git commit -qm "Channel playlists (temporary, not for main)" && git push) || true
       - uses: actions/setup-node@v6
         with:
           node-version: '22.x'
@@ -79,6 +84,6 @@ jobs:
       # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
       - name: Commit the result to this branch
         run: |
-          find render-out -maxdepth 1 -type f ! -name playlists.json -delete; cp out/* render-out/
+          find render-out -maxdepth 1 -type f ! -name playlists.json ! -name first-videos.json -delete; cp out/* render-out/
           git add -A render-out && git commit -qm "$FILM: rendered (temporary, not for main)"
           git pull -q --rebase origin ${GITHUB_REF_NAME} && git push
