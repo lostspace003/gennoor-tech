@@ -263,6 +263,12 @@ before each batch. The note goes through `noteProblems` (no "free", no amount, a
 is escaped in the email, and each email carries the person's own unsubscribe link and the one-click headers. A draft
 can be deleted; an approved note is kept as the record of what was sent. Part 11.
 
+### Courses open without buying (Jalal and Yusuf)
+
+`opensEveryCourse` in `src/lib/learner-auth.ts` is the one gate: the two addresses in `ALL_COURSES_USERS`
+(`src/lib/crm/users.ts`), and only from a Microsoft sign-in. `hasFullAccess` takes the whole signed-in person, not an
+address, so the way they signed in is always part of the answer. They still press Enroll; no purchase is recorded.
+
 ### Coding exercises in the Learning Studio
 
 **The learner's code runs in the learner's browser, never on our server.** A coding lesson runs Python (Pyodide) in a

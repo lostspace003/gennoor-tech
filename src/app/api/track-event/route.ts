@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { saveEvent } from '@/lib/azure-storage'
 import { rateLimit, clientIp } from '@/lib/rate-limit'
 import { auth } from '@/lib/auth'
+import { verifyLearnerSession } from '@/lib/learner-auth'
+import { isStaffOrTest } from '@/lib/audience'
 
 // Behaviour events from BehaviorTracker: scroll_depth, cta_click, form_abandon.
 // Whitelisted types and metadata keys only; internal traffic is dropped, never stored.
@@ -28,6 +30,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, skipped: 'internal' })
     }
     if ((await auth().catch(() => null))?.user?.email) return NextResponse.json({ ok: true, skipped: 'internal' })
+    // Staff signed in to the Learning Studio only
+    if (isStaffOrTest((await verifyLearnerSession())?.email)) return NextResponse.json({ ok: true, skipped: 'internal' })
 
     const meta: Record<string, unknown> = {}
     for (const k of META_KEYS[type]) {

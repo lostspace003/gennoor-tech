@@ -3,7 +3,7 @@ import { metaDescription } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BookOpen, Check, ChevronDown } from 'lucide-react'
-import { verifyLearnerSession } from '@/lib/learner-auth'
+import { opensEveryCourse, verifyLearnerSession } from '@/lib/learner-auth'
 import { getLmsCourse, getLmsProgress, imageUrl, promoUrl, toCard, type LmsProgressEntry } from '@/lib/lms'
 import { hasFullAccess, offerOf, previewIds, priceOf } from '@/lib/lms-access'
 import { BuyButton, CouponBox, CourseBuyProvider, LessonRow, PreviewList, PreviewProvider, PriceLine, type PreviewItem } from '@/components/academy/CourseAccess'
@@ -70,8 +70,9 @@ export default async function LabsCoursePage({ params }: PageProps) {
 
   const learner = await verifyLearnerSession()
   // `enrolled` means the whole course is open to this person: they bought it, or it is a free course they enrolled in
-  const price = await priceOf(slug)
-  const enrolled = learner ? await hasFullAccess(learner.email, slug).catch(() => false) : false
+  // Jalal and Yusuf see every course as one to enroll in, not to buy (opensEveryCourse)
+  const price = opensEveryCourse(learner) ? null : await priceOf(slug)
+  const enrolled = learner ? await hasFullAccess(learner, slug).catch(() => false) : false
   // Shown only to people who have not bought the course yet
   const offer = enrolled ? null : await offerOf(course, price)
   const previews = new Set(previewIds(course))
@@ -284,7 +285,7 @@ export default async function LabsCoursePage({ params }: PageProps) {
             )}
           </section>
 
-          {!enrolled && <ComplimentaryTile course={slug} />}
+          {!enrolled && !opensEveryCourse(learner) && <ComplimentaryTile course={slug} />}
 
           {news.length > 0 && (
             <section aria-labelledby="whats-new" className="st-card p-5 sm:p-6">

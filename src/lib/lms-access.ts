@@ -2,6 +2,7 @@ import { TableClient } from '@azure/data-tables'
 import { razorpayMode } from '@/lib/revenue'
 import { getLmsCourse, getStorage, isEnrolled, listLmsCourses, type LmsCourse, type LmsLecture } from '@/lib/lms'
 import { readBlob, writeBlob } from '@/lib/social/studio'
+import { opensEveryCourse, type LearnerPayload } from '@/lib/learner-auth'
 
 /**
  * Who can watch what in the Learning Studio.
@@ -9,6 +10,7 @@ import { readBlob, writeBlob } from '@/lib/social/studio'
  *  - A few lessons of every course are PREVIEWS: anyone can watch them, signed in or not.
  *  - The rest of a paid course opens once the learner has BOUGHT it.
  *  - A course with no price is free: signing in and enrolling opens all of it, as before.
+ *  - Jalal and Yusuf enroll in any course without buying it (opensEveryCourse). No purchase is recorded.
  *
  * Prices are per course: a dollar price, and a rupee price for buyers in India (Razorpay can only take
  * UPI and net banking in rupees). A visitor is shown one of the two, never both: src/lib/money.ts.
@@ -284,9 +286,10 @@ export async function recordPurchase(purchase: Purchase): Promise<void> {
 // ---------------------------------------------------------------- the rule
 
 /** True when this learner may open every lesson, lab and quiz of the course. */
-export async function hasFullAccess(email: string, slug: string): Promise<boolean> {
+export async function hasFullAccess(learner: LearnerPayload, slug: string): Promise<boolean> {
+  if (opensEveryCourse(learner) && (await isEnrolled(learner.email, slug))) return true
   const price = await priceOf(slug)
-  return price ? hasPurchased(email, slug) : isEnrolled(email, slug)
+  return price ? hasPurchased(learner.email, slug) : isEnrolled(learner.email, slug)
 }
 
 /** Every published course with its price, for the staff page. */

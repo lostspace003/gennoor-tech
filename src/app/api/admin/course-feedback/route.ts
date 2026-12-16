@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { TableClient } from '@azure/data-tables'
 import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
+import { isStaffOrTest } from '@/lib/audience'
 
 interface FeedbackRow {
   courseId: string
@@ -23,6 +24,8 @@ export async function POST(request: NextRequest) {
     const client = TableClient.fromConnectionString(connStr, 'CourseFeedback')
     const rows: FeedbackRow[] = []
     for await (const e of client.listEntities()) {
+      // Staff and test accounts are left out of every figure about people
+      if (isStaffOrTest(e.learnerEmail)) continue
       rows.push({
         courseId: String(e.courseId || e.partitionKey || ''),
         certId: String(e.certId || e.rowKey || ''),

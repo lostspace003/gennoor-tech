@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { trackPageView, initAppInsights } from '@/lib/analytics'
 import { savePageView, cleanTouch } from '@/lib/azure-storage'
 import { auth } from '@/lib/auth'
+import { verifyLearnerSession } from '@/lib/learner-auth'
+import { isStaffOrTest } from '@/lib/audience'
 import { TZ_COUNTRY } from '@/lib/tz-country'
 
 // Common bot user-agent patterns
@@ -26,13 +28,14 @@ function isBot(userAgent: string): boolean {
 
 const ID_RE = /^[a-zA-Z0-9-]{8,64}$/
 
-/** Developer / admin traffic: dev hosts, /admin and /studio paths, or a signed-in admin session. Never counted publicly. */
+/** Developer / admin traffic: dev hosts, /admin and /studio paths, a signed-in admin session, or staff signed in to the Learning Studio. Never counted publicly. */
 async function isInternalRequest(request: NextRequest, page: string, url: string): Promise<boolean> {
   const host = (request.headers.get('host') || '').split(':')[0]
   let urlHost = ''
   try { urlHost = new URL(url).hostname } catch { /* no url */ }
   if ([host, urlHost].some((h) => h === 'localhost' || h === '127.0.0.1' || h === '[::1]')) return true
   if (page.startsWith('/admin') || page.startsWith('/studio')) return true
+  if (isStaffOrTest((await verifyLearnerSession())?.email)) return true
   try {
     return !!(await auth())?.user?.email
   } catch {

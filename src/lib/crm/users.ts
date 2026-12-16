@@ -29,6 +29,12 @@ export const CRM_USERS = [...ADMIN_USERS, ...CRM_ONLY_USERS]
 
 export const CRM_ADMIN = 'admin@gennoor.com'
 
+/**
+ * Every Learning Studio course is open to them: they press Enroll and pay nothing (owner, 16 December 2026).
+ * Only when signed in with Microsoft: see `opensEveryCourse` in src/lib/learner-auth.ts.
+ */
+export const ALL_COURSES_USERS = ['jalalkhan@gennoor.com', 'yusufchaudhary@gennoor.com']
+
 // Managers can import, assign and delete leads, and see the Team page.
 // Everyone else works the leads they hold.
 export const CRM_MANAGERS = ['admin@gennoor.com', 'yusufchaudhary@gennoor.com']
