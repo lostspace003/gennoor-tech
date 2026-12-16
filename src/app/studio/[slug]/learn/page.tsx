@@ -33,7 +33,7 @@ export default async function LearnPage({ params, searchParams }: PageProps) {
   }
   // The full player is for people who own the course. Everyone else goes to the course page,
   // where the preview lessons play and the course can be bought.
-  if (!(await hasFullAccess(learner.email, slug))) redirect(`/studio/${slug}`)
+  if (!(await hasFullAccess(learner, slug))) redirect(`/studio/${slug}`)
 
   const progress = await getLmsProgress(learner.email, slug)
   const items = flattenItems(course)

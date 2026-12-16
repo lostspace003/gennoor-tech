@@ -33,6 +33,7 @@ import { PLAN } from '../src/lib/social/plan-posts'
 import { cleanReply, mergeInbox, parseUdemyQuestions, parseUdemyReviews, postUdemyReply, studioItems } from '../src/lib/student-inbox'
 import { cleanRunReport, cleanSubmittedFiles, parseCodingItem } from '../src/lib/lms-coding'
 import { isJobId, jobView, newJob } from '../src/lib/lms-import-progress'
+import { opensEveryCourse, type LearnerPayload } from '../src/lib/learner-auth'
 import { isRealUnauthorized } from '../src/lib/session-check'
 import { ratingEmail, readCritique } from '../src/lib/autopilot/critic'
 import { applyMomentAction, momentActionUrl, momentHash, momentsEmail, verifyMomentLink } from '../src/lib/autopilot/moment-actions'
@@ -660,6 +661,14 @@ async function main() {
       has({ newsIndex: 2 }, 'preview'),
       has({ picture: 'Title "A B" then "Not yet" "C" "not yet"' }, 'more than once'),
     ], [true, false, true, false, false, true])
+  }
+
+  part('Every course is open to Jalal and Yusuf only, and only by the Microsoft sign-in')
+  {
+    const open = (email: string, provider: LearnerPayload['provider']) => opensEveryCourse({ email, name: 'x', provider })
+    is('the two of them, signed in with Microsoft', [open('jalalkhan@gennoor.com', 'microsoft'), open('YusufChaudhary@gennoor.com', 'microsoft')], [true, true])
+    is('their address by code, Google or password opens nothing', [open('jalalkhan@gennoor.com', 'otp'), open('jalalkhan@gennoor.com', 'google'), open('yusufchaudhary@gennoor.com', 'password')], [false, false, false])
+    is('nobody else, a look-alike address or no session', [open('asha@company.in', 'microsoft'), open('jalalkhan@gennoor.com.evil.example', 'microsoft'), open('jalalkhan+x@gennoor.com', 'microsoft'), opensEveryCourse(null)], [false, false, false, false])
   }
 
   console.log(bad ? `\n${bad} WRONG` : '\nALL OK')

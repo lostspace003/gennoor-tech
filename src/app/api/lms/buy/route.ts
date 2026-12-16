@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { verifyLearnerSession } from '@/lib/learner-auth'
-import { getLmsCourse } from '@/lib/lms'
+import { opensEveryCourse, verifyLearnerSession } from '@/lib/learner-auth'
+import { enroll, getLmsCourse } from '@/lib/lms'
 import { hasPurchased, priceOf, saveOrder } from '@/lib/lms-access'
 import { createOrder, razorpayConfigured, razorpayKeyId } from '@/lib/razorpay'
 import { couponPrice, couponProblem, getCoupon, normalCode } from '@/lib/lms-coupons'
@@ -28,6 +28,11 @@ export async function POST(req: NextRequest) {
     const b = await req.json().catch(() => ({}))
     const course = await getLmsCourse(String(b.slug || ''))
     if (!course) return NextResponse.json({ error: 'Unknown course' }, { status: 404 })
+    // Jalal and Yusuf never pay: enrolled at once, with no order, purchase, coupon use or receipt
+    if (opensEveryCourse(learner)) {
+      await enroll(learner.email, learner.name, course.slug)
+      return NextResponse.json({ owned: true })
+    }
     const price = await priceOf(course.slug)
     if (!price) return NextResponse.json({ error: 'This course is free. Enroll to start.' }, { status: 400 })
     if (await hasPurchased(learner.email, course.slug)) return NextResponse.json({ owned: true })

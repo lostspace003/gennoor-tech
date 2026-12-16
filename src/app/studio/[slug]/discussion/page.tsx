@@ -25,7 +25,7 @@ export default async function CourseDiscussionPage({ params }: PageProps) {
 
   const learner = await verifyLearnerSession()
   if (!learner) return <SignInGate heading={`Sign in to join the ${course.code} discussion`} body="Ask questions and talk with other learners and the Gennoor team." />
-  const enrolled = await hasFullAccess(learner.email, slug).catch(() => false)
+  const enrolled = await hasFullAccess(learner, slug).catch(() => false)
 
   return (
     <div className="bg-surface min-h-screen">

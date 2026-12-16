@@ -24,7 +24,7 @@ async function gate(scope: string | null, write: boolean) {
   if (isStudioAdmin(learner)) return { learner }
   const course = await getLmsCourse(scope)
   if (!course) return { error: NextResponse.json({ error: 'Unknown course' }, { status: 404 }) }
-  if (!(await hasFullAccess(learner.email, scope))) return { error: NextResponse.json({ error: 'Get the full course to join its discussion.' }, { status: 403 }) }
+  if (!(await hasFullAccess(learner, scope))) return { error: NextResponse.json({ error: 'Get the full course to join its discussion.' }, { status: 403 }) }
   return { learner }
 }
 

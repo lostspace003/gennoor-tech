@@ -15,7 +15,7 @@ export async function requireEnrolled(slug: string | null): Promise<Ok | NextRes
   if (!learner) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
   const course = slug ? await getLmsCourse(slug) : undefined
   if (!course) return NextResponse.json({ error: 'Unknown course' }, { status: 404 })
-  if (!(await hasFullAccess(learner.email, course.slug))) {
+  if (!(await hasFullAccess(learner, course.slug))) {
     return NextResponse.json({ error: 'Buy this course to open the full content', needsPurchase: true }, { status: 403 })
   }
   return { learner, course }
@@ -32,7 +32,7 @@ export async function requireLesson(slug: string | null, itemId: string): Promis
   const learner = await verifyLearnerSession()
   if (isPreview(course, itemId)) return { learner, course }
   if (!learner) return NextResponse.json({ error: 'Sign in required' }, { status: 401 })
-  if (!(await hasFullAccess(learner.email, course.slug))) {
+  if (!(await hasFullAccess(learner, course.slug))) {
     return NextResponse.json({ error: 'Buy this course to open the full content', needsPurchase: true }, { status: 403 })
   }
   return { learner, course }

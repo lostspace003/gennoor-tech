@@ -6,6 +6,7 @@
 import { randomBytes } from 'crypto'
 import { readBlob, writeBlob, foundry, TEXT_MODEL, recordSpend, textUsd, tokensOf } from '@/lib/social/studio'
 import { enrolledIn, listAllLmsCourses } from '@/lib/lms'
+import { realPeople } from '@/lib/audience'
 import { getEnquiries } from '@/lib/azure-storage'
 import { sendEmail } from '@/lib/email-service'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
@@ -67,9 +68,12 @@ async function optedOut(): Promise<string[]> {
   return (await getEnquiries('Unsubscribe', 3650)).map((r: any) => String(r.email || ''))
 }
 
+/** The students of a course. Staff and test accounts are neither counted nor written to (src/lib/audience.ts). */
+const studentsOf = async (slug: string) => realPeople(await enrolledIn(slug), e => e)
+
 /** How many people an approved note would go to now. */
 export async function audienceSize(slug: string): Promise<number> {
-  const [enrolled, outs] = await Promise.all([enrolledIn(slug), optedOut()])
+  const [enrolled, outs] = await Promise.all([studentsOf(slug), optedOut()])
   return recipients(enrolled, outs).length
 }
 
@@ -81,7 +85,7 @@ export async function approveUpdate(id: string): Promise<{ update?: CourseUpdate
   if (u.status !== 'draft') return { error: 'This note has already been approved.' }
   const p = noteProblems(u.note)
   if (p.length) return { problems: p }
-  const [enrolled, outs] = await Promise.all([enrolledIn(u.slug), optedOut()])
+  const [enrolled, outs] = await Promise.all([studentsOf(u.slug), optedOut()])
   u.queue = recipients(enrolled, outs)
   u.sent = []; u.failed = []
   u.status = u.queue.length ? 'sending' : 'sent'

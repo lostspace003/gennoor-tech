@@ -1,6 +1,7 @@
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 import type { NextResponse } from 'next/server'
+import { ALL_COURSES_USERS } from '@/lib/crm/users'
 
 const COOKIE_NAME = 'learner-session'
 if (!process.env.LEARNER_JWT_SECRET && !process.env.AUTH_SECRET) {
@@ -90,4 +91,12 @@ export function isStudioAdmin(learner: LearnerPayload | null | undefined): boole
   if (!learner || learner.provider !== 'microsoft' || !isReservedAdminEmail(learner.email)) return false
   const tenant = (process.env.STUDIO_ADMIN_TENANT_ID || '').trim().toLowerCase()
   return !tenant || (learner.tid || '').toLowerCase() === tenant
+}
+
+/**
+ * Jalal and Yusuf enroll in any course without buying it (owner, 16 December 2026). It asks for the same proof as
+ * a Studio admin, the Microsoft sign-in: an address alone, typed or set by a password, opens nothing.
+ */
+export function opensEveryCourse(learner: LearnerPayload | null | undefined): boolean {
+  return isStudioAdmin(learner) && ALL_COURSES_USERS.includes(learner!.email.trim().toLowerCase())
 }
