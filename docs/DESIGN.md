@@ -278,13 +278,18 @@ choose; the description is on the course page.
   (`loading="lazy"`). The catalog is below the top of the page, so nothing in it is preloaded ahead of the page's own
   picture. The box keeps its 16:9 shape before the picture arrives, so nothing moves. A card picture's signed link is
   the same for an hour (`stableMinutes` in `signBlobUrl`), so the optimizer keeps one copy.
-- **Filters on a phone:** the type chips (All types, Certification prep, Project, Use case) are one row that scrolls
-  sideways, and one "Filters" button (with the number of choices made) opens a sheet from the bottom with the other
-  dropdowns, the sort, "Clear all" and "Show N courses" (`<FilterBar phoneSheet />` in `CatalogControls.tsx`;
-  Escape or the backdrop closes it, the keyboard stays inside it while open). From 640 wide the row is as before.
-- **Sizes to press:** chips, the Filters button and every control of the sheet are 44 pixels tall on a phone; the
+- **The page is divided into shelves** (owner, 16 December 2026: "better filter and partition of courses"): the
+  certifications of each company, Projects, For leaders and teams, For engineers. `src/lib/studio-shelves.ts` works the
+  shelf out from the type, company and area the admin chose, so a new course finds its place; an empty shelf is not shown.
+- **The filters are always in view,** on a phone too (owner, same day: "keep More Filters always visible"):
+  `StudioFilters.tsx`. The shelves as chips, then search, Company, Level, Topic, Length and Sort. Each choice says how
+  many courses it gives with the others as they are; one that gives none is not offered. Industry is not a filter here:
+  half the courses had none and three had all of them. Topics that only say "exam" are left out.
+- **The choices are in the address** (`/studio?company=Claude`), so a link can open a filtered list and the Back button
+  from a course brings it back. Check: `node scripts/studio-filters-check.mjs`.
+- **Sizes to press:** chips and every control of the filters are 44 pixels tall on a phone; the
   play button is 36 pixels drawn and 48 to press (`st-play`); the whole card is the link to the course page.
-- Twelve courses to a page (it was nine: four in a row needs a multiple of four).
+- Twenty-four courses to a page (a multiple of four: four in a row).
 
 ### The course page (`src/app/studio/[slug]/page.tsx`)
 
