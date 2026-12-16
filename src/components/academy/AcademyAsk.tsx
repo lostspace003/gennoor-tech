@@ -132,7 +132,7 @@ function AskBody({ ask, autoFocus, suggestions = SUGGESTIONS }: { ask: Ask; auto
 function AskHeader({ ask, onClose, courseTitle }: { ask: Ask; onClose?: () => void; courseTitle: string }) {
   return (
     <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 shrink-0 bg-surface">
-      <BotFace who="bella" className="w-9 h-9" />
+      <BotFace className="w-9 h-9" />
       <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">{COURSE_ASSISTANT}</div>
       <div className="ml-auto flex items-center gap-0.5">
         <ExportChatMenu msgs={ask.msgs} courseTitle={courseTitle} />
@@ -152,7 +152,7 @@ export function AskTab({ onClick }: { onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-label="Ask about this course"
       className="absolute z-20 left-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 bg-[#0f1824] text-white pl-2 pr-2.5 py-3.5 rounded-r-2xl shadow-lg hover:bg-[#1b2a3f] transition-colors">
-      <BotFace who="bella" className="w-8 h-8" />
+      <BotFace className="w-8 h-8" />
       <span className="text-[11px] font-semibold [writing-mode:vertical-rl] rotate-180">Ask</span>
     </button>
   )

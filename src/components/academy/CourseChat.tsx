@@ -142,7 +142,7 @@ export default function CourseChat({ slug, itemId, courseTitle }: { slug: string
       <button type="button" onClick={openChat} aria-label="Ask about this course"
         className="fixed z-40 left-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 bg-[#0f1824] text-white pl-2 pr-2.5 py-3.5 rounded-r-2xl shadow-lg hover:bg-[#1b2a3f] transition-colors">
         <span className="relative">
-          <BotFace who="bella" className="w-8 h-8" />
+          <BotFace className="w-8 h-8" />
           {unread && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#f5a524] ring-2 ring-[#0f1824]" />}
         </span>
         <span className="text-[11px] font-semibold [writing-mode:vertical-rl] rotate-180">Ask</span>
@@ -154,7 +154,7 @@ export default function CourseChat({ slug, itemId, courseTitle }: { slug: string
     return (
       <button type="button" onClick={openChat} aria-label="Open the chat"
         className="fixed z-40 left-4 bottom-4 flex items-center gap-2 bg-[#0f1824] text-white text-[13.5px] font-semibold pl-2 pr-4 py-1.5 rounded-full shadow-lg hover:bg-[#1b2a3f] transition-colors">
-        <BotFace who="bella" className="w-8 h-8" /> Ask about this course
+        <BotFace className="w-8 h-8" /> Ask about this course
         {msgs.length > 0 && <span className="ml-1 text-[11px] bg-white/20 rounded-full px-1.5">{msgs.length}</span>}
       </button>
     )
@@ -169,7 +169,7 @@ export default function CourseChat({ slug, itemId, courseTitle }: { slug: string
     >
       <div onPointerDown={startResize} title="Drag to resize" className="hidden lg:block absolute right-0 top-0 bottom-0 w-1.5 z-10 cursor-col-resize hover:bg-primary-400/40 active:bg-primary-500/50 transition-colors" />
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 shrink-0">
-        <BotFace who="bella" className="w-9 h-9" />
+        <BotFace className="w-9 h-9" />
         <div className="min-w-0 font-semibold text-[14.5px] text-gray-900 leading-tight">{COURSE_ASSISTANT}</div>
         <div className="ml-auto flex items-center gap-0.5">
           <ExportChatMenu msgs={msgs} courseTitle={courseTitle || slug} />

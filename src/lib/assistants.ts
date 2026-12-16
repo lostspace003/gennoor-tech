@@ -5,4 +5,4 @@
 /** On the website: finds the right course, training or automation for a visitor. */
 export const SITE_ASSISTANT = 'Buzz'
 /** Inside a course: answers a learner's questions about the lesson. */
-export const COURSE_ASSISTANT = 'Bella'
+export const COURSE_ASSISTANT = 'Bell'
