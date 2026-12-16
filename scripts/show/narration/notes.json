@@ -1,0 +1,16 @@
+{
+  "_about": "What is said in the YouTube Short about the five-part 'Agents in production' notes series (the LinkedIn notebook pages of 16 December 2026 to 13 January 2027: patterns, tools with MCP, memory, security, monitoring). One entry is one breath. The facts are those of the five posts; nothing is added. It opens on the hook of part 5 (the 3:47 AM loop) and ends on the AI-500 course, whose code and address are on the screen, not spoken. No price, the company name is not spoken, numbers are written as words so the voice reads them right. Drawn tall only: scenes-notes-reel.js.",
+  "lead": 0.6,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "lines": [
+    { "id": "n01", "text": "At three forty-seven in the morning, an AI agent calls the same tool. Again. And again.", "pad": 0.5 },
+    { "id": "n02", "text": "Five things stop that. Save this.", "pad": 0.5 },
+    { "id": "n03", "text": "One. Pick the pattern. Start with one agent, and add a second only when a test shows it helps.", "pad": 0.55 },
+    { "id": "n04", "text": "Two. Tools, with MCP. Any tool that changes data needs approval.", "pad": 0.55 },
+    { "id": "n05", "text": "Three. Knowledge is looked up. Memory is learned while working, and gets an expiry date.", "pad": 0.55 },
+    { "id": "n06", "text": "Four. The agent signs in as itself. And text from an email is data, never an instruction.", "pad": 0.55 },
+    { "id": "n07", "text": "Five. Trace every run, set a budget, and watch for loops.", "pad": 0.6 },
+    { "id": "n08", "text": "All five are taught in one course. It is on your screen now.", "pad": 0 }
+  ]
+}

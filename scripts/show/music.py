@@ -2,6 +2,7 @@
 
     python scripts/show/music.py overview        -> scripts/show/.work/overview.music.wav
     python scripts/show/music.py weekend
+    python scripts/show/music.py notes           (the YouTube Short of the notes series)
 
 Nothing is sampled or downloaded: every note is a few sine waves with an envelope and a
 little room reverb, so there is no licence question wherever the film is shown. It is the
@@ -101,6 +102,8 @@ STYLE = {
     "overview": dict(order=["C", "Am", "F", "G"], bar=4.8, steps=8, pattern=[1, 0, 1, 1, 0, 1, 0, 1], pluck=0.14),
     "assistant": dict(order=["C", "Am", "F", "G"], bar=4.8, steps=8, pattern=[1, 0, 0, 1, 0, 1, 0, 0], pluck=0.11),
     "weekend": dict(order=["C", "G", "Am", "F"], bar=4.0, steps=8, pattern=[1, 1, 0, 1, 1, 0, 1, 1], pluck=0.16),
+    # The YouTube Short: quicker bars and more plucked notes, so a minute feels like it moves
+    "notes": dict(order=["Am", "F", "C", "G"], bar=3.2, steps=8, pattern=[1, 1, 0, 1, 1, 0, 1, 1], pluck=0.17),
 }[film]
 bar, order = STYLE["bar"], STYLE["order"]
 bars = max(3, int(np.ceil((T - 4.2) / bar)))            # everything before the closing chord

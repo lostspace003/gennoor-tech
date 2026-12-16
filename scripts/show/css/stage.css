@@ -10,8 +10,8 @@
   --blue: #3d94ff; --blue2: #7cc0ff; --deep: #0a6cff; --violet: #8f7dff; --cyan: #62e0e8;
   --gold: #ffc24b; --amber: #ff9a2e; --green: #3ed598; --claude: #e58a62; --rose: #ff6b8b;
   --hair: rgba(255, 255, 255, .11);
-  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Segoe UI Variable Display", "Segoe UI", "Inter Display", Inter, system-ui, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
   --serif: "Sitka Display", "Sitka Banner", "Sitka", Georgia, serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
