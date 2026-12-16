@@ -10,6 +10,7 @@ export const maxDuration = 300
 // Who may call: the admin centre's own people only (verifyAdmin), checked here, since middleware does not cover /api.
 // What arrives: an action from a fixed list, a comment's id (checked against YouTube's shape), and for Reply the words
 // the person wrote (length and hidden characters checked). Nothing here can name a video, a person or an address.
+// Remove takes only a comment of our own list that is already skipped (removeByHand).
 // The switch for automatic replies takes a true or false, nothing else. "Run now" starts the daily run in the background.
 
 export async function GET(req: NextRequest) {
@@ -30,7 +31,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-const ACTIONS: YtAction[] = ['reply', 'redraft', 'skip', 'restore']
+const ACTIONS: YtAction[] = ['reply', 'redraft', 'skip', 'restore', 'remove']
 
 export async function POST(req: NextRequest) {
   const { authorized } = await verifyAdmin(req)

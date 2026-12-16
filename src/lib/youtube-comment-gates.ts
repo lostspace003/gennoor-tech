@@ -136,21 +136,23 @@ export function ytThanks(text: string, id: string): string | null {
 }
 
 /** THANKS: praise in more words than `ytNoReplyReason` knows. It gets one of our fixed thank-yous, never the model's words. */
-export type YtDecision = 'REPLY' | 'NO_REPLY' | 'SKIP' | 'OWNER' | 'THANKS'
+/** GENERAL: a person asked for a draft and the video's facts do not hold the answer, so it is general knowledge. A person checks it. */
+export type YtDecision = 'REPLY' | 'GENERAL' | 'NO_REPLY' | 'SKIP' | 'OWNER' | 'THANKS'
 
 /**
- * The writer's answer, read and checked: one decision from the fixed list, a short reason, and for REPLY the words.
+ * The writer's answer, read and checked: one decision from the fixed list, a short reason, and for REPLY and GENERAL the words.
  * Anything else is null (the comment keeps no draft and is tried again or answered by a person).
  */
 export function readDecision(out: unknown): { decision: YtDecision; reason: string; reply: string } | null {
   const raw = String(out || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')
   let j: any
   try { j = JSON.parse(raw) } catch { const m = /\{[\s\S]*\}/.exec(raw); if (!m) return null; try { j = JSON.parse(m[0]) } catch { return null } }
-  const decision = (['REPLY', 'NO_REPLY', 'SKIP', 'OWNER', 'THANKS'] as const).find(d => d === String(j?.decision || '').toUpperCase().trim())
+  const decision = (['REPLY', 'GENERAL', 'NO_REPLY', 'SKIP', 'OWNER', 'THANKS'] as const).find(d => d === String(j?.decision || '').toUpperCase().trim())
   if (!decision) return null
   const reason = String(j?.reason || '').replace(HIDDEN, '').replace(/\s+/g, ' ').trim().slice(0, 200)
-  const reply = decision === 'REPLY' ? String(j?.reply || '').trim() : ''
-  if (decision === 'REPLY' && !reply) return null
+  const writes = decision === 'REPLY' || decision === 'GENERAL'
+  const reply = writes ? String(j?.reply || '').trim() : ''
+  if (writes && !reply) return null
   return { decision, reason, reply }
 }
 

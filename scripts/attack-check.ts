@@ -559,6 +559,14 @@ async function main() {
     let tries = 0
     for (let i = 0; i < 5; i++) await C.removeObscene(stuck, new Date(), async () => { tries++; throw new Error('YouTube answered 400 (processingFailure)') })
     is('one YouTube will not take is tried three times, never answered, and the page says so', [tries, stuck.items[0].status, /remove it on YouTube/.test(stuck.items[0].skipReason || '')], [3, 'skipped', true])
+    const hand = { items: [yc('Ugbyhand0001', 'Sell me your credits', 'E', { status: 'skipped' }), yc('Ugbyhand0002', 'A question?', 'F'), yc('Ugbyhand0003', 'Hi', 'G', { status: 'replied' }), yc('Ugbyhand0004', 'x', 'H', { status: 'skipped' })] } as Parameters<typeof C.removeByHand>[0]
+    const pressed: string[] = []
+    const press = async (i: number, fail = false) => !!(await C.removeByHand(hand, hand.items[i], new Date(), async (id, ban) => { if (fail) throw new Error('YouTube answered 403 (quotaExceeded)'); pressed.push(`${id.slice(-1)}:${ban}`) })).error
+    is('Remove and block: only a skipped comment, once; a waiting or answered one is refused; a refusal by YouTube changes nothing', [
+      await press(0), await press(0), await press(1), await press(2), await press(3, true), pressed, hand.items.map(c => c.status), hand.replies?.removed,
+    ], [false, true, true, true, true, ['1:true'], ['removed', 'new', 'replied', 'skipped'], 1])
+    hand.replies = { day: new Date().toISOString().slice(0, 10), count: C.YT_REPLIES_A_DAY }
+    is('Remove and block stops at the day\'s limit', [await press(3), pressed.length], [true, 1])
     const rd = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
     is('every place people write on our site asks the word rule before it saves, and an open form never blocks an address', [
       ...['src/app/api/lms/discussion/route.ts', 'src/app/api/lms/reviews/route.ts', 'src/app/api/cert-comments/route.ts'].map(f => /refuseWriting\([\s\S]*(?:addPost|saveReview|saveComment)\(/.test(rd(f))),
@@ -578,6 +586,11 @@ async function main() {
       /ytSpamReason\(c\.text\)[\s\S]*ytNoReplyReason\(c\.text\)[\s\S]*draftOne\(c, s\.videos/.test(src), /ours\(t\.authorChannelId\)/.test(src), /replies\.find\(r => ours\(r\.authorChannelId\) && isFor/.test(src),
       /!x\.needsOwner && x\.draft/.test(src), /const invented = ytUnsupported\(clean/.test(src) && /c\.needsOwner = true; c\.held = `Needs the owner/.test(src),
     ], [1, true, true, true, true, true, true])
+    is('a general answer is read only with words, is never kept in the daily run, and every draft a person asked for waits for that person', [
+      Y.readDecision('{"decision":"GENERAL","reply":"Retry, then use a backup."}')?.decision, Y.readDecision('{"decision":"GENERAL"}'),
+      /d\.decision !== 'REPLY' && !\(force && d\.decision === 'GENERAL'\)/.test(src), /d\.decision === 'GENERAL'\) \{ c\.needsOwner = true/.test(src),
+      /else if \(force\) \{ c\.needsOwner = true/.test(src), /else \{ c\.needsOwner = true; c\.held = 'Written before this was skipped/.test(src),
+    ], ['GENERAL', null, true, true, true, true])
     const yRoute = readFileSync(join(process.cwd(), 'src/app/api/admin/youtube/comments/route.ts'), 'utf8')
     const yCron = readFileSync(join(process.cwd(), 'src/app/api/cron/youtube-comments/route.ts'), 'utf8')
     is('the admin address is behind verifyAdmin twice and the switch takes only true or false; the daily address needs the cron secret', [

@@ -241,6 +241,11 @@ asks it BEFORE saving: `refuseWriting` for a signed-in learner (it also keeps wh
 else's. Criticism is never on the list, nor a word that is also a name, a place or a technical term: a removal on
 YouTube cannot be undone.
 
+**YouTube comments, what a person presses.** "Remove and block" (`removeByHand`, `src/lib/youtube-comments.ts`) takes only a
+comment of our own list that is already skipped, asks first, and counts in the day's 190. "Write another" and "Answer
+after all" may draft from general knowledge when the video's description does not hold the answer. Such a draft is
+marked on the page and always waits for a person (`needsOwner`): the daily run never posts it.
+
 The Student inbox (admin centre, Learners) reads questions and reviews from Udemy and the Learning Studio every hour
 and drafts a reply to each. Only ADMIN_USERS may use it (`verifyAdmin` on both doors of `/api/admin/student-inbox`).
 What a student wrote is a stranger's words: `parseUdemyQuestions`, `parseUdemyReviews` and `studioItems` in
