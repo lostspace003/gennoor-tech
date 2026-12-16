@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ListToolbar, Pager, useListView } from '@/components/admin/ListControls'
 import { PageHeader, btn } from '@/components/admin/ui'
-import { Play, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCircle2, PenLine, X } from 'lucide-react'
+import { Play, Loader2, Inbox, ExternalLink, Send, Wand2, EyeOff, Undo2, CheckCircle2, PenLine, X, Ban } from 'lucide-react'
 
 // Comments on the Gennoor Tech YouTube channel, with a drafted reply for each. Once a day (the morning run), new comments
 // are read and, with automatic replies on, a reply that passes every check is posted by itself; the rest wait here.
@@ -13,7 +13,7 @@ type Status = 'new' | 'replied' | 'skipped' | 'no_reply' | 'failed' | 'removed'
 interface Item {
   id: string; thread?: string; videoId: string; videoTitle?: string; author: string; text: string; at: string; status: Status
   draft?: string; draftError?: string; reply?: string; repliedAt?: string; editedAt?: string; auto?: boolean; held?: string
-  skipReason?: string; blocked?: boolean; needsOwner?: boolean; error?: string; link: string
+  skipReason?: string; blocked?: boolean; removedByHand?: boolean; needsOwner?: boolean; error?: string; link: string
 }
 interface Data {
   items: Item[]; checkedAt?: string; checkError?: string; running?: string
@@ -50,6 +50,7 @@ export default function YouTubeCommentsPage() {
   const [busy, setBusy] = useState<string | null>(null)
   const [texts, setTexts] = useState<Record<string, string>>({})
   const [editing, setEditing] = useState<Record<string, boolean>>({})
+  const [removing, setRemoving] = useState<string | null>(null)
 
   const load = useCallback(async () => {
     setLoading(true); setError('')
@@ -69,15 +70,21 @@ export default function YouTubeCommentsPage() {
       const res = await fetch('/api/admin/youtube/comments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) throw new Error(j.error || 'That did not work.')
-      return true
-    } catch (e) { setError(e instanceof Error ? e.message : 'That did not work.'); return false } finally { setBusy(null) }
+      return j as { ok: true; drafted?: boolean }
+    } catch (e) { setError(e instanceof Error ? e.message : 'That did not work.'); return null } finally { setBusy(null) }
   }
 
-  const act = async (c: Item, action: 'reply' | 'redraft' | 'skip' | 'restore', text?: string) => {
+  const act = async (c: Item, action: 'reply' | 'redraft' | 'skip' | 'restore' | 'remove', text?: string) => {
     const edit = action === 'reply' && c.status === 'replied'
-    if (!(await post(`${c.id}:${action}`, { id: c.id, action, text }))) return
+    const done = await post(`${c.id}:${action}`, { id: c.id, action, text })
+    if (!done) return
     if (action === 'reply') setNotice(edit ? 'Our reply on YouTube was changed.' : 'Reply posted on YouTube.')
-    if (action === 'reply' || action === 'redraft') {
+    if (action === 'remove') { setRemoving(null); setNotice(`The comment was removed from YouTube and ${c.author} is blocked from the channel.`) }
+    if (action === 'redraft' || action === 'restore') setNotice(done.drafted
+      ? 'A draft is in the box. Nothing is posted until you press Post reply.'
+      : 'No draft this time: the reason is under the box. You can type the reply yourself.')
+    // What was typed is replaced only when there is a new draft to put in its place
+    if (action === 'reply' || (action === 'redraft' && done.drafted)) {
       setTexts(t => { const n = { ...t }; delete n[c.id]; return n })
       if (action === 'reply') setEditing(e => ({ ...e, [c.id]: false }))
     }
@@ -103,7 +110,7 @@ export default function YouTubeCommentsPage() {
 
   return (
     <div className="w-full px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
-      <PageHeader title="YouTube comments" info="New comments on the Gennoor Tech YouTube channel, each with a reply written for you. Once a day, in the morning run, new comments are read and, with automatic replies on, a reply that passes every check is posted by itself. Only comments that need an answer (a question, a problem, a request for the course's details) get one; praise and small talk are kept as “no reply needed”, spam and abuse as skipped, and a question the video's description cannot answer waits for you as “Needs the owner”. The others wait here: change the words if you like, then press Post reply."
+      <PageHeader title="YouTube comments" info="New comments on the Gennoor Tech YouTube channel, each with a reply written for you. Once a day, in the morning run, new comments are read and, with automatic replies on, a reply that passes every check is posted by itself. Only comments that need an answer (a question, a problem, a request for the course's details) get one; praise and small talk are kept as “no reply needed”, spam and abuse as skipped, and a question the video's description cannot answer waits for you as “Needs the owner”. The others wait here: change the words if you like, then press Post reply. Write another puts a new draft in the box and posts nothing. A skipped comment stays on YouTube unless you press Remove and block."
         meta={<span>{count(isOpen)} to answer · {count(s => s === 'replied')} replied · {(data?.items || []).filter(c => c.status === 'new' && c.needsOwner).length} need you · {count(s => s === 'no_reply')} no reply needed · {count(s => s === 'skipped')} skipped · {data ? `${data.repliesToday} of ${data.repliesCap} replies today` : '…'} · last run {ago(data?.lastRun?.at)}</span>}
         actions={<button onClick={run} disabled={!!busy || running || data?.configured === false} className={btn}>
           {busy === ':run' || running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}{running ? 'Running…' : 'Run now'}
@@ -171,11 +178,21 @@ export default function YouTubeCommentsPage() {
                   <button onClick={() => setEditing(e => ({ ...e, [c.id]: true }))} disabled={!!busy} className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50"><PenLine className="w-3.5 h-3.5" />Edit reply</button>
                 </div>
               ) : c.status === 'removed' ? (
-                <p className="mt-3 text-xs text-gray-600">Taken off YouTube by the word rule. {c.skipReason}{c.blocked ? ' The writer is blocked. To let them back: YouTube Studio, Settings, Community moderation, Hidden users.' : ' A second one blocks the writer.'}</p>
+                <p className="mt-3 text-xs text-gray-600">{c.removedByHand ? 'Taken off YouTube by a person.' : 'Taken off YouTube by the word rule.'} {c.skipReason}{c.blocked ? ' The writer is blocked. To let them back: YouTube Studio, Settings, Community moderation, Hidden users.' : ' A second one blocks the writer.'}</p>
               ) : c.status === 'skipped' || c.status === 'no_reply' ? (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {c.skipReason && <p className="text-xs text-gray-600">{c.skipReason}</p>}
-                  <button onClick={() => act(c, 'restore')} disabled={!!busy} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50"><Undo2 className="w-3.5 h-3.5" />Answer after all</button>
+                  <button onClick={() => act(c, 'restore')} disabled={!!busy} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50">{busy === `${c.id}:restore` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Undo2 className="w-3.5 h-3.5" />}Answer after all</button>
+                  {c.status === 'skipped' && removing !== c.id && <button onClick={() => setRemoving(c.id)} disabled={!!busy} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 text-xs text-red-700 hover:bg-gray-50 disabled:opacity-50"><Ban className="w-3.5 h-3.5" />Remove and block</button>}
+                  {c.status === 'skipped' && removing === c.id && (
+                    <div role="group" aria-label="Remove and block" className="w-full rounded-lg border border-gray-200 bg-surface p-3">
+                      <p className="text-xs text-gray-700 break-words">Remove this comment from YouTube, with any replies under it, and block {c.author} from commenting on the channel? The comment cannot be brought back from here. The person can be let back in YouTube Studio.</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <button onClick={() => act(c, 'remove')} disabled={!!busy} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-red-100 text-red-800 text-xs font-medium disabled:opacity-50">{busy === `${c.id}:remove` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Ban className="w-3.5 h-3.5" />}Yes, remove and block</button>
+                        <button onClick={() => setRemoving(null)} disabled={!!busy} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-gray-300 bg-raised text-xs text-gray-700 hover:bg-gray-50 disabled:opacity-50">Cancel</button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="mt-3">
@@ -183,7 +200,7 @@ export default function YouTubeCommentsPage() {
                   <textarea id={`r-${c.id}`} value={text} maxLength={1000} rows={3} onChange={e => setTexts(t => ({ ...t, [c.id]: e.target.value }))}
                     className="mt-1 w-full rounded-md border border-gray-300 bg-surface px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-primary-600" placeholder="Write the reply" />
                   {c.draftError && <p className="text-xs text-amber-800 mt-1">{c.draftError}</p>}
-                  {c.held && !isEdit && (data?.auto.on || c.needsOwner) && <p className="text-xs text-amber-800 mt-1">{c.needsOwner ? c.held : `Not posted by itself: ${c.held}`}</p>}
+                  {c.held && (!isEdit || c.needsOwner) && (data?.auto.on || c.needsOwner) && <p className="text-xs text-amber-800 mt-1">{c.needsOwner ? c.held : `Not posted by itself: ${c.held}`}</p>}
                   {c.error && <p className="text-xs text-red-700 mt-1">Last try: {c.error}</p>}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <button onClick={() => act(c, 'reply', text)} disabled={!!busy || !text.trim()} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 disabled:opacity-50">
