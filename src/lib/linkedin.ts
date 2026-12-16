@@ -93,6 +93,8 @@ export interface LinkedInState {
   memberApp?: 'page' | 'member'
   memberUrn?: string
   memberName?: string
+  /** Who signed in for the page token. Older tokens: unknown. */
+  pageMemberUrn?: string
   orgUrn?: string
   orgName?: string
   /** Token from the company-page app (Community Management API); separate from the member token. */
@@ -123,6 +125,20 @@ function blobClient() {
   return BlobServiceClient.fromConnectionString(conn).getContainerClient(CONTAINER).getBlockBlobClient(BLOB)
 }
 
+/**
+ * The sign-in to use for the profile. LinkedIn cancels an app's earlier approval when the same person approves the app
+ * again with other permissions. On 14 December 2026 the profile was connected, then the page nine seconds later, both on
+ * the page app: the profile's token was dead at once, still looked good for 60 days, and the post of 16 December failed.
+ * So when the page token is the later one, comes from the same app and person, and may post on the profile, it is used.
+ */
+export function withLiveMember(s: LinkedInState): LinkedInState {
+  if (s.memberApp !== 'page' || !s.accessToken || !s.orgAccessToken || s.accessToken === s.orgAccessToken) return s
+  if (!s.expiresAt || !s.orgExpiresAt || Date.parse(s.orgExpiresAt) <= Date.parse(s.expiresAt)) return s
+  if (s.pageMemberUrn && s.pageMemberUrn !== s.memberUrn) return s
+  if (!hasScope(s.orgScope, 'w_member_social')) return s
+  return { ...s, accessToken: s.orgAccessToken, expiresAt: s.orgExpiresAt, scope: s.orgScope }
+}
+
 export async function getLinkedInState(): Promise<LinkedInState> {
   try {
     const download = await blobClient().download()
@@ -130,7 +146,7 @@ export async function getLinkedInState(): Promise<LinkedInState> {
     for await (const chunk of download.readableStreamBody as AsyncIterable<Buffer>) {
       chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk))
     }
-    return JSON.parse(Buffer.concat(chunks).toString('utf-8')) as LinkedInState
+    return withLiveMember(JSON.parse(Buffer.concat(chunks).toString('utf-8')) as LinkedInState)
   } catch (error: any) {
     if (error?.statusCode === 404) return {}
     throw error

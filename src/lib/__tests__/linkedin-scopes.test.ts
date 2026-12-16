@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { connectionApp, hasScope, needsFeedReconnect, requestedScopes, withScopes } from '../linkedin'
+import { connectionApp, hasScope, needsFeedReconnect, requestedScopes, withLiveMember, withScopes } from '../linkedin'
 
 const words = (s: string) => s.split(/\s+/)
 // Production on 14 Dec 2026: Blog Publisher (member app) has no Community Management API; Page Publisher has both feed scopes.
@@ -51,5 +51,20 @@ describe('LinkedIn scopes for the first comment', () => {
     expect(needsFeedReconnect(old, { ...PROD, LINKEDIN_MEMBER_FEED: 'off' })).toEqual({ member: false, page: false })
     expect(needsFeedReconnect({ accessToken: '', scope: '', orgAccessToken: '', orgScope: '' }, PROD)).toEqual({ member: false, page: false })
     expect(hasScope('a,w_member_social_feed', 'w_member_social_feed')).toBe(true)
+  })
+})
+
+describe('the sign-in used for the profile', () => {
+  // 14 December 2026: the profile, then the page nine seconds later, on one app. LinkedIn cancelled the first token.
+  const s = { memberApp: 'page' as const, memberUrn: 'urn:li:person:a', accessToken: 'old', expiresAt: '2027-02-12T05:21:24Z', orgAccessToken: 'new', orgExpiresAt: '2027-02-12T05:21:33Z', orgScope: 'openid,w_member_social,w_member_social_feed' }
+  it('is the later page token of the same app and person', () => {
+    expect(withLiveMember(s)).toMatchObject({ accessToken: 'new', expiresAt: s.orgExpiresAt, scope: s.orgScope, memberUrn: 'urn:li:person:a' })
+    expect(withLiveMember({ ...s, pageMemberUrn: 'urn:li:person:a' }).accessToken).toBe('new')
+  })
+  it('stays as it is for another person, another app, an earlier page token, or one that may not post on the profile', () => {
+    for (const x of [{ pageMemberUrn: 'urn:li:person:b' }, { memberApp: 'member' as const }, { memberApp: undefined }, { orgExpiresAt: '2027-02-12T05:21:00Z' }, { orgScope: 'w_organization_social' }, { accessToken: undefined }, { orgAccessToken: undefined }]) {
+      const t = { ...s, ...x }
+      expect(withLiveMember(t)).toBe(t)
+    }
   })
 })
