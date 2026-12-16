@@ -1,5 +1,6 @@
 /**
- * Links open a new tab, and the chat stays (owner, 15 December 2026). The rule: src/lib/new-tab.ts.
+ * Links open in the same tab, only those in the chat open a new one, and the chat stays (owner, 16 December 2026).
+ * The rule: src/lib/same-tab.ts.
  *   GENNOORBOT_READONLY=true npx next dev -p 3111     (in another terminal)
  *   node scripts/links-check.mjs [folder for pictures]
  * The assistant's answer is made up here: no model is asked and nothing is saved.
@@ -42,11 +43,19 @@ for (const width of [1366, 390]) {
   await go('/training')
   for (const [name, sel] of [['a link in the page', 'main a[href^="/"]:not([href^="/training"]), .animate-page-enter a[href^="/"]:not([href^="/training"])'], ['a link in the foot', 'footer a[href^="/"]:not([href^="/training"])']]) {
     const r = await press(visible(sel))
-    ok(`${width}: ${name} opens a new tab, this page stays`, r.found && r.to && r.stayed, r.to); await r.tab?.close()
+    ok(`${width}: ${name} opens in the same tab`, r.found && !r.tab && !r.stayed, page.url().replace(base, '')); await r.tab?.close(); await go('/training')
   }
   if (width > 600) {
     const r = await press(visible('aside a[href^="/"]:not([href^="/training"]), nav a[href^="/"]:not([href^="/training"])'))
-    ok(`${width}: a row of the menu too`, r.found && r.to && r.stayed, r.to); await r.tab?.close()
+    ok(`${width}: a row of the menu too`, r.found && !r.tab && !r.stayed, page.url().replace(base, '')); await r.tab?.close(); await go('/training')
+  }
+  {
+    // A link written with target="_blank" (the articles have hundreds): to another site, and to a file of ours
+    const add = (href) => `(() => { const a = document.createElement('a'); a.href = '${href}'; a.target = '_blank'; document.querySelector('#main-content').append(a); return a })()`
+    for (const [name, href] of [['a link to another site', 'https://example.com/'], ['a file of ours', '/robots.txt']]) {
+      const r = await press(add(href))
+      ok(`${width}: ${name}, written with _blank, opens in the same tab`, r.found && !r.tab && page.url().endsWith(href), page.url()); await r.tab?.close(); await go('/training')
+    }
   }
   const same = await page.evaluate(() => { const a = document.createElement('a'); a.href = '#here'; a.textContent = 'x'; document.body.append(a); a.click(); const m = document.createElement('a'); m.href = 'mailto:a@b.c'; m.addEventListener('click', (e) => e.preventDefault()); document.body.append(m); m.click(); return [a.target, m.target] })
   ok(`${width}: a place on the same page, and a mail address, open no tab`, same.every((x) => !x))
@@ -62,7 +71,7 @@ for (const width of [1366, 390]) {
   for (const [name, sel] of [['the card', 'a[href="/services/training"]'], ['a link in the words', 'a[href="/training"]'], ['"Pick a time"', 'a[href="/contact#book"]']]) {
     const r = await press(`document.querySelector('[role=dialog][aria-label^="Buzz,"] ${sel.replace(/"/g, '\\"').replace(/\\"/g, '"')}')`)
     const c = await chat()
-    ok(`${width}: chat, ${name}: a new tab, or the same page`, r.found && r.to && r.stayed, r.to)
+    ok(`${width}: chat, ${name}: a new tab, this page stays`, r.found && r.to && r.stayed, r.to)
     ok(`${width}: chat, after ${name} the chat is still open with its words`, c.open && c.said === 1)
     if (r.tab && name === 'the card') {
       await prepare(r.tab)

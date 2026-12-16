@@ -124,7 +124,7 @@ export default async function CurriculumViewerPage({ params }: Props) {
                 rel="noopener noreferrer"
                 className="text-xs font-semibold text-primary-600 hover:text-primary-700"
               >
-                Open in new tab ↗
+                Open the PDF
               </a>
             </div>
             <iframe

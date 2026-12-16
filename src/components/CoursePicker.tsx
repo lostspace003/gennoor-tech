@@ -6,7 +6,9 @@ export interface PickerCourse { slug: string; title: string; code: string; level
 
 /**
  * Up to two courses, each from a dropdown of every published Learning Studio course (a new course appears by itself),
- * with a link that opens the chosen course in a new tab so a visitor can look before choosing (owner, 27 November 2026).
+ * with a link to the chosen course so a visitor can look before choosing (owner, 27 November 2026). The link opens in the
+ * same tab (src/lib/same-tab.ts); data-no-transition makes it a plain page load, so the Back button can bring the form
+ * back as it was left.
  */
 export default function CoursePicker({ courses, value, onChange, fieldClass }: { courses: PickerCourse[]; value: string[]; onChange: (v: string[]) => void; fieldClass: string }) {
   const set = (i: number, slug: string) => {
@@ -29,13 +31,13 @@ export default function CoursePicker({ courses, value, onChange, fieldClass }: {
             {c && (
               <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600">
                 <span>{[c.level, `${c.lessons} lessons`].filter(Boolean).join(' · ')}</span>
-                <a href={`/studio/${encodeURIComponent(c.slug)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary-600 hover:underline">Explore the course <ExternalLink className="w-3 h-3" /></a>
+                <a href={`/studio/${encodeURIComponent(c.slug)}`} data-no-transition className="inline-flex items-center gap-1 font-semibold text-primary-600 hover:underline">Explore the course <ExternalLink className="w-3 h-3" /></a>
               </p>
             )}
           </div>
         )
       })}
-      <a href="/studio" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline">See every course in the Learning Studio <ExternalLink className="w-3.5 h-3.5" /></a>
+      <a href="/studio" data-no-transition className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline">See every course in the Learning Studio <ExternalLink className="w-3.5 h-3.5" /></a>
     </div>
   )
 }

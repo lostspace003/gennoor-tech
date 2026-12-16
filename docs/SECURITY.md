@@ -82,7 +82,7 @@ owned the first mailbox could reset "their" password and then sign in as the sec
 - **The chat is kept on the server** (`src/lib/bot/chats.ts`, 15 December 2026), under an id the server makes. The
   browser sends one question and that id. Before, it sent the whole chat back, so anyone could write what the
   assistant "had said" and have it carry on from there. The visitor's own browser keeps a copy to show (`localStorage`,
-  since every link opens a new tab), until the cross is pressed or two hours pass: on a shared computer the next person
+  since a link in the chat opens a new tab), until the cross is pressed or two hours pass: on a shared computer the next person
   must not find it.
 - **The model never writes a link, a course or a price.** It picks an offer by its number from a list the code makes,
   and answers in fixed fields that `readDecision` (`src/lib/bot/policy.ts`) reads as a stranger's words. Then

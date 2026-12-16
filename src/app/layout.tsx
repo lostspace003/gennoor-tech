@@ -5,7 +5,7 @@ import PortalShell from '@/components/portal/PortalShell'
 import Footer from '@/components/layout/Footer'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import GennoorCare from '@/components/GennoorCare/GennoorCare'
-import NewTabLinks from '@/components/NewTabLinks'
+import SameTabLinks from '@/components/SameTabLinks'
 import PageViewTracker from '@/components/PageViewTracker'
 import BehaviorTracker from '@/components/BehaviorTracker'
 import AttributionTracker from '@/components/AttributionTracker'
@@ -128,7 +128,7 @@ export default function RootLayout({
             <Footer />
           </PortalShell>
           <GennoorCare />
-          <NewTabLinks />
+          <SameTabLinks />
         </div>
       </body>
     </html>

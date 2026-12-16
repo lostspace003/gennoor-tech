@@ -365,13 +365,13 @@ write the blog". And of a link shared in a chat: "very blackish, and does not ma
   (the dashboard's tabs) belong at the top of that page, not in the menu.
 - The site menu is `portalNav` in `src/lib/portal-nav.ts`; the admin's is `GROUPS` in `src/components/admin/AdminShell.tsx`.
 
-## 5a. A link opens a new tab
+## 5a. A link opens in the same tab
 
-Owner, 15 December 2026: "when they click on any hyperlink, it should open up in a new tab ... For anything on the
-website." Every link to another page of the public site, the menu's too, opens a new tab. One rule, `src/lib/new-tab.ts`,
-applied in one place, `src/components/NewTabLinks.tsx`: write a plain `<Link>` or `<a>` and it is done. Not for a place
-or a filter on the same page, a mail address, a phone number, a download or `/api/...`, and not inside the admin centre,
-the CRM and the lesson players. `data-same-tab` on a link opts it out; use it only when the owner asks.
+Owner, 16 December 2026: "any link i click on website it opens in new tab, this should not happen ... only open link in
+new tab in main chatbot." This replaces the rule of 15 December. Every link of the public site, to our pages and to other
+sites, opens in the same tab; only the links inside Buzz's chat open a new one (they carry `data-new-tab`). The rule is
+`src/lib/same-tab.ts`, applied in one place, `src/components/SameTabLinks.tsx`: write a plain `<Link>` or `<a>`, without
+`target="_blank"`. The admin centre, the CRM and the lesson players keep what each link says.
 
 **The assistants' names** (owner, 16 December 2026): **Buzz** on the website, **Bell** inside a course (`src/lib/assistants.ts`), both with the same face.
 
