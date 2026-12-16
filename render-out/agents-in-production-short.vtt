@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.300
+At three forty-seven in the morning, an AI agent calls the same tool.
+
+00:00:06.060 --> 00:00:06.720
+Again.
+
+00:00:06.480 --> 00:00:07.560
+And again.
+
+00:00:07.820 --> 00:00:09.740
+Five things stop that.
+
+00:00:09.500 --> 00:00:10.580
+Save this.
+
+00:00:10.840 --> 00:00:11.500
+One.
+
+00:00:11.260 --> 00:00:12.760
+Pick the pattern.
+
+00:00:12.520 --> 00:00:19.060
+Start with one agent, and add a second only when a test shows it helps.
+
+00:00:19.370 --> 00:00:20.030
+Two.
+
+00:00:19.790 --> 00:00:21.290
+Tools, with MCP.
+
+00:00:21.050 --> 00:00:24.230
+Any tool that changes data needs approval.
+
+00:00:24.540 --> 00:00:25.200
+Three.
+
+00:00:24.960 --> 00:00:26.880
+Knowledge is looked up.
+
+00:00:26.640 --> 00:00:31.080
+Memory is learned while working, and gets an expiry date.
+
+00:00:31.390 --> 00:00:32.050
+Four.
+
+00:00:31.810 --> 00:00:34.570
+The agent signs in as itself.
+
+00:00:34.330 --> 00:00:38.770
+And text from an email is data, never an instruction.
+
+00:00:39.080 --> 00:00:39.740
+Five.
+
+00:00:39.500 --> 00:00:43.940
+Trace every run, set a budget, and watch for loops.
+
+00:00:44.300 --> 00:00:47.480
+All five are taught in one course.
+
+00:00:47.240 --> 00:00:50.000
+It is on your screen now.
