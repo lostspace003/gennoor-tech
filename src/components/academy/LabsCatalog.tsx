@@ -1,85 +1,105 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Filter, Layers, Play, Star, X } from 'lucide-react'
+import { BadgeCheck, Code2, Filter, Hammer, Play, Star, Users, X } from 'lucide-react'
 import { money } from '@/lib/money'
 import { useIndia } from '@/hooks/useIndia'
-import { FilterBar, Pagination, usePage, type SortKey } from './CatalogControls'
+import { Pagination, usePage, type SortKey } from './CatalogControls'
+import StudioFilters, { type IconName } from './StudioFilters'
+import { LENGTHS, shelfOf, shelvesOf } from '@/lib/studio-shelves'
 import type { LmsCourseCard } from '@/lib/lms'
 import PromoPlayer from './PromoPlayer'
 import { OfferRibbon } from './Offer'
-import { EMPTY_CUSTOM, TRACKS, mergedOptions, type CustomTaxonomy } from '@/lib/lms-taxonomy'
+import { EMPTY_CUSTOM, mergedOptions, type CustomTaxonomy } from '@/lib/lms-taxonomy'
+
+const SHELF_ICON: Record<IconName, typeof BadgeCheck> = { cert: BadgeCheck, project: Hammer, business: Users, builder: Code2 }
+/** A multiple of four: four cards to a row. Large enough that today's shelves are all on one page. */
+const PAGE = 24
+const NONE = { shelf: 'all', company: 'all', level: 'all', topic: 'all', length: 'all', q: '' }
+type Choices = typeof NONE
+/** A topic that only repeats the shelf ("Exam Prep", "Claude Exam") helps nobody choose. */
+const usefulTopic = (t: string) => !/\bexam\b/i.test(t)
 
 export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { courses: LmsCourseCard[]; custom?: CustomTaxonomy }) {
   // built-in options plus the ones the admin created
   const opt = useMemo(() => mergedOptions(custom), [custom])
-  const KINDS = opt.kinds
-  const KIND_LABEL: Record<string, string> = Object.fromEntries(KINDS.map(k => [k.id, k.label]))
+  const KIND_LABEL: Record<string, string> = Object.fromEntries(opt.kinds.map(k => [k.id, k.label]))
   const india = useIndia()
-  const [vendor, setVendor] = useState('all')
-  const [kind, setKind] = useState('all')
-  const [area, setArea] = useState('all')
-  const [level, setLevel] = useState('all')
-  const [topic, setTopic] = useState('all')
-  const [domain, setDomain] = useState('all')
+  const [f, setF] = useState<Choices>(NONE)
   const [sort, setSort] = useState<SortKey>('default')
-  const [desc, setDesc] = useState(false)
+  const set = (k: keyof Choices) => (v: string) => setF(was => ({ ...was, [k]: v }))
   // Slug of the card playing its preview in place. One at a time.
   const [preview, setPreview] = useState<string | null>(null)
 
-  // /studio?company=Claude (linked from the Claude page) opens with that company selected
+  const shelves = useMemo(() => shelvesOf(courses, opt.vendors), [courses, opt])
+  const inOrder = (order: readonly string[], have: string[]) => { const h = [...new Set(have.filter(Boolean))]; return [...order.filter(o => h.includes(o)), ...h.filter(x => !order.includes(x))] }
+  const lists = useMemo(() => ({
+    company: inOrder(opt.vendors, courses.map(c => c.vendor)),
+    level: inOrder(opt.levels, courses.map(c => c.level)),
+    topic: inOrder(opt.topics, courses.flatMap(c => c.topics)).filter(usefulTopic),
+  }), [courses, opt])
+
+  // The choices live in the address too: /studio?company=Claude (linked from the Claude page) opens with that company,
+  // and the Back button from a course brings the same list back. What the address says is used only when it is one of
+  // our own choices.
+  const ready = useRef(false)
   useEffect(() => {
-    const c = new URLSearchParams(window.location.search).get('company')
-    if (c) setVendor(c)
-  }, [])
-
-  // Only offer what exists: a chip never leads to an empty page.
-  const inOrder = (order: readonly string[], have: string[]) => [...order.filter(o => have.includes(o)), ...have.filter(h => h && !order.includes(h))]
-  const uniq = (xs: string[]) => Array.from(new Set(xs))
-  const vendors = useMemo(() => inOrder(opt.vendors, uniq(courses.map(c => c.vendor))), [courses, opt])
-  const levels = useMemo(() => inOrder(opt.levels, uniq(courses.map(c => c.level))), [courses, opt])
-  const topics = useMemo(() => opt.topics.filter(t => courses.some(c => c.topics.includes(t))), [courses, opt])
-  const domains = useMemo(() => opt.domains.filter(d => courses.some(c => c.domains.includes(d))), [courses, opt])
-  const kinds = useMemo(() => KINDS.filter(k => courses.some(c => c.kind === k.id)), [courses, KINDS])
-  const areas = useMemo(() => TRACKS.filter(t => courses.some(c => c.track === t.id)), [courses])
-
-  const filtered = courses.filter(c =>
-    (vendor === 'all' || c.vendor === vendor) &&
-    (kind === 'all' || c.kind === kind) &&
-    (area === 'all' || c.track === area) &&
-    (level === 'all' || c.level === level) &&
-    (topic === 'all' || c.topics.includes(topic)) &&
-    (domain === 'all' || c.domains.includes(domain)),
-  )
-  const activeCount = [vendor, kind, area, level, topic, domain].filter(v => v !== 'all').length
-  const reset = () => { setVendor('all'); setKind('all'); setArea('all'); setLevel('all'); setTopic('all'); setDomain('all') }
-
-  // Default order: certification prep, then projects, then use cases. Alphabetical / date sorts run across all types.
-  const ordered = useMemo(() => {
-    const list = sort === 'default' ? KINDS.flatMap(k => filtered.filter(c => c.kind === k.id)) : [...filtered]
-    if (sort === 'alpha') list.sort((x, y) => x.title.localeCompare(y.title))
-    if (sort === 'date') list.sort((x, y) => (x.updatedAt || '').localeCompare(y.updatedAt || ''))
-    if (sort !== 'default' && desc) list.reverse()
-    return list
+    const p = new URLSearchParams(window.location.search)
+    const pick = (key: string, list: readonly string[]) => list.find(x => x.toLowerCase() === (p.get(key) || '').toLowerCase()) ?? 'all'
+    setF({
+      shelf: pick('shelf', shelves.map(s => s.id)), company: pick('company', lists.company), level: pick('level', lists.level),
+      topic: pick('topic', lists.topic), length: pick('length', LENGTHS.map(l => l.id)), q: (p.get('q') || '').slice(0, 60),
+    })
+    const s = p.get('sort')
+    if (s === 'alpha' || s === 'date') setSort(s)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vendor, kind, area, level, topic, domain, courses, sort, desc, KINDS])
-  const pg = usePage(`${vendor}|${kind}|${area}|${level}|${topic}|${domain}|${sort}|${desc}`, ordered.length, 12)
+  }, [])
+  useEffect(() => {
+    // Not on the first pass: the address has not been read into the choices yet
+    if (!ready.current) { ready.current = true; return }
+    const url = new URL(window.location.href)
+    for (const [k, v] of Object.entries({ ...f, q: f.q.trim(), sort: sort === 'default' ? '' : sort })) {
+      if (v && v !== 'all') url.searchParams.set(k, v)
+      else url.searchParams.delete(k)
+    }
+    if (url.href !== window.location.href) window.history.replaceState(null, '', url)
+  }, [f, sort])
+
+  const words = f.q.toLowerCase().split(/\s+/).filter(Boolean)
+  const tests: Record<keyof Choices, (c: LmsCourseCard, v: string) => boolean> = {
+    shelf: (c, v) => shelfOf(c).id === v,
+    company: (c, v) => c.vendor === v,
+    level: (c, v) => c.level === v,
+    topic: (c, v) => c.topics.includes(v),
+    length: (c, v) => !!LENGTHS.find(l => l.id === v)?.has(c.hours || 0),
+    q: c => { const text = [c.title, c.code, c.subtitle, c.vendor, ...c.topics].join(' ').toLowerCase(); return words.every(w => text.includes(w)) },
+  }
+  const keys = Object.keys(NONE) as (keyof Choices)[]
+  /** The courses that pass every choice, except the one named. */
+  const passing = (except?: keyof Choices) => courses.filter(c => keys.every(k => k === except || f[k] === NONE[k] || tests[k](c, f[k])))
+  /** The choices of one filter with the number of courses each gives now; one that gives none is left out, unless it is the one chosen. */
+  const choices = (k: keyof Choices, list: { id: string; label: string }[]) => {
+    const pool = passing(k)
+    return list.map(o => ({ ...o, count: pool.filter(c => tests[k](c, o.id)).length })).filter(o => o.count > 0 || f[k] === o.id)
+  }
+  const same = (xs: string[]) => xs.map(x => ({ id: x, label: x === 'Vendor-neutral' ? 'Not one company' : x }))
+  const filtered = passing()
+  const activeCount = keys.filter(k => f[k].trim() !== NONE[k]).length
+  const reset = () => setF(NONE)
+
+  // Featured: shelf by shelf. A to Z and newest first are one list across all shelves.
+  const byShelf = sort === 'default'
+  const ordered = byShelf ? shelves.flatMap(s => filtered.filter(c => shelfOf(c).id === s.id)) : [...filtered].sort((x, y) => sort === 'alpha' ? x.title.localeCompare(y.title) : (y.updatedAt || '').localeCompare(x.updatedAt || ''))
+  const pg = usePage(`${JSON.stringify(f)}|${sort}`, ordered.length, PAGE)
   const pageItems = ordered.slice(pg.start, pg.end)
   // A preview stops when its card leaves the page, so it never comes back playing with sound.
   const previewShown = pageItems.some(c => c.slug === preview)
   useEffect(() => { if (preview && !previewShown) setPreview(null) }, [preview, previewShown])
-  const grouped = useMemo(
-    () => KINDS.map(k => ({ id: k.id as string, label: k.label as string, items: pageItems.filter(c => c.kind === k.id) })).filter(g => g.items.length > 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ordered, pg.page],
-  )
-  const KIND_LINE: Record<string, string> = {
-    certification: 'Prepare for the exam and build the real thing',
-    project: 'Build one real project from start to finish',
-    course: 'One business problem, taught end to end',
-  }
+  const grouped = byShelf
+    ? shelves.map(s => ({ ...s, items: pageItems.filter(c => shelfOf(c).id === s.id), count: filtered.filter(c => shelfOf(c).id === s.id).length })).filter(g => g.items.length > 0)
+    : [{ id: 'list', label: '', line: '', icon: 'cert' as IconName, items: pageItems, count: filtered.length }]
 
   return (
     <section className="section-padding relative">
@@ -87,33 +107,32 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
         <div className="text-center mb-6 sm:mb-10">
           <h2 className="font-heading text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">Available Courses</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            {courses.length} video courses: certification prep, projects and use cases. Filter by type, company, level or topic.
+            {courses.length} video courses: certification prep, hands-on projects, and AI for leaders, teams and engineers.
           </p>
         </div>
 
-        <div id="catalog-top" />
-        <FilterBar
-          quickKey="kind"
+        <div id="catalog-top" className="scroll-mt-24 lg:scroll-mt-14" />
+        <StudioFilters
+          shelves={choices('shelf', shelves)}
+          shelf={f.shelf}
+          total={passing('shelf').length}
+          onShelf={set('shelf')}
+          query={f.q}
+          onQuery={set('q')}
+          sort={sort}
+          onSort={setSort}
           activeCount={activeCount}
           onReset={reset}
-          sort={sort}
-          desc={desc}
-          onSort={s => { setSort(s); setDesc(s === 'date') }}
-          onDirection={() => setDesc(d => !d)}
-          phoneSheet
-          resultCount={filtered.length}
-          groups={[
-            { key: 'kind', label: 'Type', allLabel: 'All types', value: kind, onChange: setKind, options: kinds.map(k => ({ id: k.id, label: k.label })) },
-            ...(areas.length > 0 ? [{ key: 'area', label: 'Area', allLabel: 'All areas', value: area, onChange: setArea, options: areas.map(t => ({ id: t.id as string, label: t.label as string })) }] : []),
-            ...(vendors.length > 1 ? [{ key: 'vendor', label: 'Company', allLabel: 'All companies', value: vendor, onChange: setVendor, options: vendors.map(v => ({ id: v, label: v })) }] : []),
-            ...(levels.length > 1 ? [{ key: 'level', label: 'Level', allLabel: 'All levels', value: level, onChange: setLevel, options: levels.map(l => ({ id: l, label: l })) }] : []),
-            ...(topics.length > 0 ? [{ key: 'topic', label: 'Topic', allLabel: 'All topics', value: topic, onChange: setTopic, options: topics.map(t => ({ id: t as string, label: t as string })) }] : []),
-            ...(domains.length > 0 ? [{ key: 'domain', label: 'Industry', allLabel: 'All industries', value: domain, onChange: setDomain, options: domains.map(d => ({ id: d as string, label: d as string })) }] : []),
+          dropdowns={[
+            { key: 'company', label: 'Company', allLabel: 'All companies', value: f.company, onChange: set('company'), options: choices('company', same(lists.company)) },
+            { key: 'level', label: 'Level', allLabel: 'All levels', value: f.level, onChange: set('level'), options: choices('level', same(lists.level)) },
+            { key: 'topic', label: 'Topic', allLabel: 'All topics', value: f.topic, onChange: set('topic'), options: choices('topic', same(lists.topic)) },
+            { key: 'length', label: 'Length', allLabel: 'Any length', value: f.length, onChange: set('length'), options: choices('length', LENGTHS.map(l => ({ id: l.id, label: l.label }))) },
           ]}
         />
 
-        <div className="max-w-6xl mx-auto -mt-3 sm:mt-0 mb-4 sm:mb-6 text-[13px] sm:text-sm text-gray-600 text-center">
-          {filtered.length === courses.length ? `${courses.length} courses` : `${filtered.length} of ${courses.length} courses match`}{ordered.length > 12 ? `, showing ${pg.start + 1}-${Math.min(pg.end, ordered.length)}` : ''}
+        <div role="status" className="max-w-6xl mx-auto mb-4 sm:mb-6 text-[13px] sm:text-sm text-gray-600 text-center">
+          {filtered.length === courses.length ? `${courses.length} courses` : `${filtered.length} of ${courses.length} courses match`}{ordered.length > PAGE ? `, showing ${pg.start + 1}-${Math.min(pg.end, ordered.length)}` : ''}
         </div>
 
         {filtered.length === 0 ? (
@@ -122,7 +141,7 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
               <Filter className="w-6 h-6 text-gray-400" />
             </div>
             <p className="text-gray-700 font-semibold mb-2">
-              {vendor !== 'all' && courses.every(c => c.vendor === vendor ? false : true) ? `${vendor} courses are coming soon` : 'No courses match these filters'}
+              No courses match these filters
             </p>
             <p className="text-sm text-gray-500 mb-5">Try removing a filter, or show everything.</p>
             <button type="button" onClick={reset} className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-xl text-primary-600 bg-primary-50 hover:bg-primary-100 transition-colors">
@@ -132,17 +151,21 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
           </div>
         ) : (
           <div className="max-w-6xl mx-auto space-y-8 sm:space-y-12">
-            {grouped.map((group, gi) => (
+            {grouped.map((group, gi) => {
+              const Icon = SHELF_ICON[group.icon]
+              return (
               <div key={group.id}>
-                <div className="flex items-center gap-3 mb-3 sm:mb-6">
-                  <span className="st-ico" style={{ ['--s' as string]: '32px' }} aria-hidden="true">
-                    <Layers fill="none" stroke="currentColor" strokeWidth={1.9} />
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-gray-900">{group.label}</h3>
-                    <p className="text-xs text-gray-600">{KIND_LINE[group.id]} · {group.items.length} course{group.items.length > 1 ? 's' : ''}</p>
+                {group.label && (
+                  <div className="flex items-center gap-3 mb-3 sm:mb-5">
+                    <span className="st-ico" style={{ ['--s' as string]: '32px' }} aria-hidden="true">
+                      <Icon fill="none" stroke="currentColor" strokeWidth={1.9} />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-lg font-bold text-gray-900">{group.label}</h3>
+                      <p className="text-xs text-gray-600">{group.line} · {group.count} course{group.count > 1 ? 's' : ''}</p>
+                    </div>
                   </div>
-                </div>
+                )}
                 {/* Phones: one course per row, picture left. From 640 wide: a grid of short cards, four in a row from 1280. */}
                 <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
                   {group.items.map((c, i) => {
@@ -243,7 +266,8 @@ export default function LabsCatalog({ courses, custom = EMPTY_CUSTOM }: { course
                   })}
                 </div>
               </div>
-            ))}
+              )
+            })}
             <Pagination page={pg.page} pages={pg.pages} onPage={pg.setPage} />
           </div>
         )}
