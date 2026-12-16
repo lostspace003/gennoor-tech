@@ -120,7 +120,7 @@ npx tsx scripts/newsletter-check.ts                    # new posts by email: whi
 npx tsx scripts/attack-check.ts                        # the attacks that once worked, on made-up data: a learner's record, document names, the chatbot's links, an article's HTML (no network)
 npx tsx scripts/bot-check.ts                           # GennoorCare, the website's assistant: what it understands, the gate on its answers, abuse, its limits (no network); --live asks real questions, saving nothing
 node scripts/bot-shot.mjs <folder>                     # its window talking to the real model (start the site with GENNOORBOT_READONLY=true first)
-node scripts/links-check.mjs [folder]                  # every link opens a new tab, and the chat stays until its cross is pressed (made-up answer)
+node scripts/links-check.mjs [folder]                  # links open in the same tab, only the chat's open a new one, and the chat stays until its cross is pressed (made-up answer)
 node scripts/bot-admin-shot.mjs <folder>               # its manager page, every tab, with made-up chats
 node catalog/build.mjs                                 # the one-page catalogue: PDF (clickable), its picture, the tall picture for emails (catalog/README.md)
 node scripts/email-art/logo.mjs --look <folder>        # draws the logo at the top of every email, in the brand's own lettering

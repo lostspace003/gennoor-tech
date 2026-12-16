@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import { isFileAddress } from '@/lib/same-tab'
 
 // Site-wide circular page transition: on an internal link click a circle grows from the click point and
 // covers the page, the route changes underneath, then the circle shrinks back to reveal the new page.
@@ -27,7 +28,7 @@ export default function CircleTransition() {
       const a = (e.target as HTMLElement | null)?.closest?.('a') as HTMLAnchorElement | null
       if (!a || !a.href || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-transition')) return
       const url = new URL(a.href, window.location.href)
-      if (url.origin !== window.location.origin) return
+      if (url.origin !== window.location.origin || isFileAddress(url.pathname)) return
       if (url.pathname === window.location.pathname && url.search === window.location.search) return
       // The admin centre has its own quiet fade; a full-screen wipe there only slows people down.
       if (url.pathname.startsWith('/admin') || window.location.pathname.startsWith('/admin')) return

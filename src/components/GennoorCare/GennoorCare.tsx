@@ -34,8 +34,8 @@ interface Msg {
 
 const STORE = 'gcare.chat'
 const KEEP_MS = 2 * 60 * 60_000
-/** A link to a page opens beside the chat; a mail address or a phone number opens its own program. */
-const beside = (href: string) => /^(mailto|tel):/i.test(href) ? {} : { target: '_blank', rel: 'noopener' }
+/** A link to a page opens beside the chat, the only links of the website that do (src/lib/same-tab.ts); a mail address or a phone number opens its own program. */
+const beside = (href: string) => /^(mailto|tel):/i.test(href) ? {} : { target: '_blank', rel: 'noopener', 'data-new-tab': '' }
 
 interface Kept { id: string; msgs: Msg[]; sent: boolean; rated: boolean | null; open: boolean; at: number }
 /** The chat kept in this browser, or null. A browser that refuses storage must still get the whole site, so every touch

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, X, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { opensNewTab } from '@/lib/new-tab'
 import Fuse, { type IFuseOptions } from 'fuse.js'
 import {
   searchablePages,
@@ -53,9 +52,7 @@ export default function SearchModal({ open, onClose }: { open: boolean; onClose:
   const navigate = useCallback((href: string) => {
     onClose()
     setQuery('')
-    // A page found by searching opens beside this one, like every link (src/lib/new-tab.ts)
-    if (opensNewTab(href, window.location.href)) window.open(href, '_blank', 'noopener')
-    else router.push(href)
+    router.push(href)
   }, [onClose, router])
 
   useEffect(() => {
