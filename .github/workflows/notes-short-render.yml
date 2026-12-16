@@ -5,6 +5,10 @@ name: Notes Short render (temporary)
 on:
   push:
     branches: [claude/project-thread-o9vgiy]
+    paths-ignore: ['render-out/**']
+
+permissions:
+  contents: write
 
 jobs:
   render:
@@ -39,8 +43,9 @@ jobs:
           python3 scripts/show/mix.py notes-reel
           mkdir -p out && cp scripts/show/.work/reels/agents-in-production-short* out/ && cp scripts/show/.work/stills/notes-reel-* out/ && cp scripts/show/.work/notes.music.wav out/
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: notes-short
-          path: out/
-          retention-days: 7
+      # The artifact store cannot be reached from where the result is looked at, so the result is committed to this branch
+      - name: Commit the result to this branch
+        run: |
+          rm -rf render-out && mkdir render-out && cp out/* render-out/
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add render-out && git commit -qm "Notes Short: rendered (temporary, not for main)" && git push
