@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'coding-assistants-vs-ai-agents-at-work',
+    title: 'Stack Overflow 2026 Survey: Coding Assistants Lead AI Use at Work',
+    excerpt: 'What Stack Overflow’s 2026 survey says about coding assistants, AI chat tools, and agent workflows, and what managers should change now.',
+    tldr: 'Stack Overflow’s 2026 survey shows AI is common in technical work, but adoption is concentrated in coding assistants and general AI chat tools, not agent workflows. For managers, the takeaway is to treat AI-assisted coding as current operating reality, while handling agent workflows as earlier-stage capabilities that still need tighter review, clearer permissions, and narrower rollout plans.',
+    author: 'Gennoor Tech',
+    date: '2026-12-16',
+    readTime: '7 min read',
+    category: 'AI Agents',
+    tags: ['AI Strategy', 'AI Agents', 'AI-Assisted Coding', 'Coding Assistants', 'Developer Experience', 'Stack Overflow 2026 Survey'],
+    hashtags: ['#AIAssistedCoding', '#CodingAssistants', '#AIAgents', '#DeveloperExperience', '#AIStrategy'],
+    coverColor: '#2F3A2E',
+    icon: '💻',
+  },
+  {
     slug: 'openai-academy-ai-training-buying-checklist',
     title: 'OpenAI Academy: Should AI Training Affect Your Purchase Decision?',
     excerpt: 'A practical guide for managers to assess whether OpenAI Academy makes AI training part of software rollout, change management, and workforce adoption.',
@@ -1375,6 +1389,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'coding-assistants-vs-ai-agents-at-work': () => import('./content/coding-assistants-vs-ai-agents-at-work'),
   'openai-academy-ai-training-buying-checklist': () => import('./content/openai-academy-ai-training-buying-checklist'),
   'copilot-studio-memory-mcp-safe-testing': () => import('./content/copilot-studio-memory-mcp-safe-testing'),
   'google-search-query-growth-ai-search': () => import('./content/google-search-query-growth-ai-search'),
