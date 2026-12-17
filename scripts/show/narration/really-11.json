@@ -29,7 +29,12 @@
    "text": "The first file your AI coding assistant reads was the trap.",
    "key": [
     "trap."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "trap"
+   },
+   "mood": "dark"
   },
   {
    "id": "l02",
@@ -39,7 +44,18 @@
    "key": [
     "virus"
    ],
-   "source": "Air Security, via Dark Reading, 14 December 2026"
+   "source": "Air Security, via Dark Reading, 14 December 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 345,
+    "label": "code projects infected in 44 minutes, on 7 December",
+    "n": 40,
+    "cols": 10,
+    "lit": 40,
+    "token": "folder",
+    "dur": 1.6
+   }
   },
   {
    "id": "l03",
@@ -48,7 +64,11 @@
    "key": [
     "setup",
     "files"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "hidden"
+   }
   },
   {
    "id": "l04",
@@ -58,7 +78,30 @@
     "Claude,",
     "Cursor,",
     "Gemini,"
-   ]
+   ],
+   "vis": {
+    "kind": "rows",
+    "head": "Where it hid",
+    "rows": [
+     [
+      "Claude",
+      "setup file"
+     ],
+     [
+      "Cursor",
+      "rules file"
+     ],
+     [
+      "Gemini",
+      "project folder"
+     ],
+     [
+      "VS Code",
+      "settings",
+      true
+     ]
+    ]
+   }
   },
   {
    "id": "l05",
@@ -66,7 +109,11 @@
    "text": "Open the project with your assistant, and the assistant runs the virus for you.",
    "key": [
     "runs"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "run"
+   }
   },
   {
    "id": "l06",
@@ -75,7 +122,12 @@
    "key": [
     "steals",
     "copies"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "steal"
+   },
+   "mood": "dark"
   },
   {
    "id": "l07",
@@ -84,7 +136,19 @@
    "words": "In the end, more than 400 projects, across about 50 hijacked accounts.",
    "key": [
     "hijacked"
-   ]
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 400,
+    "suffix": "+",
+    "label": "projects, across about 50 hijacked accounts",
+    "n": 50,
+    "cols": 10,
+    "lit": 50,
+    "token": "folder",
+    "dur": 1.6
+   }
   },
   {
    "id": "l08",
@@ -93,7 +157,13 @@
    "key": [
     "infected."
    ],
-   "source": "Air Security, via TechCrunch, 15 December 2026"
+   "source": "Air Security, via TechCrunch, 15 December 2026",
+   "vis": {
+    "kind": "quote",
+    "head": "The researchers",
+    "text": "The moment an agent for some reason is using that repository, it will be infected.",
+    "by": "Niv Hoffman, Air Security, to TechCrunch"
+   }
   },
   {
    "id": "l09",
@@ -103,7 +173,11 @@
     "code.",
     "Check"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "checkfile"
+   }
   },
   {
    "id": "l10",

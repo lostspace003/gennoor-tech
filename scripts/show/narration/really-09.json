@@ -30,7 +30,11 @@
    "words": "A criminal's AI agent spent 54 hours inside a financial company.",
    "key": [
     "criminal's"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "vault"
+   }
   },
   {
    "id": "l02",
@@ -39,7 +43,11 @@
    "key": [
     "sleep.",
     "stop."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "clock"
+   }
   },
   {
    "id": "l03",
@@ -49,7 +57,11 @@
    "key": [
     "wrote"
    ],
-   "source": "Group-IB, 10 December 2026"
+   "source": "Group-IB, 10 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "output"
+   }
   },
   {
    "id": "l04",
@@ -58,7 +70,20 @@
    "words": "It reached 15.6 million records. Group-IB couldn't confirm they were taken.",
    "key": [
     "reached"
-   ]
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 15.6,
+    "decimals": 1,
+    "suffix": "M",
+    "label": "records reached. Group-IB could not confirm they were taken",
+    "n": 20,
+    "cols": 10,
+    "lit": 20,
+    "token": "folder",
+    "dur": 1.6
+   }
   },
   {
    "id": "l05",
@@ -66,7 +91,11 @@
    "text": "We know this because investigators found the agent's own logs, on the attacker's server.",
    "key": [
     "logs,"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "logs"
+   }
   },
   {
    "id": "l06",
@@ -75,7 +104,26 @@
    "words": "From August to early December, Group-IB counted 54 financial companies hit. In the first half of the year, it was 1.",
    "key": [
     "one."
-   ]
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Financial companies hit, Group-IB",
+    "items": [
+     {
+      "label": "First half of 2026",
+      "value": 1,
+      "display": "1"
+     },
+     {
+      "label": "August to early December",
+      "value": 54,
+      "display": "54",
+      "hot": true
+     }
+    ],
+    "max": 54
+   },
+   "mood": "dark"
   },
   {
    "id": "l07",
@@ -84,7 +132,11 @@
    "words": "One attacker went after 10 companies in 2 weeks, for $700 to $1,500 of computing.",
    "key": [
     "computing."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "twoweeks"
+   }
   },
   {
    "id": "l08",
@@ -94,7 +146,11 @@
     "clock,",
     "too."
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "eye"
+   }
   },
   {
    "id": "l09",

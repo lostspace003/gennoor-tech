@@ -29,7 +29,11 @@
    "text": "Two hackers, armed with AI tools, got into NASA.",
    "key": [
     "NASA."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "rocket"
+   }
   },
   {
    "id": "l02",
@@ -39,7 +43,11 @@
    "key": [
     "courts."
    ],
-   "source": "Reuters, 14 December 2026"
+   "source": "Reuters, 14 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "constellation"
+   }
   },
   {
    "id": "l03",
@@ -48,7 +56,14 @@
    "words": "Researchers say it could be more than 300.",
    "key": [
     "more"
-   ]
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 300,
+    "suffix": "+",
+    "label": "government bodies, researchers say, could be affected"
+   }
   },
   {
    "id": "l04",
@@ -56,7 +71,11 @@
    "text": "They got in through a flaw in Microsoft's web server software.",
    "key": [
     "flaw"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "serverflaw"
+   }
   },
   {
    "id": "l05",
@@ -65,7 +84,12 @@
    "key": [
     "sign-in",
     "mailbox"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "mailbox"
+   },
+   "mood": "dark"
   },
   {
    "id": "l06",
@@ -74,7 +98,11 @@
    "key": [
     "own",
     "data."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "spotlight"
+   }
   },
   {
    "id": "l07",
@@ -83,7 +111,14 @@
    "words": "One security chief says AI lets attackers work up to 100 times faster than before.",
    "key": [
     "faster"
-   ]
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 100,
+    "suffix": "x",
+    "label": "faster attacks with AI, one security chief told Reuters"
+   }
   },
   {
    "id": "l08",
@@ -93,7 +128,11 @@
     "old",
     "gap"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "patch"
+   }
   },
   {
    "id": "l09",

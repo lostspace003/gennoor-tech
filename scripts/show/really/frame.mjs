@@ -42,6 +42,16 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     l.visStart = L[a].start
     l.visEnd = L[b].end + (L[b + 1] ? L[b + 1].start - L[b].end : 0)
   }
+  // a time inside a picture can be given as a line's start ("line": "l02") plus seconds
+  const atOf = (l, x) => (x && typeof x === 'object' ? (x.line ? (L.find((y) => y.id === x.line)?.start ?? l.visStart) - l.visStart : 0) + (x.at || 0) : x || 0)
+  for (const l of L) {
+    if (!l.vis) continue
+    l.vis = JSON.parse(JSON.stringify(l.vis))
+    for (const m of l.vis.msgs || []) m.at = atOf(l, m.at)
+    if (l.vis.button) { const b = l.vis.button; b.at = atOf(l, b.at); if (b.onLine) b.onAt = atOf(l, { line: b.onLine, at: b.onAt || 0 }); else b.onAt = atOf(l, b.onAt) }
+    if (l.vis.marks) l.vis.marks = l.vis.marks.map((m) => ({ ...m, at: atOf(l, m.at) }))
+  }
+
 
   // ---------- words: phrases, and pages that fit ----------
   function phrases(words) {
@@ -67,7 +77,8 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     groups.forEach((gr, gi) => gr.forEach((w) => { w.g = gi; w.gStart = gr[0].start }))
     const pages = []
     let cur = []
-    const fits = (ws, size) => K.wrap(ws.map((w) => shown(w.w)), fam, size, TEXT_W, dw).length <= maxLines
+    const room = (size) => Math.min(maxLines, Math.floor((VIS_Y - 24 - TEXT_Y) / (size * 1.06)))
+    const fits = (ws, size) => K.wrap(ws.map((w) => shown(w.w)), fam, size, TEXT_W, dw).length <= room(size)
     let size = size0
     // the whole line on one page if it fits at a size not much smaller than the house size
     while (!fits(words, size) && size > size0 * 0.84) size -= 2
@@ -216,10 +227,11 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       const ly = 60 + f.size * 0.78 + 70
       o += K.textBlock(v.label, { x: 540, y: ly, family: th.text, size: 40, weight: th.tw || 600, fill: mood ? darkInk : c.sub, maxW: 880, maxLines: 2, anchor: 'middle', op: clamp((vt - 0.2) / 0.3) })
       if (style === 'rise') {
-        const h = 330 * k * (v.value / (v.of || 100))
-        o += rect(380, 740 - 330, 320, 330, 26, mix(ink, th.bg[1], 0.86))
-        o += rect(380, 740 - h, 320, h, 26, grad(c.acc, 0.16))
-        o += g(`<path d="M 0 -60 L 60 10 L 22 10 L 22 70 L -22 70 L -22 10 L -60 10 Z" fill="${c.ink}" opacity="0.9"/>`, { x: 540, y: 740 - h - 70, op: k })
+        const top = ly + 150, hmax = 760 - top
+        const h = hmax * k * (v.value / (v.of || 100))
+        o += rect(380, 760 - hmax, 320, hmax, 26, mix(ink, th.bg[1], 0.86))
+        o += rect(380, 760 - h, 320, h, 26, grad(c.acc, 0.16))
+        o += g(`<path d="M 0 -50 L 50 6 L 18 6 L 18 60 L -18 60 L -18 6 L -50 6 Z" fill="${K.onColor(c.acc)}" opacity="0.9"/>`, { x: 540, y: 760 - h + 70, op: k })
         return o
       }
       if (style === 'field' && v.n) {
@@ -444,7 +456,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     }
     // the logo
     const lk = clamp((lt - 1.0) / 0.5)
-    o += g(rect(-260, -64, 520, 128, 64, '#FFFFFF', `filter="${shadow(0.25, 14, 10)}"`) + `<image href="${logo}" x="-215" y="-73" width="430" height="147"/>`, { x: 540, y: Math.min(1500, by + 130 + 150 + 120), op: lk })
+    o += g(rect(-250, -82, 500, 164, 82, '#FFFFFF', `filter="${shadow(0.25, 14, 10)}"`) + `<image href="${logo}" x="-200" y="-68" width="400" height="137"/>`, { x: 540, y: Math.min(1500, by + 130 + 150 + 120), op: lk })
     return o
   }
 

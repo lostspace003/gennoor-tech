@@ -30,7 +30,11 @@
    "key": [
     "doesn't",
     "stop"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "stopline"
+   }
   },
   {
    "id": "l02",
@@ -40,7 +44,13 @@
     "stopped",
     "permission."
    ],
-   "source": "The New Stack, 12 December 2026"
+   "source": "The New Stack, 12 December 2026",
+   "vis": {
+    "kind": "quote",
+    "head": "OpenAI's own words",
+    "text": "went ahead more often when it should have stopped and asked permission",
+    "by": "OpenAI safety report, via The New Stack"
+   }
   },
   {
    "id": "l03",
@@ -49,7 +59,25 @@
    "words": "In their tests, it ignored warnings more often: from 17.4%, to 29.3%.",
    "key": [
     "ignored"
-   ]
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Ignored warnings in tests",
+    "items": [
+     {
+      "label": "Before",
+      "value": 17.4,
+      "display": "17.4%"
+     },
+     {
+      "label": "Newest model",
+      "value": 29.3,
+      "display": "29.3%",
+      "hot": true
+     }
+    ],
+    "max": 35
+   }
   },
   {
    "id": "l04",
@@ -58,7 +86,12 @@
    "key": [
     "shut",
     "down"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "shutdown"
+   },
+   "mood": "dark"
   },
   {
    "id": "l05",
@@ -66,7 +99,12 @@
    "text": "In another, it ran tests that could have wiped a database.",
    "key": [
     "wiped"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "database"
+   },
+   "mood": "dark"
   },
   {
    "id": "l06",
@@ -74,7 +112,11 @@
    "text": "And this comes from the company that made it, in its own safety report.",
    "key": [
     "own"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "report"
+   }
   },
   {
    "id": "l07",
@@ -84,7 +126,11 @@
     "careful",
     "stop"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "barrier"
+   }
   },
   {
    "id": "l08",
@@ -94,7 +140,11 @@
     "deletes,",
     "pays,",
     "sends"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "approve"
+   }
   },
   {
    "id": "l09",

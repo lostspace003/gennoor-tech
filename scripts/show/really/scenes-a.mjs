@@ -48,19 +48,24 @@ const ledger = {
   bill: (vt, vd, c) => office(vt, c, { coins: 4 + 9 * ease.out(vt / 2.4) }),
   cut: (vt, vd, c) => office(vt, c, { gone: ease.inOut((vt - 0.2) / Math.min(1.6, vd * 0.8)), coins: 13 + 5 * ease.out(vt / 1.6) }),
   knowledge: (vt, vd, c) => {
-    const leave = ease.inOut((vt - vd * 0.45) / 0.8)
+    // what a person knows travels with them: they walk out of the door, and their know-how goes too
+    const walk = ease.inOut((vt - vd * 0.35) / Math.max(0.9, vd * 0.45))
     let o = ground(c, 700)
+    o += g(K.door(200, 360, '#3B2F55', { open: clamp(walk * 3), light: c.acc2, frame: '#C9A36A' }), { x: 800, y: 690 })
+    o += g(chair(1.15, K.mix(c.ink, c.th.bg[1], 0.6)), { x: 330, y: 600 })
+    o += g(desk(1.3, '#C9A36A'), { x: 330, y: 616 })
+    const px = lerp(330, 900, walk), pop = 1 - clamp((walk - 0.85) / 0.15)
+    o += g(K.person(230, '#7FA7FF'), { x: px, y: 600 + walk * 80, op: pop, s: 1 - walk * 0.25 })
     const items = ['Clients', 'Workarounds', 'Who to call', 'Why it works']
     items.forEach((s, i) => {
-      const a = (i / items.length) * Math.PI * 2 + vt * 0.5
-      const fall = leave * (260 + i * 40)
-      const x = 520 + Math.cos(a) * 330 * (1 - leave * 0.2), y = 300 + Math.sin(a) * 150 + fall
-      o += g(rect(-120, -40, 240, 80, 20, leave > 0.5 ? K.mix(c.paper, '#888888', 0.5) : c.paper, `filter="${shadow(0.25, 10, 8)}"`) + txt(0, 11, s, { family: c.th.text, size: 30, weight: 700, fill: c.pink }), { x, y, r: leave * (i % 2 ? 18 : -14), op: 1 - leave * 0.75 })
+      const [ox, oy] = [[-140, -330], [140, -330], [-140, -220], [140, -220]][i]
+      const bob = Math.sin(vt * 2 + i) * 6
+      const hx = clamp(px + ox * (1 - walk * 0.4), 150, 930), hy = 600 + oy + bob + walk * 60
+      const inK = ease.back(clamp((vt - 0.15 - i * 0.25) / 0.4))
+      const op = inK * pop
+      o += g(rect(-125, -42, 250, 84, 22, c.paper, `filter="${shadow(0.25, 10, 8)}"`) + txt(0, 12, s, { family: c.th.text, size: 31, weight: 700, fill: c.pink }), { x: hx, y: hy, s: inK * (1 - walk * 0.35), op })
     })
-    o += g(chair(1.2, K.mix(c.ink, c.th.bg[1], 0.6)), { x: 520, y: 560 })
-    o += g(K.person(220, '#7FA7FF'), { x: 520, y: 560, op: 1 - leave, s: 1 - leave * 0.3 })
-    o += g(desk(1.3, '#C9A36A'), { x: 520, y: 576 })
-    o += g(`<path d="M -40 0 Q 0 -60 40 0" fill="none" stroke="${c.acc2}" stroke-width="6" stroke-linecap="round"/>`, { x: 520, y: 250, op: (1 - leave) * (0.5 + 0.5 * Math.sin(vt * 4)) })
+    if (walk > 0.92) o += tag('Gone with them', 520, 230, c, { bg: c.acc, size: 32, op: clamp((walk - 0.92) / 0.08) })
     return o
   },
   check: (vt, vd, c) => {

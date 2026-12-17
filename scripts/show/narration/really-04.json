@@ -30,7 +30,12 @@
    "words": "By 2028, 1 in 4 company break-ins will trace back to an AI agent.",
    "key": [
     "break-ins"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "doors"
+   },
+   "mood": "dark"
   },
   {
    "id": "l02",
@@ -39,7 +44,12 @@
    "key": [
     "keys",
     "watching."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "keyring"
+   },
+   "mood": "dark"
   },
   {
    "id": "l03",
@@ -49,7 +59,14 @@
     "Gartner's",
     "badly"
    ],
-   "source": "Gartner predictions, September 2026"
+   "source": "Gartner predictions, September 2026",
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 25,
+    "suffix": "%",
+    "label": "of company security breaches, caused by AI agents with badly managed sign-ins, by 2028"
+   }
   },
   {
    "id": "l04",
@@ -57,7 +74,11 @@
    "text": "Think about how an agent gets built.",
    "key": [
     "built."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "build"
+   }
   },
   {
    "id": "l05",
@@ -66,7 +87,11 @@
    "key": [
     "password,",
     "key,"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "handover"
+   }
   },
   {
    "id": "l06",
@@ -74,7 +99,12 @@
    "text": "Then the project ends, the person moves on, and the key stays.",
    "key": [
     "stays."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "abandoned"
+   },
+   "mood": "dark"
   },
   {
    "id": "l07",
@@ -83,7 +113,12 @@
    "key": [
     "Nobody",
     "doors."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "open"
+   },
+   "mood": "dark"
   },
   {
    "id": "l08",
@@ -93,7 +128,11 @@
     "own",
     "checks"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "badge"
+   }
   },
   {
    "id": "l09",

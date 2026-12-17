@@ -30,7 +30,11 @@
    "words": "Every month, AI now removes about 5,000 jobs from America's job growth.",
    "key": [
     "removes"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "calendar"
+   }
   },
   {
    "id": "l02",
@@ -41,7 +45,12 @@
     "Goldman",
     "Sachs,"
    ],
-   "source": "Goldman Sachs, reported by Fortune, 16 December 2026"
+   "source": "Goldman Sachs, reported by Fortune, 16 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "calendar",
+    "total": true
+   }
   },
   {
    "id": "l03",
@@ -50,7 +59,12 @@
    "key": [
     "clerks",
     "admin."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "clerks"
+   },
+   "mood": "dark"
   },
   {
    "id": "l04",
@@ -58,7 +72,12 @@
    "text": "And here's the strange part.",
    "key": [
     "strange"
-   ]
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Here's the strange part.",
+    "r": -3
+   }
   },
   {
    "id": "l05",
@@ -67,7 +86,20 @@
    "words": "Only about 1 in 4 of those workers uses AI.",
    "key": [
     "Only"
-   ]
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 1,
+    "prefix": "1 in ",
+    "suffix": "",
+    "count": false,
+    "text": "1 in 4",
+    "label": "of the workers most at risk uses AI",
+    "n": 4,
+    "lit": 1,
+    "token": "person"
+   }
   },
   {
    "id": "l06",
@@ -75,7 +107,25 @@
    "text": "In jobs where AI helps people, more than half already use it.",
    "key": [
     "half"
-   ]
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Who uses AI at work",
+    "items": [
+     {
+      "label": "Jobs most at risk",
+      "value": 25,
+      "display": "about 1 in 4"
+     },
+     {
+      "label": "Jobs where AI helps people",
+      "value": 55,
+      "display": "over half",
+      "hot": true
+     }
+    ],
+    "max": 100
+   }
   },
   {
    "id": "l07",
@@ -84,7 +134,12 @@
    "key": [
     "risk",
     "least."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "scale"
+   },
+   "mood": "dark"
   },
   {
    "id": "l08",
@@ -92,7 +147,11 @@
    "text": "And it starts young.",
    "key": [
     "young."
-   ]
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "It starts young."
+   }
   },
   {
    "id": "l09",
@@ -102,7 +161,19 @@
    "key": [
     "fewer"
    ],
-   "source": "Stanford Digital Economy Lab, via Fortune"
+   "source": "Stanford Digital Economy Lab, via Fortune",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 19,
+    "suffix": "%",
+    "label": "fewer workers aged 22 to 25 than expected, in the jobs most exposed to AI",
+    "n": 10,
+    "lit": 2,
+    "token": "person",
+    "ghost": true,
+    "from": "end"
+   }
   },
   {
    "id": "l10",
@@ -112,7 +183,11 @@
     "don't",
     "wait"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "learn"
+   }
   },
   {
    "id": "l11",

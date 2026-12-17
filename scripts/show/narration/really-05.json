@@ -29,7 +29,11 @@
    "text": "Some attackers won't steal your data. They'll steal your budget.",
    "key": [
     "budget."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "receipt"
+   }
   },
   {
    "id": "l02",
@@ -40,7 +44,18 @@
     "cost",
     "exhaustion"
    ],
-   "source": "Gartner predictions, September 2026"
+   "source": "Gartner predictions, September 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 8,
+    "count": false,
+    "text": "8 in 10",
+    "label": "companies with public AI will face a cost exhaustion attack by 2030",
+    "n": 10,
+    "lit": 8,
+    "token": "building"
+   }
   },
   {
    "id": "l03",
@@ -50,7 +65,11 @@
     "costs",
     "money."
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "coin"
+   }
   },
   {
    "id": "l04",
@@ -58,7 +77,12 @@
    "text": "So an attacker sends it long questions, thousands of them, all night.",
    "key": [
     "thousands"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "night"
+   },
+   "mood": "dark"
   },
   {
    "id": "l05",
@@ -66,7 +90,12 @@
    "text": "Nothing breaks. Nothing is stolen. Your bill just keeps climbing.",
    "key": [
     "climbing."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "meter"
+   },
+   "mood": "dark"
   },
   {
    "id": "l06",
@@ -75,7 +104,11 @@
    "key": [
     "limit",
     "spends,"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "gauge"
+   }
   },
   {
    "id": "l07",

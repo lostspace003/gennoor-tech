@@ -30,7 +30,12 @@
    "words": "For about 5 hours, AI support agents went silent, for companies in every region.",
    "key": [
     "silent,"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "lights"
+   },
+   "mood": "dark"
   },
   {
    "id": "l02",
@@ -40,7 +45,16 @@
    "key": [
     "Zendesk,"
    ],
-   "source": "Zendesk incident report, 3 November 2026"
+   "source": "Zendesk incident report, 3 November 2026",
+   "vis": {
+    "kind": "timeline",
+    "from": "10:20",
+    "to": "15:30",
+    "unit": "UTC",
+    "fromLabel": "Started 10:20 UTC",
+    "toLabel": "Fixed 15:30 UTC",
+    "label": "about 5 hours"
+   }
   },
   {
    "id": "l03",
@@ -48,7 +62,11 @@
    "text": "Its AI agents stopped answering customers.",
    "key": [
     "stopped"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "silent"
+   }
   },
   {
    "id": "l04",
@@ -57,7 +75,11 @@
    "key": [
     "failed",
     "too."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "fallback"
+   }
   },
   {
    "id": "l05",
@@ -65,7 +87,11 @@
    "text": "Even the dashboards wouldn't load.",
    "key": [
     "dashboards"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "dashboard"
+   }
   },
   {
    "id": "l06",
@@ -74,7 +100,11 @@
    "key": [
     "key",
     "didn't"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "keyspread"
+   }
   },
   {
    "id": "l07",
@@ -83,7 +113,12 @@
    "key": [
     "together."
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "together"
+   },
+   "mood": "dark"
   },
   {
    "id": "l08",
@@ -92,7 +127,11 @@
    "key": [
     "person",
     "doesn't."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "lifeline"
+   }
   },
   {
    "id": "l09",

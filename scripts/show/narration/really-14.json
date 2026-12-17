@@ -30,7 +30,11 @@
    "key": [
     "weak",
     "spots"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "crack"
+   }
   },
   {
    "id": "l02",
@@ -40,7 +44,11 @@
     "OpenAI",
     "Anthropic"
    ],
-   "source": "TechCrunch, 5 December 2026"
+   "source": "TechCrunch, 5 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "twolabs"
+   }
   },
   {
    "id": "l03",
@@ -49,7 +57,13 @@
    "key": [
     "underlying",
     "mathematics"
-   ]
+   ],
+   "vis": {
+    "kind": "quote",
+    "head": "In their words",
+    "text": "in the underlying mathematics",
+    "by": "OpenAI and Anthropic, via TechCrunch"
+   }
   },
   {
    "id": "l04",
@@ -57,7 +71,11 @@
    "text": "Encryption is what keeps your bank login, your card and your messages private.",
    "key": [
     "private."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "guards"
+   }
   },
   {
    "id": "l05",
@@ -65,7 +83,11 @@
    "text": "Both companies say this is not an immediate threat to the public.",
    "key": [
     "not"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "calm"
+   }
   },
   {
    "id": "l06",
@@ -74,7 +96,26 @@
    "key": [
     "new",
     "encryption"
-   ]
+   ],
+   "vis": {
+    "kind": "rows",
+    "head": "What they are doing",
+    "rows": [
+     [
+      "The details",
+      "kept private"
+     ],
+     [
+      "US government",
+      "informed"
+     ],
+     [
+      "New encryption",
+      "backed",
+      true
+     ]
+    ]
+   }
   },
   {
    "id": "l07",
@@ -83,7 +124,11 @@
    "key": [
     "locks"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "testlocks"
+   }
   },
   {
    "id": "l08",

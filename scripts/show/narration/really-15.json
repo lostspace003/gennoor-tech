@@ -30,7 +30,12 @@
    "key": [
     "They",
     "did."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "wallet"
+   },
+   "mood": "dark"
   },
   {
    "id": "l02",
@@ -40,7 +45,15 @@
    "key": [
     "hidden"
    ],
-   "source": "The Currency Analytics, 31 October 2026"
+   "source": "The Currency Analytics, 31 October 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 281200,
+    "prefix": "$",
+    "label": "sent to attackers, in two cases, after hidden instructions",
+    "dur": 1.6
+   }
   },
   {
    "id": "l03",
@@ -49,7 +62,11 @@
    "key": [
     "real",
     "money"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "wallets"
+   }
   },
   {
    "id": "l04",
@@ -57,7 +74,11 @@
    "text": "That's from a report on AI agent payments. It doesn't say who wrote it, so treat the numbers with care.",
    "key": [
     "care."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "caution"
+   }
   },
   {
    "id": "l05",
@@ -66,7 +87,12 @@
    "words": "In another case, an agent sent $175,000 to the wrong address.",
    "key": [
     "wrong"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "wrongaddr"
+   },
+   "mood": "dark"
   },
   {
    "id": "l06",
@@ -75,7 +101,11 @@
    "key": [
     "believed"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "believed"
+   }
   },
   {
    "id": "l07",
@@ -84,7 +114,11 @@
    "key": [
     "never",
     "person."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "approve"
+   }
   },
   {
    "id": "l08",

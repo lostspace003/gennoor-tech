@@ -103,6 +103,7 @@ console.log(`${name}: ${timing.standIn ? 'stand-in timing' : 'voice timing'}, ${
 
 const out = path.join(WORK, 'really')
 mkdirSync(out, { recursive: true })
+if (timing.standIn) writeFileSync(path.join(out, `${name}.standin-timing.json`), JSON.stringify(timing))
 writeFileSync(path.join(out, `${name}.events.json`), JSON.stringify({ film: name, duration: film.duration, events: film.events }, null, 1))
 
 if (cmd === 'stills') {

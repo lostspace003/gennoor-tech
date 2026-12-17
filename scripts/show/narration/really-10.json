@@ -30,7 +30,11 @@
    "words": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
    "key": [
     "attacks"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "states"
+   }
   },
   {
    "id": "l02",
@@ -39,7 +43,12 @@
    "key": [
     "died."
    ],
-   "source": "AP, 9 December 2026"
+   "source": "AP, 9 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "claim"
+   },
+   "mood": "dark"
   },
   {
    "id": "l03",
@@ -48,7 +57,11 @@
    "key": [
     "bank",
     "email"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "edit"
+   }
   },
   {
    "id": "l04",
@@ -57,7 +70,12 @@
    "words": "At least 7 states took their websites offline.",
    "key": [
     "offline."
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "offline"
+   },
+   "mood": "dark"
   },
   {
    "id": "l05",
@@ -65,7 +83,12 @@
    "text": "One fraud expert put it simply.",
    "key": [
     "simply."
-   ]
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "One fraud expert:",
+    "r": -3
+   }
   },
   {
    "id": "l06",
@@ -74,7 +97,13 @@
    "key": [
     "attacked,",
     "taxpayers."
-   ]
+   ],
+   "vis": {
+    "kind": "quote",
+    "head": "Said to AP",
+    "text": "The infrastructure is being attacked, and it is going to cost taxpayers.",
+    "by": "Haywood Talcove, LexisNexis Risk Solutions"
+   }
   },
   {
    "id": "l07",
@@ -83,7 +112,11 @@
    "key": [
     "machines"
    ],
-   "source": null
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "flood"
+   }
   },
   {
    "id": "l08",
@@ -92,7 +125,11 @@
    "key": [
     "person,",
     "them?"
-   ]
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "verify"
+   }
   },
   {
    "id": "l09",
