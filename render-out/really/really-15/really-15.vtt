@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.450
+AI agents that could spend money were
+
+00:00:03.300 --> 00:00:06.450
+told to send it to attackers. They did.
+
+00:00:06.973 --> 00:00:09.743
+In two cases, hidden instructions got
+
+00:00:09.593 --> 00:00:14.963
+AI agents to send $281,200 to attackers.
+
+00:00:15.600 --> 00:00:18.670
+The agents held crypto wallets, with real
+
+00:00:18.520 --> 00:00:19.470
+money in them.
+
+00:00:19.847 --> 00:00:22.517
+That's from a report on AI agent payments.
+
+00:00:22.947 --> 00:00:25.337
+It doesn't say who wrote it, so treat
+
+00:00:25.187 --> 00:00:26.457
+the numbers with care.
+
+00:00:26.915 --> 00:00:30.445
+In another case, an agent sent $175,000
+
+00:00:31.335 --> 00:00:33.305
+to the wrong address.
+
+00:00:33.814 --> 00:00:37.084
+Nobody broke in. The agent read an instruction,
+
+00:00:36.934 --> 00:00:38.584
+and it believed it.
+
+00:00:39.069 --> 00:00:42.199
+The lesson: an agent that can pay must
+
+00:00:42.049 --> 00:00:44.739
+never take orders from what it reads.
+
+00:00:45.409 --> 00:00:47.059
+Payments wait for a person.
+
+00:00:47.640 --> 00:00:49.950
+If your agent read a message that said,
+
+00:00:49.800 --> 00:00:52.530
+pay this now, what would stop it?
+
+00:00:53.183 --> 00:00:56.453
+Learn to build agents where a person approves
+
+00:00:56.303 --> 00:00:59.213
+every payment, in the course linked below.
+
+00:00:59.941 --> 00:01:03.231
+This really happened. Subscribe, so the
+
+00:01:03.081 --> 00:01:06.111
+next one reaches you before it reaches
+
+00:01:05.961 --> 00:01:06.691
+your company.
