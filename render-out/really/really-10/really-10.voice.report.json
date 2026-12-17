@@ -1,0 +1,46 @@
+{
+ "film": "really-10",
+ "narration": "4bdc90f103653415",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 1,
+  "l03": 1,
+  "l04": 3,
+  "l05": 1,
+  "l06": 2,
+  "l07": 1,
+  "l08": 1,
+  "l09": 3,
+  "l10": 1,
+  "l11": 1
+ },
+ "imperfect": [
+  {
+   "line": "l01",
+   "text": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
+   "heard": "In six days, AI attacks hit the unemployment systems of at least 17 American states.",
+   "words_off": 1
+  },
+  {
+   "line": "l04",
+   "text": "At least 7 states took their websites offline.",
+   "heard": "At least seven states took their websites offline.",
+   "words_off": 1
+  },
+  {
+   "line": "l09",
+   "text": "Would your website know a thousand sign-ups came from one machine?",
+   "heard": "Would your website know a thousand signups came from one machine?",
+   "words_off": 2
+  }
+ ]
+}

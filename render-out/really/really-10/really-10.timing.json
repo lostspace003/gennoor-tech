@@ -1,0 +1,755 @@
+{
+ "film": "really-10",
+ "duration": 64.261,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
+   "start": 0.5,
+   "end": 7.515,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.5,
+     "end": 0.7
+    },
+    {
+     "w": "6",
+     "start": 0.7,
+     "end": 0.98
+    },
+    {
+     "w": "days,",
+     "start": 0.98,
+     "end": 1.44
+    },
+    {
+     "w": "AI",
+     "start": 1.94,
+     "end": 2.22
+    },
+    {
+     "w": "attacks",
+     "start": 2.22,
+     "end": 2.76
+    },
+    {
+     "w": "hit",
+     "start": 2.76,
+     "end": 3.12
+    },
+    {
+     "w": "the",
+     "start": 3.12,
+     "end": 3.3
+    },
+    {
+     "w": "unemployment",
+     "start": 3.3,
+     "end": 3.88
+    },
+    {
+     "w": "systems",
+     "start": 3.88,
+     "end": 4.58
+    },
+    {
+     "w": "of",
+     "start": 4.58,
+     "end": 5.22
+    },
+    {
+     "w": "at",
+     "start": 5.22,
+     "end": 5.36
+    },
+    {
+     "w": "least",
+     "start": 5.36,
+     "end": 5.6
+    },
+    {
+     "w": "17",
+     "start": 5.6,
+     "end": 6.22
+    },
+    {
+     "w": "American",
+     "start": 6.22,
+     "end": 6.68
+    },
+    {
+     "w": "states.",
+     "start": 6.68,
+     "end": 7.14
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Many claims came in the names of people who had died.",
+   "start": 7.865,
+   "end": 11.546,
+   "words": [
+    {
+     "w": "Many",
+     "start": 7.865,
+     "end": 8.145
+    },
+    {
+     "w": "claims",
+     "start": 8.145,
+     "end": 8.565
+    },
+    {
+     "w": "came",
+     "start": 8.565,
+     "end": 8.985
+    },
+    {
+     "w": "in",
+     "start": 8.985,
+     "end": 9.245
+    },
+    {
+     "w": "the",
+     "start": 9.245,
+     "end": 9.345
+    },
+    {
+     "w": "names",
+     "start": 9.345,
+     "end": 9.565
+    },
+    {
+     "w": "of",
+     "start": 9.565,
+     "end": 9.865
+    },
+    {
+     "w": "people",
+     "start": 9.865,
+     "end": 10.225
+    },
+    {
+     "w": "who",
+     "start": 10.225,
+     "end": 10.765
+    },
+    {
+     "w": "had",
+     "start": 10.765,
+     "end": 10.945
+    },
+    {
+     "w": "died.",
+     "start": 10.945,
+     "end": 11.285
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Others changed real people's bank and email details.",
+   "start": 11.995,
+   "end": 16.246,
+   "words": [
+    {
+     "w": "Others",
+     "start": 11.995,
+     "end": 12.435
+    },
+    {
+     "w": "changed",
+     "start": 12.435,
+     "end": 13.136
+    },
+    {
+     "w": "real",
+     "start": 13.136,
+     "end": 13.595
+    },
+    {
+     "w": "people's",
+     "start": 13.595,
+     "end": 14.216
+    },
+    {
+     "w": "bank",
+     "start": 14.216,
+     "end": 14.595
+    },
+    {
+     "w": "and",
+     "start": 14.595,
+     "end": 14.976
+    },
+    {
+     "w": "email",
+     "start": 14.976,
+     "end": 15.355
+    },
+    {
+     "w": "details.",
+     "start": 15.355,
+     "end": 15.855
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "At least 7 states took their websites offline.",
+   "start": 16.596,
+   "end": 19.927,
+   "words": [
+    {
+     "w": "At",
+     "start": 16.596,
+     "end": 16.816
+    },
+    {
+     "w": "least",
+     "start": 16.816,
+     "end": 17.076
+    },
+    {
+     "w": "7",
+     "start": 17.076,
+     "end": 17.516
+    },
+    {
+     "w": "states",
+     "start": 17.516,
+     "end": 17.916
+    },
+    {
+     "w": "took",
+     "start": 17.916,
+     "end": 18.256
+    },
+    {
+     "w": "their",
+     "start": 18.256,
+     "end": 18.536
+    },
+    {
+     "w": "websites",
+     "start": 18.536,
+     "end": 18.976
+    },
+    {
+     "w": "offline.",
+     "start": 18.976,
+     "end": 19.596
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "One fraud expert put it simply.",
+   "start": 20.377,
+   "end": 22.736,
+   "words": [
+    {
+     "w": "One",
+     "start": 20.377,
+     "end": 20.697
+    },
+    {
+     "w": "fraud",
+     "start": 20.697,
+     "end": 21.097
+    },
+    {
+     "w": "expert",
+     "start": 21.097,
+     "end": 21.577
+    },
+    {
+     "w": "put",
+     "start": 21.577,
+     "end": 21.897
+    },
+    {
+     "w": "it",
+     "start": 21.897,
+     "end": 22.077
+    },
+    {
+     "w": "simply.",
+     "start": 22.077,
+     "end": 22.417
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The infrastructure is being attacked, and it is going to cost taxpayers.",
+   "start": 23.086,
+   "end": 28.132,
+   "words": [
+    {
+     "w": "The",
+     "start": 23.086,
+     "end": 23.326
+    },
+    {
+     "w": "infrastructure",
+     "start": 23.326,
+     "end": 23.926
+    },
+    {
+     "w": "is",
+     "start": 23.926,
+     "end": 24.566
+    },
+    {
+     "w": "being",
+     "start": 24.566,
+     "end": 24.786
+    },
+    {
+     "w": "attacked,",
+     "start": 24.786,
+     "end": 25.366
+    },
+    {
+     "w": "and",
+     "start": 25.366,
+     "end": 25.906
+    },
+    {
+     "w": "it",
+     "start": 25.906,
+     "end": 26.046
+    },
+    {
+     "w": "is",
+     "start": 26.046,
+     "end": 26.186
+    },
+    {
+     "w": "going",
+     "start": 26.186,
+     "end": 26.366
+    },
+    {
+     "w": "to",
+     "start": 26.366,
+     "end": 26.586
+    },
+    {
+     "w": "cost",
+     "start": 26.586,
+     "end": 26.986
+    },
+    {
+     "w": "taxpayers.",
+     "start": 26.986,
+     "end": 27.626
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "These systems were built for people filling in forms, not machines filling in thousands.",
+   "start": 28.582,
+   "end": 34.428,
+   "words": [
+    {
+     "w": "These",
+     "start": 28.582,
+     "end": 28.882
+    },
+    {
+     "w": "systems",
+     "start": 28.882,
+     "end": 29.362
+    },
+    {
+     "w": "were",
+     "start": 29.362,
+     "end": 29.702
+    },
+    {
+     "w": "built",
+     "start": 29.702,
+     "end": 29.962
+    },
+    {
+     "w": "for",
+     "start": 29.962,
+     "end": 30.242
+    },
+    {
+     "w": "people",
+     "start": 30.242,
+     "end": 30.602
+    },
+    {
+     "w": "filling",
+     "start": 30.602,
+     "end": 30.942
+    },
+    {
+     "w": "in",
+     "start": 30.942,
+     "end": 31.182
+    },
+    {
+     "w": "forms,",
+     "start": 31.182,
+     "end": 31.622
+    },
+    {
+     "w": "not",
+     "start": 32.042,
+     "end": 32.382
+    },
+    {
+     "w": "machines",
+     "start": 32.382,
+     "end": 32.882
+    },
+    {
+     "w": "filling",
+     "start": 32.882,
+     "end": 33.302
+    },
+    {
+     "w": "in",
+     "start": 33.302,
+     "end": 33.582
+    },
+    {
+     "w": "thousands.",
+     "start": 33.582,
+     "end": 33.962
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: every form online now has to ask, is this a person, and is it really them?",
+   "start": 34.878,
+   "end": 42.235,
+   "words": [
+    {
+     "w": "The",
+     "start": 34.878,
+     "end": 35.098
+    },
+    {
+     "w": "lesson:",
+     "start": 35.098,
+     "end": 35.498
+    },
+    {
+     "w": "every",
+     "start": 36.038,
+     "end": 36.298
+    },
+    {
+     "w": "form",
+     "start": 36.298,
+     "end": 36.698
+    },
+    {
+     "w": "online",
+     "start": 36.698,
+     "end": 37.278
+    },
+    {
+     "w": "now",
+     "start": 37.278,
+     "end": 37.698
+    },
+    {
+     "w": "has",
+     "start": 37.698,
+     "end": 37.998
+    },
+    {
+     "w": "to",
+     "start": 37.998,
+     "end": 38.198
+    },
+    {
+     "w": "ask,",
+     "start": 38.198,
+     "end": 38.618
+    },
+    {
+     "w": "is",
+     "start": 38.998,
+     "end": 39.238
+    },
+    {
+     "w": "this",
+     "start": 39.238,
+     "end": 39.458
+    },
+    {
+     "w": "a",
+     "start": 39.458,
+     "end": 39.618
+    },
+    {
+     "w": "person,",
+     "start": 39.618,
+     "end": 39.998
+    },
+    {
+     "w": "and",
+     "start": 39.998,
+     "end": 40.658
+    },
+    {
+     "w": "is",
+     "start": 40.658,
+     "end": 40.898
+    },
+    {
+     "w": "it",
+     "start": 40.898,
+     "end": 41.058
+    },
+    {
+     "w": "really",
+     "start": 41.058,
+     "end": 41.478
+    },
+    {
+     "w": "them?",
+     "start": 41.478,
+     "end": 42.018
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Would your website know a thousand sign-ups came from one machine?",
+   "start": 42.685,
+   "end": 47.074,
+   "words": [
+    {
+     "w": "Would",
+     "start": 42.685,
+     "end": 42.905
+    },
+    {
+     "w": "your",
+     "start": 42.905,
+     "end": 43.105
+    },
+    {
+     "w": "website",
+     "start": 43.105,
+     "end": 43.545
+    },
+    {
+     "w": "know",
+     "start": 43.545,
+     "end": 43.945
+    },
+    {
+     "w": "a",
+     "start": 43.945,
+     "end": 44.185
+    },
+    {
+     "w": "thousand",
+     "start": 44.185,
+     "end": 44.605
+    },
+    {
+     "w": "sign-ups",
+     "start": 44.605,
+     "end": 45.285
+    },
+    {
+     "w": "came",
+     "start": 45.285,
+     "end": 45.705
+    },
+    {
+     "w": "from",
+     "start": 45.705,
+     "end": 46.045
+    },
+    {
+     "w": "one",
+     "start": 46.045,
+     "end": 46.345
+    },
+    {
+     "w": "machine?",
+     "start": 46.345,
+     "end": 46.785
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Learn to design AI that's secured at every step, in the course linked below.",
+   "start": 47.674,
+   "end": 53.506,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 47.674,
+     "end": 47.994
+    },
+    {
+     "w": "to",
+     "start": 47.994,
+     "end": 48.234
+    },
+    {
+     "w": "design",
+     "start": 48.234,
+     "end": 48.654
+    },
+    {
+     "w": "AI",
+     "start": 48.654,
+     "end": 49.194
+    },
+    {
+     "w": "that's",
+     "start": 49.194,
+     "end": 49.974
+    },
+    {
+     "w": "secured",
+     "start": 49.974,
+     "end": 50.294
+    },
+    {
+     "w": "at",
+     "start": 50.294,
+     "end": 50.654
+    },
+    {
+     "w": "every",
+     "start": 50.654,
+     "end": 51.034
+    },
+    {
+     "w": "step,",
+     "start": 51.034,
+     "end": 51.414
+    },
+    {
+     "w": "in",
+     "start": 51.414,
+     "end": 52.134
+    },
+    {
+     "w": "the",
+     "start": 52.134,
+     "end": 52.254
+    },
+    {
+     "w": "course",
+     "start": 52.254,
+     "end": 52.554
+    },
+    {
+     "w": "linked",
+     "start": 52.554,
+     "end": 52.914
+    },
+    {
+     "w": "below.",
+     "start": 52.914,
+     "end": 53.314
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company.",
+   "start": 53.856,
+   "end": 60.761,
+   "words": [
+    {
+     "w": "This",
+     "start": 53.856,
+     "end": 54.116
+    },
+    {
+     "w": "really",
+     "start": 54.116,
+     "end": 54.476
+    },
+    {
+     "w": "happened.",
+     "start": 54.476,
+     "end": 55.036
+    },
+    {
+     "w": "Subscribe,",
+     "start": 56.076,
+     "end": 56.156
+    },
+    {
+     "w": "so",
+     "start": 56.156,
+     "end": 56.836
+    },
+    {
+     "w": "the",
+     "start": 56.836,
+     "end": 56.996
+    },
+    {
+     "w": "next",
+     "start": 56.996,
+     "end": 57.256
+    },
+    {
+     "w": "one",
+     "start": 57.256,
+     "end": 57.636
+    },
+    {
+     "w": "reaches",
+     "start": 57.636,
+     "end": 58.236
+    },
+    {
+     "w": "you",
+     "start": 58.236,
+     "end": 58.676
+    },
+    {
+     "w": "before",
+     "start": 58.676,
+     "end": 59.276
+    },
+    {
+     "w": "it",
+     "start": 59.276,
+     "end": 59.556
+    },
+    {
+     "w": "reaches",
+     "start": 59.556,
+     "end": 59.876
+    },
+    {
+     "w": "your",
+     "start": 59.876,
+     "end": 60.136
+    },
+    {
+     "w": "company.",
+     "start": 60.136,
+     "end": 60.456
+    }
+   ]
+  }
+ ]
+}
