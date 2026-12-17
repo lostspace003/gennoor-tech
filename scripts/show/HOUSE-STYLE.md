@@ -102,6 +102,15 @@ Light, calm and easy on the eyes (owner: "not dark color ... nice, light, and ea
 The older dark "stage" look stays on the films and the PowerPoint presentation made before this, until the owner
 asks for them to be made again.
 
+**One exception: the red news Shorts.** The owner asked on 17 December 2026 for Shorts on AI news "on this style",
+pointing at a sample in red: "This Really Happened" (something that happened, with its source) and "What's Coming"
+(a forecast, from a named firm, with its year). Same house voice and the same script rules; the look is their own:
+a red ground, heavy black words a few at a time as they are said (key words and numbers in white), one object at a
+time (an icon tile, a big number, a quote or a small table), the source on screen under every fact, a question on a
+black band, and an end card with the series name, the logo, a subscribe line and an arrow to YouTube's related-video
+link. Everything for them is in `really/` (`render.mjs`, `really.js`, `really.css`, `finish.py`) and
+`narration/really-NN.json`. Every fact names its source; a forecast is never ours.
+
 ## 4. Making one
 
 1. Words: `narration/<name>.json`, written as in section 2.

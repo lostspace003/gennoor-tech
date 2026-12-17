@@ -31,13 +31,14 @@
 
   // a few words at a time: a group ends at a comma or full stop, or when it would be too long to read at a glance
   for (const [i, ln] of lines.entries()) {
-    const max = ln.max || 3, groups = []
+    const q = ln.style === 'question'
+    const max = q ? 99 : ln.max || 3, groups = []
     let g = []
     for (const w of ln.words) {
       const chars = g.map((x) => x.w).join(' ').length + w.w.length
-      if (g.length && (g.length >= max || chars > 19)) { groups.push(g); g = [] }
+      if (g.length && (g.length >= max || (!q && chars > 19))) { groups.push(g); g = [] }
       g.push(w)
-      if (/[.,:;?!]$/.test(w.w)) { groups.push(g); g = [] }
+      if (!q && /[.,:;?!]$/.test(w.w)) { groups.push(g); g = [] }
     }
     if (g.length) groups.push(g)
     const next = lines[i + 1] ? lines[i + 1].start : T.duration
@@ -66,7 +67,9 @@
         const v = target * outCubic(clamp(age / 0.9))
         shown = m[1] + (m[2].includes(',') ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + m[3]
       }
-      return `<div class="prop big" ${tf(240)}><div class="n">${esc(shown)}</div>${p.label ? `<div class="l">${esc(p.label)}</div>` : ''}</div>`
+      const len = String(p.big).length
+      const fs = len <= 3 ? 250 : len <= 4 ? 220 : len <= 5 ? 190 : len <= 6 ? 160 : 132
+      return `<div class="prop big" ${tf(240)}><div class="n" style="font-size:${fs}px">${esc(shown)}</div>${p.label ? `<div class="l">${esc(p.label)}</div>` : ''}</div>`
     }
     if (p.quote) return `<div class="prop card" ${tf(220)}>${p.head ? `<div class="h">${esc(p.head)}</div>` : ''}<div class="q">${esc(p.quote)}</div>${p.by ? `<div class="by">${esc(p.by)}</div>` : ''}</div>`
     if (p.rows) {
@@ -84,7 +87,8 @@
     if (!g) { el.innerHTML = ''; return }
     const keys = new Set((ln.key || []).map(bare))
     const chars = g.words.map((w) => w.w).join(' ').length
-    const size = chars <= 9 ? 112 : chars <= 14 ? 96 : chars <= 19 ? 80 : 66
+    let size = chars <= 9 ? 112 : chars <= 14 ? 96 : chars <= 19 ? 80 : 66
+    if (ln.style === 'question') size = chars <= 40 ? 60 : chars <= 60 ? 52 : 46
     el.innerHTML = g.words.map((w) => {
       const p = clamp((t - (w.start - 0.05)) / 0.2)
       const isKey = keys.has(bare(w.w)) || /\d/.test(w.w)
@@ -138,12 +142,14 @@
   // the cover: the hook line whole, over its object
   window.cover = () => {
     const ln = lines[0]
-    window.seek(ln.end + 0.6)
+    window.seek(Math.max(ln.start + 0.1, ln.end - 0.05))
+    $('#props').innerHTML = drawProp(ln.activeProp, 10, 0)
+    $('#source').style.display = 'none'
     const keys = new Set((ln.key || []).map(bare))
     const words = ln.coverText ? ln.coverText.split(' ') : ln.words.map((w) => w.w)
     const el = $('#text')
     const chars = words.join(' ').length
-    const size = chars <= 30 ? 92 : chars <= 50 ? 78 : 64
+    const size = chars <= 30 ? 88 : chars <= 50 ? 74 : chars <= 70 ? 62 : 54
     el.innerHTML = words.map((w) => `<span class="w ${keys.has(bare(w)) || /\d/.test(w) ? 'key' : ''}" style="font-size:${size}px">${esc(w)}</span>`).join('')
     el.style.top = (ln.activeProp ? 610 : 380) + 'px'
     el.style.height = (ln.activeProp ? 300 : 420) + 'px'
