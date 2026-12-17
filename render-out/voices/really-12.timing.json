@@ -1,0 +1,850 @@
+{
+ "film": "really-12",
+ "duration": 68.298,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "An AI company says its newest model doesn't stop when it should.",
+   "start": 0.5,
+   "end": 4.991,
+   "words": [
+    {
+     "w": "An",
+     "start": 0.5,
+     "end": 0.74
+    },
+    {
+     "w": "AI",
+     "start": 0.74,
+     "end": 1.14
+    },
+    {
+     "w": "company",
+     "start": 1.14,
+     "end": 1.6
+    },
+    {
+     "w": "says",
+     "start": 1.6,
+     "end": 2.04
+    },
+    {
+     "w": "its",
+     "start": 2.04,
+     "end": 2.66
+    },
+    {
+     "w": "newest",
+     "start": 2.66,
+     "end": 3.02
+    },
+    {
+     "w": "model",
+     "start": 3.02,
+     "end": 3.46
+    },
+    {
+     "w": "doesn't",
+     "start": 3.46,
+     "end": 3.9
+    },
+    {
+     "w": "stop",
+     "start": 3.9,
+     "end": 4.14
+    },
+    {
+     "w": "when",
+     "start": 4.14,
+     "end": 4.36
+    },
+    {
+     "w": "it",
+     "start": 4.36,
+     "end": 4.54
+    },
+    {
+     "w": "should.",
+     "start": 4.54,
+     "end": 4.78
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "In OpenAI's own words, the model went ahead more often when it should have stopped and asked permission.",
+   "start": 5.441,
+   "end": 11.722,
+   "words": [
+    {
+     "w": "In",
+     "start": 5.441,
+     "end": 5.621
+    },
+    {
+     "w": "OpenAI's",
+     "start": 5.621,
+     "end": 6.341
+    },
+    {
+     "w": "own",
+     "start": 6.341,
+     "end": 6.581
+    },
+    {
+     "w": "words,",
+     "start": 6.581,
+     "end": 6.981
+    },
+    {
+     "w": "the",
+     "start": 7.341,
+     "end": 7.401
+    },
+    {
+     "w": "model",
+     "start": 7.401,
+     "end": 7.641
+    },
+    {
+     "w": "went",
+     "start": 7.641,
+     "end": 7.901
+    },
+    {
+     "w": "ahead",
+     "start": 7.901,
+     "end": 8.261
+    },
+    {
+     "w": "more",
+     "start": 8.261,
+     "end": 8.661
+    },
+    {
+     "w": "often",
+     "start": 8.661,
+     "end": 9.041
+    },
+    {
+     "w": "when",
+     "start": 9.041,
+     "end": 9.641
+    },
+    {
+     "w": "it",
+     "start": 9.641,
+     "end": 9.821
+    },
+    {
+     "w": "should",
+     "start": 9.821,
+     "end": 9.961
+    },
+    {
+     "w": "have",
+     "start": 9.961,
+     "end": 10.121
+    },
+    {
+     "w": "stopped",
+     "start": 10.121,
+     "end": 10.481
+    },
+    {
+     "w": "and",
+     "start": 10.481,
+     "end": 10.841
+    },
+    {
+     "w": "asked",
+     "start": 10.841,
+     "end": 11.101
+    },
+    {
+     "w": "permission.",
+     "start": 11.101,
+     "end": 11.401
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "In their tests, it ignored warnings more often: from 17.4%, to 29.3%.",
+   "start": 12.072,
+   "end": 19.647,
+   "words": [
+    {
+     "w": "In",
+     "start": 12.072,
+     "end": 12.292
+    },
+    {
+     "w": "their",
+     "start": 12.292,
+     "end": 12.492
+    },
+    {
+     "w": "tests,",
+     "start": 12.492,
+     "end": 12.912
+    },
+    {
+     "w": "it",
+     "start": 13.272,
+     "end": 13.432
+    },
+    {
+     "w": "ignored",
+     "start": 13.432,
+     "end": 13.912
+    },
+    {
+     "w": "warnings",
+     "start": 13.912,
+     "end": 14.492
+    },
+    {
+     "w": "more",
+     "start": 14.492,
+     "end": 14.852
+    },
+    {
+     "w": "often:",
+     "start": 14.852,
+     "end": 15.332
+    },
+    {
+     "w": "from",
+     "start": 15.332,
+     "end": 15.852
+    },
+    {
+     "w": "17.4%,",
+     "start": 15.944,
+     "end": 16.772
+    },
+    {
+     "w": "to",
+     "start": 17.692,
+     "end": 18.112
+    },
+    {
+     "w": "29.3%.",
+     "start": 18.189,
+     "end": 18.879
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "In one test, it shut down programs it was never asked to touch.",
+   "start": 19.997,
+   "end": 24.446,
+   "words": [
+    {
+     "w": "In",
+     "start": 19.997,
+     "end": 20.197
+    },
+    {
+     "w": "one",
+     "start": 20.197,
+     "end": 20.457
+    },
+    {
+     "w": "test,",
+     "start": 20.457,
+     "end": 20.857
+    },
+    {
+     "w": "it",
+     "start": 21.257,
+     "end": 21.337
+    },
+    {
+     "w": "shut",
+     "start": 21.337,
+     "end": 21.577
+    },
+    {
+     "w": "down",
+     "start": 21.577,
+     "end": 21.857
+    },
+    {
+     "w": "programs",
+     "start": 21.857,
+     "end": 22.337
+    },
+    {
+     "w": "it",
+     "start": 22.337,
+     "end": 22.777
+    },
+    {
+     "w": "was",
+     "start": 22.777,
+     "end": 22.937
+    },
+    {
+     "w": "never",
+     "start": 22.937,
+     "end": 23.297
+    },
+    {
+     "w": "asked",
+     "start": 23.297,
+     "end": 23.677
+    },
+    {
+     "w": "to",
+     "start": 23.677,
+     "end": 23.877
+    },
+    {
+     "w": "touch.",
+     "start": 23.877,
+     "end": 24.137
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "In another, it ran tests that could have wiped a database.",
+   "start": 24.796,
+   "end": 29.119,
+   "words": [
+    {
+     "w": "In",
+     "start": 24.796,
+     "end": 24.956
+    },
+    {
+     "w": "another,",
+     "start": 24.956,
+     "end": 25.336
+    },
+    {
+     "w": "it",
+     "start": 25.856,
+     "end": 26.076
+    },
+    {
+     "w": "ran",
+     "start": 26.076,
+     "end": 26.416
+    },
+    {
+     "w": "tests",
+     "start": 26.416,
+     "end": 26.816
+    },
+    {
+     "w": "that",
+     "start": 26.816,
+     "end": 27.096
+    },
+    {
+     "w": "could",
+     "start": 27.096,
+     "end": 27.296
+    },
+    {
+     "w": "have",
+     "start": 27.296,
+     "end": 27.496
+    },
+    {
+     "w": "wiped",
+     "start": 27.496,
+     "end": 27.896
+    },
+    {
+     "w": "a",
+     "start": 27.896,
+     "end": 28.236
+    },
+    {
+     "w": "database.",
+     "start": 28.236,
+     "end": 28.696
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "And this comes from the company that made it, in its own safety report.",
+   "start": 29.569,
+   "end": 34.007,
+   "words": [
+    {
+     "w": "And",
+     "start": 29.569,
+     "end": 29.749
+    },
+    {
+     "w": "this",
+     "start": 29.749,
+     "end": 30.029
+    },
+    {
+     "w": "comes",
+     "start": 30.029,
+     "end": 30.309
+    },
+    {
+     "w": "from",
+     "start": 30.309,
+     "end": 30.549
+    },
+    {
+     "w": "the",
+     "start": 30.549,
+     "end": 30.709
+    },
+    {
+     "w": "company",
+     "start": 30.709,
+     "end": 31.069
+    },
+    {
+     "w": "that",
+     "start": 31.069,
+     "end": 31.369
+    },
+    {
+     "w": "made",
+     "start": 31.369,
+     "end": 31.669
+    },
+    {
+     "w": "it,",
+     "start": 31.669,
+     "end": 32.049
+    },
+    {
+     "w": "in",
+     "start": 32.049,
+     "end": 32.389
+    },
+    {
+     "w": "its",
+     "start": 32.389,
+     "end": 32.569
+    },
+    {
+     "w": "own",
+     "start": 32.569,
+     "end": 32.889
+    },
+    {
+     "w": "safety",
+     "start": 32.889,
+     "end": 33.269
+    },
+    {
+     "w": "report.",
+     "start": 33.269,
+     "end": 33.749
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The lesson: a smarter model isn't always a more careful one. The stop has to be built around it.",
+   "start": 34.457,
+   "end": 41.163,
+   "words": [
+    {
+     "w": "The",
+     "start": 34.457,
+     "end": 34.657
+    },
+    {
+     "w": "lesson:",
+     "start": 34.657,
+     "end": 35.037
+    },
+    {
+     "w": "a",
+     "start": 35.557,
+     "end": 35.617
+    },
+    {
+     "w": "smarter",
+     "start": 35.617,
+     "end": 35.977
+    },
+    {
+     "w": "model",
+     "start": 35.977,
+     "end": 36.417
+    },
+    {
+     "w": "isn't",
+     "start": 36.417,
+     "end": 36.917
+    },
+    {
+     "w": "always",
+     "start": 36.917,
+     "end": 37.297
+    },
+    {
+     "w": "a",
+     "start": 37.297,
+     "end": 37.557
+    },
+    {
+     "w": "more",
+     "start": 37.557,
+     "end": 37.817
+    },
+    {
+     "w": "careful",
+     "start": 37.817,
+     "end": 38.137
+    },
+    {
+     "w": "one.",
+     "start": 38.137,
+     "end": 38.497
+    },
+    {
+     "w": "The",
+     "start": 38.937,
+     "end": 39.117
+    },
+    {
+     "w": "stop",
+     "start": 39.117,
+     "end": 39.457
+    },
+    {
+     "w": "has",
+     "start": 39.457,
+     "end": 39.777
+    },
+    {
+     "w": "to",
+     "start": 39.777,
+     "end": 39.937
+    },
+    {
+     "w": "be",
+     "start": 39.937,
+     "end": 40.037
+    },
+    {
+     "w": "built",
+     "start": 40.037,
+     "end": 40.337
+    },
+    {
+     "w": "around",
+     "start": 40.337,
+     "end": 40.717
+    },
+    {
+     "w": "it.",
+     "start": 40.717,
+     "end": 40.997
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Anything that deletes, pays, or sends waits for a person to approve it.",
+   "start": 41.613,
+   "end": 47.114,
+   "words": [
+    {
+     "w": "Anything",
+     "start": 41.613,
+     "end": 42.113
+    },
+    {
+     "w": "that",
+     "start": 42.113,
+     "end": 42.373
+    },
+    {
+     "w": "deletes,",
+     "start": 42.373,
+     "end": 43.153
+    },
+    {
+     "w": "pays,",
+     "start": 43.353,
+     "end": 43.693
+    },
+    {
+     "w": "or",
+     "start": 43.693,
+     "end": 44.273
+    },
+    {
+     "w": "sends",
+     "start": 44.273,
+     "end": 44.693
+    },
+    {
+     "w": "waits",
+     "start": 44.993,
+     "end": 45.313
+    },
+    {
+     "w": "for",
+     "start": 45.313,
+     "end": 45.573
+    },
+    {
+     "w": "a",
+     "start": 45.573,
+     "end": 45.713
+    },
+    {
+     "w": "person",
+     "start": 45.713,
+     "end": 45.953
+    },
+    {
+     "w": "to",
+     "start": 45.953,
+     "end": 46.253
+    },
+    {
+     "w": "approve",
+     "start": 46.253,
+     "end": 46.673
+    },
+    {
+     "w": "it.",
+     "start": 46.673,
+     "end": 46.953
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "What could your agent do today without asking anyone?",
+   "start": 47.564,
+   "end": 51.51,
+   "words": [
+    {
+     "w": "What",
+     "start": 47.564,
+     "end": 47.884
+    },
+    {
+     "w": "could",
+     "start": 47.884,
+     "end": 48.084
+    },
+    {
+     "w": "your",
+     "start": 48.084,
+     "end": 48.304
+    },
+    {
+     "w": "agent",
+     "start": 48.304,
+     "end": 48.764
+    },
+    {
+     "w": "do",
+     "start": 48.764,
+     "end": 49.064
+    },
+    {
+     "w": "today",
+     "start": 49.064,
+     "end": 49.504
+    },
+    {
+     "w": "without",
+     "start": 49.504,
+     "end": 50.084
+    },
+    {
+     "w": "asking",
+     "start": 50.084,
+     "end": 50.704
+    },
+    {
+     "w": "anyone?",
+     "start": 50.704,
+     "end": 51.264
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents where a person approves what matters. The full course is on the Gennoor Tech channel.",
+   "start": 52.11,
+   "end": 59.35,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 52.11,
+     "end": 52.43
+    },
+    {
+     "w": "to",
+     "start": 52.43,
+     "end": 52.65
+    },
+    {
+     "w": "build",
+     "start": 52.65,
+     "end": 52.99
+    },
+    {
+     "w": "agents",
+     "start": 52.99,
+     "end": 53.51
+    },
+    {
+     "w": "where",
+     "start": 53.51,
+     "end": 54.01
+    },
+    {
+     "w": "a",
+     "start": 54.01,
+     "end": 54.25
+    },
+    {
+     "w": "person",
+     "start": 54.25,
+     "end": 54.61
+    },
+    {
+     "w": "approves",
+     "start": 54.61,
+     "end": 55.13
+    },
+    {
+     "w": "what",
+     "start": 55.13,
+     "end": 55.57
+    },
+    {
+     "w": "matters.",
+     "start": 55.57,
+     "end": 56.03
+    },
+    {
+     "w": "The",
+     "start": 56.65,
+     "end": 56.79
+    },
+    {
+     "w": "full",
+     "start": 56.79,
+     "end": 57.03
+    },
+    {
+     "w": "course",
+     "start": 57.03,
+     "end": 57.43
+    },
+    {
+     "w": "is",
+     "start": 57.43,
+     "end": 57.71
+    },
+    {
+     "w": "on",
+     "start": 57.71,
+     "end": 57.91
+    },
+    {
+     "w": "the",
+     "start": 57.91,
+     "end": 58.09
+    },
+    {
+     "w": "Gennoor",
+     "start": 58.09,
+     "end": 58.51
+    },
+    {
+     "w": "Tech",
+     "start": 58.51,
+     "end": 58.73
+    },
+    {
+     "w": "channel.",
+     "start": 58.73,
+     "end": 59.15
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 59.7,
+   "end": 64.598,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 59.7,
+     "end": 60.28
+    },
+    {
+     "w": "and",
+     "start": 60.28,
+     "end": 60.88
+    },
+    {
+     "w": "open",
+     "start": 60.88,
+     "end": 61.26
+    },
+    {
+     "w": "the",
+     "start": 61.26,
+     "end": 61.5
+    },
+    {
+     "w": "AI",
+     "start": 61.5,
+     "end": 61.98
+    },
+    {
+     "w": "Agents",
+     "start": 61.98,
+     "end": 62.48
+    },
+    {
+     "w": "That",
+     "start": 62.48,
+     "end": 62.86
+    },
+    {
+     "w": "Run",
+     "start": 62.86,
+     "end": 63.18
+    },
+    {
+     "w": "a",
+     "start": 63.18,
+     "end": 63.46
+    },
+    {
+     "w": "Business",
+     "start": 63.46,
+     "end": 63.8
+    },
+    {
+     "w": "playlist.",
+     "start": 63.8,
+     "end": 64.18
+    }
+   ]
+  }
+ ]
+}
