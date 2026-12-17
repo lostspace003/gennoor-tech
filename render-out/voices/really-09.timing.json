@@ -1,0 +1,958 @@
+{
+ "film": "really-09",
+ "duration": 91.961,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "A criminal's AI agent spent 54 hours inside a financial company.",
+   "start": 0.5,
+   "end": 6.671,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.5,
+     "end": 0.7
+    },
+    {
+     "w": "criminal's",
+     "start": 0.7,
+     "end": 1.46
+    },
+    {
+     "w": "AI",
+     "start": 1.46,
+     "end": 1.82
+    },
+    {
+     "w": "agent",
+     "start": 1.82,
+     "end": 2.34
+    },
+    {
+     "w": "spent",
+     "start": 2.34,
+     "end": 3.06
+    },
+    {
+     "w": "54",
+     "start": 3.06,
+     "end": 3.76
+    },
+    {
+     "w": "hours",
+     "start": 3.76,
+     "end": 4.22
+    },
+    {
+     "w": "inside",
+     "start": 4.22,
+     "end": 5.1
+    },
+    {
+     "w": "a",
+     "start": 5.1,
+     "end": 5.48
+    },
+    {
+     "w": "financial",
+     "start": 5.48,
+     "end": 5.98
+    },
+    {
+     "w": "company.",
+     "start": 5.98,
+     "end": 6.5
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "It didn't sleep. It didn't stop.",
+   "start": 7.021,
+   "end": 9.947,
+   "words": [
+    {
+     "w": "It",
+     "start": 7.021,
+     "end": 7.261
+    },
+    {
+     "w": "didn't",
+     "start": 7.261,
+     "end": 7.701
+    },
+    {
+     "w": "sleep.",
+     "start": 7.701,
+     "end": 7.941
+    },
+    {
+     "w": "It",
+     "start": 9.001,
+     "end": 9.141
+    },
+    {
+     "w": "didn't",
+     "start": 9.141,
+     "end": 9.521
+    },
+    {
+     "w": "stop.",
+     "start": 9.521,
+     "end": 9.801
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "It wrote more than 2,000 attack templates, and about 400 programs.",
+   "start": 10.447,
+   "end": 15.709,
+   "words": [
+    {
+     "w": "It",
+     "start": 10.447,
+     "end": 10.667
+    },
+    {
+     "w": "wrote",
+     "start": 10.667,
+     "end": 10.927
+    },
+    {
+     "w": "more",
+     "start": 10.927,
+     "end": 11.307
+    },
+    {
+     "w": "than",
+     "start": 11.307,
+     "end": 11.547
+    },
+    {
+     "w": "2,000",
+     "start": 11.547,
+     "end": 12.107
+    },
+    {
+     "w": "attack",
+     "start": 12.107,
+     "end": 12.727
+    },
+    {
+     "w": "templates,",
+     "start": 12.727,
+     "end": 13.247
+    },
+    {
+     "w": "and",
+     "start": 13.247,
+     "end": 13.847
+    },
+    {
+     "w": "about",
+     "start": 13.847,
+     "end": 14.087
+    },
+    {
+     "w": "400",
+     "start": 14.087,
+     "end": 14.707
+    },
+    {
+     "w": "programs.",
+     "start": 14.707,
+     "end": 15.287
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "It reached 15.6 million records. Group-IB couldn't confirm they were taken.",
+   "start": 16.059,
+   "end": 23.162,
+   "words": [
+    {
+     "w": "It",
+     "start": 16.059,
+     "end": 16.279
+    },
+    {
+     "w": "reached",
+     "start": 16.279,
+     "end": 16.699
+    },
+    {
+     "w": "15.6",
+     "start": 16.772,
+     "end": 17.429
+    },
+    {
+     "w": "million",
+     "start": 18.159,
+     "end": 18.439
+    },
+    {
+     "w": "records.",
+     "start": 18.439,
+     "end": 19.299
+    },
+    {
+     "w": "Group-IB",
+     "start": 19.385,
+     "end": 20.159
+    },
+    {
+     "w": "couldn't",
+     "start": 21.019,
+     "end": 21.839
+    },
+    {
+     "w": "confirm",
+     "start": 21.839,
+     "end": 22.239
+    },
+    {
+     "w": "they",
+     "start": 22.239,
+     "end": 22.519
+    },
+    {
+     "w": "were",
+     "start": 22.519,
+     "end": 22.659
+    },
+    {
+     "w": "taken.",
+     "start": 22.659,
+     "end": 22.939
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "We know this because investigators found the agent's own logs, on the attacker's server.",
+   "start": 23.512,
+   "end": 29.608,
+   "words": [
+    {
+     "w": "We",
+     "start": 23.512,
+     "end": 23.732
+    },
+    {
+     "w": "know",
+     "start": 23.732,
+     "end": 24.052
+    },
+    {
+     "w": "this",
+     "start": 24.052,
+     "end": 24.432
+    },
+    {
+     "w": "because",
+     "start": 24.432,
+     "end": 24.952
+    },
+    {
+     "w": "investigators",
+     "start": 24.952,
+     "end": 25.712
+    },
+    {
+     "w": "found",
+     "start": 25.712,
+     "end": 26.272
+    },
+    {
+     "w": "the",
+     "start": 26.272,
+     "end": 26.512
+    },
+    {
+     "w": "agent's",
+     "start": 26.512,
+     "end": 27.052
+    },
+    {
+     "w": "own",
+     "start": 27.052,
+     "end": 27.312
+    },
+    {
+     "w": "logs,",
+     "start": 27.312,
+     "end": 27.752
+    },
+    {
+     "w": "on",
+     "start": 27.752,
+     "end": 28.352
+    },
+    {
+     "w": "the",
+     "start": 28.352,
+     "end": 28.492
+    },
+    {
+     "w": "attacker's",
+     "start": 28.492,
+     "end": 29.052
+    },
+    {
+     "w": "server.",
+     "start": 29.052,
+     "end": 29.412
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "From August to early December, Group-IB counted 54 financial companies hit. In the first half of the year, it was 1.",
+   "start": 29.958,
+   "end": 39.854,
+   "words": [
+    {
+     "w": "From",
+     "start": 29.958,
+     "end": 30.218
+    },
+    {
+     "w": "August",
+     "start": 30.218,
+     "end": 30.558
+    },
+    {
+     "w": "to",
+     "start": 30.558,
+     "end": 30.838
+    },
+    {
+     "w": "early",
+     "start": 30.838,
+     "end": 31.158
+    },
+    {
+     "w": "December,",
+     "start": 31.158,
+     "end": 31.738
+    },
+    {
+     "w": "Group-IB",
+     "start": 31.787,
+     "end": 32.228
+    },
+    {
+     "w": "counted",
+     "start": 32.718,
+     "end": 33.278
+    },
+    {
+     "w": "54",
+     "start": 33.278,
+     "end": 34.278
+    },
+    {
+     "w": "financial",
+     "start": 34.278,
+     "end": 34.758
+    },
+    {
+     "w": "companies",
+     "start": 34.758,
+     "end": 35.518
+    },
+    {
+     "w": "hit.",
+     "start": 35.518,
+     "end": 35.838
+    },
+    {
+     "w": "In",
+     "start": 36.598,
+     "end": 36.718
+    },
+    {
+     "w": "the",
+     "start": 36.718,
+     "end": 36.858
+    },
+    {
+     "w": "first",
+     "start": 36.858,
+     "end": 37.138
+    },
+    {
+     "w": "half",
+     "start": 37.138,
+     "end": 37.558
+    },
+    {
+     "w": "of",
+     "start": 37.558,
+     "end": 37.778
+    },
+    {
+     "w": "the",
+     "start": 37.778,
+     "end": 37.918
+    },
+    {
+     "w": "year,",
+     "start": 37.918,
+     "end": 38.158
+    },
+    {
+     "w": "it",
+     "start": 38.538,
+     "end": 38.638
+    },
+    {
+     "w": "was",
+     "start": 38.638,
+     "end": 38.978
+    },
+    {
+     "w": "1.",
+     "start": 38.978,
+     "end": 39.638
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "One attacker went after 10 companies in 2 weeks, for $700 to $1,500 of computing.",
+   "start": 40.204,
+   "end": 48.111,
+   "words": [
+    {
+     "w": "One",
+     "start": 40.204,
+     "end": 40.504
+    },
+    {
+     "w": "attacker",
+     "start": 40.504,
+     "end": 41.004
+    },
+    {
+     "w": "went",
+     "start": 41.004,
+     "end": 41.464
+    },
+    {
+     "w": "after",
+     "start": 41.464,
+     "end": 41.884
+    },
+    {
+     "w": "10",
+     "start": 41.884,
+     "end": 42.164
+    },
+    {
+     "w": "companies",
+     "start": 42.164,
+     "end": 42.724
+    },
+    {
+     "w": "in",
+     "start": 42.724,
+     "end": 43.324
+    },
+    {
+     "w": "2",
+     "start": 43.324,
+     "end": 43.584
+    },
+    {
+     "w": "weeks,",
+     "start": 43.584,
+     "end": 43.904
+    },
+    {
+     "w": "for",
+     "start": 43.904,
+     "end": 44.604
+    },
+    {
+     "w": "$700",
+     "start": 44.604,
+     "end": 45.204
+    },
+    {
+     "w": "to",
+     "start": 45.204,
+     "end": 45.544
+    },
+    {
+     "w": "$1,500",
+     "start": 45.544,
+     "end": 46.064
+    },
+    {
+     "w": "of",
+     "start": 46.064,
+     "end": 47.344
+    },
+    {
+     "w": "computing.",
+     "start": 47.344,
+     "end": 47.784
+    }
+   ]
+  },
+  {
+   "id": "l07f",
+   "text": "And it's growing. Deloitte expects fraud made possible by AI to cost America $40 billion by 2027, up from $12.3 billion in 2023.",
+   "start": 48.461,
+   "end": 60.558,
+   "words": [
+    {
+     "w": "And",
+     "start": 48.461,
+     "end": 48.621
+    },
+    {
+     "w": "it's",
+     "start": 48.621,
+     "end": 48.881
+    },
+    {
+     "w": "growing.",
+     "start": 48.881,
+     "end": 49.261
+    },
+    {
+     "w": "Deloitte",
+     "start": 49.801,
+     "end": 50.101
+    },
+    {
+     "w": "expects",
+     "start": 50.101,
+     "end": 50.601
+    },
+    {
+     "w": "fraud",
+     "start": 50.601,
+     "end": 51.121
+    },
+    {
+     "w": "made",
+     "start": 51.121,
+     "end": 51.421
+    },
+    {
+     "w": "possible",
+     "start": 51.421,
+     "end": 51.941
+    },
+    {
+     "w": "by",
+     "start": 51.941,
+     "end": 52.261
+    },
+    {
+     "w": "AI",
+     "start": 52.261,
+     "end": 52.781
+    },
+    {
+     "w": "to",
+     "start": 52.781,
+     "end": 53.321
+    },
+    {
+     "w": "cost",
+     "start": 53.321,
+     "end": 53.661
+    },
+    {
+     "w": "America",
+     "start": 53.661,
+     "end": 54.061
+    },
+    {
+     "w": "$40",
+     "start": 54.061,
+     "end": 54.621
+    },
+    {
+     "w": "billion",
+     "start": 54.621,
+     "end": 55.061
+    },
+    {
+     "w": "by",
+     "start": 55.241,
+     "end": 55.641
+    },
+    {
+     "w": "2027,",
+     "start": 55.641,
+     "end": 56.781
+    },
+    {
+     "w": "up",
+     "start": 56.961,
+     "end": 57.341
+    },
+    {
+     "w": "from",
+     "start": 57.341,
+     "end": 57.621
+    },
+    {
+     "w": "$12.3",
+     "start": 57.671,
+     "end": 58.121
+    },
+    {
+     "w": "billion",
+     "start": 58.621,
+     "end": 58.901
+    },
+    {
+     "w": "in",
+     "start": 58.901,
+     "end": 59.381
+    },
+    {
+     "w": "2023.",
+     "start": 59.381,
+     "end": 60.361
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: an attacker's agent works around the clock, so your watching has to work around the clock too.",
+   "start": 61.008,
+   "end": 68.225,
+   "words": [
+    {
+     "w": "The",
+     "start": 61.008,
+     "end": 61.248
+    },
+    {
+     "w": "lesson:",
+     "start": 61.248,
+     "end": 61.668
+    },
+    {
+     "w": "an",
+     "start": 62.328,
+     "end": 62.428
+    },
+    {
+     "w": "attacker's",
+     "start": 62.428,
+     "end": 63.068
+    },
+    {
+     "w": "agent",
+     "start": 63.068,
+     "end": 63.428
+    },
+    {
+     "w": "works",
+     "start": 63.428,
+     "end": 63.908
+    },
+    {
+     "w": "around",
+     "start": 63.908,
+     "end": 64.348
+    },
+    {
+     "w": "the",
+     "start": 64.348,
+     "end": 64.548
+    },
+    {
+     "w": "clock,",
+     "start": 64.548,
+     "end": 64.808
+    },
+    {
+     "w": "so",
+     "start": 65.388,
+     "end": 65.628
+    },
+    {
+     "w": "your",
+     "start": 65.628,
+     "end": 65.768
+    },
+    {
+     "w": "watching",
+     "start": 65.768,
+     "end": 66.168
+    },
+    {
+     "w": "has",
+     "start": 66.168,
+     "end": 66.548
+    },
+    {
+     "w": "to",
+     "start": 66.548,
+     "end": 66.708
+    },
+    {
+     "w": "work",
+     "start": 66.708,
+     "end": 66.948
+    },
+    {
+     "w": "around",
+     "start": 66.948,
+     "end": 67.288
+    },
+    {
+     "w": "the",
+     "start": 67.288,
+     "end": 67.488
+    },
+    {
+     "w": "clock",
+     "start": 67.488,
+     "end": 67.688
+    },
+    {
+     "w": "too.",
+     "start": 67.688,
+     "end": 68.008
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "If an AI was inside your systems right now, how many hours before you'd know?",
+   "start": 68.675,
+   "end": 74.916,
+   "words": [
+    {
+     "w": "If",
+     "start": 68.675,
+     "end": 68.875
+    },
+    {
+     "w": "an",
+     "start": 68.875,
+     "end": 69.095
+    },
+    {
+     "w": "AI",
+     "start": 69.095,
+     "end": 69.615
+    },
+    {
+     "w": "was",
+     "start": 69.615,
+     "end": 70.055
+    },
+    {
+     "w": "inside",
+     "start": 70.055,
+     "end": 70.695
+    },
+    {
+     "w": "your",
+     "start": 70.695,
+     "end": 70.975
+    },
+    {
+     "w": "systems",
+     "start": 70.975,
+     "end": 71.455
+    },
+    {
+     "w": "right",
+     "start": 71.455,
+     "end": 71.775
+    },
+    {
+     "w": "now,",
+     "start": 71.775,
+     "end": 72.215
+    },
+    {
+     "w": "how",
+     "start": 72.755,
+     "end": 72.995
+    },
+    {
+     "w": "many",
+     "start": 72.995,
+     "end": 73.315
+    },
+    {
+     "w": "hours",
+     "start": 73.315,
+     "end": 73.695
+    },
+    {
+     "w": "before",
+     "start": 73.695,
+     "end": 74.155
+    },
+    {
+     "w": "you'd",
+     "start": 74.155,
+     "end": 74.515
+    },
+    {
+     "w": "know?",
+     "start": 74.515,
+     "end": 74.755
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to design AI agents, and the guards around them. The full course is on the Gennoor Tech channel.",
+   "start": 75.516,
+   "end": 83.49,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 75.516,
+     "end": 75.836
+    },
+    {
+     "w": "to",
+     "start": 75.836,
+     "end": 76.036
+    },
+    {
+     "w": "design",
+     "start": 76.036,
+     "end": 76.476
+    },
+    {
+     "w": "AI",
+     "start": 76.476,
+     "end": 77.156
+    },
+    {
+     "w": "agents,",
+     "start": 77.156,
+     "end": 77.656
+    },
+    {
+     "w": "and",
+     "start": 77.656,
+     "end": 78.296
+    },
+    {
+     "w": "the",
+     "start": 78.296,
+     "end": 78.436
+    },
+    {
+     "w": "guards",
+     "start": 78.436,
+     "end": 78.696
+    },
+    {
+     "w": "around",
+     "start": 78.696,
+     "end": 79.096
+    },
+    {
+     "w": "them.",
+     "start": 79.096,
+     "end": 79.616
+    },
+    {
+     "w": "The",
+     "start": 80.176,
+     "end": 80.436
+    },
+    {
+     "w": "full",
+     "start": 80.436,
+     "end": 80.676
+    },
+    {
+     "w": "course",
+     "start": 80.676,
+     "end": 81.116
+    },
+    {
+     "w": "is",
+     "start": 81.116,
+     "end": 81.696
+    },
+    {
+     "w": "on",
+     "start": 81.696,
+     "end": 81.916
+    },
+    {
+     "w": "the",
+     "start": 81.916,
+     "end": 82.076
+    },
+    {
+     "w": "Gennoor",
+     "start": 82.076,
+     "end": 82.616
+    },
+    {
+     "w": "Tech",
+     "start": 82.616,
+     "end": 82.896
+    },
+    {
+     "w": "channel.",
+     "start": 82.896,
+     "end": 83.176
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-500 playlist.",
+   "start": 83.84,
+   "end": 88.261,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 83.84,
+     "end": 84.62
+    },
+    {
+     "w": "and",
+     "start": 84.62,
+     "end": 85.3
+    },
+    {
+     "w": "open",
+     "start": 85.3,
+     "end": 85.7
+    },
+    {
+     "w": "the",
+     "start": 85.7,
+     "end": 85.94
+    },
+    {
+     "w": "AI-500",
+     "start": 86.006,
+     "end": 86.6
+    },
+    {
+     "w": "playlist.",
+     "start": 87.26,
+     "end": 87.7
+    }
+   ]
+  }
+ ]
+}
