@@ -1,0 +1,719 @@
+{
+ "film": "really-05",
+ "duration": 62.367,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Some attackers won't steal your data. They'll steal your budget.",
+   "start": 0.5,
+   "end": 4.95,
+   "words": [
+    {
+     "w": "Some",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "w": "attackers",
+     "start": 0.82,
+     "end": 1.32
+    },
+    {
+     "w": "won't",
+     "start": 1.32,
+     "end": 1.9
+    },
+    {
+     "w": "steal",
+     "start": 1.9,
+     "end": 2.18
+    },
+    {
+     "w": "your",
+     "start": 2.18,
+     "end": 2.42
+    },
+    {
+     "w": "data.",
+     "start": 2.42,
+     "end": 2.76
+    },
+    {
+     "w": "They'll",
+     "start": 3.54,
+     "end": 3.74
+    },
+    {
+     "w": "steal",
+     "start": 3.74,
+     "end": 4.04
+    },
+    {
+     "w": "your",
+     "start": 4.04,
+     "end": 4.3
+    },
+    {
+     "w": "budget.",
+     "start": 4.3,
+     "end": 4.58
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Gartner predicts that by 2030, 8 in 10 companies with AI open to the public will face a cost exhaustion attack.",
+   "start": 5.4,
+   "end": 13.612,
+   "words": [
+    {
+     "w": "Gartner",
+     "start": 5.4,
+     "end": 5.84
+    },
+    {
+     "w": "predicts",
+     "start": 5.84,
+     "end": 6.22
+    },
+    {
+     "w": "that",
+     "start": 6.22,
+     "end": 6.56
+    },
+    {
+     "w": "by",
+     "start": 6.56,
+     "end": 6.68
+    },
+    {
+     "w": "2030,",
+     "start": 6.68,
+     "end": 7.38
+    },
+    {
+     "w": "8",
+     "start": 8.12,
+     "end": 8.26
+    },
+    {
+     "w": "in",
+     "start": 8.26,
+     "end": 8.42
+    },
+    {
+     "w": "10",
+     "start": 8.42,
+     "end": 8.68
+    },
+    {
+     "w": "companies",
+     "start": 8.68,
+     "end": 9.2
+    },
+    {
+     "w": "with",
+     "start": 9.2,
+     "end": 9.5
+    },
+    {
+     "w": "AI",
+     "start": 9.5,
+     "end": 9.84
+    },
+    {
+     "w": "open",
+     "start": 9.84,
+     "end": 10.28
+    },
+    {
+     "w": "to",
+     "start": 10.28,
+     "end": 10.46
+    },
+    {
+     "w": "the",
+     "start": 10.46,
+     "end": 10.58
+    },
+    {
+     "w": "public",
+     "start": 10.58,
+     "end": 10.92
+    },
+    {
+     "w": "will",
+     "start": 10.92,
+     "end": 11.42
+    },
+    {
+     "w": "face",
+     "start": 11.42,
+     "end": 11.7
+    },
+    {
+     "w": "a",
+     "start": 11.7,
+     "end": 11.96
+    },
+    {
+     "w": "cost",
+     "start": 11.96,
+     "end": 12.26
+    },
+    {
+     "w": "exhaustion",
+     "start": 12.26,
+     "end": 12.98
+    },
+    {
+     "w": "attack.",
+     "start": 12.98,
+     "end": 13.34
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Here's how it works. Every answer your chatbot gives costs you money.",
+   "start": 13.962,
+   "end": 19.34,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 13.962,
+     "end": 14.422
+    },
+    {
+     "w": "how",
+     "start": 14.422,
+     "end": 14.642
+    },
+    {
+     "w": "it",
+     "start": 14.642,
+     "end": 14.882
+    },
+    {
+     "w": "works.",
+     "start": 14.882,
+     "end": 15.302
+    },
+    {
+     "w": "Every",
+     "start": 15.982,
+     "end": 16.302
+    },
+    {
+     "w": "answer",
+     "start": 16.302,
+     "end": 16.702
+    },
+    {
+     "w": "your",
+     "start": 16.702,
+     "end": 17.042
+    },
+    {
+     "w": "chatbot",
+     "start": 17.042,
+     "end": 17.602
+    },
+    {
+     "w": "gives",
+     "start": 17.602,
+     "end": 17.982
+    },
+    {
+     "w": "costs",
+     "start": 17.982,
+     "end": 18.502
+    },
+    {
+     "w": "you",
+     "start": 18.502,
+     "end": 18.862
+    },
+    {
+     "w": "money.",
+     "start": 18.862,
+     "end": 19.062
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "So an attacker sends it long questions, thousands of them, all night.",
+   "start": 19.69,
+   "end": 25.333,
+   "words": [
+    {
+     "w": "So",
+     "start": 19.69,
+     "end": 20.09
+    },
+    {
+     "w": "an",
+     "start": 20.57,
+     "end": 20.69
+    },
+    {
+     "w": "attacker",
+     "start": 20.69,
+     "end": 21.03
+    },
+    {
+     "w": "sends",
+     "start": 21.03,
+     "end": 21.49
+    },
+    {
+     "w": "it",
+     "start": 21.49,
+     "end": 21.79
+    },
+    {
+     "w": "long",
+     "start": 21.79,
+     "end": 22.11
+    },
+    {
+     "w": "questions,",
+     "start": 22.11,
+     "end": 22.79
+    },
+    {
+     "w": "thousands",
+     "start": 23.37,
+     "end": 23.59
+    },
+    {
+     "w": "of",
+     "start": 23.59,
+     "end": 23.89
+    },
+    {
+     "w": "them,",
+     "start": 23.89,
+     "end": 24.21
+    },
+    {
+     "w": "all",
+     "start": 24.37,
+     "end": 24.69
+    },
+    {
+     "w": "night.",
+     "start": 24.69,
+     "end": 25.07
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Nothing breaks. Nothing is stolen. Your bill just keeps climbing.",
+   "start": 25.683,
+   "end": 30.732,
+   "words": [
+    {
+     "w": "Nothing",
+     "start": 25.683,
+     "end": 26.063
+    },
+    {
+     "w": "breaks.",
+     "start": 26.063,
+     "end": 26.423
+    },
+    {
+     "w": "Nothing",
+     "start": 27.263,
+     "end": 27.523
+    },
+    {
+     "w": "is",
+     "start": 27.523,
+     "end": 27.863
+    },
+    {
+     "w": "stolen.",
+     "start": 27.863,
+     "end": 28.303
+    },
+    {
+     "w": "Your",
+     "start": 28.843,
+     "end": 28.943
+    },
+    {
+     "w": "bill",
+     "start": 28.943,
+     "end": 29.283
+    },
+    {
+     "w": "just",
+     "start": 29.283,
+     "end": 29.683
+    },
+    {
+     "w": "keeps",
+     "start": 29.683,
+     "end": 30.043
+    },
+    {
+     "w": "climbing.",
+     "start": 30.043,
+     "end": 30.443
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The lesson: put a limit on every AI the public can reach, and watch what it spends, every day.",
+   "start": 31.182,
+   "end": 39.101,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.182,
+     "end": 31.422
+    },
+    {
+     "w": "lesson:",
+     "start": 31.422,
+     "end": 31.842
+    },
+    {
+     "w": "put",
+     "start": 32.422,
+     "end": 32.562
+    },
+    {
+     "w": "a",
+     "start": 32.562,
+     "end": 32.802
+    },
+    {
+     "w": "limit",
+     "start": 32.802,
+     "end": 33.082
+    },
+    {
+     "w": "on",
+     "start": 33.082,
+     "end": 33.422
+    },
+    {
+     "w": "every",
+     "start": 33.422,
+     "end": 33.982
+    },
+    {
+     "w": "AI",
+     "start": 33.982,
+     "end": 34.462
+    },
+    {
+     "w": "the",
+     "start": 34.462,
+     "end": 34.782
+    },
+    {
+     "w": "public",
+     "start": 34.782,
+     "end": 35.062
+    },
+    {
+     "w": "can",
+     "start": 35.062,
+     "end": 35.382
+    },
+    {
+     "w": "reach,",
+     "start": 35.382,
+     "end": 35.882
+    },
+    {
+     "w": "and",
+     "start": 35.882,
+     "end": 36.342
+    },
+    {
+     "w": "watch",
+     "start": 36.342,
+     "end": 36.682
+    },
+    {
+     "w": "what",
+     "start": 36.682,
+     "end": 36.962
+    },
+    {
+     "w": "it",
+     "start": 36.962,
+     "end": 37.142
+    },
+    {
+     "w": "spends,",
+     "start": 37.142,
+     "end": 37.622
+    },
+    {
+     "w": "every",
+     "start": 37.622,
+     "end": 38.662
+    },
+    {
+     "w": "day.",
+     "start": 38.662,
+     "end": 38.962
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "If someone asked your chatbot a million questions tonight, who would notice?",
+   "start": 39.551,
+   "end": 44.449,
+   "words": [
+    {
+     "w": "If",
+     "start": 39.551,
+     "end": 39.751
+    },
+    {
+     "w": "someone",
+     "start": 39.751,
+     "end": 40.151
+    },
+    {
+     "w": "asked",
+     "start": 40.151,
+     "end": 40.571
+    },
+    {
+     "w": "your",
+     "start": 40.571,
+     "end": 40.811
+    },
+    {
+     "w": "chatbot",
+     "start": 40.811,
+     "end": 41.411
+    },
+    {
+     "w": "a",
+     "start": 41.411,
+     "end": 41.651
+    },
+    {
+     "w": "million",
+     "start": 41.651,
+     "end": 41.911
+    },
+    {
+     "w": "questions",
+     "start": 41.911,
+     "end": 42.371
+    },
+    {
+     "w": "tonight,",
+     "start": 42.371,
+     "end": 42.991
+    },
+    {
+     "w": "who",
+     "start": 43.351,
+     "end": 43.571
+    },
+    {
+     "w": "would",
+     "start": 43.571,
+     "end": 43.751
+    },
+    {
+     "w": "notice?",
+     "start": 43.751,
+     "end": 44.111
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Learn to build AI that stays safe, and inside its budget, in the course linked below.",
+   "start": 45.049,
+   "end": 51.548,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 45.049,
+     "end": 45.369
+    },
+    {
+     "w": "to",
+     "start": 45.369,
+     "end": 45.609
+    },
+    {
+     "w": "build",
+     "start": 45.609,
+     "end": 45.889
+    },
+    {
+     "w": "AI",
+     "start": 45.889,
+     "end": 46.469
+    },
+    {
+     "w": "that",
+     "start": 46.469,
+     "end": 47.109
+    },
+    {
+     "w": "stays",
+     "start": 47.109,
+     "end": 47.449
+    },
+    {
+     "w": "safe,",
+     "start": 47.449,
+     "end": 47.909
+    },
+    {
+     "w": "and",
+     "start": 47.909,
+     "end": 48.409
+    },
+    {
+     "w": "inside",
+     "start": 48.409,
+     "end": 48.949
+    },
+    {
+     "w": "its",
+     "start": 48.949,
+     "end": 49.189
+    },
+    {
+     "w": "budget,",
+     "start": 49.189,
+     "end": 49.589
+    },
+    {
+     "w": "in",
+     "start": 49.589,
+     "end": 50.169
+    },
+    {
+     "w": "the",
+     "start": 50.169,
+     "end": 50.309
+    },
+    {
+     "w": "course",
+     "start": 50.309,
+     "end": 50.589
+    },
+    {
+     "w": "linked",
+     "start": 50.589,
+     "end": 50.949
+    },
+    {
+     "w": "below.",
+     "start": 50.949,
+     "end": 51.349
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company.",
+   "start": 51.898,
+   "end": 58.867,
+   "words": [
+    {
+     "w": "This",
+     "start": 51.898,
+     "end": 52.138
+    },
+    {
+     "w": "is",
+     "start": 52.138,
+     "end": 52.338
+    },
+    {
+     "w": "what's",
+     "start": 52.338,
+     "end": 52.718
+    },
+    {
+     "w": "coming.",
+     "start": 52.718,
+     "end": 53.058
+    },
+    {
+     "w": "Subscribe,",
+     "start": 53.658,
+     "end": 54.118
+    },
+    {
+     "w": "so",
+     "start": 54.578,
+     "end": 54.878
+    },
+    {
+     "w": "the",
+     "start": 54.878,
+     "end": 55.038
+    },
+    {
+     "w": "next",
+     "start": 55.038,
+     "end": 55.298
+    },
+    {
+     "w": "one",
+     "start": 55.298,
+     "end": 55.698
+    },
+    {
+     "w": "reaches",
+     "start": 55.698,
+     "end": 56.258
+    },
+    {
+     "w": "you",
+     "start": 56.258,
+     "end": 56.738
+    },
+    {
+     "w": "before",
+     "start": 56.738,
+     "end": 57.318
+    },
+    {
+     "w": "it",
+     "start": 57.318,
+     "end": 57.598
+    },
+    {
+     "w": "reaches",
+     "start": 57.598,
+     "end": 57.938
+    },
+    {
+     "w": "your",
+     "start": 57.938,
+     "end": 58.178
+    },
+    {
+     "w": "company.",
+     "start": 58.178,
+     "end": 58.498
+    }
+   ]
+  }
+ ]
+}
