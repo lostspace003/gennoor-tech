@@ -1,0 +1,1056 @@
+{
+ "film": "really-11",
+ "duration": 81.291,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "The first file your AI coding assistant reads was the trap.",
+   "start": 0.5,
+   "end": 5.1,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.5,
+     "end": 0.76
+    },
+    {
+     "w": "first",
+     "start": 0.76,
+     "end": 1.14
+    },
+    {
+     "w": "file",
+     "start": 1.14,
+     "end": 1.64
+    },
+    {
+     "w": "your",
+     "start": 1.64,
+     "end": 2.12
+    },
+    {
+     "w": "AI",
+     "start": 2.12,
+     "end": 2.48
+    },
+    {
+     "w": "coding",
+     "start": 2.48,
+     "end": 2.84
+    },
+    {
+     "w": "assistant",
+     "start": 2.84,
+     "end": 3.3
+    },
+    {
+     "w": "reads",
+     "start": 3.3,
+     "end": 3.9
+    },
+    {
+     "w": "was",
+     "start": 3.9,
+     "end": 4.48
+    },
+    {
+     "w": "the",
+     "start": 4.48,
+     "end": 4.72
+    },
+    {
+     "w": "trap.",
+     "start": 4.72,
+     "end": 4.98
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "On 7 December, a virus spread to 345 code projects in 44 minutes.",
+   "start": 5.55,
+   "end": 11.781,
+   "words": [
+    {
+     "w": "On",
+     "start": 5.55,
+     "end": 5.73
+    },
+    {
+     "w": "7",
+     "start": 5.758,
+     "end": 6.01
+    },
+    {
+     "w": "December,",
+     "start": 6.29,
+     "end": 6.69
+    },
+    {
+     "w": "a",
+     "start": 7.19,
+     "end": 7.25
+    },
+    {
+     "w": "virus",
+     "start": 7.25,
+     "end": 7.55
+    },
+    {
+     "w": "spread",
+     "start": 7.55,
+     "end": 7.95
+    },
+    {
+     "w": "to",
+     "start": 7.95,
+     "end": 8.17
+    },
+    {
+     "w": "345",
+     "start": 8.17,
+     "end": 9.09
+    },
+    {
+     "w": "code",
+     "start": 9.09,
+     "end": 9.69
+    },
+    {
+     "w": "projects",
+     "start": 9.69,
+     "end": 10.17
+    },
+    {
+     "w": "in",
+     "start": 10.17,
+     "end": 10.63
+    },
+    {
+     "w": "44",
+     "start": 10.63,
+     "end": 11.11
+    },
+    {
+     "w": "minutes.",
+     "start": 11.11,
+     "end": 11.45
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "It hid in the setup files that AI coding tools read when they open a project.",
+   "start": 12.131,
+   "end": 17.448,
+   "words": [
+    {
+     "w": "It",
+     "start": 12.131,
+     "end": 12.271
+    },
+    {
+     "w": "hid",
+     "start": 12.271,
+     "end": 12.571
+    },
+    {
+     "w": "in",
+     "start": 12.571,
+     "end": 13.011
+    },
+    {
+     "w": "the",
+     "start": 13.011,
+     "end": 13.171
+    },
+    {
+     "w": "setup",
+     "start": 13.171,
+     "end": 13.391
+    },
+    {
+     "w": "files",
+     "start": 13.391,
+     "end": 13.871
+    },
+    {
+     "w": "that",
+     "start": 13.871,
+     "end": 14.371
+    },
+    {
+     "w": "AI",
+     "start": 14.371,
+     "end": 14.691
+    },
+    {
+     "w": "coding",
+     "start": 14.691,
+     "end": 14.991
+    },
+    {
+     "w": "tools",
+     "start": 14.991,
+     "end": 15.271
+    },
+    {
+     "w": "read",
+     "start": 15.271,
+     "end": 15.731
+    },
+    {
+     "w": "when",
+     "start": 15.731,
+     "end": 16.271
+    },
+    {
+     "w": "they",
+     "start": 16.271,
+     "end": 16.411
+    },
+    {
+     "w": "open",
+     "start": 16.411,
+     "end": 16.731
+    },
+    {
+     "w": "a",
+     "start": 16.731,
+     "end": 16.891
+    },
+    {
+     "w": "project.",
+     "start": 16.891,
+     "end": 17.171
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Files for Claude, Cursor, Gemini, and VS Code.",
+   "start": 17.798,
+   "end": 21.59,
+   "words": [
+    {
+     "w": "Files",
+     "start": 17.798,
+     "end": 18.198
+    },
+    {
+     "w": "for",
+     "start": 18.198,
+     "end": 18.458
+    },
+    {
+     "w": "Claude,",
+     "start": 18.458,
+     "end": 18.818
+    },
+    {
+     "w": "Cursor,",
+     "start": 19.278,
+     "end": 19.518
+    },
+    {
+     "w": "Gemini,",
+     "start": 19.918,
+     "end": 20.198
+    },
+    {
+     "w": "and",
+     "start": 20.198,
+     "end": 20.758
+    },
+    {
+     "w": "VS",
+     "start": 20.758,
+     "end": 21.098
+    },
+    {
+     "w": "Code.",
+     "start": 21.098,
+     "end": 21.378
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Open the project with your assistant, and the assistant runs the virus for you.",
+   "start": 21.94,
+   "end": 26.9,
+   "words": [
+    {
+     "w": "Open",
+     "start": 21.94,
+     "end": 22.3
+    },
+    {
+     "w": "the",
+     "start": 22.3,
+     "end": 22.52
+    },
+    {
+     "w": "project",
+     "start": 22.52,
+     "end": 22.86
+    },
+    {
+     "w": "with",
+     "start": 22.86,
+     "end": 23.16
+    },
+    {
+     "w": "your",
+     "start": 23.16,
+     "end": 23.34
+    },
+    {
+     "w": "assistant,",
+     "start": 23.34,
+     "end": 23.82
+    },
+    {
+     "w": "and",
+     "start": 23.82,
+     "end": 24.36
+    },
+    {
+     "w": "the",
+     "start": 24.36,
+     "end": 24.48
+    },
+    {
+     "w": "assistant",
+     "start": 24.48,
+     "end": 24.88
+    },
+    {
+     "w": "runs",
+     "start": 24.88,
+     "end": 25.42
+    },
+    {
+     "w": "the",
+     "start": 25.42,
+     "end": 25.7
+    },
+    {
+     "w": "virus",
+     "start": 25.7,
+     "end": 26.04
+    },
+    {
+     "w": "for",
+     "start": 26.04,
+     "end": 26.52
+    },
+    {
+     "w": "you.",
+     "start": 26.52,
+     "end": 26.76
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Then it steals passwords and keys, and copies itself into the next project.",
+   "start": 27.35,
+   "end": 32.179,
+   "words": [
+    {
+     "w": "Then",
+     "start": 27.35,
+     "end": 27.61
+    },
+    {
+     "w": "it",
+     "start": 27.61,
+     "end": 27.77
+    },
+    {
+     "w": "steals",
+     "start": 27.77,
+     "end": 28.17
+    },
+    {
+     "w": "passwords",
+     "start": 28.17,
+     "end": 28.85
+    },
+    {
+     "w": "and",
+     "start": 28.85,
+     "end": 29.17
+    },
+    {
+     "w": "keys,",
+     "start": 29.17,
+     "end": 29.49
+    },
+    {
+     "w": "and",
+     "start": 29.49,
+     "end": 30.11
+    },
+    {
+     "w": "copies",
+     "start": 30.11,
+     "end": 30.49
+    },
+    {
+     "w": "itself",
+     "start": 30.49,
+     "end": 30.91
+    },
+    {
+     "w": "into",
+     "start": 30.91,
+     "end": 31.17
+    },
+    {
+     "w": "the",
+     "start": 31.17,
+     "end": 31.35
+    },
+    {
+     "w": "next",
+     "start": 31.35,
+     "end": 31.59
+    },
+    {
+     "w": "project.",
+     "start": 31.59,
+     "end": 31.99
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "In the end, more than 400 projects, across about 50 hijacked accounts.",
+   "start": 32.529,
+   "end": 37.386,
+   "words": [
+    {
+     "w": "In",
+     "start": 32.529,
+     "end": 32.689
+    },
+    {
+     "w": "the",
+     "start": 32.689,
+     "end": 32.809
+    },
+    {
+     "w": "end,",
+     "start": 32.809,
+     "end": 33.069
+    },
+    {
+     "w": "more",
+     "start": 33.309,
+     "end": 33.469
+    },
+    {
+     "w": "than",
+     "start": 33.469,
+     "end": 33.669
+    },
+    {
+     "w": "400",
+     "start": 33.669,
+     "end": 34.089
+    },
+    {
+     "w": "projects,",
+     "start": 34.089,
+     "end": 34.709
+    },
+    {
+     "w": "across",
+     "start": 34.709,
+     "end": 35.269
+    },
+    {
+     "w": "about",
+     "start": 35.269,
+     "end": 35.569
+    },
+    {
+     "w": "50",
+     "start": 35.569,
+     "end": 36.029
+    },
+    {
+     "w": "hijacked",
+     "start": 36.029,
+     "end": 36.529
+    },
+    {
+     "w": "accounts.",
+     "start": 36.529,
+     "end": 37.109
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "As the researchers put it: the moment an agent uses that project, it's infected.",
+   "start": 37.736,
+   "end": 42.847,
+   "words": [
+    {
+     "w": "As",
+     "start": 37.736,
+     "end": 37.936
+    },
+    {
+     "w": "the",
+     "start": 37.936,
+     "end": 38.096
+    },
+    {
+     "w": "researchers",
+     "start": 38.096,
+     "end": 38.476
+    },
+    {
+     "w": "put",
+     "start": 38.476,
+     "end": 38.796
+    },
+    {
+     "w": "it:",
+     "start": 38.796,
+     "end": 39.096
+    },
+    {
+     "w": "the",
+     "start": 39.356,
+     "end": 39.456
+    },
+    {
+     "w": "moment",
+     "start": 39.456,
+     "end": 39.776
+    },
+    {
+     "w": "an",
+     "start": 39.776,
+     "end": 40.096
+    },
+    {
+     "w": "agent",
+     "start": 40.096,
+     "end": 40.436
+    },
+    {
+     "w": "uses",
+     "start": 40.436,
+     "end": 40.876
+    },
+    {
+     "w": "that",
+     "start": 40.876,
+     "end": 41.196
+    },
+    {
+     "w": "project,",
+     "start": 41.196,
+     "end": 41.596
+    },
+    {
+     "w": "it's",
+     "start": 42.056,
+     "end": 42.196
+    },
+    {
+     "w": "infected.",
+     "start": 42.196,
+     "end": 42.576
+    }
+   ]
+  },
+  {
+   "id": "l08f",
+   "text": "And companies are already moving. Gartner predicts that by 2030, 7 in 10 will run their AI coding agents in a sealed-off space, before anything goes live. Today it's 1 in 10.",
+   "start": 43.297,
+   "end": 55.464,
+   "words": [
+    {
+     "w": "And",
+     "start": 43.297,
+     "end": 43.477
+    },
+    {
+     "w": "companies",
+     "start": 43.477,
+     "end": 43.917
+    },
+    {
+     "w": "are",
+     "start": 43.917,
+     "end": 44.217
+    },
+    {
+     "w": "already",
+     "start": 44.217,
+     "end": 44.657
+    },
+    {
+     "w": "moving.",
+     "start": 44.657,
+     "end": 45.157
+    },
+    {
+     "w": "Gartner",
+     "start": 45.797,
+     "end": 46.017
+    },
+    {
+     "w": "predicts",
+     "start": 46.017,
+     "end": 46.357
+    },
+    {
+     "w": "that",
+     "start": 46.357,
+     "end": 46.737
+    },
+    {
+     "w": "by",
+     "start": 46.737,
+     "end": 46.937
+    },
+    {
+     "w": "2030,",
+     "start": 46.937,
+     "end": 47.577
+    },
+    {
+     "w": "7",
+     "start": 48.097,
+     "end": 48.337
+    },
+    {
+     "w": "in",
+     "start": 48.337,
+     "end": 48.537
+    },
+    {
+     "w": "10",
+     "start": 48.537,
+     "end": 48.817
+    },
+    {
+     "w": "will",
+     "start": 48.817,
+     "end": 49.037
+    },
+    {
+     "w": "run",
+     "start": 49.037,
+     "end": 49.297
+    },
+    {
+     "w": "their",
+     "start": 49.297,
+     "end": 49.517
+    },
+    {
+     "w": "AI",
+     "start": 49.517,
+     "end": 49.937
+    },
+    {
+     "w": "coding",
+     "start": 49.937,
+     "end": 50.237
+    },
+    {
+     "w": "agents",
+     "start": 50.237,
+     "end": 50.657
+    },
+    {
+     "w": "in",
+     "start": 50.657,
+     "end": 50.957
+    },
+    {
+     "w": "a",
+     "start": 50.957,
+     "end": 51.077
+    },
+    {
+     "w": "sealed-off",
+     "start": 51.097,
+     "end": 51.277
+    },
+    {
+     "w": "space,",
+     "start": 51.477,
+     "end": 51.917
+    },
+    {
+     "w": "before",
+     "start": 51.917,
+     "end": 52.537
+    },
+    {
+     "w": "anything",
+     "start": 52.537,
+     "end": 52.857
+    },
+    {
+     "w": "goes",
+     "start": 52.857,
+     "end": 53.197
+    },
+    {
+     "w": "live.",
+     "start": 53.197,
+     "end": 53.577
+    },
+    {
+     "w": "Today",
+     "start": 54.117,
+     "end": 54.357
+    },
+    {
+     "w": "it's",
+     "start": 54.357,
+     "end": 54.677
+    },
+    {
+     "w": "1",
+     "start": 54.677,
+     "end": 54.857
+    },
+    {
+     "w": "in",
+     "start": 54.857,
+     "end": 55.017
+    },
+    {
+     "w": "10.",
+     "start": 55.017,
+     "end": 55.257
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "The lesson: the files your AI reads are code. Check them like code, before your AI opens them.",
+   "start": 55.913,
+   "end": 61.631,
+   "words": [
+    {
+     "w": "The",
+     "start": 55.913,
+     "end": 56.133
+    },
+    {
+     "w": "lesson:",
+     "start": 56.133,
+     "end": 56.474
+    },
+    {
+     "w": "the",
+     "start": 56.834,
+     "end": 56.934
+    },
+    {
+     "w": "files",
+     "start": 56.934,
+     "end": 57.233
+    },
+    {
+     "w": "your",
+     "start": 57.233,
+     "end": 57.474
+    },
+    {
+     "w": "AI",
+     "start": 57.474,
+     "end": 57.794
+    },
+    {
+     "w": "reads",
+     "start": 57.794,
+     "end": 58.133
+    },
+    {
+     "w": "are",
+     "start": 58.133,
+     "end": 58.393
+    },
+    {
+     "w": "code.",
+     "start": 58.393,
+     "end": 58.754
+    },
+    {
+     "w": "Check",
+     "start": 59.173,
+     "end": 59.273
+    },
+    {
+     "w": "them",
+     "start": 59.273,
+     "end": 59.474
+    },
+    {
+     "w": "like",
+     "start": 59.474,
+     "end": 59.713
+    },
+    {
+     "w": "code,",
+     "start": 59.713,
+     "end": 60.053
+    },
+    {
+     "w": "before",
+     "start": 60.053,
+     "end": 60.433
+    },
+    {
+     "w": "your",
+     "start": 60.433,
+     "end": 60.633
+    },
+    {
+     "w": "AI",
+     "start": 60.633,
+     "end": 60.894
+    },
+    {
+     "w": "opens",
+     "start": 60.894,
+     "end": 61.233
+    },
+    {
+     "w": "them.",
+     "start": 61.233,
+     "end": 61.514
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Who checked the last project your AI assistant opened?",
+   "start": 62.081,
+   "end": 65.441,
+   "words": [
+    {
+     "w": "Who",
+     "start": 62.081,
+     "end": 62.281
+    },
+    {
+     "w": "checked",
+     "start": 62.281,
+     "end": 62.621
+    },
+    {
+     "w": "the",
+     "start": 62.621,
+     "end": 62.841
+    },
+    {
+     "w": "last",
+     "start": 62.841,
+     "end": 63.081
+    },
+    {
+     "w": "project",
+     "start": 63.081,
+     "end": 63.541
+    },
+    {
+     "w": "your",
+     "start": 63.541,
+     "end": 63.981
+    },
+    {
+     "w": "AI",
+     "start": 63.981,
+     "end": 64.301
+    },
+    {
+     "w": "assistant",
+     "start": 64.301,
+     "end": 64.741
+    },
+    {
+     "w": "opened?",
+     "start": 64.741,
+     "end": 65.201
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build with generative AI safely, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "start": 66.041,
+   "end": 73.362,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 66.041,
+     "end": 66.361
+    },
+    {
+     "w": "to",
+     "start": 66.361,
+     "end": 66.561
+    },
+    {
+     "w": "build",
+     "start": 66.561,
+     "end": 66.861
+    },
+    {
+     "w": "with",
+     "start": 66.861,
+     "end": 67.141
+    },
+    {
+     "w": "generative",
+     "start": 67.141,
+     "end": 67.781
+    },
+    {
+     "w": "AI",
+     "start": 67.781,
+     "end": 68.101
+    },
+    {
+     "w": "safely,",
+     "start": 68.101,
+     "end": 68.701
+    },
+    {
+     "w": "from",
+     "start": 68.701,
+     "end": 69.301
+    },
+    {
+     "w": "prompts",
+     "start": 69.301,
+     "end": 69.721
+    },
+    {
+     "w": "to",
+     "start": 69.721,
+     "end": 70.021
+    },
+    {
+     "w": "agents.",
+     "start": 70.021,
+     "end": 70.441
+    },
+    {
+     "w": "The",
+     "start": 71.001,
+     "end": 71.041
+    },
+    {
+     "w": "full",
+     "start": 71.041,
+     "end": 71.241
+    },
+    {
+     "w": "course",
+     "start": 71.241,
+     "end": 71.601
+    },
+    {
+     "w": "is",
+     "start": 71.601,
+     "end": 71.861
+    },
+    {
+     "w": "on",
+     "start": 71.861,
+     "end": 72.021
+    },
+    {
+     "w": "the",
+     "start": 72.021,
+     "end": 72.141
+    },
+    {
+     "w": "Gennoor",
+     "start": 72.141,
+     "end": 72.541
+    },
+    {
+     "w": "Tech",
+     "start": 72.541,
+     "end": 72.781
+    },
+    {
+     "w": "channel.",
+     "start": 72.781,
+     "end": 73.121
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Generative AI for Engineers playlist.",
+   "start": 73.712,
+   "end": 77.591,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 73.712,
+     "end": 74.272
+    },
+    {
+     "w": "and",
+     "start": 74.272,
+     "end": 74.692
+    },
+    {
+     "w": "open",
+     "start": 74.692,
+     "end": 75.052
+    },
+    {
+     "w": "the",
+     "start": 75.052,
+     "end": 75.232
+    },
+    {
+     "w": "Generative",
+     "start": 75.232,
+     "end": 75.632
+    },
+    {
+     "w": "AI",
+     "start": 75.632,
+     "end": 76.072
+    },
+    {
+     "w": "for",
+     "start": 76.072,
+     "end": 76.372
+    },
+    {
+     "w": "Engineers",
+     "start": 76.372,
+     "end": 76.852
+    },
+    {
+     "w": "playlist.",
+     "start": 76.852,
+     "end": 77.232
+    }
+   ]
+  }
+ ]
+}
