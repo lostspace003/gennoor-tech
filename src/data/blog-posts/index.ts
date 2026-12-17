@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'local-ai-laptops-vs-cloud-workloads',
+    title: 'Local AI on Laptops vs Cloud for Business',
+    excerpt: 'Learn when local AI on laptops is practical for business, where it can limit data movement, and where cloud AI still fits better.',
+    tldr: 'Useful AI does not always need cloud infrastructure or expensive graphics hardware. Recent open-source activity suggests some business tasks can run well enough on ordinary laptops. The practical choice is not local versus cloud. It is a split approach based on privacy needs, hardware limits, quality needs, and operational simplicity.',
+    author: 'Gennoor Tech',
+    date: '2026-12-17',
+    readTime: '9 min read',
+    category: 'AI Tools',
+    tags: ['Local large language models', 'On-Device AI', 'Ollama', 'Open Source', 'Cost Optimization'],
+    hashtags: ['#LocalAI', '#OnDeviceAI', '#OpenSourceAI', '#Ollama'],
+    coverColor: '#2E3A2F',
+    icon: '💻',
+  },
+  {
     slug: 'coding-assistants-vs-ai-agents-at-work',
     title: 'Stack Overflow 2026 Survey: Coding Assistants Lead AI Use at Work',
     excerpt: 'What Stack Overflow’s 2026 survey says about coding assistants, AI chat tools, and agent workflows, and what managers should change now.',
@@ -1389,6 +1403,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'local-ai-laptops-vs-cloud-workloads': () => import('./content/local-ai-laptops-vs-cloud-workloads'),
   'coding-assistants-vs-ai-agents-at-work': () => import('./content/coding-assistants-vs-ai-agents-at-work'),
   'openai-academy-ai-training-buying-checklist': () => import('./content/openai-academy-ai-training-buying-checklist'),
   'copilot-studio-memory-mcp-safe-testing': () => import('./content/copilot-studio-memory-mcp-safe-testing'),
