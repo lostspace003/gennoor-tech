@@ -78,12 +78,12 @@ body { font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; -webkit-fo
 #end .logo { position: absolute; left: 50%; top: 470px; width: 420px; margin-left: -210px; background: var(--paper);
   border-radius: 20px; padding: 22px 30px; box-shadow: 0 14px 0 rgba(0,0,0,.22); }
 #end .logo img { width: 100%; display: block; }
-#end .sub { position: absolute; left: 40px; right: 40px; top: 640px; text-align: center; font-weight: 900; font-size: 50px;
+#end .sub { position: absolute; left: 40px; right: 40px; top: 668px; text-align: center; font-weight: 900; font-size: 50px;
   line-height: 1.05; color: var(--paper); letter-spacing: -.02em; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
-#end .course { position: absolute; left: 36px; top: 830px; width: 560px; background: var(--ink); color: var(--paper);
+#end .course { position: absolute; left: 36px; top: 848px; width: 560px; background: var(--ink); color: var(--paper);
   border-radius: 16px; padding: 18px 22px; font-weight: 800; font-size: 26px; line-height: 1.25; }
 #end .course small { display: block; font-weight: 700; font-size: 19px; color: #ffd23f; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
-#end .arrow { position: absolute; left: 74px; top: 960px; }
+#end .arrow { position: absolute; left: 74px; top: 968px; }
 #end .arrow svg { width: 90px; height: 120px; stroke: var(--paper); stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round;
   filter: drop-shadow(0 5px 0 rgba(0,0,0,.3)); }
 

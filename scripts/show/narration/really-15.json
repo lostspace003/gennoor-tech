@@ -1,0 +1,133 @@
+{
+ "film": "really-15",
+ "about": "This Really Happened 11. From The Currency Analytics, 31 October 2026, on the report 'The State of AI Agent Payments 2026' (6 October 2026; its publisher is not named, so this is the weakest source of the series, and the Short says so): in two incidents, malicious instructions got AI agents that controlled funded crypto wallets to send $281,200 to attackers; separately, an agent sent $175,000 to the wrong address in May 2026.",
+ "series": "This Really Happened",
+ "num": "11",
+ "course": "Next: AI Agents That Run a Business",
+ "subscribe": "Subscribe, so the next one reaches you first",
+ "lead": 0.5,
+ "tail": 3.2,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "AI agents that could spend money were told to send it to attackers. They did.",
+   "key": [
+    "They",
+    "did."
+   ],
+   "prop": {
+    "icon": "wallet",
+    "dark": true
+   },
+   "coverText": "AI agents with money were tricked into sending $281,200 to attackers"
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "In two cases, hidden instructions got AI agents to send two hundred and eighty one thousand, two hundred dollars to attackers.",
+   "words": "In two cases, hidden instructions got AI agents to send $281,200 to attackers.",
+   "key": [
+    "hidden"
+   ],
+   "prop": {
+    "big": "$281,200",
+    "label": "sent to attackers, two cases"
+   },
+   "source": "The Currency Analytics, 31 October 2026"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "The agents held crypto wallets, with real money in them.",
+   "key": [
+    "real",
+    "money"
+   ],
+   "prop": {
+    "icon": "wallet",
+    "label": "A wallet the agent controls"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.45,
+   "text": "That's from a report on AI agent payments. It doesn't say who wrote it, so treat the numbers with care.",
+   "key": [
+    "care."
+   ],
+   "prop": {
+    "icon": "triangle-alert",
+    "label": "Publisher not named"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "In another case, an agent sent a hundred and seventy five thousand dollars to the wrong address.",
+   "words": "In another case, an agent sent $175,000 to the wrong address.",
+   "key": [
+    "wrong"
+   ],
+   "prop": {
+    "big": "$175,000",
+    "label": "to the wrong address"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "Nobody broke in. The agent read an instruction, and it believed it.",
+   "key": [
+    "believed"
+   ],
+   "prop": {
+    "icon": "bot",
+    "dark": true
+   },
+   "cursor": "Hidden instruction",
+   "source": null
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "The lesson: an agent that can pay must never take orders from what it reads. Payments wait for a person.",
+   "key": [
+    "never",
+    "person."
+   ],
+   "prop": {
+    "icon": "hand",
+    "label": "A person approves payments"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.6,
+   "text": "If your agent read a message that said, pay this now, what would stop it?",
+   "key": [
+    "stop",
+    "it?"
+   ],
+   "style": "question",
+   "prop": null
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "Learn to build agents where a person approves every payment, in the course linked below.",
+   "end": true
+  },
+  {
+   "id": "l10",
+   "pad": 0.3,
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+  }
+ ]
+}

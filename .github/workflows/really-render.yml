@@ -1,6 +1,6 @@
 # TEMPORARY, never merged: draws the red news Shorts ("This Really Happened", "What's Coming") where Chrome exists,
 # and commits the result to this branch. Runs only on a push to this one branch; removed once the Shorts are delivered.
-# scripts/show/really/queue.json says which Shorts and how far: "stills" (quick look, stand-in timing) or "full".
+# scripts/show/really/queue.json says which Shorts and how far: "stills" (quick look, stand-in timing), "voice" (stills and the voice) or "full" (the finished Short).
 name: Red news Shorts render (temporary)
 
 on:
@@ -61,8 +61,8 @@ jobs:
           node scripts/show/really/render.mjs stills $NAME
           mkdir -p $OUT/preview && rm -f $OUT/preview/* && cp scripts/show/.work/really/$NAME/*.png scripts/show/.work/really/$NAME-sheet.jpg $OUT/preview/
           git add -A $OUT/preview && git commit -qm "$NAME: preview stills (temporary, not for main)" && /tmp/push
-      - name: Voice (reused when the narration has not changed)
-        if: env.MODE == 'full'
+      - name: Voice (reused when the narration has not changed), kept on the branch at once
+        if: env.MODE == 'voice' || env.MODE == 'full'
         run: |
           H=$(python -c "import hashlib;print(hashlib.sha256(open('scripts/show/narration/$NAME.json','rb').read()).hexdigest()[:16])")
           if [ -f $OUT/$NAME.voice.wav ] && grep -q "\"narration\": \"$H\"" $OUT/$NAME.voice.report.json 2>/dev/null; then
@@ -72,6 +72,8 @@ jobs:
             python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
             python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
             python scripts/show/house_voice.py $NAME
+            cp scripts/show/.work/$NAME.voice.wav scripts/show/.work/$NAME.timing.json scripts/show/.work/$NAME.voice.report.json $OUT/
+            git add -A $OUT && git commit -qm "$NAME: voice (temporary, not for main)" && /tmp/push
           fi
       - name: Film, music, mix
         if: env.MODE == 'full'

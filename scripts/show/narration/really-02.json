@@ -1,0 +1,162 @@
+{
+ "film": "really-02",
+ "about": "What's Coming 2. Facts from Fortune, 16 December 2026, reporting a Goldman Sachs analysis: AI takes about 5,000 a month off US payroll growth; administrative and clerical jobs are most at risk, and only about a quarter of those workers use AI, against more than half in jobs where AI helps people; and a Stanford Digital Economy Lab finding that employment of 22 to 25 year olds in the most AI-exposed jobs is about 19% below what was expected.",
+ "series": "What's Coming",
+ "num": "2",
+ "course": "Next: AB-620, build agents in Copilot Studio",
+ "subscribe": "Subscribe, so the next one reaches you first",
+ "lead": 0.5,
+ "tail": 3.2,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Every month, AI now removes about five thousand jobs from America's job growth.",
+   "words": "Every month, AI now removes about 5,000 jobs from America's job growth.",
+   "key": [
+    "removes"
+   ],
+   "prop": {
+    "big": "5,000",
+    "label": "US jobs a month, says Goldman Sachs"
+   },
+   "coverText": "AI now removes about 5,000 jobs a month from US job growth"
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "That's the estimate from Goldman Sachs, reported on the sixteenth of December.",
+   "words": "That's the estimate from Goldman Sachs, reported on 16 December.",
+   "key": [
+    "Goldman",
+    "Sachs,"
+   ],
+   "source": "Goldman Sachs, reported by Fortune, 16 December 2026"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "The jobs most at risk are clerks and office admin.",
+   "key": [
+    "clerks",
+    "admin."
+   ],
+   "prop": {
+    "icon": "file-text",
+    "label": "Clerks and office admin"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.5,
+   "text": "And here's the strange part.",
+   "key": [
+    "strange"
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Only about one in four of those workers uses AI.",
+   "words": "Only about 1 in 4 of those workers uses AI.",
+   "key": [
+    "Only"
+   ],
+   "prop": {
+    "head": "Who uses AI at work",
+    "rows": [
+     [
+      "Clerks and office admin",
+      "about 25%",
+      "hot"
+     ],
+     [
+      "Jobs where AI helps people",
+      "over 50%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "In jobs where AI helps people, more than half already use it.",
+   "key": [
+    "half"
+   ]
+  },
+  {
+   "id": "l07",
+   "pad": 0.5,
+   "text": "So the people most at risk are the ones using it least.",
+   "key": [
+    "risk",
+    "least."
+   ],
+   "prop": null
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "And it starts young.",
+   "key": [
+    "young."
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "In the jobs most exposed to AI, Stanford found about nineteen percent fewer workers aged twenty two to twenty five than expected.",
+   "words": "In the jobs most exposed to AI, Stanford found about 19% fewer workers aged 22 to 25 than expected.",
+   "key": [
+    "fewer"
+   ],
+   "prop": {
+    "big": "19%",
+    "label": "fewer young workers than expected"
+   },
+   "source": "Stanford Digital Economy Lab, via Fortune"
+  },
+  {
+   "id": "l10",
+   "pad": 0.45,
+   "text": "The lesson: don't wait to learn it, because the people who use it least are the most at risk.",
+   "key": [
+    "don't",
+    "wait"
+   ],
+   "prop": {
+    "icon": "graduation-cap",
+    "label": "Learn it now"
+   },
+   "source": null
+  },
+  {
+   "id": "l11",
+   "pad": 0.6,
+   "text": "In your office, who still does everything by hand?",
+   "key": [
+    "hand?"
+   ],
+   "style": "question",
+   "prop": null
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "Learn to build your own agents in Microsoft Copilot Studio, in the course linked below.",
+   "end": true
+  },
+  {
+   "id": "l13",
+   "pad": 0.3,
+   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+  }
+ ]
+}

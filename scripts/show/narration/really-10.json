@@ -1,0 +1,142 @@
+{
+ "film": "really-10",
+ "about": "This Really Happened 6. From the Associated Press (Geoff Mulvihill), 9 December 2026: AI-driven attacks hit the unemployment systems of at least 17 US states over six days, with spikes in claims in the names of dead people and changes to claimants' bank and email details; at least 7 states took their portals offline. The quote is Haywood Talcove's (LexisNexis Risk Solutions Government), word for word.",
+ "series": "This Really Happened",
+ "num": "6",
+ "course": "Next: AI-500, design safe multi-agent AI",
+ "subscribe": "Subscribe, so the next one reaches you first",
+ "lead": 0.5,
+ "tail": 3.2,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "In six days, AI attacks hit the unemployment systems of at least seventeen American states.",
+   "words": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
+   "key": [
+    "attacks"
+   ],
+   "prop": {
+    "big": "17",
+    "label": "US states hit in six days"
+   },
+   "coverText": "AI attacks used dead people's names to claim benefits in 17 US states"
+  },
+  {
+   "id": "l02",
+   "pad": 0.45,
+   "text": "Many claims came in the names of people who had died.",
+   "key": [
+    "died."
+   ],
+   "prop": {
+    "icon": "file-text",
+    "label": "Claims from the dead",
+    "dark": true
+   },
+   "source": "AP, 9 December 2026"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Others changed real people's bank and email details.",
+   "key": [
+    "bank",
+    "email"
+   ],
+   "prop": {
+    "icon": "user-x",
+    "label": "Details changed"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.45,
+   "text": "At least seven states took their websites offline.",
+   "words": "At least 7 states took their websites offline.",
+   "key": [
+    "offline."
+   ],
+   "prop": {
+    "big": "7",
+    "label": "states took their sites offline"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "One fraud expert put it simply.",
+   "key": [
+    "simply."
+   ],
+   "prop": {
+    "head": "In his words",
+    "quote": "infrastructure is being attacked, and it is going to cost taxpayers.",
+    "by": "Haywood Talcove, LexisNexis Risk Solutions Government"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "The infrastructure is being attacked, and it is going to cost taxpayers.",
+   "key": [
+    "attacked,",
+    "taxpayers."
+   ]
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "These systems were built for people filling in forms, not machines filling in thousands.",
+   "key": [
+    "machines"
+   ],
+   "prop": {
+    "icon": "bot",
+    "dark": true
+   },
+   "source": null
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: every form online now has to ask, is this a person, and is it really them?",
+   "key": [
+    "person,",
+    "them?"
+   ],
+   "prop": {
+    "icon": "user-check",
+    "label": "Is it really them?"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Would your website know a thousand sign ups came from one machine?",
+   "words": "Would your website know a thousand sign-ups came from one machine?",
+   "key": [
+    "machine?"
+   ],
+   "style": "question",
+   "prop": null
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "Learn to design AI that's secured at every step, in the course linked below.",
+   "end": true
+  },
+  {
+   "id": "l11",
+   "pad": 0.3,
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+  }
+ ]
+}

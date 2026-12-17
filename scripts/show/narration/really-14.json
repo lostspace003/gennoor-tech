@@ -1,0 +1,140 @@
+{
+ "film": "really-14",
+ "about": "This Really Happened 10. From TechCrunch, 5 December 2026 (Anthony Ha): researchers at OpenAI and Anthropic separately found weaknesses 'in the underlying mathematics' of some internet cryptography; the companies say they 'aren't an immediate threat to the public', and are restricting access to the findings, tightening security, working with the US government and supporting the move to post-quantum cryptography. RSA-2048 is not said to be broken.",
+ "series": "This Really Happened",
+ "num": "10",
+ "course": "Next: AI-103, build and ship AI agents on Azure",
+ "subscribe": "Subscribe, so the next one reaches you first",
+ "lead": 0.5,
+ "tail": 3.2,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "AI found weak spots in the maths that keeps the internet locked.",
+   "key": [
+    "weak",
+    "spots"
+   ],
+   "prop": {
+    "icon": "lock",
+    "dark": true
+   },
+   "coverText": "AI found weak spots in the maths that locks the internet"
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Researchers at OpenAI and Anthropic each found them, separately.",
+   "key": [
+    "OpenAI",
+    "Anthropic"
+   ],
+   "prop": {
+    "icon": "search",
+    "label": "Found by AI"
+   },
+   "source": "TechCrunch, 5 December 2026"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Weaknesses, in their words, in the underlying mathematics of some of the internet's encryption.",
+   "key": [
+    "underlying",
+    "mathematics"
+   ],
+   "prop": {
+    "head": "In their words",
+    "quote": "in the underlying mathematics",
+    "by": "OpenAI and Anthropic, via TechCrunch"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Encryption is what keeps your bank login, your card and your messages private.",
+   "key": [
+    "private."
+   ],
+   "prop": {
+    "icon": "lock-keyhole",
+    "label": "What encryption guards"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "Both companies say this is not an immediate threat to the public.",
+   "key": [
+    "not"
+   ],
+   "prop": {
+    "icon": "shield-check",
+    "label": "Not an immediate threat"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "They're keeping the details private, working with the US government, and backing the move to new encryption built for quantum computers.",
+   "key": [
+    "new",
+    "encryption"
+   ],
+   "prop": {
+    "head": "What they're doing",
+    "rows": [
+     [
+      "Details",
+      "kept private"
+     ],
+     [
+      "US government",
+      "informed"
+     ],
+     [
+      "New encryption",
+      "backed"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "The lesson: AI is no longer only writing emails. It's now strong enough to test the locks we all rely on.",
+   "key": [
+    "locks"
+   ],
+   "prop": null,
+   "source": null
+  },
+  {
+   "id": "l08",
+   "pad": 0.6,
+   "text": "If the locks had to change, who in your company would know what to update?",
+   "key": [
+    "update?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "Learn to build and ship AI agents on Azure, properly, in the course linked below.",
+   "end": true
+  },
+  {
+   "id": "l10",
+   "pad": 0.3,
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+  }
+ ]
+}

@@ -19,7 +19,7 @@
   const bare = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}%$'-]/gu, '')
 
   const T = EP.timing
-  const lines = EP.lines.map((ln) => ({ ...ln, ...T.lines.find((x) => x.id === ln.id) }))
+  const lines = EP.lines.map((ln) => ({ ...ln, isEnd: ln.end === true, ...T.lines.find((x) => x.id === ln.id) }))
   // what each line inherits: the object and the source stay until a line changes them
   let prop = null, propFrom = 0, source = null
   for (const ln of lines) {
@@ -27,7 +27,7 @@
     if ('source' in ln) source = ln.source
     ln.activeProp = prop; ln.propFrom = propFrom; ln.activeSource = source
   }
-  const endAt = (lines.find((l) => l.end) || { start: Infinity }).start
+  const endAt = (lines.find((l) => l.isEnd) || { start: Infinity }).start
 
   // a few words at a time: a group ends at a comma or full stop, or when it would be too long to read at a glance
   for (const [i, ln] of lines.entries()) {
@@ -61,7 +61,7 @@
     if (p.big) {
       const m = String(p.big).match(/^([^\d]*)([\d][\d,.]*)(.*)$/)
       let shown = p.big
-      if (m) {
+      if (m && p.count !== false) {
         const target = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length
         const v = target * outCubic(clamp(age / 0.9))
         shown = m[1] + (m[2].includes(',') ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + m[3]

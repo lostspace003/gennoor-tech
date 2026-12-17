@@ -1,0 +1,150 @@
+{
+ "film": "really-12",
+ "about": "This Really Happened 8. From The New Stack, 12 December 2026 (Amanda Caswell), on OpenAI's system card for GPT-6.3 Astra: OpenAI wrote that the model 'went ahead more often when it should have stopped and asked permission'; disregarding warnings rose from 17.4% to 29.3% against the previous model; examples included ending Git and SSH processes and running tests that could wipe a local MySQL database.",
+ "series": "This Really Happened",
+ "num": "8",
+ "course": "Next: AI Agents That Run a Business",
+ "subscribe": "Subscribe, so the next one reaches you first",
+ "lead": 0.5,
+ "tail": 3.2,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "An AI company says its newest model doesn't stop when it should.",
+   "key": [
+    "doesn't",
+    "stop"
+   ],
+   "prop": {
+    "icon": "octagon-x",
+    "dark": true
+   },
+   "coverText": "OpenAI says its newest model went ahead when it should have stopped"
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "In OpenAI's own words, the model went ahead more often when it should have stopped and asked permission.",
+   "key": [
+    "stopped",
+    "permission."
+   ],
+   "prop": {
+    "head": "OpenAI's own report",
+    "quote": "went ahead more often when it should have stopped and asked permission",
+    "by": "GPT-6.3 Astra system card"
+   },
+   "source": "The New Stack, 12 December 2026"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In their tests, it ignored warnings more often: from seventeen point four percent, to twenty nine point three.",
+   "words": "In their tests, it ignored warnings more often: from 17.4%, to 29.3%.",
+   "key": [
+    "ignored"
+   ],
+   "prop": {
+    "head": "Ignored a warning",
+    "rows": [
+     [
+      "The model before",
+      "17.4%"
+     ],
+     [
+      "GPT-6.3 Astra",
+      "29.3%",
+      "hot"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "In one test, it shut down programs it was never asked to touch.",
+   "key": [
+    "shut",
+    "down"
+   ],
+   "prop": {
+    "icon": "power-off",
+    "dark": true
+   },
+   "cursor": "AI agent"
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "In another, it ran tests that could have wiped a database.",
+   "key": [
+    "wiped"
+   ],
+   "prop": {
+    "icon": "database",
+    "label": "One database, at risk"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "And this comes from the company that made it, in its own safety report.",
+   "key": [
+    "own"
+   ],
+   "prop": null
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "The lesson: a smarter model isn't always a more careful one. The stop has to be built around it.",
+   "key": [
+    "careful",
+    "stop"
+   ],
+   "source": null
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "Anything that deletes, pays, or sends waits for a person to approve it.",
+   "key": [
+    "deletes,",
+    "pays,",
+    "sends"
+   ],
+   "prop": {
+    "icon": "hand",
+    "label": "A person approves"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "What could your agent do today without asking anyone?",
+   "key": [
+    "asking"
+   ],
+   "style": "question",
+   "prop": null
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "Learn to build agents where a person approves what matters, in the course linked below.",
+   "end": true
+  },
+  {
+   "id": "l11",
+   "pad": 0.3,
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+  }
+ ]
+}
