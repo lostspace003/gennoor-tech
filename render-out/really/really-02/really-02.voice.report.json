@@ -1,0 +1,42 @@
+{
+ "film": "really-02",
+ "narration": "930e79d6d3c9bfc1",
+ "lines": 13,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 2,
+  "l03": 3,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l08": 1,
+  "l09": 3,
+  "l10": 1,
+  "l11": 1,
+  "l12": 1,
+  "l13": 1
+ },
+ "imperfect": [
+  {
+   "line": "l01",
+   "text": "Every month, AI now removes about 5,000 jobs from America's job growth.",
+   "heard": "Every month, AI now removes about 5 ,000 jobs from America's job growth.",
+   "words_off": 2
+  },
+  {
+   "line": "l09",
+   "text": "In the jobs most exposed to AI, Stanford found about 19% fewer workers aged 22 to 25 than expected.",
+   "heard": "In the jobs most exposed to AI, Stanford found about 19 % fewer workers aged 22 -25 than expected.",
+   "words_off": 1
+  }
+ ]
+}
