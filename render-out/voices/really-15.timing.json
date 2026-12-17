@@ -1,0 +1,817 @@
+{
+ "film": "really-15",
+ "duration": 65.913,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "AI agents that could spend money were told to send it to attackers. They did.",
+   "start": 0.5,
+   "end": 6.091,
+   "words": [
+    {
+     "w": "AI",
+     "start": 0.5,
+     "end": 0.96
+    },
+    {
+     "w": "agents",
+     "start": 0.96,
+     "end": 1.48
+    },
+    {
+     "w": "that",
+     "start": 1.48,
+     "end": 1.96
+    },
+    {
+     "w": "could",
+     "start": 1.96,
+     "end": 2.14
+    },
+    {
+     "w": "spend",
+     "start": 2.14,
+     "end": 2.44
+    },
+    {
+     "w": "money",
+     "start": 2.44,
+     "end": 2.84
+    },
+    {
+     "w": "were",
+     "start": 2.84,
+     "end": 3.22
+    },
+    {
+     "w": "told",
+     "start": 3.22,
+     "end": 3.5
+    },
+    {
+     "w": "to",
+     "start": 3.5,
+     "end": 3.76
+    },
+    {
+     "w": "send",
+     "start": 3.76,
+     "end": 4.04
+    },
+    {
+     "w": "it",
+     "start": 4.04,
+     "end": 4.24
+    },
+    {
+     "w": "to",
+     "start": 4.24,
+     "end": 4.48
+    },
+    {
+     "w": "attackers.",
+     "start": 4.48,
+     "end": 4.94
+    },
+    {
+     "w": "They",
+     "start": 5.48,
+     "end": 5.68
+    },
+    {
+     "w": "did.",
+     "start": 5.68,
+     "end": 5.9
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "In two cases, hidden instructions got AI agents to send $281,200 to attackers.",
+   "start": 6.541,
+   "end": 14.656,
+   "words": [
+    {
+     "w": "In",
+     "start": 6.541,
+     "end": 6.741
+    },
+    {
+     "w": "two",
+     "start": 6.741,
+     "end": 6.961
+    },
+    {
+     "w": "cases,",
+     "start": 6.961,
+     "end": 7.421
+    },
+    {
+     "w": "hidden",
+     "start": 7.921,
+     "end": 8.021
+    },
+    {
+     "w": "instructions",
+     "start": 8.021,
+     "end": 8.581
+    },
+    {
+     "w": "got",
+     "start": 8.581,
+     "end": 9.021
+    },
+    {
+     "w": "AI",
+     "start": 9.021,
+     "end": 9.501
+    },
+    {
+     "w": "agents",
+     "start": 9.501,
+     "end": 9.961
+    },
+    {
+     "w": "to",
+     "start": 9.961,
+     "end": 10.421
+    },
+    {
+     "w": "send",
+     "start": 10.421,
+     "end": 10.661
+    },
+    {
+     "w": "$281,200",
+     "start": 10.78,
+     "end": 11.851
+    },
+    {
+     "w": "to",
+     "start": 13.041,
+     "end": 13.781
+    },
+    {
+     "w": "attackers.",
+     "start": 13.781,
+     "end": 14.281
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "The agents held crypto wallets, with real money in them.",
+   "start": 15.006,
+   "end": 18.409,
+   "words": [
+    {
+     "w": "The",
+     "start": 15.006,
+     "end": 15.206
+    },
+    {
+     "w": "agents",
+     "start": 15.206,
+     "end": 15.566
+    },
+    {
+     "w": "held",
+     "start": 15.566,
+     "end": 15.946
+    },
+    {
+     "w": "crypto",
+     "start": 15.946,
+     "end": 16.406
+    },
+    {
+     "w": "wallets,",
+     "start": 16.406,
+     "end": 16.826
+    },
+    {
+     "w": "with",
+     "start": 16.826,
+     "end": 17.286
+    },
+    {
+     "w": "real",
+     "start": 17.286,
+     "end": 17.666
+    },
+    {
+     "w": "money",
+     "start": 17.666,
+     "end": 17.886
+    },
+    {
+     "w": "in",
+     "start": 17.886,
+     "end": 18.146
+    },
+    {
+     "w": "them.",
+     "start": 18.146,
+     "end": 18.326
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "That's from a report on AI agent payments. It doesn't say who wrote it, so treat the numbers with care.",
+   "start": 18.759,
+   "end": 25.785,
+   "words": [
+    {
+     "w": "That's",
+     "start": 18.759,
+     "end": 19.079
+    },
+    {
+     "w": "from",
+     "start": 19.079,
+     "end": 19.259
+    },
+    {
+     "w": "a",
+     "start": 19.259,
+     "end": 19.379
+    },
+    {
+     "w": "report",
+     "start": 19.379,
+     "end": 19.719
+    },
+    {
+     "w": "on",
+     "start": 19.719,
+     "end": 20.039
+    },
+    {
+     "w": "AI",
+     "start": 20.039,
+     "end": 20.639
+    },
+    {
+     "w": "agent",
+     "start": 20.639,
+     "end": 21.039
+    },
+    {
+     "w": "payments.",
+     "start": 21.039,
+     "end": 21.459
+    },
+    {
+     "w": "It",
+     "start": 21.999,
+     "end": 22.179
+    },
+    {
+     "w": "doesn't",
+     "start": 22.179,
+     "end": 22.479
+    },
+    {
+     "w": "say",
+     "start": 22.479,
+     "end": 22.719
+    },
+    {
+     "w": "who",
+     "start": 22.719,
+     "end": 22.979
+    },
+    {
+     "w": "wrote",
+     "start": 22.979,
+     "end": 23.239
+    },
+    {
+     "w": "it,",
+     "start": 23.239,
+     "end": 23.499
+    },
+    {
+     "w": "so",
+     "start": 23.599,
+     "end": 23.779
+    },
+    {
+     "w": "treat",
+     "start": 23.779,
+     "end": 24.079
+    },
+    {
+     "w": "the",
+     "start": 24.079,
+     "end": 24.299
+    },
+    {
+     "w": "numbers",
+     "start": 24.299,
+     "end": 24.659
+    },
+    {
+     "w": "with",
+     "start": 24.659,
+     "end": 25.199
+    },
+    {
+     "w": "care.",
+     "start": 25.199,
+     "end": 25.579
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "In another case, an agent sent $175,000 to the wrong address.",
+   "start": 26.235,
+   "end": 31.995,
+   "words": [
+    {
+     "w": "In",
+     "start": 26.235,
+     "end": 26.375
+    },
+    {
+     "w": "another",
+     "start": 26.375,
+     "end": 26.655
+    },
+    {
+     "w": "case,",
+     "start": 26.655,
+     "end": 27.035
+    },
+    {
+     "w": "an",
+     "start": 27.435,
+     "end": 27.535
+    },
+    {
+     "w": "agent",
+     "start": 27.535,
+     "end": 27.955
+    },
+    {
+     "w": "sent",
+     "start": 27.955,
+     "end": 28.535
+    },
+    {
+     "w": "$175,000",
+     "start": 28.624,
+     "end": 29.425
+    },
+    {
+     "w": "to",
+     "start": 30.315,
+     "end": 30.835
+    },
+    {
+     "w": "the",
+     "start": 30.835,
+     "end": 30.995
+    },
+    {
+     "w": "wrong",
+     "start": 30.995,
+     "end": 31.215
+    },
+    {
+     "w": "address.",
+     "start": 31.215,
+     "end": 31.695
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Nobody broke in. The agent read an instruction, and it believed it.",
+   "start": 32.345,
+   "end": 36.967,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 32.345,
+     "end": 32.745
+    },
+    {
+     "w": "broke",
+     "start": 32.745,
+     "end": 33.105
+    },
+    {
+     "w": "in.",
+     "start": 33.105,
+     "end": 33.525
+    },
+    {
+     "w": "The",
+     "start": 33.525,
+     "end": 33.905
+    },
+    {
+     "w": "agent",
+     "start": 33.905,
+     "end": 34.265
+    },
+    {
+     "w": "read",
+     "start": 34.265,
+     "end": 34.625
+    },
+    {
+     "w": "an",
+     "start": 34.625,
+     "end": 34.785
+    },
+    {
+     "w": "instruction,",
+     "start": 34.785,
+     "end": 35.305
+    },
+    {
+     "w": "and",
+     "start": 35.305,
+     "end": 35.925
+    },
+    {
+     "w": "it",
+     "start": 35.925,
+     "end": 36.065
+    },
+    {
+     "w": "believed",
+     "start": 36.065,
+     "end": 36.445
+    },
+    {
+     "w": "it.",
+     "start": 36.445,
+     "end": 36.785
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The lesson: an agent that can pay must never take orders from what it reads. Payments wait for a person.",
+   "start": 37.417,
+   "end": 44.981,
+   "words": [
+    {
+     "w": "The",
+     "start": 37.417,
+     "end": 37.617
+    },
+    {
+     "w": "lesson:",
+     "start": 37.617,
+     "end": 38.037
+    },
+    {
+     "w": "an",
+     "start": 38.517,
+     "end": 38.617
+    },
+    {
+     "w": "agent",
+     "start": 38.617,
+     "end": 39.017
+    },
+    {
+     "w": "that",
+     "start": 39.017,
+     "end": 39.337
+    },
+    {
+     "w": "can",
+     "start": 39.337,
+     "end": 39.597
+    },
+    {
+     "w": "pay",
+     "start": 39.597,
+     "end": 39.977
+    },
+    {
+     "w": "must",
+     "start": 39.977,
+     "end": 40.337
+    },
+    {
+     "w": "never",
+     "start": 40.337,
+     "end": 40.697
+    },
+    {
+     "w": "take",
+     "start": 40.697,
+     "end": 40.977
+    },
+    {
+     "w": "orders",
+     "start": 40.977,
+     "end": 41.317
+    },
+    {
+     "w": "from",
+     "start": 41.317,
+     "end": 41.677
+    },
+    {
+     "w": "what",
+     "start": 41.677,
+     "end": 41.917
+    },
+    {
+     "w": "it",
+     "start": 41.917,
+     "end": 42.077
+    },
+    {
+     "w": "reads.",
+     "start": 42.077,
+     "end": 42.537
+    },
+    {
+     "w": "Payments",
+     "start": 43.497,
+     "end": 43.497
+    },
+    {
+     "w": "wait",
+     "start": 43.497,
+     "end": 43.957
+    },
+    {
+     "w": "for",
+     "start": 43.957,
+     "end": 44.237
+    },
+    {
+     "w": "a",
+     "start": 44.237,
+     "end": 44.377
+    },
+    {
+     "w": "person.",
+     "start": 44.377,
+     "end": 44.637
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "If your agent read a message that said, pay this now, what would stop it?",
+   "start": 45.431,
+   "end": 49.967,
+   "words": [
+    {
+     "w": "If",
+     "start": 45.431,
+     "end": 45.611
+    },
+    {
+     "w": "your",
+     "start": 45.611,
+     "end": 45.771
+    },
+    {
+     "w": "agent",
+     "start": 45.771,
+     "end": 46.111
+    },
+    {
+     "w": "read",
+     "start": 46.111,
+     "end": 46.431
+    },
+    {
+     "w": "a",
+     "start": 46.431,
+     "end": 46.571
+    },
+    {
+     "w": "message",
+     "start": 46.571,
+     "end": 46.911
+    },
+    {
+     "w": "that",
+     "start": 46.911,
+     "end": 47.211
+    },
+    {
+     "w": "said,",
+     "start": 47.211,
+     "end": 47.591
+    },
+    {
+     "w": "pay",
+     "start": 47.911,
+     "end": 48.111
+    },
+    {
+     "w": "this",
+     "start": 48.111,
+     "end": 48.311
+    },
+    {
+     "w": "now,",
+     "start": 48.311,
+     "end": 48.711
+    },
+    {
+     "w": "what",
+     "start": 49.091,
+     "end": 49.151
+    },
+    {
+     "w": "would",
+     "start": 49.151,
+     "end": 49.331
+    },
+    {
+     "w": "stop",
+     "start": 49.331,
+     "end": 49.611
+    },
+    {
+     "w": "it?",
+     "start": 49.611,
+     "end": 49.811
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents where a person approves every payment. The full course is on the Gennoor Tech channel.",
+   "start": 50.567,
+   "end": 57.523,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 50.567,
+     "end": 50.887
+    },
+    {
+     "w": "to",
+     "start": 50.887,
+     "end": 51.107
+    },
+    {
+     "w": "build",
+     "start": 51.107,
+     "end": 51.427
+    },
+    {
+     "w": "agents",
+     "start": 51.427,
+     "end": 51.947
+    },
+    {
+     "w": "where",
+     "start": 51.947,
+     "end": 52.467
+    },
+    {
+     "w": "a",
+     "start": 52.467,
+     "end": 52.667
+    },
+    {
+     "w": "person",
+     "start": 52.667,
+     "end": 52.987
+    },
+    {
+     "w": "approves",
+     "start": 52.987,
+     "end": 53.487
+    },
+    {
+     "w": "every",
+     "start": 53.487,
+     "end": 53.927
+    },
+    {
+     "w": "payment.",
+     "start": 53.927,
+     "end": 54.367
+    },
+    {
+     "w": "The",
+     "start": 54.807,
+     "end": 55.007
+    },
+    {
+     "w": "full",
+     "start": 55.007,
+     "end": 55.307
+    },
+    {
+     "w": "course",
+     "start": 55.307,
+     "end": 55.687
+    },
+    {
+     "w": "is",
+     "start": 55.687,
+     "end": 55.927
+    },
+    {
+     "w": "on",
+     "start": 55.927,
+     "end": 56.087
+    },
+    {
+     "w": "the",
+     "start": 56.087,
+     "end": 56.247
+    },
+    {
+     "w": "Gennoor",
+     "start": 56.247,
+     "end": 56.727
+    },
+    {
+     "w": "Tech",
+     "start": 56.727,
+     "end": 56.927
+    },
+    {
+     "w": "channel.",
+     "start": 56.927,
+     "end": 57.327
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 57.873,
+   "end": 62.213,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 57.873,
+     "end": 58.513
+    },
+    {
+     "w": "and",
+     "start": 58.513,
+     "end": 59.093
+    },
+    {
+     "w": "open",
+     "start": 59.093,
+     "end": 59.433
+    },
+    {
+     "w": "the",
+     "start": 59.433,
+     "end": 59.713
+    },
+    {
+     "w": "AI",
+     "start": 59.713,
+     "end": 60.133
+    },
+    {
+     "w": "Agents",
+     "start": 60.133,
+     "end": 60.533
+    },
+    {
+     "w": "That",
+     "start": 60.533,
+     "end": 60.833
+    },
+    {
+     "w": "Run",
+     "start": 60.833,
+     "end": 61.073
+    },
+    {
+     "w": "a",
+     "start": 61.073,
+     "end": 61.213
+    },
+    {
+     "w": "Business",
+     "start": 61.213,
+     "end": 61.473
+    },
+    {
+     "w": "playlist.",
+     "start": 61.473,
+     "end": 61.853
+    }
+   ]
+  }
+ ]
+}
