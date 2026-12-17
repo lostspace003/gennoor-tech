@@ -3,15 +3,24 @@
  "about": "What's Coming 6. Gartner's top strategic predictions, September 2026: by 2029, 80% of new applications will be used for less than a year, built to be disposable. Why (AI building an app quickly) is explained in plain words.",
  "series": "What's Coming",
  "num": "6",
- "course": "Next: Generative AI for Engineers",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "pastel",
+ "courseName": "Generative AI for Engineers",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.65,
+  "cfg_weight": 0.5,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "major",
+  "bpm": 116,
+  "lead": "marimba",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "pluck"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "key": [
     "thrown",
     "away"
-   ],
-   "prop": {
-    "icon": "trash-2",
-    "dark": true
-   },
-   "coverText": "By 2029, 8 in 10 new apps will be thrown away within a year"
+   ]
   },
   {
    "id": "l02",
@@ -44,10 +48,6 @@
    "key": [
     "thrown"
    ],
-   "prop": {
-    "big": "80%",
-    "label": "of new apps used for under a year"
-   },
    "source": "Gartner predictions, September 2026"
   },
   {
@@ -57,10 +57,6 @@
    "key": [
     "afternoon,"
    ],
-   "prop": {
-    "icon": "zap",
-    "label": "Built in an afternoon"
-   },
    "source": null
   },
   {
@@ -69,11 +65,7 @@
    "text": "When the job is done, the app goes.",
    "key": [
     "goes."
-   ],
-   "prop": {
-    "icon": "trash-2",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l06",
@@ -81,8 +73,7 @@
    "text": "So the skill that matters is changing.",
    "key": [
     "changing."
-   ],
-   "prop": null
+   ]
   },
   {
    "id": "l07",
@@ -91,11 +82,7 @@
    "key": [
     "ask",
     "checking"
-   ],
-   "prop": {
-    "icon": "clipboard-check",
-    "label": "Ask well, check well"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -104,19 +91,18 @@
    "key": [
     "afternoon?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l09",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build with generative AI, from prompts to agents, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l10",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the Generative AI for Engineers playlist."
   }
  ]
 }

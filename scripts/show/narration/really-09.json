@@ -3,15 +3,24 @@
  "about": "This Really Happened 5. From Group-IB's press release 'Heist on Autopilot', 10 December 2026: an AI agent worked 54 hours inside a financial company, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records (not confirmed as taken); investigators recovered its logs from the attacker's server; 54 financial organisations hit from August to early December against 1 in the first half of the year; one operator attacked ten companies in two weeks for 700 to 1,500 dollars of computing.",
  "series": "This Really Happened",
  "num": "5",
- "course": "Next: AI-500, design safe multi-agent AI",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "terminal",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.4,
+  "cfg_weight": 0.25,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "phrygian",
+  "bpm": 96,
+  "lead": "square",
+  "pad": "dark",
+  "drums": "glitch",
+  "bass": "drone"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "words": "A criminal's AI agent spent 54 hours inside a financial company.",
    "key": [
     "criminal's"
-   ],
-   "prop": {
-    "icon": "landmark",
-    "dark": true
-   },
-   "coverText": "A criminal's AI agent spent 54 hours inside a financial company"
+   ]
   },
   {
    "id": "l02",
@@ -35,11 +39,7 @@
    "key": [
     "sleep.",
     "stop."
-   ],
-   "prop": {
-    "big": "54",
-    "label": "hours, without a break"
-   }
+   ]
   },
   {
    "id": "l03",
@@ -49,25 +49,7 @@
    "key": [
     "wrote"
    ],
-   "source": "Group-IB, 10 December 2026",
-   "prop": {
-    "head": "54 hours, one AI agent",
-    "rows": [
-     [
-      "Attack templates",
-      "2,000+"
-     ],
-     [
-      "Programs written",
-      "about 400"
-     ],
-     [
-      "Records reached",
-      "15.6 million",
-      "hot"
-     ]
-    ]
-   }
+   "source": "Group-IB, 10 December 2026"
   },
   {
    "id": "l04",
@@ -84,11 +66,7 @@
    "text": "We know this because investigators found the agent's own logs, on the attacker's server.",
    "key": [
     "logs,"
-   ],
-   "prop": {
-    "icon": "file-search",
-    "label": "The agent's own logs"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -97,21 +75,7 @@
    "words": "From August to early December, Group-IB counted 54 financial companies hit. In the first half of the year, it was 1.",
    "key": [
     "one."
-   ],
-   "prop": {
-    "head": "Financial companies hit",
-    "rows": [
-     [
-      "First half of 2026",
-      "1"
-     ],
-     [
-      "August to early December",
-      "54",
-      "hot"
-     ]
-    ]
-   }
+   ]
   },
   {
    "id": "l07",
@@ -120,11 +84,7 @@
    "words": "One attacker went after 10 companies in 2 weeks, for $700 to $1,500 of computing.",
    "key": [
     "computing."
-   ],
-   "prop": {
-    "big": "10",
-    "label": "companies in two weeks, one attacker"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -134,10 +94,6 @@
     "clock,",
     "too."
    ],
-   "prop": {
-    "icon": "eye",
-    "label": "Watching, day and night"
-   },
    "source": null
   },
   {
@@ -147,19 +103,19 @@
    "key": [
     "hours"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to design AI agents, and the guards around them, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to design AI agents, and the guards around them. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
   }
  ]
 }

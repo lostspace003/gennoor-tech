@@ -3,15 +3,24 @@
  "about": "This Really Happened 6. From the Associated Press (Geoff Mulvihill), 9 December 2026: AI-driven attacks hit the unemployment systems of at least 17 US states over six days, with spikes in claims in the names of dead people and changes to claimants' bank and email details; at least 7 states took their portals offline. The quote is Haywood Talcove's (LexisNexis Risk Solutions Government), word for word.",
  "series": "This Really Happened",
  "num": "6",
- "course": "Next: AI-500, design safe multi-agent AI",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "civic",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "dorian",
+  "bpm": 88,
+  "lead": "piano",
+  "pad": "strings",
+  "drums": "march",
+  "bass": "sub"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "words": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
    "key": [
     "attacks"
-   ],
-   "prop": {
-    "big": "17",
-    "label": "US states hit in six days"
-   },
-   "coverText": "AI attacks used dead people's names to claim benefits in 17 US states"
+   ]
   },
   {
    "id": "l02",
@@ -35,11 +39,6 @@
    "key": [
     "died."
    ],
-   "prop": {
-    "icon": "file-text",
-    "label": "Claims from the dead",
-    "dark": true
-   },
    "source": "AP, 9 December 2026"
   },
   {
@@ -49,11 +48,7 @@
    "key": [
     "bank",
     "email"
-   ],
-   "prop": {
-    "icon": "user-x",
-    "label": "Details changed"
-   }
+   ]
   },
   {
    "id": "l04",
@@ -62,11 +57,7 @@
    "words": "At least 7 states took their websites offline.",
    "key": [
     "offline."
-   ],
-   "prop": {
-    "big": "7",
-    "label": "states took their sites offline"
-   }
+   ]
   },
   {
    "id": "l05",
@@ -74,12 +65,7 @@
    "text": "One fraud expert put it simply.",
    "key": [
     "simply."
-   ],
-   "prop": {
-    "head": "Word for word",
-    "quote": "infrastructure is being attacked, and it is going to cost taxpayers.",
-    "by": "Haywood Talcove, LexisNexis Risk Solutions Government"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -97,10 +83,6 @@
    "key": [
     "machines"
    ],
-   "prop": {
-    "icon": "bot",
-    "dark": true
-   },
    "source": null
   },
   {
@@ -110,11 +92,7 @@
    "key": [
     "person,",
     "them?"
-   ],
-   "prop": {
-    "icon": "user-check",
-    "label": "Is it really them?"
-   }
+   ]
   },
   {
    "id": "l09",
@@ -124,19 +102,19 @@
    "key": [
     "machine?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to design AI that's secured at every step, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to design AI that's secured at every step. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
   }
  ]
 }

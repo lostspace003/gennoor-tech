@@ -3,15 +3,24 @@
  "about": "What's Coming 2. Facts from Fortune, 16 December 2026, reporting a Goldman Sachs analysis: AI takes about 5,000 a month off US payroll growth; administrative and clerical jobs are most at risk, and only about a quarter of those workers use AI, against more than half in jobs where AI helps people; and a Stanford Digital Economy Lab finding that employment of 22 to 25 year olds in the most AI-exposed jobs is about 19% below what was expected.",
  "series": "What's Coming",
  "num": "2",
- "course": "Next: AB-620, build agents in Copilot Studio",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "newsprint",
+ "courseName": "AB-620: Copilot Studio Agents",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
+  "exaggeration": 0.5,
   "cfg_weight": 0.35,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "major",
+  "bpm": 100,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "pluck"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "words": "Every month, AI now removes about 5,000 jobs from America's job growth.",
    "key": [
     "removes"
-   ],
-   "prop": {
-    "big": "5,000",
-    "label": "US jobs a month, says Goldman Sachs"
-   },
-   "coverText": "AI now removes about 5,000 jobs a month from US job growth"
+   ]
   },
   {
    "id": "l02",
@@ -46,11 +50,7 @@
    "key": [
     "clerks",
     "admin."
-   ],
-   "prop": {
-    "icon": "file-text",
-    "label": "Clerks and office admin"
-   }
+   ]
   },
   {
    "id": "l04",
@@ -67,21 +67,7 @@
    "words": "Only about 1 in 4 of those workers uses AI.",
    "key": [
     "Only"
-   ],
-   "prop": {
-    "head": "Who uses AI at work",
-    "rows": [
-     [
-      "Clerks and office admin",
-      "about 25%",
-      "hot"
-     ],
-     [
-      "Jobs where AI helps people",
-      "over 50%"
-     ]
-    ]
-   }
+   ]
   },
   {
    "id": "l06",
@@ -98,8 +84,7 @@
    "key": [
     "risk",
     "least."
-   ],
-   "prop": null
+   ]
   },
   {
    "id": "l08",
@@ -117,10 +102,6 @@
    "key": [
     "fewer"
    ],
-   "prop": {
-    "big": "19%",
-    "label": "fewer young workers than expected"
-   },
    "source": "Stanford Digital Economy Lab, via Fortune"
   },
   {
@@ -131,10 +112,6 @@
     "don't",
     "wait"
    ],
-   "prop": {
-    "icon": "graduation-cap",
-    "label": "Learn it now"
-   },
    "source": null
   },
   {
@@ -144,19 +121,19 @@
    "key": [
     "hand?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l12",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build your own agents in Microsoft Copilot Studio, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build your own agents in Microsoft Copilot Studio. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l13",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
   }
  ]
 }

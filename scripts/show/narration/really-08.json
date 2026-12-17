@@ -3,15 +3,24 @@
  "about": "This Really Happened 4. From Zendesk's own service incident report for 3 November 2026: from about 10:20 to 15:30 UTC, AI Agents were unresponsive for customers in all regions; fallback answers and handoffs to human agents failed and dashboards did not load; the cause was an unscheduled rotation of a secret (a security key) that did not reach every service.",
  "series": "This Really Happened",
  "num": "4",
- "course": "Next: AI Agents That Run a Business",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "nightshift",
+ "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.55,
+  "cfg_weight": 0.5,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "C#",
+  "mode": "minor",
+  "bpm": 128,
+  "lead": "saw",
+  "pad": "dark",
+  "drums": "alarm",
+  "bass": "saw"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "words": "For about 5 hours, AI support agents went silent, for companies in every region.",
    "key": [
     "silent,"
-   ],
-   "prop": {
-    "icon": "headset",
-    "dark": true
-   },
-   "coverText": "AI support agents went silent for 5 hours, and the way to a human failed too"
+   ]
   },
   {
    "id": "l02",
@@ -36,25 +40,7 @@
    "key": [
     "Zendesk,"
    ],
-   "source": "Zendesk incident report, 3 November 2026",
-   "prop": {
-    "head": "Zendesk AI agents, 3 November",
-    "rows": [
-     [
-      "Stopped",
-      "10:20 UTC",
-      "hot"
-     ],
-     [
-      "Working again",
-      "about 15:30 UTC"
-     ],
-     [
-      "Where",
-      "every region"
-     ]
-    ]
-   }
+   "source": "Zendesk incident report, 3 November 2026"
   },
   {
    "id": "l03",
@@ -71,11 +57,7 @@
    "key": [
     "failed",
     "too."
-   ],
-   "prop": {
-    "icon": "user-x",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l05",
@@ -92,11 +74,7 @@
    "key": [
     "key",
     "didn't"
-   ],
-   "prop": {
-    "icon": "key-round",
-    "label": "One key, changed"
-   }
+   ]
   },
   {
    "id": "l07",
@@ -105,7 +83,6 @@
    "key": [
     "together."
    ],
-   "prop": null,
    "source": null
   },
   {
@@ -115,11 +92,7 @@
    "key": [
     "person",
     "doesn't."
-   ],
-   "prop": {
-    "icon": "life-buoy",
-    "label": "A way to a person"
-   }
+   ]
   },
   {
    "id": "l09",
@@ -128,19 +101,18 @@
    "key": [
     "person?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to run AI agents that keep working when something breaks, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to run AI agents that keep working when something breaks. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
   }
  ]
 }

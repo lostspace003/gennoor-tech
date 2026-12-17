@@ -3,15 +3,24 @@
  "about": "This Really Happened 9. From Reuters, 14 December 2026: two hackers using AI tools got into NASA, the US Energy Department, the Patent Office, the National Park Service, Oak Ridge National Laboratory, federal courts and the Kentucky state government, about 80 bodies in all (researchers at Hudson Rock and SocRadar say possibly more than 300), through a flaw in Microsoft's IIS web server; they were found after accidentally exposing their own data; NASA said sign-in details and mailbox files were taken. The quote is SocRadar's chief executive's, as Reuters reported it.",
  "series": "This Really Happened",
  "num": "9",
- "course": "Next: AI-500, design safe multi-agent AI",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "deepspace",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.7,
+  "cfg_weight": 0.4,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "F#",
+  "mode": "lydian",
+  "bpm": 82,
+  "lead": "bell",
+  "pad": "space",
+  "drums": "soft",
+  "bass": "drone"
  },
  "lines": [
   {
@@ -20,12 +29,7 @@
    "text": "Two hackers, armed with AI tools, got into NASA.",
    "key": [
     "NASA."
-   ],
-   "prop": {
-    "icon": "rocket",
-    "dark": true
-   },
-   "coverText": "Two hackers with AI tools got into NASA and about 80 US government bodies"
+   ]
   },
   {
    "id": "l02",
@@ -35,10 +39,6 @@
    "key": [
     "courts."
    ],
-   "prop": {
-    "big": "80",
-    "label": "government bodies, two hackers"
-   },
    "source": "Reuters, 14 December 2026"
   },
   {
@@ -48,11 +48,7 @@
    "words": "Researchers say it could be more than 300.",
    "key": [
     "more"
-   ],
-   "prop": {
-    "big": "300+",
-    "label": "possible, say researchers"
-   }
+   ]
   },
   {
    "id": "l04",
@@ -60,11 +56,7 @@
    "text": "They got in through a flaw in Microsoft's web server software.",
    "key": [
     "flaw"
-   ],
-   "prop": {
-    "icon": "server",
-    "label": "One old flaw"
-   }
+   ]
   },
   {
    "id": "l05",
@@ -73,11 +65,7 @@
    "key": [
     "sign-in",
     "mailbox"
-   ],
-   "prop": {
-    "icon": "mail",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l06",
@@ -86,11 +74,7 @@
    "key": [
     "own",
     "data."
-   ],
-   "prop": {
-    "icon": "eye",
-    "label": "Their own mistake"
-   }
+   ]
   },
   {
    "id": "l07",
@@ -99,12 +83,7 @@
    "words": "One security chief says AI lets attackers work up to 100 times faster than before.",
    "key": [
     "faster"
-   ],
-   "prop": {
-    "head": "Word for word",
-    "quote": "operate up to 100 times faster than before",
-    "by": "SocRadar's chief executive, to Reuters"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -114,10 +93,6 @@
     "old",
     "gap"
    ],
-   "prop": {
-    "icon": "lock",
-    "label": "Close the old gaps"
-   },
    "source": null
   },
   {
@@ -128,19 +103,19 @@
     "old",
     "system"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to design AI systems that are secured at every step, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to design AI systems that are secured at every step. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
   }
  ]
 }

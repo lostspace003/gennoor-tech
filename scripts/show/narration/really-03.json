@@ -3,15 +3,24 @@
  "about": "What's Coming 3. Facts from Forrester's 2027 B2B predictions, press release of 21 October 2026: AI agents will influence 75% of B2B purchase decisions; buyers will roughly double their conversations with people to check what AI recommends; two thirds of providers will lose deals because buyers cannot verify their claims.",
  "series": "What's Coming",
  "num": "3",
- "course": "Next: AI Agents That Run a Business",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "mint",
+ "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.6,
+  "cfg_weight": 0.45,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "major",
+  "bpm": 112,
+  "lead": "bell",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "sub"
  },
  "lines": [
   {
@@ -20,12 +29,7 @@
    "text": "Next year, the first one to read your sales pitch won't be a person.",
    "key": [
     "won't"
-   ],
-   "prop": {
-    "icon": "bot",
-    "label": "Your next buyer"
-   },
-   "coverText": "In 2027, AI agents will shape 3 in 4 business purchases"
+   ]
   },
   {
    "id": "l02",
@@ -34,8 +38,7 @@
    "key": [
     "AI",
     "agent."
-   ],
-   "cursor": "AI agent"
+   ]
   },
   {
    "id": "l03",
@@ -45,10 +48,6 @@
    "key": [
     "Forrester"
    ],
-   "prop": {
-    "big": "75%",
-    "label": "of business purchases shaped by AI agents"
-   },
    "source": "Forrester predictions, 21 October 2026"
   },
   {
@@ -66,11 +65,7 @@
    "key": [
     "twice",
     "check"
-   ],
-   "prop": {
-    "icon": "messages-square",
-    "label": "Twice the checking"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -88,12 +83,7 @@
    "key": [
     "lose",
     "deals"
-   ],
-   "prop": {
-    "big": "2 in 3",
-    "count": false,
-    "label": "suppliers lose deals they can't prove"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -103,10 +93,6 @@
     "proof",
     "list."
    ],
-   "prop": {
-    "icon": "file-search",
-    "label": "Proof it can find"
-   },
    "source": null
   },
   {
@@ -116,19 +102,18 @@
    "key": [
     "proof"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build the agents that will do this work, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build the agents that will do this work. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
   }
  ]
 }

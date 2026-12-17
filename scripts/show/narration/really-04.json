@@ -3,15 +3,24 @@
  "about": "What's Coming 4. Gartner's top strategic predictions, September 2026: by 2028, 25% of enterprise security breaches will trace back to AI agents with mismanaged credentials (sign-ins).",
  "series": "What's Coming",
  "num": "4",
- "course": "Next: AI-500, design safe multi-agent AI",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "midnight",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "C",
+  "mode": "minor",
+  "bpm": 78,
+  "lead": "glass",
+  "pad": "dark",
+  "drums": "pulse",
+  "bass": "drone"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "words": "By 2028, 1 in 4 company break-ins will trace back to an AI agent.",
    "key": [
     "break-ins"
-   ],
-   "prop": {
-    "icon": "shield-alert",
-    "dark": true
-   },
-   "coverText": "By 2028, 1 in 4 company breaches will trace back to an AI agent"
+   ]
   },
   {
    "id": "l02",
@@ -35,12 +39,7 @@
    "key": [
     "keys",
     "watching."
-   ],
-   "prop": {
-    "icon": "key-round",
-    "label": "The agent's keys"
-   },
-   "cursor": "AI agent"
+   ]
   },
   {
    "id": "l03",
@@ -50,10 +49,6 @@
     "Gartner's",
     "badly"
    ],
-   "prop": {
-    "big": "25%",
-    "label": "of breaches traced to AI agents' sign-ins"
-   },
    "source": "Gartner predictions, September 2026"
   },
   {
@@ -62,8 +57,7 @@
    "text": "Think about how an agent gets built.",
    "key": [
     "built."
-   ],
-   "prop": null
+   ]
   },
   {
    "id": "l05",
@@ -72,11 +66,7 @@
    "key": [
     "password,",
     "key,"
-   ],
-   "prop": {
-    "icon": "key-round",
-    "label": "One key, to get it working"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -93,11 +83,7 @@
    "key": [
     "Nobody",
     "doors."
-   ],
-   "prop": {
-    "icon": "lock-open",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l08",
@@ -107,10 +93,6 @@
     "own",
     "checks"
    ],
-   "prop": {
-    "icon": "user-check",
-    "label": "Its own sign-in, checked"
-   },
    "source": null
   },
   {
@@ -121,19 +103,19 @@
     "key,",
     "checks"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to design AI agents that stay safe, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to design AI agents that stay safe. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
   }
  ]
 }

@@ -1,39 +1,217 @@
 {
-  "film": "really-01",
-  "about": "What's Coming 1, a red news Short (owner, 17 December 2026). Facts from Gartner's press release of 30 November 2026: a survey in August 2026 of 150 finance executives at companies with at least $250 million in revenue; 54% plan to fund AI in 2027 through cuts to SG&A headcount and costs, 70% expect AI to reduce SG&A headcount, 92% are raising AI budgets; the quote is Nauman Abbasi's, word for word. 'text' is what the voice says; 'words' is how it is written on screen and in the captions.",
-  "series": "What's Coming",
-  "num": "1",
-  "course": "Next: AI Agents That Run a Business",
-  "subscribe": "Subscribe, so the next one reaches you first",
-  "lead": 0.5,
-  "tail": 3.2,
-  "voice": { "exaggeration": 0.35, "cfg_weight": 0.35, "temperature": 0.7, "takes": 3 },
-  "lines": [
-    { "id": "a01", "pad": 0.25, "text": "More than half of finance leaders know how they'll pay for next year's AI.",
-      "key": ["half"], "prop": { "icon": "banknote", "label": "Next year's AI bill" },
-      "coverText": "More than half of finance leaders plan to cut jobs to pay for AI" },
-    { "id": "a02", "pad": 0.45, "text": "By cutting jobs.", "key": ["cutting", "jobs."], "prop": { "icon": "user-x", "dark": true } },
-    { "id": "a03", "pad": 0.3, "text": "In August, Gartner asked one hundred and fifty finance leaders at large companies about their AI plans for twenty twenty seven.",
-      "words": "In August, Gartner asked 150 finance leaders at large companies about their AI plans for 2027.",
-      "key": ["Gartner"], "source": "Gartner survey, published 30 November 2026",
-      "prop": { "head": "Gartner survey", "rows": [["Finance leaders asked", "150"], ["Asked in", "Aug 2026"], ["About AI in", "2027"]] } },
-    { "id": "a04", "pad": 0.3, "text": "Fifty four percent will pay for it by cutting jobs and costs in sales and office teams.",
-      "words": "54% will pay for it by cutting jobs and costs in sales and office teams.",
-      "key": ["cutting", "jobs"], "prop": { "big": "54%", "label": "will cut jobs and costs to pay for AI" } },
-    { "id": "a05", "pad": 0.3, "text": "Seventy percent expect AI to shrink those teams.", "words": "70% expect AI to shrink those teams.",
-      "key": ["shrink"], "prop": { "big": "70%", "label": "expect smaller teams" } },
-    { "id": "a06", "pad": 0.5, "text": "And ninety two percent are raising their AI budgets.", "words": "And 92% are raising their AI budgets.",
-      "key": ["raising"], "prop": { "big": "92%", "label": "are raising AI budgets" } },
-    { "id": "a07", "pad": 0.4, "text": "Now, the twist.", "key": ["twist."], "prop": null },
-    { "id": "a08", "pad": 0.35, "text": "Gartner itself is warning them.", "key": ["warning"],
-      "prop": { "head": "Gartner's own warning", "quote": "Many CFOs are treating AI as a cost-reduction project when they should be managing it as a capability-building investment.", "by": "Nauman Abbasi, Gartner" } },
-    { "id": "a09", "pad": 0.45, "text": "Cut people before the AI really works, and you lose what those people knew.",
-      "key": ["lose", "knew."], "prop": { "icon": "brain", "label": "What your team knows" } },
-    { "id": "a10", "pad": 0.45, "text": "So let the agent prove it can do the work, with a person checking it, before the team gets smaller.",
-      "key": ["prove", "checking"], "prop": { "icon": "user-check", "label": "A person checks the agent" }, "cursor": "AI agent", "source": null },
-    { "id": "a11", "pad": 0.6, "text": "If an agent did your team's work tomorrow, who would notice when it gets something wrong?",
-      "key": ["notice", "wrong?"], "style": "question", "prop": null },
-    { "id": "a12", "pad": 0.35, "text": "Learn to build agents that do real work, with a person in charge, in the course linked below.", "end": true },
-    { "id": "a13", "pad": 0.3, "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company." }
-  ]
+ "film": "really-01",
+ "about": "What's Coming 1, a news Short (v2: its own look, voice and sound) (owner, 17 December 2026). Facts from Gartner's press release of 30 November 2026: a survey in August 2026 of 150 finance executives at companies with at least $250 million in revenue; 54% plan to fund AI in 2027 through cuts to SG&A headcount and costs, 70% expect AI to reduce SG&A headcount, 92% are raising AI budgets; the quote is Nauman Abbasi's, word for word. 'text' is what the voice says; 'words' is how it is written on screen and in the captions.",
+ "series": "What's Coming",
+ "num": "1",
+ "theme": "ledger",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "minor",
+  "bpm": 84,
+  "lead": "rhodes",
+  "pad": "strings",
+  "drums": "soft",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "a01",
+   "pad": 0.25,
+   "text": "More than half of finance leaders know how they'll pay for next year's AI.",
+   "key": [
+    "half"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "bill"
+   }
+  },
+  {
+   "id": "a02",
+   "pad": 0.45,
+   "text": "By cutting jobs.",
+   "key": [
+    "cutting",
+    "jobs."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "cut"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "a03",
+   "pad": 0.3,
+   "text": "In August, Gartner asked one hundred and fifty finance leaders at large companies about their AI plans for twenty twenty seven.",
+   "words": "In August, Gartner asked 150 finance leaders at large companies about their AI plans for 2027.",
+   "key": [
+    "Gartner"
+   ],
+   "source": "Gartner survey, published 30 November 2026",
+   "vis": {
+    "kind": "rows",
+    "head": "Gartner survey",
+    "rows": [
+     [
+      "Finance leaders asked",
+      "150"
+     ],
+     [
+      "Companies with revenue of",
+      "$250M+"
+     ],
+     [
+      "Asked in",
+      "Aug 2026"
+     ],
+     [
+      "About AI in",
+      "2027",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a04",
+   "pad": 0.3,
+   "text": "Fifty four percent will pay for it by cutting jobs and costs in sales and office teams.",
+   "words": "54% will pay for it by cutting jobs and costs in sales and office teams.",
+   "key": [
+    "cutting",
+    "jobs"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 54,
+    "suffix": "%",
+    "label": "will cut jobs and costs to pay for AI",
+    "n": 50,
+    "cols": 10,
+    "lit": 27,
+    "token": "person"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "a05",
+   "pad": 0.3,
+   "text": "Seventy percent expect AI to shrink those teams.",
+   "words": "70% expect AI to shrink those teams.",
+   "key": [
+    "shrink"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 70,
+    "suffix": "%",
+    "label": "expect AI to shrink those teams"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "a06",
+   "pad": 0.5,
+   "text": "And ninety two percent are raising their AI budgets.",
+   "words": "And 92% are raising their AI budgets.",
+   "key": [
+    "raising"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "rise",
+    "value": 92,
+    "suffix": "%",
+    "label": "are raising their AI budgets"
+   }
+  },
+  {
+   "id": "a07",
+   "pad": 0.4,
+   "text": "Now, the twist.",
+   "key": [
+    "twist."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Now, the twist.",
+    "r": -4
+   }
+  },
+  {
+   "id": "a08",
+   "pad": 0.35,
+   "text": "Gartner itself is warning them.",
+   "key": [
+    "warning"
+   ],
+   "vis": {
+    "kind": "quote",
+    "head": "Gartner's own warning",
+    "text": "Many CFOs are treating AI as a cost-reduction project when they should be managing it as a capability-building investment.",
+    "by": "Nauman Abbasi, Gartner"
+   }
+  },
+  {
+   "id": "a09",
+   "pad": 0.45,
+   "text": "Cut people before the AI really works, and you lose what those people knew.",
+   "key": [
+    "lose",
+    "knew."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "knowledge"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "a10",
+   "pad": 0.45,
+   "text": "So let the agent prove it can do the work, with a person checking it, before the team gets smaller.",
+   "key": [
+    "prove",
+    "checking"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "check"
+   }
+  },
+  {
+   "id": "a11",
+   "pad": 0.6,
+   "text": "If an agent did your team's work tomorrow, who would notice when it gets something wrong?",
+   "key": [
+    "notice",
+    "wrong?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "a90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "a91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
 }

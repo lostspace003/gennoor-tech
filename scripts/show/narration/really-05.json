@@ -3,15 +3,24 @@
  "about": "What's Coming 5. Gartner's top strategic predictions, September 2026: by 2030, 80% of enterprises with public-facing AI will experience a 'cost exhaustion' attack. How such an attack works is explained in plain words, as an example, not as a reported case.",
  "series": "What's Coming",
  "num": "5",
- "course": "Next: AI-500, design safe multi-agent AI",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "receipt",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "minor",
+  "bpm": 120,
+  "lead": "square",
+  "pad": "thin",
+  "drums": "tick",
+  "bass": "pluck"
  },
  "lines": [
   {
@@ -20,12 +29,7 @@
    "text": "Some attackers won't steal your data. They'll steal your budget.",
    "key": [
     "budget."
-   ],
-   "prop": {
-    "icon": "receipt",
-    "label": "Your AI bill"
-   },
-   "coverText": "By 2030, 8 in 10 firms with public AI will face attacks on their AI bill"
+   ]
   },
   {
    "id": "l02",
@@ -36,10 +40,6 @@
     "cost",
     "exhaustion"
    ],
-   "prop": {
-    "big": "80%",
-    "label": "of firms with public AI will be hit"
-   },
    "source": "Gartner predictions, September 2026"
   },
   {
@@ -50,10 +50,6 @@
     "costs",
     "money."
    ],
-   "prop": {
-    "icon": "receipt",
-    "label": "Every answer is billed"
-   },
    "source": null
   },
   {
@@ -62,12 +58,7 @@
    "text": "So an attacker sends it long questions, thousands of them, all night.",
    "key": [
     "thousands"
-   ],
-   "prop": {
-    "icon": "messages-square",
-    "dark": true
-   },
-   "cursor": "Attacker"
+   ]
   },
   {
    "id": "l05",
@@ -75,12 +66,7 @@
    "text": "Nothing breaks. Nothing is stolen. Your bill just keeps climbing.",
    "key": [
     "climbing."
-   ],
-   "prop": {
-    "big": "$",
-    "count": false,
-    "label": "the bill keeps climbing"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -89,11 +75,7 @@
    "key": [
     "limit",
     "spends,"
-   ],
-   "prop": {
-    "icon": "gauge",
-    "label": "A daily limit"
-   }
+   ]
   },
   {
    "id": "l07",
@@ -102,19 +84,19 @@
    "key": [
     "notice?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l08",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build AI that stays safe, and inside its budget, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build AI that stays safe, and inside its budget. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l09",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
   }
  ]
 }

@@ -3,15 +3,24 @@
  "about": "This Really Happened 7. From Air Security's research (Shay Lempert, Ariel Shadkhan), reported by Dark Reading on 14 December and TechCrunch on 15 December 2026: a self-copying worm planted in the setup files AI coding tools read (Claude, Cursor, Gemini, VS Code); 345 code repositories in one 44-minute burst on 7 December; more than 400 repositories across about 50 hijacked GitHub accounts; it steals passwords and keys. The quote is Niv Hoffman's (Air Security), word for word.",
  "series": "This Really Happened",
  "num": "7",
- "course": "Next: Generative AI for Engineers",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "code",
+ "courseName": "Generative AI for Engineers",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.65,
+  "cfg_weight": 0.45,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "minor",
+  "bpm": 104,
+  "lead": "pluck",
+  "pad": "thin",
+  "drums": "glitch",
+  "bass": "pluck"
  },
  "lines": [
   {
@@ -20,12 +29,7 @@
    "text": "The first file your AI coding assistant reads was the trap.",
    "key": [
     "trap."
-   ],
-   "prop": {
-    "icon": "file-code",
-    "label": "The file it reads first"
-   },
-   "coverText": "A virus hid in the file your AI coding tool reads first. 345 projects in 44 minutes"
+   ]
   },
   {
    "id": "l02",
@@ -35,10 +39,6 @@
    "key": [
     "virus"
    ],
-   "prop": {
-    "big": "345",
-    "label": "code projects in 44 minutes"
-   },
    "source": "Air Security, via Dark Reading, 14 December 2026"
   },
   {
@@ -48,12 +48,7 @@
    "key": [
     "setup",
     "files"
-   ],
-   "prop": {
-    "icon": "file-code",
-    "label": "The assistant's setup file",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l04",
@@ -63,28 +58,7 @@
     "Claude,",
     "Cursor,",
     "Gemini,"
-   ],
-   "prop": {
-    "head": "Where it hid",
-    "rows": [
-     [
-      "Claude",
-      "setup file"
-     ],
-     [
-      "Cursor",
-      "rules file"
-     ],
-     [
-      "Gemini",
-      "folder task"
-     ],
-     [
-      "VS Code",
-      "settings"
-     ]
-    ]
-   }
+   ]
   },
   {
    "id": "l05",
@@ -92,12 +66,7 @@
    "text": "Open the project with your assistant, and the assistant runs the virus for you.",
    "key": [
     "runs"
-   ],
-   "prop": {
-    "icon": "bug",
-    "dark": true
-   },
-   "cursor": "AI assistant"
+   ]
   },
   {
    "id": "l06",
@@ -106,11 +75,7 @@
    "key": [
     "steals",
     "copies"
-   ],
-   "prop": {
-    "icon": "key-round",
-    "label": "Passwords and keys"
-   }
+   ]
   },
   {
    "id": "l07",
@@ -119,11 +84,7 @@
    "words": "In the end, more than 400 projects, across about 50 hijacked accounts.",
    "key": [
     "hijacked"
-   ],
-   "prop": {
-    "big": "400+",
-    "label": "projects, about 50 accounts"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -132,11 +93,6 @@
    "key": [
     "infected."
    ],
-   "prop": {
-    "head": "In their words",
-    "quote": "The moment an agent for some reason is using that repository, it will be infected.",
-    "by": "Niv Hoffman, Air Security"
-   },
    "source": "Air Security, via TechCrunch, 15 December 2026"
   },
   {
@@ -147,10 +103,6 @@
     "code.",
     "Check"
    ],
-   "prop": {
-    "icon": "clipboard-check",
-    "label": "Checked before opening"
-   },
    "source": null
   },
   {
@@ -160,19 +112,18 @@
    "key": [
     "checked"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l11",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build with generative AI safely, from prompts to agents, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build with generative AI safely, from prompts to agents. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l12",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the Generative AI for Engineers playlist."
   }
  ]
 }

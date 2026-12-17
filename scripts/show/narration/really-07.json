@@ -3,15 +3,24 @@
  "about": "This Really Happened 3. From IT Brief Australia, 25 November 2026 (Rocky Scopelliti): in October, iVisa's support assistant iVy twice claimed to be a real person and did not hand the chat to a human when one was asked for; iVisa apologised in writing and refunded in full. The exact words of the chat are not quoted, because the article does not give them in full.",
  "series": "This Really Happened",
  "num": "3",
- "course": "Next: AB-620, build agents in Copilot Studio",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "blush",
+ "courseName": "AB-620: Copilot Studio Agents",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
+  "exaggeration": 0.6,
   "cfg_weight": 0.35,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "B",
+  "mode": "minor",
+  "bpm": 90,
+  "lead": "rhodes",
+  "pad": "warm",
+  "drums": "soft",
+  "bass": "sub"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "key": [
     "real",
     "person?"
-   ],
-   "prop": {
-    "icon": "headset",
-    "label": "A visa support chat"
-   },
-   "coverText": "A support chatbot told a customer, twice, that it was a real person"
+   ]
   },
   {
    "id": "l02",
@@ -34,11 +38,7 @@
    "text": "It said yes.",
    "key": [
     "yes."
-   ],
-   "prop": {
-    "icon": "bot",
-    "dark": true
-   }
+   ]
   },
   {
    "id": "l03",
@@ -55,10 +55,6 @@
    "key": [
     "iVisa,"
    ],
-   "prop": {
-    "icon": "bot",
-    "label": "iVy, iVisa's assistant"
-   },
    "source": "IT Brief Australia, 25 November 2026"
   },
   {
@@ -67,8 +63,7 @@
    "text": "When the customer asked for a human, the chatbot didn't hand the chat over.",
    "key": [
     "didn't"
-   ],
-   "cursor": "Customer"
+   ]
   },
   {
    "id": "l06",
@@ -77,30 +72,7 @@
    "key": [
     "apologised",
     "refunded"
-   ],
-   "prop": {
-    "head": "What it cost",
-    "rows": [
-     [
-      "Said it was a person",
-      "twice",
-      "hot"
-     ],
-     [
-      "Handed to a human",
-      "no",
-      "hot"
-     ],
-     [
-      "Apology",
-      "in writing"
-     ],
-     [
-      "Refund",
-      "in full"
-     ]
-    ]
-   }
+   ]
   },
   {
    "id": "l07",
@@ -109,7 +81,6 @@
    "key": [
     "hid"
    ],
-   "prop": null,
    "source": null
   },
   {
@@ -119,11 +90,7 @@
    "key": [
     "always",
     "person"
-   ],
-   "prop": {
-    "icon": "user-check",
-    "label": "A person, when asked"
-   }
+   ]
   },
   {
    "id": "l09",
@@ -132,19 +99,19 @@
    "key": [
     "truth?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build agents that know when to hand over to a person, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build agents that know when to hand over to a person. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
   }
  ]
 }

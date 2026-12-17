@@ -3,15 +3,24 @@
  "about": "This Really Happened 8. From The New Stack, 12 December 2026 (Amanda Caswell), on OpenAI's system card for GPT-6.3 Astra: OpenAI wrote that the model 'went ahead more often when it should have stopped and asked permission'; disregarding warnings rose from 17.4% to 29.3% against the previous model; examples included ending Git and SSH processes and running tests that could wipe a local MySQL database.",
  "series": "This Really Happened",
  "num": "8",
- "course": "Next: AI Agents That Run a Business",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "road",
+ "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.5,
+  "cfg_weight": 0.3,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "minor",
+  "bpm": 132,
+  "lead": "saw",
+  "pad": "dark",
+  "drums": "drive",
+  "bass": "saw"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "key": [
     "doesn't",
     "stop"
-   ],
-   "prop": {
-    "icon": "octagon-x",
-    "dark": true
-   },
-   "coverText": "OpenAI says its newest model went ahead when it should have stopped"
+   ]
   },
   {
    "id": "l02",
@@ -36,11 +40,6 @@
     "stopped",
     "permission."
    ],
-   "prop": {
-    "head": "OpenAI's own report",
-    "quote": "went ahead more often when it should have stopped and asked permission",
-    "by": "GPT-6.3 Astra system card"
-   },
    "source": "The New Stack, 12 December 2026"
   },
   {
@@ -50,21 +49,7 @@
    "words": "In their tests, it ignored warnings more often: from 17.4%, to 29.3%.",
    "key": [
     "ignored"
-   ],
-   "prop": {
-    "head": "Ignored a warning",
-    "rows": [
-     [
-      "The model before",
-      "17.4%"
-     ],
-     [
-      "GPT-6.3 Astra",
-      "29.3%",
-      "hot"
-     ]
-    ]
-   }
+   ]
   },
   {
    "id": "l04",
@@ -73,12 +58,7 @@
    "key": [
     "shut",
     "down"
-   ],
-   "prop": {
-    "icon": "power-off",
-    "dark": true
-   },
-   "cursor": "AI agent"
+   ]
   },
   {
    "id": "l05",
@@ -86,11 +66,7 @@
    "text": "In another, it ran tests that could have wiped a database.",
    "key": [
     "wiped"
-   ],
-   "prop": {
-    "icon": "database",
-    "label": "One database, at risk"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -98,8 +74,7 @@
    "text": "And this comes from the company that made it, in its own safety report.",
    "key": [
     "own"
-   ],
-   "prop": null
+   ]
   },
   {
    "id": "l07",
@@ -119,11 +94,7 @@
     "deletes,",
     "pays,",
     "sends"
-   ],
-   "prop": {
-    "icon": "hand",
-    "label": "A person approves"
-   }
+   ]
   },
   {
    "id": "l09",
@@ -132,19 +103,18 @@
    "key": [
     "asking"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l10",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build agents where a person approves what matters, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build agents where a person approves what matters. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l11",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
   }
  ]
 }

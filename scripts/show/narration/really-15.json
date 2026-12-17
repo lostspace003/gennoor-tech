@@ -3,15 +3,24 @@
  "about": "This Really Happened 11. From The Currency Analytics, 31 October 2026, on the report 'The State of AI Agent Payments 2026' (6 October 2026; its publisher is not named, so this is the weakest source of the series, and the Short says so): in two incidents, malicious instructions got AI agents that controlled funded crypto wallets to send $281,200 to attackers; separately, an agent sent $175,000 to the wrong address in May 2026.",
  "series": "This Really Happened",
  "num": "11",
- "course": "Next: AI Agents That Run a Business",
- "subscribe": "Subscribe, so the next one reaches you first",
+ "theme": "gold",
+ "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
- "tail": 3.2,
+ "tail": 3.4,
  "voice": {
-  "exaggeration": 0.35,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
   "temperature": 0.7,
   "takes": 3
+ },
+ "music": {
+  "key": "C",
+  "mode": "harmonic",
+  "bpm": 98,
+  "lead": "pluck",
+  "pad": "strings",
+  "drums": "tick",
+  "bass": "pluck"
  },
  "lines": [
   {
@@ -21,12 +30,7 @@
    "key": [
     "They",
     "did."
-   ],
-   "prop": {
-    "icon": "wallet",
-    "dark": true
-   },
-   "coverText": "AI agents with money were tricked into sending $281,200 to attackers"
+   ]
   },
   {
    "id": "l02",
@@ -36,10 +40,6 @@
    "key": [
     "hidden"
    ],
-   "prop": {
-    "big": "$281,200",
-    "label": "sent to attackers, two cases"
-   },
    "source": "The Currency Analytics, 31 October 2026"
   },
   {
@@ -49,11 +49,7 @@
    "key": [
     "real",
     "money"
-   ],
-   "prop": {
-    "icon": "wallet",
-    "label": "A wallet the agent controls"
-   }
+   ]
   },
   {
    "id": "l04",
@@ -61,11 +57,7 @@
    "text": "That's from a report on AI agent payments. It doesn't say who wrote it, so treat the numbers with care.",
    "key": [
     "care."
-   ],
-   "prop": {
-    "icon": "triangle-alert",
-    "label": "Publisher not named"
-   }
+   ]
   },
   {
    "id": "l05",
@@ -74,11 +66,7 @@
    "words": "In another case, an agent sent $175,000 to the wrong address.",
    "key": [
     "wrong"
-   ],
-   "prop": {
-    "big": "$175,000",
-    "label": "to the wrong address"
-   }
+   ]
   },
   {
    "id": "l06",
@@ -87,11 +75,6 @@
    "key": [
     "believed"
    ],
-   "prop": {
-    "icon": "bot",
-    "dark": true
-   },
-   "cursor": "Hidden instruction",
    "source": null
   },
   {
@@ -101,11 +84,7 @@
    "key": [
     "never",
     "person."
-   ],
-   "prop": {
-    "icon": "hand",
-    "label": "A person approves payments"
-   }
+   ]
   },
   {
    "id": "l08",
@@ -115,19 +94,18 @@
     "stop",
     "it?"
    ],
-   "style": "question",
-   "prop": null
+   "style": "question"
   },
   {
-   "id": "l09",
+   "id": "l90",
    "pad": 0.35,
-   "text": "Learn to build agents where a person approves every payment, in the course linked below.",
-   "end": true
+   "end": true,
+   "text": "Learn to build agents where a person approves every payment. The full course is on the Gennoor Tech channel."
   },
   {
-   "id": "l10",
+   "id": "l91",
    "pad": 0.3,
-   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company."
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
   }
  ]
 }
