@@ -1,0 +1,840 @@
+{
+ "film": "really-04",
+ "duration": 73.692,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "By 2028, 1 in 4 company break-ins will trace back to an AI agent.",
+   "start": 0.5,
+   "end": 7.361,
+   "words": [
+    {
+     "w": "By",
+     "start": 0.5,
+     "end": 0.7
+    },
+    {
+     "w": "2028,",
+     "start": 0.7,
+     "end": 1.9
+    },
+    {
+     "w": "1",
+     "start": 1.931,
+     "end": 2.21
+    },
+    {
+     "w": "in",
+     "start": 2.52,
+     "end": 2.78
+    },
+    {
+     "w": "4",
+     "start": 2.797,
+     "end": 2.95
+    },
+    {
+     "w": "company",
+     "start": 3.12,
+     "end": 3.6
+    },
+    {
+     "w": "break-ins",
+     "start": 3.632,
+     "end": 3.92
+    },
+    {
+     "w": "will",
+     "start": 4.24,
+     "end": 4.76
+    },
+    {
+     "w": "trace",
+     "start": 4.76,
+     "end": 5.08
+    },
+    {
+     "w": "back",
+     "start": 5.08,
+     "end": 5.5
+    },
+    {
+     "w": "to",
+     "start": 5.5,
+     "end": 6.0
+    },
+    {
+     "w": "an",
+     "start": 6.0,
+     "end": 6.14
+    },
+    {
+     "w": "AI",
+     "start": 6.14,
+     "end": 6.62
+    },
+    {
+     "w": "agent.",
+     "start": 6.62,
+     "end": 7.04
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Not a clever hacker. An AI agent, with keys nobody was watching.",
+   "start": 7.711,
+   "end": 13.847,
+   "words": [
+    {
+     "w": "Not",
+     "start": 7.711,
+     "end": 8.111
+    },
+    {
+     "w": "a",
+     "start": 8.111,
+     "end": 8.551
+    },
+    {
+     "w": "clever",
+     "start": 8.551,
+     "end": 8.831
+    },
+    {
+     "w": "hacker.",
+     "start": 8.831,
+     "end": 9.251
+    },
+    {
+     "w": "An",
+     "start": 9.951,
+     "end": 10.171
+    },
+    {
+     "w": "AI",
+     "start": 10.171,
+     "end": 10.651
+    },
+    {
+     "w": "agent,",
+     "start": 10.651,
+     "end": 11.151
+    },
+    {
+     "w": "with",
+     "start": 11.151,
+     "end": 11.831
+    },
+    {
+     "w": "keys",
+     "start": 11.831,
+     "end": 12.211
+    },
+    {
+     "w": "nobody",
+     "start": 12.211,
+     "end": 12.851
+    },
+    {
+     "w": "was",
+     "start": 12.851,
+     "end": 13.271
+    },
+    {
+     "w": "watching.",
+     "start": 13.271,
+     "end": 13.611
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "That's Gartner's prediction: a quarter of company security breaches, caused by AI agents whose sign-ins were badly managed.",
+   "start": 14.297,
+   "end": 24.339,
+   "words": [
+    {
+     "w": "That's",
+     "start": 14.297,
+     "end": 14.997
+    },
+    {
+     "w": "Gartner's",
+     "start": 14.997,
+     "end": 15.537
+    },
+    {
+     "w": "prediction:",
+     "start": 15.537,
+     "end": 15.937
+    },
+    {
+     "w": "a",
+     "start": 16.577,
+     "end": 16.777
+    },
+    {
+     "w": "quarter",
+     "start": 16.777,
+     "end": 17.097
+    },
+    {
+     "w": "of",
+     "start": 17.097,
+     "end": 17.517
+    },
+    {
+     "w": "company",
+     "start": 17.517,
+     "end": 17.917
+    },
+    {
+     "w": "security",
+     "start": 17.917,
+     "end": 18.497
+    },
+    {
+     "w": "breaches,",
+     "start": 18.497,
+     "end": 19.097
+    },
+    {
+     "w": "caused",
+     "start": 19.097,
+     "end": 19.857
+    },
+    {
+     "w": "by",
+     "start": 19.857,
+     "end": 20.197
+    },
+    {
+     "w": "AI",
+     "start": 20.197,
+     "end": 20.657
+    },
+    {
+     "w": "agents",
+     "start": 20.657,
+     "end": 21.197
+    },
+    {
+     "w": "whose",
+     "start": 21.197,
+     "end": 21.757
+    },
+    {
+     "w": "sign-ins",
+     "start": 21.798,
+     "end": 22.167
+    },
+    {
+     "w": "were",
+     "start": 22.577,
+     "end": 23.117
+    },
+    {
+     "w": "badly",
+     "start": 23.117,
+     "end": 23.537
+    },
+    {
+     "w": "managed.",
+     "start": 23.537,
+     "end": 23.997
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Think about how an agent gets built.",
+   "start": 24.689,
+   "end": 27.357,
+   "words": [
+    {
+     "w": "Think",
+     "start": 24.689,
+     "end": 24.989
+    },
+    {
+     "w": "about",
+     "start": 24.989,
+     "end": 25.329
+    },
+    {
+     "w": "how",
+     "start": 25.329,
+     "end": 25.709
+    },
+    {
+     "w": "an",
+     "start": 25.709,
+     "end": 25.989
+    },
+    {
+     "w": "agent",
+     "start": 25.989,
+     "end": 26.349
+    },
+    {
+     "w": "gets",
+     "start": 26.349,
+     "end": 26.669
+    },
+    {
+     "w": "built.",
+     "start": 26.669,
+     "end": 27.029
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Someone gives it a password, or an access key, to get the job done.",
+   "start": 27.707,
+   "end": 32.543,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 27.707,
+     "end": 28.167
+    },
+    {
+     "w": "gives",
+     "start": 28.167,
+     "end": 28.467
+    },
+    {
+     "w": "it",
+     "start": 28.467,
+     "end": 28.687
+    },
+    {
+     "w": "a",
+     "start": 28.687,
+     "end": 28.847
+    },
+    {
+     "w": "password,",
+     "start": 28.847,
+     "end": 29.347
+    },
+    {
+     "w": "or",
+     "start": 29.347,
+     "end": 30.007
+    },
+    {
+     "w": "an",
+     "start": 30.007,
+     "end": 30.167
+    },
+    {
+     "w": "access",
+     "start": 30.167,
+     "end": 30.527
+    },
+    {
+     "w": "key,",
+     "start": 30.527,
+     "end": 30.907
+    },
+    {
+     "w": "to",
+     "start": 30.907,
+     "end": 31.367
+    },
+    {
+     "w": "get",
+     "start": 31.367,
+     "end": 31.567
+    },
+    {
+     "w": "the",
+     "start": 31.567,
+     "end": 31.747
+    },
+    {
+     "w": "job",
+     "start": 31.747,
+     "end": 31.967
+    },
+    {
+     "w": "done.",
+     "start": 31.967,
+     "end": 32.287
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Then the project ends, the person moves on, and the key stays.",
+   "start": 32.893,
+   "end": 37.781,
+   "words": [
+    {
+     "w": "Then",
+     "start": 32.893,
+     "end": 33.253
+    },
+    {
+     "w": "the",
+     "start": 33.253,
+     "end": 33.473
+    },
+    {
+     "w": "project",
+     "start": 33.473,
+     "end": 33.833
+    },
+    {
+     "w": "ends,",
+     "start": 33.833,
+     "end": 34.413
+    },
+    {
+     "w": "the",
+     "start": 34.913,
+     "end": 35.033
+    },
+    {
+     "w": "person",
+     "start": 35.033,
+     "end": 35.393
+    },
+    {
+     "w": "moves",
+     "start": 35.393,
+     "end": 35.713
+    },
+    {
+     "w": "on,",
+     "start": 35.713,
+     "end": 36.173
+    },
+    {
+     "w": "and",
+     "start": 36.173,
+     "end": 36.573
+    },
+    {
+     "w": "the",
+     "start": 36.573,
+     "end": 36.713
+    },
+    {
+     "w": "key",
+     "start": 36.713,
+     "end": 36.913
+    },
+    {
+     "w": "stays.",
+     "start": 36.913,
+     "end": 37.353
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Nobody owns it. Nobody checks it. And it still opens doors.",
+   "start": 38.23,
+   "end": 42.911,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 38.23,
+     "end": 38.71
+    },
+    {
+     "w": "owns",
+     "start": 38.71,
+     "end": 39.03
+    },
+    {
+     "w": "it.",
+     "start": 39.03,
+     "end": 39.571
+    },
+    {
+     "w": "Nobody",
+     "start": 40.13,
+     "end": 40.31
+    },
+    {
+     "w": "checks",
+     "start": 40.31,
+     "end": 40.59
+    },
+    {
+     "w": "it.",
+     "start": 40.59,
+     "end": 41.151
+    },
+    {
+     "w": "And",
+     "start": 41.151,
+     "end": 41.49
+    },
+    {
+     "w": "it",
+     "start": 41.49,
+     "end": 41.63
+    },
+    {
+     "w": "still",
+     "start": 41.63,
+     "end": 41.891
+    },
+    {
+     "w": "opens",
+     "start": 41.891,
+     "end": 42.23
+    },
+    {
+     "w": "doors.",
+     "start": 42.23,
+     "end": 42.55
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: every agent needs its own sign-in, only the access it needs, and a person who checks it.",
+   "start": 43.361,
+   "end": 51.261,
+   "words": [
+    {
+     "w": "The",
+     "start": 43.361,
+     "end": 43.521
+    },
+    {
+     "w": "lesson:",
+     "start": 43.521,
+     "end": 43.881
+    },
+    {
+     "w": "every",
+     "start": 44.381,
+     "end": 44.641
+    },
+    {
+     "w": "agent",
+     "start": 44.641,
+     "end": 45.141
+    },
+    {
+     "w": "needs",
+     "start": 45.141,
+     "end": 45.581
+    },
+    {
+     "w": "its",
+     "start": 45.581,
+     "end": 46.001
+    },
+    {
+     "w": "own",
+     "start": 46.001,
+     "end": 46.301
+    },
+    {
+     "w": "sign-in,",
+     "start": 46.359,
+     "end": 46.881
+    },
+    {
+     "w": "only",
+     "start": 47.461,
+     "end": 47.901
+    },
+    {
+     "w": "the",
+     "start": 47.901,
+     "end": 48.181
+    },
+    {
+     "w": "access",
+     "start": 48.181,
+     "end": 48.601
+    },
+    {
+     "w": "it",
+     "start": 48.601,
+     "end": 48.841
+    },
+    {
+     "w": "needs,",
+     "start": 48.841,
+     "end": 49.201
+    },
+    {
+     "w": "and",
+     "start": 49.201,
+     "end": 49.661
+    },
+    {
+     "w": "a",
+     "start": 49.661,
+     "end": 49.801
+    },
+    {
+     "w": "person",
+     "start": 49.801,
+     "end": 50.161
+    },
+    {
+     "w": "who",
+     "start": 50.161,
+     "end": 50.541
+    },
+    {
+     "w": "checks",
+     "start": 50.541,
+     "end": 50.761
+    },
+    {
+     "w": "it.",
+     "start": 50.761,
+     "end": 51.081
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "How many agents in your company hold a key, and who checks them?",
+   "start": 51.711,
+   "end": 56.783,
+   "words": [
+    {
+     "w": "How",
+     "start": 51.711,
+     "end": 51.991
+    },
+    {
+     "w": "many",
+     "start": 51.991,
+     "end": 52.331
+    },
+    {
+     "w": "agents",
+     "start": 52.331,
+     "end": 52.851
+    },
+    {
+     "w": "in",
+     "start": 52.851,
+     "end": 53.251
+    },
+    {
+     "w": "your",
+     "start": 53.251,
+     "end": 53.511
+    },
+    {
+     "w": "company",
+     "start": 53.511,
+     "end": 54.031
+    },
+    {
+     "w": "hold",
+     "start": 54.031,
+     "end": 54.491
+    },
+    {
+     "w": "a",
+     "start": 54.491,
+     "end": 54.771
+    },
+    {
+     "w": "key,",
+     "start": 54.771,
+     "end": 55.051
+    },
+    {
+     "w": "and",
+     "start": 55.051,
+     "end": 55.671
+    },
+    {
+     "w": "who",
+     "start": 55.671,
+     "end": 55.911
+    },
+    {
+     "w": "checks",
+     "start": 55.911,
+     "end": 56.191
+    },
+    {
+     "w": "them?",
+     "start": 56.191,
+     "end": 56.591
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Learn to design AI agents that stay safe, in the course linked below.",
+   "start": 57.383,
+   "end": 62.873,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 57.383,
+     "end": 57.723
+    },
+    {
+     "w": "to",
+     "start": 57.723,
+     "end": 57.943
+    },
+    {
+     "w": "design",
+     "start": 57.943,
+     "end": 58.383
+    },
+    {
+     "w": "AI",
+     "start": 58.383,
+     "end": 58.943
+    },
+    {
+     "w": "agents",
+     "start": 58.943,
+     "end": 59.443
+    },
+    {
+     "w": "that",
+     "start": 59.443,
+     "end": 59.863
+    },
+    {
+     "w": "stay",
+     "start": 59.863,
+     "end": 60.183
+    },
+    {
+     "w": "safe,",
+     "start": 60.183,
+     "end": 60.643
+    },
+    {
+     "w": "in",
+     "start": 60.643,
+     "end": 61.203
+    },
+    {
+     "w": "the",
+     "start": 61.203,
+     "end": 61.323
+    },
+    {
+     "w": "course",
+     "start": 61.323,
+     "end": 61.683
+    },
+    {
+     "w": "linked",
+     "start": 61.683,
+     "end": 62.183
+    },
+    {
+     "w": "below.",
+     "start": 62.183,
+     "end": 62.663
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "This is what's coming. Subscribe, so the next one reaches you before it reaches your company.",
+   "start": 63.223,
+   "end": 70.192,
+   "words": [
+    {
+     "w": "This",
+     "start": 63.223,
+     "end": 63.463
+    },
+    {
+     "w": "is",
+     "start": 63.463,
+     "end": 63.663
+    },
+    {
+     "w": "what's",
+     "start": 63.663,
+     "end": 64.043
+    },
+    {
+     "w": "coming.",
+     "start": 64.043,
+     "end": 64.383
+    },
+    {
+     "w": "Subscribe,",
+     "start": 65.403,
+     "end": 65.443
+    },
+    {
+     "w": "so",
+     "start": 65.443,
+     "end": 66.183
+    },
+    {
+     "w": "the",
+     "start": 66.183,
+     "end": 66.363
+    },
+    {
+     "w": "next",
+     "start": 66.363,
+     "end": 66.623
+    },
+    {
+     "w": "one",
+     "start": 66.623,
+     "end": 67.023
+    },
+    {
+     "w": "reaches",
+     "start": 67.023,
+     "end": 67.603
+    },
+    {
+     "w": "you",
+     "start": 67.603,
+     "end": 68.063
+    },
+    {
+     "w": "before",
+     "start": 68.063,
+     "end": 68.643
+    },
+    {
+     "w": "it",
+     "start": 68.643,
+     "end": 68.923
+    },
+    {
+     "w": "reaches",
+     "start": 68.923,
+     "end": 69.263
+    },
+    {
+     "w": "your",
+     "start": 69.263,
+     "end": 69.503
+    },
+    {
+     "w": "company.",
+     "start": 69.503,
+     "end": 69.843
+    }
+   ]
+  }
+ ]
+}
