@@ -1,0 +1,797 @@
+{
+ "film": "really-14",
+ "duration": 71.314,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "AI found weak spots in the maths that keeps the internet locked.",
+   "start": 0.5,
+   "end": 4.93,
+   "words": [
+    {
+     "w": "AI",
+     "start": 0.5,
+     "end": 0.9
+    },
+    {
+     "w": "found",
+     "start": 0.9,
+     "end": 1.28
+    },
+    {
+     "w": "weak",
+     "start": 1.28,
+     "end": 1.64
+    },
+    {
+     "w": "spots",
+     "start": 1.64,
+     "end": 2.08
+    },
+    {
+     "w": "in",
+     "start": 2.08,
+     "end": 2.68
+    },
+    {
+     "w": "the",
+     "start": 2.68,
+     "end": 2.82
+    },
+    {
+     "w": "maths",
+     "start": 2.82,
+     "end": 3.12
+    },
+    {
+     "w": "that",
+     "start": 3.12,
+     "end": 3.46
+    },
+    {
+     "w": "keeps",
+     "start": 3.46,
+     "end": 3.7
+    },
+    {
+     "w": "the",
+     "start": 3.7,
+     "end": 3.96
+    },
+    {
+     "w": "internet",
+     "start": 3.96,
+     "end": 4.2
+    },
+    {
+     "w": "locked.",
+     "start": 4.2,
+     "end": 4.64
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Researchers at OpenAI and Anthropic each found them, separately.",
+   "start": 5.38,
+   "end": 11.024,
+   "words": [
+    {
+     "w": "Researchers",
+     "start": 5.38,
+     "end": 6.02
+    },
+    {
+     "w": "at",
+     "start": 6.02,
+     "end": 6.54
+    },
+    {
+     "w": "OpenAI",
+     "start": 6.54,
+     "end": 7.26
+    },
+    {
+     "w": "and",
+     "start": 7.26,
+     "end": 7.84
+    },
+    {
+     "w": "Anthropic",
+     "start": 7.84,
+     "end": 8.74
+    },
+    {
+     "w": "each",
+     "start": 8.74,
+     "end": 9.18
+    },
+    {
+     "w": "found",
+     "start": 9.18,
+     "end": 9.58
+    },
+    {
+     "w": "them,",
+     "start": 9.58,
+     "end": 10.0
+    },
+    {
+     "w": "separately.",
+     "start": 10.0,
+     "end": 10.64
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Weaknesses, in their words, in the underlying mathematics of some of the internet's encryption.",
+   "start": 11.374,
+   "end": 18.741,
+   "words": [
+    {
+     "w": "Weaknesses,",
+     "start": 11.374,
+     "end": 12.114
+    },
+    {
+     "w": "in",
+     "start": 12.114,
+     "end": 12.894
+    },
+    {
+     "w": "their",
+     "start": 12.894,
+     "end": 13.134
+    },
+    {
+     "w": "words,",
+     "start": 13.134,
+     "end": 13.634
+    },
+    {
+     "w": "in",
+     "start": 13.634,
+     "end": 14.534
+    },
+    {
+     "w": "the",
+     "start": 14.534,
+     "end": 14.714
+    },
+    {
+     "w": "underlying",
+     "start": 14.714,
+     "end": 15.294
+    },
+    {
+     "w": "mathematics",
+     "start": 15.294,
+     "end": 16.054
+    },
+    {
+     "w": "of",
+     "start": 16.054,
+     "end": 16.734
+    },
+    {
+     "w": "some",
+     "start": 16.734,
+     "end": 17.014
+    },
+    {
+     "w": "of",
+     "start": 17.014,
+     "end": 17.194
+    },
+    {
+     "w": "the",
+     "start": 17.194,
+     "end": 17.374
+    },
+    {
+     "w": "internet's",
+     "start": 17.374,
+     "end": 18.034
+    },
+    {
+     "w": "encryption.",
+     "start": 18.034,
+     "end": 18.374
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Encryption is what keeps your bank login, your card and your messages private.",
+   "start": 19.091,
+   "end": 25.545,
+   "words": [
+    {
+     "w": "Encryption",
+     "start": 19.091,
+     "end": 19.811
+    },
+    {
+     "w": "is",
+     "start": 19.811,
+     "end": 20.451
+    },
+    {
+     "w": "what",
+     "start": 20.451,
+     "end": 20.711
+    },
+    {
+     "w": "keeps",
+     "start": 20.711,
+     "end": 21.091
+    },
+    {
+     "w": "your",
+     "start": 21.091,
+     "end": 21.351
+    },
+    {
+     "w": "bank",
+     "start": 21.351,
+     "end": 21.751
+    },
+    {
+     "w": "login,",
+     "start": 21.751,
+     "end": 22.271
+    },
+    {
+     "w": "your",
+     "start": 22.831,
+     "end": 22.931
+    },
+    {
+     "w": "card",
+     "start": 22.931,
+     "end": 23.351
+    },
+    {
+     "w": "and",
+     "start": 23.871,
+     "end": 23.971
+    },
+    {
+     "w": "your",
+     "start": 23.971,
+     "end": 24.091
+    },
+    {
+     "w": "messages",
+     "start": 24.091,
+     "end": 24.551
+    },
+    {
+     "w": "private.",
+     "start": 24.551,
+     "end": 25.151
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Both companies say this is not an immediate threat to the public.",
+   "start": 25.895,
+   "end": 30.745,
+   "words": [
+    {
+     "w": "Both",
+     "start": 25.895,
+     "end": 26.215
+    },
+    {
+     "w": "companies",
+     "start": 26.215,
+     "end": 26.635
+    },
+    {
+     "w": "say",
+     "start": 26.635,
+     "end": 27.135
+    },
+    {
+     "w": "this",
+     "start": 27.135,
+     "end": 27.515
+    },
+    {
+     "w": "is",
+     "start": 27.515,
+     "end": 27.835
+    },
+    {
+     "w": "not",
+     "start": 27.835,
+     "end": 28.235
+    },
+    {
+     "w": "an",
+     "start": 28.235,
+     "end": 28.655
+    },
+    {
+     "w": "immediate",
+     "start": 28.655,
+     "end": 29.135
+    },
+    {
+     "w": "threat",
+     "start": 29.135,
+     "end": 29.635
+    },
+    {
+     "w": "to",
+     "start": 29.635,
+     "end": 29.975
+    },
+    {
+     "w": "the",
+     "start": 29.975,
+     "end": 30.115
+    },
+    {
+     "w": "public.",
+     "start": 30.115,
+     "end": 30.435
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "They're keeping the details private, working with the US government, and backing the move to new encryption built for quantum computers.",
+   "start": 31.195,
+   "end": 40.41,
+   "words": [
+    {
+     "w": "They're",
+     "start": 31.195,
+     "end": 31.535
+    },
+    {
+     "w": "keeping",
+     "start": 31.535,
+     "end": 31.835
+    },
+    {
+     "w": "the",
+     "start": 31.835,
+     "end": 32.095
+    },
+    {
+     "w": "details",
+     "start": 32.095,
+     "end": 32.555
+    },
+    {
+     "w": "private,",
+     "start": 32.555,
+     "end": 33.195
+    },
+    {
+     "w": "working",
+     "start": 33.735,
+     "end": 34.095
+    },
+    {
+     "w": "with",
+     "start": 34.095,
+     "end": 34.375
+    },
+    {
+     "w": "the",
+     "start": 34.375,
+     "end": 34.535
+    },
+    {
+     "w": "US",
+     "start": 34.535,
+     "end": 34.855
+    },
+    {
+     "w": "government,",
+     "start": 34.855,
+     "end": 35.235
+    },
+    {
+     "w": "and",
+     "start": 35.235,
+     "end": 35.995
+    },
+    {
+     "w": "backing",
+     "start": 35.995,
+     "end": 36.435
+    },
+    {
+     "w": "the",
+     "start": 36.435,
+     "end": 36.675
+    },
+    {
+     "w": "move",
+     "start": 36.675,
+     "end": 36.935
+    },
+    {
+     "w": "to",
+     "start": 36.935,
+     "end": 37.255
+    },
+    {
+     "w": "new",
+     "start": 37.255,
+     "end": 37.495
+    },
+    {
+     "w": "encryption",
+     "start": 37.495,
+     "end": 37.995
+    },
+    {
+     "w": "built",
+     "start": 37.995,
+     "end": 38.595
+    },
+    {
+     "w": "for",
+     "start": 38.595,
+     "end": 38.895
+    },
+    {
+     "w": "quantum",
+     "start": 38.895,
+     "end": 39.315
+    },
+    {
+     "w": "computers.",
+     "start": 39.315,
+     "end": 39.975
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The lesson: AI is no longer only writing emails. It's now strong enough to test the locks we all rely on.",
+   "start": 40.76,
+   "end": 48.998,
+   "words": [
+    {
+     "w": "The",
+     "start": 40.76,
+     "end": 41.0
+    },
+    {
+     "w": "lesson:",
+     "start": 41.0,
+     "end": 41.4
+    },
+    {
+     "w": "AI",
+     "start": 42.14,
+     "end": 42.14
+    },
+    {
+     "w": "is",
+     "start": 42.14,
+     "end": 42.46
+    },
+    {
+     "w": "no",
+     "start": 42.46,
+     "end": 42.74
+    },
+    {
+     "w": "longer",
+     "start": 42.74,
+     "end": 43.1
+    },
+    {
+     "w": "only",
+     "start": 43.1,
+     "end": 43.56
+    },
+    {
+     "w": "writing",
+     "start": 43.56,
+     "end": 44.08
+    },
+    {
+     "w": "emails.",
+     "start": 44.08,
+     "end": 44.54
+    },
+    {
+     "w": "It's",
+     "start": 45.06,
+     "end": 45.32
+    },
+    {
+     "w": "now",
+     "start": 45.32,
+     "end": 45.52
+    },
+    {
+     "w": "strong",
+     "start": 45.52,
+     "end": 45.94
+    },
+    {
+     "w": "enough",
+     "start": 45.94,
+     "end": 46.26
+    },
+    {
+     "w": "to",
+     "start": 46.26,
+     "end": 46.72
+    },
+    {
+     "w": "test",
+     "start": 46.72,
+     "end": 47.0
+    },
+    {
+     "w": "the",
+     "start": 47.0,
+     "end": 47.24
+    },
+    {
+     "w": "locks",
+     "start": 47.24,
+     "end": 47.52
+    },
+    {
+     "w": "we",
+     "start": 47.52,
+     "end": 47.78
+    },
+    {
+     "w": "all",
+     "start": 47.78,
+     "end": 48.04
+    },
+    {
+     "w": "rely",
+     "start": 48.04,
+     "end": 48.4
+    },
+    {
+     "w": "on.",
+     "start": 48.4,
+     "end": 48.78
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "If the locks had to change, who in your company would know what to update?",
+   "start": 49.448,
+   "end": 55.05,
+   "words": [
+    {
+     "w": "If",
+     "start": 49.448,
+     "end": 49.668
+    },
+    {
+     "w": "the",
+     "start": 49.668,
+     "end": 49.828
+    },
+    {
+     "w": "locks",
+     "start": 49.828,
+     "end": 50.168
+    },
+    {
+     "w": "had",
+     "start": 50.168,
+     "end": 50.548
+    },
+    {
+     "w": "to",
+     "start": 50.548,
+     "end": 50.728
+    },
+    {
+     "w": "change,",
+     "start": 50.728,
+     "end": 51.188
+    },
+    {
+     "w": "who",
+     "start": 51.668,
+     "end": 51.888
+    },
+    {
+     "w": "in",
+     "start": 51.888,
+     "end": 52.208
+    },
+    {
+     "w": "your",
+     "start": 52.208,
+     "end": 52.388
+    },
+    {
+     "w": "company",
+     "start": 52.388,
+     "end": 52.828
+    },
+    {
+     "w": "would",
+     "start": 52.828,
+     "end": 53.328
+    },
+    {
+     "w": "know",
+     "start": 53.328,
+     "end": 53.668
+    },
+    {
+     "w": "what",
+     "start": 53.668,
+     "end": 54.148
+    },
+    {
+     "w": "to",
+     "start": 54.148,
+     "end": 54.308
+    },
+    {
+     "w": "update?",
+     "start": 54.308,
+     "end": 54.708
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel.",
+   "start": 55.65,
+   "end": 63.272,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 55.65,
+     "end": 55.95
+    },
+    {
+     "w": "to",
+     "start": 55.95,
+     "end": 56.21
+    },
+    {
+     "w": "build",
+     "start": 56.21,
+     "end": 56.47
+    },
+    {
+     "w": "and",
+     "start": 56.47,
+     "end": 56.79
+    },
+    {
+     "w": "ship",
+     "start": 56.79,
+     "end": 57.17
+    },
+    {
+     "w": "AI",
+     "start": 57.17,
+     "end": 57.55
+    },
+    {
+     "w": "agents",
+     "start": 57.55,
+     "end": 57.95
+    },
+    {
+     "w": "on",
+     "start": 57.95,
+     "end": 58.29
+    },
+    {
+     "w": "Azure,",
+     "start": 58.29,
+     "end": 58.71
+    },
+    {
+     "w": "properly.",
+     "start": 58.71,
+     "end": 59.55
+    },
+    {
+     "w": "The",
+     "start": 60.57,
+     "end": 60.69
+    },
+    {
+     "w": "full",
+     "start": 60.69,
+     "end": 60.91
+    },
+    {
+     "w": "course",
+     "start": 60.91,
+     "end": 61.27
+    },
+    {
+     "w": "is",
+     "start": 61.27,
+     "end": 61.55
+    },
+    {
+     "w": "on",
+     "start": 61.55,
+     "end": 61.79
+    },
+    {
+     "w": "the",
+     "start": 61.79,
+     "end": 61.97
+    },
+    {
+     "w": "Gennoor",
+     "start": 61.97,
+     "end": 62.39
+    },
+    {
+     "w": "Tech",
+     "start": 62.39,
+     "end": 62.65
+    },
+    {
+     "w": "channel.",
+     "start": 62.65,
+     "end": 63.03
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 63.622,
+   "end": 67.614,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 63.622,
+     "end": 64.282
+    },
+    {
+     "w": "and",
+     "start": 64.282,
+     "end": 64.862
+    },
+    {
+     "w": "open",
+     "start": 64.862,
+     "end": 65.262
+    },
+    {
+     "w": "the",
+     "start": 65.262,
+     "end": 65.522
+    },
+    {
+     "w": "AI-103",
+     "start": 65.58,
+     "end": 66.102
+    },
+    {
+     "w": "playlist.",
+     "start": 66.682,
+     "end": 67.162
+    }
+   ]
+  }
+ ]
+}
