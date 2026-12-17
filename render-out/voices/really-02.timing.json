@@ -1,0 +1,949 @@
+{
+ "film": "really-02",
+ "duration": 81.53,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Every month, AI now removes about 5,000 jobs from America's job growth.",
+   "start": 0.5,
+   "end": 6.201,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.5,
+     "end": 0.9
+    },
+    {
+     "w": "month,",
+     "start": 0.9,
+     "end": 1.26
+    },
+    {
+     "w": "AI",
+     "start": 1.54,
+     "end": 1.78
+    },
+    {
+     "w": "now",
+     "start": 1.78,
+     "end": 2.32
+    },
+    {
+     "w": "removes",
+     "start": 2.32,
+     "end": 2.78
+    },
+    {
+     "w": "about",
+     "start": 2.78,
+     "end": 3.14
+    },
+    {
+     "w": "5,000",
+     "start": 3.185,
+     "end": 3.59
+    },
+    {
+     "w": "jobs",
+     "start": 4.04,
+     "end": 4.34
+    },
+    {
+     "w": "from",
+     "start": 4.34,
+     "end": 4.82
+    },
+    {
+     "w": "America's",
+     "start": 4.82,
+     "end": 5.48
+    },
+    {
+     "w": "job",
+     "start": 5.48,
+     "end": 5.7
+    },
+    {
+     "w": "growth.",
+     "start": 5.7,
+     "end": 6.02
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "That's the estimate from Goldman Sachs, reported on 16 December.",
+   "start": 6.551,
+   "end": 11.94,
+   "words": [
+    {
+     "w": "That's",
+     "start": 6.551,
+     "end": 7.031
+    },
+    {
+     "w": "the",
+     "start": 7.031,
+     "end": 7.191
+    },
+    {
+     "w": "estimate",
+     "start": 7.191,
+     "end": 7.571
+    },
+    {
+     "w": "from",
+     "start": 7.571,
+     "end": 7.971
+    },
+    {
+     "w": "Goldman",
+     "start": 7.971,
+     "end": 8.451
+    },
+    {
+     "w": "Sachs,",
+     "start": 8.451,
+     "end": 8.911
+    },
+    {
+     "w": "reported",
+     "start": 8.911,
+     "end": 9.731
+    },
+    {
+     "w": "on",
+     "start": 9.731,
+     "end": 10.251
+    },
+    {
+     "w": "16",
+     "start": 10.251,
+     "end": 10.551
+    },
+    {
+     "w": "December.",
+     "start": 10.551,
+     "end": 11.651
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "The jobs most at risk are clerks and office admin.",
+   "start": 12.29,
+   "end": 16.558,
+   "words": [
+    {
+     "w": "The",
+     "start": 12.29,
+     "end": 12.47
+    },
+    {
+     "w": "jobs",
+     "start": 12.47,
+     "end": 12.81
+    },
+    {
+     "w": "most",
+     "start": 12.81,
+     "end": 13.31
+    },
+    {
+     "w": "at",
+     "start": 13.31,
+     "end": 13.53
+    },
+    {
+     "w": "risk",
+     "start": 13.53,
+     "end": 13.99
+    },
+    {
+     "w": "are",
+     "start": 13.99,
+     "end": 14.51
+    },
+    {
+     "w": "clerks",
+     "start": 14.51,
+     "end": 14.89
+    },
+    {
+     "w": "and",
+     "start": 14.89,
+     "end": 15.41
+    },
+    {
+     "w": "office",
+     "start": 15.41,
+     "end": 15.89
+    },
+    {
+     "w": "admin.",
+     "start": 15.89,
+     "end": 16.29
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "And here's the strange part.",
+   "start": 16.908,
+   "end": 18.629,
+   "words": [
+    {
+     "w": "And",
+     "start": 16.908,
+     "end": 17.068
+    },
+    {
+     "w": "here's",
+     "start": 17.068,
+     "end": 17.488
+    },
+    {
+     "w": "the",
+     "start": 17.488,
+     "end": 17.588
+    },
+    {
+     "w": "strange",
+     "start": 17.588,
+     "end": 17.928
+    },
+    {
+     "w": "part.",
+     "start": 17.928,
+     "end": 18.368
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Only about 1 in 4 of those workers uses AI.",
+   "start": 19.129,
+   "end": 23.353,
+   "words": [
+    {
+     "w": "Only",
+     "start": 19.129,
+     "end": 19.489
+    },
+    {
+     "w": "about",
+     "start": 19.489,
+     "end": 19.869
+    },
+    {
+     "w": "1",
+     "start": 19.869,
+     "end": 20.349
+    },
+    {
+     "w": "in",
+     "start": 20.349,
+     "end": 20.549
+    },
+    {
+     "w": "4",
+     "start": 20.549,
+     "end": 21.009
+    },
+    {
+     "w": "of",
+     "start": 21.009,
+     "end": 21.249
+    },
+    {
+     "w": "those",
+     "start": 21.249,
+     "end": 21.549
+    },
+    {
+     "w": "workers",
+     "start": 21.549,
+     "end": 21.969
+    },
+    {
+     "w": "uses",
+     "start": 21.969,
+     "end": 22.509
+    },
+    {
+     "w": "AI.",
+     "start": 22.509,
+     "end": 22.969
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "In jobs where AI helps people, more than half already use it.",
+   "start": 23.703,
+   "end": 28.202,
+   "words": [
+    {
+     "w": "In",
+     "start": 23.703,
+     "end": 23.903
+    },
+    {
+     "w": "jobs",
+     "start": 23.903,
+     "end": 24.243
+    },
+    {
+     "w": "where",
+     "start": 24.243,
+     "end": 24.663
+    },
+    {
+     "w": "AI",
+     "start": 24.663,
+     "end": 25.123
+    },
+    {
+     "w": "helps",
+     "start": 25.123,
+     "end": 25.523
+    },
+    {
+     "w": "people,",
+     "start": 25.523,
+     "end": 25.963
+    },
+    {
+     "w": "more",
+     "start": 26.503,
+     "end": 26.543
+    },
+    {
+     "w": "than",
+     "start": 26.543,
+     "end": 26.703
+    },
+    {
+     "w": "half",
+     "start": 26.703,
+     "end": 27.043
+    },
+    {
+     "w": "already",
+     "start": 27.043,
+     "end": 27.483
+    },
+    {
+     "w": "use",
+     "start": 27.483,
+     "end": 27.863
+    },
+    {
+     "w": "it.",
+     "start": 27.863,
+     "end": 28.043
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "So the people most at risk are the ones using it least.",
+   "start": 28.552,
+   "end": 33.64,
+   "words": [
+    {
+     "w": "So",
+     "start": 28.552,
+     "end": 28.992
+    },
+    {
+     "w": "the",
+     "start": 29.192,
+     "end": 29.512
+    },
+    {
+     "w": "people",
+     "start": 29.512,
+     "end": 29.892
+    },
+    {
+     "w": "most",
+     "start": 29.892,
+     "end": 30.312
+    },
+    {
+     "w": "at",
+     "start": 30.312,
+     "end": 30.592
+    },
+    {
+     "w": "risk",
+     "start": 30.592,
+     "end": 31.032
+    },
+    {
+     "w": "are",
+     "start": 31.032,
+     "end": 31.532
+    },
+    {
+     "w": "the",
+     "start": 31.532,
+     "end": 31.672
+    },
+    {
+     "w": "ones",
+     "start": 31.672,
+     "end": 31.972
+    },
+    {
+     "w": "using",
+     "start": 31.972,
+     "end": 32.472
+    },
+    {
+     "w": "it",
+     "start": 32.472,
+     "end": 32.712
+    },
+    {
+     "w": "least.",
+     "start": 32.712,
+     "end": 33.272
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "And it starts young.",
+   "start": 34.14,
+   "end": 35.282,
+   "words": [
+    {
+     "w": "And",
+     "start": 34.14,
+     "end": 34.3
+    },
+    {
+     "w": "it",
+     "start": 34.3,
+     "end": 34.42
+    },
+    {
+     "w": "starts",
+     "start": 34.42,
+     "end": 34.78
+    },
+    {
+     "w": "young.",
+     "start": 34.78,
+     "end": 35.12
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "In the jobs most exposed to AI, Stanford found about 19% fewer workers aged 22 to 25 than expected.",
+   "start": 35.632,
+   "end": 45.417,
+   "words": [
+    {
+     "w": "In",
+     "start": 35.632,
+     "end": 35.832
+    },
+    {
+     "w": "the",
+     "start": 35.832,
+     "end": 35.932
+    },
+    {
+     "w": "jobs",
+     "start": 35.932,
+     "end": 36.312
+    },
+    {
+     "w": "most",
+     "start": 36.312,
+     "end": 36.712
+    },
+    {
+     "w": "exposed",
+     "start": 36.712,
+     "end": 37.272
+    },
+    {
+     "w": "to",
+     "start": 37.272,
+     "end": 37.572
+    },
+    {
+     "w": "AI,",
+     "start": 37.572,
+     "end": 38.032
+    },
+    {
+     "w": "Stanford",
+     "start": 38.792,
+     "end": 38.992
+    },
+    {
+     "w": "found",
+     "start": 38.992,
+     "end": 39.392
+    },
+    {
+     "w": "about",
+     "start": 39.392,
+     "end": 39.672
+    },
+    {
+     "w": "19%",
+     "start": 39.672,
+     "end": 40.212
+    },
+    {
+     "w": "fewer",
+     "start": 40.212,
+     "end": 40.612
+    },
+    {
+     "w": "workers",
+     "start": 40.612,
+     "end": 41.012
+    },
+    {
+     "w": "aged",
+     "start": 41.012,
+     "end": 41.712
+    },
+    {
+     "w": "22",
+     "start": 41.712,
+     "end": 42.312
+    },
+    {
+     "w": "to",
+     "start": 42.312,
+     "end": 43.132
+    },
+    {
+     "w": "25",
+     "start": 43.132,
+     "end": 43.932
+    },
+    {
+     "w": "than",
+     "start": 43.932,
+     "end": 44.532
+    },
+    {
+     "w": "expected.",
+     "start": 44.532,
+     "end": 45.132
+    }
+   ]
+  },
+  {
+   "id": "l09f",
+   "text": "Looking ahead, the World Economic Forum expects AI to create 11 million jobs by 2030, and replace 9 million.",
+   "start": 45.767,
+   "end": 55.321,
+   "words": [
+    {
+     "w": "Looking",
+     "start": 45.767,
+     "end": 46.167
+    },
+    {
+     "w": "ahead,",
+     "start": 46.167,
+     "end": 46.547
+    },
+    {
+     "w": "the",
+     "start": 47.087,
+     "end": 47.087
+    },
+    {
+     "w": "World",
+     "start": 47.087,
+     "end": 47.407
+    },
+    {
+     "w": "Economic",
+     "start": 47.407,
+     "end": 47.907
+    },
+    {
+     "w": "Forum",
+     "start": 47.907,
+     "end": 48.487
+    },
+    {
+     "w": "expects",
+     "start": 48.487,
+     "end": 49.027
+    },
+    {
+     "w": "AI",
+     "start": 49.027,
+     "end": 49.727
+    },
+    {
+     "w": "to",
+     "start": 49.727,
+     "end": 50.147
+    },
+    {
+     "w": "create",
+     "start": 50.147,
+     "end": 50.527
+    },
+    {
+     "w": "11",
+     "start": 50.527,
+     "end": 51.087
+    },
+    {
+     "w": "million",
+     "start": 51.087,
+     "end": 51.427
+    },
+    {
+     "w": "jobs",
+     "start": 51.427,
+     "end": 51.907
+    },
+    {
+     "w": "by",
+     "start": 51.907,
+     "end": 52.247
+    },
+    {
+     "w": "2030,",
+     "start": 52.247,
+     "end": 53.007
+    },
+    {
+     "w": "and",
+     "start": 53.007,
+     "end": 53.847
+    },
+    {
+     "w": "replace",
+     "start": 53.847,
+     "end": 54.227
+    },
+    {
+     "w": "9",
+     "start": 54.227,
+     "end": 54.787
+    },
+    {
+     "w": "million.",
+     "start": 54.787,
+     "end": 55.107
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "The lesson: don't wait to learn it, because the people who use it least are the most at risk.",
+   "start": 55.771,
+   "end": 62.145,
+   "words": [
+    {
+     "w": "The",
+     "start": 55.771,
+     "end": 55.971
+    },
+    {
+     "w": "lesson:",
+     "start": 55.971,
+     "end": 56.351
+    },
+    {
+     "w": "don't",
+     "start": 56.791,
+     "end": 56.951
+    },
+    {
+     "w": "wait",
+     "start": 56.951,
+     "end": 57.211
+    },
+    {
+     "w": "to",
+     "start": 57.211,
+     "end": 57.431
+    },
+    {
+     "w": "learn",
+     "start": 57.431,
+     "end": 57.711
+    },
+    {
+     "w": "it,",
+     "start": 57.711,
+     "end": 58.011
+    },
+    {
+     "w": "because",
+     "start": 58.011,
+     "end": 58.471
+    },
+    {
+     "w": "the",
+     "start": 58.471,
+     "end": 58.691
+    },
+    {
+     "w": "people",
+     "start": 58.691,
+     "end": 59.051
+    },
+    {
+     "w": "who",
+     "start": 59.051,
+     "end": 59.311
+    },
+    {
+     "w": "use",
+     "start": 59.311,
+     "end": 59.651
+    },
+    {
+     "w": "it",
+     "start": 59.651,
+     "end": 59.951
+    },
+    {
+     "w": "least",
+     "start": 59.951,
+     "end": 60.491
+    },
+    {
+     "w": "are",
+     "start": 60.491,
+     "end": 60.851
+    },
+    {
+     "w": "the",
+     "start": 60.851,
+     "end": 60.971
+    },
+    {
+     "w": "most",
+     "start": 60.971,
+     "end": 61.251
+    },
+    {
+     "w": "at",
+     "start": 61.251,
+     "end": 61.591
+    },
+    {
+     "w": "risk.",
+     "start": 61.591,
+     "end": 61.891
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "In your office, who still does everything by hand?",
+   "start": 62.595,
+   "end": 65.84,
+   "words": [
+    {
+     "w": "In",
+     "start": 62.595,
+     "end": 62.795
+    },
+    {
+     "w": "your",
+     "start": 62.795,
+     "end": 62.935
+    },
+    {
+     "w": "office,",
+     "start": 62.935,
+     "end": 63.355
+    },
+    {
+     "w": "who",
+     "start": 63.695,
+     "end": 63.915
+    },
+    {
+     "w": "still",
+     "start": 63.915,
+     "end": 64.215
+    },
+    {
+     "w": "does",
+     "start": 64.215,
+     "end": 64.595
+    },
+    {
+     "w": "everything",
+     "start": 64.595,
+     "end": 65.015
+    },
+    {
+     "w": "by",
+     "start": 65.015,
+     "end": 65.335
+    },
+    {
+     "w": "hand?",
+     "start": 65.335,
+     "end": 65.575
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build your own agents in Microsoft Copilot Studio. The full course is on the Gennoor Tech channel.",
+   "start": 66.44,
+   "end": 73.675,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 66.44,
+     "end": 66.72
+    },
+    {
+     "w": "to",
+     "start": 66.72,
+     "end": 66.96
+    },
+    {
+     "w": "build",
+     "start": 66.96,
+     "end": 67.16
+    },
+    {
+     "w": "your",
+     "start": 67.16,
+     "end": 67.38
+    },
+    {
+     "w": "own",
+     "start": 67.38,
+     "end": 67.64
+    },
+    {
+     "w": "agents",
+     "start": 67.64,
+     "end": 68.04
+    },
+    {
+     "w": "in",
+     "start": 68.04,
+     "end": 68.38
+    },
+    {
+     "w": "Microsoft",
+     "start": 68.38,
+     "end": 68.86
+    },
+    {
+     "w": "Copilot",
+     "start": 68.86,
+     "end": 69.5
+    },
+    {
+     "w": "Studio.",
+     "start": 69.5,
+     "end": 69.86
+    },
+    {
+     "w": "The",
+     "start": 70.7,
+     "end": 70.92
+    },
+    {
+     "w": "full",
+     "start": 70.92,
+     "end": 71.12
+    },
+    {
+     "w": "course",
+     "start": 71.12,
+     "end": 71.52
+    },
+    {
+     "w": "is",
+     "start": 71.52,
+     "end": 71.98
+    },
+    {
+     "w": "on",
+     "start": 71.98,
+     "end": 72.12
+    },
+    {
+     "w": "the",
+     "start": 72.12,
+     "end": 72.28
+    },
+    {
+     "w": "Gennoor",
+     "start": 72.28,
+     "end": 72.76
+    },
+    {
+     "w": "Tech",
+     "start": 72.76,
+     "end": 73.02
+    },
+    {
+     "w": "channel.",
+     "start": 73.02,
+     "end": 73.44
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AB-620 playlist.",
+   "start": 74.025,
+   "end": 77.83,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 74.025,
+     "end": 74.685
+    },
+    {
+     "w": "and",
+     "start": 74.685,
+     "end": 75.265
+    },
+    {
+     "w": "open",
+     "start": 75.265,
+     "end": 75.685
+    },
+    {
+     "w": "the",
+     "start": 75.685,
+     "end": 75.905
+    },
+    {
+     "w": "AB-620",
+     "start": 75.953,
+     "end": 76.385
+    },
+    {
+     "w": "playlist.",
+     "start": 76.865,
+     "end": 77.485
+    }
+   ]
+  }
+ ]
+}
