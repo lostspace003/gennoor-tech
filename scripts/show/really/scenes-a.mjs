@@ -99,7 +99,7 @@ function calendarPage(month, c, k = 0, { big = '\u22125,000', sub = 'jobs' } = {
 const newsprint = {
   calendar: (vt, vd, c) => {
     const per = 1.05
-    const n = Math.floor(vt / per), lt = vt - n * per
+    const n = Math.max(0, Math.floor(vt / per)), lt = vt - n * per
     let o = ''
     // rings at the top
     o += g(calendarPage(MONTHS[(n + 1) % 12], c), { x: 540, y: 140 })

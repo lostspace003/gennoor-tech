@@ -107,6 +107,13 @@ mkdirSync(out, { recursive: true })
 if (timing.standIn) writeFileSync(path.join(out, `${name}.standin-timing.json`), JSON.stringify(timing))
 writeFileSync(path.join(out, `${name}.events.json`), JSON.stringify({ film: name, duration: film.duration, events: film.events }, null, 1))
 
+if (cmd === 'check') {
+  // builds every frame's picture without drawing it: a scene that breaks shows up in seconds
+  const frames = Math.round(film.duration * 30)
+  for (let f = 0; f < frames; f++) film.frame(f / 30)
+  console.log(`${name}: all ${frames} frames build`)
+}
+
 if (cmd === 'stills') {
   const dir = path.join(out, name)
   mkdirSync(dir, { recursive: true })

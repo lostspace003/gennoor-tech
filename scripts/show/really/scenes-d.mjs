@@ -30,7 +30,7 @@ const cockpit = {
     // the AI's cursor moves across the screen on its own, opens an app and types
     const tiles = [[300, 210, 'mail'], [460, 210, 'calendar'], [620, 210, 'file-text'], [780, 210, 'globe']]
     const path = [[260, 450], [460, 210], [620, 210], [780, 210], [620, 380]]
-    const sp = 0.9, seg = Math.min(path.length - 2, Math.floor(vt / sp)), sk = ease.inOut(clamp((vt - seg * sp) / (sp * 0.7)))
+    const sp = 0.9, seg = Math.max(0, Math.min(path.length - 2, Math.floor(Math.max(0, vt) / sp))), sk = ease.inOut(clamp((vt - seg * sp) / (sp * 0.7)))
     const [ax, ay] = path[seg], [bx, by] = path[seg + 1]
     const cx = lerp(ax, bx, sk), cy = lerp(ay, by, sk)
     let inner = ''
