@@ -1,0 +1,795 @@
+{
+ "film": "really-03",
+ "duration": 60.4,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Next year, the first one to read your sales pitch won't be a person.",
+   "start": 0.5,
+   "end": 4.936,
+   "words": [
+    {
+     "w": "Next",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "w": "year,",
+     "start": 0.82,
+     "end": 1.16
+    },
+    {
+     "w": "the",
+     "start": 1.44,
+     "end": 1.62
+    },
+    {
+     "w": "first",
+     "start": 1.62,
+     "end": 1.9
+    },
+    {
+     "w": "one",
+     "start": 1.9,
+     "end": 2.2
+    },
+    {
+     "w": "to",
+     "start": 2.2,
+     "end": 2.36
+    },
+    {
+     "w": "read",
+     "start": 2.36,
+     "end": 2.64
+    },
+    {
+     "w": "your",
+     "start": 2.64,
+     "end": 2.88
+    },
+    {
+     "w": "sales",
+     "start": 2.88,
+     "end": 3.22
+    },
+    {
+     "w": "pitch",
+     "start": 3.22,
+     "end": 3.58
+    },
+    {
+     "w": "won't",
+     "start": 3.58,
+     "end": 4.12
+    },
+    {
+     "w": "be",
+     "start": 4.12,
+     "end": 4.3
+    },
+    {
+     "w": "a",
+     "start": 4.3,
+     "end": 4.44
+    },
+    {
+     "w": "person.",
+     "start": 4.44,
+     "end": 4.7
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "It'll be an AI agent.",
+   "start": 5.186,
+   "end": 7.238,
+   "words": [
+    {
+     "w": "It'll",
+     "start": 5.199,
+     "end": 5.316
+    },
+    {
+     "w": "be",
+     "start": 5.446,
+     "end": 5.586
+    },
+    {
+     "w": "an",
+     "start": 5.586,
+     "end": 5.786
+    },
+    {
+     "w": "AI",
+     "start": 5.786,
+     "end": 6.326
+    },
+    {
+     "w": "agent.",
+     "start": 6.326,
+     "end": 6.846
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Forrester predicts that in 2027, AI agents will shape 3 out of 4 business purchase decisions.",
+   "start": 7.688,
+   "end": 15.107,
+   "words": [
+    {
+     "w": "Forrester",
+     "start": 7.688,
+     "end": 8.108
+    },
+    {
+     "w": "predicts",
+     "start": 8.108,
+     "end": 8.548
+    },
+    {
+     "w": "that",
+     "start": 8.548,
+     "end": 9.068
+    },
+    {
+     "w": "in",
+     "start": 9.068,
+     "end": 9.268
+    },
+    {
+     "w": "2027,",
+     "start": 9.268,
+     "end": 10.768
+    },
+    {
+     "w": "AI",
+     "start": 11.248,
+     "end": 11.508
+    },
+    {
+     "w": "agents",
+     "start": 11.508,
+     "end": 11.988
+    },
+    {
+     "w": "will",
+     "start": 11.988,
+     "end": 12.188
+    },
+    {
+     "w": "shape",
+     "start": 12.188,
+     "end": 12.468
+    },
+    {
+     "w": "3",
+     "start": 12.468,
+     "end": 12.808
+    },
+    {
+     "w": "out",
+     "start": 12.808,
+     "end": 13.088
+    },
+    {
+     "w": "of",
+     "start": 13.088,
+     "end": 13.268
+    },
+    {
+     "w": "4",
+     "start": 13.268,
+     "end": 13.508
+    },
+    {
+     "w": "business",
+     "start": 13.508,
+     "end": 13.868
+    },
+    {
+     "w": "purchase",
+     "start": 13.868,
+     "end": 14.228
+    },
+    {
+     "w": "decisions.",
+     "start": 14.228,
+     "end": 14.788
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "But buyers won't simply trust them.",
+   "start": 15.457,
+   "end": 18.097,
+   "words": [
+    {
+     "w": "But",
+     "start": 15.457,
+     "end": 15.717
+    },
+    {
+     "w": "buyers",
+     "start": 15.717,
+     "end": 16.237
+    },
+    {
+     "w": "won't",
+     "start": 16.237,
+     "end": 17.157
+    },
+    {
+     "w": "simply",
+     "start": 17.157,
+     "end": 17.157
+    },
+    {
+     "w": "trust",
+     "start": 17.157,
+     "end": 17.577
+    },
+    {
+     "w": "them.",
+     "start": 17.577,
+     "end": 17.937
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Forrester expects buyers to talk to people about twice as much, just to check what the AI told them.",
+   "start": 18.447,
+   "end": 25.087,
+   "words": [
+    {
+     "w": "Forrester",
+     "start": 18.447,
+     "end": 18.907
+    },
+    {
+     "w": "expects",
+     "start": 18.907,
+     "end": 19.447
+    },
+    {
+     "w": "buyers",
+     "start": 19.447,
+     "end": 20.047
+    },
+    {
+     "w": "to",
+     "start": 20.047,
+     "end": 20.327
+    },
+    {
+     "w": "talk",
+     "start": 20.327,
+     "end": 20.527
+    },
+    {
+     "w": "to",
+     "start": 20.527,
+     "end": 20.667
+    },
+    {
+     "w": "people",
+     "start": 20.667,
+     "end": 20.967
+    },
+    {
+     "w": "about",
+     "start": 20.967,
+     "end": 21.327
+    },
+    {
+     "w": "twice",
+     "start": 21.327,
+     "end": 21.887
+    },
+    {
+     "w": "as",
+     "start": 21.887,
+     "end": 22.187
+    },
+    {
+     "w": "much,",
+     "start": 22.187,
+     "end": 22.567
+    },
+    {
+     "w": "just",
+     "start": 22.827,
+     "end": 23.067
+    },
+    {
+     "w": "to",
+     "start": 23.067,
+     "end": 23.247
+    },
+    {
+     "w": "check",
+     "start": 23.247,
+     "end": 23.527
+    },
+    {
+     "w": "what",
+     "start": 23.527,
+     "end": 23.947
+    },
+    {
+     "w": "the",
+     "start": 23.947,
+     "end": 24.087
+    },
+    {
+     "w": "AI",
+     "start": 24.087,
+     "end": 24.367
+    },
+    {
+     "w": "told",
+     "start": 24.367,
+     "end": 24.647
+    },
+    {
+     "w": "them.",
+     "start": 24.647,
+     "end": 24.947
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "And here's who pays for that.",
+   "start": 25.437,
+   "end": 27.143,
+   "words": [
+    {
+     "w": "And",
+     "start": 25.437,
+     "end": 25.637
+    },
+    {
+     "w": "here's",
+     "start": 25.637,
+     "end": 26.097
+    },
+    {
+     "w": "who",
+     "start": 26.097,
+     "end": 26.257
+    },
+    {
+     "w": "pays",
+     "start": 26.257,
+     "end": 26.477
+    },
+    {
+     "w": "for",
+     "start": 26.477,
+     "end": 26.717
+    },
+    {
+     "w": "that.",
+     "start": 26.717,
+     "end": 26.957
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "2 out of 3 suppliers will lose deals because buyers can't check their claims.",
+   "start": 27.593,
+   "end": 33.951,
+   "words": [
+    {
+     "w": "2",
+     "start": 27.593,
+     "end": 27.773
+    },
+    {
+     "w": "out",
+     "start": 27.773,
+     "end": 28.133
+    },
+    {
+     "w": "of",
+     "start": 28.133,
+     "end": 28.313
+    },
+    {
+     "w": "3",
+     "start": 28.313,
+     "end": 28.713
+    },
+    {
+     "w": "suppliers",
+     "start": 28.713,
+     "end": 29.413
+    },
+    {
+     "w": "will",
+     "start": 29.413,
+     "end": 30.033
+    },
+    {
+     "w": "lose",
+     "start": 30.033,
+     "end": 30.413
+    },
+    {
+     "w": "deals",
+     "start": 30.413,
+     "end": 30.893
+    },
+    {
+     "w": "because",
+     "start": 30.893,
+     "end": 31.693
+    },
+    {
+     "w": "buyers",
+     "start": 31.693,
+     "end": 32.253
+    },
+    {
+     "w": "can't",
+     "start": 32.253,
+     "end": 32.833
+    },
+    {
+     "w": "check",
+     "start": 32.833,
+     "end": 33.033
+    },
+    {
+     "w": "their",
+     "start": 33.033,
+     "end": 33.253
+    },
+    {
+     "w": "claims.",
+     "start": 33.253,
+     "end": 33.593
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "If an agent can't find proof of what you say, you're not on the list.",
+   "start": 34.301,
+   "end": 39.337,
+   "words": [
+    {
+     "w": "If",
+     "start": 34.301,
+     "end": 34.481
+    },
+    {
+     "w": "an",
+     "start": 34.481,
+     "end": 34.621
+    },
+    {
+     "w": "agent",
+     "start": 34.621,
+     "end": 35.041
+    },
+    {
+     "w": "can't",
+     "start": 35.041,
+     "end": 35.561
+    },
+    {
+     "w": "find",
+     "start": 35.561,
+     "end": 35.821
+    },
+    {
+     "w": "proof",
+     "start": 35.821,
+     "end": 36.161
+    },
+    {
+     "w": "of",
+     "start": 36.161,
+     "end": 36.641
+    },
+    {
+     "w": "what",
+     "start": 36.641,
+     "end": 36.861
+    },
+    {
+     "w": "you",
+     "start": 36.861,
+     "end": 37.061
+    },
+    {
+     "w": "say,",
+     "start": 37.061,
+     "end": 37.381
+    },
+    {
+     "w": "you're",
+     "start": 37.801,
+     "end": 37.981
+    },
+    {
+     "w": "not",
+     "start": 37.981,
+     "end": 38.241
+    },
+    {
+     "w": "on",
+     "start": 38.241,
+     "end": 38.561
+    },
+    {
+     "w": "the",
+     "start": 38.561,
+     "end": 38.721
+    },
+    {
+     "w": "list.",
+     "start": 38.721,
+     "end": 38.981
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "If an AI agent compared you with your rivals today, what proof would it find?",
+   "start": 39.787,
+   "end": 45.253,
+   "words": [
+    {
+     "w": "If",
+     "start": 39.787,
+     "end": 39.967
+    },
+    {
+     "w": "an",
+     "start": 39.967,
+     "end": 40.147
+    },
+    {
+     "w": "AI",
+     "start": 40.147,
+     "end": 40.687
+    },
+    {
+     "w": "agent",
+     "start": 40.687,
+     "end": 41.167
+    },
+    {
+     "w": "compared",
+     "start": 41.167,
+     "end": 41.727
+    },
+    {
+     "w": "you",
+     "start": 41.727,
+     "end": 42.007
+    },
+    {
+     "w": "with",
+     "start": 42.007,
+     "end": 42.187
+    },
+    {
+     "w": "your",
+     "start": 42.187,
+     "end": 42.387
+    },
+    {
+     "w": "rivals",
+     "start": 42.387,
+     "end": 42.727
+    },
+    {
+     "w": "today,",
+     "start": 42.727,
+     "end": 43.207
+    },
+    {
+     "w": "what",
+     "start": 43.667,
+     "end": 43.807
+    },
+    {
+     "w": "proof",
+     "start": 43.807,
+     "end": 44.167
+    },
+    {
+     "w": "would",
+     "start": 44.167,
+     "end": 44.567
+    },
+    {
+     "w": "it",
+     "start": 44.567,
+     "end": 44.687
+    },
+    {
+     "w": "find?",
+     "start": 44.687,
+     "end": 44.987
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build the agents that will do this work. The full course is on the Gennoor Tech channel.",
+   "start": 45.853,
+   "end": 51.59,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 45.853,
+     "end": 46.153
+    },
+    {
+     "w": "to",
+     "start": 46.153,
+     "end": 46.373
+    },
+    {
+     "w": "build",
+     "start": 46.373,
+     "end": 46.653
+    },
+    {
+     "w": "the",
+     "start": 46.653,
+     "end": 46.893
+    },
+    {
+     "w": "agents",
+     "start": 46.893,
+     "end": 47.233
+    },
+    {
+     "w": "that",
+     "start": 47.233,
+     "end": 47.513
+    },
+    {
+     "w": "will",
+     "start": 47.513,
+     "end": 47.713
+    },
+    {
+     "w": "do",
+     "start": 47.713,
+     "end": 47.933
+    },
+    {
+     "w": "this",
+     "start": 47.933,
+     "end": 48.153
+    },
+    {
+     "w": "work.",
+     "start": 48.153,
+     "end": 48.533
+    },
+    {
+     "w": "The",
+     "start": 48.933,
+     "end": 49.113
+    },
+    {
+     "w": "full",
+     "start": 49.113,
+     "end": 49.373
+    },
+    {
+     "w": "course",
+     "start": 49.373,
+     "end": 49.773
+    },
+    {
+     "w": "is",
+     "start": 49.773,
+     "end": 50.073
+    },
+    {
+     "w": "on",
+     "start": 50.073,
+     "end": 50.213
+    },
+    {
+     "w": "the",
+     "start": 50.213,
+     "end": 50.373
+    },
+    {
+     "w": "Gennoor",
+     "start": 50.373,
+     "end": 50.793
+    },
+    {
+     "w": "Tech",
+     "start": 50.793,
+     "end": 51.013
+    },
+    {
+     "w": "channel.",
+     "start": 51.013,
+     "end": 51.373
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 51.94,
+   "end": 56.7,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 51.94,
+     "end": 52.58
+    },
+    {
+     "w": "and",
+     "start": 52.58,
+     "end": 53.16
+    },
+    {
+     "w": "open",
+     "start": 53.16,
+     "end": 53.52
+    },
+    {
+     "w": "the",
+     "start": 53.52,
+     "end": 53.76
+    },
+    {
+     "w": "AI",
+     "start": 53.76,
+     "end": 54.26
+    },
+    {
+     "w": "Agents",
+     "start": 54.26,
+     "end": 54.74
+    },
+    {
+     "w": "That",
+     "start": 54.74,
+     "end": 55.1
+    },
+    {
+     "w": "Run",
+     "start": 55.1,
+     "end": 55.36
+    },
+    {
+     "w": "a",
+     "start": 55.36,
+     "end": 55.6
+    },
+    {
+     "w": "Business",
+     "start": 55.6,
+     "end": 55.9
+    },
+    {
+     "w": "playlist.",
+     "start": 55.9,
+     "end": 56.36
+    }
+   ]
+  }
+ ]
+}
