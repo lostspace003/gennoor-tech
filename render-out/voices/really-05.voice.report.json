@@ -1,0 +1,32 @@
+{
+ "film": "really-05",
+ "narration": "8365a59da2039881",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l90",
+   "text": "Learn to build AI that stays safe, and inside its budget. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build AI that stays safe and inside its budget. The full course is on the Genoa Tech channel.",
+   "words_off": 1
+  }
+ ]
+}
