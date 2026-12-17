@@ -1,0 +1,702 @@
+{
+ "film": "really-06",
+ "duration": 50.335,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Most new apps will soon be thrown away within a year.",
+   "start": 0.5,
+   "end": 3.9,
+   "words": [
+    {
+     "w": "Most",
+     "start": 0.5,
+     "end": 0.76
+    },
+    {
+     "w": "new",
+     "start": 0.76,
+     "end": 1.04
+    },
+    {
+     "w": "apps",
+     "start": 1.04,
+     "end": 1.32
+    },
+    {
+     "w": "will",
+     "start": 1.32,
+     "end": 1.58
+    },
+    {
+     "w": "soon",
+     "start": 1.58,
+     "end": 1.9
+    },
+    {
+     "w": "be",
+     "start": 1.9,
+     "end": 2.14
+    },
+    {
+     "w": "thrown",
+     "start": 2.14,
+     "end": 2.46
+    },
+    {
+     "w": "away",
+     "start": 2.46,
+     "end": 2.82
+    },
+    {
+     "w": "within",
+     "start": 2.82,
+     "end": 3.28
+    },
+    {
+     "w": "a",
+     "start": 3.28,
+     "end": 3.5
+    },
+    {
+     "w": "year.",
+     "start": 3.5,
+     "end": 3.72
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "On purpose.",
+   "start": 4.15,
+   "end": 5.301,
+   "words": [
+    {
+     "w": "On",
+     "start": 4.15,
+     "end": 4.45
+    },
+    {
+     "w": "purpose.",
+     "start": 4.45,
+     "end": 4.95
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Gartner predicts that by 2029, 8 in 10 new apps will be used for less than a year, built to be thrown away.",
+   "start": 5.751,
+   "end": 13.651,
+   "words": [
+    {
+     "w": "Gartner",
+     "start": 5.751,
+     "end": 6.271
+    },
+    {
+     "w": "predicts",
+     "start": 6.271,
+     "end": 6.591
+    },
+    {
+     "w": "that",
+     "start": 6.591,
+     "end": 7.091
+    },
+    {
+     "w": "by",
+     "start": 7.091,
+     "end": 7.251
+    },
+    {
+     "w": "2029,",
+     "start": 7.251,
+     "end": 8.391
+    },
+    {
+     "w": "8",
+     "start": 8.751,
+     "end": 9.071
+    },
+    {
+     "w": "in",
+     "start": 9.071,
+     "end": 9.331
+    },
+    {
+     "w": "10",
+     "start": 9.331,
+     "end": 9.611
+    },
+    {
+     "w": "new",
+     "start": 9.611,
+     "end": 9.89
+    },
+    {
+     "w": "apps",
+     "start": 9.89,
+     "end": 10.171
+    },
+    {
+     "w": "will",
+     "start": 10.171,
+     "end": 10.571
+    },
+    {
+     "w": "be",
+     "start": 10.571,
+     "end": 10.731
+    },
+    {
+     "w": "used",
+     "start": 10.731,
+     "end": 11.011
+    },
+    {
+     "w": "for",
+     "start": 11.011,
+     "end": 11.231
+    },
+    {
+     "w": "less",
+     "start": 11.231,
+     "end": 11.431
+    },
+    {
+     "w": "than",
+     "start": 11.431,
+     "end": 11.71
+    },
+    {
+     "w": "a",
+     "start": 11.71,
+     "end": 11.811
+    },
+    {
+     "w": "year,",
+     "start": 11.811,
+     "end": 12.091
+    },
+    {
+     "w": "built",
+     "start": 12.351,
+     "end": 12.651
+    },
+    {
+     "w": "to",
+     "start": 12.651,
+     "end": 12.851
+    },
+    {
+     "w": "be",
+     "start": 12.851,
+     "end": 12.971
+    },
+    {
+     "w": "thrown",
+     "start": 12.971,
+     "end": 13.21
+    },
+    {
+     "w": "away.",
+     "start": 13.21,
+     "end": 13.491
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Because AI can build an app in an afternoon, for one job, for one team.",
+   "start": 14.001,
+   "end": 18.276,
+   "words": [
+    {
+     "w": "Because",
+     "start": 14.001,
+     "end": 14.181
+    },
+    {
+     "w": "AI",
+     "start": 14.181,
+     "end": 14.401
+    },
+    {
+     "w": "can",
+     "start": 14.401,
+     "end": 14.701
+    },
+    {
+     "w": "build",
+     "start": 14.701,
+     "end": 14.901
+    },
+    {
+     "w": "an",
+     "start": 14.901,
+     "end": 15.081
+    },
+    {
+     "w": "app",
+     "start": 15.081,
+     "end": 15.361
+    },
+    {
+     "w": "in",
+     "start": 15.361,
+     "end": 15.681
+    },
+    {
+     "w": "an",
+     "start": 15.681,
+     "end": 15.821
+    },
+    {
+     "w": "afternoon,",
+     "start": 15.821,
+     "end": 16.221
+    },
+    {
+     "w": "for",
+     "start": 16.221,
+     "end": 16.621
+    },
+    {
+     "w": "one",
+     "start": 16.621,
+     "end": 16.861
+    },
+    {
+     "w": "job,",
+     "start": 16.861,
+     "end": 17.121
+    },
+    {
+     "w": "for",
+     "start": 17.461,
+     "end": 17.521
+    },
+    {
+     "w": "one",
+     "start": 17.521,
+     "end": 17.721
+    },
+    {
+     "w": "team.",
+     "start": 17.721,
+     "end": 18.021
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "When the job is done, the app goes.",
+   "start": 18.626,
+   "end": 21.161,
+   "words": [
+    {
+     "w": "When",
+     "start": 18.626,
+     "end": 18.846
+    },
+    {
+     "w": "the",
+     "start": 18.846,
+     "end": 19.006
+    },
+    {
+     "w": "job",
+     "start": 19.006,
+     "end": 19.226
+    },
+    {
+     "w": "is",
+     "start": 19.226,
+     "end": 19.446
+    },
+    {
+     "w": "done,",
+     "start": 19.446,
+     "end": 19.746
+    },
+    {
+     "w": "the",
+     "start": 20.086,
+     "end": 20.166
+    },
+    {
+     "w": "app",
+     "start": 20.166,
+     "end": 20.506
+    },
+    {
+     "w": "goes.",
+     "start": 20.506,
+     "end": 20.826
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "So the skill that matters is changing.",
+   "start": 21.611,
+   "end": 24.115,
+   "words": [
+    {
+     "w": "So",
+     "start": 21.611,
+     "end": 21.791
+    },
+    {
+     "w": "the",
+     "start": 21.791,
+     "end": 21.951
+    },
+    {
+     "w": "skill",
+     "start": 21.951,
+     "end": 22.251
+    },
+    {
+     "w": "that",
+     "start": 22.251,
+     "end": 22.471
+    },
+    {
+     "w": "matters",
+     "start": 22.471,
+     "end": 22.931
+    },
+    {
+     "w": "is",
+     "start": 22.931,
+     "end": 23.391
+    },
+    {
+     "w": "changing.",
+     "start": 23.391,
+     "end": 23.871
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "It's knowing what to ask the AI to build, and checking that what it built is right.",
+   "start": 24.465,
+   "end": 30.298,
+   "words": [
+    {
+     "w": "It's",
+     "start": 24.465,
+     "end": 24.805
+    },
+    {
+     "w": "knowing",
+     "start": 24.805,
+     "end": 25.125
+    },
+    {
+     "w": "what",
+     "start": 25.125,
+     "end": 25.565
+    },
+    {
+     "w": "to",
+     "start": 25.565,
+     "end": 25.805
+    },
+    {
+     "w": "ask",
+     "start": 25.805,
+     "end": 26.165
+    },
+    {
+     "w": "the",
+     "start": 26.165,
+     "end": 26.405
+    },
+    {
+     "w": "AI",
+     "start": 26.405,
+     "end": 26.825
+    },
+    {
+     "w": "to",
+     "start": 26.825,
+     "end": 27.125
+    },
+    {
+     "w": "build,",
+     "start": 27.125,
+     "end": 27.505
+    },
+    {
+     "w": "and",
+     "start": 27.505,
+     "end": 28.065
+    },
+    {
+     "w": "checking",
+     "start": 28.065,
+     "end": 28.345
+    },
+    {
+     "w": "that",
+     "start": 28.345,
+     "end": 28.645
+    },
+    {
+     "w": "what",
+     "start": 28.645,
+     "end": 28.885
+    },
+    {
+     "w": "it",
+     "start": 28.885,
+     "end": 29.065
+    },
+    {
+     "w": "built",
+     "start": 29.065,
+     "end": 29.365
+    },
+    {
+     "w": "is",
+     "start": 29.365,
+     "end": 29.605
+    },
+    {
+     "w": "right.",
+     "start": 29.605,
+     "end": 29.985
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "What would you build this week, if an app took one afternoon?",
+   "start": 30.748,
+   "end": 34.372,
+   "words": [
+    {
+     "w": "What",
+     "start": 30.748,
+     "end": 30.948
+    },
+    {
+     "w": "would",
+     "start": 30.948,
+     "end": 31.128
+    },
+    {
+     "w": "you",
+     "start": 31.128,
+     "end": 31.248
+    },
+    {
+     "w": "build",
+     "start": 31.248,
+     "end": 31.508
+    },
+    {
+     "w": "this",
+     "start": 31.508,
+     "end": 31.728
+    },
+    {
+     "w": "week,",
+     "start": 31.728,
+     "end": 32.028
+    },
+    {
+     "w": "if",
+     "start": 32.028,
+     "end": 32.448
+    },
+    {
+     "w": "an",
+     "start": 32.448,
+     "end": 32.588
+    },
+    {
+     "w": "app",
+     "start": 32.588,
+     "end": 32.908
+    },
+    {
+     "w": "took",
+     "start": 32.908,
+     "end": 33.248
+    },
+    {
+     "w": "one",
+     "start": 33.248,
+     "end": 33.588
+    },
+    {
+     "w": "afternoon?",
+     "start": 33.588,
+     "end": 34.088
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "start": 34.972,
+   "end": 42.088,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 34.972,
+     "end": 35.292
+    },
+    {
+     "w": "to",
+     "start": 35.292,
+     "end": 35.512
+    },
+    {
+     "w": "build",
+     "start": 35.512,
+     "end": 35.792
+    },
+    {
+     "w": "with",
+     "start": 35.792,
+     "end": 36.052
+    },
+    {
+     "w": "generative",
+     "start": 36.052,
+     "end": 36.492
+    },
+    {
+     "w": "AI,",
+     "start": 36.492,
+     "end": 36.872
+    },
+    {
+     "w": "from",
+     "start": 36.872,
+     "end": 37.412
+    },
+    {
+     "w": "prompts",
+     "start": 37.412,
+     "end": 37.772
+    },
+    {
+     "w": "to",
+     "start": 37.772,
+     "end": 38.132
+    },
+    {
+     "w": "agents.",
+     "start": 38.132,
+     "end": 38.552
+    },
+    {
+     "w": "The",
+     "start": 39.232,
+     "end": 39.412
+    },
+    {
+     "w": "full",
+     "start": 39.412,
+     "end": 39.692
+    },
+    {
+     "w": "course",
+     "start": 39.692,
+     "end": 40.152
+    },
+    {
+     "w": "is",
+     "start": 40.152,
+     "end": 40.452
+    },
+    {
+     "w": "on",
+     "start": 40.452,
+     "end": 40.592
+    },
+    {
+     "w": "the",
+     "start": 40.592,
+     "end": 40.752
+    },
+    {
+     "w": "Gennoor",
+     "start": 40.752,
+     "end": 41.212
+    },
+    {
+     "w": "Tech",
+     "start": 41.212,
+     "end": 41.472
+    },
+    {
+     "w": "channel.",
+     "start": 41.472,
+     "end": 41.832
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Generative AI for Engineers playlist.",
+   "start": 42.438,
+   "end": 46.635,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 42.438,
+     "end": 42.998
+    },
+    {
+     "w": "and",
+     "start": 42.998,
+     "end": 43.478
+    },
+    {
+     "w": "open",
+     "start": 43.478,
+     "end": 43.858
+    },
+    {
+     "w": "the",
+     "start": 43.858,
+     "end": 44.078
+    },
+    {
+     "w": "Generative",
+     "start": 44.078,
+     "end": 44.618
+    },
+    {
+     "w": "AI",
+     "start": 44.618,
+     "end": 45.018
+    },
+    {
+     "w": "for",
+     "start": 45.018,
+     "end": 45.318
+    },
+    {
+     "w": "Engineers",
+     "start": 45.318,
+     "end": 45.798
+    },
+    {
+     "w": "playlist.",
+     "start": 45.798,
+     "end": 46.178
+    }
+   ]
+  }
+ ]
+}
