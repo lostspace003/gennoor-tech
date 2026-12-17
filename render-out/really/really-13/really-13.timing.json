@@ -1,0 +1,805 @@
+{
+ "film": "really-13",
+ "duration": 71.037,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Two hackers, armed with AI tools, got into NASA.",
+   "start": 0.5,
+   "end": 4.796,
+   "words": [
+    {
+     "w": "Two",
+     "start": 0.5,
+     "end": 0.72
+    },
+    {
+     "w": "hackers,",
+     "start": 0.72,
+     "end": 1.32
+    },
+    {
+     "w": "armed",
+     "start": 1.32,
+     "end": 2.02
+    },
+    {
+     "w": "with",
+     "start": 2.02,
+     "end": 2.3
+    },
+    {
+     "w": "AI",
+     "start": 2.3,
+     "end": 2.64
+    },
+    {
+     "w": "tools,",
+     "start": 2.64,
+     "end": 3.1
+    },
+    {
+     "w": "got",
+     "start": 3.1,
+     "end": 3.8
+    },
+    {
+     "w": "into",
+     "start": 3.8,
+     "end": 4.18
+    },
+    {
+     "w": "NASA.",
+     "start": 4.18,
+     "end": 4.42
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "And the Energy Department. The Patent Office. Federal courts. About 80 government bodies in all.",
+   "start": 5.246,
+   "end": 13.605,
+   "words": [
+    {
+     "w": "And",
+     "start": 5.246,
+     "end": 5.626
+    },
+    {
+     "w": "the",
+     "start": 5.626,
+     "end": 5.846
+    },
+    {
+     "w": "Energy",
+     "start": 5.846,
+     "end": 6.266
+    },
+    {
+     "w": "Department.",
+     "start": 6.266,
+     "end": 6.826
+    },
+    {
+     "w": "The",
+     "start": 7.906,
+     "end": 7.946
+    },
+    {
+     "w": "Patent",
+     "start": 7.946,
+     "end": 8.266
+    },
+    {
+     "w": "Office.",
+     "start": 8.266,
+     "end": 8.826
+    },
+    {
+     "w": "Federal",
+     "start": 10.006,
+     "end": 10.006
+    },
+    {
+     "w": "courts.",
+     "start": 10.006,
+     "end": 10.486
+    },
+    {
+     "w": "About",
+     "start": 11.366,
+     "end": 11.546
+    },
+    {
+     "w": "80",
+     "start": 11.546,
+     "end": 11.986
+    },
+    {
+     "w": "government",
+     "start": 11.986,
+     "end": 12.306
+    },
+    {
+     "w": "bodies",
+     "start": 12.306,
+     "end": 12.786
+    },
+    {
+     "w": "in",
+     "start": 12.786,
+     "end": 13.086
+    },
+    {
+     "w": "all.",
+     "start": 13.086,
+     "end": 13.406
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Researchers say it could be more than 300.",
+   "start": 13.955,
+   "end": 17.697,
+   "words": [
+    {
+     "w": "Researchers",
+     "start": 13.955,
+     "end": 14.515
+    },
+    {
+     "w": "say",
+     "start": 14.515,
+     "end": 15.055
+    },
+    {
+     "w": "it",
+     "start": 15.055,
+     "end": 15.415
+    },
+    {
+     "w": "could",
+     "start": 15.415,
+     "end": 15.615
+    },
+    {
+     "w": "be",
+     "start": 15.615,
+     "end": 15.835
+    },
+    {
+     "w": "more",
+     "start": 15.835,
+     "end": 16.115
+    },
+    {
+     "w": "than",
+     "start": 16.115,
+     "end": 16.455
+    },
+    {
+     "w": "300.",
+     "start": 16.455,
+     "end": 17.135
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "They got in through a flaw in Microsoft's web server software.",
+   "start": 18.047,
+   "end": 21.944,
+   "words": [
+    {
+     "w": "They",
+     "start": 18.047,
+     "end": 18.207
+    },
+    {
+     "w": "got",
+     "start": 18.207,
+     "end": 18.447
+    },
+    {
+     "w": "in",
+     "start": 18.447,
+     "end": 18.707
+    },
+    {
+     "w": "through",
+     "start": 18.707,
+     "end": 18.967
+    },
+    {
+     "w": "a",
+     "start": 18.967,
+     "end": 19.107
+    },
+    {
+     "w": "flaw",
+     "start": 19.107,
+     "end": 19.407
+    },
+    {
+     "w": "in",
+     "start": 19.407,
+     "end": 19.887
+    },
+    {
+     "w": "Microsoft's",
+     "start": 19.887,
+     "end": 20.687
+    },
+    {
+     "w": "web",
+     "start": 20.687,
+     "end": 20.827
+    },
+    {
+     "w": "server",
+     "start": 20.827,
+     "end": 21.167
+    },
+    {
+     "w": "software.",
+     "start": 21.167,
+     "end": 21.787
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "At NASA, they took sign-in details and mailbox files.",
+   "start": 22.294,
+   "end": 26.985,
+   "words": [
+    {
+     "w": "At",
+     "start": 22.294,
+     "end": 22.514
+    },
+    {
+     "w": "NASA,",
+     "start": 22.514,
+     "end": 22.954
+    },
+    {
+     "w": "they",
+     "start": 23.494,
+     "end": 23.574
+    },
+    {
+     "w": "took",
+     "start": 23.574,
+     "end": 23.794
+    },
+    {
+     "w": "sign-in",
+     "start": 23.827,
+     "end": 24.124
+    },
+    {
+     "w": "details",
+     "start": 24.454,
+     "end": 24.914
+    },
+    {
+     "w": "and",
+     "start": 24.914,
+     "end": 25.594
+    },
+    {
+     "w": "mailbox",
+     "start": 25.594,
+     "end": 26.054
+    },
+    {
+     "w": "files.",
+     "start": 26.054,
+     "end": 26.554
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "How were they found? They accidentally exposed their own data.",
+   "start": 27.335,
+   "end": 32.381,
+   "words": [
+    {
+     "w": "How",
+     "start": 27.335,
+     "end": 27.635
+    },
+    {
+     "w": "were",
+     "start": 27.635,
+     "end": 27.915
+    },
+    {
+     "w": "they",
+     "start": 27.915,
+     "end": 28.095
+    },
+    {
+     "w": "found?",
+     "start": 28.095,
+     "end": 28.495
+    },
+    {
+     "w": "They",
+     "start": 29.235,
+     "end": 29.515
+    },
+    {
+     "w": "accidentally",
+     "start": 29.515,
+     "end": 30.135
+    },
+    {
+     "w": "exposed",
+     "start": 30.135,
+     "end": 31.035
+    },
+    {
+     "w": "their",
+     "start": 31.035,
+     "end": 31.455
+    },
+    {
+     "w": "own",
+     "start": 31.455,
+     "end": 31.755
+    },
+    {
+     "w": "data.",
+     "start": 31.755,
+     "end": 32.055
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "One security chief says AI lets attackers work up to 100 times faster than before.",
+   "start": 32.831,
+   "end": 39.711,
+   "words": [
+    {
+     "w": "One",
+     "start": 32.831,
+     "end": 33.091
+    },
+    {
+     "w": "security",
+     "start": 33.091,
+     "end": 33.511
+    },
+    {
+     "w": "chief",
+     "start": 33.511,
+     "end": 34.011
+    },
+    {
+     "w": "says",
+     "start": 34.011,
+     "end": 34.411
+    },
+    {
+     "w": "AI",
+     "start": 34.931,
+     "end": 35.431
+    },
+    {
+     "w": "lets",
+     "start": 35.431,
+     "end": 35.851
+    },
+    {
+     "w": "attackers",
+     "start": 35.851,
+     "end": 36.511
+    },
+    {
+     "w": "work",
+     "start": 36.511,
+     "end": 37.031
+    },
+    {
+     "w": "up",
+     "start": 37.031,
+     "end": 37.351
+    },
+    {
+     "w": "to",
+     "start": 37.351,
+     "end": 37.551
+    },
+    {
+     "w": "100",
+     "start": 37.551,
+     "end": 37.931
+    },
+    {
+     "w": "times",
+     "start": 37.931,
+     "end": 38.451
+    },
+    {
+     "w": "faster",
+     "start": 38.451,
+     "end": 38.831
+    },
+    {
+     "w": "than",
+     "start": 38.831,
+     "end": 39.151
+    },
+    {
+     "w": "before.",
+     "start": 39.151,
+     "end": 39.531
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: if two people with AI can do this, every old gap in your systems has to be closed first.",
+   "start": 40.061,
+   "end": 48.339,
+   "words": [
+    {
+     "w": "The",
+     "start": 40.061,
+     "end": 40.301
+    },
+    {
+     "w": "lesson:",
+     "start": 40.301,
+     "end": 40.701
+    },
+    {
+     "w": "if",
+     "start": 41.301,
+     "end": 41.421
+    },
+    {
+     "w": "two",
+     "start": 41.421,
+     "end": 41.681
+    },
+    {
+     "w": "people",
+     "start": 41.681,
+     "end": 42.021
+    },
+    {
+     "w": "with",
+     "start": 42.021,
+     "end": 42.281
+    },
+    {
+     "w": "AI",
+     "start": 42.281,
+     "end": 42.741
+    },
+    {
+     "w": "can",
+     "start": 42.741,
+     "end": 43.241
+    },
+    {
+     "w": "do",
+     "start": 43.241,
+     "end": 43.501
+    },
+    {
+     "w": "this,",
+     "start": 43.501,
+     "end": 43.861
+    },
+    {
+     "w": "every",
+     "start": 44.321,
+     "end": 44.681
+    },
+    {
+     "w": "old",
+     "start": 44.681,
+     "end": 45.181
+    },
+    {
+     "w": "gap",
+     "start": 45.181,
+     "end": 45.501
+    },
+    {
+     "w": "in",
+     "start": 45.501,
+     "end": 45.821
+    },
+    {
+     "w": "your",
+     "start": 45.821,
+     "end": 45.961
+    },
+    {
+     "w": "systems",
+     "start": 45.961,
+     "end": 46.401
+    },
+    {
+     "w": "has",
+     "start": 46.401,
+     "end": 46.821
+    },
+    {
+     "w": "to",
+     "start": 46.821,
+     "end": 47.041
+    },
+    {
+     "w": "be",
+     "start": 47.041,
+     "end": 47.141
+    },
+    {
+     "w": "closed",
+     "start": 47.141,
+     "end": 47.541
+    },
+    {
+     "w": "first.",
+     "start": 47.541,
+     "end": 47.981
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Which old system in your company has no one looked at this year?",
+   "start": 48.789,
+   "end": 53.33,
+   "words": [
+    {
+     "w": "Which",
+     "start": 48.789,
+     "end": 49.069
+    },
+    {
+     "w": "old",
+     "start": 49.069,
+     "end": 49.449
+    },
+    {
+     "w": "system",
+     "start": 49.449,
+     "end": 49.929
+    },
+    {
+     "w": "in",
+     "start": 49.929,
+     "end": 50.289
+    },
+    {
+     "w": "your",
+     "start": 50.289,
+     "end": 50.509
+    },
+    {
+     "w": "company",
+     "start": 50.509,
+     "end": 50.969
+    },
+    {
+     "w": "has",
+     "start": 50.969,
+     "end": 51.529
+    },
+    {
+     "w": "no",
+     "start": 51.529,
+     "end": 51.809
+    },
+    {
+     "w": "one",
+     "start": 51.809,
+     "end": 52.029
+    },
+    {
+     "w": "looked",
+     "start": 52.029,
+     "end": 52.309
+    },
+    {
+     "w": "at",
+     "start": 52.309,
+     "end": 52.589
+    },
+    {
+     "w": "this",
+     "start": 52.589,
+     "end": 52.809
+    },
+    {
+     "w": "year?",
+     "start": 52.809,
+     "end": 53.169
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Learn to design AI systems that are secured at every step, in the course linked below.",
+   "start": 53.93,
+   "end": 60.281,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 53.93,
+     "end": 54.27
+    },
+    {
+     "w": "to",
+     "start": 54.27,
+     "end": 54.49
+    },
+    {
+     "w": "design",
+     "start": 54.49,
+     "end": 54.93
+    },
+    {
+     "w": "AI",
+     "start": 54.93,
+     "end": 55.45
+    },
+    {
+     "w": "systems",
+     "start": 55.45,
+     "end": 55.97
+    },
+    {
+     "w": "that",
+     "start": 55.97,
+     "end": 56.61
+    },
+    {
+     "w": "are",
+     "start": 56.61,
+     "end": 56.77
+    },
+    {
+     "w": "secured",
+     "start": 56.77,
+     "end": 57.13
+    },
+    {
+     "w": "at",
+     "start": 57.13,
+     "end": 57.47
+    },
+    {
+     "w": "every",
+     "start": 57.47,
+     "end": 57.81
+    },
+    {
+     "w": "step,",
+     "start": 57.81,
+     "end": 58.19
+    },
+    {
+     "w": "in",
+     "start": 58.19,
+     "end": 58.77
+    },
+    {
+     "w": "the",
+     "start": 58.77,
+     "end": 58.91
+    },
+    {
+     "w": "course",
+     "start": 58.91,
+     "end": 59.21
+    },
+    {
+     "w": "linked",
+     "start": 59.21,
+     "end": 59.63
+    },
+    {
+     "w": "below.",
+     "start": 59.63,
+     "end": 60.09
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "This really happened. Subscribe, so the next one reaches you before it reaches your company.",
+   "start": 60.631,
+   "end": 67.537,
+   "words": [
+    {
+     "w": "This",
+     "start": 60.631,
+     "end": 60.891
+    },
+    {
+     "w": "really",
+     "start": 60.891,
+     "end": 61.251
+    },
+    {
+     "w": "happened.",
+     "start": 61.251,
+     "end": 61.811
+    },
+    {
+     "w": "Subscribe,",
+     "start": 62.851,
+     "end": 62.931
+    },
+    {
+     "w": "so",
+     "start": 62.931,
+     "end": 63.611
+    },
+    {
+     "w": "the",
+     "start": 63.611,
+     "end": 63.771
+    },
+    {
+     "w": "next",
+     "start": 63.771,
+     "end": 64.031
+    },
+    {
+     "w": "one",
+     "start": 64.031,
+     "end": 64.411
+    },
+    {
+     "w": "reaches",
+     "start": 64.411,
+     "end": 65.011
+    },
+    {
+     "w": "you",
+     "start": 65.011,
+     "end": 65.471
+    },
+    {
+     "w": "before",
+     "start": 65.471,
+     "end": 66.051
+    },
+    {
+     "w": "it",
+     "start": 66.051,
+     "end": 66.331
+    },
+    {
+     "w": "reaches",
+     "start": 66.331,
+     "end": 66.651
+    },
+    {
+     "w": "your",
+     "start": 66.651,
+     "end": 66.911
+    },
+    {
+     "w": "company.",
+     "start": 66.911,
+     "end": 67.231
+    }
+   ]
+  }
+ ]
+}
