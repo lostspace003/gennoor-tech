@@ -1,0 +1,1008 @@
+{
+ "film": "really-15",
+ "duration": 82.996,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Britain just told Meta: let rival AI assistants back into WhatsApp.",
+   "start": 0.5,
+   "end": 5.16,
+   "words": [
+    {
+     "w": "Britain",
+     "start": 0.5,
+     "end": 0.84
+    },
+    {
+     "w": "just",
+     "start": 0.84,
+     "end": 1.06
+    },
+    {
+     "w": "told",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "w": "Meta:",
+     "start": 1.38,
+     "end": 1.78
+    },
+    {
+     "w": "let",
+     "start": 2.16,
+     "end": 2.44
+    },
+    {
+     "w": "rival",
+     "start": 2.44,
+     "end": 2.86
+    },
+    {
+     "w": "AI",
+     "start": 2.86,
+     "end": 3.38
+    },
+    {
+     "w": "assistants",
+     "start": 3.38,
+     "end": 3.82
+    },
+    {
+     "w": "back",
+     "start": 3.82,
+     "end": 4.36
+    },
+    {
+     "w": "into",
+     "start": 4.36,
+     "end": 4.62
+    },
+    {
+     "w": "WhatsApp.",
+     "start": 4.62,
+     "end": 4.9
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "On 14 December, Meta limited how personal AI assistants can use WhatsApp.",
+   "start": 5.51,
+   "end": 11.121,
+   "words": [
+    {
+     "w": "On",
+     "start": 5.51,
+     "end": 5.71
+    },
+    {
+     "w": "14",
+     "start": 5.71,
+     "end": 6.21
+    },
+    {
+     "w": "December,",
+     "start": 6.21,
+     "end": 6.79
+    },
+    {
+     "w": "Meta",
+     "start": 7.35,
+     "end": 7.41
+    },
+    {
+     "w": "limited",
+     "start": 7.41,
+     "end": 7.83
+    },
+    {
+     "w": "how",
+     "start": 7.83,
+     "end": 8.19
+    },
+    {
+     "w": "personal",
+     "start": 8.19,
+     "end": 8.67
+    },
+    {
+     "w": "AI",
+     "start": 8.67,
+     "end": 9.15
+    },
+    {
+     "w": "assistants",
+     "start": 9.15,
+     "end": 9.53
+    },
+    {
+     "w": "can",
+     "start": 9.53,
+     "end": 9.91
+    },
+    {
+     "w": "use",
+     "start": 9.91,
+     "end": 10.27
+    },
+    {
+     "w": "WhatsApp.",
+     "start": 10.27,
+     "end": 10.81
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "The assistant Instinct had to stop serving its users there. Luzia, Zapia and Twin were hit too.",
+   "start": 11.471,
+   "end": 19.025,
+   "words": [
+    {
+     "w": "The",
+     "start": 11.471,
+     "end": 11.711
+    },
+    {
+     "w": "assistant",
+     "start": 11.711,
+     "end": 12.191
+    },
+    {
+     "w": "Instinct",
+     "start": 12.191,
+     "end": 12.891
+    },
+    {
+     "w": "had",
+     "start": 12.891,
+     "end": 13.311
+    },
+    {
+     "w": "to",
+     "start": 13.311,
+     "end": 13.491
+    },
+    {
+     "w": "stop",
+     "start": 13.491,
+     "end": 13.791
+    },
+    {
+     "w": "serving",
+     "start": 13.791,
+     "end": 14.291
+    },
+    {
+     "w": "its",
+     "start": 14.291,
+     "end": 14.591
+    },
+    {
+     "w": "users",
+     "start": 14.591,
+     "end": 15.031
+    },
+    {
+     "w": "there.",
+     "start": 15.031,
+     "end": 15.591
+    },
+    {
+     "w": "Luzia,",
+     "start": 16.111,
+     "end": 16.411
+    },
+    {
+     "w": "Zapia",
+     "start": 16.871,
+     "end": 17.331
+    },
+    {
+     "w": "and",
+     "start": 17.331,
+     "end": 17.631
+    },
+    {
+     "w": "Twin",
+     "start": 17.631,
+     "end": 17.851
+    },
+    {
+     "w": "were",
+     "start": 17.851,
+     "end": 18.271
+    },
+    {
+     "w": "hit",
+     "start": 18.271,
+     "end": 18.471
+    },
+    {
+     "w": "too.",
+     "start": 18.471,
+     "end": 18.871
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Then the UK's competition watchdog, the CMA, stepped in.",
+   "start": 19.375,
+   "end": 23.47,
+   "words": [
+    {
+     "w": "Then",
+     "start": 19.375,
+     "end": 19.695
+    },
+    {
+     "w": "the",
+     "start": 19.695,
+     "end": 19.835
+    },
+    {
+     "w": "UK's",
+     "start": 19.835,
+     "end": 20.315
+    },
+    {
+     "w": "competition",
+     "start": 20.315,
+     "end": 20.735
+    },
+    {
+     "w": "watchdog,",
+     "start": 20.735,
+     "end": 21.375
+    },
+    {
+     "w": "the",
+     "start": 21.855,
+     "end": 21.915
+    },
+    {
+     "w": "CMA,",
+     "start": 21.915,
+     "end": 22.475
+    },
+    {
+     "w": "stepped",
+     "start": 22.615,
+     "end": 23.015
+    },
+    {
+     "w": "in.",
+     "start": 23.015,
+     "end": 23.295
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Its order: Meta has to allow rival AI agents on WhatsApp, while the investigation goes on.",
+   "start": 23.82,
+   "end": 30.446,
+   "words": [
+    {
+     "w": "Its",
+     "start": 23.82,
+     "end": 24.06
+    },
+    {
+     "w": "order:",
+     "start": 24.06,
+     "end": 24.54
+    },
+    {
+     "w": "Meta",
+     "start": 25.0,
+     "end": 25.16
+    },
+    {
+     "w": "has",
+     "start": 25.16,
+     "end": 25.5
+    },
+    {
+     "w": "to",
+     "start": 25.5,
+     "end": 25.68
+    },
+    {
+     "w": "allow",
+     "start": 25.68,
+     "end": 26.02
+    },
+    {
+     "w": "rival",
+     "start": 26.02,
+     "end": 26.44
+    },
+    {
+     "w": "AI",
+     "start": 26.44,
+     "end": 27.0
+    },
+    {
+     "w": "agents",
+     "start": 27.0,
+     "end": 27.46
+    },
+    {
+     "w": "on",
+     "start": 27.46,
+     "end": 27.76
+    },
+    {
+     "w": "WhatsApp,",
+     "start": 27.76,
+     "end": 28.24
+    },
+    {
+     "w": "while",
+     "start": 28.24,
+     "end": 28.8
+    },
+    {
+     "w": "the",
+     "start": 28.8,
+     "end": 29.0
+    },
+    {
+     "w": "investigation",
+     "start": 29.0,
+     "end": 29.58
+    },
+    {
+     "w": "goes",
+     "start": 29.58,
+     "end": 30.06
+    },
+    {
+     "w": "on.",
+     "start": 30.06,
+     "end": 30.38
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The watchdog's chief said they're concerned Meta may be keeping people from competing AI agents.",
+   "start": 30.796,
+   "end": 37.447,
+   "words": [
+    {
+     "w": "The",
+     "start": 30.796,
+     "end": 31.296
+    },
+    {
+     "w": "watchdog's",
+     "start": 31.296,
+     "end": 31.616
+    },
+    {
+     "w": "chief",
+     "start": 31.616,
+     "end": 31.696
+    },
+    {
+     "w": "said",
+     "start": 31.696,
+     "end": 32.076
+    },
+    {
+     "w": "they're",
+     "start": 32.076,
+     "end": 32.676
+    },
+    {
+     "w": "concerned",
+     "start": 32.676,
+     "end": 33.096
+    },
+    {
+     "w": "Meta",
+     "start": 33.096,
+     "end": 33.496
+    },
+    {
+     "w": "may",
+     "start": 33.496,
+     "end": 33.836
+    },
+    {
+     "w": "be",
+     "start": 33.836,
+     "end": 33.996
+    },
+    {
+     "w": "keeping",
+     "start": 33.996,
+     "end": 34.256
+    },
+    {
+     "w": "people",
+     "start": 34.256,
+     "end": 34.676
+    },
+    {
+     "w": "from",
+     "start": 34.676,
+     "end": 34.996
+    },
+    {
+     "w": "competing",
+     "start": 34.996,
+     "end": 35.556
+    },
+    {
+     "w": "AI",
+     "start": 36.216,
+     "end": 36.596
+    },
+    {
+     "w": "agents.",
+     "start": 36.596,
+     "end": 37.116
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Meta disagrees. It says people can get AI assistants in plenty of other places.",
+   "start": 37.797,
+   "end": 44.196,
+   "words": [
+    {
+     "w": "Meta",
+     "start": 37.797,
+     "end": 38.437
+    },
+    {
+     "w": "disagrees.",
+     "start": 38.437,
+     "end": 39.257
+    },
+    {
+     "w": "It",
+     "start": 39.817,
+     "end": 39.817
+    },
+    {
+     "w": "says",
+     "start": 39.817,
+     "end": 40.097
+    },
+    {
+     "w": "people",
+     "start": 40.097,
+     "end": 40.637
+    },
+    {
+     "w": "can",
+     "start": 40.637,
+     "end": 40.977
+    },
+    {
+     "w": "get",
+     "start": 40.977,
+     "end": 41.317
+    },
+    {
+     "w": "AI",
+     "start": 41.317,
+     "end": 41.917
+    },
+    {
+     "w": "assistants",
+     "start": 41.917,
+     "end": 42.417
+    },
+    {
+     "w": "in",
+     "start": 42.417,
+     "end": 42.857
+    },
+    {
+     "w": "plenty",
+     "start": 42.857,
+     "end": 43.137
+    },
+    {
+     "w": "of",
+     "start": 43.137,
+     "end": 43.417
+    },
+    {
+     "w": "other",
+     "start": 43.417,
+     "end": 43.577
+    },
+    {
+     "w": "places.",
+     "start": 43.577,
+     "end": 43.877
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Why it matters: Gartner predicts that by 2028, 6 in 10 brands will use AI agents to talk with customers one to one.",
+   "start": 44.546,
+   "end": 53.821,
+   "words": [
+    {
+     "w": "Why",
+     "start": 44.546,
+     "end": 44.746
+    },
+    {
+     "w": "it",
+     "start": 44.746,
+     "end": 44.926
+    },
+    {
+     "w": "matters:",
+     "start": 44.926,
+     "end": 45.306
+    },
+    {
+     "w": "Gartner",
+     "start": 45.826,
+     "end": 46.106
+    },
+    {
+     "w": "predicts",
+     "start": 46.106,
+     "end": 46.406
+    },
+    {
+     "w": "that",
+     "start": 46.406,
+     "end": 46.886
+    },
+    {
+     "w": "by",
+     "start": 46.886,
+     "end": 47.006
+    },
+    {
+     "w": "2028,",
+     "start": 47.006,
+     "end": 48.066
+    },
+    {
+     "w": "6",
+     "start": 48.406,
+     "end": 48.646
+    },
+    {
+     "w": "in",
+     "start": 48.646,
+     "end": 49.006
+    },
+    {
+     "w": "10",
+     "start": 49.006,
+     "end": 49.266
+    },
+    {
+     "w": "brands",
+     "start": 49.266,
+     "end": 49.666
+    },
+    {
+     "w": "will",
+     "start": 49.666,
+     "end": 49.906
+    },
+    {
+     "w": "use",
+     "start": 49.906,
+     "end": 50.366
+    },
+    {
+     "w": "AI",
+     "start": 50.366,
+     "end": 51.046
+    },
+    {
+     "w": "agents",
+     "start": 51.046,
+     "end": 51.466
+    },
+    {
+     "w": "to",
+     "start": 51.466,
+     "end": 51.746
+    },
+    {
+     "w": "talk",
+     "start": 51.746,
+     "end": 51.986
+    },
+    {
+     "w": "with",
+     "start": 51.986,
+     "end": 52.186
+    },
+    {
+     "w": "customers",
+     "start": 52.186,
+     "end": 52.626
+    },
+    {
+     "w": "one",
+     "start": 52.626,
+     "end": 53.206
+    },
+    {
+     "w": "to",
+     "start": 53.206,
+     "end": 53.386
+    },
+    {
+     "w": "one.",
+     "start": 53.386,
+     "end": 53.626
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "The lesson: if your AI agent lives inside someone else's app, that company can switch it off.",
+   "start": 54.271,
+   "end": 60.592,
+   "words": [
+    {
+     "w": "The",
+     "start": 54.271,
+     "end": 54.511
+    },
+    {
+     "w": "lesson:",
+     "start": 54.511,
+     "end": 54.851
+    },
+    {
+     "w": "if",
+     "start": 54.851,
+     "end": 55.391
+    },
+    {
+     "w": "your",
+     "start": 55.391,
+     "end": 55.591
+    },
+    {
+     "w": "AI",
+     "start": 55.591,
+     "end": 56.091
+    },
+    {
+     "w": "agent",
+     "start": 56.091,
+     "end": 56.471
+    },
+    {
+     "w": "lives",
+     "start": 56.471,
+     "end": 56.811
+    },
+    {
+     "w": "inside",
+     "start": 56.811,
+     "end": 57.391
+    },
+    {
+     "w": "someone",
+     "start": 57.391,
+     "end": 57.771
+    },
+    {
+     "w": "else's",
+     "start": 57.771,
+     "end": 58.151
+    },
+    {
+     "w": "app,",
+     "start": 58.151,
+     "end": 58.531
+    },
+    {
+     "w": "that",
+     "start": 58.871,
+     "end": 59.051
+    },
+    {
+     "w": "company",
+     "start": 59.051,
+     "end": 59.411
+    },
+    {
+     "w": "can",
+     "start": 59.411,
+     "end": 59.771
+    },
+    {
+     "w": "switch",
+     "start": 59.771,
+     "end": 60.031
+    },
+    {
+     "w": "it",
+     "start": 60.031,
+     "end": 60.191
+    },
+    {
+     "w": "off.",
+     "start": 60.191,
+     "end": 60.411
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "If one app blocked your AI assistant tomorrow, how would your customers reach you?",
+   "start": 61.042,
+   "end": 66.268,
+   "words": [
+    {
+     "w": "If",
+     "start": 61.042,
+     "end": 61.242
+    },
+    {
+     "w": "one",
+     "start": 61.242,
+     "end": 61.602
+    },
+    {
+     "w": "app",
+     "start": 61.602,
+     "end": 61.942
+    },
+    {
+     "w": "blocked",
+     "start": 61.942,
+     "end": 62.422
+    },
+    {
+     "w": "your",
+     "start": 62.422,
+     "end": 62.622
+    },
+    {
+     "w": "AI",
+     "start": 62.622,
+     "end": 62.962
+    },
+    {
+     "w": "assistant",
+     "start": 62.962,
+     "end": 63.362
+    },
+    {
+     "w": "tomorrow,",
+     "start": 63.362,
+     "end": 63.882
+    },
+    {
+     "w": "how",
+     "start": 64.402,
+     "end": 64.622
+    },
+    {
+     "w": "would",
+     "start": 64.622,
+     "end": 64.842
+    },
+    {
+     "w": "your",
+     "start": 64.842,
+     "end": 65.002
+    },
+    {
+     "w": "customers",
+     "start": 65.002,
+     "end": 65.382
+    },
+    {
+     "w": "reach",
+     "start": 65.382,
+     "end": 65.822
+    },
+    {
+     "w": "you?",
+     "start": 65.822,
+     "end": 66.122
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "start": 66.868,
+   "end": 74.606,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 66.868,
+     "end": 67.188
+    },
+    {
+     "w": "to",
+     "start": 67.188,
+     "end": 67.408
+    },
+    {
+     "w": "build",
+     "start": 67.408,
+     "end": 67.748
+    },
+    {
+     "w": "agents",
+     "start": 67.748,
+     "end": 68.268
+    },
+    {
+     "w": "that",
+     "start": 68.268,
+     "end": 68.728
+    },
+    {
+     "w": "do",
+     "start": 68.728,
+     "end": 68.988
+    },
+    {
+     "w": "real",
+     "start": 68.988,
+     "end": 69.408
+    },
+    {
+     "w": "work,",
+     "start": 69.408,
+     "end": 69.808
+    },
+    {
+     "w": "with",
+     "start": 69.808,
+     "end": 70.188
+    },
+    {
+     "w": "a",
+     "start": 70.188,
+     "end": 70.308
+    },
+    {
+     "w": "person",
+     "start": 70.308,
+     "end": 70.628
+    },
+    {
+     "w": "in",
+     "start": 70.628,
+     "end": 71.008
+    },
+    {
+     "w": "charge.",
+     "start": 71.008,
+     "end": 71.388
+    },
+    {
+     "w": "The",
+     "start": 71.888,
+     "end": 72.008
+    },
+    {
+     "w": "full",
+     "start": 72.008,
+     "end": 72.308
+    },
+    {
+     "w": "course",
+     "start": 72.308,
+     "end": 72.728
+    },
+    {
+     "w": "is",
+     "start": 72.728,
+     "end": 73.128
+    },
+    {
+     "w": "on",
+     "start": 73.128,
+     "end": 73.288
+    },
+    {
+     "w": "the",
+     "start": 73.288,
+     "end": 73.448
+    },
+    {
+     "w": "Gennoor",
+     "start": 73.448,
+     "end": 73.848
+    },
+    {
+     "w": "Tech",
+     "start": 73.848,
+     "end": 74.048
+    },
+    {
+     "w": "channel.",
+     "start": 74.048,
+     "end": 74.448
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 74.956,
+   "end": 79.296,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 74.956,
+     "end": 75.596
+    },
+    {
+     "w": "and",
+     "start": 75.596,
+     "end": 76.176
+    },
+    {
+     "w": "open",
+     "start": 76.176,
+     "end": 76.516
+    },
+    {
+     "w": "the",
+     "start": 76.516,
+     "end": 76.796
+    },
+    {
+     "w": "AI",
+     "start": 76.796,
+     "end": 77.216
+    },
+    {
+     "w": "Agents",
+     "start": 77.216,
+     "end": 77.636
+    },
+    {
+     "w": "That",
+     "start": 77.636,
+     "end": 77.916
+    },
+    {
+     "w": "Run",
+     "start": 77.916,
+     "end": 78.156
+    },
+    {
+     "w": "a",
+     "start": 78.156,
+     "end": 78.296
+    },
+    {
+     "w": "Business",
+     "start": 78.296,
+     "end": 78.556
+    },
+    {
+     "w": "playlist.",
+     "start": 78.556,
+     "end": 78.936
+    }
+   ]
+  }
+ ]
+}
