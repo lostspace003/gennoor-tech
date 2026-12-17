@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
-      - run: pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q kokoro soundfile faster-whisper
+      - run: pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers==4.46.3" kokoro soundfile faster-whisper
       - run: python scripts/show/scifi/voice.py voice-out
       - uses: actions/upload-artifact@v4
         with: { name: scifi-voice, path: voice-out, retention-days: 3 }

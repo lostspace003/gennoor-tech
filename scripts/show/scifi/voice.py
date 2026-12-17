@@ -10,7 +10,7 @@ from faster_whisper import WhisperModel
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 lines = json.load(open(os.path.join(os.path.dirname(__file__), 'lines.json')))
 VOICES = {'wren': ['hf_alpha', 'hf_beta'], 'captain': ['hm_omega', 'hm_psi']}
-SPEED = {'wren': 0.9, 'captain': 0.95}
+SPEED = {'wren': 0.95, 'captain': 1.0}
 pipes = {lc: KPipeline(lang_code=lc, repo_id='hexgrad/Kokoro-82M') for lc in ('a', 'b')}
 asr = WhisperModel('small.en', device='cpu', compute_type='int8')
 
