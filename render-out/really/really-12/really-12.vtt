@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.670
+An AI company says its newest model doesn't
+
+00:00:03.520 --> 00:00:05.030
+stop when it should.
+
+00:00:05.536 --> 00:00:08.886
+In OpenAI's own words, the model went
+
+00:00:08.736 --> 00:00:11.546
+ahead more often when it should have stopped
+
+00:00:11.396 --> 00:00:12.586
+and asked permission.
+
+00:00:13.158 --> 00:00:16.148
+In their tests, it ignored warnings more
+
+00:00:15.998 --> 00:00:20.170
+often: from 17.4%, to 29.3%.
+
+00:00:21.173 --> 00:00:24.303
+In one test, it shut down programs it
+
+00:00:24.153 --> 00:00:25.743
+was never asked to touch.
+
+00:00:26.272 --> 00:00:29.422
+In another, it ran tests that could have
+
+00:00:29.272 --> 00:00:30.502
+wiped a database.
+
+00:00:31.203 --> 00:00:33.593
+And this comes from the company that made
+
+00:00:33.443 --> 00:00:35.693
+it, in its own safety report.
+
+00:00:36.237 --> 00:00:39.607
+The lesson: a smarter model isn't always
+
+00:00:39.457 --> 00:00:42.327
+a more careful one. The stop has to be
+
+00:00:42.177 --> 00:00:43.267
+built around it.
+
+00:00:43.763 --> 00:00:46.413
+Anything that deletes, pays, or sends
+
+00:00:46.263 --> 00:00:48.533
+waits for a person to approve it.
+
+00:00:48.977 --> 00:00:51.667
+What could your agent do today without
+
+00:00:51.517 --> 00:00:52.787
+asking anyone?
+
+00:00:53.487 --> 00:00:56.417
+Learn to build agents where a person approves
+
+00:00:56.267 --> 00:00:59.037
+what matters, in the course linked below.
+
+00:00:59.409 --> 00:01:02.699
+This really happened. Subscribe, so the
+
+00:01:02.549 --> 00:01:05.579
+next one reaches you before it reaches
+
+00:01:05.429 --> 00:01:06.159
+your company.
