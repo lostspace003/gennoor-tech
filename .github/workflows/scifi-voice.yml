@@ -1,0 +1,19 @@
+# Temporary: records the sci-fi Short's voice where Hugging Face can be reached. Removed when the film is done.
+name: scifi-voice
+on:
+  push:
+    branches: [claude/project-thread-bwcrbz]
+    paths: [scripts/show/scifi/lines.json, scripts/show/scifi/voice.py, .github/workflows/scifi-voice.yml]
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q kokoro soundfile faster-whisper
+      - run: python scripts/show/scifi/voice.py voice-out
+      - uses: actions/upload-artifact@v4
+        with: { name: scifi-voice, path: voice-out, retention-days: 3 }
