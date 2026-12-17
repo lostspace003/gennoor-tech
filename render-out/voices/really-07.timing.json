@@ -1,0 +1,960 @@
+{
+ "film": "really-07",
+ "duration": 75.871,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "ChatGPT can now use your computer for you. It clicks, types, and opens your apps, on its own.",
+   "start": 0.5,
+   "end": 7.497,
+   "words": [
+    {
+     "w": "ChatGPT",
+     "start": 0.5,
+     "end": 1.2
+    },
+    {
+     "w": "can",
+     "start": 1.2,
+     "end": 1.52
+    },
+    {
+     "w": "now",
+     "start": 1.52,
+     "end": 1.78
+    },
+    {
+     "w": "use",
+     "start": 1.78,
+     "end": 2.16
+    },
+    {
+     "w": "your",
+     "start": 2.16,
+     "end": 2.38
+    },
+    {
+     "w": "computer",
+     "start": 2.38,
+     "end": 2.74
+    },
+    {
+     "w": "for",
+     "start": 2.74,
+     "end": 3.12
+    },
+    {
+     "w": "you.",
+     "start": 3.12,
+     "end": 3.5
+    },
+    {
+     "w": "It",
+     "start": 4.04,
+     "end": 4.12
+    },
+    {
+     "w": "clicks,",
+     "start": 4.12,
+     "end": 4.46
+    },
+    {
+     "w": "types,",
+     "start": 4.78,
+     "end": 5.1
+    },
+    {
+     "w": "and",
+     "start": 5.1,
+     "end": 5.66
+    },
+    {
+     "w": "opens",
+     "start": 5.66,
+     "end": 6.08
+    },
+    {
+     "w": "your",
+     "start": 6.08,
+     "end": 6.24
+    },
+    {
+     "w": "apps,",
+     "start": 6.24,
+     "end": 6.52
+    },
+    {
+     "w": "on",
+     "start": 6.52,
+     "end": 6.9
+    },
+    {
+     "w": "its",
+     "start": 6.9,
+     "end": 7.04
+    },
+    {
+     "w": "own.",
+     "start": 7.04,
+     "end": 7.3
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "OpenAI calls it Skydive. It launched on 14 December, for the Mac.",
+   "start": 7.847,
+   "end": 13.003,
+   "words": [
+    {
+     "w": "OpenAI",
+     "start": 7.847,
+     "end": 8.427
+    },
+    {
+     "w": "calls",
+     "start": 8.427,
+     "end": 8.747
+    },
+    {
+     "w": "it",
+     "start": 8.747,
+     "end": 8.967
+    },
+    {
+     "w": "Skydive.",
+     "start": 8.967,
+     "end": 9.707
+    },
+    {
+     "w": "It",
+     "start": 9.867,
+     "end": 10.087
+    },
+    {
+     "w": "launched",
+     "start": 10.087,
+     "end": 10.387
+    },
+    {
+     "w": "on",
+     "start": 10.387,
+     "end": 10.667
+    },
+    {
+     "w": "14",
+     "start": 10.706,
+     "end": 11.057
+    },
+    {
+     "w": "December,",
+     "start": 11.447,
+     "end": 11.827
+    },
+    {
+     "w": "for",
+     "start": 11.827,
+     "end": 12.267
+    },
+    {
+     "w": "the",
+     "start": 12.267,
+     "end": 12.427
+    },
+    {
+     "w": "Mac.",
+     "start": 12.427,
+     "end": 12.707
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "It reacts up to 26 times faster than ChatGPT's earlier computer control.",
+   "start": 13.353,
+   "end": 19.424,
+   "words": [
+    {
+     "w": "It",
+     "start": 13.353,
+     "end": 13.573
+    },
+    {
+     "w": "reacts",
+     "start": 13.573,
+     "end": 14.013
+    },
+    {
+     "w": "up",
+     "start": 14.013,
+     "end": 14.353
+    },
+    {
+     "w": "to",
+     "start": 14.353,
+     "end": 14.533
+    },
+    {
+     "w": "26",
+     "start": 14.533,
+     "end": 15.133
+    },
+    {
+     "w": "times",
+     "start": 15.133,
+     "end": 15.553
+    },
+    {
+     "w": "faster",
+     "start": 15.553,
+     "end": 16.233
+    },
+    {
+     "w": "than",
+     "start": 16.233,
+     "end": 16.793
+    },
+    {
+     "w": "ChatGPT's",
+     "start": 16.847,
+     "end": 17.333
+    },
+    {
+     "w": "earlier",
+     "start": 17.873,
+     "end": 18.213
+    },
+    {
+     "w": "computer",
+     "start": 18.213,
+     "end": 18.733
+    },
+    {
+     "w": "control.",
+     "start": 18.733,
+     "end": 19.173
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "In OpenAI's tests, a task that took about 11 minutes now takes about 2.",
+   "start": 19.774,
+   "end": 25.47,
+   "words": [
+    {
+     "w": "In",
+     "start": 19.774,
+     "end": 19.974
+    },
+    {
+     "w": "OpenAI's",
+     "start": 19.974,
+     "end": 20.934
+    },
+    {
+     "w": "tests,",
+     "start": 20.934,
+     "end": 21.294
+    },
+    {
+     "w": "a",
+     "start": 21.834,
+     "end": 21.914
+    },
+    {
+     "w": "task",
+     "start": 21.914,
+     "end": 22.214
+    },
+    {
+     "w": "that",
+     "start": 22.214,
+     "end": 22.434
+    },
+    {
+     "w": "took",
+     "start": 22.434,
+     "end": 22.614
+    },
+    {
+     "w": "about",
+     "start": 22.614,
+     "end": 22.914
+    },
+    {
+     "w": "11",
+     "start": 22.914,
+     "end": 23.434
+    },
+    {
+     "w": "minutes",
+     "start": 23.434,
+     "end": 23.974
+    },
+    {
+     "w": "now",
+     "start": 23.974,
+     "end": 24.474
+    },
+    {
+     "w": "takes",
+     "start": 24.474,
+     "end": 24.734
+    },
+    {
+     "w": "about",
+     "start": 24.734,
+     "end": 24.994
+    },
+    {
+     "w": "2.",
+     "start": 24.994,
+     "end": 25.314
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "But before it sends a message, or deletes files for good, it pauses, and asks you to check.",
+   "start": 25.82,
+   "end": 31.799,
+   "words": [
+    {
+     "w": "But",
+     "start": 25.82,
+     "end": 25.98
+    },
+    {
+     "w": "before",
+     "start": 25.98,
+     "end": 26.3
+    },
+    {
+     "w": "it",
+     "start": 26.3,
+     "end": 26.5
+    },
+    {
+     "w": "sends",
+     "start": 26.5,
+     "end": 26.74
+    },
+    {
+     "w": "a",
+     "start": 26.74,
+     "end": 26.96
+    },
+    {
+     "w": "message,",
+     "start": 26.96,
+     "end": 27.32
+    },
+    {
+     "w": "or",
+     "start": 27.32,
+     "end": 27.84
+    },
+    {
+     "w": "deletes",
+     "start": 27.84,
+     "end": 28.32
+    },
+    {
+     "w": "files",
+     "start": 28.32,
+     "end": 28.56
+    },
+    {
+     "w": "for",
+     "start": 28.56,
+     "end": 28.82
+    },
+    {
+     "w": "good,",
+     "start": 28.82,
+     "end": 29.06
+    },
+    {
+     "w": "it",
+     "start": 29.52,
+     "end": 29.6
+    },
+    {
+     "w": "pauses,",
+     "start": 29.6,
+     "end": 29.96
+    },
+    {
+     "w": "and",
+     "start": 29.96,
+     "end": 30.52
+    },
+    {
+     "w": "asks",
+     "start": 30.52,
+     "end": 30.86
+    },
+    {
+     "w": "you",
+     "start": 30.86,
+     "end": 31.18
+    },
+    {
+     "w": "to",
+     "start": 31.18,
+     "end": 31.32
+    },
+    {
+     "w": "check.",
+     "start": 31.32,
+     "end": 31.54
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Move your mouse, and you take control back.",
+   "start": 32.149,
+   "end": 34.983,
+   "words": [
+    {
+     "w": "Move",
+     "start": 32.149,
+     "end": 32.429
+    },
+    {
+     "w": "your",
+     "start": 32.429,
+     "end": 32.629
+    },
+    {
+     "w": "mouse,",
+     "start": 32.629,
+     "end": 32.969
+    },
+    {
+     "w": "and",
+     "start": 32.969,
+     "end": 33.449
+    },
+    {
+     "w": "you",
+     "start": 33.449,
+     "end": 33.629
+    },
+    {
+     "w": "take",
+     "start": 33.629,
+     "end": 33.869
+    },
+    {
+     "w": "control",
+     "start": 33.869,
+     "end": 34.309
+    },
+    {
+     "w": "back.",
+     "start": 34.309,
+     "end": 34.749
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "And this is where work is going. Gartner predicts that by 2028, at least 15% of day-to-day work decisions will be made by AI agents on their own.",
+   "start": 35.334,
+   "end": 47.884,
+   "words": [
+    {
+     "w": "And",
+     "start": 35.334,
+     "end": 35.534
+    },
+    {
+     "w": "this",
+     "start": 35.534,
+     "end": 35.794
+    },
+    {
+     "w": "is",
+     "start": 35.794,
+     "end": 36.133
+    },
+    {
+     "w": "where",
+     "start": 36.133,
+     "end": 36.593
+    },
+    {
+     "w": "work",
+     "start": 36.593,
+     "end": 36.934
+    },
+    {
+     "w": "is",
+     "start": 36.934,
+     "end": 37.254
+    },
+    {
+     "w": "going.",
+     "start": 37.254,
+     "end": 37.694
+    },
+    {
+     "w": "Gartner",
+     "start": 38.773,
+     "end": 39.014
+    },
+    {
+     "w": "predicts",
+     "start": 39.014,
+     "end": 39.394
+    },
+    {
+     "w": "that",
+     "start": 39.394,
+     "end": 39.733
+    },
+    {
+     "w": "by",
+     "start": 39.733,
+     "end": 39.913
+    },
+    {
+     "w": "2028,",
+     "start": 39.913,
+     "end": 40.993
+    },
+    {
+     "w": "at",
+     "start": 41.373,
+     "end": 41.434
+    },
+    {
+     "w": "least",
+     "start": 41.434,
+     "end": 41.694
+    },
+    {
+     "w": "15%",
+     "start": 41.694,
+     "end": 42.294
+    },
+    {
+     "w": "of",
+     "start": 42.674,
+     "end": 42.913
+    },
+    {
+     "w": "day-to-day",
+     "start": 42.941,
+     "end": 43.194
+    },
+    {
+     "w": "work",
+     "start": 43.474,
+     "end": 43.754
+    },
+    {
+     "w": "decisions",
+     "start": 43.754,
+     "end": 44.273
+    },
+    {
+     "w": "will",
+     "start": 44.273,
+     "end": 44.834
+    },
+    {
+     "w": "be",
+     "start": 44.834,
+     "end": 45.014
+    },
+    {
+     "w": "made",
+     "start": 45.014,
+     "end": 45.294
+    },
+    {
+     "w": "by",
+     "start": 45.294,
+     "end": 45.694
+    },
+    {
+     "w": "AI",
+     "start": 45.694,
+     "end": 46.434
+    },
+    {
+     "w": "agents",
+     "start": 46.434,
+     "end": 46.913
+    },
+    {
+     "w": "on",
+     "start": 46.913,
+     "end": 47.233
+    },
+    {
+     "w": "their",
+     "start": 47.233,
+     "end": 47.453
+    },
+    {
+     "w": "own.",
+     "start": 47.453,
+     "end": 47.714
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: an AI that can click anything needs a short list of things it never does without you.",
+   "start": 48.334,
+   "end": 54.91,
+   "words": [
+    {
+     "w": "The",
+     "start": 48.334,
+     "end": 48.534
+    },
+    {
+     "w": "lesson:",
+     "start": 48.534,
+     "end": 48.874
+    },
+    {
+     "w": "an",
+     "start": 49.434,
+     "end": 49.534
+    },
+    {
+     "w": "AI",
+     "start": 49.534,
+     "end": 49.954
+    },
+    {
+     "w": "that",
+     "start": 49.954,
+     "end": 50.214
+    },
+    {
+     "w": "can",
+     "start": 50.214,
+     "end": 50.394
+    },
+    {
+     "w": "click",
+     "start": 50.394,
+     "end": 50.714
+    },
+    {
+     "w": "anything",
+     "start": 50.714,
+     "end": 51.214
+    },
+    {
+     "w": "needs",
+     "start": 51.634,
+     "end": 51.874
+    },
+    {
+     "w": "a",
+     "start": 51.874,
+     "end": 52.074
+    },
+    {
+     "w": "short",
+     "start": 52.074,
+     "end": 52.334
+    },
+    {
+     "w": "list",
+     "start": 52.334,
+     "end": 52.614
+    },
+    {
+     "w": "of",
+     "start": 52.614,
+     "end": 52.874
+    },
+    {
+     "w": "things",
+     "start": 52.874,
+     "end": 53.154
+    },
+    {
+     "w": "it",
+     "start": 53.154,
+     "end": 53.574
+    },
+    {
+     "w": "never",
+     "start": 53.574,
+     "end": 53.874
+    },
+    {
+     "w": "does",
+     "start": 53.874,
+     "end": 54.154
+    },
+    {
+     "w": "without",
+     "start": 54.154,
+     "end": 54.494
+    },
+    {
+     "w": "you.",
+     "start": 54.494,
+     "end": 54.774
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "What would you let an AI click on your computer today?",
+   "start": 55.36,
+   "end": 59.358,
+   "words": [
+    {
+     "w": "What",
+     "start": 55.36,
+     "end": 55.64
+    },
+    {
+     "w": "would",
+     "start": 55.64,
+     "end": 55.92
+    },
+    {
+     "w": "you",
+     "start": 55.92,
+     "end": 56.1
+    },
+    {
+     "w": "let",
+     "start": 56.1,
+     "end": 56.4
+    },
+    {
+     "w": "an",
+     "start": 56.4,
+     "end": 56.8
+    },
+    {
+     "w": "AI",
+     "start": 56.8,
+     "end": 57.34
+    },
+    {
+     "w": "click",
+     "start": 57.34,
+     "end": 57.84
+    },
+    {
+     "w": "on",
+     "start": 57.84,
+     "end": 58.14
+    },
+    {
+     "w": "your",
+     "start": 58.14,
+     "end": 58.28
+    },
+    {
+     "w": "computer",
+     "start": 58.28,
+     "end": 58.66
+    },
+    {
+     "w": "today?",
+     "start": 58.66,
+     "end": 59.08
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "start": 59.958,
+   "end": 67.298,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 59.958,
+     "end": 60.278
+    },
+    {
+     "w": "to",
+     "start": 60.278,
+     "end": 60.478
+    },
+    {
+     "w": "build",
+     "start": 60.478,
+     "end": 60.738
+    },
+    {
+     "w": "agents",
+     "start": 60.738,
+     "end": 61.238
+    },
+    {
+     "w": "that",
+     "start": 61.238,
+     "end": 61.638
+    },
+    {
+     "w": "do",
+     "start": 61.638,
+     "end": 61.818
+    },
+    {
+     "w": "real",
+     "start": 61.818,
+     "end": 62.118
+    },
+    {
+     "w": "work,",
+     "start": 62.118,
+     "end": 62.498
+    },
+    {
+     "w": "with",
+     "start": 62.498,
+     "end": 62.918
+    },
+    {
+     "w": "a",
+     "start": 62.918,
+     "end": 63.058
+    },
+    {
+     "w": "person",
+     "start": 63.058,
+     "end": 63.318
+    },
+    {
+     "w": "in",
+     "start": 63.318,
+     "end": 63.538
+    },
+    {
+     "w": "charge.",
+     "start": 63.538,
+     "end": 63.938
+    },
+    {
+     "w": "The",
+     "start": 64.838,
+     "end": 64.998
+    },
+    {
+     "w": "full",
+     "start": 64.998,
+     "end": 65.218
+    },
+    {
+     "w": "course",
+     "start": 65.218,
+     "end": 65.578
+    },
+    {
+     "w": "is",
+     "start": 65.578,
+     "end": 65.818
+    },
+    {
+     "w": "on",
+     "start": 65.818,
+     "end": 65.978
+    },
+    {
+     "w": "the",
+     "start": 65.978,
+     "end": 66.098
+    },
+    {
+     "w": "Gennoor",
+     "start": 66.098,
+     "end": 66.498
+    },
+    {
+     "w": "Tech",
+     "start": 66.498,
+     "end": 66.718
+    },
+    {
+     "w": "channel.",
+     "start": 66.718,
+     "end": 67.098
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 67.648,
+   "end": 72.171,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 67.648,
+     "end": 68.288
+    },
+    {
+     "w": "and",
+     "start": 68.288,
+     "end": 68.868
+    },
+    {
+     "w": "open",
+     "start": 68.868,
+     "end": 69.208
+    },
+    {
+     "w": "the",
+     "start": 69.208,
+     "end": 69.468
+    },
+    {
+     "w": "AI",
+     "start": 69.468,
+     "end": 69.868
+    },
+    {
+     "w": "Agents",
+     "start": 69.868,
+     "end": 70.308
+    },
+    {
+     "w": "That",
+     "start": 70.308,
+     "end": 70.688
+    },
+    {
+     "w": "Run",
+     "start": 70.688,
+     "end": 70.928
+    },
+    {
+     "w": "a",
+     "start": 70.928,
+     "end": 71.128
+    },
+    {
+     "w": "Business",
+     "start": 71.128,
+     "end": 71.388
+    },
+    {
+     "w": "playlist.",
+     "start": 71.388,
+     "end": 71.828
+    }
+   ]
+  }
+ ]
+}
