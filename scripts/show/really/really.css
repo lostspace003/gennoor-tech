@@ -38,7 +38,7 @@ body { font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; -webkit-fo
 .tile svg { width: 150px; height: 150px; stroke: var(--ink); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tile.dark { background: var(--ink); }
 .tile.dark svg { stroke: var(--paper); }
-.label { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 800; font-size: 26px;
+.label { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; font-weight: 800; font-size: 26px;
   color: var(--ink); background: var(--paper); padding: 6px 16px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
 .big { width: 640px; margin-left: -320px; text-align: center; }
 .big .n { font-weight: 900; font-size: 250px; line-height: .9; letter-spacing: -.05em; color: var(--paper);

@@ -118,6 +118,7 @@
 
   window.seek = (t) => {
     document.body.classList.remove('cover')
+    $('#text').style.right = ''
     const ln = [...lines].reverse().find((l) => t >= l.start - 0.05) || null
     const inEnd = t >= endAt - 0.05
     $('#text').style.display = inEnd ? 'none' : ''
@@ -151,6 +152,7 @@
     const chars = words.join(' ').length
     const size = chars <= 30 ? 88 : chars <= 50 ? 74 : chars <= 70 ? 62 : 54
     el.innerHTML = words.map((w) => `<span class="w ${keys.has(bare(w)) || /\d/.test(w) ? 'key' : ''}" style="font-size:${size}px">${esc(w)}</span>`).join('')
+    el.style.right = '44px'
     el.style.top = (ln.activeProp ? 610 : 380) + 'px'
     el.style.height = (ln.activeProp ? 300 : 420) + 'px'
     $('#world').style.transform = ''
