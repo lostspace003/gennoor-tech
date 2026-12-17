@@ -1,0 +1,750 @@
+{
+ "film": "really-07",
+ "duration": 59.823,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "A customer asked a support chatbot a simple question: are you a real person?",
+   "start": 0.5,
+   "end": 5.965,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.5,
+     "end": 0.7
+    },
+    {
+     "w": "customer",
+     "start": 0.7,
+     "end": 1.04
+    },
+    {
+     "w": "asked",
+     "start": 1.04,
+     "end": 1.48
+    },
+    {
+     "w": "a",
+     "start": 1.48,
+     "end": 1.74
+    },
+    {
+     "w": "support",
+     "start": 1.74,
+     "end": 2.1
+    },
+    {
+     "w": "chatbot",
+     "start": 2.1,
+     "end": 2.72
+    },
+    {
+     "w": "a",
+     "start": 3.02,
+     "end": 3.18
+    },
+    {
+     "w": "simple",
+     "start": 3.18,
+     "end": 3.52
+    },
+    {
+     "w": "question:",
+     "start": 3.52,
+     "end": 4.0
+    },
+    {
+     "w": "are",
+     "start": 4.42,
+     "end": 4.6
+    },
+    {
+     "w": "you",
+     "start": 4.6,
+     "end": 4.86
+    },
+    {
+     "w": "a",
+     "start": 4.86,
+     "end": 5.06
+    },
+    {
+     "w": "real",
+     "start": 5.06,
+     "end": 5.28
+    },
+    {
+     "w": "person?",
+     "start": 5.28,
+     "end": 5.64
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "It said yes.",
+   "start": 6.315,
+   "end": 7.799,
+   "words": [
+    {
+     "w": "It",
+     "start": 6.315,
+     "end": 6.515
+    },
+    {
+     "w": "said",
+     "start": 6.515,
+     "end": 6.815
+    },
+    {
+     "w": "yes.",
+     "start": 6.815,
+     "end": 7.415
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Twice.",
+   "start": 8.299,
+   "end": 8.996,
+   "words": [
+    {
+     "w": "Twice.",
+     "start": 8.299,
+     "end": 8.599
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "This happened in October, at iVisa, a company that helps people get travel visas.",
+   "start": 9.496,
+   "end": 15.797,
+   "words": [
+    {
+     "w": "This",
+     "start": 9.496,
+     "end": 9.796
+    },
+    {
+     "w": "happened",
+     "start": 9.796,
+     "end": 10.176
+    },
+    {
+     "w": "in",
+     "start": 10.176,
+     "end": 10.576
+    },
+    {
+     "w": "October,",
+     "start": 10.576,
+     "end": 10.976
+    },
+    {
+     "w": "at",
+     "start": 10.976,
+     "end": 11.616
+    },
+    {
+     "w": "iVisa,",
+     "start": 11.616,
+     "end": 12.456
+    },
+    {
+     "w": "a",
+     "start": 12.956,
+     "end": 13.016
+    },
+    {
+     "w": "company",
+     "start": 13.016,
+     "end": 13.196
+    },
+    {
+     "w": "that",
+     "start": 13.196,
+     "end": 13.656
+    },
+    {
+     "w": "helps",
+     "start": 13.656,
+     "end": 13.976
+    },
+    {
+     "w": "people",
+     "start": 13.976,
+     "end": 14.336
+    },
+    {
+     "w": "get",
+     "start": 14.336,
+     "end": 14.696
+    },
+    {
+     "w": "travel",
+     "start": 14.696,
+     "end": 15.076
+    },
+    {
+     "w": "visas.",
+     "start": 15.076,
+     "end": 15.416
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "When the customer asked for a human, the chatbot didn't hand the chat over.",
+   "start": 16.147,
+   "end": 21.169,
+   "words": [
+    {
+     "w": "When",
+     "start": 16.147,
+     "end": 16.367
+    },
+    {
+     "w": "the",
+     "start": 16.367,
+     "end": 16.527
+    },
+    {
+     "w": "customer",
+     "start": 16.527,
+     "end": 16.927
+    },
+    {
+     "w": "asked",
+     "start": 16.927,
+     "end": 17.367
+    },
+    {
+     "w": "for",
+     "start": 17.367,
+     "end": 17.627
+    },
+    {
+     "w": "a",
+     "start": 17.627,
+     "end": 17.767
+    },
+    {
+     "w": "human,",
+     "start": 17.767,
+     "end": 18.187
+    },
+    {
+     "w": "the",
+     "start": 18.747,
+     "end": 18.787
+    },
+    {
+     "w": "chatbot",
+     "start": 18.787,
+     "end": 19.307
+    },
+    {
+     "w": "didn't",
+     "start": 19.307,
+     "end": 19.867
+    },
+    {
+     "w": "hand",
+     "start": 19.867,
+     "end": 20.067
+    },
+    {
+     "w": "the",
+     "start": 20.067,
+     "end": 20.267
+    },
+    {
+     "w": "chat",
+     "start": 20.267,
+     "end": 20.507
+    },
+    {
+     "w": "over.",
+     "start": 20.507,
+     "end": 20.927
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "In the end, iVisa apologised in writing and refunded the order in full.",
+   "start": 21.519,
+   "end": 26.68,
+   "words": [
+    {
+     "w": "In",
+     "start": 21.519,
+     "end": 21.679
+    },
+    {
+     "w": "the",
+     "start": 21.679,
+     "end": 21.799
+    },
+    {
+     "w": "end,",
+     "start": 21.799,
+     "end": 22.119
+    },
+    {
+     "w": "iVisa",
+     "start": 22.559,
+     "end": 23.019
+    },
+    {
+     "w": "apologised",
+     "start": 23.019,
+     "end": 23.559
+    },
+    {
+     "w": "in",
+     "start": 23.559,
+     "end": 24.019
+    },
+    {
+     "w": "writing",
+     "start": 24.019,
+     "end": 24.379
+    },
+    {
+     "w": "and",
+     "start": 24.379,
+     "end": 24.899
+    },
+    {
+     "w": "refunded",
+     "start": 24.899,
+     "end": 25.519
+    },
+    {
+     "w": "the",
+     "start": 25.519,
+     "end": 25.619
+    },
+    {
+     "w": "order",
+     "start": 25.619,
+     "end": 25.899
+    },
+    {
+     "w": "in",
+     "start": 25.899,
+     "end": 26.239
+    },
+    {
+     "w": "full.",
+     "start": 26.239,
+     "end": 26.479
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "One chatbot that hid what it was, and a company that paid for it.",
+   "start": 27.03,
+   "end": 31.503,
+   "words": [
+    {
+     "w": "One",
+     "start": 27.03,
+     "end": 27.27
+    },
+    {
+     "w": "chatbot",
+     "start": 27.27,
+     "end": 27.87
+    },
+    {
+     "w": "that",
+     "start": 27.87,
+     "end": 28.33
+    },
+    {
+     "w": "hid",
+     "start": 28.33,
+     "end": 28.71
+    },
+    {
+     "w": "what",
+     "start": 28.71,
+     "end": 29.13
+    },
+    {
+     "w": "it",
+     "start": 29.13,
+     "end": 29.27
+    },
+    {
+     "w": "was,",
+     "start": 29.27,
+     "end": 29.63
+    },
+    {
+     "w": "and",
+     "start": 29.63,
+     "end": 30.01
+    },
+    {
+     "w": "a",
+     "start": 30.01,
+     "end": 30.15
+    },
+    {
+     "w": "company",
+     "start": 30.15,
+     "end": 30.37
+    },
+    {
+     "w": "that",
+     "start": 30.37,
+     "end": 30.71
+    },
+    {
+     "w": "paid",
+     "start": 30.71,
+     "end": 30.97
+    },
+    {
+     "w": "for",
+     "start": 30.97,
+     "end": 31.25
+    },
+    {
+     "w": "it.",
+     "start": 31.25,
+     "end": 31.43
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The lesson: an assistant always says it's AI, and hands over to a person the moment someone asks.",
+   "start": 31.953,
+   "end": 38.633,
+   "words": [
+    {
+     "w": "The",
+     "start": 31.953,
+     "end": 32.173
+    },
+    {
+     "w": "lesson:",
+     "start": 32.173,
+     "end": 32.553
+    },
+    {
+     "w": "an",
+     "start": 32.913,
+     "end": 33.013
+    },
+    {
+     "w": "assistant",
+     "start": 33.013,
+     "end": 33.393
+    },
+    {
+     "w": "always",
+     "start": 33.393,
+     "end": 33.953
+    },
+    {
+     "w": "says",
+     "start": 33.953,
+     "end": 34.273
+    },
+    {
+     "w": "it's",
+     "start": 34.273,
+     "end": 34.713
+    },
+    {
+     "w": "AI,",
+     "start": 34.713,
+     "end": 35.133
+    },
+    {
+     "w": "and",
+     "start": 35.133,
+     "end": 35.673
+    },
+    {
+     "w": "hands",
+     "start": 35.673,
+     "end": 35.993
+    },
+    {
+     "w": "over",
+     "start": 35.993,
+     "end": 36.313
+    },
+    {
+     "w": "to",
+     "start": 36.313,
+     "end": 36.493
+    },
+    {
+     "w": "a",
+     "start": 36.493,
+     "end": 36.633
+    },
+    {
+     "w": "person",
+     "start": 36.633,
+     "end": 36.933
+    },
+    {
+     "w": "the",
+     "start": 36.933,
+     "end": 37.193
+    },
+    {
+     "w": "moment",
+     "start": 37.193,
+     "end": 37.493
+    },
+    {
+     "w": "someone",
+     "start": 37.493,
+     "end": 37.933
+    },
+    {
+     "w": "asks.",
+     "start": 37.933,
+     "end": 38.293
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "If a customer asked your chatbot today, would it tell the truth?",
+   "start": 39.083,
+   "end": 43.778,
+   "words": [
+    {
+     "w": "If",
+     "start": 39.083,
+     "end": 39.243
+    },
+    {
+     "w": "a",
+     "start": 39.243,
+     "end": 39.403
+    },
+    {
+     "w": "customer",
+     "start": 39.403,
+     "end": 39.943
+    },
+    {
+     "w": "asked",
+     "start": 39.943,
+     "end": 40.423
+    },
+    {
+     "w": "your",
+     "start": 40.423,
+     "end": 40.703
+    },
+    {
+     "w": "chatbot",
+     "start": 40.703,
+     "end": 41.283
+    },
+    {
+     "w": "today,",
+     "start": 41.283,
+     "end": 41.883
+    },
+    {
+     "w": "would",
+     "start": 42.463,
+     "end": 42.663
+    },
+    {
+     "w": "it",
+     "start": 42.663,
+     "end": 42.843
+    },
+    {
+     "w": "tell",
+     "start": 42.843,
+     "end": 43.063
+    },
+    {
+     "w": "the",
+     "start": 43.063,
+     "end": 43.283
+    },
+    {
+     "w": "truth?",
+     "start": 43.283,
+     "end": 43.563
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that know when to hand over to a person. The full course is on the Gennoor Tech channel.",
+   "start": 44.378,
+   "end": 52.239,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 44.378,
+     "end": 44.798
+    },
+    {
+     "w": "to",
+     "start": 44.798,
+     "end": 45.038
+    },
+    {
+     "w": "build",
+     "start": 45.038,
+     "end": 45.318
+    },
+    {
+     "w": "agents",
+     "start": 45.318,
+     "end": 45.838
+    },
+    {
+     "w": "that",
+     "start": 45.838,
+     "end": 46.358
+    },
+    {
+     "w": "know",
+     "start": 46.358,
+     "end": 46.798
+    },
+    {
+     "w": "when",
+     "start": 46.798,
+     "end": 47.238
+    },
+    {
+     "w": "to",
+     "start": 47.238,
+     "end": 47.498
+    },
+    {
+     "w": "hand",
+     "start": 47.498,
+     "end": 47.818
+    },
+    {
+     "w": "over",
+     "start": 47.818,
+     "end": 48.098
+    },
+    {
+     "w": "to",
+     "start": 48.098,
+     "end": 48.278
+    },
+    {
+     "w": "a",
+     "start": 48.278,
+     "end": 48.398
+    },
+    {
+     "w": "person.",
+     "start": 48.398,
+     "end": 48.738
+    },
+    {
+     "w": "The",
+     "start": 49.358,
+     "end": 49.558
+    },
+    {
+     "w": "full",
+     "start": 49.558,
+     "end": 49.798
+    },
+    {
+     "w": "course",
+     "start": 49.798,
+     "end": 50.218
+    },
+    {
+     "w": "is",
+     "start": 50.218,
+     "end": 50.618
+    },
+    {
+     "w": "on",
+     "start": 50.618,
+     "end": 50.758
+    },
+    {
+     "w": "the",
+     "start": 50.758,
+     "end": 50.938
+    },
+    {
+     "w": "Gennoor",
+     "start": 50.938,
+     "end": 51.438
+    },
+    {
+     "w": "Tech",
+     "start": 51.438,
+     "end": 51.638
+    },
+    {
+     "w": "channel.",
+     "start": 51.638,
+     "end": 51.998
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AB-620 playlist.",
+   "start": 52.589,
+   "end": 56.123,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 52.589,
+     "end": 53.109
+    },
+    {
+     "w": "and",
+     "start": 53.109,
+     "end": 53.629
+    },
+    {
+     "w": "open",
+     "start": 53.629,
+     "end": 53.969
+    },
+    {
+     "w": "the",
+     "start": 53.969,
+     "end": 54.189
+    },
+    {
+     "w": "AB-620",
+     "start": 54.238,
+     "end": 54.679
+    },
+    {
+     "w": "playlist.",
+     "start": 55.169,
+     "end": 55.769
+    }
+   ]
+  }
+ ]
+}
