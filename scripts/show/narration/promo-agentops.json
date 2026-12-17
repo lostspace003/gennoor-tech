@@ -1,0 +1,56 @@
+{
+  "film": "promo-agentops",
+  "about": "A short YouTube promo for AI Agents That Run a Business: Microsoft Foundry + Claude (Learning Studio slug agent-ops). Facts from src/data/lms/build-points.ts and the course's LinkedIn line: four agents run a small firm's back office (inbox, invoices, collections, weekly report). Under a minute; sends the viewer to the whole course on our YouTube channel (owner, 17 December 2026). 'text' is what the voice says; 'words' is how it is written. No price, never 'free', the company name is not spoken.",
+  "lead": 0.7,
+  "tail": 3.0,
+  "reelTail": 3.4,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "h1",
+      "pad": 0.35,
+      "text": "A small firm's back office runs on the same jobs every week: the inbox, the invoices, the chasing, and the report."
+    },
+    {
+      "id": "h2",
+      "pad": 0.4,
+      "text": "What if four A I agents did that work, and a person still approved what matters?",
+      "words": "What if four AI agents did that work, and a person still approved what matters?"
+    },
+    {
+      "id": "h3",
+      "pad": 0.35,
+      "text": "That's what this course builds, with Microsoft Foundry and Claude, as one real project."
+    },
+    {
+      "id": "h4",
+      "pad": 0.35,
+      "text": "And it takes you there in three steps."
+    },
+    {
+      "id": "h5",
+      "pad": 0.35,
+      "text": "First, an agent that sorts the inbox, and one tool server for invoices and clients, through M C P.",
+      "words": "First, an agent that sorts the inbox, and one tool server for invoices and clients, through MCP."
+    },
+    {
+      "id": "h6",
+      "pad": 0.35,
+      "text": "Then, agents that read invoices and draft every chase email, and a person approves before anything goes out."
+    },
+    {
+      "id": "h7",
+      "pad": 0.4,
+      "text": "And finally, a weekly report that runs by itself: measured, secured, and with a switch to turn it off."
+    },
+    {
+      "id": "h8",
+      "text": "The whole course is on our YouTube channel, and the playlist link is in the description."
+    }
+  ]
+}

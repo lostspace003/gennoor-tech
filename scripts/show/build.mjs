@@ -30,7 +30,7 @@ const [cmd = 'stills', show = 'overview', ...rest] = process.argv.slice(2)
 // A show is 1280 x 720 and has its own narration unless it says otherwise here.
 // The two "reel" shows are the films drawn tall: same words, same voice, their own scenes.
 const SHOWS = { 'weekend-reel': { size: [720, 1280], voice: 'weekend' }, 'overview-reel': { size: [720, 1280], voice: 'overview' }, 'assistant-reel': { size: [720, 1280], voice: 'assistant' }, 'ab620-reel': { size: [720, 1280], voice: 'ab620' }, 'promo-ab620-reel': { size: [720, 1280], voice: 'promo-ab620' },
-  'promo-ai103-reel': { size: [720, 1280], voice: 'promo-ai103' }, 'promo-ai500-reel': { size: [720, 1280], voice: 'promo-ai500' }, 'promo-fabric-reel': { size: [720, 1280], voice: 'promo-fabric' }, 'promo-genai-reel': { size: [720, 1280], voice: 'promo-genai' } }
+  'promo-ai103-reel': { size: [720, 1280], voice: 'promo-ai103' }, 'promo-ai500-reel': { size: [720, 1280], voice: 'promo-ai500' }, 'promo-fabric-reel': { size: [720, 1280], voice: 'promo-fabric' }, 'promo-genai-reel': { size: [720, 1280], voice: 'promo-genai' }, 'promo-agentops-reel': { size: [720, 1280], voice: 'promo-agentops' } }
 const { size: [W, H] = [1280, 720], voice = show } = SHOWS[show] || {}
 mkdirSync(WORK, { recursive: true })
 const url = (p) => pathToFileURL(p).href

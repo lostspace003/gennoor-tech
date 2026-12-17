@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        course: [ai103, ai500, fabric, genai]
+        course: [agentops]
     env:
       FILM: promo-${{ matrix.course }}-reel
       VOICE: promo-${{ matrix.course }}

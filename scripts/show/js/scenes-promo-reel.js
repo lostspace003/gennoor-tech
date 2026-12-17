@@ -333,6 +333,58 @@ gen.push({
 })
 gen.push(ctaScene('g8', { 1: 'YouTube', 2: 'lesson', 3: 'description' }, 'GenAI', 'Generative AI for Engineers'))
 
+// ================================================================== AI Agents That Run a Business (Microsoft Foundry + Claude)
+const ops = []
+const job = (b, icon, tone, title, x, y) => `<div class="abs pp-card pp-row" data-b="${b}" data-fx="pop" style="left:${x}px;top:${y}px;width:280px;height:104px;padding:0 18px;gap:14px">${ppi(icon, 54, tone, { solid: true })}<div class="pp-h3" style="font-size:25px">${title}</div></div>`
+ops.push({
+  id: 'hook',
+  cues: [['h1', { 1: 'inbox', 2: 'invoices', 3: 'chasing', 4: 'report' }]],
+  bg: paper('blue', 'pink'),
+  fg: `
+    ${kicker('Sound familiar?')}
+    <div class="abs pp-h1" data-b="0" data-fx="none" style="left:${AX - 2}px;top:232px;font-size:60px;line-height:1.06">Same jobs.<br><span class="pp-mark" style="--hl:${HL.yellow}">Every week.</span></div>
+    ${job(1, 'inbox', 'blue', 'The inbox', AX, 440)}
+    ${job(2, 'file-text', 'teal', 'Invoices', AX + 304, 440)}
+    ${job(3, 'mail-warning', 'amber', 'Chasing', AX, 566)}
+    ${job(4, 'table-2', 'violet', 'The report', AX + 304, 566)}
+    ${sticky(4, 'Again next<br>Monday.', 380, 712, 230, -3)}`,
+})
+ops.push({
+  id: 'whatif',
+  cues: [['h2', { 1: 'four', 2: 'agents', 3: 'person', 4: 'matters' }]],
+  bg: paper('violet', 'blue'),
+  fg: `
+    ${whatIf}
+    <div class="abs pp-row seq" data-b="1" data-fx="none" data-gap=".15" style="left:${AX}px;width:${AW}px;top:296px;justify-content:space-between">
+      ${[['blue', 'Inbox'], ['teal', 'Invoices'], ['amber', 'Collections'], ['violet', 'Report']].map(([t, l]) => `<div style="width:136px;text-align:center">${ppi('bot', 84, t, { solid: true })}<div class="pp-h3" style="font-size:20px;margin-top:10px">${l}</div></div>`).join('')}</div>
+    ${chip(2, 'zap', 'blue', 'They do the work', 360 - 125, 448)}
+    ${rowCard(3, 'user-check', 'green', 'A person approves', 'What matters, before it goes out', 536)}
+    ${chip(4, 'circle-check', 'green', 'Approved', AX + AW - 160, 512, { h: 46, size: 19 })}
+    <div class="abs pp-h1" data-b="4" data-o="2" data-fx="rise" style="left:${AX - 2}px;top:700px;font-size:50px;line-height:1.08">The work gets done.<br><span style="color:var(--pp-blue)">You stay in charge.</span></div>`,
+})
+ops.push({
+  id: 'course',
+  cues: [['h3', { 1: 'course', 2: 'Foundry', 3: 'project' }], ['h4', { 4: 'three' }]],
+  bg: paper('yellow', 'blue'),
+  fg: `
+    ${kicker('The course')}
+    ${badge(1, 'Agents', 'Foundry + Claude', 236, 'COURSE')}
+    <div class="abs pp-h2 center" data-b="2" data-fx="rise" style="left:${AX}px;width:${AW}px;top:556px;font-size:46px">AI agents that<br><span style="color:var(--pp-blue)">run a business</span></div>
+    ${chip(3, 'target', 'amber', 'One real project', 360 - 115, 700)}
+    ${stages(4, ['Inbox', 'Invoices', 'Report'], 776)}`,
+})
+ops.push({
+  id: 'master',
+  cues: [['h5', { 1: 'inbox', 2: 'tool', 3: 'MCP' }], ['h6', { 4: 'invoices', 5: 'chase', 6: 'approves' }], ['h7', { 7: 'report', 8: 'measured', 9: 'switch' }]],
+  bg: paper('blue', 'green'),
+  fg: `
+    ${masterKicker}
+    ${masterCard([1], 1, 'blue', 'inbox', 'Sort the inbox', [[2, 'server', 'One tool server'], [3, 'plug', 'Through MCP']], 262)}
+    ${masterCard([4], 2, 'teal', 'file-text', 'Invoices and chasing', [[5, 'mail-warning', 'Drafts every chase'], [6, 'user-check', 'A person approves']], 462)}
+    ${masterCard([7], 3, 'violet', 'table-2', 'The weekly report', [[8, 'shield-check', 'Measured, secured'], [9, 'hand', 'A switch to stop it']], 662)}`,
+})
+ops.push(ctaScene('h8', { 1: 'YouTube', 3: 'description' }, 'Agents', 'AI Agents That Run a Business', 'blue', ''))
+
 window.SHOWS = { ...(window.SHOWS || {}), 'promo-ab620-reel': { scenes: ab, paper: '#fbf9f4', fadeOut: 1.4 },
-  ...promo('promo-ai103-reel', a103), ...promo('promo-ai500-reel', a500), ...promo('promo-fabric-reel', fab), ...promo('promo-genai-reel', gen) }
+  ...promo('promo-ai103-reel', a103), ...promo('promo-ai500-reel', a500), ...promo('promo-fabric-reel', fab), ...promo('promo-genai-reel', gen), ...promo('promo-agentops-reel', ops) }
 })()

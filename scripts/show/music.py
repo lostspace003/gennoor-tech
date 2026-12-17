@@ -110,6 +110,7 @@ STYLE = {
     "promo-ai500": dict(order=["Am", "F", "C", "G"], bar=4.0, steps=8, pattern=[1, 0, 1, 1, 0, 1, 0, 1], pluck=0.12),
     "promo-fabric": dict(order=["C", "F", "Am", "G"], bar=4.0, steps=8, pattern=[1, 0, 1, 0, 1, 1, 0, 1], pluck=0.12),
     "promo-genai": dict(order=["C", "G", "F", "Am"], bar=4.0, steps=8, pattern=[1, 0, 1, 1, 0, 1, 0, 1], pluck=0.12),
+    "promo-agentops": dict(order=["C", "Am", "G", "F"], bar=4.0, steps=8, pattern=[1, 0, 1, 0, 1, 1, 0, 1], pluck=0.12),
 }[film]
 bar, order = STYLE["bar"], STYLE["order"]
 bars = max(3, int(np.ceil((T - 4.2) / bar)))            # everything before the closing chord
