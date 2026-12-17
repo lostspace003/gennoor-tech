@@ -1,0 +1,40 @@
+{
+ "film": "really-04",
+ "narration": "99c3c34f3ded5ac3",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l08": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l01",
+   "text": "By 2028, 1 in 4 company break-ins will trace back to an AI agent.",
+   "heard": "By 2028, one in four company break -ins will trace back to an AI agent.",
+   "words_off": 2
+  },
+  {
+   "line": "l90",
+   "text": "Learn to design AI agents that stay safe. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to design AI agents that stay safe. The full course is on the Geno Tech channel.",
+   "words_off": 1
+  }
+ ]
+}
