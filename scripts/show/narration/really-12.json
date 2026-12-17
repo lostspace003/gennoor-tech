@@ -119,6 +119,25 @@
    }
   },
   {
+   "id": "l06f",
+   "pad": 0.45,
+   "text": "And the rules are coming. Gartner predicts that by twenty twenty nine, seven in ten government agencies will require a person in the loop when A I makes decisions about citizens.",
+   "words": "And the rules are coming. Gartner predicts that by 2029, 7 in 10 government agencies will require a person in the loop when AI makes decisions about citizens.",
+   "key": [
+    "person",
+    "loop"
+   ],
+   "source": "Gartner, 17 March 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2029",
+    "value": 70,
+    "suffix": "%",
+    "label": "of government agencies will require a person in the loop for AI decisions about citizens",
+    "by": "Gartner prediction, March 2026"
+   }
+  },
+  {
    "id": "l07",
    "pad": 0.45,
    "text": "The lesson: a smarter model isn't always a more careful one. The stop has to be built around it.",

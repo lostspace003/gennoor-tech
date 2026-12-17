@@ -115,6 +115,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       if (v.kind === 'rows') v.rows.forEach((_, ri) => ev(s0 + rowAt(v, ri, l.visEnd - l.visStart), 'tick', 0.8))
       if (v.kind === 'chat') (v.msgs || []).forEach((m) => { ev(s0 + m.at, 'pop', 1); if (m.from === 'bot') ev(s0 + m.at - 0.6, 'type', 0.6) })
       if (v.kind === 'bars') ev(s0 + 0.1, 'swell', 0.8)
+      if (v.kind === 'forecast') { ev(s0 + 0.1, 'riser', 0.6); ev(s0 + 1.45, 'ding', 0.9) }
       if (v.kind === 'quote') ev(s0 + 0.05, 'paper', 0.8)
       if (v.kind === 'timeline') ev(s0 + 0.2, 'swell', 0.7)
     }
@@ -247,6 +248,48 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
           const pop = isLit ? ease.back(clamp((vt - 0.15 - (v.from === 'end' ? n - 1 - i : i) * (countDur(v) * 1.1) / Math.max(1, v.lit)) / 0.25)) : 1
           o += g(token(v.litToken && isLit ? v.litToken : v.token || 'person', cell * 0.84, isLit ? c.acc : v.ghost ? ink : c.faint, { ghost: v.ghost && isLit, c }), { x: cx, y: cy, s: isLit ? lerp(1.25, 1, pop) : 1 })
         }
+      }
+      return o
+    },
+    // What's coming: a report's forecast. A beam runs from today to the year, the number counts up, the report is named.
+    forecast(v, vt, vdur, c, mood) {
+      const ink = mood ? darkInk : c.ink, sub = mood ? darkInk : c.sub
+      const hot = c.acc2 === th.ink || c.acc2 === c.acc ? mix(c.acc, '#FFFFFF', 0.35) : c.acc2
+      const k = ease.out(clamp((vt - 0.2) / 1.3))
+      let o = ''
+      // the pill
+      const pill = (v.head || "What's coming").toUpperCase()
+      const pw = measure(pill, th.text, 30, 800) + 2.4 * pill.length + 120
+      const pk = ease.back(clamp(vt / 0.35))
+      o += g(rect(-pw / 2, -36, pw, 72, 36, grad(hot, 0.12)) +
+        g(`<path d="M -18 -2 L 8 -2 L 8 -14 L 26 4 L 8 22 L 8 10 L -18 10 Z" fill="${K.onColor(hot)}"/>`, { x: -pw / 2 + 40, y: -4 }) +
+        txt(22, 11, pill, { family: th.text, size: 30, weight: 800, fill: K.onColor(hot), spacing: 0.08 }), { x: 540, y: 44, s: lerp(0.6, 1, pk), op: clamp(vt / 0.2) })
+      // the beam, from now to the year
+      const x0 = 150, x1 = 930, y = 196
+      o += rect(x0, y - 5, x1 - x0, 10, 5, mix(ink, mood ? th.dark[1] : th.bg[1], 0.8))
+      const xe = lerp(x0, x1, k)
+      o += rect(x0, y - 7, xe - x0, 14, 7, grad2(hot, c.acc, 'h'))
+      for (let i = 0; i < 5; i++) { const ph = (vt * 0.7 + i / 5) % 1, px = lerp(x0, xe, ph); if (px < xe - 20) o += circle(px, y, 7 * (1 - ph * 0.5), '#FFFFFF', `opacity="${n2(0.75 * (1 - ph))}"`) }
+      o += circle(x0, y, 18, hot) + circle(x0, y, 8, mood ? th.dark[0] : th.bg[0])
+      o += txt(x0, y - 44, v.fromLabel || 'Today', { family: th.text, size: 32, weight: 700, fill: sub, anchor: 'start', op: clamp(vt / 0.3) })
+      const arrive = clamp((vt - 1.2) / 0.4)
+      const pulse = 1 + 0.12 * Math.sin(vt * 4)
+      o += circle(x1, y, 120 * pulse, radial(c.acc, 0.55), `opacity="${n2(arrive)}"`)
+      o += circle(x1, y, lerp(14, 26, ease.back(arrive)), c.acc) + circle(x1, y, 10, '#FFFFFF', `opacity="${n2(arrive)}"`)
+      o += txt(x1, y - 50, v.year, { family: fam, size: Math.min(88, K.fit(v.year, fam, 88, 300, 1, dw, 40).size), weight: dw, fill: c.acc, anchor: 'end', op: clamp((vt - 0.9) / 0.3) })
+      // the number
+      const val = v.count === false ? v.text : v.text && k >= 0.999 ? v.text : fmt(v, (v.start || 0) + (v.value - (v.start || 0)) * k)
+      const f = K.fit(String(v.text || fmt(v, v.value)).replace(/\d/g, '0'), fam, v.size || 200, 900, 1, dw, 70)
+      const ny = 290 + f.size * 0.78
+      o += g(txt(0, 0, val, { family: fam, size: f.size, weight: dw, fill: c.acc }), { x: 540, y: ny, s: lerp(0.8, 1, ease.out(clamp(vt / 0.5))), op: clamp(vt / 0.25) })
+      o += K.textBlock(v.label, { x: 540, y: ny + 72, family: th.text, size: 42, weight: th.tw || 600, fill: ink, maxW: 880, maxLines: 2, anchor: 'middle', op: clamp((vt - 0.35) / 0.3) })
+      // the report it comes from
+      if (v.by) {
+        const bk = ease.out(clamp((vt - 0.6) / 0.35))
+        const bw = Math.min(900, measure(v.by, th.text, 32, 700) + 140)
+        o += g(rect(-bw / 2, -40, bw, 80, 40, mood ? mix(th.dark[1], '#FFFFFF', 0.12) : c.paper, `filter="${shadow(0.22, 14, 8)}"`) +
+          g(rect(-14, -18, 28, 36, 4, hot) + rect(-8, -8, 16, 3, 1.5, K.onColor(hot)) + rect(-8, 0, 16, 3, 1.5, K.onColor(hot)) + rect(-8, 8, 10, 3, 1.5, K.onColor(hot)), { x: -bw / 2 + 52 }) +
+          txt(-bw / 2 + 90, 11, v.by, { family: th.text, size: 32, weight: 700, fill: mood ? darkInk : c.pink, anchor: 'start' }), { x: 540, y: 690, op: bk, s: lerp(0.9, 1, bk) })
       }
       return o
     },

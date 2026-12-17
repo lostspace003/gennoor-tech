@@ -93,7 +93,8 @@ function lucideIcons(names) {
 // every icon a scene may use, read once
 const ICON_NAMES = ['bell-ring', 'wrench', 'layout-grid', 'banknote', 'brain', 'user-check', 'bot', 'search', 'lock', 'landmark', 'credit-card', 'message-circle', 'mail', 'key-round',
   'file-code', 'bug', 'power', 'database', 'server', 'eye', 'shield-check', 'triangle-alert', 'hand', 'zap', 'clipboard-check', 'trash-2', 'calendar', 'globe', 'smartphone', 'camera',
-  'music', 'shopping-cart', 'map-pin', 'gamepad-2', 'list-checks', 'sparkles', 'headset', 'id-card', 'rocket', 'radio', 'cpu', 'terminal', 'file-text', 'user-x', 'phone', 'wallet', 'coins', 'sun', 'moon', 'chart-line', 'scan-search', 'lock-keyhole', 'lock-open']
+  'music', 'shopping-cart', 'map-pin', 'gamepad-2', 'list-checks', 'sparkles', 'headset', 'id-card', 'rocket', 'radio', 'cpu', 'terminal', 'file-text', 'user-x', 'phone', 'wallet', 'coins', 'sun', 'moon', 'chart-line', 'scan-search', 'lock-keyhole', 'lock-open',
+  'mouse-pointer-2', 'send', 'inbox', 'file-pen', 'gavel', 'monitor', 'circle-pause', 'building-2', 'store', 'ban', 'scale', 'keyboard', 'clock', 'door-open', 'message-circle-x']
 const timing = existsSync(timingFile) ? JSON.parse(readFileSync(timingFile, 'utf8')) : standIn()
 const logo = 'data:image/png;base64,' + readFileSync(path.join(ROOT, 'public', 'logos', 'gennoor-tech-horizontal-white_1200x410_email-signature.png')).toString('base64')
 const film = makeFilm(spec, timing, { logo, icons: lucideIcons(ICON_NAMES) })

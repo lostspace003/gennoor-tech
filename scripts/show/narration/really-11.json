@@ -166,6 +166,27 @@
    }
   },
   {
+   "id": "l08f",
+   "pad": 0.45,
+   "text": "And companies are already moving. Gartner predicts that by twenty thirty, seven in ten will run their A I coding agents in a sealed-off space, before anything goes live. Today it's one in ten.",
+   "words": "And companies are already moving. Gartner predicts that by 2030, 7 in 10 will run their AI coding agents in a sealed-off space, before anything goes live. Today it's 1 in 10.",
+   "key": [
+    "7",
+    "sealed-off"
+   ],
+   "source": "Gartner, 18 November 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2030",
+    "fromLabel": "Today: 10%",
+    "start": 10,
+    "value": 70,
+    "suffix": "%",
+    "label": "of companies will keep AI coding agents in a sealed-off space before anything goes live",
+    "by": "Gartner prediction, November 2026"
+   }
+  },
+  {
    "id": "l09",
    "pad": 0.45,
    "text": "The lesson: the files your AI reads are code. Check them like code, before your AI opens them.",

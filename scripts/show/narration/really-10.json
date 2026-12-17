@@ -119,6 +119,25 @@
    }
   },
   {
+   "id": "l07f",
+   "pad": 0.45,
+   "text": "And more of these decisions are moving to machines. Gartner predicts that by twenty twenty eight, at least eight in ten governments will use A I agents for routine decisions.",
+   "words": "And more of these decisions are moving to machines. Gartner predicts that by 2028, at least 8 in 10 governments will use AI agents for routine decisions.",
+   "key": [
+    "8",
+    "10"
+   ],
+   "source": "Gartner, 17 March 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "value": 80,
+    "suffix": "%",
+    "label": "of governments using AI agents for routine decisions",
+    "by": "Gartner prediction, March 2026"
+   }
+  },
+  {
    "id": "l08",
    "pad": 0.45,
    "text": "The lesson: every form online now has to ask, is this a person, and is it really them?",

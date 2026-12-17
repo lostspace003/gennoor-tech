@@ -1,157 +1,187 @@
 {
  "film": "really-08",
- "about": "This Really Happened 4. From Zendesk's own service incident report for 3 November 2026: from about 10:20 to 15:30 UTC, AI Agents were unresponsive for customers in all regions; fallback answers and handoffs to human agents failed and dashboards did not load; the cause was an unscheduled rotation of a secret (a security key) that did not reach every service.",
+ "about": "This Really Happened 4. From Microsoft 365 message center MC1583195, published 7 December 2026 and updated 16 December 2026, and the Microsoft Learn page on external email for Copilot: a tenant-wide setting for email that Copilot Cowork sends outside the organisation, with three choices (Allow, where Cowork asks the user before an email leaves; Require approval, for every external email including each run of a recurring task; Restrict, where Cowork saves external email to Drafts instead of sending, with exception domains). Cowork never sends automatically when an approval times out: the email is saved as a draft and the task is marked 'Needs attention'. Worldwide rollout mid to late December 2026. Forecast: Gartner, 26 May 2026, by 2027 40% of enterprises will demote or decommission autonomous AI agents because of governance gaps that surface only after production incidents.",
  "series": "This Really Happened",
  "num": "4",
- "theme": "nightshift",
- "courseName": "AI Agents That Run a Business",
+ "theme": "outbox",
+ "courseName": "AB-620: Copilot Studio Agents",
  "lead": 0.5,
  "tail": 3.4,
  "voice": {
-  "exaggeration": 0.55,
-  "cfg_weight": 0.5,
+  "exaggeration": 0.45,
+  "cfg_weight": 0.35,
   "temperature": 0.7,
   "takes": 3
  },
  "music": {
-  "key": "C#",
-  "mode": "minor",
-  "bpm": 128,
-  "lead": "saw",
-  "pad": "dark",
-  "drums": "alarm",
-  "bass": "saw"
+  "key": "F",
+  "mode": "major",
+  "bpm": 100,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "sub"
  },
  "lines": [
   {
    "id": "l01",
-   "pad": 0.45,
-   "text": "For about five hours, AI support agents went silent, for companies in every region.",
-   "words": "For about 5 hours, AI support agents went silent, for companies in every region.",
+   "pad": 0.35,
+   "text": "Microsoft's Copilot can send email for you. Now companies can make it ask first.",
    "key": [
-    "silent,"
+    "ask",
+    "first."
    ],
    "vis": {
     "kind": "hero",
-    "state": "lights"
-   },
-   "mood": "dark"
+    "state": "envelope"
+   }
   },
   {
    "id": "l02",
    "pad": 0.35,
-   "text": "This was Zendesk, on the third of November.",
-   "words": "This was Zendesk, on 3 November.",
+   "text": "On the seventh of December, Microsoft announced a new switch for Copilot Cowork, the Copilot that does tasks for you.",
+   "words": "On 7 December, Microsoft announced a new switch for Copilot Cowork, the Copilot that does tasks for you.",
    "key": [
-    "Zendesk,"
+    "switch"
    ],
-   "source": "Zendesk incident report, 3 November 2026",
+   "source": "Microsoft 365 message center, 7 December 2026",
    "vis": {
-    "kind": "timeline",
-    "from": "10:20",
-    "to": "15:30",
-    "unit": "UTC",
-    "fromLabel": "Started 10:20 UTC",
-    "toLabel": "Fixed 15:30 UTC",
-    "label": "about 5 hours"
+    "kind": "rows",
+    "head": "What was announced",
+    "rows": [
+     [
+      "From",
+      "Microsoft"
+     ],
+     [
+      "Announced",
+      "7 December"
+     ],
+     [
+      "For",
+      "Copilot Cowork"
+     ],
+     [
+      "For everyone",
+      "late December",
+      true
+     ]
+    ]
    }
   },
   {
    "id": "l03",
    "pad": 0.35,
-   "text": "Its AI agents stopped answering customers.",
+   "text": "It controls one thing: email that leaves your company.",
    "key": [
-    "stopped"
+    "leaves"
    ],
    "vis": {
     "kind": "hero",
-    "state": "silent"
+    "state": "leave"
    }
   },
   {
    "id": "l04",
-   "pad": 0.45,
-   "text": "The backup answers failed. Handing the chat to a person failed too.",
+   "pad": 0.35,
+   "text": "There are three choices. Allow: Copilot asks you before an email goes out. Require approval: it asks every time, even on tasks that repeat.",
    "key": [
-    "failed",
-    "too."
+    "Allow:",
+    "approval:"
    ],
    "vis": {
-    "kind": "hero",
-    "state": "fallback"
+    "kind": "rows",
+    "head": "Three choices for admins",
+    "rows": [
+     [
+      "Allow",
+      "asks you first"
+     ],
+     [
+      "Require approval",
+      "asks every time"
+     ],
+     [
+      "Restrict",
+      "saves a draft",
+      true
+     ]
+    ]
    }
   },
   {
    "id": "l05",
-   "pad": 0.45,
-   "text": "Even the dashboards wouldn't load.",
+   "pad": 0.35,
+   "text": "Restrict: it never sends outside, and saves the email to your drafts instead.",
    "key": [
-    "dashboards"
+    "Restrict:"
    ],
    "vis": {
     "kind": "hero",
-    "state": "dashboard"
+    "state": "drafts"
    }
   },
   {
    "id": "l06",
    "pad": 0.35,
-   "text": "The cause? One security key was changed, and the change didn't reach every system.",
+   "text": "And if nobody answers? Copilot doesn't send it on its own. The email waits as a draft.",
    "key": [
-    "key",
-    "didn't"
+    "doesn't"
    ],
    "vis": {
     "kind": "hero",
-    "state": "keyspread"
+    "state": "timeout"
    }
   },
   {
    "id": "l07",
-   "pad": 0.5,
-   "text": "One small change, and the AI and its safety net went down together.",
+   "pad": 0.45,
+   "text": "Why it matters: Gartner predicts that by twenty twenty seven, four in ten companies will pull back or switch off A I agents, because the gaps in control only show up after something goes wrong.",
+   "words": "Why it matters: Gartner predicts that by 2027, 4 in 10 companies will pull back or switch off AI agents, because the gaps in control only show up after something goes wrong.",
    "key": [
-    "together."
+    "4",
+    "10"
    ],
-   "source": null,
+   "source": "Gartner, 26 May 2026",
    "vis": {
-    "kind": "hero",
-    "state": "together"
-   },
-   "mood": "dark"
+    "kind": "forecast",
+    "year": "2027",
+    "value": 40,
+    "suffix": "%",
+    "label": "of companies will pull back or switch off autonomous AI agents",
+    "by": "Gartner prediction, May 2026"
+   }
   },
   {
    "id": "l08",
    "pad": 0.45,
-   "text": "The lesson: the way to reach a person has to keep working when the AI doesn't.",
+   "text": "The lesson: the most useful setting on an A I agent is the one that makes it ask.",
+   "words": "The lesson: the most useful setting on an AI agent is the one that makes it ask.",
    "key": [
-    "person",
-    "doesn't."
+    "ask."
    ],
    "vis": {
     "kind": "hero",
-    "state": "lifeline"
+    "state": "askbtn"
    }
   },
   {
    "id": "l09",
    "pad": 0.6,
-   "text": "If your AI support stopped right now, how would a customer reach a person?",
-   "key": [
-    "person?"
-   ],
-   "style": "question"
+   "style": "question",
+   "text": "What could your Copilot send today, without asking you?"
   },
   {
    "id": "l90",
    "pad": 0.35,
    "end": true,
-   "text": "Learn to run AI agents that keep working when something breaks. The full course is on the Gennoor Tech channel."
+   "text": "Learn to build your own agents in Microsoft Copilot Studio. The full course is on the Gennoor Tech channel."
   },
   {
    "id": "l91",
    "pad": 0.3,
-   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
   }
  ]
 }

@@ -176,6 +176,26 @@
    }
   },
   {
+   "id": "l09f",
+   "pad": 0.45,
+   "text": "Looking ahead, the World Economic Forum expects A I to create eleven million jobs by twenty thirty, and replace nine million.",
+   "words": "Looking ahead, the World Economic Forum expects AI to create 11 million jobs by 2030, and replace 9 million.",
+   "key": [
+    "11",
+    "million",
+    "9"
+   ],
+   "source": "World Economic Forum, Future of Jobs Report 2025",
+   "vis": {
+    "kind": "forecast",
+    "year": "2030",
+    "value": 11,
+    "suffix": "M",
+    "label": "new jobs from AI and data, while 9 million are replaced",
+    "by": "World Economic Forum, Future of Jobs Report"
+   }
+  },
+  {
    "id": "l10",
    "pad": 0.45,
    "text": "The lesson: don't wait to learn it, because the people who use it least are the most at risk.",

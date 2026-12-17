@@ -139,6 +139,30 @@
    }
   },
   {
+   "id": "l07f",
+   "pad": 0.45,
+   "text": "And it's growing. Deloitte expects fraud made possible by A I to cost America forty billion dollars by twenty twenty seven, up from twelve point three billion in twenty twenty three.",
+   "words": "And it's growing. Deloitte expects fraud made possible by AI to cost America $40 billion by 2027, up from $12.3 billion in 2023.",
+   "key": [
+    "$40",
+    "billion"
+   ],
+   "source": "Deloitte Center for Financial Services forecast",
+   "vis": {
+    "kind": "forecast",
+    "year": "2027",
+    "fromLabel": "2023: $12.3B",
+    "start": 12.3,
+    "value": 40,
+    "prefix": "$",
+    "suffix": "B",
+    "text": "$40B",
+    "label": "in US fraud losses that generative AI could enable",
+    "by": "Deloitte forecast",
+    "dur": 1.4
+   }
+  },
+  {
    "id": "l08",
    "pad": 0.45,
    "text": "The lesson: an attacker's agent works around the clock, so your watching has to work around the clock too.",

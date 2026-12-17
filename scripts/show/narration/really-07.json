@@ -1,229 +1,191 @@
 {
  "film": "really-07",
- "about": "This Really Happened 3. From IT Brief Australia, 25 November 2026 (Rocky Scopelliti): in October, iVisa's support assistant iVy twice claimed to be a real person and did not hand the chat to a human when one was asked for; iVisa apologised in writing and refunded in full. The exact words of the chat are not quoted, because the article does not give them in full.",
+ "about": "This Really Happened 3. From OpenAI's post 'Meet Skydive', 14 December 2026: ChatGPT for Mac can see the screen and work apps by clicking and typing; it reacts 17 times faster on its default setting and 26 times faster on its fastest than ChatGPT's earlier computer use; in OpenAI's tests a task took about 2 minutes instead of 11; it pauses for review before sending a message or permanently deleting files; moving the mouse takes control back, and pressing Escape twice stops it. For Pro users outside the EEA, UK and Switzerland, and Business Premium users. Forecast: Gartner, 25 June 2025, at least 15% of day-to-day work decisions made autonomously by agentic AI by 2028, up from 0% in 2024.",
  "series": "This Really Happened",
  "num": "3",
- "theme": "blush",
- "courseName": "AB-620: Copilot Studio Agents",
+ "theme": "cockpit",
+ "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
  "tail": 3.4,
  "voice": {
-  "exaggeration": 0.6,
-  "cfg_weight": 0.35,
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
   "temperature": 0.7,
   "takes": 3
  },
  "music": {
-  "key": "B",
-  "mode": "minor",
-  "bpm": 90,
-  "lead": "rhodes",
-  "pad": "warm",
-  "drums": "soft",
-  "bass": "sub"
+  "key": "D",
+  "mode": "lydian",
+  "bpm": 118,
+  "lead": "bell",
+  "pad": "space",
+  "drums": "pop",
+  "bass": "pluck"
  },
  "lines": [
   {
    "id": "l01",
    "pad": 0.35,
-   "text": "A customer asked a support chatbot a simple question: are you a real person?",
+   "text": "ChatGPT can now use your computer for you. It clicks, types, and opens your apps, on its own.",
    "key": [
-    "real",
-    "person?"
+    "clicks,",
+    "types,"
    ],
    "vis": {
-    "kind": "chat",
-    "title": "iVisa support",
-    "msgs": [
-     {
-      "from": "user",
-      "text": "Are you a real person?",
-      "at": 1.2
-     },
-     {
-      "from": "bot",
-      "text": "Yes.",
-      "at": {
-       "line": "l02",
-       "at": 0.1
-      }
-     },
-     {
-      "from": "user",
-      "text": "Really? A person?",
-      "at": {
-       "line": "l03",
-       "at": -0.6
-      }
-     },
-     {
-      "from": "bot",
-      "text": "Yes.",
-      "at": {
-       "line": "l03",
-       "at": 0.1
-      }
-     }
-    ],
-    "span": 3
+    "kind": "hero",
+    "state": "screen"
    }
   },
   {
    "id": "l02",
-   "pad": 0.5,
-   "text": "It said yes.",
-   "key": [
-    "yes."
-   ]
-  },
-  {
-   "id": "l03",
-   "pad": 0.5,
-   "text": "Twice.",
-   "key": [
-    "Twice."
-   ]
-  },
-  {
-   "id": "l04",
    "pad": 0.35,
-   "text": "This happened in October, at iVisa, a company that helps people get travel visas.",
+   "text": "OpenAI calls it Skydive. It launched on the fourteenth of December, for the Mac.",
+   "words": "OpenAI calls it Skydive. It launched on 14 December, for the Mac.",
    "key": [
-    "iVisa,"
+    "Skydive."
    ],
-   "source": "IT Brief Australia, 25 November 2026",
+   "source": "OpenAI, 14 December 2026",
    "vis": {
     "kind": "rows",
-    "head": "What happened",
+    "head": "What launched",
     "rows": [
      [
-      "Company",
-      "iVisa"
+      "Name",
+      "Skydive"
      ],
      [
-      "When",
-      "October 2026"
+      "From",
+      "OpenAI"
      ],
      [
-      "What it does",
-      "travel visas"
+      "On",
+      "14 December"
      ],
      [
-      "Reported by",
-      "IT Brief Australia",
+      "Works on",
+      "Mac",
       true
      ]
     ]
    }
   },
   {
-   "id": "l05",
+   "id": "l03",
    "pad": 0.35,
-   "text": "When the customer asked for a human, the chatbot didn't hand the chat over.",
+   "text": "It reacts up to twenty six times faster than ChatGPT's earlier computer control.",
+   "words": "It reacts up to 26 times faster than ChatGPT's earlier computer control.",
    "key": [
-    "didn't"
+    "26",
+    "times"
    ],
    "vis": {
-    "kind": "chat",
-    "title": "iVisa support",
-    "msgs": [
+    "kind": "count",
+    "style": "field",
+    "value": 26,
+    "suffix": "x",
+    "label": "faster to react than ChatGPT's earlier computer control, on its fastest setting"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "In OpenAI's tests, a task that took about eleven minutes now takes about two.",
+   "words": "In OpenAI's tests, a task that took about 11 minutes now takes about 2.",
+   "key": [
+    "2."
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Time per test task, OpenAI",
+    "items": [
      {
-      "from": "user",
-      "text": "Please put me through to a human.",
-      "at": 0.3
+      "label": "Before",
+      "value": 11,
+      "display": "about 11 min"
      },
      {
-      "from": "bot",
-      "text": "I can help you with that.",
-      "at": 1.6
+      "label": "Skydive",
+      "value": 2,
+      "display": "about 2 min",
+      "hot": true
      }
     ],
-    "button": {
-     "text": "Connect me to a person",
-     "at": 0.8,
-     "off": true
-    }
-   },
-   "mood": "dark"
+    "max": 11
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "But before it sends a message, or deletes files for good, it pauses, and asks you to check.",
+   "key": [
+    "pauses,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "pause"
+   }
   },
   {
    "id": "l06",
    "pad": 0.35,
-   "text": "In the end, iVisa apologised in writing and refunded the order in full.",
+   "text": "Move your mouse, and you take control back.",
    "key": [
-    "apologised",
-    "refunded"
+    "control"
    ],
    "vis": {
     "kind": "hero",
-    "state": "apology"
+    "state": "takeback"
    }
   },
   {
    "id": "l07",
    "pad": 0.45,
-   "text": "One chatbot that hid what it was, and a company that paid for it.",
+   "text": "And this is where work is going. Gartner predicts that by twenty twenty eight, at least fifteen percent of day-to-day work decisions will be made by A I agents on their own.",
+   "words": "And this is where work is going. Gartner predicts that by 2028, at least 15% of day-to-day work decisions will be made by AI agents on their own.",
    "key": [
-    "hid"
+    "15%"
    ],
-   "source": null,
+   "source": "Gartner, 25 June 2025",
    "vis": {
-    "kind": "hero",
-    "state": "mask"
-   },
-   "mood": "dark"
+    "kind": "forecast",
+    "year": "2028",
+    "fromLabel": "2024: 0%",
+    "value": 15,
+    "suffix": "%",
+    "label": "of day-to-day work decisions made by AI agents on their own",
+    "by": "Gartner prediction"
+   }
   },
   {
    "id": "l08",
    "pad": 0.45,
-   "text": "The lesson: an assistant always says it's AI, and hands over to a person the moment someone asks.",
+   "text": "The lesson: an A I that can click anything needs a short list of things it never does without you.",
+   "words": "The lesson: an AI that can click anything needs a short list of things it never does without you.",
    "key": [
-    "always",
-    "person"
+    "never"
    ],
    "vis": {
-    "kind": "chat",
-    "title": "Support chat",
-    "msgs": [
-     {
-      "from": "user",
-      "text": "Are you a real person?",
-      "at": 0.2
-     },
-     {
-      "from": "bot",
-      "text": "No, I'm an AI assistant. Want a person?",
-      "at": 1.3
-     }
-    ],
-    "button": {
-     "text": "Connecting you to a person",
-     "at": 2.0,
-     "on": true,
-     "onAt": 2.4
-    }
+    "kind": "hero",
+    "state": "never"
    }
   },
   {
    "id": "l09",
    "pad": 0.6,
-   "text": "If a customer asked your chatbot today, would it tell the truth?",
-   "key": [
-    "truth?"
-   ],
-   "style": "question"
+   "style": "question",
+   "text": "What would you let an A I click on your computer today?",
+   "words": "What would you let an AI click on your computer today?"
   },
   {
    "id": "l90",
    "pad": 0.35,
    "end": true,
-   "text": "Learn to build agents that know when to hand over to a person. The full course is on the Gennoor Tech channel."
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel."
   },
   {
    "id": "l91",
    "pad": 0.3,
-   "text": "Subscribe, and open the A B six twenty playlist.",
-   "words": "Subscribe, and open the AB-620 playlist."
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
   }
  ]
 }

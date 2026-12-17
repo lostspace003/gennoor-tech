@@ -118,6 +118,28 @@
    }
   },
   {
+   "id": "l06f",
+   "pad": 0.45,
+   "text": "And there's a deadline. America's standards body, NIST, says today's main internet encryption is phased out after twenty thirty, and banned from its standards after twenty thirty five.",
+   "words": "And there's a deadline. America's standards body, NIST, says today's main internet encryption is phased out after 2030, and banned from its standards after 2035.",
+   "key": [
+    "2030,",
+    "2035."
+   ],
+   "source": "NIST IR 8547, final, 27 October 2026",
+   "vis": {
+    "kind": "forecast",
+    "head": "The deadline",
+    "year": "2035",
+    "fromLabel": "After 2030: phased out",
+    "count": false,
+    "text": "Banned",
+    "value": 1,
+    "label": "today's main internet encryption, under US federal standards",
+    "by": "NIST IR 8547, October 2026"
+   }
+  },
+  {
    "id": "l07",
    "pad": 0.45,
    "text": "The lesson: AI is no longer only writing emails. It's now strong enough to test the locks we all rely on.",

@@ -1,9 +1,9 @@
 {
  "film": "really-15",
- "about": "This Really Happened 11. From The Currency Analytics, 31 October 2026, on the report 'The State of AI Agent Payments 2026' (6 October 2026; its publisher is not named, so this is the weakest source of the series, and the Short says so): in two incidents, malicious instructions got AI agents that controlled funded crypto wallets to send $281,200 to attackers; separately, an agent sent $175,000 to the wrong address in May 2026.",
+ "about": "This Really Happened 11. From TechCrunch, 15 December 2026: on 14 December Meta restricted how personal AI assistants can use WhatsApp, and the assistant Instinct had to stop serving users there (it remains in Europe, Brazil and Turkey); Luzia, Zapia and Twin were also affected; the UK Competition and Markets Authority ordered Meta to allow rival AI agents on WhatsApp while its investigation continues. CMA chief executive Sarah Cardell: 'We're concerned that Meta may be preventing consumers from accessing competing AI agents through WhatsApp.' Meta disagrees, saying people can get AI assistants through app stores, operating systems, devices, websites and partnerships. Forecast: Gartner, 15 January 2026, by 2028 60% of brands will use agentic AI to facilitate streamlined one-to-one interactions.",
  "series": "This Really Happened",
  "num": "11",
- "theme": "gold",
+ "theme": "chatgreen",
  "courseName": "AI Agents That Run a Business",
  "lead": 0.5,
  "tail": 3.4,
@@ -14,127 +14,175 @@
   "takes": 3
  },
  "music": {
-  "key": "C",
-  "mode": "harmonic",
-  "bpm": 98,
+  "key": "A",
+  "mode": "dorian",
+  "bpm": 108,
   "lead": "pluck",
-  "pad": "strings",
-  "drums": "tick",
+  "pad": "airy",
+  "drums": "soft",
   "bass": "pluck"
  },
  "lines": [
   {
    "id": "l01",
-   "pad": 0.45,
-   "text": "AI agents that could spend money were told to send it to attackers. They did.",
+   "pad": 0.35,
+   "text": "Britain just told Meta: let rival A I assistants back into WhatsApp.",
+   "words": "Britain just told Meta: let rival AI assistants back into WhatsApp.",
    "key": [
-    "They",
-    "did."
+    "WhatsApp."
    ],
    "vis": {
     "kind": "hero",
-    "state": "wallet"
-   },
-   "mood": "dark"
+    "state": "phone"
+   }
   },
   {
    "id": "l02",
    "pad": 0.35,
-   "text": "In two cases, hidden instructions got AI agents to send two hundred and eighty one thousand, two hundred dollars to attackers.",
-   "words": "In two cases, hidden instructions got AI agents to send $281,200 to attackers.",
+   "text": "On the fourteenth of December, Meta limited how personal A I assistants can use WhatsApp.",
+   "words": "On 14 December, Meta limited how personal AI assistants can use WhatsApp.",
    "key": [
-    "hidden"
+    "limited"
    ],
-   "source": "The Currency Analytics, 31 October 2026",
+   "source": "TechCrunch, 15 December 2026",
    "vis": {
-    "kind": "count",
-    "style": "field",
-    "value": 281200,
-    "prefix": "$",
-    "label": "sent to attackers, in two cases, after hidden instructions",
-    "dur": 1.6
-   }
+    "kind": "hero",
+    "state": "locked"
+   },
+   "mood": "dark"
   },
   {
    "id": "l03",
    "pad": 0.35,
-   "text": "The agents held crypto wallets, with real money in them.",
+   "text": "The assistant Instinct had to stop serving its users there. Luzia, Zapia and Twin were hit too.",
    "key": [
-    "real",
-    "money"
+    "stop"
    ],
    "vis": {
-    "kind": "hero",
-    "state": "wallets"
-   }
+    "kind": "rows",
+    "head": "Assistants affected",
+    "rows": [
+     [
+      "Instinct",
+      "had to stop"
+     ],
+     [
+      "Luzia",
+      "affected"
+     ],
+     [
+      "Zapia",
+      "affected"
+     ],
+     [
+      "Twin",
+      "affected",
+      true
+     ]
+    ]
+   },
+   "mood": "dark"
   },
   {
    "id": "l04",
-   "pad": 0.45,
-   "text": "That's from a report on AI agent payments. It doesn't say who wrote it, so treat the numbers with care.",
+   "pad": 0.35,
+   "text": "Then the UK's competition watchdog, the C M A, stepped in.",
+   "words": "Then the UK's competition watchdog, the CMA, stepped in.",
    "key": [
-    "care."
+    "CMA,"
    ],
    "vis": {
     "kind": "hero",
-    "state": "caution"
+    "state": "gavel"
    }
   },
   {
    "id": "l05",
    "pad": 0.35,
-   "text": "In another case, an agent sent a hundred and seventy five thousand dollars to the wrong address.",
-   "words": "In another case, an agent sent $175,000 to the wrong address.",
+   "text": "Its order: Meta has to allow rival A I agents on WhatsApp, while the investigation goes on.",
+   "words": "Its order: Meta has to allow rival AI agents on WhatsApp, while the investigation goes on.",
    "key": [
-    "wrong"
+    "allow"
    ],
    "vis": {
     "kind": "hero",
-    "state": "wrongaddr"
-   },
-   "mood": "dark"
+    "state": "reopen"
+   }
   },
   {
    "id": "l06",
-   "pad": 0.45,
-   "text": "Nobody broke in. The agent read an instruction, and it believed it.",
+   "pad": 0.35,
+   "text": "The watchdog's chief said they're concerned Meta may be keeping people from competing A I agents.",
+   "words": "The watchdog's chief said they're concerned Meta may be keeping people from competing AI agents.",
    "key": [
-    "believed"
+    "concerned"
    ],
-   "source": null,
    "vis": {
-    "kind": "hero",
-    "state": "believed"
+    "kind": "quote",
+    "head": "Word for word",
+    "text": "We're concerned that Meta may be preventing consumers from accessing competing AI agents through WhatsApp.",
+    "by": "Sarah Cardell, CMA chief executive, via TechCrunch"
    }
   },
   {
    "id": "l07",
-   "pad": 0.45,
-   "text": "The lesson: an agent that can pay must never take orders from what it reads. Payments wait for a person.",
+   "pad": 0.35,
+   "text": "Meta disagrees. It says people can get A I assistants in plenty of other places.",
+   "words": "Meta disagrees. It says people can get AI assistants in plenty of other places.",
    "key": [
-    "never",
-    "person."
+    "disagrees."
    ],
    "vis": {
     "kind": "hero",
-    "state": "approve"
+    "state": "otherdoors"
    }
   },
   {
    "id": "l08",
-   "pad": 0.6,
-   "text": "If your agent read a message that said, pay this now, what would stop it?",
+   "pad": 0.45,
+   "text": "Why it matters: Gartner predicts that by twenty twenty eight, six in ten brands will use A I agents to talk with customers one to one.",
+   "words": "Why it matters: Gartner predicts that by 2028, 6 in 10 brands will use AI agents to talk with customers one to one.",
    "key": [
-    "stop",
-    "it?"
+    "6",
+    "10"
    ],
-   "style": "question"
+   "source": "Gartner, 15 January 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "value": 60,
+    "suffix": "%",
+    "label": "of brands will use AI agents for one-to-one conversations with customers",
+    "by": "Gartner prediction, January 2026"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.45,
+   "text": "The lesson: if your A I agent lives inside someone else's app, that company can switch it off.",
+   "words": "The lesson: if your AI agent lives inside someone else's app, that company can switch it off.",
+   "key": [
+    "switch",
+    "off."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "locked"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l10",
+   "pad": 0.6,
+   "style": "question",
+   "text": "If one app blocked your A I assistant tomorrow, how would your customers reach you?",
+   "words": "If one app blocked your AI assistant tomorrow, how would your customers reach you?"
   },
   {
    "id": "l90",
    "pad": 0.35,
    "end": true,
-   "text": "Learn to build agents where a person approves every payment. The full course is on the Gennoor Tech channel."
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel."
   },
   {
    "id": "l91",
