@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:11.240
+A small firm's back office runs on the same jobs every week: the inbox, the invoices, the chasing, and the report.
+
+00:00:11.602 --> 00:00:18.402
+What if four AI agents did that work, and a person still approved what matters?
+
+00:00:18.882 --> 00:00:25.462
+That's what this course builds, with Microsoft Foundry and Claude, as one real project.
+
+00:00:25.829 --> 00:00:28.249
+And it takes you there in three steps.
+
+00:00:28.619 --> 00:00:36.719
+First, an agent that sorts the inbox, and one tool server for invoices and clients, through MCP.
+
+00:00:37.101 --> 00:00:45.741
+Then, agents that read invoices and draft every chase email, and a person approves before anything goes out.
+
+00:00:45.991 --> 00:00:54.771
+And finally, a weekly report that runs by itself: measured, secured, and with a switch to turn it off.
+
+00:00:55.087 --> 00:01:00.407
+The whole course is on our YouTube channel, and the playlist link is in the description.

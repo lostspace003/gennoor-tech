@@ -1,0 +1,711 @@
+{
+ "film": "promo-agentops",
+ "duration": 63.859,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "h1",
+   "text": "A small firm's back office runs on the same jobs every week: the inbox, the invoices, the chasing, and the report.",
+   "start": 0.7,
+   "end": 11.252,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.7,
+     "end": 0.88
+    },
+    {
+     "w": "small",
+     "start": 0.88,
+     "end": 1.28
+    },
+    {
+     "w": "firm's",
+     "start": 1.28,
+     "end": 1.9
+    },
+    {
+     "w": "back",
+     "start": 1.9,
+     "end": 2.24
+    },
+    {
+     "w": "office",
+     "start": 2.24,
+     "end": 2.72
+    },
+    {
+     "w": "runs",
+     "start": 2.72,
+     "end": 3.12
+    },
+    {
+     "w": "on",
+     "start": 3.12,
+     "end": 3.48
+    },
+    {
+     "w": "the",
+     "start": 3.48,
+     "end": 3.62
+    },
+    {
+     "w": "same",
+     "start": 3.62,
+     "end": 3.94
+    },
+    {
+     "w": "jobs",
+     "start": 3.94,
+     "end": 4.44
+    },
+    {
+     "w": "every",
+     "start": 4.44,
+     "end": 4.9
+    },
+    {
+     "w": "week:",
+     "start": 4.9,
+     "end": 5.32
+    },
+    {
+     "w": "the",
+     "start": 6.02,
+     "end": 6.06
+    },
+    {
+     "w": "inbox,",
+     "start": 6.06,
+     "end": 6.52
+    },
+    {
+     "w": "the",
+     "start": 7.42,
+     "end": 7.44
+    },
+    {
+     "w": "invoices,",
+     "start": 7.44,
+     "end": 8.16
+    },
+    {
+     "w": "the",
+     "start": 8.96,
+     "end": 9.0
+    },
+    {
+     "w": "chasing,",
+     "start": 9.0,
+     "end": 9.36
+    },
+    {
+     "w": "and",
+     "start": 9.36,
+     "end": 10.38
+    },
+    {
+     "w": "the",
+     "start": 10.38,
+     "end": 10.6
+    },
+    {
+     "w": "report.",
+     "start": 10.6,
+     "end": 10.94
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "text": "What if four AI agents did that work, and a person still approved what matters?",
+   "start": 11.602,
+   "end": 18.482,
+   "words": [
+    {
+     "w": "What",
+     "start": 11.602,
+     "end": 11.902
+    },
+    {
+     "w": "if",
+     "start": 11.902,
+     "end": 12.162
+    },
+    {
+     "w": "four",
+     "start": 12.162,
+     "end": 12.702
+    },
+    {
+     "w": "AI",
+     "start": 12.702,
+     "end": 13.802
+    },
+    {
+     "w": "agents",
+     "start": 13.802,
+     "end": 14.302
+    },
+    {
+     "w": "did",
+     "start": 14.302,
+     "end": 14.702
+    },
+    {
+     "w": "that",
+     "start": 14.702,
+     "end": 14.962
+    },
+    {
+     "w": "work,",
+     "start": 14.962,
+     "end": 15.302
+    },
+    {
+     "w": "and",
+     "start": 15.302,
+     "end": 15.982
+    },
+    {
+     "w": "a",
+     "start": 15.982,
+     "end": 16.122
+    },
+    {
+     "w": "person",
+     "start": 16.122,
+     "end": 16.402
+    },
+    {
+     "w": "still",
+     "start": 16.402,
+     "end": 16.822
+    },
+    {
+     "w": "approved",
+     "start": 16.822,
+     "end": 17.322
+    },
+    {
+     "w": "what",
+     "start": 17.322,
+     "end": 17.662
+    },
+    {
+     "w": "matters?",
+     "start": 17.662,
+     "end": 18.102
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "text": "That's what this course builds, with Microsoft Foundry and Claude, as one real project.",
+   "start": 18.882,
+   "end": 25.479,
+   "words": [
+    {
+     "w": "That's",
+     "start": 18.882,
+     "end": 19.442
+    },
+    {
+     "w": "what",
+     "start": 19.442,
+     "end": 19.702
+    },
+    {
+     "w": "this",
+     "start": 19.702,
+     "end": 19.962
+    },
+    {
+     "w": "course",
+     "start": 19.962,
+     "end": 20.282
+    },
+    {
+     "w": "builds,",
+     "start": 20.282,
+     "end": 20.662
+    },
+    {
+     "w": "with",
+     "start": 20.662,
+     "end": 21.422
+    },
+    {
+     "w": "Microsoft",
+     "start": 21.422,
+     "end": 21.922
+    },
+    {
+     "w": "Foundry",
+     "start": 21.922,
+     "end": 22.522
+    },
+    {
+     "w": "and",
+     "start": 22.522,
+     "end": 22.842
+    },
+    {
+     "w": "Claude,",
+     "start": 22.842,
+     "end": 23.162
+    },
+    {
+     "w": "as",
+     "start": 23.162,
+     "end": 24.002
+    },
+    {
+     "w": "one",
+     "start": 24.002,
+     "end": 24.322
+    },
+    {
+     "w": "real",
+     "start": 24.322,
+     "end": 24.702
+    },
+    {
+     "w": "project.",
+     "start": 24.702,
+     "end": 25.162
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "text": "And it takes you there in three steps.",
+   "start": 25.829,
+   "end": 28.269,
+   "words": [
+    {
+     "w": "And",
+     "start": 25.829,
+     "end": 26.049
+    },
+    {
+     "w": "it",
+     "start": 26.049,
+     "end": 26.169
+    },
+    {
+     "w": "takes",
+     "start": 26.169,
+     "end": 26.449
+    },
+    {
+     "w": "you",
+     "start": 26.449,
+     "end": 26.689
+    },
+    {
+     "w": "there",
+     "start": 26.689,
+     "end": 27.009
+    },
+    {
+     "w": "in",
+     "start": 27.009,
+     "end": 27.269
+    },
+    {
+     "w": "three",
+     "start": 27.269,
+     "end": 27.569
+    },
+    {
+     "w": "steps.",
+     "start": 27.569,
+     "end": 27.949
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "text": "First, an agent that sorts the inbox, and one tool server for invoices and clients, through MCP.",
+   "start": 28.619,
+   "end": 36.751,
+   "words": [
+    {
+     "w": "First,",
+     "start": 28.619,
+     "end": 29.099
+    },
+    {
+     "w": "an",
+     "start": 29.599,
+     "end": 29.739
+    },
+    {
+     "w": "agent",
+     "start": 29.739,
+     "end": 30.179
+    },
+    {
+     "w": "that",
+     "start": 30.179,
+     "end": 30.599
+    },
+    {
+     "w": "sorts",
+     "start": 30.599,
+     "end": 30.879
+    },
+    {
+     "w": "the",
+     "start": 30.879,
+     "end": 31.159
+    },
+    {
+     "w": "inbox,",
+     "start": 31.159,
+     "end": 31.599
+    },
+    {
+     "w": "and",
+     "start": 31.599,
+     "end": 32.299
+    },
+    {
+     "w": "one",
+     "start": 32.299,
+     "end": 32.579
+    },
+    {
+     "w": "tool",
+     "start": 32.579,
+     "end": 32.859
+    },
+    {
+     "w": "server",
+     "start": 32.859,
+     "end": 33.299
+    },
+    {
+     "w": "for",
+     "start": 33.299,
+     "end": 33.619
+    },
+    {
+     "w": "invoices",
+     "start": 33.619,
+     "end": 34.299
+    },
+    {
+     "w": "and",
+     "start": 34.299,
+     "end": 34.599
+    },
+    {
+     "w": "clients,",
+     "start": 34.599,
+     "end": 35.099
+    },
+    {
+     "w": "through",
+     "start": 35.099,
+     "end": 35.779
+    },
+    {
+     "w": "MCP.",
+     "start": 35.779,
+     "end": 36.419
+    }
+   ]
+  },
+  {
+   "id": "h6",
+   "text": "Then, agents that read invoices and draft every chase email, and a person approves before anything goes out.",
+   "start": 37.101,
+   "end": 45.641,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 37.101,
+     "end": 37.521
+    },
+    {
+     "w": "agents",
+     "start": 38.061,
+     "end": 38.381
+    },
+    {
+     "w": "that",
+     "start": 38.381,
+     "end": 38.721
+    },
+    {
+     "w": "read",
+     "start": 38.721,
+     "end": 39.021
+    },
+    {
+     "w": "invoices",
+     "start": 39.021,
+     "end": 39.841
+    },
+    {
+     "w": "and",
+     "start": 39.841,
+     "end": 40.241
+    },
+    {
+     "w": "draft",
+     "start": 40.241,
+     "end": 40.561
+    },
+    {
+     "w": "every",
+     "start": 40.561,
+     "end": 41.181
+    },
+    {
+     "w": "chase",
+     "start": 41.181,
+     "end": 41.541
+    },
+    {
+     "w": "email,",
+     "start": 41.541,
+     "end": 42.081
+    },
+    {
+     "w": "and",
+     "start": 42.081,
+     "end": 42.761
+    },
+    {
+     "w": "a",
+     "start": 42.761,
+     "end": 42.901
+    },
+    {
+     "w": "person",
+     "start": 42.901,
+     "end": 43.221
+    },
+    {
+     "w": "approves",
+     "start": 43.221,
+     "end": 43.701
+    },
+    {
+     "w": "before",
+     "start": 43.701,
+     "end": 44.281
+    },
+    {
+     "w": "anything",
+     "start": 44.281,
+     "end": 44.661
+    },
+    {
+     "w": "goes",
+     "start": 44.661,
+     "end": 45.061
+    },
+    {
+     "w": "out.",
+     "start": 45.061,
+     "end": 45.441
+    }
+   ]
+  },
+  {
+   "id": "h7",
+   "text": "And finally, a weekly report that runs by itself: measured, secured, and with a switch to turn it off.",
+   "start": 45.991,
+   "end": 54.687,
+   "words": [
+    {
+     "w": "And",
+     "start": 45.991,
+     "end": 46.251
+    },
+    {
+     "w": "finally,",
+     "start": 46.251,
+     "end": 46.731
+    },
+    {
+     "w": "a",
+     "start": 47.131,
+     "end": 47.371
+    },
+    {
+     "w": "weekly",
+     "start": 47.371,
+     "end": 47.711
+    },
+    {
+     "w": "report",
+     "start": 47.711,
+     "end": 48.311
+    },
+    {
+     "w": "that",
+     "start": 48.311,
+     "end": 48.891
+    },
+    {
+     "w": "runs",
+     "start": 48.891,
+     "end": 49.211
+    },
+    {
+     "w": "by",
+     "start": 49.211,
+     "end": 49.591
+    },
+    {
+     "w": "itself:",
+     "start": 49.591,
+     "end": 50.191
+    },
+    {
+     "w": "measured,",
+     "start": 50.651,
+     "end": 51.151
+    },
+    {
+     "w": "secured,",
+     "start": 51.671,
+     "end": 52.131
+    },
+    {
+     "w": "and",
+     "start": 52.131,
+     "end": 52.891
+    },
+    {
+     "w": "with",
+     "start": 52.891,
+     "end": 53.051
+    },
+    {
+     "w": "a",
+     "start": 53.051,
+     "end": 53.191
+    },
+    {
+     "w": "switch",
+     "start": 53.191,
+     "end": 53.471
+    },
+    {
+     "w": "to",
+     "start": 53.471,
+     "end": 53.871
+    },
+    {
+     "w": "turn",
+     "start": 53.871,
+     "end": 54.091
+    },
+    {
+     "w": "it",
+     "start": 54.091,
+     "end": 54.251
+    },
+    {
+     "w": "off.",
+     "start": 54.251,
+     "end": 54.471
+    }
+   ]
+  },
+  {
+   "id": "h8",
+   "text": "The whole course is on our YouTube channel, and the playlist link is in the description.",
+   "start": 55.087,
+   "end": 60.509,
+   "words": [
+    {
+     "w": "The",
+     "start": 55.087,
+     "end": 55.307
+    },
+    {
+     "w": "whole",
+     "start": 55.307,
+     "end": 55.627
+    },
+    {
+     "w": "course",
+     "start": 55.627,
+     "end": 56.087
+    },
+    {
+     "w": "is",
+     "start": 56.087,
+     "end": 56.587
+    },
+    {
+     "w": "on",
+     "start": 56.587,
+     "end": 56.787
+    },
+    {
+     "w": "our",
+     "start": 56.787,
+     "end": 56.947
+    },
+    {
+     "w": "YouTube",
+     "start": 56.947,
+     "end": 57.287
+    },
+    {
+     "w": "channel,",
+     "start": 57.287,
+     "end": 57.747
+    },
+    {
+     "w": "and",
+     "start": 57.747,
+     "end": 58.367
+    },
+    {
+     "w": "the",
+     "start": 58.367,
+     "end": 58.507
+    },
+    {
+     "w": "playlist",
+     "start": 58.507,
+     "end": 58.807
+    },
+    {
+     "w": "link",
+     "start": 58.807,
+     "end": 59.187
+    },
+    {
+     "w": "is",
+     "start": 59.187,
+     "end": 59.507
+    },
+    {
+     "w": "in",
+     "start": 59.507,
+     "end": 59.647
+    },
+    {
+     "w": "the",
+     "start": 59.647,
+     "end": 59.747
+    },
+    {
+     "w": "description.",
+     "start": 59.747,
+     "end": 60.107
+    }
+   ]
+  }
+ ]
+}

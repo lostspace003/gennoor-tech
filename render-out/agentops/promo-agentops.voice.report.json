@@ -1,0 +1,31 @@
+{
+ "film": "promo-agentops",
+ "narration": "07650f7844c01777",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "h1": 1,
+  "h2": 3,
+  "h3": 2,
+  "h4": 2,
+  "h5": 1,
+  "h6": 1,
+  "h7": 1,
+  "h8": 1
+ },
+ "imperfect": [
+  {
+   "line": "h2",
+   "text": "What if four AI agents did that work, and a person still approved what matters?",
+   "heard": "What if 4 AI agents did that work and a person still approved what matters?",
+   "words_off": 1
+  }
+ ]
+}
