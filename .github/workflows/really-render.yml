@@ -1,0 +1,88 @@
+# TEMPORARY, never merged: draws the red news Shorts ("This Really Happened", "What's Coming") where Chrome exists,
+# and commits the result to this branch. Runs only on a push to this one branch; removed once the Shorts are delivered.
+# scripts/show/really/queue.json says which Shorts and how far: "stills" (quick look, stand-in timing) or "full".
+name: Red news Shorts render (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-mw7z9t]
+    paths-ignore: ['render-out/**']
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shorts: ${{ steps.q.outputs.shorts }}
+      mode: ${{ steps.q.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: q
+        run: |
+          echo "shorts=$(jq -c .shorts scripts/show/really/queue.json)" >> "$GITHUB_OUTPUT"
+          echo "mode=$(jq -r .mode scripts/show/really/queue.json)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.shorts) }}
+    env:
+      NAME: ${{ matrix.name }}
+      MODE: ${{ needs.plan.outputs.mode }}
+      OUT: render-out/really/${{ matrix.name }}
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - name: Packages and fonts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          mkdir -p ~/.local/share/fonts
+          for w in Regular Bold; do curl -fsSL -o ~/.local/share/fonts/Kalam-$w.ttf https://github.com/google/fonts/raw/main/ofl/kalam/Kalam-$w.ttf; done
+          fc-cache -f >/dev/null && fc-list | grep -iE "kalam|inter" | head -5
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          printf '#!/bin/sh\nfor i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1\n' > /tmp/push && chmod +x /tmp/push
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Preview stills (stand-in timing)
+        run: |
+          mkdir -p scripts/show/.work && rm -f scripts/show/.work/$NAME.timing.json
+          node scripts/show/really/render.mjs stills $NAME
+          mkdir -p $OUT/preview && rm -f $OUT/preview/* && cp scripts/show/.work/really/$NAME/*.png scripts/show/.work/really/$NAME-sheet.jpg $OUT/preview/
+          git add -A $OUT/preview && git commit -qm "$NAME: preview stills (temporary, not for main)" && /tmp/push
+      - name: Voice (reused when the narration has not changed)
+        if: env.MODE == 'full'
+        run: |
+          H=$(python -c "import hashlib;print(hashlib.sha256(open('scripts/show/narration/$NAME.json','rb').read()).hexdigest()[:16])")
+          if [ -f $OUT/$NAME.voice.wav ] && grep -q "\"narration\": \"$H\"" $OUT/$NAME.voice.report.json 2>/dev/null; then
+            echo "narration unchanged: the voice is reused"; cp $OUT/$NAME.voice.wav $OUT/$NAME.timing.json $OUT/$NAME.voice.report.json scripts/show/.work/
+          else
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h / | tail -1
+            python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+            python scripts/show/house_voice.py $NAME
+          fi
+      - name: Film, music, mix
+        if: env.MODE == 'full'
+        run: |
+          python -m pip install --quiet numpy
+          node scripts/show/really/render.mjs stills $NAME
+          node scripts/show/really/render.mjs film $NAME
+          python scripts/show/really/finish.py $NAME
+          W=scripts/show/.work
+          rm -f $OUT/*.* ; mkdir -p $OUT
+          cp $W/really/$NAME.mp4 $W/really/$NAME-cover.jpg $W/really/$NAME.vtt $W/really/$NAME-sheet.jpg $W/$NAME.voice.wav $W/$NAME.timing.json $W/$NAME.voice.report.json $OUT/
+          rm -f $OUT/preview/* && cp $W/really/$NAME/*.png $OUT/preview/
+          ls -la $OUT
+          git add -A $OUT && git commit -qm "$NAME: rendered (temporary, not for main)" && /tmp/push

@@ -1,0 +1,91 @@
+/* The red news Shorts. 720 x 1280, drawn at 1.5 (1080 x 1920).
+   YouTube lays its own buttons over a Short: the right edge (about 100 px) and the bottom (about 300 px).
+   Nothing that must be read goes there, except the end card's arrow, which points at YouTube's own link. */
+:root { --red: #e3231f; --red-deep: #b5130f; --ink: #0d0d0d; --paper: #ffffff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 720px; height: 1280px; overflow: hidden; background: var(--red); }
+body { font-family: 'Inter', 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+#ground { position: absolute; inset: -40px; background:
+  radial-gradient(ellipse 70% 55% at 50% 42%, #f2433b 0%, var(--red) 55%, var(--red-deep) 100%); }
+#ground::after { content: ''; position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(0,0,0,.12) 1.2px, transparent 1.4px); background-size: 22px 22px; }
+#world { position: absolute; inset: 0; transform-origin: 50% 45%; }
+
+/* the series tag, top left */
+#tag { position: absolute; left: 36px; top: 58px; display: flex; align-items: stretch; height: 46px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+#tag .name { background: var(--ink); color: var(--paper); font-weight: 800; font-size: 21px; letter-spacing: .02em;
+  padding: 0 16px; display: flex; align-items: center; }
+#tag .num { background: var(--paper); color: var(--ink); font-weight: 900; font-size: 24px; padding: 0 14px;
+  display: flex; align-items: center; }
+
+/* the spoken words, a few at a time */
+#text { position: absolute; left: 44px; right: 104px; display: flex; flex-wrap: wrap; justify-content: center;
+  align-content: center; text-align: center; gap: 0 .26em; }
+#text .w { display: inline-block; font-weight: 900; color: var(--ink); line-height: 1.02; letter-spacing: -.025em;
+  transform-origin: 50% 70%; }
+#text .w.key { color: var(--paper); text-shadow: 0 5px 0 rgba(0,0,0,.28); }
+#text.question { background: var(--ink); border-radius: 18px; padding: 26px 22px 30px; box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+#text.question .w { color: var(--paper); }
+#text.question .w.key { color: #ffd23f; text-shadow: none; }
+
+/* the object of a moment */
+#props { position: absolute; inset: 0; }
+.prop { position: absolute; left: 50%; top: 0; transform-origin: 50% 50%; }
+.tile { width: 280px; height: 280px; margin-left: -140px; border-radius: 50%; background: var(--paper);
+  box-shadow: 0 18px 0 rgba(0,0,0,.22), 0 30px 60px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+.tile svg { width: 150px; height: 150px; stroke: var(--ink); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tile.dark { background: var(--ink); }
+.tile.dark svg { stroke: var(--paper); }
+.label { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 800; font-size: 26px;
+  color: var(--ink); background: var(--paper); padding: 6px 16px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.big { width: 640px; margin-left: -320px; text-align: center; }
+.big .n { font-weight: 900; font-size: 250px; line-height: .9; letter-spacing: -.05em; color: var(--paper);
+  text-shadow: 0 12px 0 rgba(0,0,0,.28); font-variant-numeric: tabular-nums; }
+.big .l { margin-top: 18px; display: inline-block; font-weight: 800; font-size: 30px; color: var(--paper); background: var(--ink);
+  padding: 8px 20px; border-radius: 10px; }
+.card { width: 560px; margin-left: -280px; background: var(--paper); border-radius: 22px; padding: 30px 34px 32px;
+  box-shadow: 0 18px 0 rgba(0,0,0,.22), 0 30px 60px rgba(0,0,0,.25); color: var(--ink); }
+.card .h { font-weight: 800; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 14px; }
+.card .q { font-weight: 700; font-size: 33px; line-height: 1.22; letter-spacing: -.01em; }
+.card .q::before { content: '\201C'; } .card .q::after { content: '\201D'; }
+.card .by { margin-top: 16px; font-weight: 600; font-size: 21px; color: #555; }
+.card .row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 12px 0; border-top: 2px solid #eee; }
+.card .row:first-of-type { border-top: 0; }
+.card .row .k { font-weight: 600; font-size: 25px; line-height: 1.2; }
+.card .row .v { font-weight: 900; font-size: 34px; white-space: nowrap; }
+.card .row.hot .v { color: var(--red); }
+.card .row.no { opacity: .35; }
+.note { width: 470px; margin-left: -235px; background: #fff7c9; padding: 34px 34px 38px; transform: rotate(-3deg);
+  box-shadow: 0 16px 0 rgba(0,0,0,.2), 0 26px 50px rgba(0,0,0,.25); font-family: 'Kalam', cursive; font-weight: 700;
+  font-size: 40px; line-height: 1.15; color: #1d1d1d; text-align: center; }
+.cursor { position: absolute; left: 0; top: 0; }
+.cursor svg { width: 54px; height: 54px; filter: drop-shadow(0 4px 0 rgba(0,0,0,.3)); }
+.cursor .who { position: absolute; left: 42px; top: 40px; white-space: nowrap; background: var(--ink); color: var(--paper);
+  font-weight: 800; font-size: 22px; padding: 6px 12px; border-radius: 8px; }
+
+/* where a fact comes from */
+#source { position: absolute; left: 36px; top: 912px; max-width: 560px; font-weight: 700; font-size: 21px; color: var(--paper);
+  background: rgba(0,0,0,.55); padding: 9px 15px; border-radius: 10px; }
+#source b { font-weight: 900; }
+
+/* the last seconds */
+#end { position: absolute; inset: 0; display: none; }
+#end .t { position: absolute; left: 40px; right: 40px; top: 210px; text-align: center; font-weight: 900; font-size: 100px;
+  line-height: .95; letter-spacing: -.04em; color: var(--ink); }
+#end .t span { color: var(--paper); text-shadow: 0 8px 0 rgba(0,0,0,.28); }
+#end .logo { position: absolute; left: 50%; top: 470px; width: 420px; margin-left: -210px; background: var(--paper);
+  border-radius: 20px; padding: 22px 30px; box-shadow: 0 14px 0 rgba(0,0,0,.22); }
+#end .logo img { width: 100%; display: block; }
+#end .sub { position: absolute; left: 40px; right: 40px; top: 640px; text-align: center; font-weight: 900; font-size: 50px;
+  line-height: 1.05; color: var(--paper); letter-spacing: -.02em; text-shadow: 0 6px 0 rgba(0,0,0,.25); }
+#end .course { position: absolute; left: 36px; top: 830px; width: 560px; background: var(--ink); color: var(--paper);
+  border-radius: 16px; padding: 18px 22px; font-weight: 800; font-size: 26px; line-height: 1.25; }
+#end .course small { display: block; font-weight: 700; font-size: 19px; color: #ffd23f; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+#end .arrow { position: absolute; left: 74px; top: 960px; }
+#end .arrow svg { width: 90px; height: 120px; stroke: var(--paper); stroke-width: 9; fill: none; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 5px 0 rgba(0,0,0,.3)); }
+
+/* the cover: the hook, whole */
+body.cover #text .w { opacity: 1 !important; transform: none !important; }
