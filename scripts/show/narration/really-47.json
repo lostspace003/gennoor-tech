@@ -1,0 +1,181 @@
+{
+  "film": "really-47",
+  "about": "MCP in 60 seconds. AI-103 course, Module 2: MCP is an 'open standard for connecting agents to tools and data, where the agent connects to an MCP server once and discovers every tool it offers'. AI-500 course, Module 6 Quiz 1: 'Five agents held five copies with three behaviours, no owner, no version and no health; one server gives every agent the same tools at one URL'; 'stdio is for a local process on a laptop; streamable HTTP is the production transport'.",
+  "series": "In 60 Seconds",
+  "num": "1",
+  "theme": "glossary",
+  "courseName": "AI-500: Multi-Agent AI on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "C",
+    "mode": "major",
+    "bpm": 110,
+    "lead": "pluck",
+    "pad": "airy",
+    "drums": "tick",
+    "bass": "pluck"
+  },
+  "qHead": "NEXT WORD?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "M C P, in sixty seconds.",
+      "words": "MCP, in 60 seconds.",
+      "key": [
+        "MCP,"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "MCP",
+        "sub": "in 60 seconds"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "It stands for Model Context Protocol. Think of it as one plug for A I tools.",
+      "words": "It stands for Model Context Protocol. Think of it as one plug for AI tools.",
+      "key": [
+        "one",
+        "plug"
+      ],
+      "vis": {
+        "kind": "analogy",
+        "a": {
+          "icon": "zap",
+          "title": "One plug",
+          "note": "Fits every socket"
+        },
+        "b": {
+          "icon": "radio",
+          "title": "MCP",
+          "note": "One way to reach every tool"
+        }
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "An agent connects to an M C P server once, and finds every tool that server offers.",
+      "words": "An agent connects to an MCP server once, and finds every tool that server offers.",
+      "key": [
+        "once,"
+      ],
+      "source": "AI-103 course, Module 2"
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Why it matters: in the A I five hundred course, five agents each held their own copy of the same tools. Five copies, three different behaviours, and no owner.",
+      "words": "Why it matters: in the AI-500 course, five agents each held their own copy of the same tools. Five copies, three different behaviours, and no owner.",
+      "key": [
+        "three",
+        "different"
+      ],
+      "source": "AI-500 course, Module 6",
+      "vis": {
+        "kind": "compare",
+        "head": "Before and after MCP",
+        "before": {
+          "label": "Before",
+          "icon": "file-text",
+          "value": "5 copies",
+          "note": "three different behaviours"
+        },
+        "after": {
+          "label": "After",
+          "icon": "server",
+          "value": "1 server",
+          "note": "the same tools for every agent"
+        }
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "With one M C P server, every agent gets the same tools, at one address.",
+      "words": "With one MCP server, every agent gets the same tools, at one address.",
+      "key": [
+        "same",
+        "tools,"
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "On a laptop, it can run as a local process. In production, it's served over the web.",
+      "vis": {
+        "kind": "rows",
+        "head": "Where it runs",
+        "rows": [
+          [
+            "On a laptop",
+            "a local process"
+          ],
+          [
+            "In production",
+            "over the web",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "That's M C P. One plug, every tool.",
+      "words": "That's MCP. One plug, every tool.",
+      "key": [
+        "One",
+        "plug,"
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Which word should we explain next?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to run tools and agents at scale. The full A I five hundred course is on our channel.",
+      "words": "Learn to run tools and agents at scale. The full AI-500 course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I five hundred playlist.",
+      "words": "Subscribe, and open the AI-500 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "MCP explained in 60 seconds #Shorts",
+    "desc": "MCP, in 60 seconds. It stands for Model Context Protocol: think of it as one plug for AI tools. An agent connects to an MCP server once and finds every tool that server offers. Why it matters: in the AI-500 course's example, five agents each held their own copy of the same tools, with three different behaviours and no owner. With one MCP server, every agent gets the same tools at one address. On a laptop it can run as a local process; in production it's served over the web.",
+    "q": "Which word should we explain next?",
+    "sources": [],
+    "lesson": "MCP is in Module 2 of the AI-103 course and Module 6 of the AI-500 course (tool ecosystems with MCP).",
+    "tags": [
+      "MCP",
+      "Model Context Protocol",
+      "AI agents",
+      "AI explained",
+      "AI tools",
+      "Azure",
+      "AI-500",
+      "AI-103",
+      "Gennoor Tech",
+      "In 60 Seconds"
+    ],
+    "hashtags": "#MCP #AIAgents #AIExplained #AI500 #Shorts"
+  }
+}

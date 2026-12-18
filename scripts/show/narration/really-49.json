@@ -1,0 +1,184 @@
+{
+  "film": "really-49",
+  "about": "AI-103 course, Module 3, Lab Part 4.3 'SSML and Portuguese' (switch the kiosk to Portuguese by changing the recognition language and voice to Raquel, updating both the SpeechConfig and SSML template) and Module 3 Quiz 2: the speech config was changed to pt-PT and pt-PT-RaquelNeural but the answers are still spoken by Sonia, because 'The SSML document names its own language and voice, so it must change too'.",
+  "series": "Spot the Flaw",
+  "num": "1",
+  "theme": "spotflaw",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "B",
+    "mode": "minor",
+    "bpm": 100,
+    "lead": "pluck",
+    "pad": "thin",
+    "drums": "tick",
+    "bass": "sub"
+  },
+  "qHead": "DID YOU SPOT IT?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Spot the flaw. You have five seconds.",
+      "key": [
+        "five",
+        "seconds."
+      ],
+      "vis": {
+        "kind": "code",
+        "title": "kiosk_loop.py",
+        "lines": [
+          [
+            "speech_config.speech_recognition_language = \"pt-PT\"",
+            "ok"
+          ],
+          [
+            "speech_config.speech_synthesis_voice_name = \"pt-PT-RaquelNeural\"",
+            "ok"
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "<speak version=\"1.0\" xml:lang=\"en-GB\">",
+            "flaw"
+          ],
+          [
+            "  <voice name=\"en-GB-SoniaNeural\">",
+            "flaw"
+          ],
+          [
+            "    {text}",
+            ""
+          ],
+          [
+            "  </voice>",
+            ""
+          ],
+          [
+            "</speak>",
+            ""
+          ]
+        ],
+        "flawAt": {
+          "line": "l06",
+          "at": 0.3
+        },
+        "timer": 5,
+        "timerAt": {
+          "line": "l05",
+          "at": 0
+        }
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "An airport kiosk should now speak Portuguese.",
+      "key": [
+        "Portuguese."
+      ],
+      "source": "AI-103 course, Module 3"
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "The developer changed the speech settings: Portuguese for listening, and a Portuguese voice called Raquel.",
+      "key": [
+        "Raquel."
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "But the kiosk still answers in English, with the old British voice. Why?",
+      "key": [
+        "Why?"
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l05",
+      "pad": 5.2,
+      "text": "Find it.",
+      "key": [
+        "Find"
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Here. The answer is sent as S S M L, and the S S M L names its own language and its own voice. British English, and Sonia.",
+      "words": "Here. The answer is sent as SSML, and the SSML names its own language and its own voice. British English, and Sonia.",
+      "key": [
+        "own",
+        "voice."
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Those two lines win. Change them too, and the kiosk speaks Portuguese.",
+      "key": [
+        "Change",
+        "them",
+        "too,"
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Did you spot it in five seconds?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "In A I one oh three, you build this talking kiosk. The full course is on our channel.",
+      "words": "In AI-103, you build this talking kiosk. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "Spot the flaw: why does the kiosk still speak English? #Shorts",
+    "desc": "Spot the flaw in five seconds. An airport kiosk should now speak Portuguese. The developer changed the speech settings: Portuguese for listening and a Portuguese voice called Raquel. But the kiosk still answers in English, with the old British voice. Why? The answer is sent as SSML, and the SSML names its own language and voice: British English and Sonia. Those lines win. Change them too, and the kiosk speaks Portuguese.",
+    "q": "Did you spot it in five seconds?",
+    "sources": [],
+    "lesson": "This is Module 3 of the AI-103 course: Lab Part 4.3, \"SSML and Portuguese\", and a question in Module 3, Quiz 2.",
+    "tags": [
+      "spot the flaw",
+      "SSML",
+      "Azure Speech",
+      "text to speech",
+      "coding puzzle",
+      "AI-103",
+      "Python",
+      "debugging",
+      "Gennoor Tech",
+      "Spot the Flaw"
+    ],
+    "hashtags": "#SpotTheFlaw #AzureSpeech #AI103 #Python #Shorts"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "film": "really-43",
+  "about": "AI-103 course, Module 2, Lab Part 5.2 'Wire, Run and Approve': a refund request for booking MT-48213 departing 12 May, requested 20 April -> draft recommends fifty percent refund; request date changed to 8 May -> draft recommends manual review because it falls within seven days. Lab Part 5.1: triage, policy and approver agents.",
+  "series": "Change One Thing",
+  "num": "1",
+  "theme": "flip",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "F",
+    "mode": "major",
+    "bpm": 112,
+    "lead": "pluck",
+    "pad": "airy",
+    "drums": "pop",
+    "bass": "pluck"
+  },
+  "qHead": "YOUR TURN",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "One A I workflow. One refund request. Change one thing, and watch the answer flip.",
+      "words": "One AI workflow. One refund request. Change one thing, and watch the answer flip.",
+      "key": [
+        "flip."
+      ],
+      "vis": {
+        "kind": "flip",
+        "title": "Refund request",
+        "fields": [
+          [
+            "Booking",
+            "MT-48213"
+          ],
+          [
+            "Departs",
+            "12 May"
+          ],
+          [
+            "Asked on",
+            [
+              "20 April",
+              "8 May"
+            ]
+          ]
+        ],
+        "answers": [
+          "Draft: 50% refund",
+          "Draft: manual review"
+        ],
+        "flipAt": {
+          "line": "l05",
+          "at": 0.3
+        }
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "Booking M T four eight two one three. It departs on the twelfth of May.",
+      "words": "Booking MT-48213. It departs on 12 May.",
+      "key": [
+        "12",
+        "May."
+      ],
+      "source": "AI-103 course, Lab 5.2"
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Asked on the twentieth of April, three agents read it: triage, policy, then approver.",
+      "words": "Asked on 20 April, three agents read it: triage, policy, then approver.",
+      "key": [
+        "20",
+        "April,"
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Their draft: a fifty percent refund.",
+      "words": "Their draft: a 50% refund.",
+      "key": [
+        "50%"
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "Now change one thing. The same request, asked on the eighth of May.",
+      "words": "Now change one thing. The same request, asked on 8 May.",
+      "key": [
+        "8",
+        "May."
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "The draft: manual review. A person decides.",
+      "key": [
+        "manual",
+        "review."
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Why? The eighth of May is within seven days of departure.",
+      "words": "Why? 8 May is within seven days of departure.",
+      "key": [
+        "seven",
+        "days"
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "Same agents. Same booking. One date. Watch it again, and see if you can spot the moment.",
+      "key": [
+        "One",
+        "date."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "What else should send a refund to a person?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "In A I one oh three, you build this refund workflow yourself. The full course is on our channel.",
+      "words": "In AI-103, you build this refund workflow yourself. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "Change one date and the AI's answer flips #Shorts",
+    "desc": "One AI workflow, one refund request. Booking MT-48213 departs on 12 May. Asked on 20 April, three agents (triage, policy and approver) draft a 50% refund. Change one thing: the same request, asked on 8 May. The draft becomes manual review, and a person decides, because 8 May is within seven days of departure. Same agents, same booking, one date.",
+    "q": "What else should send a refund to a person?",
+    "sources": [],
+    "lesson": "This is Module 2, Lab Part 5.2 of the AI-103 course, \"Wire, run and approve\", where you build the three-agent refund workflow.",
+    "tags": [
+      "AI agents",
+      "AI workflow",
+      "human in the loop",
+      "refund",
+      "Microsoft Agent Framework",
+      "AI-103",
+      "how AI decides",
+      "multi-agent",
+      "Gennoor Tech",
+      "Change One Thing"
+    ],
+    "hashtags": "#AIAgents #HumanInTheLoop #AI103 #AIWorkflow #Shorts"
+  }
+}

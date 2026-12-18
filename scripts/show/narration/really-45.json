@@ -1,0 +1,161 @@
+{
+  "film": "really-45",
+  "about": "AI-103 course, Module 3, Demo 'The Speech playground' (improve recognition accuracy using phrase lists) and Module 3 Quiz 2, Q1: 'a British English voicemail is transcribed with Faro as Pharaoh, and the booking reference comes out as a date. What does the demo do to fix this? Adds Faro and the booking reference to a phrase list, and runs it again.' Quiz 1 Q9: the gpt-4o-transcribe prompt 'primes the model with expected vocabulary, so references are spelled right'.",
+  "series": "The AI Misheard",
+  "num": "1",
+  "theme": "misheard",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "G",
+    "mode": "major",
+    "bpm": 104,
+    "lead": "marimba",
+    "pad": "warm",
+    "drums": "pop",
+    "bass": "pluck"
+  },
+  "qHead": "YOUR STORY",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "A traveller leaves a voicemail about a flight to Faro, in Portugal. The A I writes it down.",
+      "words": "A traveller leaves a voicemail about a flight to Faro, in Portugal. The AI writes it down.",
+      "key": [
+        "Faro,"
+      ],
+      "vis": {
+        "kind": "transcript",
+        "said": "My flight to Faro, booking MT-48213",
+        "heard": "My flight to Pharaoh, booking May the 48th",
+        "fixAt": {
+          "line": "l06",
+          "at": 0.4
+        },
+        "wrongAt": {
+          "line": "l02",
+          "at": 0.3
+        }
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "It heard: my flight to Pharaoh.",
+      "words": "It heard: my flight to Pharaoh.",
+      "key": [
+        "Pharaoh."
+      ],
+      "sfx": [
+        [
+          "boom",
+          0.2,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Not the airport. The ancient Egyptian king.",
+      "key": [
+        "king."
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "And the booking reference? It came out as a date.",
+      "key": [
+        "date."
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "This is a real example from the A I one oh three course, in the Azure Speech playground.",
+      "words": "This is a real example from the AI-103 course, in the Azure Speech playground.",
+      "source": "AI-103 course, Module 3"
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "The fix is one step: a phrase list. You tell the service the words to expect, Faro and the reference, and run it again.",
+      "key": [
+        "phrase",
+        "list."
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Now it writes Faro. And the booking reference comes out right.",
+      "key": [
+        "Faro."
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "A speech model is only guessing at sounds. Tell it what words to expect.",
+      "key": [
+        "what",
+        "words"
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "What has an AI misheard from you?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to build apps that listen and speak. The full A I one oh three course is on our channel.",
+      "words": "Learn to build apps that listen and speak. The full AI-103 course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "The AI heard \"Pharaoh\" instead of \"Faro\" #Shorts",
+    "desc": "A traveller leaves a voicemail about a flight to Faro, in Portugal. The AI writes down \"Pharaoh\": not the airport, the ancient Egyptian king. And the booking reference comes out as a date. It's a real example from the AI-103 course, in the Azure Speech playground. The fix is one step: a phrase list. Tell the service the words to expect, run it again, and it writes Faro and the booking reference correctly.",
+    "q": "What has an AI misheard from you?",
+    "sources": [],
+    "lesson": "This is from Module 3 of the AI-103 course: the Speech playground demo, where a phrase list fixes the transcript.",
+    "tags": [
+      "AI fails",
+      "speech to text",
+      "Azure Speech",
+      "transcription",
+      "phrase list",
+      "AI-103",
+      "funny AI",
+      "speech recognition",
+      "Gennoor Tech",
+      "The AI Misheard"
+    ],
+    "hashtags": "#AIFails #SpeechToText #AzureSpeech #AI103 #Shorts"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "film": "really-50",
+  "about": "A cheat sheet from the AI-500 course, Module 6 Quiz 2: 'A partner returns 400... Fail at once; a permanent error is fixed in the input, not by retrying'; 'Only 429 and 503 are retried, with backoff and jitter inside the budget'; 'What does the 500 ms budget cover? The whole tool call, retries included; a call that cannot finish inside it returns a fallback'; circuit breaker 'After five consecutive failures; calls fail fast with the fallback for 30 s, then one half-open probe'.",
+  "series": "Cheat Sheet",
+  "num": "1",
+  "theme": "cheatsheet",
+  "courseName": "AI-500: Multi-Agent AI on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "F",
+    "mode": "major",
+    "bpm": 92,
+    "lead": "piano",
+    "pad": "warm",
+    "drums": "soft",
+    "bass": "sub"
+  },
+  "qHead": "SAVE IT?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "A cheat sheet that draws itself. Save it for later.",
+      "key": [
+        "Save"
+      ],
+      "vis": {
+        "kind": "sheet",
+        "title": "Retry, or not?",
+        "subtitle": "An AI agent calls a tool, and it fails",
+        "rows": [
+          {
+            "k": "Error 400",
+            "v": "Don't retry. Fix the input.",
+            "tone": "bad",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
+          },
+          {
+            "k": "Error 429 or 503",
+            "v": "Retry, waiting longer each time",
+            "tone": "ok",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
+          },
+          {
+            "k": "Time budget",
+            "v": "500 ms for the whole call, retries included",
+            "tone": "note",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
+          },
+          {
+            "k": "5 failures in a row",
+            "v": "Stop calling for 30 s, then try once",
+            "tone": "note",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "An A I agent calls a tool, and the call fails. Do you try again?",
+      "words": "An AI agent calls a tool, and the call fails. Do you try again?",
+      "key": [
+        "try",
+        "again?"
+      ],
+      "source": "AI-500 course, Module 6"
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Error four hundred: don't. The request itself is wrong. Fix the input.",
+      "words": "Error 400: don't. The request itself is wrong. Fix the input.",
+      "key": [
+        "400:"
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Four twenty nine, or five oh three: busy, or down for a moment. Try again, and wait a little longer each time.",
+      "words": "429, or 503: busy, or down for a moment. Try again, and wait a little longer each time.",
+      "key": [
+        "429,",
+        "503:"
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "Give the whole call a time budget. In the course, five hundred milliseconds, retries included. Then fall back.",
+      "words": "Give the whole call a time budget. In the course, 500 milliseconds, retries included. Then fall back.",
+      "key": [
+        "500"
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Five failures in a row? Stop calling it for thirty seconds, then try once.",
+      "words": "Five failures in a row? Stop calling it for 30 seconds, then try once.",
+      "key": [
+        "Five",
+        "failures"
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 2.0,
+      "text": "That last one is called a circuit breaker. Pause, and take your screenshot.",
+      "key": [
+        "circuit",
+        "breaker."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Which rule did you not know?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to build agents that keep working when tools fail. The full A I five hundred course is on our channel.",
+      "words": "Learn to build agents that keep working when tools fail. The full AI-500 course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I five hundred playlist.",
+      "words": "Subscribe, and open the AI-500 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "Retry or not? A cheat sheet for AI agents #Shorts",
+    "desc": "A cheat sheet that draws itself: an AI agent calls a tool and the call fails. Do you try again? Error 400: don't; the request itself is wrong, fix the input. 429 or 503 (busy, or down for a moment): try again, waiting a little longer each time. Give the whole call a time budget (500 milliseconds in the course, retries included), then fall back. Five failures in a row: stop calling for 30 seconds, then try once. That last one is a circuit breaker.",
+    "q": "Which rule did you not know?",
+    "sources": [],
+    "lesson": "These rules are from Module 6 of the AI-500 course (tool ecosystems with MCP), its Module 6 Quiz 2.",
+    "tags": [
+      "cheat sheet",
+      "AI agents",
+      "retries",
+      "circuit breaker",
+      "error handling",
+      "API",
+      "AI-500",
+      "AI engineering",
+      "Gennoor Tech",
+      "Cheat Sheet"
+    ],
+    "hashtags": "#CheatSheet #AIAgents #AIEngineering #AI500 #Shorts"
+  }
+}

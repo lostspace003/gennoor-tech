@@ -1,0 +1,209 @@
+{
+  "film": "really-44",
+  "about": "An AI agent version speaks for itself. AI-500 course, Module 12 (agent lifecycle governance), Lab Part 1.2 'Run it and Find the Zombies' and Module 12 Quiz 1: a zombie revision is 'Active with replicas, but 0% traffic and no requests'; 'Three zombies cost EUR 8,200 in October'; 'A zombie revision runs on a retiring model: Delete it; do not migrate.' The inventory comes from 'Nightly joins of revisions, requests and cost exports by agent and version tags'. The revision name is made up.",
+  "series": "The Talking Agent",
+  "num": "1",
+  "theme": "zombie",
+  "courseName": "AI-500: Multi-Agent AI on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "E",
+    "mode": "minor",
+    "bpm": 90,
+    "lead": "bell",
+    "pad": "space",
+    "drums": "soft",
+    "bass": "sub"
+  },
+  "qHead": "BE HONEST",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Hi. I'm an A I agent. Well, an old version of one.",
+      "words": "Hi. I'm an AI agent. Well, an old version of one.",
+      "vis": {
+        "kind": "talker",
+        "name": "Revision 1.3",
+        "mood": "sad",
+        "stats": [
+          [
+            "Status",
+            "Active"
+          ],
+          [
+            "Replicas",
+            "running"
+          ],
+          [
+            "Traffic",
+            "0%"
+          ],
+          [
+            "Requests",
+            "none"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "I'm switched on. My servers are running. And nobody has sent me a single request.",
+      "key": [
+        "single",
+        "request."
+      ]
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Zero percent of the traffic. Still running. Still billed.",
+      "words": "0% of the traffic. Still running. Still billed.",
+      "key": [
+        "0%"
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "There's a name for agents like me. Zombies.",
+      "key": [
+        "Zombies."
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Zombie",
+        "sub": "active, but 0% of the traffic"
+      },
+      "source": "AI-500 course, Module 12"
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "In the course's insurance company, three of us cost eight thousand two hundred euros in one month.",
+      "words": "In the course's insurance company, three of us cost €8,200 in one month.",
+      "key": [
+        "€8,200"
+      ],
+      "vis": {
+        "kind": "count",
+        "value": 8200,
+        "prefix": "€",
+        "label": "what three zombie versions cost in one month (course example)"
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "They found us with a nightly list of every version, its requests, and its cost.",
+      "vis": {
+        "kind": "talker",
+        "name": "Revision 1.3",
+        "mood": "sad",
+        "stats": [
+          [
+            "Status",
+            "Active"
+          ],
+          [
+            "Replicas",
+            "running"
+          ],
+          [
+            "Traffic",
+            "0%"
+          ],
+          [
+            "Requests",
+            "none"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "And the plan for a zombie on an old model? Don't upgrade it. Delete it.",
+      "key": [
+        "Delete",
+        "it."
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.8,
+      "text": "Fair enough. Goodbye.",
+      "vis": {
+        "kind": "talker",
+        "name": "Revision 1.3",
+        "mood": "bye",
+        "stats": [
+          [
+            "Status",
+            "Active"
+          ],
+          [
+            "Replicas",
+            "running"
+          ],
+          [
+            "Traffic",
+            "0%"
+          ],
+          [
+            "Requests",
+            "none"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Is there a zombie running on your bill right now?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to keep a whole team of A I agents in order. The full course is on our channel.",
+      "words": "Learn to keep a whole team of AI agents in order. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I five hundred playlist.",
+      "words": "Subscribe, and open the AI-500 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "I'm a zombie AI agent (and you're paying for me) #Shorts",
+    "desc": "An old version of an AI agent speaks for itself: switched on, servers running, and not a single request. 0% of the traffic, still billed. These are called zombies. In the AI-500 course's example insurance company, three of them cost €8,200 in one month. They were found with a nightly list of every version, its requests and its cost, and the plan for a zombie on an old model is simple: don't upgrade it, delete it.",
+    "q": "Is there a zombie running on your bill right now?",
+    "sources": [],
+    "lesson": "This is Module 12 of the AI-500 course (agent lifecycle governance), Lab Part 1.2, \"Run it and find the zombies\". The figure is from the course's example company.",
+    "tags": [
+      "AI agents",
+      "AI cost",
+      "cloud cost",
+      "FinOps",
+      "agent governance",
+      "multi-agent",
+      "AI-500",
+      "zombie",
+      "Gennoor Tech",
+      "The Talking Agent"
+    ],
+    "hashtags": "#AIAgents #CloudCost #FinOps #AI500 #Shorts"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "film": "really-46",
+  "about": "The five orchestration patterns, AI-103 course lesson 2.08 'Multi-Agent Orchestration: Five Patterns' ('a classic exam question: concurrent for speed, sequential for predictable step-by-step work, group chat for brainstorming and synthesis, handoff for triage into specialists, and Magentic for complex, open-ended problems where an orchestrator plans, delegates and adapts'). The course's refund workflow (Lab 5.1/5.2) is triage -> policy -> approver in sequence. The ranking is our opinion, for one job, and says so.",
+  "series": "Tier List",
+  "num": "1",
+  "theme": "tierlist",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "A",
+    "mode": "major",
+    "bpm": 116,
+    "lead": "saw",
+    "pad": "thin",
+    "drums": "drive",
+    "bass": "saw"
+  },
+  "qHead": "YOUR RANKING",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Five ways to make A I agents work together. Ranked, for one job: a refund desk.",
+      "words": "Five ways to make AI agents work together. Ranked, for one job: a refund desk.",
+      "key": [
+        "refund",
+        "desk."
+      ],
+      "vis": {
+        "kind": "tiers",
+        "head": "For a refund desk",
+        "tiers": [
+          "S",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "items": [
+          {
+            "name": "Sequential",
+            "tier": 0,
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
+          },
+          {
+            "name": "Handoff",
+            "tier": 1,
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
+          },
+          {
+            "name": "Concurrent",
+            "tier": 2,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
+          },
+          {
+            "name": "Group chat",
+            "tier": 3,
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
+          },
+          {
+            "name": "Magentic",
+            "tier": 4,
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "This is our ranking. Tell us yours in the comments.",
+      "key": [
+        "yours"
+      ]
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "S tier: sequential. One step after another: triage, then policy, then approval. Predictable, and easy to check.",
+      "words": "S tier: sequential. One step after another: triage, then policy, then approval. Predictable, and easy to check.",
+      "key": [
+        "S",
+        "tier:"
+      ],
+      "source": "AI-103 course, lesson 2.08"
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "A tier: handoff. Triage sends each case to the right specialist.",
+      "words": "A tier: handoff. Triage sends each case to the right specialist.",
+      "key": [
+        "A",
+        "tier:"
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "B tier: concurrent. Agents work at the same time. Fast, but a refund has an order to it.",
+      "words": "B tier: concurrent. Agents work at the same time. Fast, but a refund has an order to it.",
+      "key": [
+        "B",
+        "tier:"
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "C tier: group chat. Great for brainstorming. A refund isn't a brainstorm.",
+      "words": "C tier: group chat. Great for brainstorming. A refund isn't a brainstorm.",
+      "key": [
+        "C",
+        "tier:"
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "D tier, for this job: Magentic. A planner that adapts, for open-ended problems. Too much for a refund.",
+      "words": "D tier, for this job: Magentic. A planner that adapts, for open-ended problems. Too much for a refund.",
+      "key": [
+        "D",
+        "tier,"
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "Change the job, and the ranking changes. That's the whole exam question.",
+      "key": [
+        "Change",
+        "the",
+        "job,"
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Where would you put Magentic?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "All five patterns are in the A I one oh three course. The full course is on our channel.",
+      "words": "All five patterns are in the AI-103 course. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "5 ways AI agents work together, ranked (tier list) #Shorts",
+    "desc": "Five ways to make AI agents work together, ranked for one job: a refund desk. This is our opinion, for that job only. S: sequential (triage, then policy, then approval; predictable and easy to check). A: handoff (triage sends each case to the right specialist). B: concurrent (fast, but a refund has an order to it). C: group chat (great for brainstorming; a refund isn't a brainstorm). D, for this job: Magentic (a planner that adapts, for open-ended problems). Change the job, and the ranking changes.",
+    "q": "Where would you put Magentic?",
+    "sources": [],
+    "lesson": "The five orchestration patterns are lesson 2.08 of the AI-103 course, and the refund workflow is its Lab Part 5.",
+    "tags": [
+      "tier list",
+      "AI agents",
+      "multi-agent",
+      "orchestration patterns",
+      "Magentic",
+      "Microsoft Agent Framework",
+      "AI-103",
+      "exam prep",
+      "Gennoor Tech",
+      "Tier List"
+    ],
+    "hashtags": "#TierList #AIAgents #MultiAgent #AI103 #Shorts"
+  }
+}

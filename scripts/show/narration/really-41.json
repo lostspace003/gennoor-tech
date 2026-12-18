@@ -1,0 +1,203 @@
+{
+  "film": "really-41",
+  "about": "The 3:47 alert, from the AI-500 course, Module 17 (incident response) quiz: timeline first, '03:15 change, 03:17 first error'; the payment API's AMOUNT_FORMAT is the symptom ('it enforces its specification'), the cause is prompt 2.6.1; 'Why did the alert come at 03:47? A 60-minute window averaged the drop away. A 10-minute window fires at 03:27.' Completion 20% below baseline = P2. Postmortem: 'It asks what let the change through, not who made it.' The insurer is the course's made-up one.",
+  "series": "Screen Story",
+  "num": "1",
+  "theme": "oncall",
+  "courseName": "AI-500: Multi-Agent AI on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "C",
+    "mode": "minor",
+    "bpm": 84,
+    "lead": "glass",
+    "pad": "dark",
+    "drums": "tick",
+    "bass": "drone"
+  },
+  "qHead": "YOUR CALL",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Three forty seven in the morning. A phone lights up.",
+      "words": "3:47 in the morning. A phone lights up.",
+      "key": [
+        "3:47"
+      ],
+      "vis": {
+        "kind": "chat",
+        "title": "On-call",
+        "status": "claims platform · night shift",
+        "botCol": "#E11D48",
+        "msgs": [
+          {
+            "from": "bot",
+            "text": "03:47 ALERT: claims finishing 20% below normal",
+            "at": 0.9
+          },
+          {
+            "from": "user",
+            "text": "Waking up. What changed?",
+            "at": {
+              "line": "l03",
+              "at": 0.4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "Insurance claims are finishing twenty percent below normal. An agent is failing, somewhere.",
+      "words": "Insurance claims are finishing 20% below normal. An agent is failing, somewhere.",
+      "key": [
+        "20%"
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "The on-call engineer doesn't guess. First, the timeline.",
+      "key": [
+        "timeline."
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Three fifteen: someone changed a prompt. Three seventeen: the first error.",
+      "words": "3:15: someone changed a prompt. 3:17: the first error.",
+      "key": [
+        "3:15:",
+        "3:17:"
+      ],
+      "source": "AI-500 course, Module 17",
+      "vis": {
+        "kind": "rows",
+        "head": "The timeline",
+        "rows": [
+          [
+            "03:15",
+            "prompt changed",
+            true
+          ],
+          [
+            "03:17",
+            "first error"
+          ],
+          [
+            "03:47",
+            "alert"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "The payment system now rejects the amounts. That's not the bug. It's doing its job. The prompt change is the cause.",
+      "key": [
+        "cause."
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "So why did the alert wait half an hour? It averaged sixty minutes, and the drop got smoothed away.",
+      "key": [
+        "sixty",
+        "minutes,"
+      ],
+      "vis": {
+        "kind": "timeline",
+        "from": "03:15",
+        "to": "03:47",
+        "fromLabel": "Prompt changed",
+        "toLabel": "Alert",
+        "label": "A 60-minute average hid it"
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "A ten-minute window would have fired at three twenty seven.",
+      "words": "A 10-minute window would have fired at 3:27.",
+      "key": [
+        "3:27."
+      ],
+      "vis": {
+        "kind": "timeline",
+        "from": "03:15",
+        "to": "03:27",
+        "fromLabel": "Prompt changed",
+        "toLabel": "Alert",
+        "label": "A 10-minute window"
+      }
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "And the review afterwards asks what let that change through. Not who made it.",
+      "key": [
+        "what",
+        "Not",
+        "who"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "What, not who",
+        "sub": "a blameless review"
+      }
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Who should be allowed to ship a prompt change at three in the morning?",
+      "words": "Who should be allowed to ship a prompt change at 3 AM?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to run and fix teams of A I agents in production. The full course is on our channel.",
+      "words": "Learn to run and fix teams of AI agents in production. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I five hundred playlist.",
+      "words": "Subscribe, and open the AI-500 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "3:47 AM: an AI agent fails at night. What happened? #Shorts",
+    "desc": "3:47 in the morning, an alert: insurance claims are finishing 20% below normal. The on-call engineer doesn't guess; the timeline comes first. 3:15: a prompt was changed. 3:17: the first error. The payment system rejecting the amounts is the symptom, not the cause: it is doing its job. And the alert came half an hour late because it averaged over 60 minutes; a 10-minute window would have fired at 3:27. The review afterwards asks what let the change through, not who made it.",
+    "q": "Who should be allowed to ship a prompt change at 3 AM?",
+    "sources": [],
+    "lesson": "This incident is from Module 17 of the AI-500 course (diagnosing and handling incidents), with the course's made-up insurer.",
+    "tags": [
+      "AI agents",
+      "incident response",
+      "on call",
+      "observability",
+      "AI in production",
+      "multi-agent",
+      "AI-500",
+      "screen story",
+      "Gennoor Tech",
+      "Screen Story"
+    ],
+    "hashtags": "#AIAgents #OnCall #AIOps #AI500 #Shorts"
+  }
+}

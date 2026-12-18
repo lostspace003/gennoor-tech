@@ -1,0 +1,154 @@
+{
+  "film": "really-48",
+  "about": "Tail sampling, AI-500 course, Module 13 Quiz 2: 'What does tail sampling keep? All errors, 10% of slow traces, 1% of the rest. Decided after the trace ends.' 'Why hash the trace id for the sampling decision? The same trace always gets the same keep/drop decision, so it is kept or dropped whole.' Quiz 1: a trace gives 'Parent-child spans with one trace id and durations across every hop'.",
+  "series": "The Sound of an Agent",
+  "num": "1",
+  "theme": "sieve",
+  "courseName": "AI-500: Multi-Agent AI on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "D",
+    "mode": "major",
+    "bpm": 96,
+    "lead": "glass",
+    "pad": "space",
+    "drums": "none",
+    "bass": "drone"
+  },
+  "qHead": "YOUR TAKE",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 1.2,
+      "text": "This is the sound of an A I agent's records, being sorted.",
+      "words": "This is the sound of an AI agent's records, being sorted.",
+      "vis": {
+        "kind": "sieve",
+        "rules": [
+          [
+            "Errors",
+            "keep all",
+            1.0
+          ],
+          [
+            "Slow",
+            "keep 10%",
+            0.1
+          ],
+          [
+            "The rest",
+            "keep 1%",
+            0.01
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "Every request an agent handles leaves a trace: every step it took, and how long each one took.",
+      "key": [
+        "trace:"
+      ],
+      "source": "AI-500 course, Module 13"
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Keeping all of them costs a fortune. Keeping a random few loses the ones you need.",
+      "key": [
+        "fortune."
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "So the sieve waits until each request has finished, and then decides.",
+      "key": [
+        "finished,"
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 1.0,
+      "text": "Errors: keep every one.",
+      "key": [
+        "every",
+        "one."
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 1.0,
+      "text": "Slow ones: keep ten percent.",
+      "words": "Slow ones: keep 10%.",
+      "key": [
+        "10%."
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 1.0,
+      "text": "Everything else: keep one percent.",
+      "words": "Everything else: keep 1%.",
+      "key": [
+        "1%."
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "And each trace is kept or dropped whole, never in pieces. It's called tail sampling.",
+      "key": [
+        "tail",
+        "sampling."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Would you keep more of the slow ones?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to watch a whole team of A I agents. The full A I five hundred course is on our channel.",
+      "words": "Learn to watch a whole team of AI agents. The full AI-500 course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I five hundred playlist.",
+      "words": "Subscribe, and open the AI-500 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "The sound of an AI agent's records being sorted #Shorts",
+    "desc": "Every request an AI agent handles leaves a trace: every step it took and how long each took. Keeping all of them costs a fortune; keeping a random few loses the ones you need. So the sieve waits until each request has finished, then decides: every error is kept, 10% of the slow ones, and 1% of everything else. Each trace is kept or dropped whole, never in pieces. It's called tail sampling.",
+    "q": "Would you keep more of the slow ones?",
+    "sources": [],
+    "lesson": "This is Module 13 of the AI-500 course (observability across agents), section 5, \"Sampling and alerts\".",
+    "tags": [
+      "tail sampling",
+      "observability",
+      "tracing",
+      "OpenTelemetry",
+      "AI agents",
+      "AI in production",
+      "AI-500",
+      "satisfying",
+      "Gennoor Tech",
+      "The Sound of an Agent"
+    ],
+    "hashtags": "#Observability #AIAgents #OpenTelemetry #AI500 #Shorts"
+  }
+}
