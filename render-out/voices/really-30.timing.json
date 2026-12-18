@@ -1,0 +1,699 @@
+{
+ "film": "really-30",
+ "duration": 60.133,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Email, before and after AI.",
+   "start": 0.5,
+   "end": 3.252,
+   "words": [
+    {
+     "w": "Email,",
+     "start": 0.5,
+     "end": 1.0
+    },
+    {
+     "w": "before",
+     "start": 1.0,
+     "end": 1.68
+    },
+    {
+     "w": "and",
+     "start": 1.68,
+     "end": 2.0
+    },
+    {
+     "w": "after",
+     "start": 2.0,
+     "end": 2.42
+    },
+    {
+     "w": "AI.",
+     "start": 2.42,
+     "end": 2.86
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Researchers from Microsoft and Harvard ran a six-month test, across 66 companies and 7,137 office workers.",
+   "start": 3.602,
+   "end": 13.357,
+   "words": [
+    {
+     "w": "Researchers",
+     "start": 3.602,
+     "end": 4.102
+    },
+    {
+     "w": "from",
+     "start": 4.102,
+     "end": 4.502
+    },
+    {
+     "w": "Microsoft",
+     "start": 4.502,
+     "end": 5.082
+    },
+    {
+     "w": "and",
+     "start": 5.082,
+     "end": 5.342
+    },
+    {
+     "w": "Harvard",
+     "start": 5.342,
+     "end": 5.762
+    },
+    {
+     "w": "ran",
+     "start": 5.762,
+     "end": 6.362
+    },
+    {
+     "w": "a",
+     "start": 6.362,
+     "end": 6.622
+    },
+    {
+     "w": "six-month",
+     "start": 6.655,
+     "end": 6.952
+    },
+    {
+     "w": "test,",
+     "start": 7.282,
+     "end": 7.782
+    },
+    {
+     "w": "across",
+     "start": 7.782,
+     "end": 8.482
+    },
+    {
+     "w": "66",
+     "start": 8.482,
+     "end": 9.142
+    },
+    {
+     "w": "companies",
+     "start": 9.142,
+     "end": 9.742
+    },
+    {
+     "w": "and",
+     "start": 9.742,
+     "end": 10.322
+    },
+    {
+     "w": "7,137",
+     "start": 10.395,
+     "end": 11.052
+    },
+    {
+     "w": "office",
+     "start": 11.782,
+     "end": 12.582
+    },
+    {
+     "w": "workers.",
+     "start": 12.582,
+     "end": 13.042
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Before, the average worker spent 11.7 hours a week on email. After, the people who used the AI tool spent two hours less.",
+   "start": 13.707,
+   "end": 23.507,
+   "words": [
+    {
+     "w": "Before,",
+     "start": 13.707,
+     "end": 14.147
+    },
+    {
+     "w": "the",
+     "start": 14.627,
+     "end": 14.727
+    },
+    {
+     "w": "average",
+     "start": 14.727,
+     "end": 15.127
+    },
+    {
+     "w": "worker",
+     "start": 15.127,
+     "end": 15.527
+    },
+    {
+     "w": "spent",
+     "start": 15.527,
+     "end": 15.867
+    },
+    {
+     "w": "11.7",
+     "start": 15.931,
+     "end": 16.507
+    },
+    {
+     "w": "hours",
+     "start": 17.147,
+     "end": 17.427
+    },
+    {
+     "w": "a",
+     "start": 17.427,
+     "end": 17.687
+    },
+    {
+     "w": "week",
+     "start": 17.687,
+     "end": 17.907
+    },
+    {
+     "w": "on",
+     "start": 17.907,
+     "end": 18.167
+    },
+    {
+     "w": "email.",
+     "start": 18.167,
+     "end": 18.567
+    },
+    {
+     "w": "After,",
+     "start": 19.007,
+     "end": 19.267
+    },
+    {
+     "w": "the",
+     "start": 19.807,
+     "end": 19.827
+    },
+    {
+     "w": "people",
+     "start": 19.827,
+     "end": 20.127
+    },
+    {
+     "w": "who",
+     "start": 20.127,
+     "end": 20.387
+    },
+    {
+     "w": "used",
+     "start": 20.387,
+     "end": 20.707
+    },
+    {
+     "w": "the",
+     "start": 20.707,
+     "end": 20.927
+    },
+    {
+     "w": "AI",
+     "start": 20.927,
+     "end": 21.307
+    },
+    {
+     "w": "tool",
+     "start": 21.307,
+     "end": 21.707
+    },
+    {
+     "w": "spent",
+     "start": 21.707,
+     "end": 22.247
+    },
+    {
+     "w": "two",
+     "start": 22.261,
+     "end": 22.387
+    },
+    {
+     "w": "hours",
+     "start": 22.527,
+     "end": 22.807
+    },
+    {
+     "w": "less.",
+     "start": 22.807,
+     "end": 23.207
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "And they worked less outside office hours.",
+   "start": 23.857,
+   "end": 26.438,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.857,
+     "end": 24.057
+    },
+    {
+     "w": "they",
+     "start": 24.057,
+     "end": 24.177
+    },
+    {
+     "w": "worked",
+     "start": 24.177,
+     "end": 24.497
+    },
+    {
+     "w": "less",
+     "start": 24.497,
+     "end": 24.837
+    },
+    {
+     "w": "outside",
+     "start": 24.837,
+     "end": 25.377
+    },
+    {
+     "w": "office",
+     "start": 25.377,
+     "end": 25.797
+    },
+    {
+     "w": "hours.",
+     "start": 25.797,
+     "end": 26.157
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "The twist: their jobs did not change. Same tasks, same work. They just got time back.",
+   "start": 26.788,
+   "end": 33.735,
+   "words": [
+    {
+     "w": "The",
+     "start": 26.788,
+     "end": 27.028
+    },
+    {
+     "w": "twist:",
+     "start": 27.028,
+     "end": 27.368
+    },
+    {
+     "w": "their",
+     "start": 27.948,
+     "end": 28.068
+    },
+    {
+     "w": "jobs",
+     "start": 28.068,
+     "end": 28.408
+    },
+    {
+     "w": "did",
+     "start": 28.408,
+     "end": 28.748
+    },
+    {
+     "w": "not",
+     "start": 28.748,
+     "end": 28.968
+    },
+    {
+     "w": "change.",
+     "start": 28.968,
+     "end": 29.428
+    },
+    {
+     "w": "Same",
+     "start": 30.008,
+     "end": 30.168
+    },
+    {
+     "w": "tasks,",
+     "start": 30.168,
+     "end": 30.628
+    },
+    {
+     "w": "same",
+     "start": 31.068,
+     "end": 31.268
+    },
+    {
+     "w": "work.",
+     "start": 31.268,
+     "end": 31.628
+    },
+    {
+     "w": "They",
+     "start": 32.108,
+     "end": 32.348
+    },
+    {
+     "w": "just",
+     "start": 32.348,
+     "end": 32.568
+    },
+    {
+     "w": "got",
+     "start": 32.568,
+     "end": 32.808
+    },
+    {
+     "w": "time",
+     "start": 32.808,
+     "end": 33.108
+    },
+    {
+     "w": "back.",
+     "start": 33.108,
+     "end": 33.448
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "So decide what that time is for, before it fills up with more email.",
+   "start": 34.085,
+   "end": 38.544,
+   "words": [
+    {
+     "w": "So",
+     "start": 34.085,
+     "end": 34.305
+    },
+    {
+     "w": "decide",
+     "start": 34.305,
+     "end": 34.745
+    },
+    {
+     "w": "what",
+     "start": 34.745,
+     "end": 35.105
+    },
+    {
+     "w": "that",
+     "start": 35.105,
+     "end": 35.385
+    },
+    {
+     "w": "time",
+     "start": 35.385,
+     "end": 35.665
+    },
+    {
+     "w": "is",
+     "start": 35.665,
+     "end": 35.845
+    },
+    {
+     "w": "for,",
+     "start": 35.845,
+     "end": 36.205
+    },
+    {
+     "w": "before",
+     "start": 36.205,
+     "end": 36.865
+    },
+    {
+     "w": "it",
+     "start": 36.865,
+     "end": 37.045
+    },
+    {
+     "w": "fills",
+     "start": 37.045,
+     "end": 37.285
+    },
+    {
+     "w": "up",
+     "start": 37.285,
+     "end": 37.525
+    },
+    {
+     "w": "with",
+     "start": 37.525,
+     "end": 37.705
+    },
+    {
+     "w": "more",
+     "start": 37.705,
+     "end": 37.925
+    },
+    {
+     "w": "email.",
+     "start": 37.925,
+     "end": 38.245
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "What would you do with two extra hours a week?",
+   "start": 38.894,
+   "end": 42.507,
+   "words": [
+    {
+     "w": "What",
+     "start": 38.894,
+     "end": 39.194
+    },
+    {
+     "w": "would",
+     "start": 39.194,
+     "end": 39.454
+    },
+    {
+     "w": "you",
+     "start": 39.454,
+     "end": 39.674
+    },
+    {
+     "w": "do",
+     "start": 39.674,
+     "end": 40.074
+    },
+    {
+     "w": "with",
+     "start": 40.074,
+     "end": 40.514
+    },
+    {
+     "w": "two",
+     "start": 40.514,
+     "end": 40.814
+    },
+    {
+     "w": "extra",
+     "start": 40.814,
+     "end": 41.374
+    },
+    {
+     "w": "hours",
+     "start": 41.374,
+     "end": 41.734
+    },
+    {
+     "w": "a",
+     "start": 41.734,
+     "end": 41.974
+    },
+    {
+     "w": "week?",
+     "start": 41.974,
+     "end": 42.194
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "start": 43.107,
+   "end": 51.476,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 43.107,
+     "end": 43.427
+    },
+    {
+     "w": "to",
+     "start": 43.427,
+     "end": 43.647
+    },
+    {
+     "w": "build",
+     "start": 43.647,
+     "end": 43.967
+    },
+    {
+     "w": "agents",
+     "start": 43.967,
+     "end": 44.507
+    },
+    {
+     "w": "that",
+     "start": 44.507,
+     "end": 44.887
+    },
+    {
+     "w": "do",
+     "start": 44.887,
+     "end": 45.147
+    },
+    {
+     "w": "real",
+     "start": 45.147,
+     "end": 45.487
+    },
+    {
+     "w": "work,",
+     "start": 45.487,
+     "end": 45.887
+    },
+    {
+     "w": "with",
+     "start": 45.887,
+     "end": 46.367
+    },
+    {
+     "w": "a",
+     "start": 46.367,
+     "end": 46.507
+    },
+    {
+     "w": "person",
+     "start": 46.507,
+     "end": 46.827
+    },
+    {
+     "w": "in",
+     "start": 46.827,
+     "end": 47.127
+    },
+    {
+     "w": "charge.",
+     "start": 47.127,
+     "end": 47.607
+    },
+    {
+     "w": "The",
+     "start": 48.587,
+     "end": 48.747
+    },
+    {
+     "w": "full",
+     "start": 48.747,
+     "end": 48.987
+    },
+    {
+     "w": "course",
+     "start": 48.987,
+     "end": 49.387
+    },
+    {
+     "w": "is",
+     "start": 49.387,
+     "end": 49.647
+    },
+    {
+     "w": "on",
+     "start": 49.647,
+     "end": 49.807
+    },
+    {
+     "w": "the",
+     "start": 49.807,
+     "end": 49.967
+    },
+    {
+     "w": "Gennoor",
+     "start": 49.967,
+     "end": 50.527
+    },
+    {
+     "w": "Tech",
+     "start": 50.527,
+     "end": 50.807
+    },
+    {
+     "w": "channel.",
+     "start": 50.807,
+     "end": 51.207
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 51.826,
+   "end": 56.433,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 51.826,
+     "end": 52.466
+    },
+    {
+     "w": "and",
+     "start": 52.466,
+     "end": 53.046
+    },
+    {
+     "w": "open",
+     "start": 53.046,
+     "end": 53.386
+    },
+    {
+     "w": "the",
+     "start": 53.386,
+     "end": 53.666
+    },
+    {
+     "w": "AI",
+     "start": 53.666,
+     "end": 54.046
+    },
+    {
+     "w": "Agents",
+     "start": 54.046,
+     "end": 54.486
+    },
+    {
+     "w": "That",
+     "start": 54.486,
+     "end": 54.806
+    },
+    {
+     "w": "Run",
+     "start": 54.806,
+     "end": 55.066
+    },
+    {
+     "w": "a",
+     "start": 55.066,
+     "end": 55.306
+    },
+    {
+     "w": "Business",
+     "start": 55.306,
+     "end": 55.606
+    },
+    {
+     "w": "playlist.",
+     "start": 55.606,
+     "end": 56.066
+    }
+   ]
+  }
+ ]
+}

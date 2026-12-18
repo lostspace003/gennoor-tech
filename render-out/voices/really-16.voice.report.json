@@ -1,0 +1,51 @@
+{
+ "film": "really-16",
+ "narration": "a3257124d1f9ba8f",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 2,
+  "l02": 3,
+  "l03": 3,
+  "l04": 1,
+  "l05": 2,
+  "l06": 3,
+  "l07": 2,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l02",
+   "text": "Yale's Budget Lab checked the American job market, in the 33 months after ChatGPT came out.",
+   "heard": "Yale's budget lab checked the American job market in the 33 months after Chad GPD came out.",
+   "words_off": 2
+  },
+  {
+   "line": "l03",
+   "text": "Fact: it found no clear disruption to jobs overall.",
+   "heard": "In fact, it found no clear disruption to jobs overall.",
+   "words_off": 1
+  },
+  {
+   "line": "l06",
+   "text": "But only 14% say AI actually made their workforce smaller in the past year.",
+   "heard": "But only 14 % say, A, I actually made their workforce smaller in the past year.",
+   "words_off": 2
+  },
+  {
+   "line": "l90",
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build with generative AI from prompts to agents. The full course is on the Gen Noor Tech channel.",
+   "words_off": 2
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "film": "really-17",
+ "narration": "b429d37765635014",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 3,
+  "l04": 3,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l03",
+   "text": "Fact: 95% of organisations were getting zero return.",
+   "heard": "Fact, 95 % of organizations were getting zero return.",
+   "words_off": 1
+  },
+  {
+   "line": "l04",
+   "text": "That is after $30\u201340 billion of company spending on generative AI.",
+   "heard": "That is, after 30 to 40 billion dollars of company spending on generative AI.",
+   "words_off": 4
+  },
+  {
+   "line": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build agents that do real work with a person in charge. The full course is on the Genua Tech Channel.",
+   "words_off": 1
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "film": "really-18",
+ "narration": "7c1ba9b886a4a0dc",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l90",
+   "text": "Learn to build teams of agents that work together, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build teams of agents that work together with the person in charge. The full course is on the Genoa Tech Channel.",
+   "words_off": 2
+  }
+ ]
+}

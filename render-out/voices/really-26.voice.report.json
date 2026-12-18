@@ -1,0 +1,38 @@
+{
+ "film": "really-26",
+ "narration": "8b21ac29921f6c99",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 3,
+  "l03": 3,
+  "l04": 1,
+  "l05": 3,
+  "l06": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 2
+ },
+ "imperfect": [
+  {
+   "line": "l02",
+   "text": "A shop's Foundry agent must check live stock levels, through the company's own web API, described in an OpenAPI file. Which tool do you add?",
+   "heard": "A shop's foundry agent must check livestock levels through the company's own web API described in an open API file. Which tool do you add?",
+   "words_off": 4
+  },
+  {
+   "line": "l90",
+   "text": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build and ship AI agents on Azure properly. The full course is on the Genno Tech channel.",
+   "words_off": 1
+  }
+ ]
+}

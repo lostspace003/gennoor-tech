@@ -1,0 +1,742 @@
+{
+ "film": "really-20",
+ "duration": 65.219,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Your job in 2030: software engineer.",
+   "start": 0.5,
+   "end": 3.588,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.5,
+     "end": 0.8
+    },
+    {
+     "w": "job",
+     "start": 0.8,
+     "end": 1.06
+    },
+    {
+     "w": "in",
+     "start": 1.06,
+     "end": 1.36
+    },
+    {
+     "w": "2030:",
+     "start": 1.36,
+     "end": 2.02
+    },
+    {
+     "w": "software",
+     "start": 2.52,
+     "end": 2.84
+    },
+    {
+     "w": "engineer.",
+     "start": 2.84,
+     "end": 3.38
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Gartner says generative AI will require 80% of engineers to learn new skills, by 2027.",
+   "start": 3.938,
+   "end": 12.212,
+   "words": [
+    {
+     "w": "Gartner",
+     "start": 3.938,
+     "end": 4.518
+    },
+    {
+     "w": "says",
+     "start": 4.518,
+     "end": 4.858
+    },
+    {
+     "w": "generative",
+     "start": 5.278,
+     "end": 5.818
+    },
+    {
+     "w": "AI",
+     "start": 5.868,
+     "end": 6.318
+    },
+    {
+     "w": "will",
+     "start": 6.818,
+     "end": 6.998
+    },
+    {
+     "w": "require",
+     "start": 6.998,
+     "end": 7.518
+    },
+    {
+     "w": "80%",
+     "start": 7.518,
+     "end": 8.058
+    },
+    {
+     "w": "of",
+     "start": 8.418,
+     "end": 8.638
+    },
+    {
+     "w": "engineers",
+     "start": 8.638,
+     "end": 9.078
+    },
+    {
+     "w": "to",
+     "start": 9.078,
+     "end": 9.478
+    },
+    {
+     "w": "learn",
+     "start": 9.478,
+     "end": 9.738
+    },
+    {
+     "w": "new",
+     "start": 9.738,
+     "end": 10.058
+    },
+    {
+     "w": "skills,",
+     "start": 10.058,
+     "end": 10.458
+    },
+    {
+     "w": "by",
+     "start": 10.458,
+     "end": 10.938
+    },
+    {
+     "w": "2027.",
+     "start": 10.938,
+     "end": 11.998
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "In its own words:",
+   "start": 12.562,
+   "end": 13.871,
+   "words": [
+    {
+     "w": "In",
+     "start": 12.562,
+     "end": 12.742
+    },
+    {
+     "w": "its",
+     "start": 12.742,
+     "end": 12.862
+    },
+    {
+     "w": "own",
+     "start": 12.862,
+     "end": 13.162
+    },
+    {
+     "w": "words:",
+     "start": 13.162,
+     "end": 13.542
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "a new kind of software professional: the AI engineer.",
+   "start": 14.221,
+   "end": 17.775,
+   "words": [
+    {
+     "w": "a",
+     "start": 14.221,
+     "end": 14.381
+    },
+    {
+     "w": "new",
+     "start": 14.381,
+     "end": 14.641
+    },
+    {
+     "w": "kind",
+     "start": 14.641,
+     "end": 14.881
+    },
+    {
+     "w": "of",
+     "start": 14.881,
+     "end": 15.101
+    },
+    {
+     "w": "software",
+     "start": 15.101,
+     "end": 15.481
+    },
+    {
+     "w": "professional:",
+     "start": 15.481,
+     "end": 16.121
+    },
+    {
+     "w": "the",
+     "start": 16.561,
+     "end": 16.621
+    },
+    {
+     "w": "AI",
+     "start": 16.621,
+     "end": 17.101
+    },
+    {
+     "w": "engineer.",
+     "start": 17.101,
+     "end": 17.501
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "And the youngest feel it first. Stanford's AI Index found the number of developers aged 22 to 25 fell, while most older groups grew.",
+   "start": 18.125,
+   "end": 28.389,
+   "words": [
+    {
+     "w": "And",
+     "start": 18.125,
+     "end": 18.325
+    },
+    {
+     "w": "the",
+     "start": 18.325,
+     "end": 18.465
+    },
+    {
+     "w": "youngest",
+     "start": 18.465,
+     "end": 18.885
+    },
+    {
+     "w": "feel",
+     "start": 18.885,
+     "end": 19.325
+    },
+    {
+     "w": "it",
+     "start": 19.325,
+     "end": 19.505
+    },
+    {
+     "w": "first.",
+     "start": 19.505,
+     "end": 19.865
+    },
+    {
+     "w": "Stanford's",
+     "start": 20.765,
+     "end": 21.045
+    },
+    {
+     "w": "AI",
+     "start": 21.045,
+     "end": 21.525
+    },
+    {
+     "w": "Index",
+     "start": 21.525,
+     "end": 21.965
+    },
+    {
+     "w": "found",
+     "start": 21.965,
+     "end": 22.545
+    },
+    {
+     "w": "the",
+     "start": 22.545,
+     "end": 22.725
+    },
+    {
+     "w": "number",
+     "start": 22.725,
+     "end": 22.945
+    },
+    {
+     "w": "of",
+     "start": 22.945,
+     "end": 23.225
+    },
+    {
+     "w": "developers",
+     "start": 23.225,
+     "end": 23.785
+    },
+    {
+     "w": "aged",
+     "start": 23.785,
+     "end": 24.285
+    },
+    {
+     "w": "22",
+     "start": 24.285,
+     "end": 24.965
+    },
+    {
+     "w": "to",
+     "start": 24.965,
+     "end": 25.185
+    },
+    {
+     "w": "25",
+     "start": 25.185,
+     "end": 25.745
+    },
+    {
+     "w": "fell,",
+     "start": 25.745,
+     "end": 26.145
+    },
+    {
+     "w": "while",
+     "start": 26.665,
+     "end": 26.805
+    },
+    {
+     "w": "most",
+     "start": 26.805,
+     "end": 27.165
+    },
+    {
+     "w": "older",
+     "start": 27.165,
+     "end": 27.545
+    },
+    {
+     "w": "groups",
+     "start": 27.545,
+     "end": 27.885
+    },
+    {
+     "w": "grew.",
+     "start": 27.885,
+     "end": 28.225
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "So the job changes: less typing every line yourself, more building with AI models, and checking what they write.",
+   "start": 28.739,
+   "end": 35.933,
+   "words": [
+    {
+     "w": "So",
+     "start": 28.739,
+     "end": 28.939
+    },
+    {
+     "w": "the",
+     "start": 28.939,
+     "end": 29.079
+    },
+    {
+     "w": "job",
+     "start": 29.079,
+     "end": 29.359
+    },
+    {
+     "w": "changes:",
+     "start": 29.359,
+     "end": 29.899
+    },
+    {
+     "w": "less",
+     "start": 30.319,
+     "end": 30.579
+    },
+    {
+     "w": "typing",
+     "start": 30.579,
+     "end": 30.979
+    },
+    {
+     "w": "every",
+     "start": 30.979,
+     "end": 31.399
+    },
+    {
+     "w": "line",
+     "start": 31.399,
+     "end": 31.639
+    },
+    {
+     "w": "yourself,",
+     "start": 31.639,
+     "end": 32.099
+    },
+    {
+     "w": "more",
+     "start": 32.579,
+     "end": 32.739
+    },
+    {
+     "w": "building",
+     "start": 32.739,
+     "end": 33.099
+    },
+    {
+     "w": "with",
+     "start": 33.099,
+     "end": 33.359
+    },
+    {
+     "w": "AI",
+     "start": 33.359,
+     "end": 33.759
+    },
+    {
+     "w": "models,",
+     "start": 33.759,
+     "end": 34.119
+    },
+    {
+     "w": "and",
+     "start": 34.119,
+     "end": 34.699
+    },
+    {
+     "w": "checking",
+     "start": 34.699,
+     "end": 34.979
+    },
+    {
+     "w": "what",
+     "start": 34.979,
+     "end": 35.279
+    },
+    {
+     "w": "they",
+     "start": 35.279,
+     "end": 35.459
+    },
+    {
+     "w": "write.",
+     "start": 35.459,
+     "end": 35.719
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The World Economic Forum puts AI specialists and software developers among the fastest-growing jobs.",
+   "start": 36.283,
+   "end": 43.753,
+   "words": [
+    {
+     "w": "The",
+     "start": 36.283,
+     "end": 36.463
+    },
+    {
+     "w": "World",
+     "start": 36.463,
+     "end": 36.723
+    },
+    {
+     "w": "Economic",
+     "start": 36.723,
+     "end": 37.143
+    },
+    {
+     "w": "Forum",
+     "start": 37.143,
+     "end": 37.623
+    },
+    {
+     "w": "puts",
+     "start": 37.623,
+     "end": 38.323
+    },
+    {
+     "w": "AI",
+     "start": 38.323,
+     "end": 39.043
+    },
+    {
+     "w": "specialists",
+     "start": 39.043,
+     "end": 39.583
+    },
+    {
+     "w": "and",
+     "start": 39.583,
+     "end": 40.363
+    },
+    {
+     "w": "software",
+     "start": 40.363,
+     "end": 40.743
+    },
+    {
+     "w": "developers",
+     "start": 40.743,
+     "end": 41.303
+    },
+    {
+     "w": "among",
+     "start": 41.303,
+     "end": 42.003
+    },
+    {
+     "w": "the",
+     "start": 42.003,
+     "end": 42.203
+    },
+    {
+     "w": "fastest-growing",
+     "start": 42.244,
+     "end": 42.613
+    },
+    {
+     "w": "jobs.",
+     "start": 43.023,
+     "end": 43.443
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Which part of your code would you trust an AI to write?",
+   "start": 44.103,
+   "end": 47.861,
+   "words": [
+    {
+     "w": "Which",
+     "start": 44.103,
+     "end": 44.343
+    },
+    {
+     "w": "part",
+     "start": 44.343,
+     "end": 44.603
+    },
+    {
+     "w": "of",
+     "start": 44.603,
+     "end": 44.803
+    },
+    {
+     "w": "your",
+     "start": 44.803,
+     "end": 44.943
+    },
+    {
+     "w": "code",
+     "start": 44.943,
+     "end": 45.283
+    },
+    {
+     "w": "would",
+     "start": 45.283,
+     "end": 45.683
+    },
+    {
+     "w": "you",
+     "start": 45.683,
+     "end": 45.843
+    },
+    {
+     "w": "trust",
+     "start": 45.843,
+     "end": 46.123
+    },
+    {
+     "w": "an",
+     "start": 46.123,
+     "end": 46.543
+    },
+    {
+     "w": "AI",
+     "start": 46.543,
+     "end": 46.963
+    },
+    {
+     "w": "to",
+     "start": 46.963,
+     "end": 47.363
+    },
+    {
+     "w": "write?",
+     "start": 47.363,
+     "end": 47.643
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "start": 48.461,
+   "end": 57.049,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 48.461,
+     "end": 48.761
+    },
+    {
+     "w": "to",
+     "start": 48.761,
+     "end": 48.981
+    },
+    {
+     "w": "build",
+     "start": 48.981,
+     "end": 49.241
+    },
+    {
+     "w": "with",
+     "start": 49.241,
+     "end": 49.561
+    },
+    {
+     "w": "generative",
+     "start": 49.561,
+     "end": 50.361
+    },
+    {
+     "w": "AI,",
+     "start": 50.361,
+     "end": 50.841
+    },
+    {
+     "w": "from",
+     "start": 50.841,
+     "end": 51.501
+    },
+    {
+     "w": "prompts",
+     "start": 51.501,
+     "end": 51.981
+    },
+    {
+     "w": "to",
+     "start": 51.981,
+     "end": 52.421
+    },
+    {
+     "w": "agents.",
+     "start": 52.421,
+     "end": 52.901
+    },
+    {
+     "w": "The",
+     "start": 53.561,
+     "end": 53.781
+    },
+    {
+     "w": "full",
+     "start": 53.781,
+     "end": 54.061
+    },
+    {
+     "w": "course",
+     "start": 54.061,
+     "end": 54.481
+    },
+    {
+     "w": "is",
+     "start": 54.481,
+     "end": 54.741
+    },
+    {
+     "w": "on",
+     "start": 54.741,
+     "end": 54.901
+    },
+    {
+     "w": "the",
+     "start": 54.901,
+     "end": 55.101
+    },
+    {
+     "w": "Gennoor",
+     "start": 55.146,
+     "end": 55.551
+    },
+    {
+     "w": "Tech",
+     "start": 56.001,
+     "end": 56.321
+    },
+    {
+     "w": "channel.",
+     "start": 56.321,
+     "end": 56.801
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Generative AI for Engineers playlist.",
+   "start": 57.399,
+   "end": 61.519,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 57.399,
+     "end": 57.939
+    },
+    {
+     "w": "and",
+     "start": 57.939,
+     "end": 58.459
+    },
+    {
+     "w": "open",
+     "start": 58.459,
+     "end": 58.759
+    },
+    {
+     "w": "the",
+     "start": 58.759,
+     "end": 58.959
+    },
+    {
+     "w": "Generative",
+     "start": 58.959,
+     "end": 59.479
+    },
+    {
+     "w": "AI",
+     "start": 59.479,
+     "end": 59.999
+    },
+    {
+     "w": "for",
+     "start": 59.999,
+     "end": 60.319
+    },
+    {
+     "w": "Engineers",
+     "start": 60.319,
+     "end": 60.779
+    },
+    {
+     "w": "playlist.",
+     "start": 60.779,
+     "end": 61.159
+    }
+   ]
+  }
+ ]
+}

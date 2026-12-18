@@ -1,0 +1,44 @@
+{
+ "film": "really-30",
+ "narration": "b8bea44ce3cba57a",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 3,
+  "l03": 3,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l02",
+   "text": "Researchers from Microsoft and Harvard ran a six-month test, across 66 companies and 7,137 office workers.",
+   "heard": "Researchers from Microsoft and Harvard ran a six -month test across 66 companies and 7 ,137 office workers.",
+   "words_off": 2
+  },
+  {
+   "line": "l03",
+   "text": "Before, the average worker spent 11.7 hours a week on email. After, the people who used the AI tool spent two hours less.",
+   "heard": "Before, the average worker spent 11 .7 hours a week on email. After, the people who used the AI tool spent 2 hours less.",
+   "words_off": 3
+  },
+  {
+   "line": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build agents that do real work with a person in charge. The full course is on the Genua Tech Channel.",
+   "words_off": 1
+  }
+ ]
+}
