@@ -1,0 +1,732 @@
+{
+ "film": "really-17",
+ "duration": 69.699,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Myth: most AI projects already pay off.",
+   "start": 0.5,
+   "end": 4.754,
+   "words": [
+    {
+     "w": "Myth:",
+     "start": 0.5,
+     "end": 0.88
+    },
+    {
+     "w": "most",
+     "start": 1.68,
+     "end": 1.92
+    },
+    {
+     "w": "AI",
+     "start": 1.92,
+     "end": 2.72
+    },
+    {
+     "w": "projects",
+     "start": 2.72,
+     "end": 3.46
+    },
+    {
+     "w": "already",
+     "start": 3.46,
+     "end": 3.98
+    },
+    {
+     "w": "pay",
+     "start": 3.98,
+     "end": 4.3
+    },
+    {
+     "w": "off.",
+     "start": 4.3,
+     "end": 4.62
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "MIT's NANDA team looked at over 300 AI projects, and asked 153 senior leaders.",
+   "start": 5.104,
+   "end": 13.784,
+   "words": [
+    {
+     "w": "MIT's",
+     "start": 5.104,
+     "end": 6.044
+    },
+    {
+     "w": "NANDA",
+     "start": 6.044,
+     "end": 6.644
+    },
+    {
+     "w": "team",
+     "start": 6.644,
+     "end": 6.984
+    },
+    {
+     "w": "looked",
+     "start": 6.984,
+     "end": 7.764
+    },
+    {
+     "w": "at",
+     "start": 7.764,
+     "end": 8.044
+    },
+    {
+     "w": "over",
+     "start": 8.044,
+     "end": 8.384
+    },
+    {
+     "w": "300",
+     "start": 8.384,
+     "end": 9.024
+    },
+    {
+     "w": "AI",
+     "start": 9.024,
+     "end": 9.784
+    },
+    {
+     "w": "projects,",
+     "start": 9.784,
+     "end": 10.284
+    },
+    {
+     "w": "and",
+     "start": 10.284,
+     "end": 10.964
+    },
+    {
+     "w": "asked",
+     "start": 10.964,
+     "end": 11.364
+    },
+    {
+     "w": "153",
+     "start": 11.364,
+     "end": 12.304
+    },
+    {
+     "w": "senior",
+     "start": 12.304,
+     "end": 13.044
+    },
+    {
+     "w": "leaders.",
+     "start": 13.044,
+     "end": 13.444
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Fact: 95% of organisations were getting zero return.",
+   "start": 14.134,
+   "end": 19.53,
+   "words": [
+    {
+     "w": "Fact:",
+     "start": 14.134,
+     "end": 14.574
+    },
+    {
+     "w": "95%",
+     "start": 15.114,
+     "end": 15.734
+    },
+    {
+     "w": "of",
+     "start": 16.114,
+     "end": 16.334
+    },
+    {
+     "w": "organisations",
+     "start": 16.367,
+     "end": 16.664
+    },
+    {
+     "w": "were",
+     "start": 16.994,
+     "end": 17.754
+    },
+    {
+     "w": "getting",
+     "start": 17.754,
+     "end": 18.174
+    },
+    {
+     "w": "zero",
+     "start": 18.174,
+     "end": 18.814
+    },
+    {
+     "w": "return.",
+     "start": 18.814,
+     "end": 19.294
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "That is after $30\u201340 billion of company spending on generative AI.",
+   "start": 19.88,
+   "end": 26.222,
+   "words": [
+    {
+     "w": "That",
+     "start": 19.88,
+     "end": 20.16
+    },
+    {
+     "w": "is",
+     "start": 20.16,
+     "end": 20.46
+    },
+    {
+     "w": "after",
+     "start": 20.7,
+     "end": 21.04
+    },
+    {
+     "w": "$30\u201340",
+     "start": 21.089,
+     "end": 21.53
+    },
+    {
+     "w": "billion",
+     "start": 22.02,
+     "end": 22.42
+    },
+    {
+     "w": "of",
+     "start": 22.88,
+     "end": 23.24
+    },
+    {
+     "w": "company",
+     "start": 23.24,
+     "end": 23.58
+    },
+    {
+     "w": "spending",
+     "start": 23.58,
+     "end": 24.06
+    },
+    {
+     "w": "on",
+     "start": 24.06,
+     "end": 24.58
+    },
+    {
+     "w": "generative",
+     "start": 24.58,
+     "end": 25.3
+    },
+    {
+     "w": "AI.",
+     "start": 25.3,
+     "end": 25.8
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "A year later, McKinsey found only 37% see any boost to profit from AI.",
+   "start": 26.572,
+   "end": 33.183,
+   "words": [
+    {
+     "w": "A",
+     "start": 26.572,
+     "end": 26.752
+    },
+    {
+     "w": "year",
+     "start": 26.752,
+     "end": 26.972
+    },
+    {
+     "w": "later,",
+     "start": 26.972,
+     "end": 27.432
+    },
+    {
+     "w": "McKinsey",
+     "start": 27.732,
+     "end": 28.152
+    },
+    {
+     "w": "found",
+     "start": 28.152,
+     "end": 28.512
+    },
+    {
+     "w": "only",
+     "start": 28.512,
+     "end": 28.992
+    },
+    {
+     "w": "37%",
+     "start": 28.992,
+     "end": 30.332
+    },
+    {
+     "w": "see",
+     "start": 30.332,
+     "end": 30.812
+    },
+    {
+     "w": "any",
+     "start": 30.812,
+     "end": 31.172
+    },
+    {
+     "w": "boost",
+     "start": 31.172,
+     "end": 31.472
+    },
+    {
+     "w": "to",
+     "start": 31.472,
+     "end": 31.732
+    },
+    {
+     "w": "profit",
+     "start": 31.732,
+     "end": 32.032
+    },
+    {
+     "w": "from",
+     "start": 32.032,
+     "end": 32.392
+    },
+    {
+     "w": "AI.",
+     "start": 32.392,
+     "end": 32.772
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "One clue from MIT: tools bought from specialists reached real use about twice as often as tools built in-house.",
+   "start": 33.533,
+   "end": 42.24,
+   "words": [
+    {
+     "w": "One",
+     "start": 33.533,
+     "end": 33.753
+    },
+    {
+     "w": "clue",
+     "start": 33.753,
+     "end": 34.073
+    },
+    {
+     "w": "from",
+     "start": 34.073,
+     "end": 34.393
+    },
+    {
+     "w": "MIT:",
+     "start": 34.393,
+     "end": 35.013
+    },
+    {
+     "w": "tools",
+     "start": 35.933,
+     "end": 35.933
+    },
+    {
+     "w": "bought",
+     "start": 35.933,
+     "end": 36.293
+    },
+    {
+     "w": "from",
+     "start": 36.293,
+     "end": 36.553
+    },
+    {
+     "w": "specialists",
+     "start": 36.553,
+     "end": 37.113
+    },
+    {
+     "w": "reached",
+     "start": 37.113,
+     "end": 38.013
+    },
+    {
+     "w": "real",
+     "start": 38.013,
+     "end": 38.513
+    },
+    {
+     "w": "use",
+     "start": 38.513,
+     "end": 39.073
+    },
+    {
+     "w": "about",
+     "start": 39.073,
+     "end": 39.413
+    },
+    {
+     "w": "twice",
+     "start": 39.413,
+     "end": 39.753
+    },
+    {
+     "w": "as",
+     "start": 39.753,
+     "end": 39.993
+    },
+    {
+     "w": "often",
+     "start": 39.993,
+     "end": 40.353
+    },
+    {
+     "w": "as",
+     "start": 40.353,
+     "end": 40.653
+    },
+    {
+     "w": "tools",
+     "start": 40.653,
+     "end": 40.973
+    },
+    {
+     "w": "built",
+     "start": 40.973,
+     "end": 41.313
+    },
+    {
+     "w": "in-house.",
+     "start": 41.359,
+     "end": 41.777
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "So start with one real process. Put a number on it. Then grow.",
+   "start": 42.59,
+   "end": 48.018,
+   "words": [
+    {
+     "w": "So",
+     "start": 42.59,
+     "end": 42.79
+    },
+    {
+     "w": "start",
+     "start": 42.79,
+     "end": 43.25
+    },
+    {
+     "w": "with",
+     "start": 43.25,
+     "end": 43.61
+    },
+    {
+     "w": "one",
+     "start": 43.61,
+     "end": 44.01
+    },
+    {
+     "w": "real",
+     "start": 44.01,
+     "end": 44.47
+    },
+    {
+     "w": "process.",
+     "start": 44.47,
+     "end": 45.03
+    },
+    {
+     "w": "Put",
+     "start": 45.55,
+     "end": 45.71
+    },
+    {
+     "w": "a",
+     "start": 45.71,
+     "end": 45.89
+    },
+    {
+     "w": "number",
+     "start": 45.89,
+     "end": 46.09
+    },
+    {
+     "w": "on",
+     "start": 46.09,
+     "end": 46.43
+    },
+    {
+     "w": "it.",
+     "start": 46.43,
+     "end": 46.87
+    },
+    {
+     "w": "Then",
+     "start": 47.01,
+     "end": 47.35
+    },
+    {
+     "w": "grow.",
+     "start": 47.35,
+     "end": 47.81
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Could you show what your AI spend earned last year?",
+   "start": 48.368,
+   "end": 52.072,
+   "words": [
+    {
+     "w": "Could",
+     "start": 48.368,
+     "end": 48.548
+    },
+    {
+     "w": "you",
+     "start": 48.548,
+     "end": 48.748
+    },
+    {
+     "w": "show",
+     "start": 48.748,
+     "end": 49.088
+    },
+    {
+     "w": "what",
+     "start": 49.088,
+     "end": 49.588
+    },
+    {
+     "w": "your",
+     "start": 49.588,
+     "end": 49.808
+    },
+    {
+     "w": "AI",
+     "start": 49.808,
+     "end": 50.228
+    },
+    {
+     "w": "spend",
+     "start": 50.228,
+     "end": 50.628
+    },
+    {
+     "w": "earned",
+     "start": 50.628,
+     "end": 51.088
+    },
+    {
+     "w": "last",
+     "start": 51.088,
+     "end": 51.508
+    },
+    {
+     "w": "year?",
+     "start": 51.508,
+     "end": 51.828
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "start": 52.672,
+   "end": 61.042,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 52.672,
+     "end": 52.992
+    },
+    {
+     "w": "to",
+     "start": 52.992,
+     "end": 53.212
+    },
+    {
+     "w": "build",
+     "start": 53.212,
+     "end": 53.532
+    },
+    {
+     "w": "agents",
+     "start": 53.532,
+     "end": 54.072
+    },
+    {
+     "w": "that",
+     "start": 54.072,
+     "end": 54.452
+    },
+    {
+     "w": "do",
+     "start": 54.452,
+     "end": 54.712
+    },
+    {
+     "w": "real",
+     "start": 54.712,
+     "end": 55.052
+    },
+    {
+     "w": "work,",
+     "start": 55.052,
+     "end": 55.452
+    },
+    {
+     "w": "with",
+     "start": 55.452,
+     "end": 55.932
+    },
+    {
+     "w": "a",
+     "start": 55.932,
+     "end": 56.072
+    },
+    {
+     "w": "person",
+     "start": 56.072,
+     "end": 56.392
+    },
+    {
+     "w": "in",
+     "start": 56.392,
+     "end": 56.692
+    },
+    {
+     "w": "charge.",
+     "start": 56.692,
+     "end": 57.172
+    },
+    {
+     "w": "The",
+     "start": 58.152,
+     "end": 58.312
+    },
+    {
+     "w": "full",
+     "start": 58.312,
+     "end": 58.552
+    },
+    {
+     "w": "course",
+     "start": 58.552,
+     "end": 58.952
+    },
+    {
+     "w": "is",
+     "start": 58.952,
+     "end": 59.212
+    },
+    {
+     "w": "on",
+     "start": 59.212,
+     "end": 59.372
+    },
+    {
+     "w": "the",
+     "start": 59.372,
+     "end": 59.532
+    },
+    {
+     "w": "Gennoor",
+     "start": 59.532,
+     "end": 60.092
+    },
+    {
+     "w": "Tech",
+     "start": 60.092,
+     "end": 60.372
+    },
+    {
+     "w": "channel.",
+     "start": 60.372,
+     "end": 60.772
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist.",
+   "start": 61.392,
+   "end": 65.999,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 61.392,
+     "end": 62.032
+    },
+    {
+     "w": "and",
+     "start": 62.032,
+     "end": 62.612
+    },
+    {
+     "w": "open",
+     "start": 62.612,
+     "end": 62.952
+    },
+    {
+     "w": "the",
+     "start": 62.952,
+     "end": 63.232
+    },
+    {
+     "w": "AI",
+     "start": 63.232,
+     "end": 63.612
+    },
+    {
+     "w": "Agents",
+     "start": 63.612,
+     "end": 64.052
+    },
+    {
+     "w": "That",
+     "start": 64.052,
+     "end": 64.372
+    },
+    {
+     "w": "Run",
+     "start": 64.372,
+     "end": 64.632
+    },
+    {
+     "w": "a",
+     "start": 64.632,
+     "end": 64.872
+    },
+    {
+     "w": "Business",
+     "start": 64.872,
+     "end": 65.172
+    },
+    {
+     "w": "playlist.",
+     "start": 65.172,
+     "end": 65.632
+    }
+   ]
+  }
+ ]
+}
