@@ -1,0 +1,722 @@
+{
+ "film": "really-50",
+ "duration": 64.775,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "A cheat sheet that draws itself. Save it for later.",
+   "start": 0.5,
+   "end": 4.473,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.5,
+     "end": 0.68
+    },
+    {
+     "w": "cheat",
+     "start": 0.68,
+     "end": 0.92
+    },
+    {
+     "w": "sheet",
+     "start": 0.92,
+     "end": 1.26
+    },
+    {
+     "w": "that",
+     "start": 1.26,
+     "end": 1.66
+    },
+    {
+     "w": "draws",
+     "start": 1.66,
+     "end": 1.98
+    },
+    {
+     "w": "itself.",
+     "start": 1.98,
+     "end": 2.6
+    },
+    {
+     "w": "Save",
+     "start": 3.46,
+     "end": 3.56
+    },
+    {
+     "w": "it",
+     "start": 3.56,
+     "end": 3.74
+    },
+    {
+     "w": "for",
+     "start": 3.74,
+     "end": 3.92
+    },
+    {
+     "w": "later.",
+     "start": 3.92,
+     "end": 4.2
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "An AI agent calls a tool, and the call fails. Do you try again?",
+   "start": 4.823,
+   "end": 10.183,
+   "words": [
+    {
+     "w": "An",
+     "start": 4.823,
+     "end": 5.083
+    },
+    {
+     "w": "AI",
+     "start": 5.083,
+     "end": 5.583
+    },
+    {
+     "w": "agent",
+     "start": 5.583,
+     "end": 5.943
+    },
+    {
+     "w": "calls",
+     "start": 5.943,
+     "end": 6.343
+    },
+    {
+     "w": "a",
+     "start": 6.343,
+     "end": 6.583
+    },
+    {
+     "w": "tool,",
+     "start": 6.583,
+     "end": 6.903
+    },
+    {
+     "w": "and",
+     "start": 6.903,
+     "end": 7.303
+    },
+    {
+     "w": "the",
+     "start": 7.303,
+     "end": 7.443
+    },
+    {
+     "w": "call",
+     "start": 7.443,
+     "end": 7.723
+    },
+    {
+     "w": "fails.",
+     "start": 7.723,
+     "end": 8.203
+    },
+    {
+     "w": "Do",
+     "start": 9.043,
+     "end": 9.163
+    },
+    {
+     "w": "you",
+     "start": 9.163,
+     "end": 9.303
+    },
+    {
+     "w": "try",
+     "start": 9.303,
+     "end": 9.583
+    },
+    {
+     "w": "again?",
+     "start": 9.583,
+     "end": 9.923
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Error 400: don't. The request itself is wrong. Fix the input.",
+   "start": 10.533,
+   "end": 15.852,
+   "words": [
+    {
+     "w": "Error",
+     "start": 10.533,
+     "end": 10.853
+    },
+    {
+     "w": "400:",
+     "start": 10.853,
+     "end": 11.653
+    },
+    {
+     "w": "don't.",
+     "start": 12.013,
+     "end": 12.493
+    },
+    {
+     "w": "The",
+     "start": 12.793,
+     "end": 12.873
+    },
+    {
+     "w": "request",
+     "start": 12.873,
+     "end": 13.253
+    },
+    {
+     "w": "itself",
+     "start": 13.253,
+     "end": 13.693
+    },
+    {
+     "w": "is",
+     "start": 13.693,
+     "end": 14.033
+    },
+    {
+     "w": "wrong.",
+     "start": 14.033,
+     "end": 14.333
+    },
+    {
+     "w": "Fix",
+     "start": 14.793,
+     "end": 14.913
+    },
+    {
+     "w": "the",
+     "start": 14.913,
+     "end": 15.173
+    },
+    {
+     "w": "input.",
+     "start": 15.173,
+     "end": 15.573
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "429, or 503: busy, or down for a moment. Try again, and wait a little longer each time.",
+   "start": 16.202,
+   "end": 25.214,
+   "words": [
+    {
+     "w": "429,",
+     "start": 16.202,
+     "end": 17.322
+    },
+    {
+     "w": "or",
+     "start": 17.322,
+     "end": 18.162
+    },
+    {
+     "w": "503:",
+     "start": 18.162,
+     "end": 18.942
+    },
+    {
+     "w": "busy,",
+     "start": 19.662,
+     "end": 19.922
+    },
+    {
+     "w": "or",
+     "start": 19.922,
+     "end": 20.642
+    },
+    {
+     "w": "down",
+     "start": 20.642,
+     "end": 21.022
+    },
+    {
+     "w": "for",
+     "start": 21.022,
+     "end": 21.302
+    },
+    {
+     "w": "a",
+     "start": 21.302,
+     "end": 21.462
+    },
+    {
+     "w": "moment.",
+     "start": 21.462,
+     "end": 21.742
+    },
+    {
+     "w": "Try",
+     "start": 22.302,
+     "end": 22.462
+    },
+    {
+     "w": "again,",
+     "start": 22.462,
+     "end": 22.842
+    },
+    {
+     "w": "and",
+     "start": 22.842,
+     "end": 23.322
+    },
+    {
+     "w": "wait",
+     "start": 23.322,
+     "end": 23.582
+    },
+    {
+     "w": "a",
+     "start": 23.582,
+     "end": 23.822
+    },
+    {
+     "w": "little",
+     "start": 23.822,
+     "end": 23.982
+    },
+    {
+     "w": "longer",
+     "start": 23.982,
+     "end": 24.402
+    },
+    {
+     "w": "each",
+     "start": 24.402,
+     "end": 24.742
+    },
+    {
+     "w": "time.",
+     "start": 24.742,
+     "end": 25.102
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Give the whole call a time budget. In the course, 500 milliseconds, retries included. Then fall back.",
+   "start": 25.564,
+   "end": 34.264,
+   "words": [
+    {
+     "w": "Give",
+     "start": 25.564,
+     "end": 25.824
+    },
+    {
+     "w": "the",
+     "start": 25.824,
+     "end": 26.024
+    },
+    {
+     "w": "whole",
+     "start": 26.024,
+     "end": 26.344
+    },
+    {
+     "w": "call",
+     "start": 26.344,
+     "end": 26.764
+    },
+    {
+     "w": "a",
+     "start": 26.764,
+     "end": 27.104
+    },
+    {
+     "w": "time",
+     "start": 27.104,
+     "end": 27.444
+    },
+    {
+     "w": "budget.",
+     "start": 27.444,
+     "end": 27.824
+    },
+    {
+     "w": "In",
+     "start": 28.384,
+     "end": 28.584
+    },
+    {
+     "w": "the",
+     "start": 28.584,
+     "end": 28.724
+    },
+    {
+     "w": "course,",
+     "start": 28.724,
+     "end": 29.084
+    },
+    {
+     "w": "500",
+     "start": 29.504,
+     "end": 30.224
+    },
+    {
+     "w": "milliseconds,",
+     "start": 30.224,
+     "end": 30.784
+    },
+    {
+     "w": "retries",
+     "start": 30.784,
+     "end": 31.924
+    },
+    {
+     "w": "included.",
+     "start": 31.924,
+     "end": 32.524
+    },
+    {
+     "w": "Then",
+     "start": 33.124,
+     "end": 33.384
+    },
+    {
+     "w": "fall",
+     "start": 33.384,
+     "end": 33.664
+    },
+    {
+     "w": "back.",
+     "start": 33.664,
+     "end": 34.044
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Five failures in a row? Stop calling it for 30 seconds, then try once.",
+   "start": 34.614,
+   "end": 39.863,
+   "words": [
+    {
+     "w": "Five",
+     "start": 34.614,
+     "end": 35.014
+    },
+    {
+     "w": "failures",
+     "start": 35.014,
+     "end": 35.494
+    },
+    {
+     "w": "in",
+     "start": 35.494,
+     "end": 35.814
+    },
+    {
+     "w": "a",
+     "start": 35.814,
+     "end": 35.954
+    },
+    {
+     "w": "row?",
+     "start": 35.954,
+     "end": 36.174
+    },
+    {
+     "w": "Stop",
+     "start": 36.634,
+     "end": 36.874
+    },
+    {
+     "w": "calling",
+     "start": 36.874,
+     "end": 37.254
+    },
+    {
+     "w": "it",
+     "start": 37.254,
+     "end": 37.434
+    },
+    {
+     "w": "for",
+     "start": 37.434,
+     "end": 37.614
+    },
+    {
+     "w": "30",
+     "start": 37.614,
+     "end": 37.934
+    },
+    {
+     "w": "seconds,",
+     "start": 37.934,
+     "end": 38.334
+    },
+    {
+     "w": "then",
+     "start": 38.674,
+     "end": 38.854
+    },
+    {
+     "w": "try",
+     "start": 38.854,
+     "end": 39.154
+    },
+    {
+     "w": "once.",
+     "start": 39.154,
+     "end": 39.514
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "That last one is called a circuit breaker. Pause, and take your screenshot.",
+   "start": 40.213,
+   "end": 45.235,
+   "words": [
+    {
+     "w": "That",
+     "start": 40.213,
+     "end": 40.473
+    },
+    {
+     "w": "last",
+     "start": 40.473,
+     "end": 40.773
+    },
+    {
+     "w": "one",
+     "start": 40.773,
+     "end": 41.053
+    },
+    {
+     "w": "is",
+     "start": 41.053,
+     "end": 41.353
+    },
+    {
+     "w": "called",
+     "start": 41.353,
+     "end": 41.653
+    },
+    {
+     "w": "a",
+     "start": 41.653,
+     "end": 41.813
+    },
+    {
+     "w": "circuit",
+     "start": 41.813,
+     "end": 42.113
+    },
+    {
+     "w": "breaker.",
+     "start": 42.113,
+     "end": 42.613
+    },
+    {
+     "w": "Pause,",
+     "start": 43.333,
+     "end": 43.493
+    },
+    {
+     "w": "and",
+     "start": 43.493,
+     "end": 44.033
+    },
+    {
+     "w": "take",
+     "start": 44.033,
+     "end": 44.233
+    },
+    {
+     "w": "your",
+     "start": 44.233,
+     "end": 44.433
+    },
+    {
+     "w": "screenshot.",
+     "start": 44.433,
+     "end": 44.813
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Which rule did you not know?",
+   "start": 47.235,
+   "end": 49.059,
+   "words": [
+    {
+     "w": "Which",
+     "start": 47.235,
+     "end": 47.495
+    },
+    {
+     "w": "rule",
+     "start": 47.495,
+     "end": 47.855
+    },
+    {
+     "w": "did",
+     "start": 47.855,
+     "end": 48.215
+    },
+    {
+     "w": "you",
+     "start": 48.215,
+     "end": 48.415
+    },
+    {
+     "w": "not",
+     "start": 48.415,
+     "end": 48.595
+    },
+    {
+     "w": "know?",
+     "start": 48.595,
+     "end": 48.895
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build agents that keep working when tools fail. The full AI-500 course is on our channel.",
+   "start": 49.659,
+   "end": 57.025,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 49.659,
+     "end": 49.959
+    },
+    {
+     "w": "to",
+     "start": 49.959,
+     "end": 50.179
+    },
+    {
+     "w": "build",
+     "start": 50.179,
+     "end": 50.419
+    },
+    {
+     "w": "agents",
+     "start": 50.419,
+     "end": 50.919
+    },
+    {
+     "w": "that",
+     "start": 50.919,
+     "end": 51.259
+    },
+    {
+     "w": "keep",
+     "start": 51.259,
+     "end": 51.479
+    },
+    {
+     "w": "working",
+     "start": 51.479,
+     "end": 51.979
+    },
+    {
+     "w": "when",
+     "start": 51.979,
+     "end": 52.379
+    },
+    {
+     "w": "tools",
+     "start": 52.379,
+     "end": 52.739
+    },
+    {
+     "w": "fail.",
+     "start": 52.739,
+     "end": 53.139
+    },
+    {
+     "w": "The",
+     "start": 54.139,
+     "end": 54.179
+    },
+    {
+     "w": "full",
+     "start": 54.179,
+     "end": 54.419
+    },
+    {
+     "w": "AI-500",
+     "start": 54.47,
+     "end": 54.929
+    },
+    {
+     "w": "course",
+     "start": 55.439,
+     "end": 55.859
+    },
+    {
+     "w": "is",
+     "start": 55.859,
+     "end": 56.179
+    },
+    {
+     "w": "on",
+     "start": 56.179,
+     "end": 56.359
+    },
+    {
+     "w": "our",
+     "start": 56.359,
+     "end": 56.519
+    },
+    {
+     "w": "channel.",
+     "start": 56.519,
+     "end": 56.819
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-500 playlist.",
+   "start": 57.375,
+   "end": 61.075,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 57.375,
+     "end": 57.935
+    },
+    {
+     "w": "and",
+     "start": 57.935,
+     "end": 58.535
+    },
+    {
+     "w": "open",
+     "start": 58.535,
+     "end": 58.955
+    },
+    {
+     "w": "the",
+     "start": 58.955,
+     "end": 59.195
+    },
+    {
+     "w": "AI-500",
+     "start": 59.241,
+     "end": 59.655
+    },
+    {
+     "w": "playlist.",
+     "start": 60.115,
+     "end": 60.655
+    }
+   ]
+  }
+ ]
+}
