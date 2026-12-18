@@ -43,3 +43,4 @@ for who, voices in VOICES.items():
         report[cfg] = {'who': who, 'mean_wer': round(float(np.mean([r['wer'] for r in rows])), 4), 'lines': rows}
 json.dump(report, open(os.path.join(out, 'report.json'), 'w'), indent=1)
 for k, r in report.items(): print(k, r['who'], r['mean_wer'])
+
