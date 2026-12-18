@@ -1,0 +1,168 @@
+{
+ "film": "really-20",
+ "about": "Your Job in 2030, 2: software engineer. Gartner, 3 October 2024: generative AI will require 80% of the engineering workforce to upskill through 2027; 'Building AI-empowered software will demand a new breed of software professional, the AI engineer.' Stanford HAI AI Index 2026, Economy chapter: for software developers and customer support agents, 'Headcounts fell for ages 22–25 in both jobs, while most older groups grew.' WEF Future of Jobs Report 2025 (7 January 2025): AI and machine learning specialists and software and applications developers are among the fastest-growing jobs.",
+ "series": "Your Job in 2030",
+ "num": "2",
+ "theme": "ide",
+ "courseName": "Generative AI for Engineers",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "C",
+  "mode": "dorian",
+  "bpm": 116,
+  "lead": "pluck",
+  "pad": "space",
+  "drums": "glitch",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Your job in twenty thirty: software engineer.",
+   "words": "Your job in 2030: software engineer.",
+   "key": [
+    "software",
+    "engineer."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "code",
+    "ai": false,
+    "label": "Writing every line by hand"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Gartner says generative A I will require eighty percent of engineers to learn new skills, by twenty twenty seven.",
+   "words": "Gartner says generative AI will require 80% of engineers to learn new skills, by 2027.",
+   "key": [
+    "80%"
+   ],
+   "source": "Gartner, 3 October 2024",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 80,
+    "suffix": "%",
+    "label": "of engineers will need new skills by 2027",
+    "n": 10,
+    "lit": 8,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In its own words:",
+   "vis": {
+    "kind": "quote",
+    "head": "Word for word",
+    "text": "Building AI-empowered software will demand a new breed of software professional, the AI engineer.",
+    "by": "Gartner, October 2024"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "a new kind of software professional: the A I engineer.",
+   "words": "a new kind of software professional: the AI engineer.",
+   "key": [
+    "AI",
+    "engineer."
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "And the youngest feel it first. Stanford's A I Index found the number of developers aged twenty two to twenty five fell, while most older groups grew.",
+   "words": "And the youngest feel it first. Stanford's AI Index found the number of developers aged 22 to 25 fell, while most older groups grew.",
+   "key": [
+    "22",
+    "25",
+    "fell,"
+   ],
+   "source": "Stanford AI Index 2026",
+   "mood": "dark",
+   "vis": {
+    "kind": "hero",
+    "state": "people",
+    "n": 8,
+    "lit": 2,
+    "label": "Ages 22 to 25: fewer"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So the job changes: less typing every line yourself, more building with A I models, and checking what they write.",
+   "words": "So the job changes: less typing every line yourself, more building with AI models, and checking what they write.",
+   "key": [
+    "building",
+    "checking"
+   ],
+   "vis": {
+    "kind": "jobcard",
+    "role": "Software engineer",
+    "icon": "terminal",
+    "less": [
+     "Typing every line",
+     "Boilerplate code"
+    ],
+    "more": [
+     "Building with AI models",
+     "Checking what AI writes",
+     "Designing agents"
+    ],
+    "moreAt": {
+     "line": "l06",
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "The World Economic Forum puts A I specialists and software developers among the fastest growing jobs.",
+   "words": "The World Economic Forum puts AI specialists and software developers among the fastest-growing jobs.",
+   "key": [
+    "fastest-growing"
+   ],
+   "source": "WEF Future of Jobs Report 2025",
+   "vis": {
+    "kind": "hero",
+    "state": "code",
+    "ai": true,
+    "label": "Among the fastest-growing jobs"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which part of your code would you trust an A I to write?",
+   "words": "Which part of your code would you trust an AI to write?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build with generative A I, from prompts to agents. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Generative A I for Engineers playlist.",
+   "words": "Subscribe, and open the Generative AI for Engineers playlist."
+  }
+ ]
+}

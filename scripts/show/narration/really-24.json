@@ -1,0 +1,153 @@
+{
+ "film": "really-24",
+ "about": "One Number 3: 19,000. Microsoft FY27 Q1 earnings call, 28 October 2026, Satya Nadella: 'Over 19,000 customers now use Foundry and Fabric, as enterprises connect and operate agents over real-time operational, analytical, and unstructured data'; 'We now have over 120,000 Foundry customers'; 'Over 50 million agents are now in the registry, up over 30 percent quarter over quarter.' McKinsey, 'The state of AI', 25 August 2026: 40% of respondents from large organisations report scaling AI agents, up from 27% last year.",
+ "series": "One Number",
+ "num": "3",
+ "theme": "nineteen",
+ "courseName": "Real-time AI on Microsoft Fabric",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "dorian",
+  "bpm": 114,
+  "lead": "rhodes",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "One number: nineteen thousand.",
+   "words": "One number: 19,000.",
+   "key": [
+    "19,000."
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 19000,
+    "label": "companies",
+    "dur": 1.3
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "That is how many customers Microsoft says now use Foundry and Fabric together, to run A I agents on live business data.",
+   "words": "That is how many customers Microsoft says now use Foundry and Fabric together, to run AI agents on live business data.",
+   "key": [
+    "live"
+   ],
+   "source": "Microsoft earnings call, 28 October 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "stream",
+    "n": 3,
+    "label": "Agents on live business data"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Microsoft also says over fifty million agents are now in its registry, up more than thirty percent in three months.",
+   "words": "Microsoft also says over 50 million agents are now in its registry, up more than 30% in three months.",
+   "key": [
+    "50",
+    "million"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 50,
+    "suffix": "M",
+    "label": "agents in Microsoft's registry, up over 30% in a quarter"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "And McKinsey found forty percent of large companies are now scaling A I agents, up from twenty seven percent a year before.",
+   "words": "And McKinsey found 40% of large companies are now scaling AI agents, up from 27% a year before.",
+   "key": [
+    "40%"
+   ],
+   "source": "McKinsey, The state of AI, 25 August 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "chart",
+    "points": [
+     [
+      "2025",
+      27
+     ],
+     [
+      "2026",
+      40
+     ]
+    ],
+    "suffix": "%",
+    "max": 50,
+    "label": "Large companies scaling agents"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "But an agent is only as good as the data it sees. If it reads last month's numbers, it gives last month's answers.",
+   "key": [
+    "last",
+    "month's",
+    "answers."
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "stamp",
+    "word": "Old data",
+    "sub": "means old answers"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "That is why live data is the skill to learn now.",
+   "key": [
+    "live",
+    "data"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "stream",
+    "n": 3,
+    "label": "Live data, then AI"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Would your agent see today's numbers, or last month's?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build real-time A I on your own data. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build real-time AI on your own data. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Real-time A I on Microsoft Fabric playlist.",
+   "words": "Subscribe, and open the Real-time AI on Microsoft Fabric playlist."
+  }
+ ]
+}

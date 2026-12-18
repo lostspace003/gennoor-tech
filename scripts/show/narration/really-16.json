@@ -1,0 +1,183 @@
+{
+ "film": "really-16",
+ "about": "Myth vs Fact 1. Yale Budget Lab, 'Evaluating the Impact of AI on the Labor Market: Current State of Affairs', 1 October 2025: 'the broader labor market has not experienced a discernible disruption since ChatGPT's release 33 months ago'; 'The job mix for AI appears to be changing faster than it has in the past, although not markedly so.' McKinsey, 'The state of AI', 25 August 2026, 1,719 respondents in 97 countries: 39% expect AI to decrease their organisation's headcount over the next year; 14% of respondents from organisations using AI report that AI contributed to an overall decline in workforce size.",
+ "series": "Myth vs Fact",
+ "num": "1",
+ "theme": "verdict",
+ "courseName": "Generative AI for Engineers",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "minor",
+  "bpm": 104,
+  "lead": "piano",
+  "pad": "strings",
+  "drums": "soft",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Myth: A I is already wiping out jobs.",
+   "words": "Myth: AI is already wiping out jobs.",
+   "key": [
+    "wiping",
+    "out"
+   ],
+   "vis": {
+    "kind": "versus",
+    "show": "myth",
+    "myth": "AI is already wiping out jobs"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Yale's Budget Lab checked the American job market, in the thirty three months after ChatGPT came out.",
+   "words": "Yale's Budget Lab checked the American job market, in the 33 months after ChatGPT came out.",
+   "key": [
+    "33",
+    "months"
+   ],
+   "source": "Yale Budget Lab, 1 October 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "What Yale checked",
+    "rows": [
+     [
+      "Who",
+      "Yale Budget Lab"
+     ],
+     [
+      "Where",
+      "US jobs"
+     ],
+     [
+      "Period",
+      "33 months",
+      true
+     ],
+     [
+      "Since",
+      "ChatGPT"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Fact: it found no clear disruption to jobs overall.",
+   "key": [
+    "no",
+    "clear"
+   ],
+   "vis": {
+    "kind": "versus",
+    "show": "fact",
+    "myth": "AI is already wiping out jobs",
+    "fact": "No clear disruption to jobs overall, 33 months after ChatGPT"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "What is changing is the mix of jobs, a little faster than in past waves of technology. But not by much.",
+   "key": [
+    "mix"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "people",
+    "n": 9,
+    "lit": 3,
+    "robotLit": false,
+    "label": "The mix changes, a little faster"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "And in McKinsey's survey this August, thirty nine percent expect A I to shrink their company's headcount next year.",
+   "words": "And in McKinsey's survey this August, 39% expect AI to shrink their company's headcount next year.",
+   "key": [
+    "39%"
+   ],
+   "source": "McKinsey, The state of AI, 25 August 2026",
+   "mood": "dark",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 39,
+    "suffix": "%",
+    "label": "expect AI to shrink their company's headcount next year",
+    "n": 20,
+    "lit": 8,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "But only fourteen percent say A I actually made their workforce smaller in the past year.",
+   "words": "But only 14% say AI actually made their workforce smaller in the past year.",
+   "key": [
+    "14%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 14,
+    "suffix": "%",
+    "label": "say AI played a part in a smaller workforce in the past year",
+    "n": 50,
+    "lit": 7,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "So the jobs are still there. The tasks inside them are what change. The people who learn to work with A I keep up.",
+   "words": "So the jobs are still there. The tasks inside them are what change. The people who learn to work with AI keep up.",
+   "key": [
+    "tasks",
+    "keep",
+    "up."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "desk",
+    "ai": true,
+    "label": "Same job, new tasks"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which part of your job will change first?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build with generative A I, from prompts to agents. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Generative A I for Engineers playlist.",
+   "words": "Subscribe, and open the Generative AI for Engineers playlist."
+  }
+ ]
+}

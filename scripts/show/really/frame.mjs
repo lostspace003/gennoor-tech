@@ -50,6 +50,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     for (const m of l.vis.msgs || []) m.at = atOf(l, m.at)
     if (l.vis.button) { const b = l.vis.button; b.at = atOf(l, b.at); if (b.onLine) b.onAt = atOf(l, { line: b.onLine, at: b.onAt || 0 }); else b.onAt = atOf(l, b.onAt) }
     if (l.vis.marks) l.vis.marks = l.vis.marks.map((m) => ({ ...m, at: atOf(l, m.at) }))
+    for (const k of ['afterAt', 'moreAt', 'factAt', 'timerAt']) if (l.vis[k] !== undefined) l.vis[k] = atOf(l, l.vis[k])
   }
 
 
@@ -118,6 +119,10 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       if (v.kind === 'forecast') { ev(s0 + 0.1, 'riser', 0.6); ev(s0 + 1.45, 'ding', 0.9) }
       if (v.kind === 'quote') ev(s0 + 0.05, 'paper', 0.8)
       if (v.kind === 'timeline') ev(s0 + 0.2, 'swell', 0.7)
+      if (v.kind === 'versus') { if (v.show === 'fact') { ev(s0 + 0.1, 'stamp', 0.8); ev(s0 + 0.55, 'ding', 0.9) } else ev(s0 + 0.1, 'stamp', 1) }
+      if (v.kind === 'quiz') { (v.options || []).forEach((_, oi) => ev(s0 + 0.5 + oi * 0.35, 'tick', 0.8)); if (v.timer) for (let x = 0; x < v.timer; x += 1) ev(s0 + (v.timerAt ?? 1.9) + x, 'tick', 0.5) }
+      if (v.kind === 'compare') { ev(s0 + 0.1, 'swell', 0.6); ev(s0 + (v.afterAt ?? 0.9), 'ding', 0.9) }
+      if (v.kind === 'jobcard') { (v.less || []).forEach((_, ri) => ev(s0 + 0.6 + ri * 0.4, 'tick', 0.6)); (v.more || []).forEach((_, ri) => ev(s0 + (v.moreAt ?? 1.8) + ri * 0.4, 'pop', 0.9)) }
     }
     for (const [kind, at, gain] of l.sfx || []) ev(l.start + at, kind, gain ?? 1)
   })
@@ -400,9 +405,127 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       if (v.label) o += txt(540, 640, v.label, { family: th.text, size: 44, weight: 700, fill: c.ink })
       return o
     },
+    // Myth vs fact: the belief on a card, then crossed out, and what the report says under it.
+    versus(v, vt, vdur, c, mood) {
+      const ink = mood ? darkInk : c.ink
+      const red = '#E5484D', green = '#16A34A'
+      const card = (label, text, { w = 900, size = 64, fill, inkC, tagC, k = 1, cross = 0, tick = 0 }) => {
+        const f = K.fit(text, fam, size, w - 120, 4, dw, 34)
+        const h = 150 + f.lines.length * f.size * 1.08 + 40
+        let o = rect(0, 0, w, h, 40, fill, `filter="${shadow(0.28, 22, 14)}"`)
+        const tw = measure(label, 'Inter', 30, 800, 0.12) + 70
+        o += rect(48, 40, tw, 62, 31, tagC) + txt(48 + tw / 2, 82, label, { family: 'Inter', size: 30, weight: 800, fill: '#FFFFFF', spacing: 0.12 })
+        f.lines.forEach((ln, i) => { o += txt(60, 150 + f.size * 0.82 + i * f.size * 1.08, shown(ln.words.join(' ')), { family: fam, size: f.size, weight: dw, fill: inkC, anchor: 'start' }) })
+        if (cross > 0) { const ck = ease.out(cross); f.lines.forEach((ln, i) => { const yy = 150 + f.size * 0.5 + i * f.size * 1.08; o += rect(54, yy - 5, (ln.width + 16) * clamp(ck * f.lines.length - i), 10, 5, red) }) }
+        if (tick > 0) o += g(K.check(96, green, ease.back(clamp(tick))), { x: w - 90, y: 72 })
+        else if (cross > 0) o += g(K.cross(96, red, ease.back(clamp(cross))), { x: w - 90, y: 72 })
+        return { svg: g(o, { s: k }), h }
+      }
+      const paperInk = K.lum(c.paper) > 0.5 ? '#141416' : '#F6F4F0'
+      if (v.show !== 'fact') {
+        const k = ease.back(clamp(vt / 0.4))
+        const m = card('MYTH', v.myth, { fill: c.paper, inkC: paperInk, tagC: red, size: 74 })
+        const wob = Math.sin(vt * 2.2) * 1.2
+        return g(m.svg, { x: 90, y: Math.max(20, (700 - m.h) / 2), s: lerp(0.85, 1, k), r: wob - 1.5, op: clamp(vt / 0.2) })
+      }
+      const ck = clamp((vt - 0.05) / 0.45)
+      const m = card('MYTH', v.myth, { w: 900, fill: mix(c.paper, mood ? th.dark[1] : th.bg[1], 0.35), inkC: mix(paperInk, c.paper, 0.4), tagC: red, size: 44, cross: ck })
+      const fk = ease.back(clamp((vt - 0.35) / 0.45))
+      const f = card('FACT', v.fact, { fill: c.acc, inkC: K.onColor(c.acc, '#141416', '#FFFFFF'), tagC: green, size: 60, tick: clamp((vt - 0.6) / 0.4) })
+      const top = Math.max(0, (720 - m.h * 0.8 - 30 - f.h) / 2)
+      return g(m.svg, { x: 180, y: top, s: 0.8, r: -2 }) + g(f.svg, { x: 90, y: top + m.h * 0.8 + 30 + (1 - fk) * 60, op: clamp((vt - 0.35) / 0.2), s: lerp(0.92, 1, fk) })
+    },
+    // Exam question: the question, four answers coming in one by one, and a clock to think.
+    quiz(v, vt, vdur, c, mood) {
+      const ink = mood ? darkInk : c.ink
+      const paperInk = K.lum(c.paper) > 0.5 ? '#141416' : '#F6F4F0'
+      let o = ''
+      const hk = ease.back(clamp(vt / 0.35))
+      const head = (v.head || 'EXAM QUESTION').toUpperCase()
+      const hw = measure(head, 'Inter', 28, 800, 0.1) + 70
+      o += g(rect(-hw / 2, -32, hw, 64, 32, c.acc) + txt(0, 10, head, { family: 'Inter', size: 28, weight: 800, fill: K.onColor(c.acc), spacing: 0.1 }), { x: 540, y: 10, s: lerp(0.7, 1, hk), op: clamp(vt / 0.2) })
+      const opts = v.options || []
+      opts.forEach((op, i) => {
+        const k = ease.out(clamp((vt - 0.5 - i * 0.35) / 0.35))
+        const y = 80 + i * 142
+        const hot = v.pick === i && vt >= (v.pickAt ?? 0)
+        const fill = hot ? c.acc : c.paper
+        const letter = 'ABCD'[i]
+        o += g(rect(0, 0, 900, 118, 34, fill, `filter="${shadow(0.22, 14, 8)}"`) + circle(68, 59, 38, hot ? K.onColor(c.acc) : c.acc) +
+          txt(68, 73, letter, { family: 'Inter', size: 40, weight: 800, fill: hot ? c.acc : K.onColor(c.acc) }) +
+          K.textBlock(op, { x: 130, y: 72, family: th.text, size: 42, weight: 700, fill: hot ? K.onColor(c.acc) : paperInk, maxW: 740, maxLines: 1, anchor: 'start' }), { x: 90 + (1 - k) * 80, y, op: k })
+      })
+      if (v.timer) {
+        const t0 = v.timerAt ?? 1.9
+        const tk = clamp((vt - t0) / v.timer)
+        const left = Math.max(0, Math.ceil(v.timer * (1 - tk)))
+        const y = 80 + opts.length * 142 + 70
+        o += g(K.ring(54, 1 - tk, { track: mix(ink, mood ? th.dark[1] : th.bg[1], 0.8), fill: c.acc2 === th.ink ? c.acc : c.acc2, w: 14 }) + txt(0, 16, String(left), { family: fam, size: 50, weight: dw, fill: ink }), { x: 540, y, op: clamp((vt - t0 + 0.3) / 0.3) })
+      }
+      return o
+    },
+    // Before vs after: the same task, the old way and with AI, side by side, with what it saves.
+    compare(v, vt, vdur, c, mood) {
+      const ink = mood ? darkInk : c.ink
+      const paperInk = K.lum(c.paper) > 0.5 ? '#141416' : '#F6F4F0'
+      let o = ''
+      if (v.head) o += txt(540, 30, v.head, { family: th.text, size: 36, weight: 700, fill: c.acc, spacing: 0.02 })
+      const col = (side, d, k, hot) => {
+        const x = side === 0 ? 70 : 560
+        const fill = hot ? c.acc : c.paper
+        const fg = hot ? K.onColor(c.acc, '#141416', '#FFFFFF') : paperInk
+        let s = rect(0, 0, 450, 560, 40, fill, `filter="${shadow(0.26, 18, 12)}"`)
+        s += txt(225, 74, d.label.toUpperCase(), { family: 'Inter', size: 30, weight: 800, fill: hot ? fg : mix(fg, fill, 0.35), spacing: 0.1 })
+        s += K.icon(d.icon || (hot ? 'bot' : 'clock'), 225, 170, 110, fg, 1.8)
+        const vf = K.fit(d.value, fam, 110, 400, 1, dw, 50)
+        s += txt(225, 300 + vf.size * 0.4, d.value, { family: fam, size: vf.size, weight: dw, fill: fg })
+        s += K.textBlock(d.note || '', { x: 225, y: 420, family: th.text, size: 32, weight: 600, fill: hot ? fg : mix(fg, fill, 0.3), maxW: 390, maxLines: 3, anchor: 'middle' })
+        return g(s, { x, y: 70 + (1 - k) * 60, op: k, s: lerp(0.94, 1, k) })
+      }
+      const bk = ease.out(clamp(vt / 0.4))
+      const ak = ease.back(clamp((vt - (v.afterAt ?? 0.9)) / 0.45))
+      o += col(0, v.before, bk, false)
+      o += col(1, v.after, ak, true)
+      o += g(circle(0, 0, 44, ink) + `<path d="M -14 -18 L 12 0 L -14 18 Z" fill="${mood ? th.dark[0] : th.bg[0]}"/>`, { x: 540, y: 350, op: clamp((vt - (v.afterAt ?? 0.9)) / 0.3) })
+      if (v.delta) {
+        const dk = ease.back(clamp((vt - (v.afterAt ?? 0.9) - 0.6) / 0.4))
+        const dw2 = measure(v.delta, th.text, 40, 800) + 90
+        const dc = c.acc2 === th.ink ? c.acc : c.acc2
+        o += g(rect(-dw2 / 2, -44, dw2, 88, 44, dc, `filter="${shadow(0.25, 12, 8)}"`) + txt(0, 14, v.delta, { family: th.text, size: 40, weight: 800, fill: K.onColor(dc) }), { x: 540, y: 700, s: dk, op: clamp(dk) })
+      }
+      return o
+    },
+    // Your job in 2030: the role, what it does less of and what it does more of.
+    jobcard(v, vt, vdur, c, mood) {
+      const paperInk = K.lum(c.paper) > 0.5 ? '#141416' : '#F6F4F0'
+      const k = ease.out(clamp(vt / 0.45))
+      let o = rect(0, 0, 900, 720, 44, c.paper, `filter="${shadow(0.3, 22, 16)}"`)
+      o += rect(0, 0, 900, 150, 44, c.acc) + rect(0, 110, 900, 40, 0, c.acc)
+      o += g(circle(0, 0, 50, K.onColor(c.acc)) + K.icon(v.icon || 'user-check', 0, 0, 56, c.acc, 2.2), { x: 100, y: 75 })
+      const rf = K.fit(shown(v.role), fam, 64, 520, 1, dw, 34)
+      o += txt(180, 75 + rf.size * 0.34, shown(v.role), { family: fam, size: rf.size, weight: dw, fill: K.onColor(c.acc), anchor: 'start' })
+      o += g(rect(-80, -34, 160, 68, 34, K.onColor(c.acc)) + txt(0, 14, v.year || '2030', { family: 'Inter', size: 36, weight: 800, fill: c.acc }), { x: 790, y: 75 })
+      const sec = (title, items, y, at, minus) => {
+        let s = txt(60, y, title, { family: 'Inter', size: 28, weight: 800, fill: minus ? mix(paperInk, c.paper, 0.4) : c.acc, anchor: 'start', spacing: 0.1, op: clamp((vt - at + 0.3) / 0.3) })
+        items.forEach((it, i) => {
+          const ik = ease.out(clamp((vt - at - i * 0.4) / 0.35))
+          const yy = y + 34 + i * 74
+          const col = minus ? mix(paperInk, c.paper, 0.45) : paperInk
+          const mark = minus ? rect(-16, -4, 32, 8, 4, '#E5484D') : rect(-16, -4, 32, 8, 4, '#16A34A') + rect(-4, -16, 8, 32, 4, '#16A34A')
+          const f = K.fit(it, th.text, 40, 700, 1, 600, 26)
+          s += g(g(mark, { x: 80, y: 28 }) + txt(120, 42, it, { family: th.text, size: f.size, weight: 600, fill: col, anchor: 'start' }) +
+            (minus ? rect(116, 26, f.lines[0].width * ease.out(clamp((vt - at - i * 0.4 - 0.3) / 0.4)), 5, 2.5, mix(col, c.paper, 0.2)) : ''), { y: yy, x: (1 - ik) * 40, op: ik })
+        })
+        return s
+      }
+      const less = v.less || [], more = v.more || []
+      o += sec('LESS OF', less, 210, 0.6, true)
+      o += sec('MORE OF', more, 210 + 60 + less.length * 74 + 20, v.moreAt ?? 1.8, false)
+      return g(o, { x: 90, y: lerp(60, 20, k), op: k })
+    },
     hero(v, vt, vdur, c, mood) {
-      const sc = SCENES[spec.theme]
-      if (!sc || !sc[v.state]) throw new Error(`No scene ${spec.theme}.${v.state}`)
+      const sc = { ...(SCENES.common || {}), ...(SCENES[spec.theme] || {}) }
+      if (!sc[v.state]) throw new Error(`No scene ${spec.theme}.${v.state}`)
       return sc[v.state](vt, vdur, { ...c, mood, darkInk, ink: mood ? darkInk : c.ink, K, fam, dw, shown, t: 0 }, v)
     },
   }
@@ -455,7 +578,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     const k = ease.inOut(clamp(lt / 0.5))
     let o = `<rect x="0" y="${n2(H * (1 - k))}" width="${W}" height="${H}" fill="${grad2(th.qbg[0], th.qbg[1], 'v')}"/>`
     o += txt(820, 1500 + (1 - k) * 300, '?', { family: fam, size: 900, weight: dw, fill: th.qink, op: 0.1 * k })
-    o += g(txt(0, 0, 'ASK YOURSELF', { family: 'Inter', size: 30, weight: 800, fill: th.qink, anchor: 'start', spacing: 0.14 }), { x: TEXT_X, y: 560, op: clamp((lt - 0.3) / 0.3) })
+    o += g(txt(0, 0, spec.qHead || 'ASK YOURSELF', { family: 'Inter', size: 30, weight: 800, fill: th.qink, anchor: 'start', spacing: 0.14 }), { x: TEXT_X, y: 560, op: clamp((lt - 0.3) / 0.3) })
     o += rect(TEXT_X, 590, 90 * ease.out((lt - 0.35) / 0.4), 8, 4, th.qink)
     o += words(l, t, { y0: 640, ink: th.qink, accent: th.qink })
     return o

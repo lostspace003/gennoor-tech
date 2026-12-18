@@ -1,0 +1,151 @@
+{
+ "film": "really-22",
+ "about": "One Number 1: 33%. Gartner, 25 June 2025: '33% of enterprise software applications will include agentic AI by 2028, up from less than 1% in 2024'. Microsoft Work Trend Index 2025 (23 April 2025), 31,000 workers in 31 countries: 81% of leaders expect agents to be moderately or extensively integrated into their company's AI strategy in the next 12–18 months.",
+ "series": "One Number",
+ "num": "1",
+ "theme": "third",
+ "courseName": "AI-103: Build AI Agents on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "B",
+  "mode": "major",
+  "bpm": 120,
+  "lead": "bell",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "One number: thirty three percent.",
+   "words": "One number: 33%.",
+   "key": [
+    "33%."
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 33,
+    "suffix": "%",
+    "label": "remember this one",
+    "dur": 1.0
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Gartner predicts that by twenty twenty eight, a third of business software will have A I agents built in.",
+   "words": "Gartner predicts that by 2028, a third of business software will have AI agents built in.",
+   "key": [
+    "a",
+    "third"
+   ],
+   "source": "Gartner prediction, 25 June 2025",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "fromLabel": "2024: under 1%",
+    "value": 33,
+    "suffix": "%",
+    "label": "of business software apps will include AI agents",
+    "by": "Gartner prediction, June 2025"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In twenty twenty four, it was less than one percent.",
+   "words": "In 2024, it was less than 1%.",
+   "key": [
+    "less",
+    "than",
+    "1%."
+   ]
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "So the apps you use at work, for mail, sales and support, start to act for you, not just wait for your clicks.",
+   "key": [
+    "act",
+    "for",
+    "you,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "apps",
+    "n": 15,
+    "lit": 5,
+    "label": "1 in 3 apps, with an agent inside"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Microsoft's Work Trend Index found eighty one percent of leaders expect agents to be part of their A I plans within the next twelve to eighteen months.",
+   "words": "Microsoft's Work Trend Index found 81% of leaders expect agents to be part of their AI plans within the next 12 to 18 months.",
+   "key": [
+    "81%"
+   ],
+   "source": "Microsoft Work Trend Index, April 2025",
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 81,
+    "suffix": "%",
+    "label": "of leaders expect agents in their AI plans within 12–18 months"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Every one of those agents needs someone to build it, connect it to the right data, and check what it does.",
+   "key": [
+    "build",
+    "it,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 4,
+    "boss": "Someone builds them"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "That someone could be you.",
+   "key": [
+    "you."
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which app at your work will get an agent first?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build and ship A I agents on Azure, properly. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I one oh three playlist.",
+   "words": "Subscribe, and open the AI-103 playlist."
+  }
+ ]
+}

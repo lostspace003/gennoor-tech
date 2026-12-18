@@ -1,0 +1,197 @@
+{
+ "film": "really-17",
+ "about": "Myth vs Fact 2. MIT NANDA, 'The GenAI Divide: State of AI in Business 2025' (Challapally, Pease, Raskar, Chari), July 2025: a review of over 300 public AI initiatives, interviews with 52 organisations, a survey of 153 senior leaders; 'Despite $30–40 billion in enterprise investment into GenAI'; '95% of organizations are getting zero return'; bought-in tools 'reached deployment ~67% of the time, compared to ~33% for internally built tools' (self-reported). McKinsey, 'The state of AI', 25 August 2026: about 37% of respondents say AI has contributed positively to their organisation's EBIT.",
+ "series": "Myth vs Fact",
+ "num": "2",
+ "theme": "balance",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "dorian",
+  "bpm": 100,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Myth: most A I projects already pay off.",
+   "words": "Myth: most AI projects already pay off.",
+   "key": [
+    "pay",
+    "off."
+   ],
+   "vis": {
+    "kind": "versus",
+    "show": "myth",
+    "myth": "Most AI projects already pay off"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "M I T's NANDA team looked at over three hundred A I projects, and asked one hundred fifty three senior leaders.",
+   "words": "MIT's NANDA team looked at over 300 AI projects, and asked 153 senior leaders.",
+   "key": [
+    "300"
+   ],
+   "source": "MIT NANDA, The GenAI Divide, 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "What MIT NANDA studied",
+    "rows": [
+     [
+      "AI projects reviewed",
+      "300+"
+     ],
+     [
+      "Companies interviewed",
+      "52"
+     ],
+     [
+      "Senior leaders asked",
+      "153",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Fact: ninety five percent of organisations were getting zero return.",
+   "words": "Fact: 95% of organisations were getting zero return.",
+   "key": [
+    "95%",
+    "zero"
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "versus",
+    "show": "fact",
+    "myth": "Most AI projects already pay off",
+    "fact": "95% of organisations were getting zero return"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "That is after thirty to forty billion dollars of company spending on generative A I.",
+   "words": "That is after $30–40 billion of company spending on generative AI.",
+   "key": [
+    "billion"
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "count",
+    "count": false,
+    "text": "$30–40B",
+    "value": 40,
+    "label": "spent by companies on generative AI, by MIT NANDA’s count"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "A year later, McKinsey found only thirty seven percent see any boost to profit from A I.",
+   "words": "A year later, McKinsey found only 37% see any boost to profit from AI.",
+   "key": [
+    "37%"
+   ],
+   "source": "McKinsey, The state of AI, 25 August 2026",
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 37,
+    "suffix": "%",
+    "label": "say AI has added to their profit"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "One clue from M I T: tools bought from specialists reached real use about twice as often as tools built in-house.",
+   "words": "One clue from MIT: tools bought from specialists reached real use about twice as often as tools built in-house.",
+   "key": [
+    "twice"
+   ],
+   "source": "MIT NANDA, as reported by the companies",
+   "vis": {
+    "kind": "bars",
+    "head": "Reached real use, MIT NANDA",
+    "items": [
+     {
+      "label": "Bought from specialists",
+      "value": 67,
+      "display": "about 67%",
+      "hot": true
+     },
+     {
+      "label": "Built in-house",
+      "value": 33,
+      "display": "about 33%"
+     }
+    ],
+    "max": 70
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "So start with one real process. Put a number on it. Then grow.",
+   "key": [
+    "number"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "chart",
+    "points": [
+     [
+      "Start",
+      1
+     ],
+     [
+      "Measure",
+      3
+     ],
+     [
+      "Grow",
+      8
+     ]
+    ],
+    "suffix": "",
+    "label": "One process first"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Could you show what your A I spend earned last year?",
+   "words": "Could you show what your AI spend earned last year?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "film": "really-30",
+ "about": "Before vs After AI 3: email. Dillon, Jaffe, Immorlica (Microsoft Research) and Stanton (Harvard Business School), 'Shifting Work Patterns with Generative AI', arXiv v4, 13 November 2025: a field experiment across 66 firms and 7,137 knowledge workers; before, the average worker spent 11.7 hours a week on email; 'In the second half of the 6-month experiment, the 80% of treated workers who used this tool spent two fewer hours on email each week'; time outside regular hours fell too; 'we do not detect shifts in the quantity or composition of workers' tasks'.",
+ "series": "Before vs After AI",
+ "num": "3",
+ "theme": "inboxzero",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "major",
+  "bpm": 106,
+  "lead": "pluck",
+  "pad": "airy",
+  "drums": "brush",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Email, before and after A I.",
+   "words": "Email, before and after AI.",
+   "key": [
+    "Email,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "inbox",
+    "from": 14,
+    "to": 14,
+    "label": "11.7 hours a week"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Researchers from Microsoft and Harvard ran a six month test, across sixty six companies and seven thousand one hundred thirty seven office workers.",
+   "words": "Researchers from Microsoft and Harvard ran a six-month test, across 66 companies and 7,137 office workers.",
+   "key": [
+    "66",
+    "companies"
+   ],
+   "source": "Dillon, Jaffe, Immorlica and Stanton, 13 November 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "The experiment",
+    "rows": [
+     [
+      "Companies",
+      "66"
+     ],
+     [
+      "Office workers",
+      "7,137",
+      true
+     ],
+     [
+      "Length",
+      "6 months"
+     ],
+     [
+      "Published",
+      "Nov 2025"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Before, the average worker spent eleven point seven hours a week on email. After, the people who used the A I tool spent two hours less.",
+   "words": "Before, the average worker spent 11.7 hours a week on email. After, the people who used the AI tool spent two hours less.",
+   "key": [
+    "two",
+    "hours",
+    "less."
+   ],
+   "vis": {
+    "kind": "compare",
+    "before": {
+     "label": "Before",
+     "value": "11.7 h",
+     "note": "a week on email",
+     "icon": "mail"
+    },
+    "after": {
+     "label": "With AI",
+     "value": "−2 h",
+     "note": "a week, for those who used it",
+     "icon": "sparkles"
+    },
+    "afterAt": {
+     "line": "l03",
+     "at": 4.6
+    },
+    "delta": "2 hours back, every week"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "And they worked less outside office hours.",
+   "key": [
+    "outside"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "inbox",
+    "from": 14,
+    "to": 9,
+    "label": "Less email, fewer late nights"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "The twist: their jobs did not change. Same tasks, same work. They just got time back.",
+   "key": [
+    "time",
+    "back."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Same job",
+    "sub": "just time back"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So decide what that time is for, before it fills up with more email.",
+   "key": [
+    "decide"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "desk",
+    "ai": true,
+    "label": "Two hours: you decide"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "What would you do with two extra hours a week?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

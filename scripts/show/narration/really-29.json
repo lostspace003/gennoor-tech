@@ -1,0 +1,189 @@
+{
+ "film": "really-29",
+ "about": "Before vs After AI 2: support tickets. Brynjolfsson, Li and Raymond, 'Generative AI at Work', The Quarterly Journal of Economics 140(2), 2025: 5,172 customer-support agents at a Fortune 500 software firm; AI assistance raised issues resolved per hour by 15% on average, and about 30% for less experienced and lower-skilled workers; 'treated agents with two months of tenure perform just as well as untreated agents with more than six months of tenure'; the most experienced and highest-skilled workers see small gains in speed and small declines in quality; 'generative AI systems may be capable of capturing and disseminating the behaviors of the most productive agents.'",
+ "series": "Before vs After AI",
+ "num": "2",
+ "theme": "helpdesk",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "C",
+  "mode": "major",
+  "bpm": 112,
+  "lead": "bell",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Support tickets, before and after A I.",
+   "words": "Support tickets, before and after AI.",
+   "key": [
+    "before",
+    "after"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "support",
+    "share": 0.0,
+    "labelPerson": "New on the team"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Economists from Stanford and M I T followed five thousand one hundred seventy two support staff at a large software company.",
+   "words": "Economists from Stanford and MIT followed 5,172 support staff at a large software company.",
+   "key": [
+    "5,172"
+   ],
+   "source": "Brynjolfsson, Li and Raymond, QJE, 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "The study",
+    "rows": [
+     [
+      "Title",
+      "Generative AI at Work"
+     ],
+     [
+      "Support staff",
+      "5,172",
+      true
+     ],
+     [
+      "Company",
+      "Fortune 500 software"
+     ],
+     [
+      "Published",
+      "QJE, 2025"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Before: a new person needed more than six months to work at full speed. With an A I assistant: two months.",
+   "words": "Before: a new person needed more than six months to work at full speed. With an AI assistant: two months.",
+   "key": [
+    "two",
+    "months."
+   ],
+   "vis": {
+    "kind": "compare",
+    "before": {
+     "label": "Without AI",
+     "value": "6+ months",
+     "note": "to work as well as the experienced team",
+     "icon": "clock"
+    },
+    "after": {
+     "label": "With AI",
+     "value": "2 months",
+     "note": "to work just as well",
+     "icon": "bot"
+    },
+    "afterAt": {
+     "line": "l03",
+     "at": 4.0
+    },
+    "delta": "Up to speed sooner"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Across everyone, they solved fifteen percent more issues per hour.",
+   "words": "Across everyone, they solved 15% more issues per hour.",
+   "key": [
+    "15%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "rise",
+    "value": 15,
+    "suffix": "%",
+    "label": "more issues solved per hour, on average",
+    "of": 40
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "For the newest and less skilled staff, about thirty percent more.",
+   "words": "For the newest and less-skilled staff, about 30% more.",
+   "key": [
+    "30%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "rise",
+    "value": 30,
+    "suffix": "%",
+    "label": "more for newer and less-skilled staff",
+    "of": 40
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "The twist: the most experienced staff barely gained. The A I was passing on what the best people already knew.",
+   "words": "The twist: the most experienced staff barely gained. The AI was passing on what the best people already knew.",
+   "key": [
+    "best",
+    "people"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "support",
+    "share": 0.7,
+    "labelBot": "What the best know",
+    "labelPerson": "Everyone else"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "So an agent can be the way your best people teach everyone else.",
+   "key": [
+    "teach"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 3,
+    "boss": "Your best people"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "How long does a new person on your team take to get up to speed?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

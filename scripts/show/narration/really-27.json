@@ -1,0 +1,114 @@
+{
+ "film": "really-27",
+ "about": "Exam Question 3 (AB-620 style). Answer: C, Allow ungrounded responses. Microsoft Learn, 'Configure knowledge source settings' (updated 4 December 2026): 'The Allow ungrounded responses setting in the Knowledge section of your agent's Generative AI settings manages whether your agent can generate responses using only the model's general knowledge. This setting requires that the agent has generative orchestration turned on.' When it is off, 'the agent blocks any response generated in a turn where it didn't use a knowledge source or tool.'",
+ "series": "Exam Question",
+ "num": "3",
+ "theme": "redpen",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "major",
+  "bpm": 100,
+  "lead": "piano",
+  "pad": "strings",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "qHead": "YOUR ANSWER?",
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Exam question. Can you get this one right?",
+   "key": [
+    "right?"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "id-card",
+    "label": "AB-620 style"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "An H R agent in Copilot Studio must never answer from the model's general knowledge, only from your company's sources. Which setting do you turn off?",
+   "words": "An HR agent in Copilot Studio must never answer from the model's general knowledge, only from your company's sources. Which setting do you turn off?",
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "id-card",
+    "label": "AB-620 style"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "A: Web search. B: Generative orchestration. C: Allow ungrounded responses. D: Event triggers.",
+   "vis": {
+    "kind": "quiz",
+    "head": "AB-620 style",
+    "options": [
+     "Web search",
+     "Generative orchestration",
+     "Allow ungrounded responses",
+     "Event triggers"
+    ],
+    "timer": 5,
+    "timerAt": {
+     "line": "l05",
+     "at": 0
+    }
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "A hint: one of these is a trap. Turn it off, and the agent stops thinking for itself altogether."
+  },
+  {
+   "id": "l05",
+   "pad": 4.2,
+   "text": "Five seconds.",
+   "key": [
+    "Five"
+   ]
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Comment your answer. The right one, and why, is in the pinned comment.",
+   "key": [
+    "pinned"
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "A, B, C or D? Tell me in the comments.",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build your own Copilot agents, step by step. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build your own Copilot agents, step by step. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

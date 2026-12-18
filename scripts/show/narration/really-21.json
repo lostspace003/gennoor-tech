@@ -1,0 +1,180 @@
+{
+ "film": "really-21",
+ "about": "Your Job in 2030, 3: data specialist. WEF Future of Jobs Report 2025, digest (7 January 2025): technology roles are the fastest-growing jobs in percentage terms, including Big Data Specialists and Fintech Engineers; 'AI and big data top the list of fastest-growing skills'; the fastest-declining roles include Postal Service Clerks, Bank Tellers and Data Entry Clerks; employers expect 39% of existing skill sets to be transformed or become outdated over 2025-2030.",
+ "series": "Your Job in 2030",
+ "num": "3",
+ "theme": "datastream",
+ "courseName": "Real-time AI on Microsoft Fabric",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "minor",
+  "bpm": 110,
+  "lead": "bell",
+  "pad": "space",
+  "drums": "tick",
+  "bass": "drone"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Your job in twenty thirty: data specialist.",
+   "words": "Your job in 2030: data specialist.",
+   "key": [
+    "data",
+    "specialist."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "stream",
+    "n": 0,
+    "label": "Data, as it happens"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "The World Economic Forum asked employers which jobs grow fastest. Big data specialists lead its list.",
+   "key": [
+    "Big",
+    "data",
+    "specialists"
+   ],
+   "source": "WEF Future of Jobs Report 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "Fastest-growing jobs, WEF",
+    "rows": [
+     [
+      "Big data specialists",
+      "growing",
+      true
+     ],
+     [
+      "Fintech engineers",
+      "growing"
+     ],
+     [
+      "AI and ML specialists",
+      "growing"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "And A I and big data are the fastest growing skills.",
+   "words": "And AI and big data are the fastest-growing skills.",
+   "key": [
+    "fastest-growing"
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "AI + big data",
+    "sub": "the fastest-growing skills"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "At the other end: data entry clerks, among the fastest falling jobs.",
+   "key": [
+    "fastest",
+    "falling"
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "stamp",
+    "word": "Data entry",
+    "sub": "among the fastest-declining jobs",
+    "r": 3
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Employers expect thirty nine percent of today's skills to change, or go out of date, by twenty thirty.",
+   "words": "Employers expect 39% of today's skills to change, or go out of date, by 2030.",
+   "key": [
+    "39%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 39,
+    "suffix": "%",
+    "label": "of today's skills will change or go out of date by 2030"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So the job moves from reports about last month, to data that is live, and ready for A I.",
+   "words": "So the job moves from reports about last month, to data that is live, and ready for AI.",
+   "key": [
+    "live,"
+   ],
+   "vis": {
+    "kind": "jobcard",
+    "role": "Data specialist",
+    "icon": "database",
+    "less": [
+     "Typing data in by hand",
+     "Reports on last month"
+    ],
+    "more": [
+     "Live data, as it arrives",
+     "Data that AI agents can use",
+     "Real-time dashboards"
+    ],
+    "moreAt": {
+     "line": "l06",
+     "at": 2.0
+    }
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "The skill to learn: real-time data, with A I on top of it.",
+   "words": "The skill to learn: real-time data, with AI on top of it.",
+   "key": [
+    "real-time"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "stream",
+    "n": 3,
+    "label": "Agents on live data"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "How old is the data your team makes decisions with?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build real-time A I on your own data. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build real-time AI on your own data. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Real-time A I on Microsoft Fabric playlist.",
+   "words": "Subscribe, and open the Real-time AI on Microsoft Fabric playlist."
+  }
+ ]
+}

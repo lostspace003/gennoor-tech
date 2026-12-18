@@ -1,0 +1,196 @@
+{
+ "film": "really-19",
+ "about": "Your Job in 2030, 1: customer service. Gartner, 5 March 2025: by 2029 agentic AI will autonomously resolve 80% of common customer service issues without human intervention. Gartner, 2 December 2025, survey of 321 customer service leaders (October 2025): only 20% have reduced agent staffing due to AI; 55% report stable staffing while handling higher volumes; 42% of organisations are hiring specialised roles such as AI strategists, conversational AI designers and automation analysts. Gartner, February 2026: half of companies that cut customer service staff due to AI will rehire by 2027, for similar work under different job titles.",
+ "series": "Your Job in 2030",
+ "num": "1",
+ "theme": "callcentre",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "major",
+  "bpm": 108,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Your job in twenty thirty: customer service.",
+   "words": "Your job in 2030: customer service.",
+   "key": [
+    "customer",
+    "service."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "support",
+    "share": 0.8,
+    "labelBot": "AI agent",
+    "labelPerson": "You"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Gartner predicts that by twenty twenty nine, A I agents will solve eighty percent of common customer questions on their own.",
+   "words": "Gartner predicts that by 2029, AI agents will solve 80% of common customer questions on their own.",
+   "key": [
+    "80%"
+   ],
+   "source": "Gartner prediction, 5 March 2025",
+   "vis": {
+    "kind": "forecast",
+    "year": "2029",
+    "fromLabel": "Today",
+    "value": 80,
+    "suffix": "%",
+    "label": "of common customer service issues solved by AI agents on their own",
+    "by": "Gartner prediction, March 2025"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "But today, only twenty percent of service leaders have cut staff because of A I.",
+   "words": "But today, only 20% of service leaders have cut staff because of AI.",
+   "key": [
+    "20%"
+   ],
+   "source": "Gartner survey of 321 leaders, 2 December 2025",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 20,
+    "suffix": "%",
+    "label": "of service leaders have cut staff because of AI",
+    "n": 10,
+    "lit": 2,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Fifty five percent kept the same team, and handled more customers.",
+   "words": "55% kept the same team, and handled more customers.",
+   "key": [
+    "55%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 55,
+    "suffix": "%",
+    "label": "kept the same team and handled more customers"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "And Gartner predicts half of the companies that cut service staff for A I will hire again by twenty twenty seven, under new job titles.",
+   "words": "And Gartner predicts half of the companies that cut service staff for AI will hire again by 2027, under new job titles.",
+   "key": [
+    "hire",
+    "again"
+   ],
+   "source": "Gartner prediction, February 2026",
+   "vis": {
+    "kind": "stamp",
+    "word": "Hiring again",
+    "sub": "half of those who cut staff, by 2027"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So the job changes. Less of the same simple questions all day. More of the hard cases, and designing the agents that answer the rest.",
+   "key": [
+    "hard",
+    "cases,",
+    "designing"
+   ],
+   "vis": {
+    "kind": "jobcard",
+    "role": "Customer service",
+    "icon": "headset",
+    "less": [
+     "The same simple questions",
+     "Copying details by hand"
+    ],
+    "more": [
+     "The hard cases",
+     "Designing AI conversations",
+     "Checking what the agent says"
+    ],
+    "moreAt": {
+     "line": "l06",
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "Forty two percent of companies are already hiring for roles like conversational A I designer.",
+   "words": "42% of companies are already hiring for roles like conversational AI designer.",
+   "key": [
+    "42%"
+   ],
+   "source": "Gartner, 2 December 2025",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 42,
+    "suffix": "%",
+    "label": "are hiring roles like conversational AI designer",
+    "n": 10,
+    "lit": 4,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "The skill to learn: building the agent, not competing with it.",
+   "key": [
+    "building"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 3,
+    "boss": "You build them"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which questions at your work could an agent answer today?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build your own Copilot agents, step by step. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build your own Copilot agents, step by step. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "film": "really-26",
+ "about": "Exam Question 2 (AI-103 style). Answer: D, the OpenAPI tool. Microsoft Learn, 'Connect OpenAPI tools to Microsoft Foundry agents' (updated 29 October 2026): 'Connect your Microsoft Foundry agents to external APIs using OpenAPI 3.0 and 3.1 specifications. The Foundry model powering your agent can call external services, retrieve real-time data…'",
+ "series": "Exam Question",
+ "num": "2",
+ "theme": "blueprint",
+ "courseName": "AI-103: Build AI Agents on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "lydian",
+  "bpm": 98,
+  "lead": "glass",
+  "pad": "airy",
+  "drums": "tick",
+  "bass": "sub"
+ },
+ "qHead": "YOUR ANSWER?",
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Exam question. Can you get this one right?",
+   "key": [
+    "right?"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "store",
+    "label": "AI-103 style"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "A shop's Foundry agent must check live stock levels, through the company's own web A P I, described in an Open A P I file. Which tool do you add?",
+   "words": "A shop's Foundry agent must check live stock levels, through the company's own web API, described in an OpenAPI file. Which tool do you add?",
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "store",
+    "label": "AI-103 style"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "A: Web search. B: File search. C: Code Interpreter. D: the Open A P I tool.",
+   "words": "A: Web search. B: File search. C: Code Interpreter. D: the OpenAPI tool.",
+   "vis": {
+    "kind": "quiz",
+    "head": "AI-103 style",
+    "options": [
+     "Web search",
+     "File search",
+     "Code Interpreter",
+     "OpenAPI tool"
+    ],
+    "timer": 5,
+    "timerAt": {
+     "line": "l05",
+     "at": 0
+    }
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "A hint: the stock lives in your own system, not on the web, and not in a file."
+  },
+  {
+   "id": "l05",
+   "pad": 4.2,
+   "text": "Five seconds.",
+   "key": [
+    "Five"
+   ]
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Comment your answer. The right one, and why, is in the pinned comment.",
+   "key": [
+    "pinned"
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "A, B, C or D? Tell me in the comments.",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build and ship A I agents on Azure, properly. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I one oh three playlist.",
+   "words": "Subscribe, and open the AI-103 playlist."
+  }
+ ]
+}

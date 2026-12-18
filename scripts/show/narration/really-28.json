@@ -1,0 +1,220 @@
+{
+ "film": "really-28",
+ "about": "Before vs After AI 1: drafting and admin. UK Government Digital Service, 'Microsoft 365 Copilot Experiment: Cross-Government Findings Report', published 2 June 2025: trial from 30 September to 31 December 2024, 20,000 employees in 12 organisations; 'On average, users observed a time saving of 26 minutes per day'; 'If this was to be replicated across a full working year, users could save 13 days'; drafting documents saved 24 minutes, presentations 19, scheduling meetings 9; 82% would not want to return to pre-Copilot working; 'The time savings presented throughout are self reported' (7,115 survey responses).",
+ "series": "Before vs After AI",
+ "num": "1",
+ "theme": "whitehall",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "Bb",
+  "mode": "major",
+  "bpm": 104,
+  "lead": "rhodes",
+  "pad": "warm",
+  "drums": "soft",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Office work, before and after A I. Twenty thousand civil servants tried it for three months.",
+   "words": "Office work, before and after AI. 20,000 civil servants tried it for three months.",
+   "key": [
+    "20,000"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "desk",
+    "ai": false,
+    "label": "Before: all by hand"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "It was the British government's own trial of Microsoft three six five Copilot, across twelve organisations, at the end of twenty twenty four.",
+   "words": "It was the British government's own trial of Microsoft 365 Copilot, across 12 organisations, at the end of 2024.",
+   "key": [
+    "Copilot,"
+   ],
+   "source": "UK Government Digital Service, 2 June 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "The trial",
+    "rows": [
+     [
+      "Who",
+      "UK civil servants"
+     ],
+     [
+      "How many",
+      "20,000",
+      true
+     ],
+     [
+      "Organisations",
+      "12"
+     ],
+     [
+      "When",
+      "Oct to Dec 2024"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Before, every draft, every summary, and every set of meeting notes was done by hand. After: people said they saved twenty six minutes a day.",
+   "words": "Before, every draft, every summary, and every set of meeting notes was done by hand. After: people said they saved 26 minutes a day.",
+   "key": [
+    "26",
+    "minutes"
+   ],
+   "vis": {
+    "kind": "compare",
+    "before": {
+     "label": "Before",
+     "value": "By hand",
+     "note": "every draft, summary and meeting note",
+     "icon": "file-pen"
+    },
+    "after": {
+     "label": "With Copilot",
+     "value": "26 min",
+     "note": "saved a day, as people reported it",
+     "icon": "sparkles"
+    },
+    "afterAt": {
+     "line": "l03",
+     "at": 5.4
+    },
+    "delta": "26 minutes a day"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "The biggest saving they reported: drafting documents.",
+   "key": [
+    "drafting"
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Minutes saved, as reported",
+    "items": [
+     {
+      "label": "Drafting documents",
+      "value": 24,
+      "display": "24 min",
+      "hot": true
+     },
+     {
+      "label": "Presentations",
+      "value": 19,
+      "display": "19 min"
+     },
+     {
+      "label": "Scheduling meetings",
+      "value": 9,
+      "display": "9 min"
+     }
+    ],
+    "max": 24
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Over a full working year, the report works out, that could add up to thirteen days.",
+   "words": "Over a full working year, the report works out, that could add up to 13 days.",
+   "key": [
+    "13",
+    "days."
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 13,
+    "label": "working days a year, if the saving held all year",
+    "n": 13,
+    "lit": 13,
+    "token": "square"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "One catch: these are times people reported themselves, not measured with a stopwatch.",
+   "key": [
+    "reported",
+    "themselves,"
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "stamp",
+    "word": "Self-reported",
+    "sub": "not measured with a stopwatch"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "Even so, eighty two percent did not want to go back.",
+   "words": "Even so, 82% did not want to go back.",
+   "key": [
+    "82%"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 82,
+    "suffix": "%",
+    "label": "did not want to go back to working without it"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "So start with the task you do every day, and let an agent write the first draft.",
+   "key": [
+    "first",
+    "draft."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "desk",
+    "ai": true,
+    "label": "After: the agent drafts, you decide"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which task would you hand an agent first?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build your own Copilot agents, step by step. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build your own Copilot agents, step by step. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

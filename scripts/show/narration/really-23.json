@@ -1,0 +1,187 @@
+{
+ "film": "really-23",
+ "about": "One Number 2: 280. Stanford HAI, 'AI Index 2025: State of AI in 10 Charts', 7 April 2025: the cost of querying a model scoring like GPT-3.5 on MMLU fell from $20 per million tokens in November 2022 to $0.07 per million tokens by October 2024, 'a more than 280-fold reduction'; in 2024, 78% of organisations reported using AI, up from 55% in 2023. Stanford AI Index 2026, Economy chapter: global adoption rose from 55% in 2023 to 88% in 2025.",
+ "series": "One Number",
+ "num": "2",
+ "theme": "pricefall",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "minor",
+  "bpm": 122,
+  "lead": "square",
+  "pad": "dark",
+  "drums": "drive",
+  "bass": "saw"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "One number: two hundred eighty.",
+   "words": "One number: 280.",
+   "key": [
+    "280."
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 280,
+    "suffix": "x",
+    "label": "cheaper",
+    "dur": 1.2
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Stanford's A I Index measured what it costs to run an A I model as good as GPT three point five.",
+   "words": "Stanford's AI Index measured what it costs to run an AI model as good as GPT-3.5.",
+   "key": [
+    "costs"
+   ],
+   "source": "Stanford AI Index 2025, 7 April 2025",
+   "vis": {
+    "kind": "rows",
+    "head": "What Stanford measured",
+    "rows": [
+     [
+      "Who",
+      "Stanford HAI"
+     ],
+     [
+      "Report",
+      "AI Index 2025"
+     ],
+     [
+      "Model level",
+      "GPT-3.5"
+     ],
+     [
+      "Measured",
+      "cost to run",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Between November twenty twenty two and October twenty twenty four, that cost fell more than two hundred eighty times.",
+   "words": "Between November 2022 and October 2024, that cost fell more than 280 times.",
+   "key": [
+    "280",
+    "times."
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Cost of the same AI work",
+    "items": [
+     {
+      "label": "November 2022",
+      "value": 280,
+      "display": "280"
+     },
+     {
+      "label": "October 2024",
+      "value": 1,
+      "display": "1",
+      "hot": true
+     }
+    ],
+    "max": 280
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "And use went up. Fifty five percent of organisations used A I in twenty twenty three. Eighty eight percent in twenty twenty five.",
+   "words": "And use went up. 55% of organisations used AI in 2023. 88% in 2025.",
+   "key": [
+    "88%"
+   ],
+   "source": "Stanford AI Index 2025 and 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "chart",
+    "points": [
+     [
+      "2023",
+      55
+     ],
+     [
+      "2024",
+      78
+     ],
+     [
+      "2025",
+      88
+     ]
+    ],
+    "suffix": "%",
+    "max": 100,
+    "label": "Organisations using AI"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "When each answer costs this little, a company can put several agents on one job: one finds, one checks, one writes.",
+   "key": [
+    "several",
+    "agents"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 3,
+    "hot": 1,
+    "label": "Finds · Checks · Writes"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "The hard part now is making them work together, safely.",
+   "key": [
+    "together,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 3,
+    "hot": 1,
+    "boss": "You run the team"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "If A I cost almost nothing, what would you hand it first?",
+   "words": "If AI cost almost nothing, what would you hand it first?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build teams of agents that work together, with a person in charge. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build teams of agents that work together, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

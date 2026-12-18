@@ -1,0 +1,180 @@
+{
+ "film": "really-18",
+ "about": "Myth vs Fact 3. Gartner press release, 25 June 2025: 'Over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls'. Stanford HAI, AI Index 2026 (April 2026): on OSWorld, agents' success rose from about 5% in 2024 to 66.3% in 2025, against a human score of 72.35%.",
+ "series": "Myth vs Fact",
+ "num": "3",
+ "theme": "autopilot",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "lydian",
+  "bpm": 112,
+  "lead": "glass",
+  "pad": "airy",
+  "drums": "pulse",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Myth: A I agents run on their own. No people needed.",
+   "words": "Myth: AI agents run on their own. No people needed.",
+   "key": [
+    "No",
+    "people"
+   ],
+   "vis": {
+    "kind": "versus",
+    "show": "myth",
+    "myth": "AI agents run on their own. No people needed."
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Gartner predicts over forty percent of agent projects will be cancelled by the end of twenty twenty seven.",
+   "words": "Gartner predicts over 40% of agent projects will be cancelled by the end of 2027.",
+   "key": [
+    "40%",
+    "cancelled"
+   ],
+   "source": "Gartner prediction, 25 June 2025",
+   "mood": "dark",
+   "vis": {
+    "kind": "hero",
+    "state": "folders",
+    "n": 10,
+    "stamped": 4,
+    "order": [
+     1,
+     4,
+     6,
+     8
+    ],
+    "stamp": "CANCELLED",
+    "label": "Over 4 in 10, by end of 2027"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "The reasons: rising costs, unclear value, and weak risk controls.",
+   "key": [
+    "risk"
+   ],
+   "mood": "dark",
+   "vis": {
+    "kind": "rows",
+    "head": "Why, says Gartner",
+    "rows": [
+     [
+      "Costs",
+      "rising"
+     ],
+     [
+      "Business value",
+      "unclear"
+     ],
+     [
+      "Risk controls",
+      "weak",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Fact: even the best agents still score below people, on everyday computer tasks.",
+   "key": [
+    "below",
+    "people,"
+   ],
+   "vis": {
+    "kind": "versus",
+    "show": "fact",
+    "myth": "AI agents run on their own. No people needed.",
+    "fact": "The best agents still score below people on everyday computer tasks"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "On Stanford's test, agents jumped from about five percent in twenty twenty four, to sixty six percent in twenty twenty five. People score seventy two.",
+   "words": "On Stanford's test, agents jumped from about 5% in 2024, to 66% in 2025. People score 72.",
+   "key": [
+    "66%",
+    "72."
+   ],
+   "source": "Stanford AI Index 2026",
+   "vis": {
+    "kind": "bars",
+    "head": "Computer tasks done right (OSWorld)",
+    "items": [
+     {
+      "label": "Agents, 2024",
+      "value": 5,
+      "display": "about 5%"
+     },
+     {
+      "label": "Agents, 2025",
+      "value": 66.3,
+      "display": "66.3%",
+      "hot": true
+     },
+     {
+      "label": "People",
+      "value": 72.35,
+      "display": "72.35%"
+     }
+    ],
+    "max": 75
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So the agents that last have a person in charge: someone who sets the limits, and checks the work.",
+   "key": [
+    "person",
+    "in",
+    "charge:"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "robots",
+    "n": 4,
+    "boss": "You set the limits"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Who checks your agents' work today?",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build teams of agents that work together, with a person in charge. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build teams of agents that work together, with a person in charge. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

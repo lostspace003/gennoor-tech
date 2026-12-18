@@ -1,0 +1,114 @@
+{
+ "film": "really-25",
+ "about": "Exam Question 1 (AI-103 style). Answer: B, Code Interpreter. Microsoft Learn, 'Use Code Interpreter with Microsoft Foundry agents' (updated 5 August 2026): 'Code Interpreter enables a Microsoft Foundry agent to run Python code in a sandboxed execution environment. The agent's Foundry model writes and executes code for data analysis, chart generation, and iterative problem-solving tasks.'",
+ "series": "Exam Question",
+ "num": "1",
+ "theme": "chalk",
+ "courseName": "AI-103: Build AI Agents on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "major",
+  "bpm": 96,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "qHead": "YOUR ANSWER?",
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Exam question. Can you get this one right?",
+   "key": [
+    "right?"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "chart-line",
+    "label": "AI-103 style"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "A finance team uploads a sales file to their Foundry agent. They want it to work out the trends, and draw a chart. Which tool does the agent need?",
+   "vis": {
+    "kind": "hero",
+    "state": "badge",
+    "icon": "chart-line",
+    "label": "AI-103 style"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "A: File search. B: Code Interpreter. C: Azure A I Search. D: the Open A P I tool.",
+   "words": "A: File search. B: Code Interpreter. C: Azure AI Search. D: the OpenAPI tool.",
+   "vis": {
+    "kind": "quiz",
+    "head": "AI-103 style",
+    "options": [
+     "File search",
+     "Code Interpreter",
+     "Azure AI Search",
+     "OpenAPI tool"
+    ],
+    "timer": 5,
+    "timerAt": {
+     "line": "l05",
+     "at": 0
+    }
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "A hint: only one of these can run code."
+  },
+  {
+   "id": "l05",
+   "pad": 4.2,
+   "text": "Five seconds.",
+   "key": [
+    "Five"
+   ]
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Comment your answer. The right one, and why, is in the pinned comment.",
+   "key": [
+    "pinned"
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "A, B, C or D? Tell me in the comments.",
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build and ship A I agents on Azure, properly. The full course is on the Jen-noor Tech channel.",
+   "words": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I one oh three playlist.",
+   "words": "Subscribe, and open the AI-103 playlist."
+  }
+ ]
+}
