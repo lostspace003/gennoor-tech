@@ -113,7 +113,8 @@
     "kind": "stamp",
     "word": "Old data",
     "sub": "means old answers"
-   }
+   },
+   "source": false
   },
   {
    "id": "l06",
@@ -128,7 +129,8 @@
     "state": "stream",
     "n": 3,
     "label": "Live data, then AI"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

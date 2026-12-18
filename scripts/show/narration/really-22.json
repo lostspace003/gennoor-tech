@@ -118,7 +118,8 @@
     "state": "robots",
     "n": 4,
     "boss": "Someone builds them"
-   }
+   },
+   "source": false
   },
   {
    "id": "l07",
@@ -126,7 +127,8 @@
    "text": "That someone could be you.",
    "key": [
     "you."
-   ]
+   ],
+   "source": false
   },
   {
    "id": "l09",

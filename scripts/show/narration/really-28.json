@@ -195,7 +195,8 @@
     "state": "desk",
     "ai": true,
     "label": "After: the agent drafts, you decide"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

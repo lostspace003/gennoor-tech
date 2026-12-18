@@ -155,24 +155,12 @@
    ],
    "vis": {
     "kind": "hero",
-    "state": "chart",
-    "points": [
-     [
-      "Start",
-      1
-     ],
-     [
-      "Measure",
-      3
-     ],
-     [
-      "Grow",
-      8
-     ]
-    ],
-    "suffix": "",
+    "state": "apps",
+    "n": 6,
+    "lit": 1,
     "label": "One process first"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

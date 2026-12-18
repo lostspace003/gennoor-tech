@@ -409,15 +409,15 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     versus(v, vt, vdur, c, mood) {
       const ink = mood ? darkInk : c.ink
       const red = '#E5484D', green = '#16A34A'
-      const card = (label, text, { w = 900, size = 64, fill, inkC, tagC, k = 1, cross = 0, tick = 0 }) => {
+      const card = (label, text, { w = 900, size = 64, fill, inkC, tagC, tagInk = '#FFFFFF', tickC = green, k = 1, cross = 0, tick = 0 }) => {
         const f = K.fit(text, fam, size, w - 120, 4, dw, 34)
         const h = 150 + f.lines.length * f.size * 1.08 + 40
         let o = rect(0, 0, w, h, 40, fill, `filter="${shadow(0.28, 22, 14)}"`)
         const tw = measure(label, 'Inter', 30, 800, 0.12) + 70
-        o += rect(48, 40, tw, 62, 31, tagC) + txt(48 + tw / 2, 82, label, { family: 'Inter', size: 30, weight: 800, fill: '#FFFFFF', spacing: 0.12 })
+        o += rect(48, 40, tw, 62, 31, tagC) + txt(48 + tw / 2, 82, label, { family: 'Inter', size: 30, weight: 800, fill: tagInk, spacing: 0.12 })
         f.lines.forEach((ln, i) => { o += txt(60, 150 + f.size * 0.82 + i * f.size * 1.08, shown(ln.words.join(' ')), { family: fam, size: f.size, weight: dw, fill: inkC, anchor: 'start' }) })
         if (cross > 0) { const ck = ease.out(cross); f.lines.forEach((ln, i) => { const yy = 150 + f.size * 0.5 + i * f.size * 1.08; o += rect(54, yy - 5, (ln.width + 16) * clamp(ck * f.lines.length - i), 10, 5, red) }) }
-        if (tick > 0) o += g(K.check(96, green, ease.back(clamp(tick))), { x: w - 90, y: 72 })
+        if (tick > 0) o += g(K.check(96, tickC, ease.back(clamp(tick))), { x: w - 90, y: 72 })
         else if (cross > 0) o += g(K.cross(96, red, ease.back(clamp(cross))), { x: w - 90, y: 72 })
         return { svg: g(o, { s: k }), h }
       }
@@ -431,7 +431,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       const ck = clamp((vt - 0.05) / 0.45)
       const m = card('MYTH', v.myth, { w: 900, fill: mix(c.paper, mood ? th.dark[1] : th.bg[1], 0.35), inkC: mix(paperInk, c.paper, 0.4), tagC: red, size: 44, cross: ck })
       const fk = ease.back(clamp((vt - 0.35) / 0.45))
-      const f = card('FACT', v.fact, { fill: c.acc, inkC: K.onColor(c.acc, '#141416', '#FFFFFF'), tagC: green, size: 60, tick: clamp((vt - 0.6) / 0.4) })
+      const f = card('FACT', v.fact, { fill: '#13704A', inkC: '#FFFFFF', tagC: '#FFFFFF', tagInk: '#13704A', tickC: '#22C55E', size: 60, tick: clamp((vt - 0.6) / 0.4) })
       const top = Math.max(0, (720 - m.h * 0.8 - 30 - f.h) / 2)
       return g(m.svg, { x: 180, y: top, s: 0.8, r: -2 }) + g(f.svg, { x: 90, y: top + m.h * 0.8 + 30 + (1 - fk) * 60, op: clamp((vt - 0.35) / 0.2), s: lerp(0.92, 1, fk) })
     },
@@ -562,7 +562,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
   }
   function sourceChip(l, t) {
     let src = null
-    for (let i = l.i; i >= 0; i--) { if (L[i].source) { src = L[i]; break } }
+    for (let i = l.i; i >= 0; i--) { if (L[i].source === false) return ''; if (L[i].source) { src = L[i]; break } }
     if (!src || l.i - src.i > 3) return ''
     const k = clamp((t - src.start - 0.3) / 0.3)
     const label = `Source: ${src.source}`

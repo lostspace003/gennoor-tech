@@ -145,7 +145,8 @@
     "state": "desk",
     "ai": true,
     "label": "Two hours: you decide"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

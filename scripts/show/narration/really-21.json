@@ -140,7 +140,8 @@
      "line": "l06",
      "at": 2.0
     }
-   }
+   },
+   "source": false
   },
   {
    "id": "l07",
@@ -155,7 +156,8 @@
     "state": "stream",
     "n": 3,
     "label": "Agents on live data"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

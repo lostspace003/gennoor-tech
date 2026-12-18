@@ -151,7 +151,8 @@
     "share": 0.7,
     "labelBot": "What the best know",
     "labelPerson": "Everyone else"
-   }
+   },
+   "source": "Brynjolfsson, Li and Raymond, QJE, 2025"
   },
   {
    "id": "l07",
@@ -165,7 +166,8 @@
     "state": "robots",
     "n": 3,
     "boss": "Your best people"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",

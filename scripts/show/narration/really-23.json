@@ -146,7 +146,8 @@
     "n": 3,
     "hot": 1,
     "label": "Finds · Checks · Writes"
-   }
+   },
+   "source": false
   },
   {
    "id": "l06",
@@ -161,7 +162,8 @@
     "n": 3,
     "hot": 1,
     "boss": "You run the team"
-   }
+   },
+   "source": false
   },
   {
    "id": "l09",
