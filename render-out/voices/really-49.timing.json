@@ -1,0 +1,612 @@
+{
+ "film": "really-49",
+ "duration": 60.615,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Spot the flaw. You have five seconds.",
+   "start": 0.5,
+   "end": 3.856,
+   "words": [
+    {
+     "w": "Spot",
+     "start": 0.5,
+     "end": 0.98
+    },
+    {
+     "w": "the",
+     "start": 0.98,
+     "end": 1.26
+    },
+    {
+     "w": "flaw.",
+     "start": 1.26,
+     "end": 1.6
+    },
+    {
+     "w": "You",
+     "start": 2.24,
+     "end": 2.42
+    },
+    {
+     "w": "have",
+     "start": 2.42,
+     "end": 2.72
+    },
+    {
+     "w": "five",
+     "start": 2.72,
+     "end": 3.1
+    },
+    {
+     "w": "seconds.",
+     "start": 3.1,
+     "end": 3.42
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "An airport kiosk should now speak Portuguese.",
+   "start": 4.206,
+   "end": 7.986,
+   "words": [
+    {
+     "w": "An",
+     "start": 4.206,
+     "end": 4.446
+    },
+    {
+     "w": "airport",
+     "start": 4.446,
+     "end": 4.946
+    },
+    {
+     "w": "kiosk",
+     "start": 4.946,
+     "end": 5.686
+    },
+    {
+     "w": "should",
+     "start": 5.686,
+     "end": 6.006
+    },
+    {
+     "w": "now",
+     "start": 6.006,
+     "end": 6.346
+    },
+    {
+     "w": "speak",
+     "start": 6.346,
+     "end": 6.966
+    },
+    {
+     "w": "Portuguese.",
+     "start": 6.966,
+     "end": 7.526
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "The developer changed the speech settings: Portuguese for listening, and a Portuguese voice called Raquel.",
+   "start": 8.336,
+   "end": 15.122,
+   "words": [
+    {
+     "w": "The",
+     "start": 8.336,
+     "end": 8.536
+    },
+    {
+     "w": "developer",
+     "start": 8.536,
+     "end": 9.016
+    },
+    {
+     "w": "changed",
+     "start": 9.016,
+     "end": 9.636
+    },
+    {
+     "w": "the",
+     "start": 9.636,
+     "end": 9.856
+    },
+    {
+     "w": "speech",
+     "start": 9.856,
+     "end": 10.136
+    },
+    {
+     "w": "settings:",
+     "start": 10.136,
+     "end": 10.676
+    },
+    {
+     "w": "Portuguese",
+     "start": 11.356,
+     "end": 11.516
+    },
+    {
+     "w": "for",
+     "start": 11.516,
+     "end": 11.876
+    },
+    {
+     "w": "listening,",
+     "start": 11.876,
+     "end": 12.216
+    },
+    {
+     "w": "and",
+     "start": 12.816,
+     "end": 12.916
+    },
+    {
+     "w": "a",
+     "start": 12.916,
+     "end": 13.036
+    },
+    {
+     "w": "Portuguese",
+     "start": 13.036,
+     "end": 13.396
+    },
+    {
+     "w": "voice",
+     "start": 13.396,
+     "end": 13.856
+    },
+    {
+     "w": "called",
+     "start": 13.856,
+     "end": 14.356
+    },
+    {
+     "w": "Raquel.",
+     "start": 14.356,
+     "end": 14.876
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "But the kiosk still answers in English, with the old British voice. Why?",
+   "start": 15.472,
+   "end": 20.4,
+   "words": [
+    {
+     "w": "But",
+     "start": 15.472,
+     "end": 15.652
+    },
+    {
+     "w": "the",
+     "start": 15.652,
+     "end": 15.792
+    },
+    {
+     "w": "kiosk",
+     "start": 15.792,
+     "end": 16.332
+    },
+    {
+     "w": "still",
+     "start": 16.332,
+     "end": 16.652
+    },
+    {
+     "w": "answers",
+     "start": 16.652,
+     "end": 17.012
+    },
+    {
+     "w": "in",
+     "start": 17.012,
+     "end": 17.232
+    },
+    {
+     "w": "English,",
+     "start": 17.232,
+     "end": 17.512
+    },
+    {
+     "w": "with",
+     "start": 17.512,
+     "end": 18.132
+    },
+    {
+     "w": "the",
+     "start": 18.132,
+     "end": 18.252
+    },
+    {
+     "w": "old",
+     "start": 18.252,
+     "end": 18.552
+    },
+    {
+     "w": "British",
+     "start": 18.552,
+     "end": 18.832
+    },
+    {
+     "w": "voice.",
+     "start": 18.832,
+     "end": 19.312
+    },
+    {
+     "w": "Why?",
+     "start": 19.772,
+     "end": 20.112
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Find it.",
+   "start": 20.75,
+   "end": 21.574,
+   "words": [
+    {
+     "w": "Find",
+     "start": 20.75,
+     "end": 21.07
+    },
+    {
+     "w": "it.",
+     "start": 21.07,
+     "end": 21.37
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Here. The answer is sent as SSML, and the SSML names its own language and its own voice. British English, and Sonia.",
+   "start": 26.774,
+   "end": 36.619,
+   "words": [
+    {
+     "w": "Here.",
+     "start": 26.774,
+     "end": 27.074
+    },
+    {
+     "w": "The",
+     "start": 27.514,
+     "end": 27.634
+    },
+    {
+     "w": "answer",
+     "start": 27.634,
+     "end": 27.934
+    },
+    {
+     "w": "is",
+     "start": 27.934,
+     "end": 28.274
+    },
+    {
+     "w": "sent",
+     "start": 28.274,
+     "end": 28.534
+    },
+    {
+     "w": "as",
+     "start": 28.534,
+     "end": 28.894
+    },
+    {
+     "w": "SSML,",
+     "start": 28.894,
+     "end": 29.814
+    },
+    {
+     "w": "and",
+     "start": 29.814,
+     "end": 30.434
+    },
+    {
+     "w": "the",
+     "start": 30.434,
+     "end": 30.574
+    },
+    {
+     "w": "SSML",
+     "start": 30.574,
+     "end": 31.474
+    },
+    {
+     "w": "names",
+     "start": 31.474,
+     "end": 31.854
+    },
+    {
+     "w": "its",
+     "start": 31.854,
+     "end": 32.094
+    },
+    {
+     "w": "own",
+     "start": 32.094,
+     "end": 32.334
+    },
+    {
+     "w": "language",
+     "start": 32.334,
+     "end": 32.734
+    },
+    {
+     "w": "and",
+     "start": 32.734,
+     "end": 33.054
+    },
+    {
+     "w": "its",
+     "start": 33.054,
+     "end": 33.214
+    },
+    {
+     "w": "own",
+     "start": 33.214,
+     "end": 33.454
+    },
+    {
+     "w": "voice.",
+     "start": 33.454,
+     "end": 33.794
+    },
+    {
+     "w": "British",
+     "start": 34.894,
+     "end": 35.134
+    },
+    {
+     "w": "English,",
+     "start": 35.134,
+     "end": 35.614
+    },
+    {
+     "w": "and",
+     "start": 35.614,
+     "end": 36.094
+    },
+    {
+     "w": "Sonia.",
+     "start": 36.094,
+     "end": 36.374
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Those two lines win. Change them too, and the kiosk speaks Portuguese.",
+   "start": 36.969,
+   "end": 42.61,
+   "words": [
+    {
+     "w": "Those",
+     "start": 36.969,
+     "end": 37.369
+    },
+    {
+     "w": "two",
+     "start": 37.369,
+     "end": 37.669
+    },
+    {
+     "w": "lines",
+     "start": 37.669,
+     "end": 38.029
+    },
+    {
+     "w": "win.",
+     "start": 38.029,
+     "end": 38.389
+    },
+    {
+     "w": "Change",
+     "start": 39.149,
+     "end": 39.269
+    },
+    {
+     "w": "them",
+     "start": 39.269,
+     "end": 39.509
+    },
+    {
+     "w": "too,",
+     "start": 39.509,
+     "end": 39.829
+    },
+    {
+     "w": "and",
+     "start": 39.829,
+     "end": 40.409
+    },
+    {
+     "w": "the",
+     "start": 40.409,
+     "end": 40.549
+    },
+    {
+     "w": "kiosk",
+     "start": 40.549,
+     "end": 41.109
+    },
+    {
+     "w": "speaks",
+     "start": 41.109,
+     "end": 41.409
+    },
+    {
+     "w": "Portuguese.",
+     "start": 41.409,
+     "end": 42.149
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Did you spot it in five seconds?",
+   "start": 42.96,
+   "end": 45.396,
+   "words": [
+    {
+     "w": "Did",
+     "start": 42.96,
+     "end": 43.14
+    },
+    {
+     "w": "you",
+     "start": 43.14,
+     "end": 43.38
+    },
+    {
+     "w": "spot",
+     "start": 43.38,
+     "end": 43.74
+    },
+    {
+     "w": "it",
+     "start": 43.74,
+     "end": 43.96
+    },
+    {
+     "w": "in",
+     "start": 43.96,
+     "end": 44.24
+    },
+    {
+     "w": "five",
+     "start": 44.24,
+     "end": 44.64
+    },
+    {
+     "w": "seconds?",
+     "start": 44.64,
+     "end": 45.0
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "In AI-103, you build this talking kiosk. The full course is on our channel.",
+   "start": 45.996,
+   "end": 52.71,
+   "words": [
+    {
+     "w": "In",
+     "start": 45.996,
+     "end": 46.336
+    },
+    {
+     "w": "AI-103,",
+     "start": 46.428,
+     "end": 47.256
+    },
+    {
+     "w": "you",
+     "start": 48.176,
+     "end": 48.456
+    },
+    {
+     "w": "build",
+     "start": 48.456,
+     "end": 48.756
+    },
+    {
+     "w": "this",
+     "start": 48.756,
+     "end": 49.036
+    },
+    {
+     "w": "talking",
+     "start": 49.036,
+     "end": 49.396
+    },
+    {
+     "w": "kiosk.",
+     "start": 49.396,
+     "end": 50.136
+    },
+    {
+     "w": "The",
+     "start": 50.456,
+     "end": 50.696
+    },
+    {
+     "w": "full",
+     "start": 50.696,
+     "end": 50.916
+    },
+    {
+     "w": "course",
+     "start": 50.916,
+     "end": 51.356
+    },
+    {
+     "w": "is",
+     "start": 51.356,
+     "end": 51.776
+    },
+    {
+     "w": "on",
+     "start": 51.776,
+     "end": 51.976
+    },
+    {
+     "w": "our",
+     "start": 51.976,
+     "end": 52.156
+    },
+    {
+     "w": "channel.",
+     "start": 52.156,
+     "end": 52.456
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 53.06,
+   "end": 56.915,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 53.06,
+     "end": 53.62
+    },
+    {
+     "w": "and",
+     "start": 53.62,
+     "end": 54.28
+    },
+    {
+     "w": "open",
+     "start": 54.28,
+     "end": 54.66
+    },
+    {
+     "w": "the",
+     "start": 54.66,
+     "end": 54.94
+    },
+    {
+     "w": "AI-103",
+     "start": 54.996,
+     "end": 55.5
+    },
+    {
+     "w": "playlist.",
+     "start": 56.06,
+     "end": 56.42
+    }
+   ]
+  }
+ ]
+}
