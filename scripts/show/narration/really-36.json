@@ -1,0 +1,210 @@
+{
+  "film": "really-36",
+  "about": "Day 1 diary of a made-up learner. AI-103 course, Lab 0 (az login for keyless authentication with DefaultAzureCredential) and Lab Part 1.2 'The first call' (responses.create, first keyless Foundry call). Module 1 Quiz 1: a 401/403 on the first call: 'The account lacks the Foundry User role, or az login used another tenant'.",
+  "series": "30 Days to AI-103",
+  "num": "1",
+  "theme": "diary",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "D",
+    "mode": "major",
+    "bpm": 96,
+    "lead": "glass",
+    "pad": "airy",
+    "drums": "soft",
+    "bass": "pluck"
+  },
+  "qHead": "YOUR DAY 1",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Thirty days to A I one oh three. Day one.",
+      "words": "30 days to AI-103. Day 1.",
+      "key": [
+        "one."
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Day 1",
+        "sub": "of 30 days to AI-103"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "Meet Asha. She's made up, but her day one is very real.",
+      "key": [
+        "made",
+        "up,"
+      ],
+      "vis": {
+        "kind": "daycard",
+        "day": 1,
+        "of": 30,
+        "who": "Asha (made up)",
+        "title": "First call",
+        "entries": [
+          {
+            "text": "Goal: first call to a model, from Python, with no API key",
+            "mark": "note",
+            "at": {
+              "line": "l03",
+              "at": 0
+            }
+          },
+          {
+            "text": "Run it: error 401",
+            "mark": "err",
+            "at": {
+              "line": "l04",
+              "at": 0.4
+            }
+          },
+          {
+            "text": "Not the key. Keyless means no key.",
+            "mark": "note",
+            "at": {
+              "line": "l05",
+              "at": 0.5
+            }
+          },
+          {
+            "text": "Cause: no Foundry User role, or the wrong tenant",
+            "mark": "note",
+            "at": {
+              "line": "l06",
+              "at": 0.4
+            }
+          },
+          {
+            "text": "Add the role, sign in again, run it",
+            "mark": "ok",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
+          },
+          {
+            "text": "The model says hello",
+            "mark": "ok",
+            "at": {
+              "line": "l08",
+              "at": 0.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Today's goal: call a model in Microsoft Foundry from Python. With no A P I key. She signs in with az login instead.",
+      "words": "Today's goal: call a model in Microsoft Foundry from Python. With no API key. She signs in with az login instead.",
+      "key": [
+        "no",
+        "key."
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "She runs it. Error. Four oh one.",
+      "words": "She runs it. Error. 401.",
+      "key": [
+        "401."
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "Her first thought: I forgot the key. But keyless means there is no key.",
+      "key": [
+        "no",
+        "key."
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "The real cause: her account didn't have the Foundry User role. Or az login had signed in to another tenant.",
+      "key": [
+        "Foundry",
+        "User",
+        "role."
+      ],
+      "source": "AI-103 course, Module 1 Quiz 1"
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "She adds the role, signs in again, and runs it.",
+      "key": [
+        "role,"
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "And the model says hello. Day one, done.",
+      "key": [
+        "done."
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "What was the first error you ever hit?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "This is lab one, part two, of the A I one oh three course. The full course is on our channel.",
+      "words": "This is Lab 1.2 of the AI-103 course. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "30 days to AI-103, day 1: the first error (401) #Shorts",
+    "desc": "30 days to AI-103, day 1. Asha is a made-up learner, but her day one is a real one. The goal: call a model in Microsoft Foundry from Python with no API key, signing in with az login instead. The first run fails with error 401. It isn't a missing key, because keyless sign-in uses no key. The real cause: the account didn't have the Foundry User role, or az login had signed in to another tenant. Add the role, sign in again, run it, and the model says hello.",
+    "q": "What was the first error you ever hit?",
+    "sources": [],
+    "lesson": "In the AI-103 course this is Lab 0 (az login for keyless sign-in) and Lab Part 1.2, \"The first call\". The 401 question is in Module 1, Quiz 1.",
+    "tags": [
+      "AI-103",
+      "30 days",
+      "study diary",
+      "Microsoft Foundry",
+      "Azure",
+      "Python",
+      "401 error",
+      "DefaultAzureCredential",
+      "Gennoor Tech",
+      "30 Days to AI-103"
+    ],
+    "hashtags": "#AI103 #StudyWithMe #Azure #Python #Shorts"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "film": "really-31",
+  "about": "RAG as an open-book exam. Microsoft Learn, 'Retrieval augmented generation (RAG) and indexes in Microsoft Foundry' (updated 17 Nov 2026): 'LLMs are trained on public data available at training time.' ... 'Even with retrieved content, models can still generate inaccurate responses. Enable citations...'. Course: AI-103 Module 2, 'Foundry IQ: Ground Your Agent with RAG, Knowledge Bases and Citations'.",
+  "series": "College Explains AI",
+  "num": "1",
+  "theme": "notebook",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "G",
+    "mode": "major",
+    "bpm": 100,
+    "lead": "marimba",
+    "pad": "warm",
+    "drums": "pop",
+    "bass": "pluck"
+  },
+  "qHead": "YOUR PICK?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "R A G, explained with your college exams.",
+      "words": "RAG, explained with your college exams.",
+      "key": [
+        "RAG,"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "RAG",
+        "sub": "explained with exams"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "A plain A I model is a closed-book exam. It answers from memory: whatever it saw in training.",
+      "words": "A plain AI model is a closed-book exam. It answers from memory: whatever it saw in training.",
+      "key": [
+        "closed-book"
+      ],
+      "vis": {
+        "kind": "analogy",
+        "a": {
+          "icon": "brain",
+          "title": "Closed-book exam",
+          "note": "You answer from memory"
+        },
+        "b": {
+          "icon": "bot",
+          "title": "A plain AI model",
+          "note": "Answers from its training"
+        }
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "And when it doesn't know, it can guess. Confidently.",
+      "key": [
+        "guess."
+      ],
+      "mood": "dark"
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Microsoft's own docs say it: these models are trained on public data. Your college notes, and anything new, they never saw.",
+      "source": "Microsoft Learn, RAG in Foundry",
+      "vis": {
+        "kind": "quote",
+        "text": "LLMs are trained on public data available at training time.",
+        "by": "Microsoft Learn: RAG and indexes in Microsoft Foundry (17 Nov 2026)",
+        "head": "Word for word"
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "R A G turns it into an open-book exam. Before it answers, it looks up the right pages in your documents.",
+      "words": "RAG turns it into an open-book exam. Before it answers, it looks up the right pages in your documents.",
+      "key": [
+        "open-book"
+      ],
+      "vis": {
+        "kind": "analogy",
+        "a": {
+          "icon": "file-text",
+          "title": "Open-book exam",
+          "note": "Look it up, then answer"
+        },
+        "b": {
+          "icon": "search",
+          "title": "RAG",
+          "note": "Search your documents, then answer"
+        }
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Then it answers from those pages, and cites them. Like writing the page number in the margin.",
+      "key": [
+        "cites"
+      ],
+      "vis": {
+        "kind": "analogy",
+        "a": {
+          "icon": "file-pen",
+          "title": "Page number in the margin",
+          "note": "Shows where it came from"
+        },
+        "b": {
+          "icon": "list-checks",
+          "title": "Citations",
+          "note": "Links back to the source"
+        }
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "But an open book only helps if you open the right chapter. Wrong pages in, wrong answer out.",
+      "key": [
+        "right",
+        "chapter."
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Wrong chapter",
+        "sub": "means a wrong answer",
+        "r": -4
+      }
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "The docs warn: even with retrieved content, models can still get it wrong. So turn on citations, and check them.",
+      "key": [
+        "check"
+      ],
+      "source": "Microsoft Learn, RAG in Foundry",
+      "vis": {
+        "kind": "quote",
+        "text": "Even with retrieved content, models can still generate inaccurate responses.",
+        "by": "Microsoft Learn: RAG and indexes in Microsoft Foundry (17 Nov 2026)",
+        "head": "Word for word"
+      }
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Closed book, or open book: which exam would you rather take?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to ground an agent in your own documents, with citations. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "RAG explained with a college exam: closed book vs open book #Shorts",
+    "desc": "RAG (retrieval augmented generation), explained with your college exams. A plain AI model is a closed-book exam: it answers from what it saw in training, and can guess when it doesn't know. RAG is an open-book exam: it looks up the right pages in your documents first, answers from them and cites them. And just like an open book, it only helps if it opens the right chapter.",
+    "q": "Closed book, or open book: which exam would you rather take?",
+    "sources": [
+      [
+        "Microsoft Learn, Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (updated 17 November 2026)",
+        "https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation"
+      ]
+    ],
+    "lesson": "In the AI-103 course this is Module 2, \"Foundry IQ: Ground Your Agent with RAG, Knowledge Bases and Citations\".",
+    "tags": [
+      "RAG",
+      "retrieval augmented generation",
+      "AI explained",
+      "AI for students",
+      "Microsoft Foundry",
+      "AI-103",
+      "college",
+      "open book exam",
+      "Gennoor Tech",
+      "College Explains AI"
+    ],
+    "hashtags": "#RAG #AIExplained #AIForStudents #AI103 #Shorts"
+  }
+}

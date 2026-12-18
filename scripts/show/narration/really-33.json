@@ -1,0 +1,265 @@
+{
+  "film": "really-33",
+  "about": "A portfolio project from the AI-103 course (Meridian Travel Group): Module 1 labs 1-7 (first keyless call, policy PDFs in a vector store, get_booking function, guardrails and attack test) and Module 5 capstone (hosted agent container in ACR, App Service front end, GitHub Actions pipeline, rollback).",
+  "series": "Resume Project",
+  "num": "1",
+  "theme": "portfolio",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "C",
+    "mode": "major",
+    "bpm": 104,
+    "lead": "pluck",
+    "pad": "airy",
+    "drums": "pop",
+    "bass": "pluck"
+  },
+  "qHead": "YOUR TURN",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "A project you can put on your resume, and show working in an interview.",
+      "key": [
+        "resume,"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Resume project",
+        "sub": "that actually ships"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "A help agent for a travel company. It answers from the company's own policy files, looks up real bookings, and refuses tricks.",
+      "vis": {
+        "kind": "chat",
+        "title": "Travel help agent",
+        "status": "answers from the policy files",
+        "msgs": [
+          {
+            "from": "user",
+            "text": "Can I bring two bags?",
+            "at": 0.6
+          },
+          {
+            "from": "bot",
+            "text": "I checked the baggage policy. Here's what it says, with the source.",
+            "at": 2.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Five steps. One: deploy a model, and make your first call from Python.",
+      "key": [
+        "One:"
+      ],
+      "vis": {
+        "kind": "levels",
+        "style": "path",
+        "upTo": 0,
+        "items": [
+          {
+            "title": "Deploy a model, make the first call"
+          },
+          {
+            "title": "Ground it in the policy files"
+          },
+          {
+            "title": "Give it a tool: a booking lookup"
+          },
+          {
+            "title": "Add guardrails, then attack it"
+          },
+          {
+            "title": "Ship it: container, pipeline, rollback"
+          }
+        ],
+        "head": "Five steps"
+      }
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Two: ground it in the policy files, so it answers from them.",
+      "key": [
+        "Two:"
+      ],
+      "vis": {
+        "kind": "levels",
+        "style": "path",
+        "upTo": 1,
+        "items": [
+          {
+            "title": "Deploy a model, make the first call"
+          },
+          {
+            "title": "Ground it in the policy files"
+          },
+          {
+            "title": "Give it a tool: a booking lookup"
+          },
+          {
+            "title": "Add guardrails, then attack it"
+          },
+          {
+            "title": "Ship it: container, pipeline, rollback"
+          }
+        ],
+        "head": "Five steps"
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "Three: give it a tool. A function that looks up a booking.",
+      "key": [
+        "Three:"
+      ],
+      "vis": {
+        "kind": "levels",
+        "style": "path",
+        "upTo": 2,
+        "items": [
+          {
+            "title": "Deploy a model, make the first call"
+          },
+          {
+            "title": "Ground it in the policy files"
+          },
+          {
+            "title": "Give it a tool: a booking lookup"
+          },
+          {
+            "title": "Add guardrails, then attack it"
+          },
+          {
+            "title": "Ship it: container, pipeline, rollback"
+          }
+        ],
+        "head": "Five steps"
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Four: add guardrails, then attack it with jailbreaks, and watch them get blocked.",
+      "key": [
+        "Four:"
+      ],
+      "vis": {
+        "kind": "levels",
+        "style": "path",
+        "upTo": 3,
+        "items": [
+          {
+            "title": "Deploy a model, make the first call"
+          },
+          {
+            "title": "Ground it in the policy files"
+          },
+          {
+            "title": "Give it a tool: a booking lookup"
+          },
+          {
+            "title": "Add guardrails, then attack it"
+          },
+          {
+            "title": "Ship it: container, pipeline, rollback"
+          }
+        ],
+        "head": "Five steps"
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Five: ship it. A container in the cloud, a web page in front, and a pipeline that can roll back a bad release.",
+      "key": [
+        "Five:"
+      ],
+      "vis": {
+        "kind": "levels",
+        "style": "path",
+        "upTo": 4,
+        "items": [
+          {
+            "title": "Deploy a model, make the first call"
+          },
+          {
+            "title": "Ground it in the policy files"
+          },
+          {
+            "title": "Give it a tool: a booking lookup"
+          },
+          {
+            "title": "Add guardrails, then attack it"
+          },
+          {
+            "title": "Ship it: container, pipeline, rollback"
+          }
+        ],
+        "head": "Five steps"
+      }
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "A demo on your laptop shows step one. This shows all five.",
+      "key": [
+        "five."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Which of the five steps would be hardest for you?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "The A I one oh three course builds this whole project with you, step by step. It's on our channel.",
+      "words": "The AI-103 course builds this whole project with you, step by step. It's on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "An AI project for your resume, in 5 steps #Shorts",
+    "desc": "An AI project you can put on your resume and show working in an interview: a help agent for a travel company that answers from the company's own policy files, looks up bookings and refuses tricks. Five steps: 1. Deploy a model and make your first call from Python. 2. Ground it in the policy files. 3. Give it a tool, a function that looks up a booking. 4. Add guardrails, then attack it and watch the attacks get blocked. 5. Ship it: a container in the cloud, a web page in front and a pipeline that can roll back a bad release.",
+    "q": "Which of the five steps would be hardest for you?",
+    "sources": [],
+    "lesson": "This is the project the AI-103 course builds: Module 1 labs for steps 1 to 4, and the Module 5 capstone (hosted agent, App Service, GitHub Actions and rollback) for step 5.",
+    "tags": [
+      "AI project",
+      "resume project",
+      "portfolio project",
+      "AI for students",
+      "AI agents",
+      "Azure",
+      "Python",
+      "AI-103",
+      "Gennoor Tech",
+      "Resume Project"
+    ],
+    "hashtags": "#AIProject #Resume #AIForStudents #AI103 #Shorts"
+  }
+}

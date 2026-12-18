@@ -1,0 +1,255 @@
+{
+  "film": "really-35",
+  "about": "AI-103 Module 2 in one page, from the course's own lesson descriptions (src/data/lms/ai-103.json): the three parts of an agent; four custom tool options; MCP 'connects to an MCP server once and discovers every tool it offers'; Foundry IQ with citations; workflows of executors, edges and events; five orchestration patterns; hosted agents, memory and OpenTelemetry traces.",
+  "series": "One-Page Notes",
+  "num": "1",
+  "theme": "notes",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "F",
+    "mode": "major",
+    "bpm": 88,
+    "lead": "piano",
+    "pad": "warm",
+    "drums": "brush",
+    "bass": "sub"
+  },
+  "qHead": "TELL ME",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "A I one oh three, module two, on one page. Screenshot it at the end.",
+      "words": "AI-103, Module 2, on one page. Screenshot it at the end.",
+      "key": [
+        "Screenshot"
+      ],
+      "vis": {
+        "kind": "notes",
+        "title": "AI-103 · Module 2",
+        "subtitle": "Build AI agents that act",
+        "items": [
+          {
+            "text": "Agent = model + instructions + tools",
+            "icon": "bot",
+            "at": {
+              "line": "l02",
+              "at": 0
+            }
+          },
+          {
+            "text": "Tools: functions, Azure Functions, OpenAPI, Logic Apps",
+            "icon": "wrench",
+            "at": {
+              "line": "l03",
+              "at": 0
+            }
+          },
+          {
+            "text": "MCP: plug into a tool server once, get every tool",
+            "icon": "radio",
+            "at": {
+              "line": "l04",
+              "at": 0
+            }
+          },
+          {
+            "text": "Foundry IQ: answers from your docs, with citations",
+            "icon": "search",
+            "at": {
+              "line": "l05",
+              "at": 0
+            }
+          },
+          {
+            "text": "Workflows: executors, edges, events",
+            "icon": "list-checks",
+            "at": {
+              "line": "l06",
+              "at": 0
+            }
+          },
+          {
+            "text": "5 team patterns: concurrent, sequential, group chat, handoff, Magentic",
+            "icon": "sparkles",
+            "at": {
+              "line": "l07",
+              "at": 0
+            }
+          },
+          {
+            "text": "Production: hosted agents, memory, traces",
+            "icon": "rocket",
+            "at": {
+              "line": "l08",
+              "at": 0
+            }
+          }
+        ]
+      },
+      "source": "AI-103 course, Module 2"
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "An agent is three parts: a model that reasons, instructions that set its role, and tools.",
+      "vis": {
+        "kind": "notes",
+        "title": "AI-103 · Module 2",
+        "subtitle": "Build AI agents that act",
+        "items": [
+          {
+            "text": "Agent = model + instructions + tools",
+            "icon": "bot",
+            "at": {
+              "line": "l02",
+              "at": 0
+            }
+          },
+          {
+            "text": "Tools: functions, Azure Functions, OpenAPI, Logic Apps",
+            "icon": "wrench",
+            "at": {
+              "line": "l03",
+              "at": 0
+            }
+          },
+          {
+            "text": "MCP: plug into a tool server once, get every tool",
+            "icon": "radio",
+            "at": {
+              "line": "l04",
+              "at": 0
+            }
+          },
+          {
+            "text": "Foundry IQ: answers from your docs, with citations",
+            "icon": "search",
+            "at": {
+              "line": "l05",
+              "at": 0
+            }
+          },
+          {
+            "text": "Workflows: executors, edges, events",
+            "icon": "list-checks",
+            "at": {
+              "line": "l06",
+              "at": 0
+            }
+          },
+          {
+            "text": "5 team patterns: concurrent, sequential, group chat, handoff, Magentic",
+            "icon": "sparkles",
+            "at": {
+              "line": "l07",
+              "at": 0
+            }
+          },
+          {
+            "text": "Production: hosted agents, memory, traces",
+            "icon": "rocket",
+            "at": {
+              "line": "l08",
+              "at": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "Tools can be your own functions, Azure Functions, an Open A P I service, or Logic Apps.",
+      "words": "Tools can be your own functions, Azure Functions, an OpenAPI service, or Logic Apps.",
+      "vis": null
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "M C P: connect to a tool server once, and the agent finds every tool it offers.",
+      "words": "MCP: connect to a tool server once, and the agent finds every tool it offers.",
+      "vis": null
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "Foundry I Q grounds it in your knowledge, with citations.",
+      "words": "Foundry IQ grounds it in your knowledge, with citations.",
+      "vis": null
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Workflows wire the steps together: executors, edges and events.",
+      "vis": null
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Five patterns for a team of agents: concurrent, sequential, group chat, handoff, and Magentic.",
+      "vis": null
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "And in production: hosted agents, memory, and traces of every step.",
+      "vis": null
+    },
+    {
+      "id": "l09",
+      "pad": 2.2,
+      "text": "Pause here, and take your screenshot.",
+      "key": [
+        "screenshot."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Which line on this page was new to you?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "That's one page. The full A I one oh three course is on our channel.",
+      "words": "That's one page. The full AI-103 course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "AI-103 Module 2 in one page: AI agents (screenshot it) #Shorts",
+    "desc": "AI-103 Module 2 on one page, written out as you listen. An agent is a model, instructions and tools. Tools can be your own functions, Azure Functions, an OpenAPI service or Logic Apps. MCP: connect to a tool server once and the agent finds every tool it offers. Foundry IQ grounds the agent in your knowledge, with citations. Workflows wire steps together with executors, edges and events. Five patterns for a team of agents: concurrent, sequential, group chat, handoff and Magentic. In production: hosted agents, memory and traces. Pause at the end and take a screenshot.",
+    "q": "Which line on this page was new to you?",
+    "sources": [],
+    "lesson": "Each line is a lesson of Module 2 of the AI-103 course, \"Build AI Agents That Act\".",
+    "tags": [
+      "AI-103",
+      "AI-103 notes",
+      "study notes",
+      "AI agents",
+      "Microsoft Foundry",
+      "MCP",
+      "exam prep",
+      "Microsoft certification",
+      "Gennoor Tech",
+      "One-Page Notes"
+    ],
+    "hashtags": "#AI103 #StudyNotes #AIAgents #ExamPrep #Shorts"
+  }
+}

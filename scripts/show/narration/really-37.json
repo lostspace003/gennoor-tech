@@ -1,0 +1,292 @@
+{
+  "film": "really-37",
+  "about": "Five questions from the AI-103 course's Module 1 quizzes (src/data/lms/ai-103.quizzes.json): billing and networking on the Foundry resource; Model B (4% attack success rate) is safer; 401 on a keyless call = missing Foundry User role or another tenant; 'Tools used: none' = the model decided it did not need the tool; prompt shields detect indirect attacks in content.",
+  "series": "Speed Round",
+  "num": "1",
+  "theme": "gameshow",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "B",
+    "mode": "minor",
+    "bpm": 128,
+    "lead": "saw",
+    "pad": "thin",
+    "drums": "drive",
+    "bass": "saw"
+  },
+  "qHead": "YOUR SCORE?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Speed round. Five questions from A I one oh three. Three seconds each.",
+      "words": "Speed round. Five questions from AI-103. Three seconds each.",
+      "key": [
+        "Three",
+        "seconds"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Speed round",
+        "sub": "5 questions · 3 seconds each"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 3.3,
+      "text": "Billing and networking: on the Foundry resource, or on each project?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Question 1 of 5",
+        "options": [
+          "The Foundry resource",
+          "Each project"
+        ],
+        "pick": 0,
+        "pickAt": {
+          "line": "l03",
+          "at": 0
+        },
+        "timer": 3,
+        "timerAt": {
+          "line": "l03",
+          "at": -3.25
+        }
+      },
+      "source": "AI-103 course, Module 1 quizzes"
+    },
+    {
+      "id": "l03",
+      "pad": 0.5,
+      "text": "The resource. Set once, for everything.",
+      "key": [
+        "The"
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.05,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "l04",
+      "pad": 3.3,
+      "text": "Model A: twelve percent attack success rate. Model B: four percent. Which is safer?",
+      "words": "Model A: 12% attack success rate. Model B: 4%. Which is safer?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Question 2 of 5",
+        "options": [
+          "Model A, 12%",
+          "Model B, 4%"
+        ],
+        "pick": 1,
+        "pickAt": {
+          "line": "l05",
+          "at": 0
+        },
+        "timer": 3,
+        "timerAt": {
+          "line": "l05",
+          "at": -3.25
+        }
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.5,
+      "text": "B. A lower rate is safer.",
+      "key": [
+        "B."
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.05,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "l06",
+      "pad": 3.3,
+      "text": "A keyless call fails with four oh one. Missing A P I key, or missing role?",
+      "words": "A keyless call fails with 401. Missing API key, or missing role?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Question 3 of 5",
+        "options": [
+          "Missing API key",
+          "Missing role"
+        ],
+        "pick": 1,
+        "pickAt": {
+          "line": "l07",
+          "at": 0
+        },
+        "timer": 3,
+        "timerAt": {
+          "line": "l07",
+          "at": -3.25
+        }
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.5,
+      "text": "Missing role. Keyless means no key.",
+      "words": "Missing role. Keyless means no key.",
+      "key": [
+        "Missing"
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.05,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 3.3,
+      "text": "A tool was offered, but it says: tools used, none. Broken tool, or the model chose?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Question 4 of 5",
+        "options": [
+          "The tool broke",
+          "The model chose"
+        ],
+        "pick": 1,
+        "pickAt": {
+          "line": "l09",
+          "at": 0
+        },
+        "timer": 3,
+        "timerAt": {
+          "line": "l09",
+          "at": -3.25
+        }
+      }
+    },
+    {
+      "id": "l09",
+      "pad": 0.5,
+      "text": "The model chose. It didn't need it.",
+      "key": [
+        "The"
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.05,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "l10",
+      "pad": 3.3,
+      "text": "A web page hides: ignore your rules. What catches it: Prompt Shields, or a blocklist?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Question 5 of 5",
+        "options": [
+          "Prompt Shields",
+          "A blocklist"
+        ],
+        "pick": 0,
+        "pickAt": {
+          "line": "l11",
+          "at": 0
+        },
+        "timer": 3,
+        "timerAt": {
+          "line": "l11",
+          "at": -3.25
+        }
+      }
+    },
+    {
+      "id": "l11",
+      "pad": 0.5,
+      "text": "Prompt Shields. They catch hidden attacks.",
+      "key": [
+        "Prompt"
+      ],
+      "sfx": [
+        [
+          "ding",
+          0.05,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "l12",
+      "pad": 0.35,
+      "text": "Five out of five? You're ready for module two.",
+      "key": [
+        "Five",
+        "out",
+        "of",
+        "five?"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "5 / 5?",
+        "sub": "You're ready for Module 2"
+      }
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "How many did you get? Be honest.",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Every one of these is from the A I one oh three practice quizzes. The full course is on our channel.",
+      "words": "Every one of these is from the AI-103 practice quizzes. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "AI-103 speed round: 5 questions, 3 seconds each #Shorts",
+    "desc": "Speed round: five questions from the AI-103 practice quizzes, three seconds each. 1. Billing and networking in Microsoft Foundry: on the resource or on each project? 2. Model A has a 12% attack success rate, Model B 4%: which is safer? 3. A keyless call fails with 401: missing API key or missing role? 4. A tool was offered but the output says \"tools used: none\": broken tool, or the model chose? 5. A web page hides \"ignore your rules\": Prompt Shields or a blocklist? Answers are in the video.",
+    "q": "How many did you get? Be honest.",
+    "sources": [],
+    "lesson": "Every question comes from the Module 1 practice quizzes of the AI-103 course.",
+    "tags": [
+      "AI-103",
+      "AI-103 exam",
+      "practice questions",
+      "quiz",
+      "Microsoft Foundry",
+      "Prompt Shields",
+      "exam prep",
+      "Microsoft certification",
+      "Gennoor Tech",
+      "Speed Round"
+    ],
+    "hashtags": "#AI103 #ExamPrep #Quiz #MicrosoftCertification #Shorts"
+  }
+}

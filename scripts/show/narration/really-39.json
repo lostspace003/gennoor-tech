@@ -1,0 +1,200 @@
+{
+  "film": "really-39",
+  "about": "AI-103 Module 1 Quiz 2, question 1 ('Tools used: none'; answer: the tool was available, but the model decided it did not need it). Put to an AI chatbot on 18 December 2026 with no help; its answer is shown word for word. Model not named.",
+  "series": "Can AI Pass?",
+  "num": "1",
+  "theme": "versusai",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "E",
+    "mode": "minor",
+    "bpm": 110,
+    "lead": "pluck",
+    "pad": "space",
+    "drums": "pulse",
+    "bass": "sub"
+  },
+  "qHead": "YOUR PICK?",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Can an A I chatbot pass a question from the A I one oh three practice quiz?",
+      "words": "Can an AI chatbot pass a question from the AI-103 practice quiz?",
+      "key": [
+        "pass"
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Can AI pass?",
+        "sub": "an AI-103 practice question"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "An app offers the model a code tool. Then it asks: do I need a plug adapter for my Lisbon trip?",
+      "source": "AI-103 course, Module 1 Quiz 2",
+      "vis": {
+        "kind": "chat",
+        "title": "Travel assistant",
+        "status": "code tool: on",
+        "msgs": [
+          {
+            "from": "user",
+            "text": "Do I need a plug adapter for my Lisbon trip?",
+            "at": 1.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "The output says: tools used, none. What does that mean?",
+      "key": [
+        "none."
+      ],
+      "vis": {
+        "kind": "chat",
+        "title": "Travel assistant",
+        "status": "code tool: on",
+        "msgs": [
+          {
+            "from": "user",
+            "text": "Do I need a plug adapter for my Lisbon trip?",
+            "at": 0
+          },
+          {
+            "from": "bot",
+            "text": "Tools used: none",
+            "at": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Four options. Did the sandbox fail? Does an admin need to allow it? Did the model decide it didn't need it? Or can the filter never match?",
+      "vis": {
+        "kind": "quiz",
+        "head": "Practice quiz",
+        "options": [
+          "The sandbox container failed to start",
+          "An admin must first allow the tool",
+          "The tool was available; the model decided it did not need it",
+          "The filter can never match tool items"
+        ]
+      }
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "We asked an A I chatbot, with no help. Here's its answer, word for word.",
+      "words": "We asked an AI chatbot, with no help. Here's its answer, word for word.",
+      "key": [
+        "word",
+        "for",
+        "word."
+      ],
+      "vis": {
+        "kind": "quote",
+        "head": "The chatbot's answer",
+        "text": "The tool was available, but the model decided it did not need it. Offering a tool lets the model use it but does not force it to.",
+        "by": "An AI chatbot, tested 18 December 2026"
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Correct. It passed.",
+      "key": [
+        "passed."
+      ],
+      "vis": {
+        "kind": "quiz",
+        "head": "Practice quiz",
+        "options": [
+          "The sandbox container failed to start",
+          "An admin must first allow the tool",
+          "The tool was available; the model decided it did not need it",
+          "The filter can never match tool items"
+        ],
+        "pick": 2
+      },
+      "sfx": [
+        [
+          "ding",
+          0.2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "The trap is thinking the tool broke. Offering a tool doesn't force the model to use it.",
+      "key": [
+        "doesn't",
+        "force"
+      ]
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "A plug adapter question needs no code. So the model just answered.",
+      "key": [
+        "no",
+        "code."
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Would you have got it right? Yes or no.",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "This is from the A I one oh three practice quizzes. The full course is on our channel.",
+      "words": "This is from the AI-103 practice quizzes. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "Can an AI chatbot pass this AI-103 question? #Shorts",
+    "desc": "Can an AI chatbot pass a question from the AI-103 practice quiz? An app offers the model a code tool, then asks: \"Do I need a plug adapter for my Lisbon trip?\" The output says \"Tools used: none\". What does that mean? We asked an AI chatbot with no help, and it got it right: the tool was available, but the model decided it did not need it. Offering a tool lets the model use it; it doesn't force it to.",
+    "q": "Would you have got it right? Yes or no.",
+    "sources": [],
+    "lesson": "The question is from Module 1, Quiz 2 of the AI-103 course. We put it to an AI chatbot on 18 December 2026, with no help, and show its answer word for word.",
+    "tags": [
+      "AI-103",
+      "can AI pass",
+      "AI vs exam",
+      "practice questions",
+      "AI agents",
+      "tools",
+      "Microsoft Foundry",
+      "exam prep",
+      "Gennoor Tech",
+      "Can AI Pass"
+    ],
+    "hashtags": "#AI103 #CanAIPass #ExamPrep #AIAgents #Shorts"
+  }
+}

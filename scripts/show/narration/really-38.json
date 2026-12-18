@@ -1,0 +1,202 @@
+{
+  "film": "really-38",
+  "about": "One idea from the AI-103 course, Module 1 'Two Chat APIs' lesson and Module 1 Quiz 1: with Chat Completions the app keeps the messages list and sends it every turn (missing line: messages.append of the assistant reply); with the Responses API the service stores the conversation and the request carries the newest input plus previous_response_id.",
+  "series": "Study Break",
+  "num": "1",
+  "theme": "lofi",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "A",
+    "mode": "minor",
+    "bpm": 74,
+    "lead": "rhodes",
+    "pad": "warm",
+    "drums": "brush",
+    "bass": "sub"
+  },
+  "qHead": "ONE WORD",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "Study break. Five minutes. One idea, then rest your eyes.",
+      "key": [
+        "One",
+        "idea,"
+      ],
+      "vis": {
+        "kind": "timer",
+        "label": "Study break",
+        "minutes": 5,
+        "show": 0,
+        "cards": [
+          {
+            "title": "Chat Completions",
+            "icon": "list",
+            "lines": [
+              "You keep the whole chat in a list",
+              "You send all of it, every turn"
+            ]
+          },
+          {
+            "title": "Responses API",
+            "icon": "cloud",
+            "lines": [
+              "The service keeps the chat",
+              "You send the newest message and the last response's ID"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "When you chat with a model through Chat Completions, the model remembers nothing between calls.",
+      "key": [
+        "remembers",
+        "nothing"
+      ],
+      "vis": {
+        "kind": "timer",
+        "label": "Study break",
+        "minutes": 5,
+        "show": 1,
+        "cards": [
+          {
+            "title": "Chat Completions",
+            "icon": "list",
+            "lines": [
+              "You keep the whole chat in a list",
+              "You send all of it, every turn"
+            ]
+          },
+          {
+            "title": "Responses API",
+            "icon": "cloud",
+            "lines": [
+              "The service keeps the chat",
+              "You send the newest message and the last response's ID"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "So your code keeps the whole conversation in a list, and sends all of it, every turn."
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "Forget to add the model's own reply to that list, and next turn it can't see what it said.",
+      "key": [
+        "own",
+        "reply"
+      ],
+      "mood": "dark",
+      "source": "AI-103 course, Module 1 Quiz 1"
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "The Responses A P I works the other way. The service keeps the conversation.",
+      "words": "The Responses API works the other way. The service keeps the conversation.",
+      "key": [
+        "service",
+        "keeps"
+      ],
+      "vis": {
+        "kind": "timer",
+        "label": "Study break",
+        "minutes": 5,
+        "show": 2,
+        "cards": [
+          {
+            "title": "Chat Completions",
+            "icon": "list",
+            "lines": [
+              "You keep the whole chat in a list",
+              "You send all of it, every turn"
+            ]
+          },
+          {
+            "title": "Responses API",
+            "icon": "cloud",
+            "lines": [
+              "The service keeps the chat",
+              "You send the newest message and the last response's ID"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Each new request sends only the newest message, plus the I D of the last response.",
+      "words": "Each new request sends only the newest message, plus the ID of the last response.",
+      "key": [
+        "ID"
+      ]
+    },
+    {
+      "id": "l07",
+      "pad": 0.6,
+      "text": "That's it. A list you keep, or an I D you pass. Now look away from the screen.",
+      "words": "That's it. A list you keep, or an ID you pass. Now look away from the screen.",
+      "key": [
+        "look",
+        "away"
+      ]
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "List or ID: which one would you rather use?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "This idea is from module one of A I one oh three. The full course is on our channel.",
+      "words": "This idea is from Module 1 of AI-103. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "Study break: how an AI chat remembers (list vs ID) #Shorts",
+    "desc": "A five-minute study break with one idea. With Chat Completions the model remembers nothing between calls, so your code keeps the whole conversation in a list and sends all of it every turn. Forget to add the model's own reply to that list and next turn it can't see what it said. The Responses API works the other way: the service keeps the conversation, and each request sends only the newest message plus the ID of the last response. Then rest your eyes.",
+    "q": "List or ID: which one would you rather use?",
+    "sources": [],
+    "lesson": "In the AI-103 course this is the Module 1 lesson on the two chat APIs, and a question in Module 1, Quiz 1.",
+    "tags": [
+      "study break",
+      "AI-103",
+      "Chat Completions",
+      "Responses API",
+      "Azure OpenAI",
+      "Microsoft Foundry",
+      "study with me",
+      "Python",
+      "Gennoor Tech",
+      "Study Break"
+    ],
+    "hashtags": "#StudyBreak #AI103 #StudyWithMe #Python #Shorts"
+  }
+}

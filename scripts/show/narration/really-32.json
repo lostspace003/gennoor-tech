@@ -1,0 +1,205 @@
+{
+  "film": "really-32",
+  "about": "Interview question, weak vs strong answer. Microsoft Learn, 'Agent tracing overview' (updated 28 Aug 2026): 'Tracing helps you answer questions like \"Where did this response come from?\" and \"Which step introduced an error or latency spike?\"' Course: AI-103 Module 2, Lab Part 8 (Read the Trace) and Module 1 Lab Part 6.2 (Test v1 Against v2, ten test questions).",
+  "series": "Interview Ready",
+  "num": "1",
+  "theme": "interview",
+  "courseName": "AI-103: Build AI Agents on Azure",
+  "lead": 0.5,
+  "tail": 3.4,
+  "voice": {
+    "exaggeration": 0.5,
+    "cfg_weight": 0.4,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "music": {
+    "key": "E",
+    "mode": "minor",
+    "bpm": 92,
+    "lead": "rhodes",
+    "pad": "strings",
+    "drums": "soft",
+    "bass": "sub"
+  },
+  "qHead": "BE HONEST",
+  "lines": [
+    {
+      "id": "l01",
+      "pad": 0.35,
+      "text": "A question that comes up in A I interviews. Could you answer it?",
+      "words": "A question that comes up in AI interviews. Could you answer it?",
+      "key": [
+        "interviews."
+      ],
+      "vis": {
+        "kind": "stamp",
+        "word": "Interview question",
+        "sub": "weak answer vs strong answer"
+      }
+    },
+    {
+      "id": "l02",
+      "pad": 0.35,
+      "text": "Your agent gave a wrong answer about a document. How do you find out why?",
+      "key": [
+        "why?"
+      ],
+      "vis": {
+        "kind": "answers",
+        "q": "Your agent gave a wrong answer about a document. How do you find out why?",
+        "show": "q"
+      }
+    },
+    {
+      "id": "l03",
+      "pad": 0.35,
+      "text": "The weak answer: I'd improve the prompt, and try again.",
+      "key": [
+        "weak"
+      ],
+      "vis": {
+        "kind": "answers",
+        "q": "Your agent gave a wrong answer about a document. How do you find out why?",
+        "show": "weak",
+        "weak": "I'd improve the prompt, and try again."
+      }
+    },
+    {
+      "id": "l04",
+      "pad": 0.35,
+      "text": "It guesses at a fix, before it knows the cause.",
+      "key": [
+        "guesses"
+      ]
+    },
+    {
+      "id": "l05",
+      "pad": 0.35,
+      "text": "The strong answer: I'd open the trace for that run, and check every step.",
+      "key": [
+        "strong",
+        "trace"
+      ],
+      "vis": {
+        "kind": "answers",
+        "q": "Your agent gave a wrong answer about a document. How do you find out why?",
+        "show": "both",
+        "weak": "I'd improve the prompt, and try again.",
+        "strong": "I'd open the trace for that run, and check every step.",
+        "hl": [
+          "trace",
+          "every step."
+        ]
+      }
+    },
+    {
+      "id": "l06",
+      "pad": 0.35,
+      "text": "Did it search? Which pages came back? Did it call the tool, and what did the tool return?",
+      "vis": {
+        "kind": "rows",
+        "head": "Read the trace, step by step",
+        "rows": [
+          [
+            "Did it search?",
+            "?"
+          ],
+          [
+            "Which pages came back?",
+            "?"
+          ],
+          [
+            "Did it call the tool?",
+            "?"
+          ],
+          [
+            "What did the tool return?",
+            "?",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l07",
+      "pad": 0.35,
+      "text": "Microsoft's docs put it this way: tracing helps you answer, where did this response come from?",
+      "source": "Microsoft Learn, Agent tracing overview",
+      "vis": {
+        "kind": "quote",
+        "text": "Tracing helps you answer questions like \"Where did this response come from?\" and \"Which step introduced an error or latency spike?\"",
+        "by": "Microsoft Learn: Agent tracing overview (28 Aug 2026)",
+        "head": "Word for word"
+      }
+    },
+    {
+      "id": "l08",
+      "pad": 0.35,
+      "text": "Then fix that one step, and test the new version against the old one, on the same questions.",
+      "key": [
+        "same"
+      ],
+      "vis": {
+        "kind": "compare",
+        "head": "Then prove the fix",
+        "before": {
+          "label": "Version 1",
+          "icon": "file-text",
+          "value": "v1",
+          "note": "The same test questions"
+        },
+        "after": {
+          "label": "Version 2",
+          "icon": "list-checks",
+          "value": "v2",
+          "note": "The same test questions"
+        }
+      }
+    },
+    {
+      "id": "l89",
+      "pad": 0.6,
+      "text": "Weak or strong: which one would you have said?",
+      "style": "question"
+    },
+    {
+      "id": "l90",
+      "pad": 0.35,
+      "text": "Learn to trace, test and fix A I agents. The full course is on our channel.",
+      "words": "Learn to trace, test and fix AI agents. The full course is on our channel.",
+      "end": true
+    },
+    {
+      "id": "l91",
+      "pad": 0.3,
+      "text": "Subscribe, and open the A I one oh three playlist.",
+      "words": "Subscribe, and open the AI-103 playlist."
+    }
+  ],
+  "youtube": {
+    "title": "AI interview question: weak answer vs strong answer #Shorts",
+    "desc": "An AI interview question: your agent gave a wrong answer about a document. How do you find out why? The weak answer guesses at a fix (\"I'd improve the prompt\"). The strong answer finds the cause: open the trace for that run and check every step. Did it search, which pages came back, did it call the tool, what did the tool return? Then fix that step and test the new version against the old one on the same questions.",
+    "q": "Weak or strong: which one would you have said?",
+    "sources": [
+      [
+        "Microsoft Learn, Agent tracing overview (updated 28 August 2026)",
+        "https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept"
+      ]
+    ],
+    "lesson": "In the AI-103 course: Module 2, Lab Part 8 (connect Application Insights, read the trace), and Module 1, Lab Part 6.2 (test version 1 against version 2).",
+    "tags": [
+      "AI interview questions",
+      "AI engineer interview",
+      "AI agents",
+      "tracing",
+      "debugging AI",
+      "AI-103",
+      "Microsoft Foundry",
+      "freshers",
+      "Gennoor Tech",
+      "Interview Ready"
+    ],
+    "hashtags": "#AIInterview #AIAgents #AI103 #CareerTips #Shorts"
+  }
+}
