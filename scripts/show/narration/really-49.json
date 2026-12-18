@@ -34,7 +34,7 @@
       ],
       "vis": {
         "kind": "code",
-        "title": "the kiosk, simplified",
+        "title": "the kiosk, simplified (AI-103, Module 3)",
         "lines": [
           [
             "# the speech settings",
@@ -90,8 +90,7 @@
       "text": "An airport kiosk should now speak Portuguese.",
       "key": [
         "Portuguese."
-      ],
-      "source": "AI-103 course, Module 3"
+      ]
     },
     {
       "id": "l03",
