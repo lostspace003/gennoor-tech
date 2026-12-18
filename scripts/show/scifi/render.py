@@ -551,10 +551,10 @@ def sc_ship(c, ctx, t, d, T):
     s = lerp(120, 150, u)
     ship(c, W / 2 + lerp(60, -40, u), lerp(1020, 940, u), s, T, rot=-8 + 4 * u, engine=0.8)
     a = ease((t - 0.6) / 0.8) * (1 - ease((t - d + 0.5) / 0.5))
-    text(c, 'LONG PATIENCE', W / 2, 300, 40, WHITE, a, 'monob', spacing=10)
+    text(c, 'LONG PATIENCE', W / 2, 200, 40, WHITE, a, 'monob', spacing=10)
     if t > d * 0.45:
         b = ease((t - d * 0.45) / 0.8) * (1 - ease((t - d + 0.5) / 0.5))
-        text(c, 'YEAR 212 OF 300', W / 2, 352, 28, CYAN, b, 'mono', spacing=6)
+        text(c, 'YEAR 212 OF 300', W / 2, 252, 28, CYAN, b, 'mono', spacing=6)
         bars(c, 240, 382, 600, 8, 212 / 300 * ease((t - d * 0.45) / 1.5), CYAN)
 
 
