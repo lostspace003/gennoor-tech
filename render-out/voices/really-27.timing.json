@@ -1,0 +1,654 @@
+{
+ "film": "really-27",
+ "duration": 61.476,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Exam question. Can you get this one right?",
+   "start": 0.5,
+   "end": 3.403,
+   "words": [
+    {
+     "w": "Exam",
+     "start": 0.5,
+     "end": 0.92
+    },
+    {
+     "w": "question.",
+     "start": 0.92,
+     "end": 1.4
+    },
+    {
+     "w": "Can",
+     "start": 2.0,
+     "end": 2.12
+    },
+    {
+     "w": "you",
+     "start": 2.12,
+     "end": 2.26
+    },
+    {
+     "w": "get",
+     "start": 2.26,
+     "end": 2.44
+    },
+    {
+     "w": "this",
+     "start": 2.44,
+     "end": 2.66
+    },
+    {
+     "w": "one",
+     "start": 2.66,
+     "end": 2.88
+    },
+    {
+     "w": "right?",
+     "start": 2.88,
+     "end": 3.16
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "An HR agent in Copilot Studio must never answer from the model's general knowledge, only from your company's sources. Which setting do you turn off?",
+   "start": 3.753,
+   "end": 14.313,
+   "words": [
+    {
+     "w": "An",
+     "start": 3.753,
+     "end": 3.933
+    },
+    {
+     "w": "HR",
+     "start": 3.933,
+     "end": 4.533
+    },
+    {
+     "w": "agent",
+     "start": 4.533,
+     "end": 5.033
+    },
+    {
+     "w": "in",
+     "start": 5.033,
+     "end": 5.413
+    },
+    {
+     "w": "Copilot",
+     "start": 5.413,
+     "end": 5.953
+    },
+    {
+     "w": "Studio",
+     "start": 5.953,
+     "end": 6.393
+    },
+    {
+     "w": "must",
+     "start": 6.393,
+     "end": 7.013
+    },
+    {
+     "w": "never",
+     "start": 7.013,
+     "end": 7.453
+    },
+    {
+     "w": "answer",
+     "start": 7.453,
+     "end": 7.953
+    },
+    {
+     "w": "from",
+     "start": 7.953,
+     "end": 8.233
+    },
+    {
+     "w": "the",
+     "start": 8.233,
+     "end": 8.393
+    },
+    {
+     "w": "model's",
+     "start": 8.393,
+     "end": 8.853
+    },
+    {
+     "w": "general",
+     "start": 8.853,
+     "end": 9.213
+    },
+    {
+     "w": "knowledge,",
+     "start": 9.213,
+     "end": 9.673
+    },
+    {
+     "w": "only",
+     "start": 9.673,
+     "end": 10.313
+    },
+    {
+     "w": "from",
+     "start": 10.313,
+     "end": 10.633
+    },
+    {
+     "w": "your",
+     "start": 10.633,
+     "end": 10.833
+    },
+    {
+     "w": "company's",
+     "start": 10.833,
+     "end": 11.433
+    },
+    {
+     "w": "sources.",
+     "start": 11.433,
+     "end": 11.793
+    },
+    {
+     "w": "Which",
+     "start": 12.513,
+     "end": 12.713
+    },
+    {
+     "w": "setting",
+     "start": 12.713,
+     "end": 13.053
+    },
+    {
+     "w": "do",
+     "start": 13.053,
+     "end": 13.353
+    },
+    {
+     "w": "you",
+     "start": 13.353,
+     "end": 13.513
+    },
+    {
+     "w": "turn",
+     "start": 13.513,
+     "end": 13.753
+    },
+    {
+     "w": "off?",
+     "start": 13.753,
+     "end": 14.053
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "A: Web search. B: Generative orchestration. C: Allow ungrounded responses. D: Event triggers.",
+   "start": 14.663,
+   "end": 23.461,
+   "words": [
+    {
+     "w": "A:",
+     "start": 14.663,
+     "end": 15.003
+    },
+    {
+     "w": "Web",
+     "start": 15.463,
+     "end": 15.603
+    },
+    {
+     "w": "search.",
+     "start": 15.603,
+     "end": 15.923
+    },
+    {
+     "w": "B:",
+     "start": 15.923,
+     "end": 16.863
+    },
+    {
+     "w": "Generative",
+     "start": 17.483,
+     "end": 17.803
+    },
+    {
+     "w": "orchestration.",
+     "start": 17.803,
+     "end": 18.643
+    },
+    {
+     "w": "C:",
+     "start": 18.643,
+     "end": 19.343
+    },
+    {
+     "w": "Allow",
+     "start": 20.003,
+     "end": 20.003
+    },
+    {
+     "w": "ungrounded",
+     "start": 20.003,
+     "end": 21.343
+    },
+    {
+     "w": "responses.",
+     "start": 21.343,
+     "end": 21.343
+    },
+    {
+     "w": "D:",
+     "start": 21.343,
+     "end": 22.063
+    },
+    {
+     "w": "Event",
+     "start": 22.723,
+     "end": 22.723
+    },
+    {
+     "w": "triggers.",
+     "start": 22.723,
+     "end": 23.103
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "A hint: one of these is a trap. Turn it off, and the agent stops thinking for itself altogether.",
+   "start": 23.811,
+   "end": 30.837,
+   "words": [
+    {
+     "w": "A",
+     "start": 23.811,
+     "end": 24.011
+    },
+    {
+     "w": "hint:",
+     "start": 24.011,
+     "end": 24.311
+    },
+    {
+     "w": "one",
+     "start": 24.731,
+     "end": 24.931
+    },
+    {
+     "w": "of",
+     "start": 24.931,
+     "end": 25.091
+    },
+    {
+     "w": "these",
+     "start": 25.091,
+     "end": 25.291
+    },
+    {
+     "w": "is",
+     "start": 25.291,
+     "end": 25.591
+    },
+    {
+     "w": "a",
+     "start": 25.591,
+     "end": 25.751
+    },
+    {
+     "w": "trap.",
+     "start": 25.751,
+     "end": 26.051
+    },
+    {
+     "w": "Turn",
+     "start": 26.831,
+     "end": 26.971
+    },
+    {
+     "w": "it",
+     "start": 26.971,
+     "end": 27.111
+    },
+    {
+     "w": "off,",
+     "start": 27.111,
+     "end": 27.331
+    },
+    {
+     "w": "and",
+     "start": 27.331,
+     "end": 27.891
+    },
+    {
+     "w": "the",
+     "start": 27.891,
+     "end": 27.991
+    },
+    {
+     "w": "agent",
+     "start": 27.991,
+     "end": 28.271
+    },
+    {
+     "w": "stops",
+     "start": 28.271,
+     "end": 28.591
+    },
+    {
+     "w": "thinking",
+     "start": 28.591,
+     "end": 29.111
+    },
+    {
+     "w": "for",
+     "start": 29.111,
+     "end": 29.571
+    },
+    {
+     "w": "itself",
+     "start": 29.571,
+     "end": 29.971
+    },
+    {
+     "w": "altogether.",
+     "start": 29.971,
+     "end": 30.531
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Five seconds.",
+   "start": 31.187,
+   "end": 32.233,
+   "words": [
+    {
+     "w": "Five",
+     "start": 31.187,
+     "end": 31.507
+    },
+    {
+     "w": "seconds.",
+     "start": 31.507,
+     "end": 31.867
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Comment your answer. The right one, and why, is in the pinned comment.",
+   "start": 36.433,
+   "end": 41.451,
+   "words": [
+    {
+     "w": "Comment",
+     "start": 36.433,
+     "end": 36.813
+    },
+    {
+     "w": "your",
+     "start": 36.813,
+     "end": 37.113
+    },
+    {
+     "w": "answer.",
+     "start": 37.113,
+     "end": 37.573
+    },
+    {
+     "w": "The",
+     "start": 38.133,
+     "end": 38.313
+    },
+    {
+     "w": "right",
+     "start": 38.313,
+     "end": 38.533
+    },
+    {
+     "w": "one,",
+     "start": 38.533,
+     "end": 38.913
+    },
+    {
+     "w": "and",
+     "start": 38.913,
+     "end": 39.193
+    },
+    {
+     "w": "why,",
+     "start": 39.193,
+     "end": 39.593
+    },
+    {
+     "w": "is",
+     "start": 39.593,
+     "end": 40.153
+    },
+    {
+     "w": "in",
+     "start": 40.153,
+     "end": 40.313
+    },
+    {
+     "w": "the",
+     "start": 40.313,
+     "end": 40.453
+    },
+    {
+     "w": "pinned",
+     "start": 40.453,
+     "end": 40.693
+    },
+    {
+     "w": "comment.",
+     "start": 40.693,
+     "end": 41.133
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "A, B, C or D? Tell me in the comments.",
+   "start": 41.801,
+   "end": 45.975,
+   "words": [
+    {
+     "w": "A,",
+     "start": 41.801,
+     "end": 42.121
+    },
+    {
+     "w": "B,",
+     "start": 42.381,
+     "end": 42.621
+    },
+    {
+     "w": "C",
+     "start": 42.881,
+     "end": 43.221
+    },
+    {
+     "w": "or",
+     "start": 43.221,
+     "end": 43.561
+    },
+    {
+     "w": "D?",
+     "start": 43.561,
+     "end": 43.961
+    },
+    {
+     "w": "Tell",
+     "start": 44.581,
+     "end": 44.721
+    },
+    {
+     "w": "me",
+     "start": 44.721,
+     "end": 44.921
+    },
+    {
+     "w": "in",
+     "start": 44.921,
+     "end": 45.141
+    },
+    {
+     "w": "the",
+     "start": 45.141,
+     "end": 45.281
+    },
+    {
+     "w": "comments.",
+     "start": 45.281,
+     "end": 45.581
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build your own Copilot agents, step by step. The full course is on the Gennoor Tech channel.",
+   "start": 46.575,
+   "end": 53.803,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 46.575,
+     "end": 46.875
+    },
+    {
+     "w": "to",
+     "start": 46.875,
+     "end": 47.096
+    },
+    {
+     "w": "build",
+     "start": 47.096,
+     "end": 47.335
+    },
+    {
+     "w": "your",
+     "start": 47.335,
+     "end": 47.596
+    },
+    {
+     "w": "own",
+     "start": 47.596,
+     "end": 47.895
+    },
+    {
+     "w": "Copilot",
+     "start": 47.922,
+     "end": 48.166
+    },
+    {
+     "w": "agents,",
+     "start": 48.435,
+     "end": 48.975
+    },
+    {
+     "w": "step",
+     "start": 48.975,
+     "end": 49.435
+    },
+    {
+     "w": "by",
+     "start": 49.435,
+     "end": 49.715
+    },
+    {
+     "w": "step.",
+     "start": 49.715,
+     "end": 50.155
+    },
+    {
+     "w": "The",
+     "start": 50.675,
+     "end": 50.915
+    },
+    {
+     "w": "full",
+     "start": 50.915,
+     "end": 51.175
+    },
+    {
+     "w": "course",
+     "start": 51.175,
+     "end": 51.636
+    },
+    {
+     "w": "is",
+     "start": 51.636,
+     "end": 52.075
+    },
+    {
+     "w": "on",
+     "start": 52.075,
+     "end": 52.215
+    },
+    {
+     "w": "the",
+     "start": 52.215,
+     "end": 52.375
+    },
+    {
+     "w": "Gennoor",
+     "start": 52.404,
+     "end": 52.665
+    },
+    {
+     "w": "Tech",
+     "start": 52.956,
+     "end": 53.255
+    },
+    {
+     "w": "channel.",
+     "start": 53.255,
+     "end": 53.655
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AB-620 playlist.",
+   "start": 54.153,
+   "end": 57.776,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 54.153,
+     "end": 54.793
+    },
+    {
+     "w": "and",
+     "start": 54.793,
+     "end": 55.373
+    },
+    {
+     "w": "open",
+     "start": 55.373,
+     "end": 55.713
+    },
+    {
+     "w": "the",
+     "start": 55.713,
+     "end": 55.973
+    },
+    {
+     "w": "AB-620",
+     "start": 56.018,
+     "end": 56.423
+    },
+    {
+     "w": "playlist.",
+     "start": 56.873,
+     "end": 57.453
+    }
+   ]
+  }
+ ]
+}
