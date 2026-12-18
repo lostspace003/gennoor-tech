@@ -89,6 +89,8 @@ export const FONT_FILES = {
   Audiowide: { 400: 'Audiowide-Regular.ttf' },
   'Instrument Serif': { 400: 'InstrumentSerif-Regular.ttf' },
   'Alfa Slab One': { 400: 'AlfaSlabOne-Regular.ttf' },
+  Kalam: { 400: 'Kalam-Regular.ttf', 700: 'Kalam-Bold.ttf' },
+  'Press Start 2P': { 400: 'PressStart2P-Regular.ttf' },
   Inter: { 400: 'Inter-Regular.otf', 500: 'Inter-Medium.otf', 600: 'Inter-SemiBold.otf', 700: 'Inter-Bold.otf', 800: 'Inter-ExtraBold.otf', 900: 'Inter-Black.otf' },
 }
 export const FONT_DIR = process.env.FONTS || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '.work', 'fonts')

@@ -11,6 +11,8 @@ import * as K from './kit.mjs'
 import { THEMES } from './themes.mjs'
 import { SCENES } from './scenes.mjs'
 
+import { moreVis } from './vis-more.mjs'
+import { moreVis2 } from './vis-more2.mjs'
 const { clamp, lerp, ease, step, mix, n2, esc, g, rect, circle, line, txt, measure, wrap, grad, grad2, radial, shadow, glow } = K
 export const W = 1080, H = 1920
 const TEXT_X = 72, TEXT_Y = 246, TEXT_W = 920, VIS_Y = 690, VIS_H = 760, SRC_Y = 1468
@@ -51,6 +53,9 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
     if (l.vis.button) { const b = l.vis.button; b.at = atOf(l, b.at); if (b.onLine) b.onAt = atOf(l, { line: b.onLine, at: b.onAt || 0 }); else b.onAt = atOf(l, b.onAt) }
     if (l.vis.marks) l.vis.marks = l.vis.marks.map((m) => ({ ...m, at: atOf(l, m.at) }))
     for (const k of ['afterAt', 'moreAt', 'factAt', 'timerAt']) if (l.vis[k] !== undefined) l.vis[k] = atOf(l, l.vis[k])
+    // and anywhere deeper (items, entries, cards, their lines): every { line, at } becomes seconds
+    const walk = (o) => { for (const [k, x] of Object.entries(o)) { if (x && typeof x === 'object') { if (typeof x.line === 'string' && !Array.isArray(x)) o[k] = atOf(l, x); else walk(x) } } }
+    walk(l.vis)
   }
 
 
@@ -529,6 +534,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       return sc[v.state](vt, vdur, { ...c, mood, darkInk, ink: mood ? darkInk : c.ink, K, fam, dw, shown, t: 0 }, v)
     },
   }
+  Object.assign(VIS, moreVis({ th, K, fam, dw, darkInk }), moreVis2({ th, K, fam, dw, darkInk }))
   const darkenSafe = (cc) => (K.lum(cc) > 0.35 ? K.darken(cc, 0.35) : cc)
 
   function token(kind, s, col, { ghost = false, c } = {}) {

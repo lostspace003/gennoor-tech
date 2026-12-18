@@ -33,6 +33,7 @@ const FONT_URLS = {
   'BarlowCondensed-ExtraBold.ttf': 'ofl/barlowcondensed', 'LilitaOne-Regular.ttf': 'ofl/lilitaone', 'AbrilFatface-Regular.ttf': 'ofl/abrilfatface', 'ChakraPetch-Bold.ttf': 'ofl/chakrapetch',
   'VT323-Regular.ttf': 'ofl/vt323', 'SpaceMono-Regular.ttf': 'ofl/spacemono', 'SpaceMono-Bold.ttf': 'ofl/spacemono', 'Staatliches-Regular.ttf': 'ofl/staatliches', 'Audiowide-Regular.ttf': 'ofl/audiowide',
   'InstrumentSerif-Regular.ttf': 'ofl/instrumentserif', 'AlfaSlabOne-Regular.ttf': 'ofl/alfaslabone',
+  'Kalam-Regular.ttf': 'ofl/kalam', 'Kalam-Bold.ttf': 'ofl/kalam', 'PressStart2P-Regular.ttf': 'ofl/pressstart2p',
 }
 if (cmd === 'fonts') {
   mkdirSync(FONT_DIR, { recursive: true })
@@ -94,7 +95,8 @@ function lucideIcons(names) {
 const ICON_NAMES = ['bell-ring', 'wrench', 'layout-grid', 'banknote', 'brain', 'user-check', 'bot', 'search', 'lock', 'landmark', 'credit-card', 'message-circle', 'mail', 'key-round',
   'file-code', 'bug', 'power', 'database', 'server', 'eye', 'shield-check', 'triangle-alert', 'hand', 'zap', 'clipboard-check', 'trash-2', 'calendar', 'globe', 'smartphone', 'camera',
   'music', 'shopping-cart', 'map-pin', 'gamepad-2', 'list-checks', 'sparkles', 'headset', 'id-card', 'rocket', 'radio', 'cpu', 'terminal', 'file-text', 'user-x', 'phone', 'wallet', 'coins', 'sun', 'moon', 'chart-line', 'scan-search', 'lock-keyhole', 'lock-open',
-  'mouse-pointer-2', 'send', 'inbox', 'file-pen', 'gavel', 'monitor', 'circle-pause', 'building-2', 'store', 'ban', 'scale', 'keyboard', 'clock', 'door-open', 'message-circle-x']
+  'mouse-pointer-2', 'send', 'inbox', 'file-pen', 'gavel', 'monitor', 'circle-pause', 'building-2', 'store', 'ban', 'scale', 'keyboard', 'clock', 'door-open', 'message-circle-x',
+  'list', 'cloud', 'crown', 'mic', 'shield', 'audio-lines', 'funnel', 'siren', 'skull']
 const timing = existsSync(timingFile) ? JSON.parse(readFileSync(timingFile, 'utf8')) : standIn()
 const logo = 'data:image/png;base64,' + readFileSync(path.join(ROOT, 'public', 'logos', 'gennoor-tech-horizontal-white_1200x410_email-signature.png')).toString('base64')
 const film = makeFilm(spec, timing, { logo, icons: lucideIcons(ICON_NAMES) })

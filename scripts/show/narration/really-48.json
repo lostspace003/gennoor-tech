@@ -31,6 +31,20 @@
       "words": "This is the sound of an AI agent's records, being sorted.",
       "vis": {
         "kind": "sieve",
+        "rulesAt": [
+          {
+            "line": "l05",
+            "at": 0
+          },
+          {
+            "line": "l06",
+            "at": 0
+          },
+          {
+            "line": "l07",
+            "at": 0
+          }
+        ],
         "rules": [
           [
             "Errors",

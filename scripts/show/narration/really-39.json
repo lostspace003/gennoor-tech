@@ -91,7 +91,7 @@
         "options": [
           "The sandbox container failed to start",
           "An admin must first allow the tool",
-          "The tool was available; the model decided it did not need it",
+          "Available, but the model didn't need it",
           "The filter can never match tool items"
         ]
       }
@@ -126,7 +126,7 @@
         "options": [
           "The sandbox container failed to start",
           "An admin must first allow the tool",
-          "The tool was available; the model decided it did not need it",
+          "Available, but the model didn't need it",
           "The filter can never match tool items"
         ],
         "pick": 2

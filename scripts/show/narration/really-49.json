@@ -34,14 +34,18 @@
       ],
       "vis": {
         "kind": "code",
-        "title": "kiosk_loop.py",
+        "title": "the kiosk, simplified",
         "lines": [
           [
-            "speech_config.speech_recognition_language = \"pt-PT\"",
+            "# the speech settings",
+            ""
+          ],
+          [
+            "listen = \"pt-PT\"",
             "ok"
           ],
           [
-            "speech_config.speech_synthesis_voice_name = \"pt-PT-RaquelNeural\"",
+            "voice = \"pt-PT-RaquelNeural\"",
             "ok"
           ],
           [
@@ -49,7 +53,7 @@
             ""
           ],
           [
-            "<speak version=\"1.0\" xml:lang=\"en-GB\">",
+            "<speak xml:lang=\"en-GB\">",
             "flaw"
           ],
           [

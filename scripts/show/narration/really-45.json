@@ -35,7 +35,7 @@
       "vis": {
         "kind": "transcript",
         "said": "My flight to Faro, booking MT-48213",
-        "heard": "My flight to Pharaoh, booking May the 48th",
+        "heard": "My flight to Pharaoh, booking [a date]",
         "fixAt": {
           "line": "l06",
           "at": 0.4
@@ -43,7 +43,11 @@
         "wrongAt": {
           "line": "l02",
           "at": 0.3
-        }
+        },
+        "phrases": [
+          "Faro",
+          "MT-48213"
+        ]
       }
     },
     {

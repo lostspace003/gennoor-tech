@@ -53,12 +53,20 @@
           ]
         ],
         "answers": [
-          "Draft: 50% refund",
-          "Draft: manual review"
+          "50% refund",
+          "Manual review"
         ],
         "flipAt": {
           "line": "l05",
+          "at": 1.2
+        },
+        "ansAt": {
+          "line": "l04",
           "at": 0.3
+        },
+        "ans2At": {
+          "line": "l06",
+          "at": 0.2
         }
       }
     },
