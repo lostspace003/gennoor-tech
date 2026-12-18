@@ -356,19 +356,22 @@ def main(tlp, vdir, out):
         a = signal.resample_poly(a, SR, sr)
         a = a / (np.sqrt(np.mean(a ** 2)) + 1e-9) * 0.1
         M.put(voice, voice_fx(a, v['who']), v['start'], 1.0)
-    # duck the music under the voice (about -9 dB), smoothly
+    # duck the music under the voice (about -14 dB), smoothly, so every word reads on a phone speaker
     e = np.sqrt(lp(np.mean(voice ** 2, 1), 6, 1).clip(0))
-    duck = 1 - 0.65 * np.clip(e / 0.05, 0, 1)
+    duck = 1 - 0.8 * np.clip(e / 0.04, 0, 1)
     duck = lp(duck, 3, 1)
     ir = reverb_ir(2.8, 3500, 7)
     music = reverb(M.music, ir, 0.35)
     fxb = reverb(M.fx, reverb_ir(1.6, 5000, 8), 0.2)
-    mix = music * duck[:, None] * 0.9 + fxb * (0.6 + 0.4 * duck[:, None]) + voice * 1.0
+    bed = music * duck[:, None] * 0.9 + fxb * (0.45 + 0.55 * duck[:, None])
+    mix = bed + voice * 1.5
     mix = mix[:N(total)]
+    mix0 = mix.copy()
     fade = N(1.5); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     mix /= np.max(np.abs(mix)) + 1e-9; mix *= 0.89
     sf.write(os.path.join(out, 'mix.wav'), mix.astype(np.float32), SR)
     sf.write(os.path.join(out, 'voice.wav'), voice[:N(total)].astype(np.float32), SR)
+    sf.write(os.path.join(out, 'bed.wav'), (bed[:N(total)] / (np.max(np.abs(mix0)) + 1e-9) * 0.89).astype(np.float32), SR)
     # the voice's loudness in each frame, 0..1, for Wren's rings
     fr = SR // tl['fps']; vm = np.mean(voice[:N(total)] ** 2, 1)
     amp = [float(np.sqrt(vm[i:i + fr].mean())) for i in range(0, len(vm) - fr + 1, fr)]
