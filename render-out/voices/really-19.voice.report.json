@@ -1,0 +1,40 @@
+{
+ "film": "really-19",
+ "narration": "a50c6702e11b9fde",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 3,
+  "l06": 1,
+  "l07": 1,
+  "l08": 1,
+  "l09": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l05",
+   "text": "And Gartner predicts half of the companies that cut service staff for AI will hire again by 2027, under new job titles.",
+   "heard": "and Gartner predicts half of the companies that cut service staff for A. I will hire again by 2027 under new job titles.",
+   "words_off": 2
+  },
+  {
+   "line": "l90",
+   "text": "Learn to build your own Copilot agents, step by step. The full course is on the Gennoor Tech channel.",
+   "heard": "Learn to build your own co -pilot agents step by step. The full course is on the Gennor tech channel.",
+   "words_off": 3
+  }
+ ]
+}
