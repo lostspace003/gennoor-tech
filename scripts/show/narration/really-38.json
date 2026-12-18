@@ -36,22 +36,61 @@
         "kind": "timer",
         "label": "Study break",
         "minutes": 5,
-        "show": 0,
         "cards": [
           {
             "title": "Chat Completions",
             "icon": "list",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            },
             "lines": [
-              "You keep the whole chat in a list",
-              "You send all of it, every turn"
+              {
+                "text": "The model remembers nothing between calls",
+                "at": {
+                  "line": "l02",
+                  "at": 1.5
+                }
+              },
+              {
+                "text": "Your code keeps the whole chat in a list",
+                "at": {
+                  "line": "l03",
+                  "at": 0.3
+                }
+              },
+              {
+                "text": "Forget its own reply, and it can't see it",
+                "at": {
+                  "line": "l04",
+                  "at": 0.6
+                },
+                "bad": true
+              }
             ]
           },
           {
             "title": "Responses API",
             "icon": "cloud",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            },
             "lines": [
-              "The service keeps the chat",
-              "You send the newest message and the last response's ID"
+              {
+                "text": "The service keeps the conversation",
+                "at": {
+                  "line": "l05",
+                  "at": 1.6
+                }
+              },
+              {
+                "text": "Send the newest message + the last response's ID",
+                "at": {
+                  "line": "l06",
+                  "at": 0.5
+                }
+              }
             ]
           }
         ]
@@ -69,22 +108,61 @@
         "kind": "timer",
         "label": "Study break",
         "minutes": 5,
-        "show": 1,
         "cards": [
           {
             "title": "Chat Completions",
             "icon": "list",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            },
             "lines": [
-              "You keep the whole chat in a list",
-              "You send all of it, every turn"
+              {
+                "text": "The model remembers nothing between calls",
+                "at": {
+                  "line": "l02",
+                  "at": 1.5
+                }
+              },
+              {
+                "text": "Your code keeps the whole chat in a list",
+                "at": {
+                  "line": "l03",
+                  "at": 0.3
+                }
+              },
+              {
+                "text": "Forget its own reply, and it can't see it",
+                "at": {
+                  "line": "l04",
+                  "at": 0.6
+                },
+                "bad": true
+              }
             ]
           },
           {
             "title": "Responses API",
             "icon": "cloud",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            },
             "lines": [
-              "The service keeps the chat",
-              "You send the newest message and the last response's ID"
+              {
+                "text": "The service keeps the conversation",
+                "at": {
+                  "line": "l05",
+                  "at": 1.6
+                }
+              },
+              {
+                "text": "Send the newest message + the last response's ID",
+                "at": {
+                  "line": "l06",
+                  "at": 0.5
+                }
+              }
             ]
           }
         ]
@@ -119,22 +197,61 @@
         "kind": "timer",
         "label": "Study break",
         "minutes": 5,
-        "show": 2,
         "cards": [
           {
             "title": "Chat Completions",
             "icon": "list",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            },
             "lines": [
-              "You keep the whole chat in a list",
-              "You send all of it, every turn"
+              {
+                "text": "The model remembers nothing between calls",
+                "at": {
+                  "line": "l02",
+                  "at": 1.5
+                }
+              },
+              {
+                "text": "Your code keeps the whole chat in a list",
+                "at": {
+                  "line": "l03",
+                  "at": 0.3
+                }
+              },
+              {
+                "text": "Forget its own reply, and it can't see it",
+                "at": {
+                  "line": "l04",
+                  "at": 0.6
+                },
+                "bad": true
+              }
             ]
           },
           {
             "title": "Responses API",
             "icon": "cloud",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            },
             "lines": [
-              "The service keeps the chat",
-              "You send the newest message and the last response's ID"
+              {
+                "text": "The service keeps the conversation",
+                "at": {
+                  "line": "l05",
+                  "at": 1.6
+                }
+              },
+              {
+                "text": "Send the newest message + the last response's ID",
+                "at": {
+                  "line": "l06",
+                  "at": 0.5
+                }
+              }
             ]
           }
         ]

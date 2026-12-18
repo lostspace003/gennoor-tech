@@ -69,25 +69,44 @@
       "vis": {
         "kind": "levels",
         "style": "path",
-        "upTo": 0,
+        "head": "Five steps",
         "items": [
           {
-            "title": "Deploy a model, make the first call"
+            "title": "Deploy a model, make the first call",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ground it in the policy files"
+            "title": "Ground it in the policy files",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
-            "title": "Give it a tool: a booking lookup"
+            "title": "Give it a tool: a booking lookup",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           },
           {
-            "title": "Add guardrails, then attack it"
+            "title": "Add guardrails, then attack it",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ship it: container, pipeline, rollback"
+            "title": "Ship it: container, pipeline, rollback",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Five steps"
+        ]
       }
     },
     {
@@ -100,25 +119,44 @@
       "vis": {
         "kind": "levels",
         "style": "path",
-        "upTo": 1,
+        "head": "Five steps",
         "items": [
           {
-            "title": "Deploy a model, make the first call"
+            "title": "Deploy a model, make the first call",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ground it in the policy files"
+            "title": "Ground it in the policy files",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
-            "title": "Give it a tool: a booking lookup"
+            "title": "Give it a tool: a booking lookup",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           },
           {
-            "title": "Add guardrails, then attack it"
+            "title": "Add guardrails, then attack it",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ship it: container, pipeline, rollback"
+            "title": "Ship it: container, pipeline, rollback",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Five steps"
+        ]
       }
     },
     {
@@ -131,25 +169,44 @@
       "vis": {
         "kind": "levels",
         "style": "path",
-        "upTo": 2,
+        "head": "Five steps",
         "items": [
           {
-            "title": "Deploy a model, make the first call"
+            "title": "Deploy a model, make the first call",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ground it in the policy files"
+            "title": "Ground it in the policy files",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
-            "title": "Give it a tool: a booking lookup"
+            "title": "Give it a tool: a booking lookup",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           },
           {
-            "title": "Add guardrails, then attack it"
+            "title": "Add guardrails, then attack it",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ship it: container, pipeline, rollback"
+            "title": "Ship it: container, pipeline, rollback",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Five steps"
+        ]
       }
     },
     {
@@ -162,25 +219,44 @@
       "vis": {
         "kind": "levels",
         "style": "path",
-        "upTo": 3,
+        "head": "Five steps",
         "items": [
           {
-            "title": "Deploy a model, make the first call"
+            "title": "Deploy a model, make the first call",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ground it in the policy files"
+            "title": "Ground it in the policy files",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
-            "title": "Give it a tool: a booking lookup"
+            "title": "Give it a tool: a booking lookup",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           },
           {
-            "title": "Add guardrails, then attack it"
+            "title": "Add guardrails, then attack it",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ship it: container, pipeline, rollback"
+            "title": "Ship it: container, pipeline, rollback",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Five steps"
+        ]
       }
     },
     {
@@ -193,25 +269,44 @@
       "vis": {
         "kind": "levels",
         "style": "path",
-        "upTo": 4,
+        "head": "Five steps",
         "items": [
           {
-            "title": "Deploy a model, make the first call"
+            "title": "Deploy a model, make the first call",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ground it in the policy files"
+            "title": "Ground it in the policy files",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
-            "title": "Give it a tool: a booking lookup"
+            "title": "Give it a tool: a booking lookup",
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           },
           {
-            "title": "Add guardrails, then attack it"
+            "title": "Add guardrails, then attack it",
+            "at": {
+              "line": "l06",
+              "at": 0.3
+            }
           },
           {
-            "title": "Ship it: container, pipeline, rollback"
+            "title": "Ship it: container, pipeline, rollback",
+            "at": {
+              "line": "l07",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Five steps"
+        ]
       }
     },
     {

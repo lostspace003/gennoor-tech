@@ -35,27 +35,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": -1,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       }
     },
     {
@@ -69,27 +84,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": 0,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       }
     },
     {
@@ -103,27 +133,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": 1,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       },
       "source": "Microsoft Learn certification pages"
     },
@@ -138,27 +183,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": 2,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       }
     },
     {
@@ -172,27 +232,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": 3,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       }
     },
     {
@@ -217,27 +292,42 @@
       "vis": {
         "kind": "levels",
         "style": "game",
-        "upTo": 3,
+        "head": "Your AI skill map",
         "items": [
           {
             "title": "Prompts, tools and RAG",
-            "sub": "Generative AI for Engineers"
+            "sub": "Generative AI for Engineers",
+            "at": {
+              "line": "l02",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Copilot Studio",
-            "sub": "AB-620: AI Agent Builder Associate"
+            "sub": "AB-620: AI Agent Builder Associate",
+            "at": {
+              "line": "l03",
+              "at": 0.3
+            }
           },
           {
             "title": "Agents in Python on Azure",
-            "sub": "AI-103: AI Apps and Agents Developer Associate"
+            "sub": "AI-103: AI Apps and Agents Developer Associate",
+            "at": {
+              "line": "l04",
+              "at": 0.3
+            }
           },
           {
             "title": "Teams of agents",
             "sub": "AI-500: Multi-Agent AI Solutions Expert",
-            "boss": true
+            "boss": true,
+            "at": {
+              "line": "l05",
+              "at": 0.3
+            }
           }
-        ],
-        "head": "Your AI skill map"
+        ]
       }
     },
     {

@@ -48,7 +48,21 @@
       "vis": {
         "kind": "answers",
         "q": "Your agent gave a wrong answer about a document. How do you find out why?",
-        "show": "q"
+        "weak": "I'd improve the prompt, and try again.",
+        "weakAt": {
+          "line": "l03",
+          "at": 0.6
+        },
+        "why": "Guesses at a fix",
+        "whyAt": {
+          "line": "l04",
+          "at": 0.2
+        },
+        "strong": "I'd open the trace for that run, and check every step.",
+        "strongAt": {
+          "line": "l05",
+          "at": 0.6
+        }
       }
     },
     {
@@ -57,13 +71,7 @@
       "text": "The weak answer: I'd improve the prompt, and try again.",
       "key": [
         "weak"
-      ],
-      "vis": {
-        "kind": "answers",
-        "q": "Your agent gave a wrong answer about a document. How do you find out why?",
-        "show": "weak",
-        "weak": "I'd improve the prompt, and try again."
-      }
+      ]
     },
     {
       "id": "l04",
@@ -80,18 +88,7 @@
       "key": [
         "strong",
         "trace"
-      ],
-      "vis": {
-        "kind": "answers",
-        "q": "Your agent gave a wrong answer about a document. How do you find out why?",
-        "show": "both",
-        "weak": "I'd improve the prompt, and try again.",
-        "strong": "I'd open the trace for that run, and check every step.",
-        "hl": [
-          "trace",
-          "every step."
-        ]
-      }
+      ]
     },
     {
       "id": "l06",
