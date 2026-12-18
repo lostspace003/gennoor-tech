@@ -1,0 +1,705 @@
+{
+ "film": "really-44",
+ "duration": 58.412,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Hi. I'm an AI agent. Well, an old version of one.",
+   "start": 0.5,
+   "end": 5.143,
+   "words": [
+    {
+     "w": "Hi.",
+     "start": 0.5,
+     "end": 0.76
+    },
+    {
+     "w": "I'm",
+     "start": 1.2,
+     "end": 1.46
+    },
+    {
+     "w": "an",
+     "start": 1.46,
+     "end": 1.62
+    },
+    {
+     "w": "AI",
+     "start": 1.62,
+     "end": 2.12
+    },
+    {
+     "w": "agent.",
+     "start": 2.12,
+     "end": 2.62
+    },
+    {
+     "w": "Well,",
+     "start": 3.08,
+     "end": 3.3
+    },
+    {
+     "w": "an",
+     "start": 3.62,
+     "end": 3.74
+    },
+    {
+     "w": "old",
+     "start": 3.74,
+     "end": 4.12
+    },
+    {
+     "w": "version",
+     "start": 4.12,
+     "end": 4.48
+    },
+    {
+     "w": "of",
+     "start": 4.48,
+     "end": 4.72
+    },
+    {
+     "w": "one.",
+     "start": 4.72,
+     "end": 4.98
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "I'm switched on. My servers are running. And nobody has sent me a single request.",
+   "start": 5.493,
+   "end": 11.225,
+   "words": [
+    {
+     "w": "I'm",
+     "start": 5.508,
+     "end": 5.643
+    },
+    {
+     "w": "switched",
+     "start": 5.793,
+     "end": 6.053
+    },
+    {
+     "w": "on.",
+     "start": 6.053,
+     "end": 6.413
+    },
+    {
+     "w": "My",
+     "start": 6.813,
+     "end": 6.933
+    },
+    {
+     "w": "servers",
+     "start": 6.933,
+     "end": 7.393
+    },
+    {
+     "w": "are",
+     "start": 7.393,
+     "end": 7.773
+    },
+    {
+     "w": "running.",
+     "start": 7.773,
+     "end": 8.053
+    },
+    {
+     "w": "And",
+     "start": 8.693,
+     "end": 8.833
+    },
+    {
+     "w": "nobody",
+     "start": 8.833,
+     "end": 9.153
+    },
+    {
+     "w": "has",
+     "start": 9.153,
+     "end": 9.453
+    },
+    {
+     "w": "sent",
+     "start": 9.453,
+     "end": 9.693
+    },
+    {
+     "w": "me",
+     "start": 9.693,
+     "end": 9.953
+    },
+    {
+     "w": "a",
+     "start": 9.953,
+     "end": 10.133
+    },
+    {
+     "w": "single",
+     "start": 10.133,
+     "end": 10.433
+    },
+    {
+     "w": "request.",
+     "start": 10.433,
+     "end": 10.893
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "0% of the traffic. Still running. Still billed.",
+   "start": 11.575,
+   "end": 16.183,
+   "words": [
+    {
+     "w": "0%",
+     "start": 11.575,
+     "end": 11.975
+    },
+    {
+     "w": "of",
+     "start": 12.375,
+     "end": 12.875
+    },
+    {
+     "w": "the",
+     "start": 12.875,
+     "end": 12.995
+    },
+    {
+     "w": "traffic.",
+     "start": 12.995,
+     "end": 13.395
+    },
+    {
+     "w": "Still",
+     "start": 13.975,
+     "end": 14.335
+    },
+    {
+     "w": "running.",
+     "start": 14.335,
+     "end": 14.755
+    },
+    {
+     "w": "Still",
+     "start": 15.415,
+     "end": 15.555
+    },
+    {
+     "w": "billed.",
+     "start": 15.586,
+     "end": 15.869
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "There's a name for agents like me. Zombies.",
+   "start": 16.533,
+   "end": 20.574,
+   "words": [
+    {
+     "w": "There's",
+     "start": 16.533,
+     "end": 16.913
+    },
+    {
+     "w": "a",
+     "start": 16.913,
+     "end": 17.033
+    },
+    {
+     "w": "name",
+     "start": 17.033,
+     "end": 17.253
+    },
+    {
+     "w": "for",
+     "start": 17.253,
+     "end": 17.553
+    },
+    {
+     "w": "agents",
+     "start": 17.553,
+     "end": 17.993
+    },
+    {
+     "w": "like",
+     "start": 17.993,
+     "end": 18.353
+    },
+    {
+     "w": "me.",
+     "start": 18.353,
+     "end": 18.753
+    },
+    {
+     "w": "Zombies.",
+     "start": 19.793,
+     "end": 20.013
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "In the course's insurance company, three of us cost \u20ac8,200 in one month.",
+   "start": 20.924,
+   "end": 27.061,
+   "words": [
+    {
+     "w": "In",
+     "start": 20.924,
+     "end": 21.084
+    },
+    {
+     "w": "the",
+     "start": 21.084,
+     "end": 21.284
+    },
+    {
+     "w": "course's",
+     "start": 21.284,
+     "end": 21.684
+    },
+    {
+     "w": "insurance",
+     "start": 21.684,
+     "end": 22.264
+    },
+    {
+     "w": "company,",
+     "start": 22.264,
+     "end": 22.944
+    },
+    {
+     "w": "three",
+     "start": 23.464,
+     "end": 23.564
+    },
+    {
+     "w": "of",
+     "start": 23.564,
+     "end": 23.764
+    },
+    {
+     "w": "us",
+     "start": 23.764,
+     "end": 23.944
+    },
+    {
+     "w": "cost",
+     "start": 23.944,
+     "end": 24.184
+    },
+    {
+     "w": "\u20ac8,200",
+     "start": 24.266,
+     "end": 25.004
+    },
+    {
+     "w": "in",
+     "start": 25.824,
+     "end": 26.384
+    },
+    {
+     "w": "one",
+     "start": 26.384,
+     "end": 26.664
+    },
+    {
+     "w": "month.",
+     "start": 26.664,
+     "end": 26.904
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "They found us with a nightly list of every version, its requests, and its cost.",
+   "start": 27.411,
+   "end": 32.817,
+   "words": [
+    {
+     "w": "They",
+     "start": 27.411,
+     "end": 27.571
+    },
+    {
+     "w": "found",
+     "start": 27.571,
+     "end": 27.851
+    },
+    {
+     "w": "us",
+     "start": 27.851,
+     "end": 28.091
+    },
+    {
+     "w": "with",
+     "start": 28.091,
+     "end": 28.291
+    },
+    {
+     "w": "a",
+     "start": 28.291,
+     "end": 28.451
+    },
+    {
+     "w": "nightly",
+     "start": 28.451,
+     "end": 28.811
+    },
+    {
+     "w": "list",
+     "start": 28.811,
+     "end": 29.211
+    },
+    {
+     "w": "of",
+     "start": 29.211,
+     "end": 29.471
+    },
+    {
+     "w": "every",
+     "start": 29.471,
+     "end": 29.911
+    },
+    {
+     "w": "version,",
+     "start": 29.911,
+     "end": 30.311
+    },
+    {
+     "w": "its",
+     "start": 30.691,
+     "end": 30.851
+    },
+    {
+     "w": "requests,",
+     "start": 30.851,
+     "end": 31.291
+    },
+    {
+     "w": "and",
+     "start": 31.291,
+     "end": 31.971
+    },
+    {
+     "w": "its",
+     "start": 31.971,
+     "end": 32.191
+    },
+    {
+     "w": "cost.",
+     "start": 32.191,
+     "end": 32.431
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "And the plan for a zombie on an old model? Don't upgrade it. Delete it.",
+   "start": 33.167,
+   "end": 38.618,
+   "words": [
+    {
+     "w": "And",
+     "start": 33.167,
+     "end": 33.347
+    },
+    {
+     "w": "the",
+     "start": 33.347,
+     "end": 33.447
+    },
+    {
+     "w": "plan",
+     "start": 33.447,
+     "end": 33.887
+    },
+    {
+     "w": "for",
+     "start": 33.887,
+     "end": 34.187
+    },
+    {
+     "w": "a",
+     "start": 34.187,
+     "end": 34.347
+    },
+    {
+     "w": "zombie",
+     "start": 34.347,
+     "end": 34.747
+    },
+    {
+     "w": "on",
+     "start": 34.747,
+     "end": 35.107
+    },
+    {
+     "w": "an",
+     "start": 35.107,
+     "end": 35.247
+    },
+    {
+     "w": "old",
+     "start": 35.247,
+     "end": 35.507
+    },
+    {
+     "w": "model?",
+     "start": 35.507,
+     "end": 35.907
+    },
+    {
+     "w": "Don't",
+     "start": 36.427,
+     "end": 36.807
+    },
+    {
+     "w": "upgrade",
+     "start": 36.807,
+     "end": 37.207
+    },
+    {
+     "w": "it.",
+     "start": 37.207,
+     "end": 37.567
+    },
+    {
+     "w": "Delete",
+     "start": 37.867,
+     "end": 38.127
+    },
+    {
+     "w": "it.",
+     "start": 38.127,
+     "end": 38.507
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Fair enough. Goodbye.",
+   "start": 38.968,
+   "end": 40.546,
+   "words": [
+    {
+     "w": "Fair",
+     "start": 38.968,
+     "end": 39.208
+    },
+    {
+     "w": "enough.",
+     "start": 39.208,
+     "end": 39.528
+    },
+    {
+     "w": "Goodbye.",
+     "start": 40.008,
+     "end": 40.248
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Is there a zombie running on your bill right now?",
+   "start": 41.346,
+   "end": 44.713,
+   "words": [
+    {
+     "w": "Is",
+     "start": 41.346,
+     "end": 41.586
+    },
+    {
+     "w": "there",
+     "start": 41.586,
+     "end": 41.846
+    },
+    {
+     "w": "a",
+     "start": 41.846,
+     "end": 42.086
+    },
+    {
+     "w": "zombie",
+     "start": 42.086,
+     "end": 42.346
+    },
+    {
+     "w": "running",
+     "start": 42.346,
+     "end": 42.706
+    },
+    {
+     "w": "on",
+     "start": 42.706,
+     "end": 43.066
+    },
+    {
+     "w": "your",
+     "start": 43.066,
+     "end": 43.266
+    },
+    {
+     "w": "bill",
+     "start": 43.266,
+     "end": 43.606
+    },
+    {
+     "w": "right",
+     "start": 43.606,
+     "end": 44.046
+    },
+    {
+     "w": "now?",
+     "start": 44.046,
+     "end": 44.526
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to keep a whole team of AI agents in order. The full course is on our channel.",
+   "start": 45.313,
+   "end": 50.662,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 45.313,
+     "end": 45.673
+    },
+    {
+     "w": "to",
+     "start": 45.673,
+     "end": 45.893
+    },
+    {
+     "w": "keep",
+     "start": 45.893,
+     "end": 46.053
+    },
+    {
+     "w": "a",
+     "start": 46.053,
+     "end": 46.213
+    },
+    {
+     "w": "whole",
+     "start": 46.213,
+     "end": 46.453
+    },
+    {
+     "w": "team",
+     "start": 46.453,
+     "end": 46.753
+    },
+    {
+     "w": "of",
+     "start": 46.753,
+     "end": 46.933
+    },
+    {
+     "w": "AI",
+     "start": 46.933,
+     "end": 47.313
+    },
+    {
+     "w": "agents",
+     "start": 47.313,
+     "end": 47.693
+    },
+    {
+     "w": "in",
+     "start": 47.693,
+     "end": 48.073
+    },
+    {
+     "w": "order.",
+     "start": 48.073,
+     "end": 48.353
+    },
+    {
+     "w": "The",
+     "start": 48.853,
+     "end": 49.033
+    },
+    {
+     "w": "full",
+     "start": 49.033,
+     "end": 49.233
+    },
+    {
+     "w": "course",
+     "start": 49.233,
+     "end": 49.573
+    },
+    {
+     "w": "is",
+     "start": 49.573,
+     "end": 49.893
+    },
+    {
+     "w": "on",
+     "start": 49.893,
+     "end": 50.053
+    },
+    {
+     "w": "our",
+     "start": 50.053,
+     "end": 50.193
+    },
+    {
+     "w": "channel.",
+     "start": 50.193,
+     "end": 50.473
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-500 playlist.",
+   "start": 51.012,
+   "end": 54.712,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 51.012,
+     "end": 51.572
+    },
+    {
+     "w": "and",
+     "start": 51.572,
+     "end": 52.172
+    },
+    {
+     "w": "open",
+     "start": 52.172,
+     "end": 52.592
+    },
+    {
+     "w": "the",
+     "start": 52.592,
+     "end": 52.852
+    },
+    {
+     "w": "AI-500",
+     "start": 52.897,
+     "end": 53.302
+    },
+    {
+     "w": "playlist.",
+     "start": 53.752,
+     "end": 54.292
+    }
+   ]
+  }
+ ]
+}

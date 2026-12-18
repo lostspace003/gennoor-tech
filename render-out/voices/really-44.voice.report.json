@@ -1,0 +1,46 @@
+{
+ "film": "really-44",
+ "narration": "dd75e2e9acfe7845",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 3,
+  "l03": 3,
+  "l04": 1,
+  "l05": 3,
+  "l06": 1,
+  "l07": 1,
+  "l08": 1,
+  "l89": 1,
+  "l90": 1,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l02",
+   "text": "I'm switched on. My servers are running. And nobody has sent me a single request.",
+   "heard": "I am switched on, my servers are running, and nobody has sent me a single request.",
+   "words_off": 2
+  },
+  {
+   "line": "l03",
+   "text": "0% of the traffic. Still running. Still billed.",
+   "heard": "0 % of the traffic, still running, still build.",
+   "words_off": 1
+  },
+  {
+   "line": "l05",
+   "text": "In the course's insurance company, three of us cost \u20ac8,200 in one month.",
+   "heard": "In the Courses Insurance Company, three of us cost 8 ,200 euros in one month.",
+   "words_off": 3
+  }
+ ]
+}
