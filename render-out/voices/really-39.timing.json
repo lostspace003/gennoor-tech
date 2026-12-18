@@ -1,0 +1,820 @@
+{
+ "film": "really-39",
+ "duration": 66.434,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Can an AI chatbot pass a question from the AI-103 practice quiz?",
+   "start": 0.5,
+   "end": 7.39,
+   "words": [
+    {
+     "w": "Can",
+     "start": 0.5,
+     "end": 0.88
+    },
+    {
+     "w": "an",
+     "start": 0.88,
+     "end": 1.62
+    },
+    {
+     "w": "AI",
+     "start": 1.62,
+     "end": 2.26
+    },
+    {
+     "w": "chatbot",
+     "start": 2.26,
+     "end": 3.04
+    },
+    {
+     "w": "pass",
+     "start": 3.04,
+     "end": 3.66
+    },
+    {
+     "w": "a",
+     "start": 3.66,
+     "end": 3.94
+    },
+    {
+     "w": "question",
+     "start": 3.94,
+     "end": 4.34
+    },
+    {
+     "w": "from",
+     "start": 4.34,
+     "end": 4.9
+    },
+    {
+     "w": "the",
+     "start": 4.9,
+     "end": 5.1
+    },
+    {
+     "w": "AI-103",
+     "start": 5.164,
+     "end": 5.74
+    },
+    {
+     "w": "practice",
+     "start": 6.38,
+     "end": 6.76
+    },
+    {
+     "w": "quiz?",
+     "start": 6.76,
+     "end": 7.16
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "An app offers the model a code tool. Then it asks: do I need a plug adapter for my Lisbon trip?",
+   "start": 7.74,
+   "end": 14.261,
+   "words": [
+    {
+     "w": "An",
+     "start": 7.74,
+     "end": 7.9
+    },
+    {
+     "w": "app",
+     "start": 7.9,
+     "end": 8.18
+    },
+    {
+     "w": "offers",
+     "start": 8.18,
+     "end": 8.6
+    },
+    {
+     "w": "the",
+     "start": 8.6,
+     "end": 8.82
+    },
+    {
+     "w": "model",
+     "start": 8.82,
+     "end": 9.14
+    },
+    {
+     "w": "a",
+     "start": 9.14,
+     "end": 9.38
+    },
+    {
+     "w": "code",
+     "start": 9.38,
+     "end": 9.64
+    },
+    {
+     "w": "tool.",
+     "start": 9.64,
+     "end": 10.02
+    },
+    {
+     "w": "Then",
+     "start": 10.6,
+     "end": 10.66
+    },
+    {
+     "w": "it",
+     "start": 10.66,
+     "end": 10.84
+    },
+    {
+     "w": "asks:",
+     "start": 10.84,
+     "end": 11.24
+    },
+    {
+     "w": "do",
+     "start": 11.78,
+     "end": 11.92
+    },
+    {
+     "w": "I",
+     "start": 11.92,
+     "end": 12.06
+    },
+    {
+     "w": "need",
+     "start": 12.06,
+     "end": 12.24
+    },
+    {
+     "w": "a",
+     "start": 12.24,
+     "end": 12.38
+    },
+    {
+     "w": "plug",
+     "start": 12.38,
+     "end": 12.58
+    },
+    {
+     "w": "adapter",
+     "start": 12.58,
+     "end": 12.94
+    },
+    {
+     "w": "for",
+     "start": 12.94,
+     "end": 13.26
+    },
+    {
+     "w": "my",
+     "start": 13.26,
+     "end": 13.42
+    },
+    {
+     "w": "Lisbon",
+     "start": 13.42,
+     "end": 13.76
+    },
+    {
+     "w": "trip?",
+     "start": 13.76,
+     "end": 14.08
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "The output says: tools used, none. What does that mean?",
+   "start": 14.611,
+   "end": 18.815,
+   "words": [
+    {
+     "w": "The",
+     "start": 14.611,
+     "end": 14.771
+    },
+    {
+     "w": "output",
+     "start": 14.771,
+     "end": 15.191
+    },
+    {
+     "w": "says:",
+     "start": 15.191,
+     "end": 15.611
+    },
+    {
+     "w": "tools",
+     "start": 15.931,
+     "end": 16.232
+    },
+    {
+     "w": "used,",
+     "start": 16.232,
+     "end": 16.771
+    },
+    {
+     "w": "none.",
+     "start": 16.771,
+     "end": 17.212
+    },
+    {
+     "w": "What",
+     "start": 17.732,
+     "end": 17.871
+    },
+    {
+     "w": "does",
+     "start": 17.871,
+     "end": 18.052
+    },
+    {
+     "w": "that",
+     "start": 18.052,
+     "end": 18.271
+    },
+    {
+     "w": "mean?",
+     "start": 18.271,
+     "end": 18.552
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Four options. Did the sandbox fail? Does an admin need to allow it? Did the model decide it didn't need it? Or can the filter never match?",
+   "start": 19.165,
+   "end": 30.823,
+   "words": [
+    {
+     "w": "Four",
+     "start": 19.165,
+     "end": 19.465
+    },
+    {
+     "w": "options.",
+     "start": 19.465,
+     "end": 19.905
+    },
+    {
+     "w": "Did",
+     "start": 20.725,
+     "end": 20.825
+    },
+    {
+     "w": "the",
+     "start": 20.825,
+     "end": 21.025
+    },
+    {
+     "w": "sandbox",
+     "start": 21.025,
+     "end": 21.525
+    },
+    {
+     "w": "fail?",
+     "start": 21.525,
+     "end": 22.045
+    },
+    {
+     "w": "Does",
+     "start": 22.785,
+     "end": 22.905
+    },
+    {
+     "w": "an",
+     "start": 22.905,
+     "end": 23.085
+    },
+    {
+     "w": "admin",
+     "start": 23.085,
+     "end": 23.585
+    },
+    {
+     "w": "need",
+     "start": 23.585,
+     "end": 23.925
+    },
+    {
+     "w": "to",
+     "start": 23.925,
+     "end": 24.145
+    },
+    {
+     "w": "allow",
+     "start": 24.145,
+     "end": 24.465
+    },
+    {
+     "w": "it?",
+     "start": 24.465,
+     "end": 24.745
+    },
+    {
+     "w": "Did",
+     "start": 25.345,
+     "end": 25.545
+    },
+    {
+     "w": "the",
+     "start": 25.545,
+     "end": 25.765
+    },
+    {
+     "w": "model",
+     "start": 25.765,
+     "end": 26.125
+    },
+    {
+     "w": "decide",
+     "start": 26.125,
+     "end": 26.585
+    },
+    {
+     "w": "it",
+     "start": 26.585,
+     "end": 26.925
+    },
+    {
+     "w": "didn't",
+     "start": 26.925,
+     "end": 27.265
+    },
+    {
+     "w": "need",
+     "start": 27.265,
+     "end": 27.505
+    },
+    {
+     "w": "it?",
+     "start": 27.505,
+     "end": 27.785
+    },
+    {
+     "w": "Or",
+     "start": 28.325,
+     "end": 28.565
+    },
+    {
+     "w": "can",
+     "start": 28.565,
+     "end": 28.765
+    },
+    {
+     "w": "the",
+     "start": 28.765,
+     "end": 28.965
+    },
+    {
+     "w": "filter",
+     "start": 28.965,
+     "end": 29.445
+    },
+    {
+     "w": "never",
+     "start": 29.445,
+     "end": 30.045
+    },
+    {
+     "w": "match?",
+     "start": 30.045,
+     "end": 30.405
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "We asked an AI chatbot, with no help. Here's its answer, word for word.",
+   "start": 31.173,
+   "end": 36.231,
+   "words": [
+    {
+     "w": "We",
+     "start": 31.173,
+     "end": 31.353
+    },
+    {
+     "w": "asked",
+     "start": 31.353,
+     "end": 31.693
+    },
+    {
+     "w": "an",
+     "start": 31.693,
+     "end": 31.913
+    },
+    {
+     "w": "AI",
+     "start": 31.913,
+     "end": 32.433
+    },
+    {
+     "w": "chatbot,",
+     "start": 32.433,
+     "end": 33.053
+    },
+    {
+     "w": "with",
+     "start": 33.053,
+     "end": 33.433
+    },
+    {
+     "w": "no",
+     "start": 33.433,
+     "end": 33.693
+    },
+    {
+     "w": "help.",
+     "start": 33.693,
+     "end": 34.173
+    },
+    {
+     "w": "Here's",
+     "start": 34.353,
+     "end": 34.613
+    },
+    {
+     "w": "its",
+     "start": 34.613,
+     "end": 34.713
+    },
+    {
+     "w": "answer,",
+     "start": 34.713,
+     "end": 35.153
+    },
+    {
+     "w": "word",
+     "start": 35.153,
+     "end": 35.513
+    },
+    {
+     "w": "for",
+     "start": 35.513,
+     "end": 35.753
+    },
+    {
+     "w": "word.",
+     "start": 35.753,
+     "end": 36.033
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Correct. It passed.",
+   "start": 36.581,
+   "end": 38.374,
+   "words": [
+    {
+     "w": "Correct.",
+     "start": 36.581,
+     "end": 36.981
+    },
+    {
+     "w": "It",
+     "start": 37.501,
+     "end": 37.581
+    },
+    {
+     "w": "passed.",
+     "start": 37.581,
+     "end": 37.941
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The trap is thinking the tool broke. Offering a tool doesn't force the model to use it.",
+   "start": 38.724,
+   "end": 44.272,
+   "words": [
+    {
+     "w": "The",
+     "start": 38.724,
+     "end": 38.924
+    },
+    {
+     "w": "trap",
+     "start": 38.924,
+     "end": 39.244
+    },
+    {
+     "w": "is",
+     "start": 39.244,
+     "end": 39.544
+    },
+    {
+     "w": "thinking",
+     "start": 39.544,
+     "end": 39.884
+    },
+    {
+     "w": "the",
+     "start": 39.884,
+     "end": 40.144
+    },
+    {
+     "w": "tool",
+     "start": 40.144,
+     "end": 40.364
+    },
+    {
+     "w": "broke.",
+     "start": 40.364,
+     "end": 40.764
+    },
+    {
+     "w": "Offering",
+     "start": 41.504,
+     "end": 41.824
+    },
+    {
+     "w": "a",
+     "start": 41.824,
+     "end": 41.964
+    },
+    {
+     "w": "tool",
+     "start": 41.964,
+     "end": 42.264
+    },
+    {
+     "w": "doesn't",
+     "start": 42.264,
+     "end": 42.764
+    },
+    {
+     "w": "force",
+     "start": 42.764,
+     "end": 43.024
+    },
+    {
+     "w": "the",
+     "start": 43.024,
+     "end": 43.264
+    },
+    {
+     "w": "model",
+     "start": 43.264,
+     "end": 43.484
+    },
+    {
+     "w": "to",
+     "start": 43.484,
+     "end": 43.724
+    },
+    {
+     "w": "use",
+     "start": 43.724,
+     "end": 43.944
+    },
+    {
+     "w": "it.",
+     "start": 43.944,
+     "end": 44.144
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "A plug adapter question needs no code. So the model just answered.",
+   "start": 44.622,
+   "end": 49.444,
+   "words": [
+    {
+     "w": "A",
+     "start": 44.622,
+     "end": 44.802
+    },
+    {
+     "w": "plug",
+     "start": 44.802,
+     "end": 45.022
+    },
+    {
+     "w": "adapter",
+     "start": 45.022,
+     "end": 45.382
+    },
+    {
+     "w": "question",
+     "start": 45.382,
+     "end": 45.842
+    },
+    {
+     "w": "needs",
+     "start": 45.842,
+     "end": 46.462
+    },
+    {
+     "w": "no",
+     "start": 46.462,
+     "end": 46.782
+    },
+    {
+     "w": "code.",
+     "start": 46.782,
+     "end": 47.162
+    },
+    {
+     "w": "So",
+     "start": 47.462,
+     "end": 47.682
+    },
+    {
+     "w": "the",
+     "start": 47.682,
+     "end": 47.822
+    },
+    {
+     "w": "model",
+     "start": 47.822,
+     "end": 48.122
+    },
+    {
+     "w": "just",
+     "start": 48.122,
+     "end": 48.542
+    },
+    {
+     "w": "answered.",
+     "start": 48.542,
+     "end": 49.182
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Would you have got it right? Yes or no.",
+   "start": 49.794,
+   "end": 52.84,
+   "words": [
+    {
+     "w": "Would",
+     "start": 49.794,
+     "end": 49.994
+    },
+    {
+     "w": "you",
+     "start": 49.994,
+     "end": 50.134
+    },
+    {
+     "w": "have",
+     "start": 50.134,
+     "end": 50.334
+    },
+    {
+     "w": "got",
+     "start": 50.334,
+     "end": 50.534
+    },
+    {
+     "w": "it",
+     "start": 50.534,
+     "end": 50.694
+    },
+    {
+     "w": "right?",
+     "start": 50.694,
+     "end": 51.014
+    },
+    {
+     "w": "Yes",
+     "start": 51.534,
+     "end": 51.814
+    },
+    {
+     "w": "or",
+     "start": 51.814,
+     "end": 52.334
+    },
+    {
+     "w": "no.",
+     "start": 52.334,
+     "end": 52.654
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "This is from the AI-103 practice quizzes. The full course is on our channel.",
+   "start": 53.44,
+   "end": 58.824,
+   "words": [
+    {
+     "w": "This",
+     "start": 53.44,
+     "end": 53.7
+    },
+    {
+     "w": "is",
+     "start": 53.7,
+     "end": 53.96
+    },
+    {
+     "w": "from",
+     "start": 53.96,
+     "end": 54.18
+    },
+    {
+     "w": "the",
+     "start": 54.18,
+     "end": 54.38
+    },
+    {
+     "w": "AI-103",
+     "start": 54.43,
+     "end": 54.88
+    },
+    {
+     "w": "practice",
+     "start": 55.38,
+     "end": 56.04
+    },
+    {
+     "w": "quizzes.",
+     "start": 56.04,
+     "end": 56.62
+    },
+    {
+     "w": "The",
+     "start": 56.94,
+     "end": 57.18
+    },
+    {
+     "w": "full",
+     "start": 57.18,
+     "end": 57.4
+    },
+    {
+     "w": "course",
+     "start": 57.4,
+     "end": 57.78
+    },
+    {
+     "w": "is",
+     "start": 57.78,
+     "end": 58.0
+    },
+    {
+     "w": "on",
+     "start": 58.0,
+     "end": 58.2
+    },
+    {
+     "w": "our",
+     "start": 58.2,
+     "end": 58.36
+    },
+    {
+     "w": "channel.",
+     "start": 58.36,
+     "end": 58.6
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 59.174,
+   "end": 62.734,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 59.174,
+     "end": 59.834
+    },
+    {
+     "w": "and",
+     "start": 59.834,
+     "end": 60.454
+    },
+    {
+     "w": "open",
+     "start": 60.454,
+     "end": 60.794
+    },
+    {
+     "w": "the",
+     "start": 60.794,
+     "end": 61.014
+    },
+    {
+     "w": "AI-103",
+     "start": 61.059,
+     "end": 61.464
+    },
+    {
+     "w": "playlist.",
+     "start": 61.914,
+     "end": 62.394
+    }
+   ]
+  }
+ ]
+}
