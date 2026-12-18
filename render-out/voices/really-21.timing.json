@@ -1,0 +1,717 @@
+{
+ "film": "really-21",
+ "duration": 62.822,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Your job in 2030: data specialist.",
+   "start": 0.5,
+   "end": 3.941,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.5,
+     "end": 0.8
+    },
+    {
+     "w": "job",
+     "start": 0.8,
+     "end": 1.12
+    },
+    {
+     "w": "in",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "w": "2030:",
+     "start": 1.44,
+     "end": 2.14
+    },
+    {
+     "w": "data",
+     "start": 2.14,
+     "end": 2.98
+    },
+    {
+     "w": "specialist.",
+     "start": 2.98,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "The World Economic Forum asked employers which jobs grow fastest. Big data specialists lead its list.",
+   "start": 4.291,
+   "end": 13.394,
+   "words": [
+    {
+     "w": "The",
+     "start": 4.291,
+     "end": 4.491
+    },
+    {
+     "w": "World",
+     "start": 4.491,
+     "end": 4.871
+    },
+    {
+     "w": "Economic",
+     "start": 4.871,
+     "end": 5.431
+    },
+    {
+     "w": "Forum",
+     "start": 5.431,
+     "end": 6.051
+    },
+    {
+     "w": "asked",
+     "start": 6.051,
+     "end": 6.851
+    },
+    {
+     "w": "employers",
+     "start": 6.851,
+     "end": 7.491
+    },
+    {
+     "w": "which",
+     "start": 7.491,
+     "end": 8.191
+    },
+    {
+     "w": "jobs",
+     "start": 8.191,
+     "end": 8.651
+    },
+    {
+     "w": "grow",
+     "start": 8.651,
+     "end": 9.071
+    },
+    {
+     "w": "fastest.",
+     "start": 9.071,
+     "end": 9.651
+    },
+    {
+     "w": "Big",
+     "start": 10.431,
+     "end": 10.711
+    },
+    {
+     "w": "data",
+     "start": 10.711,
+     "end": 11.071
+    },
+    {
+     "w": "specialists",
+     "start": 11.071,
+     "end": 11.931
+    },
+    {
+     "w": "lead",
+     "start": 11.931,
+     "end": 12.471
+    },
+    {
+     "w": "its",
+     "start": 12.471,
+     "end": 12.791
+    },
+    {
+     "w": "list.",
+     "start": 12.791,
+     "end": 13.091
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "And AI and big data are the fastest-growing skills.",
+   "start": 13.744,
+   "end": 18.102,
+   "words": [
+    {
+     "w": "And",
+     "start": 13.744,
+     "end": 14.144
+    },
+    {
+     "w": "AI",
+     "start": 14.144,
+     "end": 14.904
+    },
+    {
+     "w": "and",
+     "start": 14.904,
+     "end": 15.544
+    },
+    {
+     "w": "big",
+     "start": 15.544,
+     "end": 15.784
+    },
+    {
+     "w": "data",
+     "start": 15.784,
+     "end": 16.244
+    },
+    {
+     "w": "are",
+     "start": 16.244,
+     "end": 16.504
+    },
+    {
+     "w": "the",
+     "start": 16.504,
+     "end": 16.664
+    },
+    {
+     "w": "fastest-growing",
+     "start": 16.7,
+     "end": 17.024
+    },
+    {
+     "w": "skills.",
+     "start": 17.384,
+     "end": 17.804
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "At the other end: data entry clerks, among the fastest falling jobs.",
+   "start": 18.452,
+   "end": 23.2,
+   "words": [
+    {
+     "w": "At",
+     "start": 18.452,
+     "end": 18.612
+    },
+    {
+     "w": "the",
+     "start": 18.612,
+     "end": 18.732
+    },
+    {
+     "w": "other",
+     "start": 18.732,
+     "end": 18.892
+    },
+    {
+     "w": "end:",
+     "start": 18.892,
+     "end": 19.332
+    },
+    {
+     "w": "data",
+     "start": 19.752,
+     "end": 19.912
+    },
+    {
+     "w": "entry",
+     "start": 19.912,
+     "end": 20.372
+    },
+    {
+     "w": "clerks,",
+     "start": 20.372,
+     "end": 20.752
+    },
+    {
+     "w": "among",
+     "start": 20.752,
+     "end": 21.412
+    },
+    {
+     "w": "the",
+     "start": 21.412,
+     "end": 21.652
+    },
+    {
+     "w": "fastest",
+     "start": 21.652,
+     "end": 22.092
+    },
+    {
+     "w": "falling",
+     "start": 22.092,
+     "end": 22.612
+    },
+    {
+     "w": "jobs.",
+     "start": 22.612,
+     "end": 22.852
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Employers expect 39% of today's skills to change, or go out of date, by 2030.",
+   "start": 23.55,
+   "end": 30.635,
+   "words": [
+    {
+     "w": "Employers",
+     "start": 23.55,
+     "end": 24.27
+    },
+    {
+     "w": "expect",
+     "start": 24.27,
+     "end": 24.67
+    },
+    {
+     "w": "39%",
+     "start": 24.67,
+     "end": 25.43
+    },
+    {
+     "w": "of",
+     "start": 25.87,
+     "end": 26.23
+    },
+    {
+     "w": "today's",
+     "start": 26.23,
+     "end": 26.67
+    },
+    {
+     "w": "skills",
+     "start": 26.67,
+     "end": 26.99
+    },
+    {
+     "w": "to",
+     "start": 26.99,
+     "end": 27.33
+    },
+    {
+     "w": "change,",
+     "start": 27.33,
+     "end": 27.77
+    },
+    {
+     "w": "or",
+     "start": 27.77,
+     "end": 28.29
+    },
+    {
+     "w": "go",
+     "start": 28.29,
+     "end": 28.49
+    },
+    {
+     "w": "out",
+     "start": 28.49,
+     "end": 28.73
+    },
+    {
+     "w": "of",
+     "start": 28.73,
+     "end": 28.89
+    },
+    {
+     "w": "date,",
+     "start": 28.89,
+     "end": 29.19
+    },
+    {
+     "w": "by",
+     "start": 29.19,
+     "end": 29.61
+    },
+    {
+     "w": "2030.",
+     "start": 29.61,
+     "end": 30.19
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "So the job moves from reports about last month, to data that is live, and ready for AI.",
+   "start": 30.985,
+   "end": 38.443,
+   "words": [
+    {
+     "w": "So",
+     "start": 30.985,
+     "end": 31.365
+    },
+    {
+     "w": "the",
+     "start": 31.765,
+     "end": 31.885
+    },
+    {
+     "w": "job",
+     "start": 31.885,
+     "end": 32.165
+    },
+    {
+     "w": "moves",
+     "start": 32.165,
+     "end": 32.465
+    },
+    {
+     "w": "from",
+     "start": 32.465,
+     "end": 32.865
+    },
+    {
+     "w": "reports",
+     "start": 32.865,
+     "end": 33.345
+    },
+    {
+     "w": "about",
+     "start": 33.345,
+     "end": 33.845
+    },
+    {
+     "w": "last",
+     "start": 33.845,
+     "end": 34.225
+    },
+    {
+     "w": "month,",
+     "start": 34.225,
+     "end": 34.545
+    },
+    {
+     "w": "to",
+     "start": 34.545,
+     "end": 35.085
+    },
+    {
+     "w": "data",
+     "start": 35.085,
+     "end": 35.385
+    },
+    {
+     "w": "that",
+     "start": 35.385,
+     "end": 35.685
+    },
+    {
+     "w": "is",
+     "start": 35.685,
+     "end": 35.845
+    },
+    {
+     "w": "live,",
+     "start": 35.845,
+     "end": 36.165
+    },
+    {
+     "w": "and",
+     "start": 36.165,
+     "end": 36.785
+    },
+    {
+     "w": "ready",
+     "start": 36.785,
+     "end": 37.025
+    },
+    {
+     "w": "for",
+     "start": 37.025,
+     "end": 37.425
+    },
+    {
+     "w": "AI.",
+     "start": 37.425,
+     "end": 37.985
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "The skill to learn: real-time data, with AI on top of it.",
+   "start": 38.793,
+   "end": 43.088,
+   "words": [
+    {
+     "w": "The",
+     "start": 38.793,
+     "end": 38.993
+    },
+    {
+     "w": "skill",
+     "start": 38.993,
+     "end": 39.253
+    },
+    {
+     "w": "to",
+     "start": 39.253,
+     "end": 39.513
+    },
+    {
+     "w": "learn:",
+     "start": 39.513,
+     "end": 39.893
+    },
+    {
+     "w": "real-time",
+     "start": 39.936,
+     "end": 40.323
+    },
+    {
+     "w": "data,",
+     "start": 40.753,
+     "end": 41.233
+    },
+    {
+     "w": "with",
+     "start": 41.233,
+     "end": 41.753
+    },
+    {
+     "w": "AI",
+     "start": 41.753,
+     "end": 42.153
+    },
+    {
+     "w": "on",
+     "start": 42.153,
+     "end": 42.533
+    },
+    {
+     "w": "top",
+     "start": 42.533,
+     "end": 42.693
+    },
+    {
+     "w": "of",
+     "start": 42.693,
+     "end": 42.873
+    },
+    {
+     "w": "it.",
+     "start": 42.873,
+     "end": 43.053
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "How old is the data your team makes decisions with?",
+   "start": 43.438,
+   "end": 46.685,
+   "words": [
+    {
+     "w": "How",
+     "start": 43.438,
+     "end": 43.698
+    },
+    {
+     "w": "old",
+     "start": 43.698,
+     "end": 44.118
+    },
+    {
+     "w": "is",
+     "start": 44.118,
+     "end": 44.378
+    },
+    {
+     "w": "the",
+     "start": 44.378,
+     "end": 44.518
+    },
+    {
+     "w": "data",
+     "start": 44.518,
+     "end": 44.778
+    },
+    {
+     "w": "your",
+     "start": 44.778,
+     "end": 44.998
+    },
+    {
+     "w": "team",
+     "start": 44.998,
+     "end": 45.258
+    },
+    {
+     "w": "makes",
+     "start": 45.258,
+     "end": 45.618
+    },
+    {
+     "w": "decisions",
+     "start": 45.618,
+     "end": 46.098
+    },
+    {
+     "w": "with?",
+     "start": 46.098,
+     "end": 46.478
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build real-time AI on your own data. The full course is on the Gennoor Tech channel.",
+   "start": 47.285,
+   "end": 53.802,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 47.285,
+     "end": 47.565
+    },
+    {
+     "w": "to",
+     "start": 47.565,
+     "end": 47.805
+    },
+    {
+     "w": "build",
+     "start": 47.805,
+     "end": 48.085
+    },
+    {
+     "w": "real-time",
+     "start": 48.124,
+     "end": 48.475
+    },
+    {
+     "w": "AI",
+     "start": 48.865,
+     "end": 49.185
+    },
+    {
+     "w": "on",
+     "start": 49.185,
+     "end": 49.665
+    },
+    {
+     "w": "your",
+     "start": 49.665,
+     "end": 49.845
+    },
+    {
+     "w": "own",
+     "start": 49.845,
+     "end": 50.105
+    },
+    {
+     "w": "data.",
+     "start": 50.105,
+     "end": 50.505
+    },
+    {
+     "w": "The",
+     "start": 50.925,
+     "end": 51.125
+    },
+    {
+     "w": "full",
+     "start": 51.125,
+     "end": 51.325
+    },
+    {
+     "w": "course",
+     "start": 51.325,
+     "end": 51.665
+    },
+    {
+     "w": "is",
+     "start": 51.665,
+     "end": 51.925
+    },
+    {
+     "w": "on",
+     "start": 51.925,
+     "end": 52.085
+    },
+    {
+     "w": "the",
+     "start": 52.085,
+     "end": 52.265
+    },
+    {
+     "w": "Gennoor",
+     "start": 52.296,
+     "end": 52.575
+    },
+    {
+     "w": "Tech",
+     "start": 52.885,
+     "end": 53.225
+    },
+    {
+     "w": "channel.",
+     "start": 53.225,
+     "end": 53.585
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Real-time AI on Microsoft Fabric playlist.",
+   "start": 54.152,
+   "end": 59.122,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 54.152,
+     "end": 54.712
+    },
+    {
+     "w": "and",
+     "start": 54.712,
+     "end": 55.332
+    },
+    {
+     "w": "open",
+     "start": 55.332,
+     "end": 55.712
+    },
+    {
+     "w": "the",
+     "start": 55.712,
+     "end": 55.932
+    },
+    {
+     "w": "Real-time",
+     "start": 55.956,
+     "end": 56.172
+    },
+    {
+     "w": "AI",
+     "start": 56.412,
+     "end": 56.892
+    },
+    {
+     "w": "on",
+     "start": 56.892,
+     "end": 57.232
+    },
+    {
+     "w": "Microsoft",
+     "start": 57.232,
+     "end": 57.812
+    },
+    {
+     "w": "Fabric",
+     "start": 57.812,
+     "end": 58.332
+    },
+    {
+     "w": "playlist.",
+     "start": 58.332,
+     "end": 58.852
+    }
+   ]
+  }
+ ]
+}
