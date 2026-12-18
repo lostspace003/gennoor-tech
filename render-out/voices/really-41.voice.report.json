@@ -1,0 +1,46 @@
+{
+ "film": "really-41",
+ "narration": "e29cd7675ace13e1",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 1,
+  "l06": 3,
+  "l07": 3,
+  "l08": 1,
+  "l89": 3,
+  "l90": 1,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l06",
+   "text": "So why did the alert wait half an hour? It averaged sixty minutes, and the drop got smoothed away.",
+   "heard": "So, why did the alert wait half an hour? It averaged 60 minutes and the drop got smoothed away.",
+   "words_off": 1
+  },
+  {
+   "line": "l07",
+   "text": "A 10-minute window would have fired at 3:27.",
+   "heard": "A 10 -minute window would have fired at 3 .27.",
+   "words_off": 2
+  },
+  {
+   "line": "l89",
+   "text": "Who should be allowed to ship a prompt change at 3 AM?",
+   "heard": "Who should be allowed to ship a prompt change at 3 in the morning?",
+   "words_off": 3
+  }
+ ]
+}
