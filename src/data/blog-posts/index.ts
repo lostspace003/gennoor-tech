@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'anthropic-analytics-chat-claude-usage',
+    title: 'Claude Reporting and Analytics for Managers: How to Track Adoption, Cost, and Workflow Friction',
+    excerpt: 'Learn how Anthropic’s Claude reporting and Analytics Chat help managers track adoption, cost, friction, and reporting limits. The article also explains the application programming interface, or API, used for cost reporting.',
+    tldr: 'Anthropic expanded Claude Enterprise reporting in 2026 from dashboard data to questions for administrators in everyday language, cost reporting through an application programming interface, or API, alerts, and AI-written Smart reports. For managers, the practical value is faster visibility into adoption, spend, friction, and workflow patterns before expanding AI use.',
+    author: 'Gennoor Tech',
+    date: '2026-12-18',
+    readTime: '11 min read',
+    category: 'AI Tools',
+    tags: ['Enterprise AI', 'Administrator Controls', 'AI Governance', 'Cloud Financial Management', 'Technology Cost Management', 'AI Management'],
+    hashtags: ['#AnthropicClaude', '#AnalyticsChat', '#SmartReports', '#EnterpriseAI', '#AIGovernance'],
+    coverColor: '#24323A',
+    icon: '📊',
+  },
+  {
     slug: 'local-ai-laptops-vs-cloud-workloads',
     title: 'Local AI on Laptops vs Cloud for Business',
     excerpt: 'Learn when local AI on laptops is practical for business, where it can limit data movement, and where cloud AI still fits better.',
@@ -1403,6 +1417,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'anthropic-analytics-chat-claude-usage': () => import('./content/anthropic-analytics-chat-claude-usage'),
   'local-ai-laptops-vs-cloud-workloads': () => import('./content/local-ai-laptops-vs-cloud-workloads'),
   'coding-assistants-vs-ai-agents-at-work': () => import('./content/coding-assistants-vs-ai-agents-at-work'),
   'openai-academy-ai-training-buying-checklist': () => import('./content/openai-academy-ai-training-buying-checklist'),
