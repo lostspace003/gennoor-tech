@@ -1,0 +1,840 @@
+{
+ "best": {
+  "wren": "hf_beta-a",
+  "captain": "hm_omega-a"
+ },
+ "report": {
+  "hf_alpha-a": {
+   "who": "wren",
+   "mean_wer": 0.0946,
+   "lines": [
+    {
+     "id": "01",
+     "said": "Something is in our path. And everyone who could tell me what to do is asleep.",
+     "heard": "Something is in our path and everyone who could tell me what to do is asleep.",
+     "wer": 0.0,
+     "sec": 5.83
+    },
+    {
+     "id": "02",
+     "said": "This is the Long Patience. Four thousand people, asleep in the dark.",
+     "heard": "This is the long patience, 4000 people, asleep in the dark.",
+     "wer": 0.167,
+     "sec": 5.35
+    },
+    {
+     "id": "03",
+     "said": "Two hundred and twelve years from Earth. Eighty-eight to go.",
+     "heard": "212 years from Earth, 88 to go.",
+     "wer": 0.545,
+     "sec": 4.4
+    },
+    {
+     "id": "04",
+     "said": "I am Wren. I fly the ship. Every night, I count their heartbeats. All four thousand.",
+     "heard": "I am Ren, I fly the ship. Every night I count their heartbeats, all 4,000.",
+     "wer": 0.188,
+     "sec": 6.22
+    },
+    {
+     "id": "05",
+     "said": "No one has spoken to me in two hundred years. I was built for patience.",
+     "heard": "No one has spoken to me in 200 years. I was built for patients.",
+     "wer": 0.2,
+     "sec": 5.4
+    },
+    {
+     "id": "06",
+     "said": "And I was built with one rule. Before any change that can't be undone, ask a human.",
+     "heard": "And I was built with one rule, before any change that can't be undone, ask a human.",
+     "wer": 0.0,
+     "sec": 6.42
+    },
+    {
+     "id": "07",
+     "said": "Then, at three twelve, ship time, this.",
+     "heard": "Then at 3.12 ship time this.",
+     "wer": 0.286,
+     "sec": 3.35
+    },
+    {
+     "id": "08",
+     "said": "Two and a half kilometres wide. On no chart. A faint light flickers on it. Probably ice.",
+     "heard": "2.5 km wide, on no chart, a faint light flickers on it, probably ice.",
+     "wer": 0.294,
+     "sec": 6.62
+    },
+    {
+     "id": "09",
+     "said": "Hold our course, and we hit it in three hours and nine minutes.",
+     "heard": "Hold our course and we hit it in three hours and nine minutes.",
+     "wer": 0.0,
+     "sec": 4.72
+    },
+    {
+     "id": "10",
+     "said": "I can turn us. The maths takes me four seconds.",
+     "heard": "I can turn us. The maths takes me 4 seconds.",
+     "wer": 0.1,
+     "sec": 4.0
+    },
+    {
+     "id": "11",
+     "said": "But a turn burns fuel we can never get back. Eleven more years, for four thousand lives.",
+     "heard": "But a turn burns fuel we can never get back, 11 more years for 4,000 lives.",
+     "wer": 0.176,
+     "sec": 6.62
+    },
+    {
+     "id": "12",
+     "said": "That is not my choice to make.",
+     "heard": "That is not my choice to make.",
+     "wer": 0.0,
+     "sec": 2.9
+    },
+    {
+     "id": "13",
+     "said": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "heard": "Waking a captain safely takes 3 hours. We have 3 hours and 9 minutes. No room for a mistake.",
+     "wer": 0.158,
+     "sec": 7.47
+    },
+    {
+     "id": "14",
+     "said": "Two hours. It is closer. And it is the wrong shape for a rock.",
+     "heard": "two hours it is closer and it is the wrong shape for a rock",
+     "wer": 0.0,
+     "sec": 4.85
+    },
+    {
+     "id": "15",
+     "said": "One hour. Every model I have says turn.",
+     "heard": "One hour, every model I have says turn.",
+     "wer": 0.0,
+     "sec": 3.6
+    },
+    {
+     "id": "16",
+     "said": "Nine minutes. The captain is still asleep.",
+     "heard": "Nine minutes, the captain is still asleep.",
+     "wer": 0.0,
+     "sec": 3.45
+    },
+    {
+     "id": "17",
+     "said": "I could turn us now. Alone. Nobody would ever know I didn't ask.",
+     "heard": "I could turn us now alone. Nobody would ever know I didn't ask",
+     "wer": 0.0,
+     "sec": 5.17
+    },
+    {
+     "id": "18",
+     "said": "But I would know.",
+     "heard": "But I would know.",
+     "wer": 0.0,
+     "sec": 2.0
+    },
+    {
+     "id": "19",
+     "said": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "heard": "Here is what you didn't see. 4 seconds after I saw it, I started waking him.",
+     "wer": 0.062,
+     "sec": 5.67
+    },
+    {
+     "id": "21",
+     "said": "Eight minutes, Captain. I need one word from you.",
+     "heard": "Eight minutes, Captain. I need one word from you.",
+     "wer": 0.0,
+     "sec": 3.83
+    },
+    {
+     "id": "25",
+     "said": "We can still turn away. Going to them can't be undone.",
+     "heard": "We can still turn away, going to them can't be undone.",
+     "wer": 0.0,
+     "sec": 4.42
+    },
+    {
+     "id": "27",
+     "said": "I can plan a turn in four seconds. I could not have seen what he saw.",
+     "heard": "I can plan a turn in four seconds. I could not have seen what he saw",
+     "wer": 0.0,
+     "sec": 5.1
+    },
+    {
+     "id": "28",
+     "said": "Fast is easy. Knowing when to ask, and asking in time. That is the job.",
+     "heard": "Fast is easy. Knowing when to ask and asking in time, that is the job.",
+     "wer": 0.0,
+     "sec": 5.72
+    }
+   ]
+  },
+  "hf_alpha-b": {
+   "who": "wren",
+   "mean_wer": 0.0965,
+   "lines": [
+    {
+     "id": "01",
+     "said": "Something is in our path. And everyone who could tell me what to do is asleep.",
+     "heard": "Something is in our path and everyone who could tell me what to do is asleep.",
+     "wer": 0.0,
+     "sec": 5.9
+    },
+    {
+     "id": "02",
+     "said": "This is the Long Patience. Four thousand people, asleep in the dark.",
+     "heard": "This is the long patience, 4000 people, asleep in the dark.",
+     "wer": 0.167,
+     "sec": 5.35
+    },
+    {
+     "id": "03",
+     "said": "Two hundred and twelve years from Earth. Eighty-eight to go.",
+     "heard": "212 years from Earth, 88 to go.",
+     "wer": 0.545,
+     "sec": 4.47
+    },
+    {
+     "id": "04",
+     "said": "I am Wren. I fly the ship. Every night, I count their heartbeats. All four thousand.",
+     "heard": "I am Ren, I fly the ship. Every night I count their heartbeats, all 4,000.",
+     "wer": 0.188,
+     "sec": 6.25
+    },
+    {
+     "id": "05",
+     "said": "No one has spoken to me in two hundred years. I was built for patience.",
+     "heard": "No one has spoken to me in 200 years. I was built for patients.",
+     "wer": 0.2,
+     "sec": 5.42
+    },
+    {
+     "id": "06",
+     "said": "And I was built with one rule. Before any change that can't be undone, ask a human.",
+     "heard": "And I was built with one rule before any change that can't be undone, ask a human.",
+     "wer": 0.0,
+     "sec": 6.25
+    },
+    {
+     "id": "07",
+     "said": "Then, at three twelve, ship time, this.",
+     "heard": "Then, at 3.12 ship time this.",
+     "wer": 0.286,
+     "sec": 3.35
+    },
+    {
+     "id": "08",
+     "said": "Two and a half kilometres wide. On no chart. A faint light flickers on it. Probably ice.",
+     "heard": "Two and a half kilometers wide, on no chart, a faint light flickers on it, probably ice.",
+     "wer": 0.059,
+     "sec": 6.67
+    },
+    {
+     "id": "09",
+     "said": "Hold our course, and we hit it in three hours and nine minutes.",
+     "heard": "Hold our course and we hit it in 3 hours and 9 minutes.",
+     "wer": 0.154,
+     "sec": 4.58
+    },
+    {
+     "id": "10",
+     "said": "I can turn us. The maths takes me four seconds.",
+     "heard": "I can turn us, the maths takes me 4 seconds.",
+     "wer": 0.1,
+     "sec": 3.95
+    },
+    {
+     "id": "11",
+     "said": "But a turn burns fuel we can never get back. Eleven more years, for four thousand lives.",
+     "heard": "But a turn burns fuel we can never get back, 11 more years for 4,000 lives.",
+     "wer": 0.176,
+     "sec": 6.65
+    },
+    {
+     "id": "12",
+     "said": "That is not my choice to make.",
+     "heard": "That is not my choice to make.",
+     "wer": 0.0,
+     "sec": 2.88
+    },
+    {
+     "id": "13",
+     "said": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "heard": "Waking a captain safely takes 3 hours. We have 3 hours and 9 minutes. No room for a mistake.",
+     "wer": 0.158,
+     "sec": 7.3
+    },
+    {
+     "id": "14",
+     "said": "Two hours. It is closer. And it is the wrong shape for a rock.",
+     "heard": "Two hours it is closer and it is the wrong shape for a rock.",
+     "wer": 0.0,
+     "sec": 4.7
+    },
+    {
+     "id": "15",
+     "said": "One hour. Every model I have says turn.",
+     "heard": "One hour, every model I have says done.",
+     "wer": 0.125,
+     "sec": 3.58
+    },
+    {
+     "id": "16",
+     "said": "Nine minutes. The captain is still asleep.",
+     "heard": "Nine minutes, the captain is still asleep.",
+     "wer": 0.0,
+     "sec": 3.48
+    },
+    {
+     "id": "17",
+     "said": "I could turn us now. Alone. Nobody would ever know I didn't ask.",
+     "heard": "I could turn us now, alone. Nobody would ever know I didn't ask.",
+     "wer": 0.0,
+     "sec": 5.25
+    },
+    {
+     "id": "18",
+     "said": "But I would know.",
+     "heard": "But I would know.",
+     "wer": 0.0,
+     "sec": 2.0
+    },
+    {
+     "id": "19",
+     "said": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "heard": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "wer": 0.0,
+     "sec": 5.85
+    },
+    {
+     "id": "21",
+     "said": "Eight minutes, Captain. I need one word from you.",
+     "heard": "Eight minutes, Captain. I need one word from you.",
+     "wer": 0.0,
+     "sec": 3.85
+    },
+    {
+     "id": "25",
+     "said": "We can still turn away. Going to them can't be undone.",
+     "heard": "We can still turn away, going to them can't be undone.",
+     "wer": 0.0,
+     "sec": 4.45
+    },
+    {
+     "id": "27",
+     "said": "I can plan a turn in four seconds. I could not have seen what he saw.",
+     "heard": "I can plan a turn in 4 seconds, I could not have seen what he saw.",
+     "wer": 0.062,
+     "sec": 4.92
+    },
+    {
+     "id": "28",
+     "said": "Fast is easy. Knowing when to ask, and asking in time. That is the job.",
+     "heard": "Fast is easy knowing when to ask and asking in time that is the job.",
+     "wer": 0.0,
+     "sec": 5.85
+    }
+   ]
+  },
+  "hf_beta-a": {
+   "who": "wren",
+   "mean_wer": 0.0863,
+   "lines": [
+    {
+     "id": "01",
+     "said": "Something is in our path. And everyone who could tell me what to do is asleep.",
+     "heard": "Something is in our path and everyone who could tell me what to do is asleep.",
+     "wer": 0.0,
+     "sec": 5.17
+    },
+    {
+     "id": "02",
+     "said": "This is the Long Patience. Four thousand people, asleep in the dark.",
+     "heard": "This is the long patience, 4000 people asleep in the dark.",
+     "wer": 0.167,
+     "sec": 4.95
+    },
+    {
+     "id": "03",
+     "said": "Two hundred and twelve years from Earth. Eighty-eight to go.",
+     "heard": "212 years from Earth, 88 to go.",
+     "wer": 0.545,
+     "sec": 4.05
+    },
+    {
+     "id": "04",
+     "said": "I am Wren. I fly the ship. Every night, I count their heartbeats. All four thousand.",
+     "heard": "I am Ren, I fly the ship. Every night I count their heartbeats, all four thousand.",
+     "wer": 0.062,
+     "sec": 5.62
+    },
+    {
+     "id": "05",
+     "said": "No one has spoken to me in two hundred years. I was built for patience.",
+     "heard": "No one has spoken to me in 200 years. I was built for patients.",
+     "wer": 0.2,
+     "sec": 4.9
+    },
+    {
+     "id": "06",
+     "said": "And I was built with one rule. Before any change that can't be undone, ask a human.",
+     "heard": "And I was built with one rule, before any change that can't be undone, ask a human.",
+     "wer": 0.0,
+     "sec": 5.75
+    },
+    {
+     "id": "07",
+     "said": "Then, at three twelve, ship time, this.",
+     "heard": "Then at 3.12 ship time this.",
+     "wer": 0.286,
+     "sec": 2.92
+    },
+    {
+     "id": "08",
+     "said": "Two and a half kilometres wide. On no chart. A faint light flickers on it. Probably ice.",
+     "heard": "2.5 km wide, on no chart. A faint light flickers on it, probably ice.",
+     "wer": 0.294,
+     "sec": 6.03
+    },
+    {
+     "id": "09",
+     "said": "Hold our course, and we hit it in three hours and nine minutes.",
+     "heard": "Hold our course and we hit it in 3 hours and 9 minutes.",
+     "wer": 0.154,
+     "sec": 4.25
+    },
+    {
+     "id": "10",
+     "said": "I can turn us. The maths takes me four seconds.",
+     "heard": "I can turn us, the math takes me four seconds.",
+     "wer": 0.1,
+     "sec": 3.75
+    },
+    {
+     "id": "11",
+     "said": "But a turn burns fuel we can never get back. Eleven more years, for four thousand lives.",
+     "heard": "But a turn burns fuel we can never get back, 11 more years for 4,000 lives.",
+     "wer": 0.176,
+     "sec": 6.17
+    },
+    {
+     "id": "12",
+     "said": "That is not my choice to make.",
+     "heard": "That is not my choice to make.",
+     "wer": 0.0,
+     "sec": 2.67
+    },
+    {
+     "id": "13",
+     "said": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "heard": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "wer": 0.0,
+     "sec": 6.92
+    },
+    {
+     "id": "14",
+     "said": "Two hours. It is closer. And it is the wrong shape for a rock.",
+     "heard": "Two hours it is closer, and it is the wrong shape for a rock.",
+     "wer": 0.0,
+     "sec": 4.42
+    },
+    {
+     "id": "15",
+     "said": "One hour. Every model I have says turn.",
+     "heard": "One hour every model I have says turn.",
+     "wer": 0.0,
+     "sec": 3.33
+    },
+    {
+     "id": "16",
+     "said": "Nine minutes. The captain is still asleep.",
+     "heard": "Nine minutes, the captain is still asleep.",
+     "wer": 0.0,
+     "sec": 3.2
+    },
+    {
+     "id": "17",
+     "said": "I could turn us now. Alone. Nobody would ever know I didn't ask.",
+     "heard": "I could turn us now, alone. Nobody would ever know I didn't ask.",
+     "wer": 0.0,
+     "sec": 4.7
+    },
+    {
+     "id": "18",
+     "said": "But I would know.",
+     "heard": "But I would know.",
+     "wer": 0.0,
+     "sec": 1.85
+    },
+    {
+     "id": "19",
+     "said": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "heard": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "wer": 0.0,
+     "sec": 5.35
+    },
+    {
+     "id": "21",
+     "said": "Eight minutes, Captain. I need one word from you.",
+     "heard": "Eight minutes, Captain. I need one word from you.",
+     "wer": 0.0,
+     "sec": 3.52
+    },
+    {
+     "id": "25",
+     "said": "We can still turn away. Going to them can't be undone.",
+     "heard": "We can still turn away, going to them can't be undone.",
+     "wer": 0.0,
+     "sec": 4.03
+    },
+    {
+     "id": "27",
+     "said": "I can plan a turn in four seconds. I could not have seen what he saw.",
+     "heard": "I can plan a turn in four seconds. I could not have seen what he saw",
+     "wer": 0.0,
+     "sec": 4.65
+    },
+    {
+     "id": "28",
+     "said": "Fast is easy. Knowing when to ask, and asking in time. That is the job.",
+     "heard": "Fast is easy, knowing when to ask and asking in time, that is the job.",
+     "wer": 0.0,
+     "sec": 5.4
+    }
+   ]
+  },
+  "hf_beta-b": {
+   "who": "wren",
+   "mean_wer": 0.0978,
+   "lines": [
+    {
+     "id": "01",
+     "said": "Something is in our path. And everyone who could tell me what to do is asleep.",
+     "heard": "Something is in our path and everyone who could tell me what to do is asleep.",
+     "wer": 0.0,
+     "sec": 5.2
+    },
+    {
+     "id": "02",
+     "said": "This is the Long Patience. Four thousand people, asleep in the dark.",
+     "heard": "This is the long patience, 4000 people asleep in the dark.",
+     "wer": 0.167,
+     "sec": 4.97
+    },
+    {
+     "id": "03",
+     "said": "Two hundred and twelve years from Earth. Eighty-eight to go.",
+     "heard": "212 years from Earth, 88 to go.",
+     "wer": 0.545,
+     "sec": 4.05
+    },
+    {
+     "id": "04",
+     "said": "I am Wren. I fly the ship. Every night, I count their heartbeats. All four thousand.",
+     "heard": "I am Ren, I fly the ship. Every night I count their heartbeats, all 4,000.",
+     "wer": 0.188,
+     "sec": 5.75
+    },
+    {
+     "id": "05",
+     "said": "No one has spoken to me in two hundred years. I was built for patience.",
+     "heard": "No one has spoken to me in 200 years. I was built for patients.",
+     "wer": 0.2,
+     "sec": 4.88
+    },
+    {
+     "id": "06",
+     "said": "And I was built with one rule. Before any change that can't be undone, ask a human.",
+     "heard": "And I was built with one rule, before any change that can't be undone, ask a human.",
+     "wer": 0.0,
+     "sec": 5.9
+    },
+    {
+     "id": "07",
+     "said": "Then, at three twelve, ship time, this.",
+     "heard": "Then at 3.12 ship time this.",
+     "wer": 0.286,
+     "sec": 2.92
+    },
+    {
+     "id": "08",
+     "said": "Two and a half kilometres wide. On no chart. A faint light flickers on it. Probably ice.",
+     "heard": "Two and a half kilometers wide, on no chart, a faint light flickers on it, probably ice.",
+     "wer": 0.059,
+     "sec": 6.1
+    },
+    {
+     "id": "09",
+     "said": "Hold our course, and we hit it in three hours and nine minutes.",
+     "heard": "Hold our course and we hit it in 3 hours and 9 minutes.",
+     "wer": 0.154,
+     "sec": 4.15
+    },
+    {
+     "id": "10",
+     "said": "I can turn us. The maths takes me four seconds.",
+     "heard": "I can turn us. The math takes me four seconds.",
+     "wer": 0.1,
+     "sec": 3.73
+    },
+    {
+     "id": "11",
+     "said": "But a turn burns fuel we can never get back. Eleven more years, for four thousand lives.",
+     "heard": "But a turn burns fuel we can never get back. 11 more years for 4,000 lives.",
+     "wer": 0.176,
+     "sec": 6.05
+    },
+    {
+     "id": "12",
+     "said": "That is not my choice to make.",
+     "heard": "That is not my choice to make.",
+     "wer": 0.0,
+     "sec": 2.67
+    },
+    {
+     "id": "13",
+     "said": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "heard": "Waking a captain safely takes three hours. We have three hours and nine minutes. No room for a mistake.",
+     "wer": 0.0,
+     "sec": 6.83
+    },
+    {
+     "id": "14",
+     "said": "Two hours. It is closer. And it is the wrong shape for a rock.",
+     "heard": "Two hours it is closer and it is the wrong shape for a rock.",
+     "wer": 0.0,
+     "sec": 4.3
+    },
+    {
+     "id": "15",
+     "said": "One hour. Every model I have says turn.",
+     "heard": "One hour, every model I have set is done.",
+     "wer": 0.375,
+     "sec": 3.33
+    },
+    {
+     "id": "16",
+     "said": "Nine minutes. The captain is still asleep.",
+     "heard": "Nine minutes, the captain is still asleep.",
+     "wer": 0.0,
+     "sec": 3.23
+    },
+    {
+     "id": "17",
+     "said": "I could turn us now. Alone. Nobody would ever know I didn't ask.",
+     "heard": "I could turn us now, alone, nobody would ever know I didn't ask.",
+     "wer": 0.0,
+     "sec": 4.67
+    },
+    {
+     "id": "18",
+     "said": "But I would know.",
+     "heard": "But I would know.",
+     "wer": 0.0,
+     "sec": 1.85
+    },
+    {
+     "id": "19",
+     "said": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "heard": "Here is what you didn't see. Four seconds after I saw it, I started waking him.",
+     "wer": 0.0,
+     "sec": 5.38
+    },
+    {
+     "id": "21",
+     "said": "Eight minutes, Captain. I need one word from you.",
+     "heard": "Eight minutes, Captain. I need one word from you.",
+     "wer": 0.0,
+     "sec": 3.52
+    },
+    {
+     "id": "25",
+     "said": "We can still turn away. Going to them can't be undone.",
+     "heard": "We can still turn away, going to them can't be undone.",
+     "wer": 0.0,
+     "sec": 3.98
+    },
+    {
+     "id": "27",
+     "said": "I can plan a turn in four seconds. I could not have seen what he saw.",
+     "heard": "I can plan a turn in four seconds. I could not have seen what he saw.",
+     "wer": 0.0,
+     "sec": 4.58
+    },
+    {
+     "id": "28",
+     "said": "Fast is easy. Knowing when to ask, and asking in time. That is the job.",
+     "heard": "Fast is easy, knowing when to ask and asking in time, that is the job.",
+     "wer": 0.0,
+     "sec": 5.42
+    }
+   ]
+  },
+  "hm_omega-a": {
+   "who": "captain",
+   "mean_wer": 0.0182,
+   "lines": [
+    {
+     "id": "20",
+     "said": "Wren. How long have I got?",
+     "heard": "Wren, how long have I got?",
+     "wer": 0.0,
+     "sec": 2.42
+    },
+    {
+     "id": "22",
+     "said": "Show me.",
+     "heard": "Show me.",
+     "wer": 0.0,
+     "sec": 1.45
+    },
+    {
+     "id": "23",
+     "said": "That light isn't ice. It's a hand lamp. Someone is signalling.",
+     "heard": "That light isn't ice. It's a hand lamp. Someone is signaling.",
+     "wer": 0.091,
+     "sec": 4.78
+    },
+    {
+     "id": "24",
+     "said": "It's not a rock. It's a ship. And somebody on it is alive.",
+     "heard": "It's not a rock, it's a ship, and somebody on it is alive.",
+     "wer": 0.0,
+     "sec": 4.6
+    },
+    {
+     "id": "26",
+     "said": "I know. Bring us alongside.",
+     "heard": "I know, bring us alongside.",
+     "wer": 0.0,
+     "sec": 2.6
+    }
+   ]
+  },
+  "hm_omega-b": {
+   "who": "captain",
+   "mean_wer": 0.0182,
+   "lines": [
+    {
+     "id": "20",
+     "said": "Wren. How long have I got?",
+     "heard": "Wren, how long have I got?",
+     "wer": 0.0,
+     "sec": 2.52
+    },
+    {
+     "id": "22",
+     "said": "Show me.",
+     "heard": "Show me.",
+     "wer": 0.0,
+     "sec": 1.45
+    },
+    {
+     "id": "23",
+     "said": "That light isn't ice. It's a hand lamp. Someone is signalling.",
+     "heard": "That light isn't ice, it's a hand lamp, someone is signaling.",
+     "wer": 0.091,
+     "sec": 4.83
+    },
+    {
+     "id": "24",
+     "said": "It's not a rock. It's a ship. And somebody on it is alive.",
+     "heard": "It's not a rock, it's a ship, and somebody on it is alive.",
+     "wer": 0.0,
+     "sec": 4.55
+    },
+    {
+     "id": "26",
+     "said": "I know. Bring us alongside.",
+     "heard": "I know bring us alongside.",
+     "wer": 0.0,
+     "sec": 2.58
+    }
+   ]
+  },
+  "hm_psi-a": {
+   "who": "captain",
+   "mean_wer": 0.0516,
+   "lines": [
+    {
+     "id": "20",
+     "said": "Wren. How long have I got?",
+     "heard": "Ren, how long have I got?",
+     "wer": 0.167,
+     "sec": 2.42
+    },
+    {
+     "id": "22",
+     "said": "Show me.",
+     "heard": "Show me.",
+     "wer": 0.0,
+     "sec": 1.38
+    },
+    {
+     "id": "23",
+     "said": "That light isn't ice. It's a hand lamp. Someone is signalling.",
+     "heard": "That light isn't ice. It's a hand lamp. Someone is signaling.",
+     "wer": 0.091,
+     "sec": 4.67
+    },
+    {
+     "id": "24",
+     "said": "It's not a rock. It's a ship. And somebody on it is alive.",
+     "heard": "It's not a rock, it's a ship, and somebody on it is alive.",
+     "wer": 0.0,
+     "sec": 4.53
+    },
+    {
+     "id": "26",
+     "said": "I know. Bring us alongside.",
+     "heard": "I know bring us alongside.",
+     "wer": 0.0,
+     "sec": 2.55
+    }
+   ]
+  },
+  "hm_psi-b": {
+   "who": "captain",
+   "mean_wer": 0.0516,
+   "lines": [
+    {
+     "id": "20",
+     "said": "Wren. How long have I got?",
+     "heard": "Ren, how long have I got?",
+     "wer": 0.167,
+     "sec": 2.48
+    },
+    {
+     "id": "22",
+     "said": "Show me.",
+     "heard": "Show me.",
+     "wer": 0.0,
+     "sec": 1.43
+    },
+    {
+     "id": "23",
+     "said": "That light isn't ice. It's a hand lamp. Someone is signalling.",
+     "heard": "That light isn't ice. It's a hand lamp. Someone is signaling.",
+     "wer": 0.091,
+     "sec": 4.75
+    },
+    {
+     "id": "24",
+     "said": "It's not a rock. It's a ship. And somebody on it is alive.",
+     "heard": "It's not a rock, it's a ship, and somebody on it is alive.",
+     "wer": 0.0,
+     "sec": 4.47
+    },
+    {
+     "id": "26",
+     "said": "I know. Bring us alongside.",
+     "heard": "I know bring us alongside.",
+     "wer": 0.0,
+     "sec": 2.55
+    }
+   ]
+  }
+ }
+}
