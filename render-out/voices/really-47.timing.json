@@ -1,0 +1,707 @@
+{
+ "film": "really-47",
+ "duration": 61.503,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "MCP, in 60 seconds.",
+   "start": 0.5,
+   "end": 3.577,
+   "words": [
+    {
+     "w": "MCP,",
+     "start": 0.5,
+     "end": 1.56
+    },
+    {
+     "w": "in",
+     "start": 1.56,
+     "end": 2.3
+    },
+    {
+     "w": "60",
+     "start": 2.3,
+     "end": 2.8
+    },
+    {
+     "w": "seconds.",
+     "start": 2.8,
+     "end": 3.14
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "It stands for Model Context Protocol. Think of it as one plug for AI tools.",
+   "start": 3.927,
+   "end": 9.802,
+   "words": [
+    {
+     "w": "It",
+     "start": 3.927,
+     "end": 4.087
+    },
+    {
+     "w": "stands",
+     "start": 4.087,
+     "end": 4.427
+    },
+    {
+     "w": "for",
+     "start": 4.427,
+     "end": 4.747
+    },
+    {
+     "w": "Model",
+     "start": 4.747,
+     "end": 5.127
+    },
+    {
+     "w": "Context",
+     "start": 5.127,
+     "end": 5.627
+    },
+    {
+     "w": "Protocol.",
+     "start": 5.627,
+     "end": 6.147
+    },
+    {
+     "w": "Think",
+     "start": 6.767,
+     "end": 6.887
+    },
+    {
+     "w": "of",
+     "start": 6.887,
+     "end": 7.047
+    },
+    {
+     "w": "it",
+     "start": 7.047,
+     "end": 7.187
+    },
+    {
+     "w": "as",
+     "start": 7.187,
+     "end": 7.447
+    },
+    {
+     "w": "one",
+     "start": 7.447,
+     "end": 7.947
+    },
+    {
+     "w": "plug",
+     "start": 7.947,
+     "end": 8.247
+    },
+    {
+     "w": "for",
+     "start": 8.247,
+     "end": 8.607
+    },
+    {
+     "w": "AI",
+     "start": 8.607,
+     "end": 9.067
+    },
+    {
+     "w": "tools.",
+     "start": 9.067,
+     "end": 9.407
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "An agent connects to an MCP server once, and finds every tool that server offers.",
+   "start": 10.152,
+   "end": 16.152,
+   "words": [
+    {
+     "w": "An",
+     "start": 10.152,
+     "end": 10.332
+    },
+    {
+     "w": "agent",
+     "start": 10.332,
+     "end": 10.732
+    },
+    {
+     "w": "connects",
+     "start": 10.732,
+     "end": 11.172
+    },
+    {
+     "w": "to",
+     "start": 11.172,
+     "end": 11.452
+    },
+    {
+     "w": "an",
+     "start": 11.452,
+     "end": 11.612
+    },
+    {
+     "w": "MCP",
+     "start": 11.612,
+     "end": 12.252
+    },
+    {
+     "w": "server",
+     "start": 12.252,
+     "end": 12.752
+    },
+    {
+     "w": "once,",
+     "start": 12.752,
+     "end": 13.152
+    },
+    {
+     "w": "and",
+     "start": 13.152,
+     "end": 13.752
+    },
+    {
+     "w": "finds",
+     "start": 13.752,
+     "end": 14.052
+    },
+    {
+     "w": "every",
+     "start": 14.052,
+     "end": 14.512
+    },
+    {
+     "w": "tool",
+     "start": 14.512,
+     "end": 14.832
+    },
+    {
+     "w": "that",
+     "start": 14.832,
+     "end": 15.112
+    },
+    {
+     "w": "server",
+     "start": 15.112,
+     "end": 15.472
+    },
+    {
+     "w": "offers.",
+     "start": 15.472,
+     "end": 15.872
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Why it matters: in the AI-500 course, five agents each held their own copy of the same tools. Five copies, three different behaviours, and no owner.",
+   "start": 16.502,
+   "end": 28.028,
+   "words": [
+    {
+     "w": "Why",
+     "start": 16.502,
+     "end": 16.802
+    },
+    {
+     "w": "it",
+     "start": 16.802,
+     "end": 17.062
+    },
+    {
+     "w": "matters:",
+     "start": 17.062,
+     "end": 17.462
+    },
+    {
+     "w": "in",
+     "start": 17.982,
+     "end": 18.182
+    },
+    {
+     "w": "the",
+     "start": 18.182,
+     "end": 18.402
+    },
+    {
+     "w": "AI-500",
+     "start": 18.454,
+     "end": 18.922
+    },
+    {
+     "w": "course,",
+     "start": 19.442,
+     "end": 19.962
+    },
+    {
+     "w": "five",
+     "start": 19.996,
+     "end": 20.302
+    },
+    {
+     "w": "agents",
+     "start": 20.642,
+     "end": 21.102
+    },
+    {
+     "w": "each",
+     "start": 21.102,
+     "end": 21.582
+    },
+    {
+     "w": "held",
+     "start": 21.582,
+     "end": 21.962
+    },
+    {
+     "w": "their",
+     "start": 21.962,
+     "end": 22.162
+    },
+    {
+     "w": "own",
+     "start": 22.162,
+     "end": 22.462
+    },
+    {
+     "w": "copy",
+     "start": 22.462,
+     "end": 22.842
+    },
+    {
+     "w": "of",
+     "start": 22.842,
+     "end": 23.122
+    },
+    {
+     "w": "the",
+     "start": 23.122,
+     "end": 23.282
+    },
+    {
+     "w": "same",
+     "start": 23.282,
+     "end": 23.522
+    },
+    {
+     "w": "tools.",
+     "start": 23.522,
+     "end": 23.902
+    },
+    {
+     "w": "Five",
+     "start": 23.944,
+     "end": 24.322
+    },
+    {
+     "w": "copies,",
+     "start": 24.742,
+     "end": 25.162
+    },
+    {
+     "w": "three",
+     "start": 25.192,
+     "end": 25.462
+    },
+    {
+     "w": "different",
+     "start": 25.762,
+     "end": 26.122
+    },
+    {
+     "w": "behaviours,",
+     "start": 26.122,
+     "end": 26.442
+    },
+    {
+     "w": "and",
+     "start": 26.442,
+     "end": 27.242
+    },
+    {
+     "w": "no",
+     "start": 27.242,
+     "end": 27.502
+    },
+    {
+     "w": "owner.",
+     "start": 27.502,
+     "end": 27.822
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "With one MCP server, every agent gets the same tools, at one address.",
+   "start": 28.378,
+   "end": 34.145,
+   "words": [
+    {
+     "w": "With",
+     "start": 28.378,
+     "end": 28.598
+    },
+    {
+     "w": "one",
+     "start": 28.598,
+     "end": 28.938
+    },
+    {
+     "w": "MCP",
+     "start": 28.938,
+     "end": 29.558
+    },
+    {
+     "w": "server,",
+     "start": 29.558,
+     "end": 30.138
+    },
+    {
+     "w": "every",
+     "start": 30.598,
+     "end": 30.898
+    },
+    {
+     "w": "agent",
+     "start": 30.898,
+     "end": 31.298
+    },
+    {
+     "w": "gets",
+     "start": 31.298,
+     "end": 31.598
+    },
+    {
+     "w": "the",
+     "start": 31.598,
+     "end": 31.838
+    },
+    {
+     "w": "same",
+     "start": 31.838,
+     "end": 32.118
+    },
+    {
+     "w": "tools,",
+     "start": 32.118,
+     "end": 32.578
+    },
+    {
+     "w": "at",
+     "start": 32.578,
+     "end": 33.118
+    },
+    {
+     "w": "one",
+     "start": 33.118,
+     "end": 33.398
+    },
+    {
+     "w": "address.",
+     "start": 33.398,
+     "end": 33.878
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "On a laptop, it can run as a local process. In production, it's served over the web.",
+   "start": 34.495,
+   "end": 40.527,
+   "words": [
+    {
+     "w": "On",
+     "start": 34.495,
+     "end": 34.615
+    },
+    {
+     "w": "a",
+     "start": 34.615,
+     "end": 34.735
+    },
+    {
+     "w": "laptop,",
+     "start": 34.735,
+     "end": 35.155
+    },
+    {
+     "w": "it",
+     "start": 35.575,
+     "end": 35.775
+    },
+    {
+     "w": "can",
+     "start": 35.775,
+     "end": 35.915
+    },
+    {
+     "w": "run",
+     "start": 35.915,
+     "end": 36.175
+    },
+    {
+     "w": "as",
+     "start": 36.175,
+     "end": 36.475
+    },
+    {
+     "w": "a",
+     "start": 36.475,
+     "end": 36.595
+    },
+    {
+     "w": "local",
+     "start": 36.595,
+     "end": 36.855
+    },
+    {
+     "w": "process.",
+     "start": 36.855,
+     "end": 37.375
+    },
+    {
+     "w": "In",
+     "start": 37.935,
+     "end": 38.115
+    },
+    {
+     "w": "production,",
+     "start": 38.115,
+     "end": 38.535
+    },
+    {
+     "w": "it's",
+     "start": 38.975,
+     "end": 39.295
+    },
+    {
+     "w": "served",
+     "start": 39.295,
+     "end": 39.575
+    },
+    {
+     "w": "over",
+     "start": 39.575,
+     "end": 39.935
+    },
+    {
+     "w": "the",
+     "start": 39.935,
+     "end": 40.095
+    },
+    {
+     "w": "web.",
+     "start": 40.095,
+     "end": 40.315
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "That's MCP. One plug, every tool.",
+   "start": 40.877,
+   "end": 44.625,
+   "words": [
+    {
+     "w": "That's",
+     "start": 40.877,
+     "end": 41.337
+    },
+    {
+     "w": "MCP.",
+     "start": 41.337,
+     "end": 41.997
+    },
+    {
+     "w": "One",
+     "start": 42.897,
+     "end": 42.977
+    },
+    {
+     "w": "plug,",
+     "start": 42.977,
+     "end": 43.337
+    },
+    {
+     "w": "every",
+     "start": 43.777,
+     "end": 44.117
+    },
+    {
+     "w": "tool.",
+     "start": 44.117,
+     "end": 44.437
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Which word should we explain next?",
+   "start": 44.975,
+   "end": 47.163,
+   "words": [
+    {
+     "w": "Which",
+     "start": 44.975,
+     "end": 45.215
+    },
+    {
+     "w": "word",
+     "start": 45.215,
+     "end": 45.515
+    },
+    {
+     "w": "should",
+     "start": 45.515,
+     "end": 45.795
+    },
+    {
+     "w": "we",
+     "start": 45.795,
+     "end": 45.955
+    },
+    {
+     "w": "explain",
+     "start": 45.955,
+     "end": 46.375
+    },
+    {
+     "w": "next?",
+     "start": 46.375,
+     "end": 46.875
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to run tools and agents at scale. The full AI-500 course is on our channel.",
+   "start": 47.763,
+   "end": 53.753,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 47.763,
+     "end": 48.083
+    },
+    {
+     "w": "to",
+     "start": 48.083,
+     "end": 48.303
+    },
+    {
+     "w": "run",
+     "start": 48.303,
+     "end": 48.503
+    },
+    {
+     "w": "tools",
+     "start": 48.503,
+     "end": 48.883
+    },
+    {
+     "w": "and",
+     "start": 48.883,
+     "end": 49.183
+    },
+    {
+     "w": "agents",
+     "start": 49.183,
+     "end": 49.603
+    },
+    {
+     "w": "at",
+     "start": 49.603,
+     "end": 49.883
+    },
+    {
+     "w": "scale.",
+     "start": 49.883,
+     "end": 50.263
+    },
+    {
+     "w": "The",
+     "start": 50.843,
+     "end": 50.923
+    },
+    {
+     "w": "full",
+     "start": 50.923,
+     "end": 51.163
+    },
+    {
+     "w": "AI-500",
+     "start": 51.163,
+     "end": 52.143
+    },
+    {
+     "w": "course",
+     "start": 52.143,
+     "end": 52.563
+    },
+    {
+     "w": "is",
+     "start": 52.563,
+     "end": 52.843
+    },
+    {
+     "w": "on",
+     "start": 52.843,
+     "end": 53.083
+    },
+    {
+     "w": "our",
+     "start": 53.083,
+     "end": 53.263
+    },
+    {
+     "w": "channel.",
+     "start": 53.263,
+     "end": 53.523
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-500 playlist.",
+   "start": 54.103,
+   "end": 57.803,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 54.103,
+     "end": 54.663
+    },
+    {
+     "w": "and",
+     "start": 54.663,
+     "end": 55.263
+    },
+    {
+     "w": "open",
+     "start": 55.263,
+     "end": 55.683
+    },
+    {
+     "w": "the",
+     "start": 55.683,
+     "end": 55.943
+    },
+    {
+     "w": "AI-500",
+     "start": 55.988,
+     "end": 56.393
+    },
+    {
+     "w": "playlist.",
+     "start": 56.843,
+     "end": 57.383
+    }
+   ]
+  }
+ ]
+}
