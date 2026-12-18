@@ -1,0 +1,46 @@
+{
+ "film": "really-46",
+ "narration": "ae62d8621390d656",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 3,
+  "l05": 1,
+  "l06": 1,
+  "l07": 3,
+  "l08": 1,
+  "l89": 3,
+  "l90": 2,
+  "l91": 2
+ },
+ "imperfect": [
+  {
+   "line": "l04",
+   "text": "A tier: handoff. Triage sends each case to the right specialist.",
+   "heard": "a tear handoff. Triage sends each case to the right specialist.",
+   "words_off": 1
+  },
+  {
+   "line": "l07",
+   "text": "D tier, for this job: Magentic. A planner that adapts, for open-ended problems. Too much for a refund.",
+   "heard": "d -tier for this job magentaic, a planner that adapts for open -ended problems. Too much for a refund.",
+   "words_off": 1
+  },
+  {
+   "line": "l89",
+   "text": "Where would you put Magentic?",
+   "heard": "Where would you put magenta?",
+   "words_off": 1
+  }
+ ]
+}

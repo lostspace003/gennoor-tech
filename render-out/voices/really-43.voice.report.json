@@ -1,0 +1,52 @@
+{
+ "film": "really-43",
+ "narration": "6ff88d177603f42e",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 3,
+  "l03": 3,
+  "l04": 2,
+  "l05": 3,
+  "l06": 1,
+  "l07": 3,
+  "l08": 1,
+  "l89": 1,
+  "l90": 1,
+  "l91": 2
+ },
+ "imperfect": [
+  {
+   "line": "l02",
+   "text": "Booking MT-48213. It departs on 12 May.",
+   "heard": "Booking MT48213. It departs on the 12th of May.",
+   "words_off": 5
+  },
+  {
+   "line": "l03",
+   "text": "Asked on 20 April, three agents read it: triage, policy, then approver.",
+   "heard": "Asked on the 20th of April, three agents read it, triage, policy, then approver.",
+   "words_off": 3
+  },
+  {
+   "line": "l05",
+   "text": "Now change one thing. The same request, asked on 8 May.",
+   "heard": "Now change one thing, the same request, asked on the 8th of May.",
+   "words_off": 3
+  },
+  {
+   "line": "l07",
+   "text": "Why? 8 May is within seven days of departure.",
+   "heard": "Why? The 8th of May is within 7 days of departure.",
+   "words_off": 4
+  }
+ ]
+}

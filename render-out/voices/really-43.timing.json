@@ -1,0 +1,655 @@
+{
+ "film": "really-43",
+ "duration": 62.014,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "One AI workflow. One refund request. Change one thing, and watch the answer flip.",
+   "start": 0.5,
+   "end": 7.026,
+   "words": [
+    {
+     "w": "One",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "w": "AI",
+     "start": 0.82,
+     "end": 1.38
+    },
+    {
+     "w": "workflow.",
+     "start": 1.38,
+     "end": 2.0
+    },
+    {
+     "w": "One",
+     "start": 2.44,
+     "end": 2.9
+    },
+    {
+     "w": "refund",
+     "start": 2.9,
+     "end": 3.34
+    },
+    {
+     "w": "request.",
+     "start": 3.34,
+     "end": 3.9
+    },
+    {
+     "w": "Change",
+     "start": 4.46,
+     "end": 4.72
+    },
+    {
+     "w": "one",
+     "start": 4.72,
+     "end": 5.04
+    },
+    {
+     "w": "thing,",
+     "start": 5.04,
+     "end": 5.32
+    },
+    {
+     "w": "and",
+     "start": 5.32,
+     "end": 5.64
+    },
+    {
+     "w": "watch",
+     "start": 5.64,
+     "end": 5.94
+    },
+    {
+     "w": "the",
+     "start": 5.94,
+     "end": 6.18
+    },
+    {
+     "w": "answer",
+     "start": 6.18,
+     "end": 6.54
+    },
+    {
+     "w": "flip.",
+     "start": 6.54,
+     "end": 6.8
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Booking MT-48213. It departs on 12 May.",
+   "start": 7.376,
+   "end": 12.912,
+   "words": [
+    {
+     "w": "Booking",
+     "start": 7.376,
+     "end": 7.976
+    },
+    {
+     "w": "MT-48213.",
+     "start": 7.976,
+     "end": 10.276
+    },
+    {
+     "w": "It",
+     "start": 11.036,
+     "end": 11.056
+    },
+    {
+     "w": "departs",
+     "start": 11.056,
+     "end": 11.556
+    },
+    {
+     "w": "on",
+     "start": 11.556,
+     "end": 11.836
+    },
+    {
+     "w": "12",
+     "start": 11.865,
+     "end": 12.126
+    },
+    {
+     "w": "May.",
+     "start": 12.416,
+     "end": 12.736
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Asked on 20 April, three agents read it: triage, policy, then approver.",
+   "start": 13.262,
+   "end": 19.422,
+   "words": [
+    {
+     "w": "Asked",
+     "start": 13.262,
+     "end": 13.582
+    },
+    {
+     "w": "on",
+     "start": 13.582,
+     "end": 13.902
+    },
+    {
+     "w": "20",
+     "start": 13.938,
+     "end": 14.262
+    },
+    {
+     "w": "April,",
+     "start": 14.622,
+     "end": 14.922
+    },
+    {
+     "w": "three",
+     "start": 15.462,
+     "end": 15.622
+    },
+    {
+     "w": "agents",
+     "start": 15.622,
+     "end": 16.042
+    },
+    {
+     "w": "read",
+     "start": 16.042,
+     "end": 16.342
+    },
+    {
+     "w": "it:",
+     "start": 16.342,
+     "end": 16.522
+    },
+    {
+     "w": "triage,",
+     "start": 16.982,
+     "end": 17.342
+    },
+    {
+     "w": "policy,",
+     "start": 17.602,
+     "end": 17.982
+    },
+    {
+     "w": "then",
+     "start": 18.582,
+     "end": 18.662
+    },
+    {
+     "w": "approver.",
+     "start": 18.662,
+     "end": 19.202
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Their draft: a 50% refund.",
+   "start": 19.772,
+   "end": 22.83,
+   "words": [
+    {
+     "w": "Their",
+     "start": 19.772,
+     "end": 20.112
+    },
+    {
+     "w": "draft:",
+     "start": 20.112,
+     "end": 20.612
+    },
+    {
+     "w": "a",
+     "start": 20.612,
+     "end": 21.192
+    },
+    {
+     "w": "50%",
+     "start": 21.192,
+     "end": 21.612
+    },
+    {
+     "w": "refund.",
+     "start": 22.092,
+     "end": 22.472
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Now change one thing. The same request, asked on 8 May.",
+   "start": 23.18,
+   "end": 27.489,
+   "words": [
+    {
+     "w": "Now",
+     "start": 23.18,
+     "end": 23.42
+    },
+    {
+     "w": "change",
+     "start": 23.42,
+     "end": 23.74
+    },
+    {
+     "w": "one",
+     "start": 23.74,
+     "end": 24.04
+    },
+    {
+     "w": "thing.",
+     "start": 24.04,
+     "end": 24.38
+    },
+    {
+     "w": "The",
+     "start": 24.82,
+     "end": 24.92
+    },
+    {
+     "w": "same",
+     "start": 24.92,
+     "end": 25.24
+    },
+    {
+     "w": "request,",
+     "start": 25.24,
+     "end": 25.76
+    },
+    {
+     "w": "asked",
+     "start": 26.1,
+     "end": 26.3
+    },
+    {
+     "w": "on",
+     "start": 26.3,
+     "end": 26.52
+    },
+    {
+     "w": "8",
+     "start": 26.547,
+     "end": 26.79
+    },
+    {
+     "w": "May.",
+     "start": 27.06,
+     "end": 27.32
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The draft: manual review. A person decides.",
+   "start": 27.839,
+   "end": 31.119,
+   "words": [
+    {
+     "w": "The",
+     "start": 27.839,
+     "end": 28.039
+    },
+    {
+     "w": "draft:",
+     "start": 28.039,
+     "end": 28.439
+    },
+    {
+     "w": "manual",
+     "start": 28.899,
+     "end": 29.099
+    },
+    {
+     "w": "review.",
+     "start": 29.099,
+     "end": 29.519
+    },
+    {
+     "w": "A",
+     "start": 29.879,
+     "end": 29.959
+    },
+    {
+     "w": "person",
+     "start": 29.959,
+     "end": 30.279
+    },
+    {
+     "w": "decides.",
+     "start": 30.279,
+     "end": 30.739
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Why? 8 May is within seven days of departure.",
+   "start": 31.469,
+   "end": 35.979,
+   "words": [
+    {
+     "w": "Why?",
+     "start": 31.469,
+     "end": 31.889
+    },
+    {
+     "w": "8",
+     "start": 31.947,
+     "end": 32.469
+    },
+    {
+     "w": "May",
+     "start": 33.049,
+     "end": 33.329
+    },
+    {
+     "w": "is",
+     "start": 33.329,
+     "end": 33.749
+    },
+    {
+     "w": "within",
+     "start": 33.749,
+     "end": 34.129
+    },
+    {
+     "w": "seven",
+     "start": 34.152,
+     "end": 34.359
+    },
+    {
+     "w": "days",
+     "start": 34.589,
+     "end": 34.909
+    },
+    {
+     "w": "of",
+     "start": 34.909,
+     "end": 35.189
+    },
+    {
+     "w": "departure.",
+     "start": 35.189,
+     "end": 35.609
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Same agents. Same booking. One date. Watch it again, and see if you can spot the moment.",
+   "start": 36.329,
+   "end": 42.832,
+   "words": [
+    {
+     "w": "Same",
+     "start": 36.329,
+     "end": 36.789
+    },
+    {
+     "w": "agents.",
+     "start": 36.789,
+     "end": 37.369
+    },
+    {
+     "w": "Same",
+     "start": 37.869,
+     "end": 37.969
+    },
+    {
+     "w": "booking.",
+     "start": 37.969,
+     "end": 38.369
+    },
+    {
+     "w": "One",
+     "start": 38.909,
+     "end": 39.129
+    },
+    {
+     "w": "date.",
+     "start": 39.129,
+     "end": 39.429
+    },
+    {
+     "w": "Watch",
+     "start": 39.889,
+     "end": 39.989
+    },
+    {
+     "w": "it",
+     "start": 39.989,
+     "end": 40.129
+    },
+    {
+     "w": "again,",
+     "start": 40.129,
+     "end": 40.469
+    },
+    {
+     "w": "and",
+     "start": 40.469,
+     "end": 40.929
+    },
+    {
+     "w": "see",
+     "start": 40.929,
+     "end": 41.209
+    },
+    {
+     "w": "if",
+     "start": 41.209,
+     "end": 41.449
+    },
+    {
+     "w": "you",
+     "start": 41.449,
+     "end": 41.569
+    },
+    {
+     "w": "can",
+     "start": 41.569,
+     "end": 41.709
+    },
+    {
+     "w": "spot",
+     "start": 41.709,
+     "end": 42.009
+    },
+    {
+     "w": "the",
+     "start": 42.009,
+     "end": 42.209
+    },
+    {
+     "w": "moment.",
+     "start": 42.209,
+     "end": 42.469
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "What else should send a refund to a person?",
+   "start": 43.182,
+   "end": 46.258,
+   "words": [
+    {
+     "w": "What",
+     "start": 43.182,
+     "end": 43.462
+    },
+    {
+     "w": "else",
+     "start": 43.462,
+     "end": 43.862
+    },
+    {
+     "w": "should",
+     "start": 43.862,
+     "end": 44.222
+    },
+    {
+     "w": "send",
+     "start": 44.222,
+     "end": 44.542
+    },
+    {
+     "w": "a",
+     "start": 44.542,
+     "end": 44.702
+    },
+    {
+     "w": "refund",
+     "start": 44.702,
+     "end": 45.062
+    },
+    {
+     "w": "to",
+     "start": 45.062,
+     "end": 45.582
+    },
+    {
+     "w": "a",
+     "start": 45.582,
+     "end": 45.722
+    },
+    {
+     "w": "person?",
+     "start": 45.722,
+     "end": 45.982
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "In AI-103, you build this refund workflow yourself. The full course is on our channel.",
+   "start": 46.858,
+   "end": 54.109,
+   "words": [
+    {
+     "w": "In",
+     "start": 46.858,
+     "end": 47.158
+    },
+    {
+     "w": "AI-103,",
+     "start": 47.251,
+     "end": 48.088
+    },
+    {
+     "w": "you",
+     "start": 49.018,
+     "end": 49.278
+    },
+    {
+     "w": "build",
+     "start": 49.278,
+     "end": 49.578
+    },
+    {
+     "w": "this",
+     "start": 49.578,
+     "end": 49.898
+    },
+    {
+     "w": "refund",
+     "start": 49.898,
+     "end": 50.358
+    },
+    {
+     "w": "workflow",
+     "start": 50.358,
+     "end": 50.958
+    },
+    {
+     "w": "yourself.",
+     "start": 50.958,
+     "end": 51.538
+    },
+    {
+     "w": "The",
+     "start": 52.098,
+     "end": 52.298
+    },
+    {
+     "w": "full",
+     "start": 52.298,
+     "end": 52.578
+    },
+    {
+     "w": "course",
+     "start": 52.578,
+     "end": 52.978
+    },
+    {
+     "w": "is",
+     "start": 52.978,
+     "end": 53.278
+    },
+    {
+     "w": "on",
+     "start": 53.278,
+     "end": 53.438
+    },
+    {
+     "w": "our",
+     "start": 53.438,
+     "end": 53.618
+    },
+    {
+     "w": "channel.",
+     "start": 53.618,
+     "end": 53.918
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 54.459,
+   "end": 58.314,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 54.459,
+     "end": 55.019
+    },
+    {
+     "w": "and",
+     "start": 55.019,
+     "end": 55.679
+    },
+    {
+     "w": "open",
+     "start": 55.679,
+     "end": 56.039
+    },
+    {
+     "w": "the",
+     "start": 56.039,
+     "end": 56.339
+    },
+    {
+     "w": "AI-103",
+     "start": 56.395,
+     "end": 56.899
+    },
+    {
+     "w": "playlist.",
+     "start": 57.459,
+     "end": 57.819
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "film": "really-34",
+ "narration": "7ab03eb952109cdd",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 3,
+  "l03": 3,
+  "l04": 3,
+  "l05": 3,
+  "l06": 1,
+  "l07": 1,
+  "l89": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l01",
+   "text": "Your AI skill map. Three levels, and one boss.",
+   "heard": "your AI skill map, 3 levels and 1 boss.",
+   "words_off": 2
+  },
+  {
+   "line": "l02",
+   "text": "Level one: prompts, tools, and answers from your own documents. That's Generative AI for Engineers.",
+   "heard": "Level 1, prompts, tools, and answers from your own documents. That's Generative AI for Engineers.",
+   "words_off": 1
+  },
+  {
+   "line": "l03",
+   "text": "Level two: agents with little code, in Copilot Studio. Microsoft's exam is AB-620: AI Agent Builder Associate.",
+   "heard": "Level 2, Agents with Little Code in Copilot Studio Microsoft's exam is AB 620, AI Agent Builder Associate",
+   "words_off": 1
+  },
+  {
+   "line": "l04",
+   "text": "Level three: agents in Python, on Azure. Exam AI-103: Azure AI Apps and Agents Developer Associate.",
+   "heard": "Level 3, Agents in Python on Azure, Exam AI1 -03, Azure AI Apps and Agents. Developer Associate.",
+   "words_off": 3
+  },
+  {
+   "line": "l05",
+   "text": "And the boss: teams of agents that work together. Exam AI-500: Multi-Agent AI Solutions Expert.",
+   "heard": "and the boss, teams of agents that work together. Exam AI500 multi -agent AI solutions expert.",
+   "words_off": 2
+  },
+  {
+   "line": "l90",
+   "text": "Start at level one: Generative AI for Engineers. The full course is on our channel.",
+   "heard": "start at level 1, Generative AI for Engineers. The full course is on our channel.",
+   "words_off": 1
+  }
+ ]
+}

@@ -1,0 +1,860 @@
+{
+ "film": "really-33",
+ "duration": 65.323,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "A project you can put on your resume, and show working in an interview.",
+   "start": 0.5,
+   "end": 5.185,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.5,
+     "end": 0.66
+    },
+    {
+     "w": "project",
+     "start": 0.66,
+     "end": 1.0
+    },
+    {
+     "w": "you",
+     "start": 1.0,
+     "end": 1.26
+    },
+    {
+     "w": "can",
+     "start": 1.26,
+     "end": 1.4
+    },
+    {
+     "w": "put",
+     "start": 1.4,
+     "end": 1.66
+    },
+    {
+     "w": "on",
+     "start": 1.66,
+     "end": 1.96
+    },
+    {
+     "w": "your",
+     "start": 1.96,
+     "end": 2.2
+    },
+    {
+     "w": "resume,",
+     "start": 2.2,
+     "end": 2.6
+    },
+    {
+     "w": "and",
+     "start": 2.6,
+     "end": 3.26
+    },
+    {
+     "w": "show",
+     "start": 3.26,
+     "end": 3.54
+    },
+    {
+     "w": "working",
+     "start": 3.54,
+     "end": 4.0
+    },
+    {
+     "w": "in",
+     "start": 4.0,
+     "end": 4.4
+    },
+    {
+     "w": "an",
+     "start": 4.4,
+     "end": 4.54
+    },
+    {
+     "w": "interview.",
+     "start": 4.54,
+     "end": 4.96
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "A help agent for a travel company. It answers from the company's own policy files, looks up real bookings, and refuses tricks.",
+   "start": 5.535,
+   "end": 13.559,
+   "words": [
+    {
+     "w": "A",
+     "start": 5.535,
+     "end": 5.695
+    },
+    {
+     "w": "help",
+     "start": 5.695,
+     "end": 5.895
+    },
+    {
+     "w": "agent",
+     "start": 5.895,
+     "end": 6.255
+    },
+    {
+     "w": "for",
+     "start": 6.255,
+     "end": 6.535
+    },
+    {
+     "w": "a",
+     "start": 6.535,
+     "end": 6.695
+    },
+    {
+     "w": "travel",
+     "start": 6.695,
+     "end": 6.915
+    },
+    {
+     "w": "company.",
+     "start": 6.915,
+     "end": 7.375
+    },
+    {
+     "w": "It",
+     "start": 7.735,
+     "end": 7.895
+    },
+    {
+     "w": "answers",
+     "start": 7.895,
+     "end": 8.295
+    },
+    {
+     "w": "from",
+     "start": 8.295,
+     "end": 8.635
+    },
+    {
+     "w": "the",
+     "start": 8.635,
+     "end": 8.795
+    },
+    {
+     "w": "company's",
+     "start": 8.795,
+     "end": 9.255
+    },
+    {
+     "w": "own",
+     "start": 9.255,
+     "end": 9.495
+    },
+    {
+     "w": "policy",
+     "start": 9.495,
+     "end": 9.935
+    },
+    {
+     "w": "files,",
+     "start": 9.935,
+     "end": 10.355
+    },
+    {
+     "w": "looks",
+     "start": 10.775,
+     "end": 10.935
+    },
+    {
+     "w": "up",
+     "start": 10.935,
+     "end": 11.135
+    },
+    {
+     "w": "real",
+     "start": 11.135,
+     "end": 11.475
+    },
+    {
+     "w": "bookings,",
+     "start": 11.475,
+     "end": 11.975
+    },
+    {
+     "w": "and",
+     "start": 11.975,
+     "end": 12.395
+    },
+    {
+     "w": "refuses",
+     "start": 12.395,
+     "end": 12.855
+    },
+    {
+     "w": "tricks.",
+     "start": 12.855,
+     "end": 13.195
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Five steps. One: deploy a model, and make your first call from Python.",
+   "start": 13.909,
+   "end": 19.368,
+   "words": [
+    {
+     "w": "Five",
+     "start": 13.909,
+     "end": 14.289
+    },
+    {
+     "w": "steps.",
+     "start": 14.289,
+     "end": 14.789
+    },
+    {
+     "w": "One:",
+     "start": 15.189,
+     "end": 15.549
+    },
+    {
+     "w": "deploy",
+     "start": 16.089,
+     "end": 16.349
+    },
+    {
+     "w": "a",
+     "start": 16.349,
+     "end": 16.609
+    },
+    {
+     "w": "model,",
+     "start": 16.609,
+     "end": 16.889
+    },
+    {
+     "w": "and",
+     "start": 16.889,
+     "end": 17.289
+    },
+    {
+     "w": "make",
+     "start": 17.289,
+     "end": 17.529
+    },
+    {
+     "w": "your",
+     "start": 17.529,
+     "end": 17.729
+    },
+    {
+     "w": "first",
+     "start": 17.729,
+     "end": 18.069
+    },
+    {
+     "w": "call",
+     "start": 18.069,
+     "end": 18.449
+    },
+    {
+     "w": "from",
+     "start": 18.449,
+     "end": 18.729
+    },
+    {
+     "w": "Python.",
+     "start": 18.729,
+     "end": 19.009
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Two: ground it in the policy files, so it answers from them.",
+   "start": 19.718,
+   "end": 24.118,
+   "words": [
+    {
+     "w": "Two:",
+     "start": 19.718,
+     "end": 20.018
+    },
+    {
+     "w": "ground",
+     "start": 20.658,
+     "end": 20.758
+    },
+    {
+     "w": "it",
+     "start": 20.758,
+     "end": 20.978
+    },
+    {
+     "w": "in",
+     "start": 20.978,
+     "end": 21.178
+    },
+    {
+     "w": "the",
+     "start": 21.178,
+     "end": 21.318
+    },
+    {
+     "w": "policy",
+     "start": 21.318,
+     "end": 21.638
+    },
+    {
+     "w": "files,",
+     "start": 21.638,
+     "end": 22.138
+    },
+    {
+     "w": "so",
+     "start": 22.398,
+     "end": 22.658
+    },
+    {
+     "w": "it",
+     "start": 22.658,
+     "end": 22.878
+    },
+    {
+     "w": "answers",
+     "start": 22.878,
+     "end": 23.278
+    },
+    {
+     "w": "from",
+     "start": 23.278,
+     "end": 23.658
+    },
+    {
+     "w": "them.",
+     "start": 23.658,
+     "end": 23.938
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Three: give it a tool. A function that looks up a booking.",
+   "start": 24.468,
+   "end": 28.213,
+   "words": [
+    {
+     "w": "Three:",
+     "start": 24.468,
+     "end": 24.828
+    },
+    {
+     "w": "give",
+     "start": 25.208,
+     "end": 25.328
+    },
+    {
+     "w": "it",
+     "start": 25.328,
+     "end": 25.488
+    },
+    {
+     "w": "a",
+     "start": 25.488,
+     "end": 25.608
+    },
+    {
+     "w": "tool.",
+     "start": 25.608,
+     "end": 25.888
+    },
+    {
+     "w": "A",
+     "start": 26.408,
+     "end": 26.508
+    },
+    {
+     "w": "function",
+     "start": 26.508,
+     "end": 26.768
+    },
+    {
+     "w": "that",
+     "start": 26.768,
+     "end": 27.108
+    },
+    {
+     "w": "looks",
+     "start": 27.108,
+     "end": 27.348
+    },
+    {
+     "w": "up",
+     "start": 27.348,
+     "end": 27.628
+    },
+    {
+     "w": "a",
+     "start": 27.628,
+     "end": 27.768
+    },
+    {
+     "w": "booking.",
+     "start": 27.768,
+     "end": 27.988
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Four: add guardrails, then attack it with jailbreaks, and watch them get blocked.",
+   "start": 28.563,
+   "end": 34.435,
+   "words": [
+    {
+     "w": "Four:",
+     "start": 28.563,
+     "end": 28.923
+    },
+    {
+     "w": "add",
+     "start": 29.383,
+     "end": 29.703
+    },
+    {
+     "w": "guardrails,",
+     "start": 29.703,
+     "end": 30.563
+    },
+    {
+     "w": "then",
+     "start": 31.003,
+     "end": 31.043
+    },
+    {
+     "w": "attack",
+     "start": 31.043,
+     "end": 31.403
+    },
+    {
+     "w": "it",
+     "start": 31.403,
+     "end": 31.623
+    },
+    {
+     "w": "with",
+     "start": 31.623,
+     "end": 31.843
+    },
+    {
+     "w": "jailbreaks,",
+     "start": 31.843,
+     "end": 32.503
+    },
+    {
+     "w": "and",
+     "start": 32.503,
+     "end": 33.023
+    },
+    {
+     "w": "watch",
+     "start": 33.023,
+     "end": 33.283
+    },
+    {
+     "w": "them",
+     "start": 33.283,
+     "end": 33.583
+    },
+    {
+     "w": "get",
+     "start": 33.583,
+     "end": 33.763
+    },
+    {
+     "w": "blocked.",
+     "start": 33.763,
+     "end": 34.103
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Five: ship it. A container in the cloud, a web page in front, and a pipeline that can roll back a bad release.",
+   "start": 34.785,
+   "end": 42.829,
+   "words": [
+    {
+     "w": "Five:",
+     "start": 34.785,
+     "end": 35.165
+    },
+    {
+     "w": "ship",
+     "start": 35.605,
+     "end": 35.665
+    },
+    {
+     "w": "it.",
+     "start": 35.665,
+     "end": 35.985
+    },
+    {
+     "w": "A",
+     "start": 36.385,
+     "end": 36.545
+    },
+    {
+     "w": "container",
+     "start": 36.545,
+     "end": 36.905
+    },
+    {
+     "w": "in",
+     "start": 36.905,
+     "end": 37.325
+    },
+    {
+     "w": "the",
+     "start": 37.325,
+     "end": 37.505
+    },
+    {
+     "w": "cloud,",
+     "start": 37.505,
+     "end": 37.745
+    },
+    {
+     "w": "a",
+     "start": 38.165,
+     "end": 38.225
+    },
+    {
+     "w": "web",
+     "start": 38.225,
+     "end": 38.425
+    },
+    {
+     "w": "page",
+     "start": 38.425,
+     "end": 38.745
+    },
+    {
+     "w": "in",
+     "start": 38.745,
+     "end": 38.945
+    },
+    {
+     "w": "front,",
+     "start": 38.945,
+     "end": 39.205
+    },
+    {
+     "w": "and",
+     "start": 39.645,
+     "end": 39.865
+    },
+    {
+     "w": "a",
+     "start": 39.865,
+     "end": 39.985
+    },
+    {
+     "w": "pipeline",
+     "start": 39.985,
+     "end": 40.425
+    },
+    {
+     "w": "that",
+     "start": 40.425,
+     "end": 40.805
+    },
+    {
+     "w": "can",
+     "start": 40.805,
+     "end": 40.985
+    },
+    {
+     "w": "roll",
+     "start": 40.985,
+     "end": 41.325
+    },
+    {
+     "w": "back",
+     "start": 41.325,
+     "end": 41.665
+    },
+    {
+     "w": "a",
+     "start": 41.665,
+     "end": 41.925
+    },
+    {
+     "w": "bad",
+     "start": 41.925,
+     "end": 42.185
+    },
+    {
+     "w": "release.",
+     "start": 42.185,
+     "end": 42.505
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "A demo on your laptop shows step one. This shows all five.",
+   "start": 43.179,
+   "end": 47.099,
+   "words": [
+    {
+     "w": "A",
+     "start": 43.179,
+     "end": 43.359
+    },
+    {
+     "w": "demo",
+     "start": 43.359,
+     "end": 43.559
+    },
+    {
+     "w": "on",
+     "start": 43.559,
+     "end": 43.819
+    },
+    {
+     "w": "your",
+     "start": 43.819,
+     "end": 43.939
+    },
+    {
+     "w": "laptop",
+     "start": 43.939,
+     "end": 44.299
+    },
+    {
+     "w": "shows",
+     "start": 44.299,
+     "end": 44.639
+    },
+    {
+     "w": "step",
+     "start": 44.639,
+     "end": 44.919
+    },
+    {
+     "w": "one.",
+     "start": 44.919,
+     "end": 45.279
+    },
+    {
+     "w": "This",
+     "start": 45.739,
+     "end": 45.919
+    },
+    {
+     "w": "shows",
+     "start": 45.919,
+     "end": 46.199
+    },
+    {
+     "w": "all",
+     "start": 46.199,
+     "end": 46.559
+    },
+    {
+     "w": "five.",
+     "start": 46.559,
+     "end": 46.879
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "Which of the five steps would be hardest for you?",
+   "start": 47.449,
+   "end": 50.426,
+   "words": [
+    {
+     "w": "Which",
+     "start": 47.449,
+     "end": 47.748
+    },
+    {
+     "w": "of",
+     "start": 47.748,
+     "end": 47.989
+    },
+    {
+     "w": "the",
+     "start": 47.989,
+     "end": 48.129
+    },
+    {
+     "w": "five",
+     "start": 48.129,
+     "end": 48.389
+    },
+    {
+     "w": "steps",
+     "start": 48.389,
+     "end": 48.769
+    },
+    {
+     "w": "would",
+     "start": 48.769,
+     "end": 49.089
+    },
+    {
+     "w": "be",
+     "start": 49.089,
+     "end": 49.269
+    },
+    {
+     "w": "hardest",
+     "start": 49.269,
+     "end": 49.788
+    },
+    {
+     "w": "for",
+     "start": 49.788,
+     "end": 50.089
+    },
+    {
+     "w": "you?",
+     "start": 50.089,
+     "end": 50.329
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "The AI-103 course builds this whole project with you, step by step. It's on our channel.",
+   "start": 51.026,
+   "end": 57.713,
+   "words": [
+    {
+     "w": "The",
+     "start": 51.026,
+     "end": 51.286
+    },
+    {
+     "w": "AI-103",
+     "start": 51.342,
+     "end": 51.846
+    },
+    {
+     "w": "course",
+     "start": 52.406,
+     "end": 53.006
+    },
+    {
+     "w": "builds",
+     "start": 53.006,
+     "end": 53.506
+    },
+    {
+     "w": "this",
+     "start": 53.506,
+     "end": 53.826
+    },
+    {
+     "w": "whole",
+     "start": 53.826,
+     "end": 54.166
+    },
+    {
+     "w": "project",
+     "start": 54.166,
+     "end": 54.606
+    },
+    {
+     "w": "with",
+     "start": 54.606,
+     "end": 54.826
+    },
+    {
+     "w": "you,",
+     "start": 54.826,
+     "end": 55.226
+    },
+    {
+     "w": "step",
+     "start": 55.306,
+     "end": 55.606
+    },
+    {
+     "w": "by",
+     "start": 55.606,
+     "end": 55.806
+    },
+    {
+     "w": "step.",
+     "start": 55.806,
+     "end": 56.126
+    },
+    {
+     "w": "It's",
+     "start": 56.666,
+     "end": 56.886
+    },
+    {
+     "w": "on",
+     "start": 56.886,
+     "end": 57.006
+    },
+    {
+     "w": "our",
+     "start": 57.006,
+     "end": 57.186
+    },
+    {
+     "w": "channel.",
+     "start": 57.186,
+     "end": 57.426
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 58.063,
+   "end": 61.623,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 58.063,
+     "end": 58.723
+    },
+    {
+     "w": "and",
+     "start": 58.723,
+     "end": 59.343
+    },
+    {
+     "w": "open",
+     "start": 59.343,
+     "end": 59.683
+    },
+    {
+     "w": "the",
+     "start": 59.683,
+     "end": 59.903
+    },
+    {
+     "w": "AI-103",
+     "start": 59.948,
+     "end": 60.353
+    },
+    {
+     "w": "playlist.",
+     "start": 60.803,
+     "end": 61.283
+    }
+   ]
+  }
+ ]
+}

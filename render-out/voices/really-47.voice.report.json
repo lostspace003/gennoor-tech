@@ -1,0 +1,39 @@
+{
+ "film": "really-47",
+ "narration": "1867056dd6734ae8",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 3,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l89": 1,
+  "l90": 3,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l04",
+   "text": "Why it matters: in the AI-500 course, five agents each held their own copy of the same tools. Five copies, three different behaviours, and no owner.",
+   "heard": "why it matters. In the AI 500 course, 5 agents each held their own copy of the same tools. 5 copies, 3 different behaviours and no owner.",
+   "words_off": 3
+  },
+  {
+   "line": "l90",
+   "text": "Learn to run tools and agents at scale. The full AI-500 course is on our channel.",
+   "heard": "Learn to run tools and agents at scale. The full AI500 course is on our channel.",
+   "words_off": 2
+  }
+ ]
+}
