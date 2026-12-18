@@ -1,0 +1,797 @@
+{
+ "film": "really-16",
+ "duration": 66.903,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Myth: AI is already wiping out jobs.",
+   "start": 0.5,
+   "end": 4.74,
+   "words": [
+    {
+     "w": "Myth:",
+     "start": 0.5,
+     "end": 0.86
+    },
+    {
+     "w": "AI",
+     "start": 0.86,
+     "end": 2.1
+    },
+    {
+     "w": "is",
+     "start": 2.1,
+     "end": 2.68
+    },
+    {
+     "w": "already",
+     "start": 2.68,
+     "end": 3.08
+    },
+    {
+     "w": "wiping",
+     "start": 3.08,
+     "end": 3.58
+    },
+    {
+     "w": "out",
+     "start": 3.58,
+     "end": 3.92
+    },
+    {
+     "w": "jobs.",
+     "start": 3.92,
+     "end": 4.26
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Yale's Budget Lab checked the American job market, in the 33 months after ChatGPT came out.",
+   "start": 5.09,
+   "end": 11.86,
+   "words": [
+    {
+     "w": "Yale's",
+     "start": 5.09,
+     "end": 5.77
+    },
+    {
+     "w": "Budget",
+     "start": 5.77,
+     "end": 5.99
+    },
+    {
+     "w": "Lab",
+     "start": 5.99,
+     "end": 6.41
+    },
+    {
+     "w": "checked",
+     "start": 6.41,
+     "end": 6.75
+    },
+    {
+     "w": "the",
+     "start": 6.75,
+     "end": 6.99
+    },
+    {
+     "w": "American",
+     "start": 6.99,
+     "end": 7.33
+    },
+    {
+     "w": "job",
+     "start": 7.33,
+     "end": 7.71
+    },
+    {
+     "w": "market,",
+     "start": 7.71,
+     "end": 8.19
+    },
+    {
+     "w": "in",
+     "start": 8.19,
+     "end": 8.73
+    },
+    {
+     "w": "the",
+     "start": 8.73,
+     "end": 8.87
+    },
+    {
+     "w": "33",
+     "start": 8.87,
+     "end": 9.41
+    },
+    {
+     "w": "months",
+     "start": 9.41,
+     "end": 9.83
+    },
+    {
+     "w": "after",
+     "start": 9.83,
+     "end": 10.31
+    },
+    {
+     "w": "ChatGPT",
+     "start": 10.347,
+     "end": 10.68
+    },
+    {
+     "w": "came",
+     "start": 11.05,
+     "end": 11.37
+    },
+    {
+     "w": "out.",
+     "start": 11.37,
+     "end": 11.71
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Fact: it found no clear disruption to jobs overall.",
+   "start": 12.21,
+   "end": 15.895,
+   "words": [
+    {
+     "w": "Fact:",
+     "start": 12.49,
+     "end": 12.53
+    },
+    {
+     "w": "it",
+     "start": 12.87,
+     "end": 13.01
+    },
+    {
+     "w": "found",
+     "start": 13.01,
+     "end": 13.27
+    },
+    {
+     "w": "no",
+     "start": 13.27,
+     "end": 13.53
+    },
+    {
+     "w": "clear",
+     "start": 13.53,
+     "end": 13.85
+    },
+    {
+     "w": "disruption",
+     "start": 13.85,
+     "end": 14.37
+    },
+    {
+     "w": "to",
+     "start": 14.37,
+     "end": 14.73
+    },
+    {
+     "w": "jobs",
+     "start": 14.73,
+     "end": 15.09
+    },
+    {
+     "w": "overall.",
+     "start": 15.09,
+     "end": 15.55
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "What is changing is the mix of jobs, a little faster than in past waves of technology. But not by much.",
+   "start": 16.245,
+   "end": 23.604,
+   "words": [
+    {
+     "w": "What",
+     "start": 16.245,
+     "end": 16.445
+    },
+    {
+     "w": "is",
+     "start": 16.445,
+     "end": 16.645
+    },
+    {
+     "w": "changing",
+     "start": 16.645,
+     "end": 16.945
+    },
+    {
+     "w": "is",
+     "start": 16.945,
+     "end": 17.305
+    },
+    {
+     "w": "the",
+     "start": 17.305,
+     "end": 17.445
+    },
+    {
+     "w": "mix",
+     "start": 17.445,
+     "end": 17.705
+    },
+    {
+     "w": "of",
+     "start": 17.705,
+     "end": 17.945
+    },
+    {
+     "w": "jobs,",
+     "start": 17.945,
+     "end": 18.425
+    },
+    {
+     "w": "a",
+     "start": 18.425,
+     "end": 18.845
+    },
+    {
+     "w": "little",
+     "start": 18.845,
+     "end": 19.025
+    },
+    {
+     "w": "faster",
+     "start": 19.025,
+     "end": 19.625
+    },
+    {
+     "w": "than",
+     "start": 19.625,
+     "end": 20.165
+    },
+    {
+     "w": "in",
+     "start": 20.165,
+     "end": 20.345
+    },
+    {
+     "w": "past",
+     "start": 20.345,
+     "end": 20.665
+    },
+    {
+     "w": "waves",
+     "start": 20.665,
+     "end": 20.985
+    },
+    {
+     "w": "of",
+     "start": 20.985,
+     "end": 21.225
+    },
+    {
+     "w": "technology.",
+     "start": 21.225,
+     "end": 21.765
+    },
+    {
+     "w": "But",
+     "start": 22.325,
+     "end": 22.605
+    },
+    {
+     "w": "not",
+     "start": 22.605,
+     "end": 22.805
+    },
+    {
+     "w": "by",
+     "start": 22.805,
+     "end": 23.025
+    },
+    {
+     "w": "much.",
+     "start": 23.025,
+     "end": 23.285
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "And in McKinsey's survey this August, 39% expect AI to shrink their company's headcount next year.",
+   "start": 23.954,
+   "end": 31.753,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.954,
+     "end": 24.114
+    },
+    {
+     "w": "in",
+     "start": 24.114,
+     "end": 24.254
+    },
+    {
+     "w": "McKinsey's",
+     "start": 24.254,
+     "end": 24.974
+    },
+    {
+     "w": "survey",
+     "start": 24.974,
+     "end": 25.334
+    },
+    {
+     "w": "this",
+     "start": 25.334,
+     "end": 25.654
+    },
+    {
+     "w": "August,",
+     "start": 25.654,
+     "end": 26.154
+    },
+    {
+     "w": "39%",
+     "start": 26.714,
+     "end": 27.194
+    },
+    {
+     "w": "expect",
+     "start": 27.734,
+     "end": 28.314
+    },
+    {
+     "w": "AI",
+     "start": 28.314,
+     "end": 28.894
+    },
+    {
+     "w": "to",
+     "start": 28.894,
+     "end": 29.474
+    },
+    {
+     "w": "shrink",
+     "start": 29.474,
+     "end": 29.774
+    },
+    {
+     "w": "their",
+     "start": 29.774,
+     "end": 30.034
+    },
+    {
+     "w": "company's",
+     "start": 30.034,
+     "end": 30.534
+    },
+    {
+     "w": "headcount",
+     "start": 30.534,
+     "end": 30.994
+    },
+    {
+     "w": "next",
+     "start": 30.994,
+     "end": 31.314
+    },
+    {
+     "w": "year.",
+     "start": 31.314,
+     "end": 31.594
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "But only 14% say AI actually made their workforce smaller in the past year.",
+   "start": 32.103,
+   "end": 38.303,
+   "words": [
+    {
+     "w": "But",
+     "start": 32.103,
+     "end": 32.343
+    },
+    {
+     "w": "only",
+     "start": 32.343,
+     "end": 32.743
+    },
+    {
+     "w": "14%",
+     "start": 32.743,
+     "end": 33.263
+    },
+    {
+     "w": "say",
+     "start": 33.623,
+     "end": 34.083
+    },
+    {
+     "w": "AI",
+     "start": 34.125,
+     "end": 34.503
+    },
+    {
+     "w": "actually",
+     "start": 34.923,
+     "end": 35.403
+    },
+    {
+     "w": "made",
+     "start": 35.403,
+     "end": 35.723
+    },
+    {
+     "w": "their",
+     "start": 35.723,
+     "end": 35.963
+    },
+    {
+     "w": "workforce",
+     "start": 35.963,
+     "end": 36.363
+    },
+    {
+     "w": "smaller",
+     "start": 36.363,
+     "end": 36.963
+    },
+    {
+     "w": "in",
+     "start": 36.963,
+     "end": 37.403
+    },
+    {
+     "w": "the",
+     "start": 37.403,
+     "end": 37.523
+    },
+    {
+     "w": "past",
+     "start": 37.523,
+     "end": 37.803
+    },
+    {
+     "w": "year.",
+     "start": 37.803,
+     "end": 38.163
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "So the jobs are still there. The tasks inside them are what change. The people who learn to work with AI keep up.",
+   "start": 38.653,
+   "end": 46.68,
+   "words": [
+    {
+     "w": "So",
+     "start": 38.653,
+     "end": 38.913
+    },
+    {
+     "w": "the",
+     "start": 38.913,
+     "end": 39.073
+    },
+    {
+     "w": "jobs",
+     "start": 39.073,
+     "end": 39.413
+    },
+    {
+     "w": "are",
+     "start": 39.413,
+     "end": 39.633
+    },
+    {
+     "w": "still",
+     "start": 39.633,
+     "end": 39.873
+    },
+    {
+     "w": "there.",
+     "start": 39.873,
+     "end": 40.253
+    },
+    {
+     "w": "The",
+     "start": 40.853,
+     "end": 40.933
+    },
+    {
+     "w": "tasks",
+     "start": 40.933,
+     "end": 41.353
+    },
+    {
+     "w": "inside",
+     "start": 41.353,
+     "end": 42.013
+    },
+    {
+     "w": "them",
+     "start": 42.013,
+     "end": 42.453
+    },
+    {
+     "w": "are",
+     "start": 42.453,
+     "end": 42.853
+    },
+    {
+     "w": "what",
+     "start": 42.853,
+     "end": 43.093
+    },
+    {
+     "w": "change.",
+     "start": 43.093,
+     "end": 43.413
+    },
+    {
+     "w": "The",
+     "start": 44.113,
+     "end": 44.253
+    },
+    {
+     "w": "people",
+     "start": 44.253,
+     "end": 44.553
+    },
+    {
+     "w": "who",
+     "start": 44.553,
+     "end": 44.813
+    },
+    {
+     "w": "learn",
+     "start": 44.813,
+     "end": 45.033
+    },
+    {
+     "w": "to",
+     "start": 45.033,
+     "end": 45.253
+    },
+    {
+     "w": "work",
+     "start": 45.253,
+     "end": 45.513
+    },
+    {
+     "w": "with",
+     "start": 45.513,
+     "end": 45.753
+    },
+    {
+     "w": "AI",
+     "start": 45.753,
+     "end": 46.113
+    },
+    {
+     "w": "keep",
+     "start": 46.113,
+     "end": 46.393
+    },
+    {
+     "w": "up.",
+     "start": 46.393,
+     "end": 46.593
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Which part of your job will change first?",
+   "start": 47.03,
+   "end": 49.545,
+   "words": [
+    {
+     "w": "Which",
+     "start": 47.03,
+     "end": 47.27
+    },
+    {
+     "w": "part",
+     "start": 47.27,
+     "end": 47.51
+    },
+    {
+     "w": "of",
+     "start": 47.51,
+     "end": 47.71
+    },
+    {
+     "w": "your",
+     "start": 47.71,
+     "end": 47.85
+    },
+    {
+     "w": "job",
+     "start": 47.85,
+     "end": 48.19
+    },
+    {
+     "w": "will",
+     "start": 48.19,
+     "end": 48.55
+    },
+    {
+     "w": "change",
+     "start": 48.55,
+     "end": 48.85
+    },
+    {
+     "w": "first?",
+     "start": 48.85,
+     "end": 49.21
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel.",
+   "start": 50.145,
+   "end": 58.733,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 50.145,
+     "end": 50.445
+    },
+    {
+     "w": "to",
+     "start": 50.445,
+     "end": 50.665
+    },
+    {
+     "w": "build",
+     "start": 50.665,
+     "end": 50.925
+    },
+    {
+     "w": "with",
+     "start": 50.925,
+     "end": 51.245
+    },
+    {
+     "w": "generative",
+     "start": 51.245,
+     "end": 52.045
+    },
+    {
+     "w": "AI,",
+     "start": 52.045,
+     "end": 52.525
+    },
+    {
+     "w": "from",
+     "start": 52.525,
+     "end": 53.185
+    },
+    {
+     "w": "prompts",
+     "start": 53.185,
+     "end": 53.665
+    },
+    {
+     "w": "to",
+     "start": 53.665,
+     "end": 54.105
+    },
+    {
+     "w": "agents.",
+     "start": 54.105,
+     "end": 54.585
+    },
+    {
+     "w": "The",
+     "start": 55.245,
+     "end": 55.465
+    },
+    {
+     "w": "full",
+     "start": 55.465,
+     "end": 55.745
+    },
+    {
+     "w": "course",
+     "start": 55.745,
+     "end": 56.165
+    },
+    {
+     "w": "is",
+     "start": 56.165,
+     "end": 56.425
+    },
+    {
+     "w": "on",
+     "start": 56.425,
+     "end": 56.585
+    },
+    {
+     "w": "the",
+     "start": 56.585,
+     "end": 56.785
+    },
+    {
+     "w": "Gennoor",
+     "start": 56.83,
+     "end": 57.235
+    },
+    {
+     "w": "Tech",
+     "start": 57.685,
+     "end": 58.005
+    },
+    {
+     "w": "channel.",
+     "start": 58.005,
+     "end": 58.485
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Generative AI for Engineers playlist.",
+   "start": 59.083,
+   "end": 63.203,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 59.083,
+     "end": 59.623
+    },
+    {
+     "w": "and",
+     "start": 59.623,
+     "end": 60.143
+    },
+    {
+     "w": "open",
+     "start": 60.143,
+     "end": 60.443
+    },
+    {
+     "w": "the",
+     "start": 60.443,
+     "end": 60.643
+    },
+    {
+     "w": "Generative",
+     "start": 60.643,
+     "end": 61.163
+    },
+    {
+     "w": "AI",
+     "start": 61.163,
+     "end": 61.683
+    },
+    {
+     "w": "for",
+     "start": 61.683,
+     "end": 62.003
+    },
+    {
+     "w": "Engineers",
+     "start": 62.003,
+     "end": 62.463
+    },
+    {
+     "w": "playlist.",
+     "start": 62.463,
+     "end": 62.843
+    }
+   ]
+  }
+ ]
+}
