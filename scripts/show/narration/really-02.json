@@ -1,0 +1,234 @@
+{
+ "film": "really-02",
+ "about": "What's Coming 2. Facts from Fortune, 16 December 2026, reporting a Goldman Sachs analysis: AI takes about 5,000 a month off US payroll growth; administrative and clerical jobs are most at risk, and only about a quarter of those workers use AI, against more than half in jobs where AI helps people; and a Stanford Digital Economy Lab finding that employment of 22 to 25 year olds in the most AI-exposed jobs is about 19% below what was expected.",
+ "series": "What's Coming",
+ "num": "2",
+ "theme": "newsprint",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "major",
+  "bpm": 100,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Every month, AI now removes about five thousand jobs from America's job growth.",
+   "words": "Every month, AI now removes about 5,000 jobs from America's job growth.",
+   "key": [
+    "removes"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "calendar"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "That's the estimate from Goldman Sachs, reported on the sixteenth of December.",
+   "words": "That's the estimate from Goldman Sachs, reported on 16 December.",
+   "key": [
+    "Goldman",
+    "Sachs,"
+   ],
+   "source": "Goldman Sachs, reported by Fortune, 16 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "calendar",
+    "total": true
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "The jobs most at risk are clerks and office admin.",
+   "key": [
+    "clerks",
+    "admin."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "clerks"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l04",
+   "pad": 0.5,
+   "text": "And here's the strange part.",
+   "key": [
+    "strange"
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Here's the strange part.",
+    "r": -3
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Only about one in four of those workers uses AI.",
+   "words": "Only about 1 in 4 of those workers uses AI.",
+   "key": [
+    "Only"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 1,
+    "prefix": "1 in ",
+    "suffix": "",
+    "count": false,
+    "text": "1 in 4",
+    "label": "of the workers most at risk uses AI",
+    "n": 4,
+    "lit": 1,
+    "token": "person"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "In jobs where AI helps people, more than half already use it.",
+   "key": [
+    "half"
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Who uses AI at work",
+    "items": [
+     {
+      "label": "Jobs most at risk",
+      "value": 25,
+      "display": "about 1 in 4"
+     },
+     {
+      "label": "Jobs where AI helps people",
+      "value": 55,
+      "display": "over half",
+      "hot": true
+     }
+    ],
+    "max": 100
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.5,
+   "text": "So the people most at risk are the ones using it least.",
+   "key": [
+    "risk",
+    "least."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "scale"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "And it starts young.",
+   "key": [
+    "young."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "It starts young."
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "In the jobs most exposed to AI, Stanford found about nineteen percent fewer workers aged twenty two to twenty five than expected.",
+   "words": "In the jobs most exposed to AI, Stanford found about 19% fewer workers aged 22 to 25 than expected.",
+   "key": [
+    "fewer"
+   ],
+   "source": "Stanford Digital Economy Lab, via Fortune",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 19,
+    "suffix": "%",
+    "label": "fewer workers aged 22 to 25 than expected, in the jobs most exposed to AI",
+    "n": 10,
+    "lit": 2,
+    "token": "person",
+    "ghost": true,
+    "from": "end"
+   }
+  },
+  {
+   "id": "l09f",
+   "pad": 0.45,
+   "text": "Looking ahead, the World Economic Forum expects A I to create eleven million jobs by twenty thirty, and replace nine million.",
+   "words": "Looking ahead, the World Economic Forum expects AI to create 11 million jobs by 2030, and replace 9 million.",
+   "key": [
+    "11",
+    "million",
+    "9"
+   ],
+   "source": "World Economic Forum, Future of Jobs Report 2025",
+   "vis": {
+    "kind": "forecast",
+    "year": "2030",
+    "value": 11,
+    "suffix": "M",
+    "label": "new jobs from AI and data, while 9 million are replaced",
+    "by": "World Economic Forum, Future of Jobs Report"
+   }
+  },
+  {
+   "id": "l10",
+   "pad": 0.45,
+   "text": "The lesson: don't wait to learn it, because the people who use it least are the most at risk.",
+   "key": [
+    "don't",
+    "wait"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "learn"
+   }
+  },
+  {
+   "id": "l11",
+   "pad": 0.6,
+   "text": "In your office, who still does everything by hand?",
+   "key": [
+    "hand?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build your own agents in Microsoft Copilot Studio. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "film": "really-04",
+ "about": "What's Coming 4. Gartner's top strategic predictions, September 2026: by 2028, 25% of enterprise security breaches will trace back to AI agents with mismanaged credentials (sign-ins).",
+ "series": "What's Coming",
+ "num": "4",
+ "theme": "midnight",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.3,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "C",
+  "mode": "minor",
+  "bpm": 78,
+  "lead": "glass",
+  "pad": "dark",
+  "drums": "pulse",
+  "bass": "drone"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "By twenty twenty eight, one in four company break-ins will trace back to an AI agent.",
+   "words": "By 2028, 1 in 4 company break-ins will trace back to an AI agent.",
+   "key": [
+    "break-ins"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "doors"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l02",
+   "pad": 0.45,
+   "text": "Not a clever hacker. An AI agent, with keys nobody was watching.",
+   "key": [
+    "keys",
+    "watching."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "keyring"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "That's Gartner's prediction: a quarter of company security breaches, caused by AI agents whose sign-ins were badly managed.",
+   "key": [
+    "Gartner's",
+    "badly"
+   ],
+   "source": "Gartner predictions, September 2026",
+   "vis": {
+    "kind": "count",
+    "style": "ring",
+    "value": 25,
+    "suffix": "%",
+    "label": "of company security breaches, caused by AI agents with badly managed sign-ins, by 2028"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Think about how an agent gets built.",
+   "key": [
+    "built."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "build"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Someone gives it a password, or an access key, to get the job done.",
+   "key": [
+    "password,",
+    "key,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "handover"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "Then the project ends, the person moves on, and the key stays.",
+   "key": [
+    "stays."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "abandoned"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "Nobody owns it. Nobody checks it. And it still opens doors.",
+   "key": [
+    "Nobody",
+    "doors."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "open"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: every agent needs its own sign-in, only the access it needs, and a person who checks it.",
+   "key": [
+    "own",
+    "checks"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "badge"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "How many agents in your company hold a key, and who checks them?",
+   "key": [
+    "key,",
+    "checks"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to design AI agents that stay safe. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

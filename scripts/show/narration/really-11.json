@@ -1,0 +1,224 @@
+{
+ "film": "really-11",
+ "about": "This Really Happened 7. From Air Security's research (Shay Lempert, Ariel Shadkhan), reported by Dark Reading on 14 December and TechCrunch on 15 December 2026: a self-copying worm planted in the setup files AI coding tools read (Claude, Cursor, Gemini, VS Code); 345 code repositories in one 44-minute burst on 7 December; more than 400 repositories across about 50 hijacked GitHub accounts; it steals passwords and keys. The quote is Niv Hoffman's (Air Security), word for word.",
+ "series": "This Really Happened",
+ "num": "7",
+ "theme": "code",
+ "courseName": "Generative AI for Engineers",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.65,
+  "cfg_weight": 0.45,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "minor",
+  "bpm": 104,
+  "lead": "pluck",
+  "pad": "thin",
+  "drums": "glitch",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "The first file your AI coding assistant reads was the trap.",
+   "key": [
+    "trap."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "trap"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "On the seventh of December, a virus spread to three hundred and forty five code projects in forty four minutes.",
+   "words": "On 7 December, a virus spread to 345 code projects in 44 minutes.",
+   "key": [
+    "virus"
+   ],
+   "source": "Air Security, via Dark Reading, 14 December 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 345,
+    "label": "code projects infected in 44 minutes, on 7 December",
+    "n": 40,
+    "cols": 10,
+    "lit": 40,
+    "token": "folder",
+    "dur": 1.6
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "It hid in the setup files that AI coding tools read when they open a project.",
+   "key": [
+    "setup",
+    "files"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "hidden"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Files for Claude, Cursor, Gemini, and VS Code.",
+   "key": [
+    "Claude,",
+    "Cursor,",
+    "Gemini,"
+   ],
+   "vis": {
+    "kind": "rows",
+    "head": "Where it hid",
+    "rows": [
+     [
+      "Claude",
+      "setup file"
+     ],
+     [
+      "Cursor",
+      "rules file"
+     ],
+     [
+      "Gemini",
+      "project folder"
+     ],
+     [
+      "VS Code",
+      "settings",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "Open the project with your assistant, and the assistant runs the virus for you.",
+   "key": [
+    "runs"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "run"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Then it steals passwords and keys, and copies itself into the next project.",
+   "key": [
+    "steals",
+    "copies"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "steal"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "In the end, more than four hundred projects, across about fifty hijacked accounts.",
+   "words": "In the end, more than 400 projects, across about 50 hijacked accounts.",
+   "key": [
+    "hijacked"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 400,
+    "suffix": "+",
+    "label": "projects, across about 50 hijacked accounts",
+    "n": 50,
+    "cols": 10,
+    "lit": 50,
+    "token": "folder",
+    "dur": 1.6
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "As the researchers put it: the moment an agent uses that project, it's infected.",
+   "key": [
+    "infected."
+   ],
+   "source": "Air Security, via TechCrunch, 15 December 2026",
+   "vis": {
+    "kind": "quote",
+    "head": "The researchers",
+    "text": "The moment an agent for some reason is using that repository, it will be infected.",
+    "by": "Niv Hoffman, Air Security, to TechCrunch"
+   }
+  },
+  {
+   "id": "l08f",
+   "pad": 0.45,
+   "text": "And companies are already moving. Gartner predicts that by twenty thirty, seven in ten will run their A I coding agents in a sealed-off space, before anything goes live. Today it's one in ten.",
+   "words": "And companies are already moving. Gartner predicts that by 2030, 7 in 10 will run their AI coding agents in a sealed-off space, before anything goes live. Today it's 1 in 10.",
+   "key": [
+    "7",
+    "sealed-off"
+   ],
+   "source": "Gartner, 18 November 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2030",
+    "fromLabel": "Today: 10%",
+    "start": 10,
+    "value": 70,
+    "suffix": "%",
+    "label": "of companies will keep AI coding agents in a sealed-off space before anything goes live",
+    "by": "Gartner prediction, November 2026"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.45,
+   "text": "The lesson: the files your AI reads are code. Check them like code, before your AI opens them.",
+   "key": [
+    "code.",
+    "Check"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "checkfile"
+   }
+  },
+  {
+   "id": "l10",
+   "pad": 0.6,
+   "text": "Who checked the last project your AI assistant opened?",
+   "key": [
+    "checked"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build with generative AI safely, from prompts to agents. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Generative AI for Engineers playlist."
+  }
+ ]
+}

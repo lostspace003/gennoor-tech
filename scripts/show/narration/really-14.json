@@ -1,0 +1,177 @@
+{
+ "film": "really-14",
+ "about": "This Really Happened 10. From TechCrunch, 5 December 2026 (Anthony Ha): researchers at OpenAI and Anthropic separately found weaknesses 'in the underlying mathematics' of some internet cryptography; the companies say they 'aren't an immediate threat to the public', and are restricting access to the findings, tightening security, working with the US government and supporting the move to post-quantum cryptography. RSA-2048 is not said to be broken.",
+ "series": "This Really Happened",
+ "num": "10",
+ "theme": "ice",
+ "courseName": "AI-103: Build AI Agents on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.3,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "Bb",
+  "mode": "major",
+  "bpm": 72,
+  "lead": "glass",
+  "pad": "airy",
+  "drums": "none",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "AI found weak spots in the maths that keeps the internet locked.",
+   "key": [
+    "weak",
+    "spots"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "crack"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Researchers at OpenAI and Anthropic each found them, separately.",
+   "key": [
+    "OpenAI",
+    "Anthropic"
+   ],
+   "source": "TechCrunch, 5 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "twolabs"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Weaknesses, in their words, in the underlying mathematics of some of the internet's encryption.",
+   "key": [
+    "underlying",
+    "mathematics"
+   ],
+   "vis": {
+    "kind": "quote",
+    "head": "In their words",
+    "text": "in the underlying mathematics",
+    "by": "OpenAI and Anthropic, via TechCrunch"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Encryption is what keeps your bank login, your card and your messages private.",
+   "key": [
+    "private."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "guards"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "Both companies say this is not an immediate threat to the public.",
+   "key": [
+    "not"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "calm"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "They're keeping the details private, working with the US government, and backing the move to new encryption built for quantum computers.",
+   "key": [
+    "new",
+    "encryption"
+   ],
+   "vis": {
+    "kind": "rows",
+    "head": "What they are doing",
+    "rows": [
+     [
+      "The details",
+      "kept private"
+     ],
+     [
+      "US government",
+      "informed"
+     ],
+     [
+      "New encryption",
+      "backed",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l06f",
+   "pad": 0.45,
+   "text": "And there's a deadline. America's standards body, NIST, says today's main internet encryption is phased out after twenty thirty, and banned from its standards after twenty thirty five.",
+   "words": "And there's a deadline. America's standards body, NIST, says today's main internet encryption is phased out after 2030, and banned from its standards after 2035.",
+   "key": [
+    "2030,",
+    "2035."
+   ],
+   "source": "NIST IR 8547, final, 27 October 2026",
+   "vis": {
+    "kind": "forecast",
+    "head": "The deadline",
+    "year": "2035",
+    "fromLabel": "After 2030: phased out",
+    "count": false,
+    "text": "Banned",
+    "value": 1,
+    "label": "today's main internet encryption, under US federal standards",
+    "by": "NIST IR 8547, October 2026"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "The lesson: AI is no longer only writing emails. It's now strong enough to test the locks we all rely on.",
+   "key": [
+    "locks"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "testlocks"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.6,
+   "text": "If the locks had to change, who in your company would know what to update?",
+   "key": [
+    "update?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build and ship AI agents on Azure, properly. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI one oh three playlist.",
+   "words": "Subscribe, and open the AI-103 playlist."
+  }
+ ]
+}

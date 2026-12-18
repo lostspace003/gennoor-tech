@@ -1,0 +1,176 @@
+{
+ "film": "really-10",
+ "about": "This Really Happened 6. From the Associated Press (Geoff Mulvihill), 9 December 2026: AI-driven attacks hit the unemployment systems of at least 17 US states over six days, with spikes in claims in the names of dead people and changes to claimants' bank and email details; at least 7 states took their portals offline. The quote is Haywood Talcove's (LexisNexis Risk Solutions Government), word for word.",
+ "series": "This Really Happened",
+ "num": "6",
+ "theme": "civic",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "dorian",
+  "bpm": 88,
+  "lead": "piano",
+  "pad": "strings",
+  "drums": "march",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "In six days, AI attacks hit the unemployment systems of at least seventeen American states.",
+   "words": "In 6 days, AI attacks hit the unemployment systems of at least 17 American states.",
+   "key": [
+    "attacks"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "states"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.45,
+   "text": "Many claims came in the names of people who had died.",
+   "key": [
+    "died."
+   ],
+   "source": "AP, 9 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "claim"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Others changed real people's bank and email details.",
+   "key": [
+    "bank",
+    "email"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "edit"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.45,
+   "text": "At least seven states took their websites offline.",
+   "words": "At least 7 states took their websites offline.",
+   "key": [
+    "offline."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "offline"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "One fraud expert put it simply.",
+   "key": [
+    "simply."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "One fraud expert:",
+    "r": -3
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "The infrastructure is being attacked, and it is going to cost taxpayers.",
+   "key": [
+    "attacked,",
+    "taxpayers."
+   ],
+   "vis": {
+    "kind": "quote",
+    "head": "Said to AP",
+    "text": "The infrastructure is being attacked, and it is going to cost taxpayers.",
+    "by": "Haywood Talcove, LexisNexis Risk Solutions"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "These systems were built for people filling in forms, not machines filling in thousands.",
+   "key": [
+    "machines"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "flood"
+   }
+  },
+  {
+   "id": "l07f",
+   "pad": 0.45,
+   "text": "And more of these decisions are moving to machines. Gartner predicts that by twenty twenty eight, at least eight in ten governments will use A I agents for routine decisions.",
+   "words": "And more of these decisions are moving to machines. Gartner predicts that by 2028, at least 8 in 10 governments will use AI agents for routine decisions.",
+   "key": [
+    "8",
+    "10"
+   ],
+   "source": "Gartner, 17 March 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "value": 80,
+    "suffix": "%",
+    "label": "of governments using AI agents for routine decisions",
+    "by": "Gartner prediction, March 2026"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: every form online now has to ask, is this a person, and is it really them?",
+   "key": [
+    "person,",
+    "them?"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "verify"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Would your website know a thousand sign ups came from one machine?",
+   "words": "Would your website know a thousand sign-ups came from one machine?",
+   "key": [
+    "machine?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to design AI that's secured at every step. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

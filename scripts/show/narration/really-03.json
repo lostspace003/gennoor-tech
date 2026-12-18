@@ -1,0 +1,168 @@
+{
+ "film": "really-03",
+ "about": "What's Coming 3. Facts from Forrester's 2027 B2B predictions, press release of 21 October 2026: AI agents will influence 75% of B2B purchase decisions; buyers will roughly double their conversations with people to check what AI recommends; two thirds of providers will lose deals because buyers cannot verify their claims.",
+ "series": "What's Coming",
+ "num": "3",
+ "theme": "mint",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.6,
+  "cfg_weight": 0.45,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "major",
+  "bpm": 112,
+  "lead": "bell",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.25,
+   "text": "Next year, the first one to read your sales pitch won't be a person.",
+   "key": [
+    "won't"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "pitch"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.45,
+   "text": "It'll be an AI agent.",
+   "key": [
+    "AI",
+    "agent."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "agent"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Forrester predicts that in twenty twenty seven, AI agents will shape three out of four business purchase decisions.",
+   "words": "Forrester predicts that in 2027, AI agents will shape 3 out of 4 business purchase decisions.",
+   "key": [
+    "Forrester"
+   ],
+   "source": "Forrester predictions, 21 October 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 3,
+    "count": false,
+    "text": "3 in 4",
+    "label": "business purchase decisions shaped by AI agents in 2027",
+    "n": 4,
+    "lit": 3,
+    "token": "person",
+    "litToken": "robot"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "But buyers won't simply trust them.",
+   "key": [
+    "trust"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "doubt"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Forrester expects buyers to talk to people about twice as much, just to check what the AI told them.",
+   "key": [
+    "twice",
+    "check"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "talk"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "And here's who pays for that.",
+   "key": [
+    "pays"
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Who pays?"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "Two out of three suppliers will lose deals because buyers can't check their claims.",
+   "words": "2 out of 3 suppliers will lose deals because buyers can't check their claims.",
+   "key": [
+    "lose",
+    "deals"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 2,
+    "count": false,
+    "text": "2 in 3",
+    "label": "suppliers will lose deals because their claims can’t be checked",
+    "n": 3,
+    "lit": 2,
+    "token": "store"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "If an agent can't find proof of what you say, you're not on the list.",
+   "key": [
+    "proof",
+    "list."
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "shortlist"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "If an AI agent compared you with your rivals today, what proof would it find?",
+   "key": [
+    "proof"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build the agents that will do this work. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

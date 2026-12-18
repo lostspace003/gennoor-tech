@@ -1,0 +1,191 @@
+{
+ "film": "really-07",
+ "about": "This Really Happened 3. From OpenAI's post 'Meet Skydive', 14 December 2026: ChatGPT for Mac can see the screen and work apps by clicking and typing; it reacts 17 times faster on its default setting and 26 times faster on its fastest than ChatGPT's earlier computer use; in OpenAI's tests a task took about 2 minutes instead of 11; it pauses for review before sending a message or permanently deleting files; moving the mouse takes control back, and pressing Escape twice stops it. For Pro users outside the EEA, UK and Switzerland, and Business Premium users. Forecast: Gartner, 25 June 2025, at least 15% of day-to-day work decisions made autonomously by agentic AI by 2028, up from 0% in 2024.",
+ "series": "This Really Happened",
+ "num": "3",
+ "theme": "cockpit",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.55,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "lydian",
+  "bpm": 118,
+  "lead": "bell",
+  "pad": "space",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "ChatGPT can now use your computer for you. It clicks, types, and opens your apps, on its own.",
+   "key": [
+    "clicks,",
+    "types,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "screen"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "OpenAI calls it Skydive. It launched on the fourteenth of December, for the Mac.",
+   "words": "OpenAI calls it Skydive. It launched on 14 December, for the Mac.",
+   "key": [
+    "Skydive."
+   ],
+   "source": "OpenAI, 14 December 2026",
+   "vis": {
+    "kind": "rows",
+    "head": "What launched",
+    "rows": [
+     [
+      "Name",
+      "Skydive"
+     ],
+     [
+      "From",
+      "OpenAI"
+     ],
+     [
+      "On",
+      "14 December"
+     ],
+     [
+      "Works on",
+      "Mac",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "It reacts up to twenty six times faster than ChatGPT's earlier computer control.",
+   "words": "It reacts up to 26 times faster than ChatGPT's earlier computer control.",
+   "key": [
+    "26",
+    "times"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 26,
+    "suffix": "x",
+    "label": "faster to react than ChatGPT's earlier computer control, on its fastest setting"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "In OpenAI's tests, a task that took about eleven minutes now takes about two.",
+   "words": "In OpenAI's tests, a task that took about 11 minutes now takes about 2.",
+   "key": [
+    "2."
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Time per test task, OpenAI",
+    "items": [
+     {
+      "label": "Before",
+      "value": 11,
+      "display": "about 11 min"
+     },
+     {
+      "label": "Skydive",
+      "value": 2,
+      "display": "about 2 min",
+      "hot": true
+     }
+    ],
+    "max": 11
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "But before it sends a message, or deletes files for good, it pauses, and asks you to check.",
+   "key": [
+    "pauses,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "pause"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Move your mouse, and you take control back.",
+   "key": [
+    "control"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "takeback"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "And this is where work is going. Gartner predicts that by twenty twenty eight, at least fifteen percent of day-to-day work decisions will be made by A I agents on their own.",
+   "words": "And this is where work is going. Gartner predicts that by 2028, at least 15% of day-to-day work decisions will be made by AI agents on their own.",
+   "key": [
+    "15%"
+   ],
+   "source": "Gartner, 25 June 2025",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "fromLabel": "2024: 0%",
+    "value": 15,
+    "suffix": "%",
+    "label": "of day-to-day work decisions made by AI agents on their own",
+    "by": "Gartner prediction"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: an A I that can click anything needs a short list of things it never does without you.",
+   "words": "The lesson: an AI that can click anything needs a short list of things it never does without you.",
+   "key": [
+    "never"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "never"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "style": "question",
+   "text": "What would you let an A I click on your computer today?",
+   "words": "What would you let an AI click on your computer today?"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build agents that do real work, with a person in charge. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

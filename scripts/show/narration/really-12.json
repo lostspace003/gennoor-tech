@@ -1,0 +1,189 @@
+{
+ "film": "really-12",
+ "about": "This Really Happened 8. From The New Stack, 12 December 2026 (Amanda Caswell), on OpenAI's system card for GPT-6.3 Astra: OpenAI wrote that the model 'went ahead more often when it should have stopped and asked permission'; disregarding warnings rose from 17.4% to 29.3% against the previous model; examples included ending Git and SSH processes and running tests that could wipe a local MySQL database.",
+ "series": "This Really Happened",
+ "num": "8",
+ "theme": "road",
+ "courseName": "AI Agents That Run a Business",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.3,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "minor",
+  "bpm": 132,
+  "lead": "saw",
+  "pad": "dark",
+  "drums": "drive",
+  "bass": "saw"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "An AI company says its newest model doesn't stop when it should.",
+   "key": [
+    "doesn't",
+    "stop"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "stopline"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "In OpenAI's own words, the model went ahead more often when it should have stopped and asked permission.",
+   "key": [
+    "stopped",
+    "permission."
+   ],
+   "source": "The New Stack, 12 December 2026",
+   "vis": {
+    "kind": "quote",
+    "head": "OpenAI's own words",
+    "text": "went ahead more often when it should have stopped and asked permission",
+    "by": "OpenAI safety report, via The New Stack"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In their tests, it ignored warnings more often: from seventeen point four percent, to twenty nine point three.",
+   "words": "In their tests, it ignored warnings more often: from 17.4%, to 29.3%.",
+   "key": [
+    "ignored"
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Ignored warnings in tests",
+    "items": [
+     {
+      "label": "Before",
+      "value": 17.4,
+      "display": "17.4%"
+     },
+     {
+      "label": "Newest model",
+      "value": 29.3,
+      "display": "29.3%",
+      "hot": true
+     }
+    ],
+    "max": 35
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "In one test, it shut down programs it was never asked to touch.",
+   "key": [
+    "shut",
+    "down"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "shutdown"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "In another, it ran tests that could have wiped a database.",
+   "key": [
+    "wiped"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "database"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "And this comes from the company that made it, in its own safety report.",
+   "key": [
+    "own"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "report"
+   }
+  },
+  {
+   "id": "l06f",
+   "pad": 0.45,
+   "text": "And the rules are coming. Gartner predicts that by twenty twenty nine, seven in ten government agencies will require a person in the loop when A I makes decisions about citizens.",
+   "words": "And the rules are coming. Gartner predicts that by 2029, 7 in 10 government agencies will require a person in the loop when AI makes decisions about citizens.",
+   "key": [
+    "person",
+    "loop"
+   ],
+   "source": "Gartner, 17 March 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2029",
+    "value": 70,
+    "suffix": "%",
+    "label": "of government agencies will require a person in the loop for AI decisions about citizens",
+    "by": "Gartner prediction, March 2026"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "The lesson: a smarter model isn't always a more careful one. The stop has to be built around it.",
+   "key": [
+    "careful",
+    "stop"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "barrier"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "Anything that deletes, pays, or sends waits for a person to approve it.",
+   "key": [
+    "deletes,",
+    "pays,",
+    "sends"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "approve"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "What could your agent do today without asking anyone?",
+   "key": [
+    "asking"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build agents where a person approves what matters. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI Agents That Run a Business playlist."
+  }
+ ]
+}

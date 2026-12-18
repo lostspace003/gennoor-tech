@@ -1,0 +1,187 @@
+{
+ "film": "really-08",
+ "about": "This Really Happened 4. From Microsoft 365 message center MC1583195, published 7 December 2026 and updated 16 December 2026, and the Microsoft Learn page on external email for Copilot: a tenant-wide setting for email that Copilot Cowork sends outside the organisation, with three choices (Allow, where Cowork asks the user before an email leaves; Require approval, for every external email including each run of a recurring task; Restrict, where Cowork saves external email to Drafts instead of sending, with exception domains). Cowork never sends automatically when an approval times out: the email is saved as a draft and the task is marked 'Needs attention'. Worldwide rollout mid to late December 2026. Forecast: Gartner, 26 May 2026, by 2027 40% of enterprises will demote or decommission autonomous AI agents because of governance gaps that surface only after production incidents.",
+ "series": "This Really Happened",
+ "num": "4",
+ "theme": "outbox",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.45,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "major",
+  "bpm": 100,
+  "lead": "marimba",
+  "pad": "warm",
+  "drums": "brush",
+  "bass": "sub"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Microsoft's Copilot can send email for you. Now companies can make it ask first.",
+   "key": [
+    "ask",
+    "first."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "envelope"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "On the seventh of December, Microsoft announced a new switch for Copilot Cowork, the Copilot that does tasks for you.",
+   "words": "On 7 December, Microsoft announced a new switch for Copilot Cowork, the Copilot that does tasks for you.",
+   "key": [
+    "switch"
+   ],
+   "source": "Microsoft 365 message center, 7 December 2026",
+   "vis": {
+    "kind": "rows",
+    "head": "What was announced",
+    "rows": [
+     [
+      "From",
+      "Microsoft"
+     ],
+     [
+      "Announced",
+      "7 December"
+     ],
+     [
+      "For",
+      "Copilot Cowork"
+     ],
+     [
+      "For everyone",
+      "late December",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "It controls one thing: email that leaves your company.",
+   "key": [
+    "leaves"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "leave"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "There are three choices. Allow: Copilot asks you before an email goes out. Require approval: it asks every time, even on tasks that repeat.",
+   "key": [
+    "Allow:",
+    "approval:"
+   ],
+   "vis": {
+    "kind": "rows",
+    "head": "Three choices for admins",
+    "rows": [
+     [
+      "Allow",
+      "asks you first"
+     ],
+     [
+      "Require approval",
+      "asks every time"
+     ],
+     [
+      "Restrict",
+      "saves a draft",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Restrict: it never sends outside, and saves the email to your drafts instead.",
+   "key": [
+    "Restrict:"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "drafts"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "And if nobody answers? Copilot doesn't send it on its own. The email waits as a draft.",
+   "key": [
+    "doesn't"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "timeout"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "Why it matters: Gartner predicts that by twenty twenty seven, four in ten companies will pull back or switch off A I agents, because the gaps in control only show up after something goes wrong.",
+   "words": "Why it matters: Gartner predicts that by 2027, 4 in 10 companies will pull back or switch off AI agents, because the gaps in control only show up after something goes wrong.",
+   "key": [
+    "4",
+    "10"
+   ],
+   "source": "Gartner, 26 May 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2027",
+    "value": 40,
+    "suffix": "%",
+    "label": "of companies will pull back or switch off autonomous AI agents",
+    "by": "Gartner prediction, May 2026"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: the most useful setting on an A I agent is the one that makes it ask.",
+   "words": "The lesson: the most useful setting on an AI agent is the one that makes it ask.",
+   "key": [
+    "ask."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "askbtn"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "style": "question",
+   "text": "What could your Copilot send today, without asking you?"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build your own agents in Microsoft Copilot Studio. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

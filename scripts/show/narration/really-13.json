@@ -1,0 +1,178 @@
+{
+ "film": "really-13",
+ "about": "This Really Happened 9. From Reuters, 14 December 2026: two hackers using AI tools got into NASA, the US Energy Department, the Patent Office, the National Park Service, Oak Ridge National Laboratory, federal courts and the Kentucky state government, about 80 bodies in all (researchers at Hudson Rock and SocRadar say possibly more than 300), through a flaw in Microsoft's IIS web server; they were found after accidentally exposing their own data; NASA said sign-in details and mailbox files were taken. The quote is SocRadar's chief executive's, as Reuters reported it.",
+ "series": "This Really Happened",
+ "num": "9",
+ "theme": "deepspace",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.7,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F#",
+  "mode": "lydian",
+  "bpm": 82,
+  "lead": "bell",
+  "pad": "space",
+  "drums": "soft",
+  "bass": "drone"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "Two hackers, armed with AI tools, got into NASA.",
+   "key": [
+    "NASA."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "rocket"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "And the Energy Department. The Patent Office. Federal courts. About eighty government bodies in all.",
+   "words": "And the Energy Department. The Patent Office. Federal courts. About 80 government bodies in all.",
+   "key": [
+    "courts."
+   ],
+   "source": "Reuters, 14 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "constellation"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Researchers say it could be more than three hundred.",
+   "words": "Researchers say it could be more than 300.",
+   "key": [
+    "more"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 300,
+    "suffix": "+",
+    "label": "government bodies, researchers say, could be affected"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "They got in through a flaw in Microsoft's web server software.",
+   "key": [
+    "flaw"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "serverflaw"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "At NASA, they took sign-in details and mailbox files.",
+   "key": [
+    "sign-in",
+    "mailbox"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "mailbox"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "How were they found? They accidentally exposed their own data.",
+   "key": [
+    "own",
+    "data."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "spotlight"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "One security chief says AI lets attackers work up to a hundred times faster than before.",
+   "words": "One security chief says AI lets attackers work up to 100 times faster than before.",
+   "key": [
+    "faster"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 100,
+    "suffix": "x",
+    "label": "faster attacks with AI, one security chief told Reuters"
+   }
+  },
+  {
+   "id": "l07f",
+   "pad": 0.45,
+   "text": "And this is where security work is heading. Gartner predicts that by twenty twenty eight, half of all company security incident work will involve A I apps.",
+   "words": "And this is where security work is heading. Gartner predicts that by 2028, half of all company security incident work will involve AI apps.",
+   "key": [
+    "half"
+   ],
+   "source": "Gartner, 17 March 2026",
+   "vis": {
+    "kind": "forecast",
+    "year": "2028",
+    "value": 50,
+    "suffix": "%",
+    "label": "of companies' security incident work will involve AI apps",
+    "by": "Gartner prediction, March 2026"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: if two people with AI can do this, every old gap in your systems has to be closed first.",
+   "key": [
+    "old",
+    "gap"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "patch"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "Which old system in your company has no one looked at this year?",
+   "key": [
+    "old",
+    "system"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to design AI systems that are secured at every step. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

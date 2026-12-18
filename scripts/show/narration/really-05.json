@@ -1,0 +1,135 @@
+{
+ "film": "really-05",
+ "about": "What's Coming 5. Gartner's top strategic predictions, September 2026: by 2030, 80% of enterprises with public-facing AI will experience a 'cost exhaustion' attack. How such an attack works is explained in plain words, as an example, not as a reported case.",
+ "series": "What's Coming",
+ "num": "5",
+ "theme": "receipt",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "minor",
+  "bpm": 120,
+  "lead": "square",
+  "pad": "thin",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.45,
+   "text": "Some attackers won't steal your data. They'll steal your budget.",
+   "key": [
+    "budget."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "receipt"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Gartner predicts that by twenty thirty, eight in ten companies with AI open to the public will face a cost exhaustion attack.",
+   "words": "Gartner predicts that by 2030, 8 in 10 companies with AI open to the public will face a cost exhaustion attack.",
+   "key": [
+    "cost",
+    "exhaustion"
+   ],
+   "source": "Gartner predictions, September 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 8,
+    "count": false,
+    "text": "8 in 10",
+    "label": "companies with public AI will face a cost exhaustion attack by 2030",
+    "n": 10,
+    "lit": 8,
+    "token": "building"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Here's how it works. Every answer your chatbot gives costs you money.",
+   "key": [
+    "costs",
+    "money."
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "coin"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "So an attacker sends it long questions, thousands of them, all night.",
+   "key": [
+    "thousands"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "night"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "Nothing breaks. Nothing is stolen. Your bill just keeps climbing.",
+   "key": [
+    "climbing."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "meter"
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l06",
+   "pad": 0.45,
+   "text": "The lesson: put a limit on every AI the public can reach, and watch what it spends, every day.",
+   "key": [
+    "limit",
+    "spends,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "gauge"
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.6,
+   "text": "If someone asked your chatbot a million questions tonight, who would notice?",
+   "key": [
+    "notice?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build AI that stays safe, and inside its budget. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}

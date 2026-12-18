@@ -102,6 +102,17 @@ Light, calm and easy on the eyes (owner: "not dark color ... nice, light, and ea
 The older dark "stage" look stays on the films and the PowerPoint presentation made before this, until the owner
 asks for them to be made again.
 
+**One exception: the news Shorts.** The owner asked on 17 December 2026 for Shorts on AI news in the manner of a
+sample: "This Really Happened" (something that happened this month, with its source) and "What's Coming" (a forecast,
+from a named firm, with its year). The owner then said the sample's red was not to be copied: every Short has its own
+look, drawn for its story (`really/themes.mjs`, the scenes in `really/scenes-*.mjs`), its own code-made music and
+sounds (`finish.py`, with `Where the sound comes from.txt` beside each film), and voice settings to suit it (calm for a
+forecast, urgent for an attack). Same house voice and script rules. Only this month's news; each story ends with where
+it is heading, from a named report, on the "What's coming" card (`vis.kind: "forecast"`). The end says plainly that the
+full course is on the Gennoor Tech channel, to subscribe and open its playlist, with the course on screen: links in a
+Short's description cannot be pressed, so never "link in the description". Pictures are SVG drawn without a browser
+(`really/render.mjs`: `check`, `stills`, `film`). Every fact names its source; a forecast is never ours.
+
 ## 4. Making one
 
 1. Words: `narration/<name>.json`, written as in section 2.

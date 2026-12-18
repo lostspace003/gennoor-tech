@@ -1,0 +1,145 @@
+{
+ "film": "really-06",
+ "about": "What's Coming 6. Gartner's top strategic predictions, September 2026: by 2029, 80% of new applications will be used for less than a year, built to be disposable. Why (AI building an app quickly) is explained in plain words.",
+ "series": "What's Coming",
+ "num": "6",
+ "theme": "pastel",
+ "courseName": "Generative AI for Engineers",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.65,
+  "cfg_weight": 0.5,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "major",
+  "bpm": 116,
+  "lead": "marimba",
+  "pad": "airy",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.25,
+   "text": "Most new apps will soon be thrown away within a year.",
+   "key": [
+    "thrown",
+    "away"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "bin"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.45,
+   "text": "On purpose.",
+   "key": [
+    "purpose."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "On purpose.",
+    "r": -4
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Gartner predicts that by twenty twenty nine, eight in ten new apps will be used for less than a year, built to be thrown away.",
+   "words": "Gartner predicts that by 2029, 8 in 10 new apps will be used for less than a year, built to be thrown away.",
+   "key": [
+    "thrown"
+   ],
+   "source": "Gartner predictions, September 2026",
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 8,
+    "count": false,
+    "text": "8 in 10",
+    "label": "new apps will be used for under a year, by 2029",
+    "n": 10,
+    "lit": 8,
+    "token": "app"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Because AI can build an app in an afternoon, for one job, for one team.",
+   "key": [
+    "afternoon,"
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "build"
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.45,
+   "text": "When the job is done, the app goes.",
+   "key": [
+    "goes."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "goes"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "So the skill that matters is changing.",
+   "key": [
+    "changing."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "The skill is changing.",
+    "r": 3
+   }
+  },
+  {
+   "id": "l07",
+   "pad": 0.45,
+   "text": "It's knowing what to ask the AI to build, and checking that what it built is right.",
+   "key": [
+    "ask",
+    "checking"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "askcheck"
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.6,
+   "text": "What would you build this week, if an app took one afternoon?",
+   "key": [
+    "afternoon?"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to build with generative AI, from prompts to agents. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Generative AI for Engineers playlist."
+  }
+ ]
+}

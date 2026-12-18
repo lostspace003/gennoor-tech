@@ -1,0 +1,201 @@
+{
+ "film": "really-09",
+ "about": "This Really Happened 5. From Group-IB's press release 'Heist on Autopilot', 10 December 2026: an AI agent worked 54 hours inside a financial company, wrote more than 2,000 attack templates and about 400 scripts, and reached 15.6 million records (not confirmed as taken); investigators recovered its logs from the attacker's server; 54 financial organisations hit from August to early December against 1 in the first half of the year; one operator attacked ten companies in two weeks for 700 to 1,500 dollars of computing.",
+ "series": "This Really Happened",
+ "num": "5",
+ "theme": "terminal",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.25,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "phrygian",
+  "bpm": 96,
+  "lead": "square",
+  "pad": "dark",
+  "drums": "glitch",
+  "bass": "drone"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "A criminal's AI agent spent fifty four hours inside a financial company.",
+   "words": "A criminal's AI agent spent 54 hours inside a financial company.",
+   "key": [
+    "criminal's"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "vault"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.5,
+   "text": "It didn't sleep. It didn't stop.",
+   "key": [
+    "sleep.",
+    "stop."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "clock"
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "It wrote more than two thousand attack templates, and about four hundred programs.",
+   "words": "It wrote more than 2,000 attack templates, and about 400 programs.",
+   "key": [
+    "wrote"
+   ],
+   "source": "Group-IB, 10 December 2026",
+   "vis": {
+    "kind": "hero",
+    "state": "output"
+   }
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "It reached fifteen point six million records. Group-IB couldn't confirm they were taken.",
+   "words": "It reached 15.6 million records. Group-IB couldn't confirm they were taken.",
+   "key": [
+    "reached"
+   ],
+   "vis": {
+    "kind": "count",
+    "style": "field",
+    "value": 15.6,
+    "decimals": 1,
+    "suffix": "M",
+    "label": "records reached. Group-IB could not confirm they were taken",
+    "n": 20,
+    "cols": 10,
+    "lit": 20,
+    "token": "folder",
+    "dur": 1.6
+   }
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "We know this because investigators found the agent's own logs, on the attacker's server.",
+   "key": [
+    "logs,"
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "logs"
+   }
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "From August to early December, Group-IB counted fifty four financial companies hit. In the first half of the year, it was one.",
+   "words": "From August to early December, Group-IB counted 54 financial companies hit. In the first half of the year, it was 1.",
+   "key": [
+    "one."
+   ],
+   "vis": {
+    "kind": "bars",
+    "head": "Financial companies hit, Group-IB",
+    "items": [
+     {
+      "label": "First half of 2026",
+      "value": 1,
+      "display": "1"
+     },
+     {
+      "label": "August to early December",
+      "value": 54,
+      "display": "54",
+      "hot": true
+     }
+    ],
+    "max": 54
+   },
+   "mood": "dark"
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "One attacker went after ten companies in two weeks, for seven hundred to fifteen hundred dollars of computing.",
+   "words": "One attacker went after 10 companies in 2 weeks, for $700 to $1,500 of computing.",
+   "key": [
+    "computing."
+   ],
+   "vis": {
+    "kind": "hero",
+    "state": "twoweeks"
+   }
+  },
+  {
+   "id": "l07f",
+   "pad": 0.45,
+   "text": "And it's growing. Deloitte expects fraud made possible by A I to cost America forty billion dollars by twenty twenty seven, up from twelve point three billion in twenty twenty three.",
+   "words": "And it's growing. Deloitte expects fraud made possible by AI to cost America $40 billion by 2027, up from $12.3 billion in 2023.",
+   "key": [
+    "$40",
+    "billion"
+   ],
+   "source": "Deloitte Center for Financial Services forecast",
+   "vis": {
+    "kind": "forecast",
+    "year": "2027",
+    "fromLabel": "2023: $12.3B",
+    "start": 12.3,
+    "value": 40,
+    "prefix": "$",
+    "suffix": "B",
+    "text": "$40B",
+    "label": "in US fraud losses that generative AI could enable",
+    "by": "Deloitte forecast",
+    "dur": 1.4
+   }
+  },
+  {
+   "id": "l08",
+   "pad": 0.45,
+   "text": "The lesson: an attacker's agent works around the clock, so your watching has to work around the clock too.",
+   "key": [
+    "clock,",
+    "too."
+   ],
+   "source": null,
+   "vis": {
+    "kind": "hero",
+    "state": "eye"
+   }
+  },
+  {
+   "id": "l09",
+   "pad": 0.6,
+   "text": "If an AI was inside your systems right now, how many hours before you'd know?",
+   "key": [
+    "hours"
+   ],
+   "style": "question"
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "end": true,
+   "text": "Learn to design AI agents, and the guards around them. The full course is on the Gennoor Tech channel."
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the AI five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ]
+}
