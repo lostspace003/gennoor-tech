@@ -1,0 +1,52 @@
+{
+ "film": "really-36",
+ "narration": "c9a3d1fc79dee3a7",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 3,
+  "l02": 1,
+  "l03": 3,
+  "l04": 1,
+  "l05": 1,
+  "l06": 3,
+  "l07": 1,
+  "l08": 1,
+  "l89": 1,
+  "l90": 3,
+  "l91": 2
+ },
+ "imperfect": [
+  {
+   "line": "l01",
+   "text": "30 days to AI-103. Day 1.",
+   "heard": "30 days to A .I. 103. Day 1.",
+   "words_off": 2
+  },
+  {
+   "line": "l03",
+   "text": "Today's goal: call a model in Microsoft Foundry from Python. With no API key. She signs in with az login instead.",
+   "heard": "Today's goal, call a model in Microsoft Foundry from Python with no API key. She signs in with as login instead.",
+   "words_off": 1
+  },
+  {
+   "line": "l06",
+   "text": "The real cause: her account didn't have the Foundry User role. Or az login had signed in to another tenant.",
+   "heard": "The real cause, her account didn't have the foundry user role or ours login had signed in to another tenant.",
+   "words_off": 1
+  },
+  {
+   "line": "l90",
+   "text": "This is Lab 1.2 of the AI-103 course. The full course is on our channel.",
+   "heard": "This is Lab 1, Part 2 of the AI 103 course. The full course is on our channel.",
+   "words_off": 3
+  }
+ ]
+}
