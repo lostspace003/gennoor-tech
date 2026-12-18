@@ -1,0 +1,762 @@
+{
+ "film": "really-38",
+ "duration": 63.907,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Study break. Five minutes. One idea, then rest your eyes.",
+   "start": 0.5,
+   "end": 5.497,
+   "words": [
+    {
+     "w": "Study",
+     "start": 0.5,
+     "end": 0.96
+    },
+    {
+     "w": "break.",
+     "start": 0.96,
+     "end": 1.34
+    },
+    {
+     "w": "Five",
+     "start": 1.34,
+     "end": 2.1
+    },
+    {
+     "w": "minutes.",
+     "start": 2.1,
+     "end": 2.66
+    },
+    {
+     "w": "One",
+     "start": 2.66,
+     "end": 3.54
+    },
+    {
+     "w": "idea,",
+     "start": 3.54,
+     "end": 3.96
+    },
+    {
+     "w": "then",
+     "start": 3.96,
+     "end": 4.38
+    },
+    {
+     "w": "rest",
+     "start": 4.38,
+     "end": 4.68
+    },
+    {
+     "w": "your",
+     "start": 4.68,
+     "end": 4.88
+    },
+    {
+     "w": "eyes.",
+     "start": 4.88,
+     "end": 5.18
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "When you chat with a model through Chat Completions, the model remembers nothing between calls.",
+   "start": 5.847,
+   "end": 11.914,
+   "words": [
+    {
+     "w": "When",
+     "start": 5.847,
+     "end": 6.047
+    },
+    {
+     "w": "you",
+     "start": 6.047,
+     "end": 6.227
+    },
+    {
+     "w": "chat",
+     "start": 6.227,
+     "end": 6.447
+    },
+    {
+     "w": "with",
+     "start": 6.447,
+     "end": 6.687
+    },
+    {
+     "w": "a",
+     "start": 6.687,
+     "end": 6.867
+    },
+    {
+     "w": "model",
+     "start": 6.867,
+     "end": 7.167
+    },
+    {
+     "w": "through",
+     "start": 7.167,
+     "end": 7.507
+    },
+    {
+     "w": "Chat",
+     "start": 7.507,
+     "end": 7.847
+    },
+    {
+     "w": "Completions,",
+     "start": 7.847,
+     "end": 8.587
+    },
+    {
+     "w": "the",
+     "start": 9.067,
+     "end": 9.127
+    },
+    {
+     "w": "model",
+     "start": 9.127,
+     "end": 9.487
+    },
+    {
+     "w": "remembers",
+     "start": 9.487,
+     "end": 10.087
+    },
+    {
+     "w": "nothing",
+     "start": 10.087,
+     "end": 10.467
+    },
+    {
+     "w": "between",
+     "start": 10.467,
+     "end": 11.027
+    },
+    {
+     "w": "calls.",
+     "start": 11.027,
+     "end": 11.467
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "So your code keeps the whole conversation in a list, and sends all of it, every turn.",
+   "start": 12.264,
+   "end": 18.359,
+   "words": [
+    {
+     "w": "So",
+     "start": 12.264,
+     "end": 12.444
+    },
+    {
+     "w": "your",
+     "start": 12.444,
+     "end": 12.744
+    },
+    {
+     "w": "code",
+     "start": 12.744,
+     "end": 13.104
+    },
+    {
+     "w": "keeps",
+     "start": 13.104,
+     "end": 13.444
+    },
+    {
+     "w": "the",
+     "start": 13.444,
+     "end": 13.664
+    },
+    {
+     "w": "whole",
+     "start": 13.664,
+     "end": 13.984
+    },
+    {
+     "w": "conversation",
+     "start": 13.984,
+     "end": 14.504
+    },
+    {
+     "w": "in",
+     "start": 14.504,
+     "end": 14.924
+    },
+    {
+     "w": "a",
+     "start": 14.924,
+     "end": 15.064
+    },
+    {
+     "w": "list,",
+     "start": 15.064,
+     "end": 15.324
+    },
+    {
+     "w": "and",
+     "start": 15.324,
+     "end": 15.864
+    },
+    {
+     "w": "sends",
+     "start": 15.864,
+     "end": 16.184
+    },
+    {
+     "w": "all",
+     "start": 16.184,
+     "end": 16.644
+    },
+    {
+     "w": "of",
+     "start": 16.644,
+     "end": 16.824
+    },
+    {
+     "w": "it,",
+     "start": 16.824,
+     "end": 17.104
+    },
+    {
+     "w": "every",
+     "start": 17.104,
+     "end": 17.724
+    },
+    {
+     "w": "turn.",
+     "start": 17.724,
+     "end": 18.144
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Forget to add the model's own reply to that list, and next turn it can't see what it said.",
+   "start": 18.709,
+   "end": 24.383,
+   "words": [
+    {
+     "w": "Forget",
+     "start": 18.709,
+     "end": 19.089
+    },
+    {
+     "w": "to",
+     "start": 19.089,
+     "end": 19.289
+    },
+    {
+     "w": "add",
+     "start": 19.289,
+     "end": 19.569
+    },
+    {
+     "w": "the",
+     "start": 19.569,
+     "end": 19.729
+    },
+    {
+     "w": "model's",
+     "start": 19.729,
+     "end": 20.209
+    },
+    {
+     "w": "own",
+     "start": 20.209,
+     "end": 20.429
+    },
+    {
+     "w": "reply",
+     "start": 20.429,
+     "end": 20.829
+    },
+    {
+     "w": "to",
+     "start": 20.829,
+     "end": 21.049
+    },
+    {
+     "w": "that",
+     "start": 21.049,
+     "end": 21.229
+    },
+    {
+     "w": "list,",
+     "start": 21.229,
+     "end": 21.529
+    },
+    {
+     "w": "and",
+     "start": 21.529,
+     "end": 22.089
+    },
+    {
+     "w": "next",
+     "start": 22.089,
+     "end": 22.329
+    },
+    {
+     "w": "turn",
+     "start": 22.329,
+     "end": 22.709
+    },
+    {
+     "w": "it",
+     "start": 22.849,
+     "end": 23.109
+    },
+    {
+     "w": "can't",
+     "start": 23.109,
+     "end": 23.449
+    },
+    {
+     "w": "see",
+     "start": 23.449,
+     "end": 23.629
+    },
+    {
+     "w": "what",
+     "start": 23.629,
+     "end": 23.829
+    },
+    {
+     "w": "it",
+     "start": 23.829,
+     "end": 23.969
+    },
+    {
+     "w": "said.",
+     "start": 23.969,
+     "end": 24.229
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "The Responses API works the other way. The service keeps the conversation.",
+   "start": 24.733,
+   "end": 31.079,
+   "words": [
+    {
+     "w": "The",
+     "start": 24.733,
+     "end": 24.953
+    },
+    {
+     "w": "Responses",
+     "start": 24.953,
+     "end": 25.493
+    },
+    {
+     "w": "API",
+     "start": 26.353,
+     "end": 27.013
+    },
+    {
+     "w": "works",
+     "start": 27.013,
+     "end": 27.713
+    },
+    {
+     "w": "the",
+     "start": 27.713,
+     "end": 28.053
+    },
+    {
+     "w": "other",
+     "start": 28.053,
+     "end": 28.293
+    },
+    {
+     "w": "way.",
+     "start": 28.293,
+     "end": 28.633
+    },
+    {
+     "w": "The",
+     "start": 29.033,
+     "end": 29.213
+    },
+    {
+     "w": "service",
+     "start": 29.213,
+     "end": 29.573
+    },
+    {
+     "w": "keeps",
+     "start": 29.573,
+     "end": 29.933
+    },
+    {
+     "w": "the",
+     "start": 29.933,
+     "end": 30.213
+    },
+    {
+     "w": "conversation.",
+     "start": 30.213,
+     "end": 30.613
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Each new request sends only the newest message, plus the ID of the last response.",
+   "start": 31.429,
+   "end": 37.179,
+   "words": [
+    {
+     "w": "Each",
+     "start": 31.429,
+     "end": 31.689
+    },
+    {
+     "w": "new",
+     "start": 31.689,
+     "end": 32.069
+    },
+    {
+     "w": "request",
+     "start": 32.069,
+     "end": 32.469
+    },
+    {
+     "w": "sends",
+     "start": 32.469,
+     "end": 32.869
+    },
+    {
+     "w": "only",
+     "start": 32.869,
+     "end": 33.349
+    },
+    {
+     "w": "the",
+     "start": 33.349,
+     "end": 33.549
+    },
+    {
+     "w": "newest",
+     "start": 33.549,
+     "end": 33.849
+    },
+    {
+     "w": "message,",
+     "start": 33.849,
+     "end": 34.409
+    },
+    {
+     "w": "plus",
+     "start": 34.649,
+     "end": 34.989
+    },
+    {
+     "w": "the",
+     "start": 34.989,
+     "end": 35.189
+    },
+    {
+     "w": "ID",
+     "start": 35.189,
+     "end": 35.549
+    },
+    {
+     "w": "of",
+     "start": 35.549,
+     "end": 35.969
+    },
+    {
+     "w": "the",
+     "start": 35.969,
+     "end": 36.129
+    },
+    {
+     "w": "last",
+     "start": 36.129,
+     "end": 36.369
+    },
+    {
+     "w": "response.",
+     "start": 36.369,
+     "end": 36.849
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "That's it. A list you keep, or an ID you pass. Now look away from the screen.",
+   "start": 37.529,
+   "end": 43.658,
+   "words": [
+    {
+     "w": "That's",
+     "start": 37.529,
+     "end": 37.969
+    },
+    {
+     "w": "it.",
+     "start": 37.969,
+     "end": 38.129
+    },
+    {
+     "w": "A",
+     "start": 38.569,
+     "end": 38.729
+    },
+    {
+     "w": "list",
+     "start": 38.729,
+     "end": 38.929
+    },
+    {
+     "w": "you",
+     "start": 38.929,
+     "end": 39.189
+    },
+    {
+     "w": "keep,",
+     "start": 39.189,
+     "end": 39.489
+    },
+    {
+     "w": "or",
+     "start": 39.489,
+     "end": 39.969
+    },
+    {
+     "w": "an",
+     "start": 39.969,
+     "end": 40.149
+    },
+    {
+     "w": "ID",
+     "start": 40.149,
+     "end": 40.569
+    },
+    {
+     "w": "you",
+     "start": 40.569,
+     "end": 40.889
+    },
+    {
+     "w": "pass.",
+     "start": 40.889,
+     "end": 41.189
+    },
+    {
+     "w": "Now",
+     "start": 41.969,
+     "end": 42.049
+    },
+    {
+     "w": "look",
+     "start": 42.049,
+     "end": 42.329
+    },
+    {
+     "w": "away",
+     "start": 42.329,
+     "end": 42.649
+    },
+    {
+     "w": "from",
+     "start": 42.649,
+     "end": 42.929
+    },
+    {
+     "w": "the",
+     "start": 42.929,
+     "end": 43.089
+    },
+    {
+     "w": "screen.",
+     "start": 43.089,
+     "end": 43.409
+    }
+   ]
+  },
+  {
+   "id": "l89",
+   "text": "List or ID: which one would you rather use?",
+   "start": 44.258,
+   "end": 47.811,
+   "words": [
+    {
+     "w": "List",
+     "start": 44.258,
+     "end": 44.658
+    },
+    {
+     "w": "or",
+     "start": 44.658,
+     "end": 44.978
+    },
+    {
+     "w": "ID:",
+     "start": 44.978,
+     "end": 45.438
+    },
+    {
+     "w": "which",
+     "start": 45.938,
+     "end": 46.158
+    },
+    {
+     "w": "one",
+     "start": 46.158,
+     "end": 46.438
+    },
+    {
+     "w": "would",
+     "start": 46.438,
+     "end": 46.658
+    },
+    {
+     "w": "you",
+     "start": 46.658,
+     "end": 46.858
+    },
+    {
+     "w": "rather",
+     "start": 46.858,
+     "end": 47.078
+    },
+    {
+     "w": "use?",
+     "start": 47.078,
+     "end": 47.558
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "This idea is from Module 1 of AI-103. The full course is on our channel.",
+   "start": 48.411,
+   "end": 56.002,
+   "words": [
+    {
+     "w": "This",
+     "start": 48.411,
+     "end": 48.751
+    },
+    {
+     "w": "idea",
+     "start": 48.751,
+     "end": 49.191
+    },
+    {
+     "w": "is",
+     "start": 49.191,
+     "end": 49.811
+    },
+    {
+     "w": "from",
+     "start": 49.811,
+     "end": 50.111
+    },
+    {
+     "w": "Module",
+     "start": 50.111,
+     "end": 50.431
+    },
+    {
+     "w": "1",
+     "start": 50.431,
+     "end": 50.931
+    },
+    {
+     "w": "of",
+     "start": 50.931,
+     "end": 51.451
+    },
+    {
+     "w": "AI-103.",
+     "start": 51.56,
+     "end": 52.541
+    },
+    {
+     "w": "The",
+     "start": 53.631,
+     "end": 53.851
+    },
+    {
+     "w": "full",
+     "start": 53.851,
+     "end": 54.111
+    },
+    {
+     "w": "course",
+     "start": 54.111,
+     "end": 54.571
+    },
+    {
+     "w": "is",
+     "start": 54.571,
+     "end": 55.051
+    },
+    {
+     "w": "on",
+     "start": 55.051,
+     "end": 55.231
+    },
+    {
+     "w": "our",
+     "start": 55.231,
+     "end": 55.431
+    },
+    {
+     "w": "channel.",
+     "start": 55.431,
+     "end": 55.731
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 56.352,
+   "end": 60.207,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 56.352,
+     "end": 56.912
+    },
+    {
+     "w": "and",
+     "start": 56.912,
+     "end": 57.572
+    },
+    {
+     "w": "open",
+     "start": 57.572,
+     "end": 57.932
+    },
+    {
+     "w": "the",
+     "start": 57.932,
+     "end": 58.232
+    },
+    {
+     "w": "AI-103",
+     "start": 58.288,
+     "end": 58.792
+    },
+    {
+     "w": "playlist.",
+     "start": 59.352,
+     "end": 59.712
+    }
+   ]
+  }
+ ]
+}

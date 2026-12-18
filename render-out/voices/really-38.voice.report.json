@@ -1,0 +1,26 @@
+{
+ "film": "really-38",
+ "narration": "93b4efee30a8c200",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 3,
+  "l06": 1,
+  "l07": 1,
+  "l89": 1,
+  "l90": 2,
+  "l91": 2
+ },
+ "imperfect": []
+}
