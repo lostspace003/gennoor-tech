@@ -788,10 +788,10 @@ def sc_approve(c, ctx, t, d, T, burn):
     starfield(c, t, drift=(0.6, 1), speed=1.0 + 3 * burn)
     rot = lerp(0, -38, eio(burn))
     obj(c, lerp(880, 760, burn), lerp(360, 420, burn), 160 + 60 * burn, T, reveal=1, lamp=1)
-    ship(c, W / 2 - 40, 1100, 95, T, rot=rot, engine=0.8 + 1.0 * burn, lamp=burn)
+    ship(c, W / 2 - 40, 960, 82, T, rot=rot, engine=0.8 + 1.0 * burn, lamp=burn)
     if burn > 0:
         for i in range(3):
-            radial(c, W / 2 + 60, 1100 + 300, 300 + 60 * i, (150, 200, 255), 0.12 * burn)
+            radial(c, W / 2 + 60, 960 + 260, 300 + 60 * i, (150, 200, 255), 0.12 * burn)
     if burn == 0:
         a = ease((t - 0.3) / 0.5)
         text(c, 'CHANGE CANNOT BE UNDONE', W / 2, 330, 34, AMBER, a, 'monob', spacing=3)
@@ -808,7 +808,7 @@ def sc_alongside(c, ctx, t, d, T):
     starfield(c, t, speed=0.2, warm=0.5)
     u = ease(t / d)
     obj(c, W / 2 + 150, 820, 230, T, reveal=1, lamp=1, rot=-0.3)
-    ship(c, W / 2 - 200, lerp(1150, 1080, u), 75, T, rot=-6, engine=0.25, lamp=lamp_pattern(T + 1.3))
+    ship(c, W / 2 - 200, lerp(1000, 950, u), 68, T, rot=-6, engine=0.25, lamp=lamp_pattern(T + 1.3))
     radial(c, W / 2, 900, 900, AMBER, 0.08)
 
 
