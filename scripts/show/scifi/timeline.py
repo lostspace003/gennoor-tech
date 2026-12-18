@@ -51,7 +51,7 @@ def lengths(vdir, lines):
             out[ln['id']] = len(ln['text'].split()) / 2.7 + 0.3
         else:
             import soundfile as sf
-            a, sr = sf.read(os.path.join(vdir, ln['id'] + '.wav'))
+            a, sr = sf.read(os.path.join(vdir, ln['id'] + '.flac'))
             out[ln['id']] = len(a) / sr
     return out
 
