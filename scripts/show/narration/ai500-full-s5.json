@@ -1,0 +1,29 @@
+{
+ "film": "ai500-full-s5",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "The third movement happens backstage, because a real orchestra has rules, and so do agents."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "Every agent gets its own identity, and with zero trust, nobody gets in just because they're already inside."
+  },
+  {
+   "id": "s5l3",
+   "pad": 0.4,
+   "text": "Responsible AI controls keep the answers safe and fair, and every agent is governed from its first version to the day it retires."
+  }
+ ]
+}

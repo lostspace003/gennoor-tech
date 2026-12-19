@@ -1,0 +1,31 @@
+{
+ "film": "ai500-full-s7",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "And you don't just watch slides. Every module opens with a short Larkspur chapter, the idea builds up as a diagram, and then you see real Python code."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "In the labs, every step is run on camera: two hundred and sixty-four lab videos and thirty-eight portal demos, that join into one working solution.",
+   "words": "In the labs, every step is run on camera: 264 lab videos and 38 portal demos, that join into one working solution."
+  },
+  {
+   "id": "s7l3",
+   "pad": 0.4,
+   "text": "It's aligned to the four skill areas of exam A I five hundred, which leads to Microsoft Certified: Multi-Agent AI Solutions Expert.",
+   "words": "It's aligned to the four skill areas of exam AI-500, which leads to Microsoft Certified: Multi-Agent AI Solutions Expert."
+  }
+ ]
+}

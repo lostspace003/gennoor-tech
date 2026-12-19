@@ -1,0 +1,236 @@
+{
+ "style": "Layered cut-paper papercraft illustration, like a handmade paper theatre diorama: every shape is cut from matte coloured card with crisp, slightly uneven hand-cut edges and a visible paper-fibre texture, and soft real drop shadows between the paper layers give gentle depth. Warm theatrical lighting. Palette: deep midnight indigo, rich plum, warm gold, coral red, soft mint green and ivory paper. Charming and elegant, rich in detail but clean, not childish. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "robot",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small friendly paper robot character standing upright and facing the viewer: a round ivory head with two dark round eyes and a small gentle smile, a short gold antenna with a tiny ball, a rounded mint-green body like a little barrel, thin jointed plum arms and legs, small gold buttons on the chest. Full body, centred, arms relaxed at its sides. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "soloist",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, now playing a violin under its chin with a bow, standing, eyes closed with a proud happy look. Full body, centred, the whole violin and bow visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "soloist_busy",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, now playing a violin very fast and in a panic, wide worried eyes, three small sweat drops flying off its head, its body leaning, the bow a blur. Full body, centred, the whole violin and bow visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "conductor",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, now as an orchestra conductor: a small gold tailcoat with tails, a plum bow tie, both arms raised high and wide in a confident sweeping gesture, a slim ivory baton in its right hand. Seen from the front. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "conductor2",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, now as an orchestra conductor in a small gold tailcoat with tails and a plum bow tie, pointing its slim ivory baton far out to the left side, the other arm bent with an open palm, a calm focused look. Seen from the front. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "conductor"
+  },
+  {
+   "id": "m1",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, but with a coral red body, playing a cello that stands on the floor, sitting on a small stool, eyes on its music, looking happy and focused. Full body, centred, the whole instrument visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "m2",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, but with a plum body, playing a shiny gold trumpet, standing, eyes on its music, looking happy and focused. Full body, centred, the whole instrument visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "m3",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, but with a soft mint green body, playing a silver flute held to the side, standing, eyes on its music, looking happy and focused. Full body, centred, the whole instrument visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "m4",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, but with a gold body, playing a large round kettle drum with two soft mallets, standing behind the drum, eyes on its music, looking happy and focused. Full body, centred, the whole instrument visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "m5",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small paper robot character from this picture, with exactly the same shape, colours, round ivory head, two dark round eyes and small gold antenna, but with a indigo body, playing a tall golden harp, sitting on a small stool, eyes on its music, looking happy and focused. Full body, centred, the whole instrument visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground.",
+   "editFrom": "robot"
+  },
+  {
+   "id": "approver",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A papercraft person, a calm professional woman in a plum blazer with short dark hair, standing and holding a small tablet in one hand while tapping it with the other, a confident small smile. Full body, centred, facing three-quarters to the left. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "stage_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A paper theatre stage seen straight from the front, filling the whole picture: a grand proscenium arch of gold paper with layered ornaments at the top, heavy plum paper curtains gathered and tied at both sides, a warm wooden paper stage floor in the lower third with a row of small glowing footlights along its front edge, and a deep midnight-indigo backdrop with small cut-paper stars and a pale paper moon. The centre of the stage is completely empty. No people, no characters."
+  },
+  {
+   "id": "curtain",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "One single tall, heavy stage curtain panel of rich plum velvet made from folded and layered paper, hanging straight down in deep vertical folds, with a thin gold fringe along the bottom edge. It fills the image from the very top to the very bottom. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "valance",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A wide theatre pelmet: a horizontal band of rich plum paper drapery swagged in scallops across the full width, trimmed with gold paper tassels and a gold braided edge along the bottom. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "hall_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "The inside of a grand paper concert hall at night seen from the back of the audience: rows of plum paper seats in the foreground silhouettes, gold balconies at the sides, and far ahead a softly lit empty stage with a gold arch. Warm and elegant. No people."
+  },
+  {
+   "id": "sheets",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall, messy, wobbling stack of loose ivory sheet-music pages piled high, a few pages sliding off and curling at the edges. The pages show only abstract wavy lines and small round dots, no writing. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "score",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "An open music score book with ivory pages standing on a slim gold music stand, a gold ribbon bookmark hanging from the middle of the book. The pages show only abstract lines and small round dots, no writing. Seen from the front. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "note",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "One single large musical eighth note cut from glossy gold card, with a small paper hinge fold, slightly tilted. Centred, the whole shape visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "flag",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small gold paper pennant flag on a slim pin, like a bookmark tab, waving slightly. Centred, the whole shape visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "s4_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A cosy backstage music room made of paper seen from the front: wooden shelves with neatly stacked instrument cases along the back wall, a warm hanging lamp, a deep plum wall with gold trim, a wooden floor. The centre of the room is open and calm. No people."
+  },
+  {
+   "id": "toolcase",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An open plum instrument case lined with gold velvet, holding neat paper tools instead of an instrument: a small wrench, a screwdriver and a round electric plug with a cable, a soft glow rising from inside the case. Seen from the front three-quarter, the whole case visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "library",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall paper bookshelf full of colourful books and rolled scores, with a large brass magnifying glass leaning against it and a soft gold glow on one highlighted book pulled halfway out. The whole shelf visible, seen from the front. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "cabinet",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A handsome wooden card-index cabinet with many small drawers and brass handles, one drawer pulled open showing ivory index cards with a small glowing spark above it. Seen from the front, the whole cabinet visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "trolley",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A stagehand's wooden trolley with four small wheels and a push handle, carrying a neat wrapped parcel tied with a gold ribbon, moving to the right. Seen from the side, the whole trolley visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "s5_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A backstage corridor of a paper theatre seen from the front: a long plum and indigo hallway with three tall doors one behind the other in a row, warm sconce lamps on the walls, a wooden floor. Calm and tidy. No people."
+  },
+  {
+   "id": "badge",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A backstage pass on a gold lanyard: a rounded ivory card with a small portrait of a round robot face and a mint-green stripe, completely blank, no writing. Seen from the front, the whole pass and lanyard visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "scanner",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A slim gold pass-reader on a short post, like a vintage ticket checker, with a small round lamp on top glowing soft mint green. Seen from the front, the whole object visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "shield",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A noble paper shield in ivory and gold with a mint-green heart cut into its centre, layered paper edges. Seen from the front, the whole shield visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "mixer",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A vintage paper sound-engineer's mixing desk seen from the front: many vertical sliders in rows, small round knobs, and a row of glowing round meters with needles along the top. The whole desk visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "cards",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Three square score cards held up on short wooden handles, side by side, like judges' cards, each card plain ivory and completely blank. Seen from the front. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "jar",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A glass jar about half full of shiny gold paper coins, with a plum lid. Seen from the front, the whole jar visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "night_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "The same paper theatre stage at night with the house lights off: dark midnight-indigo backdrop, plum curtains in shadow, the stage floor lit only by a single cold pale-blue work light and a soft red glow from the side. Moody but not scary. The centre is empty. No people."
+  },
+  {
+   "id": "lamp",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A round red paper warning lamp on a small gold bracket, glowing, with paper rays around it. Seen from the front, the whole lamp visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "laptop",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "An open vintage-style paper laptop in plum and gold seen straight from the front, with a completely blank, plain dark indigo screen. The whole laptop visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "camera",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A vintage film camera on a wooden tripod with two round film reels on top and a small red light, seen from the side, pointing to the left. The whole camera and tripod visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "stand",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "One slim gold music stand holding one plain blank ivory card, seen straight from the front. The whole stand visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  },
+  {
+   "id": "playbill",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "One tall vintage theatre playbill poster made of ivory paper with an ornate gold and plum cut-paper border and small gold stars in the corners. The centre of the poster is completely blank and empty. Seen straight from the front, the whole poster visible. Transparent background: nothing else in the image, no ground, no floor, no stage, no shadow on the ground."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "film": "ai500-full-s6",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "And the fourth movement is the concert itself: production."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "You trace every agent, so you can see who played which note. You evaluate whole claims, not just single answers. And you keep the show within budget."
+  },
+  {
+   "id": "s6l3",
+   "pad": 0.4,
+   "text": "When a decision carries real weight, a person approves it first, right in Microsoft Teams."
+  },
+  {
+   "id": "s6l4",
+   "pad": 0.4,
+   "text": "And at three forty-seven in the morning, when something goes wrong, you know exactly what to do."
+  }
+ ]
+}

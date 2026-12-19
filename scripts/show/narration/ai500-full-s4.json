@@ -1,0 +1,36 @@
+{
+ "film": "ai500-full-s4",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s4l1",
+   "pad": 0.4,
+   "text": "In the second movement, you give them their instruments."
+  },
+  {
+   "id": "s4l2",
+   "pad": 0.4,
+   "text": "Tools, through M C P servers, so they can act. Azure A I Search, so they find the right page among thousands of documents.",
+   "words": "Tools, through MCP servers, so they can act. Azure AI Search, so they find the right page among thousands of documents."
+  },
+  {
+   "id": "s4l3",
+   "pad": 0.4,
+   "text": "And memory in Azure Cosmos D B, so they remember every claim.",
+   "words": "And memory in Azure Cosmos DB, so they remember every claim."
+  },
+  {
+   "id": "s4l4",
+   "pad": 0.4,
+   "text": "Then GitHub Actions ships every change to the stage safely, and rolls it back if it goes wrong."
+  }
+ ]
+}

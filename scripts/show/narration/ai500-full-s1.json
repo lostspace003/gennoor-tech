@@ -1,0 +1,29 @@
+{
+ "film": "ai500-full-s1",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "At Larkspur Mutual, an insurance company, one AI agent takes in every new claim, and it's doing really well."
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "So the business asks it for more: check the policy, assess the damage, look for fraud, pay the customer, and keep them posted."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "But one agent can't carry all of that. A soloist, however brilliant, can't play a whole symphony."
+  }
+ ]
+}

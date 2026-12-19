@@ -1,0 +1,35 @@
+{
+ "film": "ai500-full-s3",
+ "about": "Illustrated AI-500 course video (16:9), paper-theatre orchestra style. Exam facts from Microsoft Learn's AI-500 study guide and exam page; course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s3l1",
+   "pad": 0.4,
+   "text": "In the first movement, you design how the team plays."
+  },
+  {
+   "id": "s3l2",
+   "pad": 0.4,
+   "text": "The conductor hands out the parts: hub and spoke, a hierarchy of desks, or several agents playing at once, in parallel."
+  },
+  {
+   "id": "s3l3",
+   "pad": 0.4,
+   "text": "Each agent keeps its place in the score, so if it stops, it picks up from the last checkpoint instead of starting again."
+  },
+  {
+   "id": "s3l4",
+   "pad": 0.4,
+   "text": "A big claim is split into tasks, and the agents talk to each other directly, with A two A.",
+   "words": "A big claim is split into tasks, and the agents talk to each other directly, with A2A."
+  }
+ ]
+}
