@@ -1,0 +1,218 @@
+{
+ "film": "agentops-full-s8",
+ "duration": 16.312,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s8l1",
+   "text": "So if your week is full of the same jobs, this is how agents take them on, safely.",
+   "start": 0.25,
+   "end": 7.153,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "if",
+     "start": 0.95,
+     "end": 1.27
+    },
+    {
+     "w": "your",
+     "start": 1.27,
+     "end": 1.47
+    },
+    {
+     "w": "week",
+     "start": 1.47,
+     "end": 1.75
+    },
+    {
+     "w": "is",
+     "start": 1.75,
+     "end": 2.05
+    },
+    {
+     "w": "full",
+     "start": 2.05,
+     "end": 2.39
+    },
+    {
+     "w": "of",
+     "start": 2.39,
+     "end": 2.67
+    },
+    {
+     "w": "the",
+     "start": 2.67,
+     "end": 2.85
+    },
+    {
+     "w": "same",
+     "start": 2.85,
+     "end": 3.11
+    },
+    {
+     "w": "jobs,",
+     "start": 3.11,
+     "end": 3.61
+    },
+    {
+     "w": "this",
+     "start": 3.91,
+     "end": 4.25
+    },
+    {
+     "w": "is",
+     "start": 4.25,
+     "end": 4.45
+    },
+    {
+     "w": "how",
+     "start": 4.45,
+     "end": 4.77
+    },
+    {
+     "w": "agents",
+     "start": 4.77,
+     "end": 5.25
+    },
+    {
+     "w": "take",
+     "start": 5.25,
+     "end": 5.65
+    },
+    {
+     "w": "them",
+     "start": 5.65,
+     "end": 5.87
+    },
+    {
+     "w": "on,",
+     "start": 5.87,
+     "end": 6.15
+    },
+    {
+     "w": "safely.",
+     "start": 6.15,
+     "end": 6.77
+    }
+   ]
+  },
+  {
+   "id": "s8l2",
+   "text": "The course is available in our AI Agents That Run a Business playlist. Subscribe, and open the playlist on our channel.",
+   "start": 7.553,
+   "end": 15.412,
+   "words": [
+    {
+     "w": "The",
+     "start": 7.553,
+     "end": 7.713
+    },
+    {
+     "w": "course",
+     "start": 7.713,
+     "end": 8.053
+    },
+    {
+     "w": "is",
+     "start": 8.053,
+     "end": 8.393
+    },
+    {
+     "w": "available",
+     "start": 8.393,
+     "end": 8.753
+    },
+    {
+     "w": "in",
+     "start": 8.753,
+     "end": 9.173
+    },
+    {
+     "w": "our",
+     "start": 9.173,
+     "end": 9.393
+    },
+    {
+     "w": "AI",
+     "start": 9.393,
+     "end": 9.813
+    },
+    {
+     "w": "Agents",
+     "start": 9.813,
+     "end": 10.213
+    },
+    {
+     "w": "That",
+     "start": 10.213,
+     "end": 10.533
+    },
+    {
+     "w": "Run",
+     "start": 10.533,
+     "end": 10.793
+    },
+    {
+     "w": "a",
+     "start": 10.793,
+     "end": 11.013
+    },
+    {
+     "w": "Business",
+     "start": 11.013,
+     "end": 11.293
+    },
+    {
+     "w": "playlist.",
+     "start": 11.293,
+     "end": 11.753
+    },
+    {
+     "w": "Subscribe,",
+     "start": 12.573,
+     "end": 13.053
+    },
+    {
+     "w": "and",
+     "start": 13.053,
+     "end": 13.653
+    },
+    {
+     "w": "open",
+     "start": 13.653,
+     "end": 13.953
+    },
+    {
+     "w": "the",
+     "start": 13.953,
+     "end": 14.113
+    },
+    {
+     "w": "playlist",
+     "start": 14.113,
+     "end": 14.393
+    },
+    {
+     "w": "on",
+     "start": 14.393,
+     "end": 14.733
+    },
+    {
+     "w": "our",
+     "start": 14.733,
+     "end": 14.893
+    },
+    {
+     "w": "channel.",
+     "start": 14.893,
+     "end": 15.173
+    }
+   ]
+  }
+ ]
+}
