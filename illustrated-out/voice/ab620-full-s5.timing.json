@@ -1,0 +1,316 @@
+{
+ "film": "ab620-full-s5",
+ "duration": 27.651,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "The second station is integrating and extending, which means connecting the agent to your real systems.",
+   "start": 0.25,
+   "end": 8.128,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "second",
+     "start": 0.47,
+     "end": 0.91
+    },
+    {
+     "w": "station",
+     "start": 0.91,
+     "end": 1.47
+    },
+    {
+     "w": "is",
+     "start": 1.47,
+     "end": 2.05
+    },
+    {
+     "w": "integrating",
+     "start": 2.05,
+     "end": 2.69
+    },
+    {
+     "w": "and",
+     "start": 2.69,
+     "end": 3.49
+    },
+    {
+     "w": "extending,",
+     "start": 3.49,
+     "end": 4.03
+    },
+    {
+     "w": "which",
+     "start": 4.61,
+     "end": 4.81
+    },
+    {
+     "w": "means",
+     "start": 4.81,
+     "end": 5.13
+    },
+    {
+     "w": "connecting",
+     "start": 5.13,
+     "end": 5.57
+    },
+    {
+     "w": "the",
+     "start": 5.57,
+     "end": 5.95
+    },
+    {
+     "w": "agent",
+     "start": 5.95,
+     "end": 6.31
+    },
+    {
+     "w": "to",
+     "start": 6.31,
+     "end": 6.79
+    },
+    {
+     "w": "your",
+     "start": 6.79,
+     "end": 6.97
+    },
+    {
+     "w": "real",
+     "start": 6.97,
+     "end": 7.25
+    },
+    {
+     "w": "systems.",
+     "start": 7.25,
+     "end": 7.71
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "Connectors and MCP servers become its tools, and Foundry IQ and Fabric IQ bring in your company's own data.",
+   "start": 8.528,
+   "end": 17.891,
+   "words": [
+    {
+     "w": "Connectors",
+     "start": 8.528,
+     "end": 9.288
+    },
+    {
+     "w": "and",
+     "start": 9.288,
+     "end": 9.668
+    },
+    {
+     "w": "MCP",
+     "start": 9.668,
+     "end": 10.348
+    },
+    {
+     "w": "servers",
+     "start": 10.348,
+     "end": 11.008
+    },
+    {
+     "w": "become",
+     "start": 11.008,
+     "end": 11.508
+    },
+    {
+     "w": "its",
+     "start": 11.508,
+     "end": 11.748
+    },
+    {
+     "w": "tools,",
+     "start": 11.748,
+     "end": 12.188
+    },
+    {
+     "w": "and",
+     "start": 12.628,
+     "end": 12.968
+    },
+    {
+     "w": "Foundry",
+     "start": 12.968,
+     "end": 13.488
+    },
+    {
+     "w": "IQ",
+     "start": 13.488,
+     "end": 13.908
+    },
+    {
+     "w": "and",
+     "start": 13.908,
+     "end": 14.368
+    },
+    {
+     "w": "Fabric",
+     "start": 14.368,
+     "end": 14.708
+    },
+    {
+     "w": "IQ",
+     "start": 14.708,
+     "end": 15.328
+    },
+    {
+     "w": "bring",
+     "start": 15.628,
+     "end": 16.068
+    },
+    {
+     "w": "in",
+     "start": 16.068,
+     "end": 16.268
+    },
+    {
+     "w": "your",
+     "start": 16.268,
+     "end": 16.468
+    },
+    {
+     "w": "company's",
+     "start": 16.468,
+     "end": 17.068
+    },
+    {
+     "w": "own",
+     "start": 17.068,
+     "end": 17.268
+    },
+    {
+     "w": "data.",
+     "start": 17.268,
+     "end": 17.588
+    }
+   ]
+  },
+  {
+   "id": "s5l3",
+   "text": "And when one agent isn't enough, several agents can work together as a team, each one doing the part it's best at.",
+   "start": 18.291,
+   "end": 26.751,
+   "words": [
+    {
+     "w": "And",
+     "start": 18.291,
+     "end": 18.671
+    },
+    {
+     "w": "when",
+     "start": 18.671,
+     "end": 18.951
+    },
+    {
+     "w": "one",
+     "start": 18.951,
+     "end": 19.311
+    },
+    {
+     "w": "agent",
+     "start": 19.311,
+     "end": 19.731
+    },
+    {
+     "w": "isn't",
+     "start": 19.731,
+     "end": 20.231
+    },
+    {
+     "w": "enough,",
+     "start": 20.231,
+     "end": 20.591
+    },
+    {
+     "w": "several",
+     "start": 21.211,
+     "end": 21.491
+    },
+    {
+     "w": "agents",
+     "start": 21.491,
+     "end": 22.011
+    },
+    {
+     "w": "can",
+     "start": 22.011,
+     "end": 22.331
+    },
+    {
+     "w": "work",
+     "start": 22.331,
+     "end": 22.611
+    },
+    {
+     "w": "together",
+     "start": 22.611,
+     "end": 23.011
+    },
+    {
+     "w": "as",
+     "start": 23.011,
+     "end": 23.371
+    },
+    {
+     "w": "a",
+     "start": 23.371,
+     "end": 23.531
+    },
+    {
+     "w": "team,",
+     "start": 23.531,
+     "end": 23.791
+    },
+    {
+     "w": "each",
+     "start": 24.311,
+     "end": 24.531
+    },
+    {
+     "w": "one",
+     "start": 24.531,
+     "end": 24.831
+    },
+    {
+     "w": "doing",
+     "start": 24.831,
+     "end": 25.111
+    },
+    {
+     "w": "the",
+     "start": 25.111,
+     "end": 25.391
+    },
+    {
+     "w": "part",
+     "start": 25.391,
+     "end": 25.651
+    },
+    {
+     "w": "it's",
+     "start": 25.651,
+     "end": 26.051
+    },
+    {
+     "w": "best",
+     "start": 26.051,
+     "end": 26.191
+    },
+    {
+     "w": "at.",
+     "start": 26.191,
+     "end": 26.551
+    }
+   ]
+  }
+ ]
+}
