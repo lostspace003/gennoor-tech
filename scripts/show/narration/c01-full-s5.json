@@ -1,0 +1,24 @@
+{
+ "film": "c01-full-s5",
+ "about": "Illustrated AI Foundations (C01) course video (16:9), claymation stop-motion style. Course facts from scripts/chapters-data/ai-foundations (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.8 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "Next, where AI fits in your work. Five patterns cover most of it: summarize, draft, classify, extract and transform."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "And you'll see what it's not built for, like pure prediction, or high-stakes judgment about a person."
+  }
+ ]
+}

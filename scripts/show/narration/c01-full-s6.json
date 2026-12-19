@@ -1,0 +1,29 @@
+{
+ "film": "c01-full-s6",
+ "about": "Illustrated AI Foundations (C01) course video (16:9), claymation stop-motion style. Course facts from scripts/chapters-data/ai-foundations (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.8 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "Then, what to watch. Never paste personal or confidential data into a tool you're not sure about."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "AI rarely invents a new bias. It repeats the bias that's already in old data, only faster, and at scale."
+  },
+  {
+   "id": "s6l3",
+   "pad": 0.4,
+   "text": "And when a vendor promises ninety-six percent accuracy, you'll know the question to ask: on whose data?"
+  }
+ ]
+}

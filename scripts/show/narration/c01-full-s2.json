@@ -1,0 +1,29 @@
+{
+ "film": "c01-full-s2",
+ "about": "Illustrated AI Foundations (C01) course video (16:9), claymation stop-motion style. Course facts from scripts/chapters-data/ai-foundations (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.8 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s2l1",
+   "pad": 0.4,
+   "text": "AI Foundations is a short course for people who don't code."
+  },
+  {
+   "id": "s2l2",
+   "pad": 0.4,
+   "text": "In nine short lessons, under an hour in all, it gives you a clear picture of AI: no hype, and no fear."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "Here's what you'll take away."
+  }
+ ]
+}

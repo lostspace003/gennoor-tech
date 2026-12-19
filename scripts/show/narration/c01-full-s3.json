@@ -1,0 +1,24 @@
+{
+ "film": "c01-full-s3",
+ "about": "Illustrated AI Foundations (C01) course video (16:9), claymation stop-motion style. Course facts from scripts/chapters-data/ai-foundations (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.8 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s3l1",
+   "pad": 0.4,
+   "text": "First, what AI really is. AI is the goal, machine learning is the technique, and generative AI is the wave that brought it into everyday work."
+  },
+  {
+   "id": "s3l2",
+   "pad": 0.4,
+   "text": "It isn't alive, it isn't always right, and it isn't magic."
+  }
+ ]
+}

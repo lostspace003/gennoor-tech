@@ -1,0 +1,196 @@
+{
+ "style": "Claymation stop-motion style: handmade plasticine clay figures and props with visible fingerprints, little tool marks and soft rounded chunky shapes, lit like a miniature film set with soft warm studio light and gentle real shadows, a slight shallow depth of field. Warm, friendly palette: terracotta, butter yellow, sage green, sky blue, coral pink and cream. Charming like a handmade stop-motion short film. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_office",
+   "size": "1536x1024",
+   "prompt": "A wide miniature clay film set, seen from the front at eye level, with an empty space in the middle and the floor in the lower part for characters. A cosy small clay office: a window with a clay sky and round clouds, a wooden clay desk to one side with a chunky clay laptop and a mug, a potted plant, a shelf with a few clay books, a soft rug. Warm daylight."
+  },
+  {
+   "id": "bg_stage",
+   "size": "1536x1024",
+   "prompt": "A wide miniature clay film set, seen from the front at eye level, with an empty space in the middle and the floor in the lower part for characters. A simple clay tabletop stage: a soft curved backdrop in butter yellow fading to cream, a few small clay clouds hung on wires, little clay flowers at the edges, the middle open and empty."
+  },
+  {
+   "id": "bg_blue",
+   "size": "1536x1024",
+   "prompt": "A wide miniature clay film set, seen from the front at eye level, with an empty space in the middle and the floor in the lower part for characters. A simple clay tabletop stage: a soft curved sky-blue backdrop, small clay hills in sage green at the very bottom, a clay sun in a corner, the middle open and empty."
+  },
+  {
+   "id": "bg_workbench",
+   "size": "1536x1024",
+   "prompt": "A wide miniature clay film set, seen from the front at eye level, with an empty space in the middle and the floor in the lower part for characters. A clay workshop bench seen from the front: a long wooden clay table across the bottom third, pegboard wall behind with clay hooks and a few rounded clay tools hanging, warm lamp light, the middle of the table empty."
+  },
+  {
+   "id": "bg_cork",
+   "size": "1536x1024",
+   "prompt": "A wide miniature clay film set, seen from the front at eye level, with an empty space in the middle and the floor in the lower part for characters. A clay corkboard wall in a cosy office: a big empty corkboard in the middle with a wooden frame, a desk lamp on one side, a plant on the other, warm light."
+  },
+  {
+   "id": "worker",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A clay office worker character, friendly and ordinary: short curly dark hair, round face with simple dot eyes and a small smile, a sage green sweater, mustard trousers and brown shoes. Standing in a neutral relaxed pose facing the viewer. Full body, centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "worker_confused",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same clay office worker character from this picture, with exactly the same face, hair, sage green sweater and colours, now puzzled: scratching their head with one hand, eyebrows raised, mouth to one side, shoulders up. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground.",
+   "editFrom": "worker"
+  },
+  {
+   "id": "worker_happy",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same clay office worker character from this picture, with exactly the same face, hair, sage green sweater and colours, now delighted: both arms open wide, a big smile, eyes bright. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground.",
+   "editFrom": "worker"
+  },
+  {
+   "id": "worker_point",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same clay office worker character from this picture, with exactly the same face, hair, sage green sweater and colours, now explaining something: one arm raised with the finger pointing up and to the side, a confident friendly look. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground.",
+   "editFrom": "worker"
+  },
+  {
+   "id": "worker_laptop",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same clay office worker character from this picture, with exactly the same face, hair, sage green sweater and colours, now standing and holding an open chunky clay laptop in both hands, looking at its screen with a curious smile. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground.",
+   "editFrom": "worker"
+  },
+  {
+   "id": "cowork_a",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A clay coworker character, very excited: tall, a coral pink jacket, a bun of hair, both arms thrown up, a huge open-mouthed smile. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "cowork_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A clay coworker character, sceptical: a stocky man in a sky blue shirt with a tie, arms crossed, one eyebrow raised, a doubtful frown. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "dolls",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Three clay nesting dolls standing side by side in a row, from big to small: a big terracotta one, a medium sage green one, a small butter yellow one, each with a simple happy face. Centred, all three fully visible. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "brain",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A cute squishy pink clay brain with a simple face, sleeping peacefully. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "dart",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay dartboard with one clay dart stuck far off the centre near the edge. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "wand",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay magic wand with a star on its tip and little clay sparkles. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "robot",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A cute clay robot character: a boxy cream body, round head with two big dot eyes, a little antenna with a coral ball, sage green arms, sitting and typing on a chunky clay typewriter. Full body, centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "tile",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "One blank rounded rectangular clay tile, flat and smooth on top, cream coloured with soft fingerprint texture and a slightly thicker edge, seen straight from the front. Nothing on it. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "funnel",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay funnel with a big pile of small clay paper sheets going in at the top and one neat small clay card coming out at the bottom. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "pencil",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big chunky clay pencil writing a wavy clay line on a small clay sheet of paper. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "boxes",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Three small clay sorting boxes in a row, terracotta, sage and sky blue, with small clay balls of matching colours dropping into each. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "magnet",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big red horseshoe clay magnet pulling a few small shiny clay gems out of a heap of grey clay pebbles. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "pot",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay pot spinning on a small potter's wheel, changing shape from a lump into a neat vase, with clay swirl marks. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "crystal",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay crystal ball on a little stand, cloudy inside, with a tiny question mark shape made of clay smoke. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "gavel",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay judge's gavel resting on a small clay block. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "lock",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay padlock locked onto a small clay document with a little clay ID card clipped to it. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "vendor",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A clay salesman character with a big grin, slicked hair, a mustard suit, holding up a big blank clay sign board with both hands. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "envelope",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A chunky clay email envelope, sky blue, slightly open, with a long clay letter sticking out. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "meeting",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay clipboard with three clay tick boxes and a small clay pencil. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "mug",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay coffee mug with steam, and a clay string tied in a bow around its handle like a reminder. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "page",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single blank clay sheet of paper, slightly curled at the corners, pinned with a red clay pushpin at the top, cream coloured. Nothing written on it. Front view, centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  },
+  {
+   "id": "quiz",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A clay quiz card with three clay tick marks in green and a small gold clay star sticker. Centred. Transparent background: nothing else in the image, no ground, no table, no floor, no shadow on the ground."
+  }
+ ]
+}
