@@ -1,0 +1,248 @@
+{
+ "film": "agentops-full-s3",
+ "duration": 20.637,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s3l1",
+   "text": "The first agent sorts the inbox. You build it three ways: first as a prompt agent in the Foundry portal, then in Python with the Microsoft Agent Framework, deployed as a hosted agent.",
+   "start": 0.25,
+   "end": 14.821,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "first",
+     "start": 0.43,
+     "end": 0.85
+    },
+    {
+     "w": "agent",
+     "start": 0.85,
+     "end": 1.33
+    },
+    {
+     "w": "sorts",
+     "start": 1.33,
+     "end": 1.83
+    },
+    {
+     "w": "the",
+     "start": 1.83,
+     "end": 2.17
+    },
+    {
+     "w": "inbox.",
+     "start": 2.17,
+     "end": 2.61
+    },
+    {
+     "w": "You",
+     "start": 3.39,
+     "end": 3.59
+    },
+    {
+     "w": "build",
+     "start": 3.59,
+     "end": 3.85
+    },
+    {
+     "w": "it",
+     "start": 3.85,
+     "end": 4.09
+    },
+    {
+     "w": "three",
+     "start": 4.09,
+     "end": 4.47
+    },
+    {
+     "w": "ways:",
+     "start": 4.47,
+     "end": 4.87
+    },
+    {
+     "w": "first",
+     "start": 5.55,
+     "end": 5.61
+    },
+    {
+     "w": "as",
+     "start": 5.61,
+     "end": 6.05
+    },
+    {
+     "w": "a",
+     "start": 6.05,
+     "end": 6.19
+    },
+    {
+     "w": "prompt",
+     "start": 6.19,
+     "end": 6.45
+    },
+    {
+     "w": "agent",
+     "start": 6.45,
+     "end": 6.87
+    },
+    {
+     "w": "in",
+     "start": 6.87,
+     "end": 7.21
+    },
+    {
+     "w": "the",
+     "start": 7.21,
+     "end": 7.33
+    },
+    {
+     "w": "Foundry",
+     "start": 7.33,
+     "end": 7.75
+    },
+    {
+     "w": "portal,",
+     "start": 7.75,
+     "end": 8.11
+    },
+    {
+     "w": "then",
+     "start": 8.73,
+     "end": 9.05
+    },
+    {
+     "w": "in",
+     "start": 9.05,
+     "end": 9.39
+    },
+    {
+     "w": "Python",
+     "start": 9.39,
+     "end": 9.85
+    },
+    {
+     "w": "with",
+     "start": 9.85,
+     "end": 10.53
+    },
+    {
+     "w": "the",
+     "start": 10.53,
+     "end": 10.71
+    },
+    {
+     "w": "Microsoft",
+     "start": 10.71,
+     "end": 11.27
+    },
+    {
+     "w": "Agent",
+     "start": 11.27,
+     "end": 11.79
+    },
+    {
+     "w": "Framework,",
+     "start": 11.79,
+     "end": 12.41
+    },
+    {
+     "w": "deployed",
+     "start": 12.41,
+     "end": 13.17
+    },
+    {
+     "w": "as",
+     "start": 13.17,
+     "end": 13.63
+    },
+    {
+     "w": "a",
+     "start": 13.63,
+     "end": 13.77
+    },
+    {
+     "w": "hosted",
+     "start": 13.77,
+     "end": 14.11
+    },
+    {
+     "w": "agent.",
+     "start": 14.11,
+     "end": 14.57
+    }
+   ]
+  },
+  {
+   "id": "s3l2",
+   "text": "Then you run it on forty real emails, and compare the two.",
+   "start": 15.221,
+   "end": 19.737,
+   "words": [
+    {
+     "w": "Then",
+     "start": 15.221,
+     "end": 15.561
+    },
+    {
+     "w": "you",
+     "start": 15.561,
+     "end": 15.921
+    },
+    {
+     "w": "run",
+     "start": 15.921,
+     "end": 16.141
+    },
+    {
+     "w": "it",
+     "start": 16.141,
+     "end": 16.321
+    },
+    {
+     "w": "on",
+     "start": 16.321,
+     "end": 16.621
+    },
+    {
+     "w": "forty",
+     "start": 16.621,
+     "end": 17.161
+    },
+    {
+     "w": "real",
+     "start": 17.161,
+     "end": 17.461
+    },
+    {
+     "w": "emails,",
+     "start": 17.461,
+     "end": 18.181
+    },
+    {
+     "w": "and",
+     "start": 18.181,
+     "end": 18.681
+    },
+    {
+     "w": "compare",
+     "start": 18.681,
+     "end": 19.101
+    },
+    {
+     "w": "the",
+     "start": 19.101,
+     "end": 19.381
+    },
+    {
+     "w": "two.",
+     "start": 19.381,
+     "end": 19.581
+    }
+   ]
+  }
+ ]
+}
