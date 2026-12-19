@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s3",
- "duration": 17.587,
+ "duration": 26.196,
  "sr": 44100,
  "lines": [
   {
@@ -26,7 +26,7 @@
     },
     {
      "w": "You",
-     "start": 1.83,
+     "start": 1.85,
      "end": 2.01
     },
     {
@@ -47,11 +47,11 @@
     {
      "w": "workspace",
      "start": 2.61,
-     "end": 3.07
+     "end": 3.09
     },
     {
      "w": "and",
-     "start": 3.07,
+     "start": 3.09,
      "end": 3.59
     },
     {
@@ -61,12 +61,12 @@
     },
     {
      "w": "lakehouse,",
-     "start": 3.765,
-     "end": 4.26
+     "start": 3.766,
+     "end": 4.27
     },
     {
      "w": "connect",
-     "start": 4.81,
+     "start": 4.83,
      "end": 5.05
     },
     {
@@ -87,11 +87,11 @@
     {
      "w": "shortcuts,",
      "start": 6.41,
-     "end": 6.93
+     "end": 6.91
     },
     {
      "w": "and",
-     "start": 7.45,
+     "start": 7.31,
      "end": 7.53
     },
     {
@@ -117,11 +117,11 @@
     {
      "w": "history",
      "start": 9.11,
-     "end": 9.53
+     "end": 9.55
     },
     {
      "w": "files.",
-     "start": 9.53,
+     "start": 9.55,
      "end": 9.97
     }
    ]
@@ -150,11 +150,11 @@
     {
      "w": "it,",
      "start": 12.567,
-     "end": 12.907
+     "end": 12.887
     },
     {
      "w": "step",
-     "start": 12.907,
+     "start": 12.887,
      "end": 13.187
     },
     {
@@ -179,7 +179,7 @@
     },
     {
      "w": "silver",
-     "start": 15.047,
+     "start": 15.127,
      "end": 15.347
     },
     {
@@ -196,6 +196,114 @@
      "w": "tables.",
      "start": 16.007,
      "end": 16.387
+    }
+   ]
+  },
+  {
+   "id": "s3l3",
+   "text": "Bronze is the raw data, just as it landed. Silver is cleaned up. And gold is ready for the model.",
+   "start": 17.087,
+   "end": 25.296,
+   "words": [
+    {
+     "w": "Bronze",
+     "start": 17.087,
+     "end": 17.527
+    },
+    {
+     "w": "is",
+     "start": 17.527,
+     "end": 17.947
+    },
+    {
+     "w": "the",
+     "start": 17.947,
+     "end": 18.107
+    },
+    {
+     "w": "raw",
+     "start": 18.107,
+     "end": 18.367
+    },
+    {
+     "w": "data,",
+     "start": 18.367,
+     "end": 18.747
+    },
+    {
+     "w": "just",
+     "start": 19.227,
+     "end": 19.547
+    },
+    {
+     "w": "as",
+     "start": 19.547,
+     "end": 19.867
+    },
+    {
+     "w": "it",
+     "start": 19.867,
+     "end": 20.027
+    },
+    {
+     "w": "landed.",
+     "start": 20.027,
+     "end": 20.467
+    },
+    {
+     "w": "Silver",
+     "start": 21.227,
+     "end": 21.507
+    },
+    {
+     "w": "is",
+     "start": 21.507,
+     "end": 21.847
+    },
+    {
+     "w": "cleaned",
+     "start": 21.847,
+     "end": 22.187
+    },
+    {
+     "w": "up.",
+     "start": 22.187,
+     "end": 22.567
+    },
+    {
+     "w": "And",
+     "start": 22.567,
+     "end": 23.447
+    },
+    {
+     "w": "gold",
+     "start": 23.447,
+     "end": 23.847
+    },
+    {
+     "w": "is",
+     "start": 23.847,
+     "end": 24.167
+    },
+    {
+     "w": "ready",
+     "start": 24.167,
+     "end": 24.447
+    },
+    {
+     "w": "for",
+     "start": 24.447,
+     "end": 24.727
+    },
+    {
+     "w": "the",
+     "start": 24.727,
+     "end": 24.867
+    },
+    {
+     "w": "model.",
+     "start": 24.867,
+     "end": 25.127
     }
    ]
   }

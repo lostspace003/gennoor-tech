@@ -1,7 +1,7 @@
 {
  "film": "fabric-full-s3",
- "narration": "6bdf6110ba7eb141",
- "lines": 2,
+ "narration": "a505c65dd83708bc",
+ "lines": 3,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
   "exaggeration": 0.4,
@@ -12,13 +12,14 @@
  "device": "cpu",
  "takes": {
   "s3l1": 3,
-  "s3l2": 1
+  "s3l2": 1,
+  "s3l3": 1
  },
  "imperfect": [
   {
    "line": "s3l1",
    "text": "First, the data. You set up a workspace and a lakehouse, connect data with OneLake shortcuts, and a pipeline lands five history files.",
-   "heard": "First, the data. You set up a workspace and a lake house, connect data with one lake shortcuts, and a pipeline lands five history files.",
+   "heard": "First, the data. You set up a workspace and a lake house, connect data with one -lake shortcuts, and a pipeline lands five history files.",
    "words_off": 4
   }
  ]
