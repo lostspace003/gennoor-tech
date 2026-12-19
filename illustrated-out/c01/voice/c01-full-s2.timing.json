@@ -1,0 +1,221 @@
+{
+ "film": "c01-full-s2",
+ "duration": 16.454,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s2l1",
+   "text": "AI Foundations is a short course for people who don't code.",
+   "start": 0.25,
+   "end": 4.159,
+   "words": [
+    {
+     "w": "AI",
+     "start": 0.25,
+     "end": 0.71
+    },
+    {
+     "w": "Foundations",
+     "start": 0.71,
+     "end": 1.49
+    },
+    {
+     "w": "is",
+     "start": 1.49,
+     "end": 1.79
+    },
+    {
+     "w": "a",
+     "start": 1.79,
+     "end": 1.93
+    },
+    {
+     "w": "short",
+     "start": 1.93,
+     "end": 2.15
+    },
+    {
+     "w": "course",
+     "start": 2.15,
+     "end": 2.49
+    },
+    {
+     "w": "for",
+     "start": 2.49,
+     "end": 2.75
+    },
+    {
+     "w": "people",
+     "start": 2.75,
+     "end": 3.03
+    },
+    {
+     "w": "who",
+     "start": 3.03,
+     "end": 3.29
+    },
+    {
+     "w": "don't",
+     "start": 3.29,
+     "end": 3.61
+    },
+    {
+     "w": "code.",
+     "start": 3.61,
+     "end": 3.95
+    }
+   ]
+  },
+  {
+   "id": "s2l2",
+   "text": "In nine short lessons, under an hour in all, it gives you a clear picture of AI: no hype, and no fear.",
+   "start": 4.559,
+   "end": 13.376,
+   "words": [
+    {
+     "w": "In",
+     "start": 4.559,
+     "end": 4.779
+    },
+    {
+     "w": "nine",
+     "start": 4.779,
+     "end": 5.119
+    },
+    {
+     "w": "short",
+     "start": 5.119,
+     "end": 5.479
+    },
+    {
+     "w": "lessons,",
+     "start": 5.479,
+     "end": 6.099
+    },
+    {
+     "w": "under",
+     "start": 6.599,
+     "end": 6.779
+    },
+    {
+     "w": "an",
+     "start": 6.779,
+     "end": 7.139
+    },
+    {
+     "w": "hour",
+     "start": 7.139,
+     "end": 7.459
+    },
+    {
+     "w": "in",
+     "start": 7.459,
+     "end": 7.779
+    },
+    {
+     "w": "all,",
+     "start": 7.779,
+     "end": 8.099
+    },
+    {
+     "w": "it",
+     "start": 8.579,
+     "end": 8.759
+    },
+    {
+     "w": "gives",
+     "start": 8.759,
+     "end": 8.979
+    },
+    {
+     "w": "you",
+     "start": 8.979,
+     "end": 9.239
+    },
+    {
+     "w": "a",
+     "start": 9.239,
+     "end": 9.439
+    },
+    {
+     "w": "clear",
+     "start": 9.439,
+     "end": 9.719
+    },
+    {
+     "w": "picture",
+     "start": 9.719,
+     "end": 10.099
+    },
+    {
+     "w": "of",
+     "start": 10.099,
+     "end": 10.479
+    },
+    {
+     "w": "AI:",
+     "start": 10.479,
+     "end": 10.859
+    },
+    {
+     "w": "no",
+     "start": 11.559,
+     "end": 11.699
+    },
+    {
+     "w": "hype,",
+     "start": 11.699,
+     "end": 12.119
+    },
+    {
+     "w": "and",
+     "start": 12.119,
+     "end": 12.679
+    },
+    {
+     "w": "no",
+     "start": 12.679,
+     "end": 12.839
+    },
+    {
+     "w": "fear.",
+     "start": 12.839,
+     "end": 13.179
+    }
+   ]
+  },
+  {
+   "id": "s2l3",
+   "text": "Here's what you'll take away.",
+   "start": 13.776,
+   "end": 15.554,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 13.776,
+     "end": 14.316
+    },
+    {
+     "w": "what",
+     "start": 14.316,
+     "end": 14.476
+    },
+    {
+     "w": "you'll",
+     "start": 14.476,
+     "end": 14.796
+    },
+    {
+     "w": "take",
+     "start": 14.796,
+     "end": 15.016
+    },
+    {
+     "w": "away.",
+     "start": 15.016,
+     "end": 15.376
+    }
+   ]
+  }
+ ]
+}
