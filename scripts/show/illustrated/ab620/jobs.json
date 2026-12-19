@@ -172,6 +172,20 @@
    "transparent": true,
    "editFrom": "agent",
    "prompt": "The very same small robot character from this picture, with exactly the same shape, colours, face and burnt-orange conductor's cap, leaning far out of the open window of a streamlined 1960s teal and cream train locomotive that is speeding to the right, waving happily with one arm, the cap tilting in the wind, speed lines behind the train. Seen from the side and slightly below, dynamic and joyful, the whole locomotive visible. Transparent background: nothing else in the image, no ground, no rails, no shadow on the ground."
+  },
+  {
+   "id": "agent2",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "s7_agent",
+   "prompt": "The very same small robot character from this picture, with exactly the same shape, colours, face, headphones and burnt-orange conductor's cap, but now standing upright on its own without the desk or the laptop, facing the viewer, one hand raised in a friendly wave. Full body, centred. The character is cut out on a fully transparent background: nothing else at all in the image, no scenery, no sky, no floor, no shadow."
+  },
+  {
+   "id": "train2",
+   "size": "1536x1024",
+   "transparent": true,
+   "editFrom": "thumb_hero",
+   "prompt": "The very same streamlined teal, cream and orange train from this picture, now seen exactly from the side, moving to the right: the rounded locomotive and one matching carriage, level and straight, with the same little robot character looking out of the locomotive's front side window and waving. No speed lines. The whole train visible with space around it. The character is cut out on a fully transparent background: nothing else at all in the image, no scenery, no sky, no floor, no shadow."
   }
  ]
 }
