@@ -1,0 +1,142 @@
+[
+ {
+  "id": "bg",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 78,
+  "usage": {
+   "input_tokens": 170,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 170
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5658
+  }
+ },
+ {
+  "id": "b_tools",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 108,
+  "usage": {
+   "input_tokens": 146,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 146
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5634
+  }
+ },
+ {
+  "id": "b_data",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 119,
+  "usage": {
+   "input_tokens": 147,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 147
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5635
+  }
+ },
+ {
+  "id": "b_guard",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 110,
+  "usage": {
+   "input_tokens": 150,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 150
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5638
+  }
+ },
+ {
+  "id": "b_team",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 105,
+  "usage": {
+   "input_tokens": 151,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 151
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5639
+  }
+ },
+ {
+  "id": "b_trace",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 105,
+  "usage": {
+   "input_tokens": 151,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 151
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5639
+  }
+ },
+ {
+  "id": "cracks",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 105,
+  "usage": {
+   "input_tokens": 138,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 138
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5626
+  }
+ }
+]
