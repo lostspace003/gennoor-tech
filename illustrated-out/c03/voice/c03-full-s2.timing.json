@@ -1,0 +1,188 @@
+{
+ "film": "c03-full-s2",
+ "duration": 18.501,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s2l1",
+   "text": "AI Governance, Risk and Boards is a short course for board directors, audit committees, risk officers, security chiefs and general counsel.",
+   "start": 0.25,
+   "end": 11.444,
+   "words": [
+    {
+     "w": "AI",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "Governance,",
+     "start": 0.73,
+     "end": 1.55
+    },
+    {
+     "w": "Risk",
+     "start": 2.03,
+     "end": 2.17
+    },
+    {
+     "w": "and",
+     "start": 2.17,
+     "end": 2.61
+    },
+    {
+     "w": "Boards",
+     "start": 2.61,
+     "end": 2.95
+    },
+    {
+     "w": "is",
+     "start": 2.95,
+     "end": 3.53
+    },
+    {
+     "w": "a",
+     "start": 3.53,
+     "end": 3.71
+    },
+    {
+     "w": "short",
+     "start": 3.71,
+     "end": 3.99
+    },
+    {
+     "w": "course",
+     "start": 3.99,
+     "end": 4.37
+    },
+    {
+     "w": "for",
+     "start": 4.37,
+     "end": 4.71
+    },
+    {
+     "w": "board",
+     "start": 4.71,
+     "end": 4.97
+    },
+    {
+     "w": "directors,",
+     "start": 4.97,
+     "end": 5.57
+    },
+    {
+     "w": "audit",
+     "start": 6.21,
+     "end": 6.35
+    },
+    {
+     "w": "committees,",
+     "start": 6.35,
+     "end": 6.89
+    },
+    {
+     "w": "risk",
+     "start": 7.53,
+     "end": 7.69
+    },
+    {
+     "w": "officers,",
+     "start": 7.69,
+     "end": 8.23
+    },
+    {
+     "w": "security",
+     "start": 9.01,
+     "end": 9.13
+    },
+    {
+     "w": "chiefs",
+     "start": 9.13,
+     "end": 9.75
+    },
+    {
+     "w": "and",
+     "start": 9.75,
+     "end": 10.37
+    },
+    {
+     "w": "general",
+     "start": 10.37,
+     "end": 10.75
+    },
+    {
+     "w": "counsel.",
+     "start": 10.75,
+     "end": 11.07
+    }
+   ]
+  },
+  {
+   "id": "s2l2",
+   "text": "Nine lessons, under an hour, on how a board steers AI safely.",
+   "start": 11.844,
+   "end": 17.601,
+   "words": [
+    {
+     "w": "Nine",
+     "start": 11.844,
+     "end": 12.244
+    },
+    {
+     "w": "lessons,",
+     "start": 12.244,
+     "end": 12.804
+    },
+    {
+     "w": "under",
+     "start": 12.804,
+     "end": 13.664
+    },
+    {
+     "w": "an",
+     "start": 13.664,
+     "end": 13.944
+    },
+    {
+     "w": "hour,",
+     "start": 13.944,
+     "end": 14.344
+    },
+    {
+     "w": "on",
+     "start": 14.344,
+     "end": 14.984
+    },
+    {
+     "w": "how",
+     "start": 14.984,
+     "end": 15.284
+    },
+    {
+     "w": "a",
+     "start": 15.284,
+     "end": 15.464
+    },
+    {
+     "w": "board",
+     "start": 15.464,
+     "end": 15.704
+    },
+    {
+     "w": "steers",
+     "start": 15.704,
+     "end": 16.404
+    },
+    {
+     "w": "AI",
+     "start": 16.404,
+     "end": 16.844
+    },
+    {
+     "w": "safely.",
+     "start": 16.844,
+     "end": 17.284
+    }
+   ]
+  }
+ ]
+}
