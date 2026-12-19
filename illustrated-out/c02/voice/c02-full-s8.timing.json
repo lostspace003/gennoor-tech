@@ -1,0 +1,115 @@
+{
+ "film": "c02-full-s8",
+ "duration": 7.731,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s8l1",
+   "text": "It all ends with your AI strategy on one page, with a short quiz after each chapter along the way.",
+   "start": 0.25,
+   "end": 6.831,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "all",
+     "start": 0.45,
+     "end": 0.77
+    },
+    {
+     "w": "ends",
+     "start": 0.77,
+     "end": 1.11
+    },
+    {
+     "w": "with",
+     "start": 1.11,
+     "end": 1.39
+    },
+    {
+     "w": "your",
+     "start": 1.39,
+     "end": 1.63
+    },
+    {
+     "w": "AI",
+     "start": 1.63,
+     "end": 1.99
+    },
+    {
+     "w": "strategy",
+     "start": 1.99,
+     "end": 2.49
+    },
+    {
+     "w": "on",
+     "start": 2.49,
+     "end": 2.83
+    },
+    {
+     "w": "one",
+     "start": 2.83,
+     "end": 3.13
+    },
+    {
+     "w": "page,",
+     "start": 3.13,
+     "end": 3.49
+    },
+    {
+     "w": "with",
+     "start": 3.49,
+     "end": 3.93
+    },
+    {
+     "w": "a",
+     "start": 3.93,
+     "end": 4.09
+    },
+    {
+     "w": "short",
+     "start": 4.09,
+     "end": 4.35
+    },
+    {
+     "w": "quiz",
+     "start": 4.35,
+     "end": 4.73
+    },
+    {
+     "w": "after",
+     "start": 4.73,
+     "end": 5.13
+    },
+    {
+     "w": "each",
+     "start": 5.13,
+     "end": 5.47
+    },
+    {
+     "w": "chapter",
+     "start": 5.47,
+     "end": 5.91
+    },
+    {
+     "w": "along",
+     "start": 5.91,
+     "end": 6.27
+    },
+    {
+     "w": "the",
+     "start": 6.27,
+     "end": 6.47
+    },
+    {
+     "w": "way.",
+     "start": 6.47,
+     "end": 6.67
+    }
+   ]
+  }
+ ]
+}
