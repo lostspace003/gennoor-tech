@@ -1,0 +1,326 @@
+{
+ "film": "ai500-full-s1",
+ "duration": 29.674,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1l1",
+   "text": "At Larkspur Mutual, an insurance company, one AI agent takes in every new claim, and it's doing really well.",
+   "start": 0.25,
+   "end": 10.127,
+   "words": [
+    {
+     "w": "At",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "Larkspur",
+     "start": 0.45,
+     "end": 1.17
+    },
+    {
+     "w": "Mutual,",
+     "start": 1.17,
+     "end": 1.71
+    },
+    {
+     "w": "an",
+     "start": 2.25,
+     "end": 2.29
+    },
+    {
+     "w": "insurance",
+     "start": 2.29,
+     "end": 2.81
+    },
+    {
+     "w": "company,",
+     "start": 2.81,
+     "end": 3.49
+    },
+    {
+     "w": "one",
+     "start": 4.07,
+     "end": 4.27
+    },
+    {
+     "w": "AI",
+     "start": 4.27,
+     "end": 4.79
+    },
+    {
+     "w": "agent",
+     "start": 4.79,
+     "end": 5.39
+    },
+    {
+     "w": "takes",
+     "start": 5.63,
+     "end": 5.97
+    },
+    {
+     "w": "in",
+     "start": 5.97,
+     "end": 6.23
+    },
+    {
+     "w": "every",
+     "start": 6.23,
+     "end": 6.69
+    },
+    {
+     "w": "new",
+     "start": 6.69,
+     "end": 7.01
+    },
+    {
+     "w": "claim,",
+     "start": 7.01,
+     "end": 7.41
+    },
+    {
+     "w": "and",
+     "start": 8.41,
+     "end": 8.59
+    },
+    {
+     "w": "it's",
+     "start": 8.59,
+     "end": 8.81
+    },
+    {
+     "w": "doing",
+     "start": 8.81,
+     "end": 9.01
+    },
+    {
+     "w": "really",
+     "start": 9.01,
+     "end": 9.45
+    },
+    {
+     "w": "well.",
+     "start": 9.45,
+     "end": 9.87
+    }
+   ]
+  },
+  {
+   "id": "s1l2",
+   "text": "So the business asks it for more: check the policy, assess the damage, look for fraud, pay the customer, and keep them posted.",
+   "start": 10.527,
+   "end": 20.726,
+   "words": [
+    {
+     "w": "So",
+     "start": 10.527,
+     "end": 10.907
+    },
+    {
+     "w": "the",
+     "start": 10.907,
+     "end": 11.287
+    },
+    {
+     "w": "business",
+     "start": 11.287,
+     "end": 11.707
+    },
+    {
+     "w": "asks",
+     "start": 11.707,
+     "end": 12.267
+    },
+    {
+     "w": "it",
+     "start": 12.267,
+     "end": 12.627
+    },
+    {
+     "w": "for",
+     "start": 12.627,
+     "end": 12.867
+    },
+    {
+     "w": "more:",
+     "start": 12.867,
+     "end": 13.227
+    },
+    {
+     "w": "check",
+     "start": 13.807,
+     "end": 14.087
+    },
+    {
+     "w": "the",
+     "start": 14.087,
+     "end": 14.307
+    },
+    {
+     "w": "policy,",
+     "start": 14.307,
+     "end": 14.787
+    },
+    {
+     "w": "assess",
+     "start": 15.247,
+     "end": 15.607
+    },
+    {
+     "w": "the",
+     "start": 15.607,
+     "end": 15.887
+    },
+    {
+     "w": "damage,",
+     "start": 15.887,
+     "end": 16.287
+    },
+    {
+     "w": "look",
+     "start": 16.627,
+     "end": 16.947
+    },
+    {
+     "w": "for",
+     "start": 16.947,
+     "end": 17.227
+    },
+    {
+     "w": "fraud,",
+     "start": 17.227,
+     "end": 17.587
+    },
+    {
+     "w": "pay",
+     "start": 18.007,
+     "end": 18.227
+    },
+    {
+     "w": "the",
+     "start": 18.227,
+     "end": 18.407
+    },
+    {
+     "w": "customer,",
+     "start": 18.407,
+     "end": 18.787
+    },
+    {
+     "w": "and",
+     "start": 18.787,
+     "end": 19.447
+    },
+    {
+     "w": "keep",
+     "start": 19.447,
+     "end": 19.687
+    },
+    {
+     "w": "them",
+     "start": 19.687,
+     "end": 19.987
+    },
+    {
+     "w": "posted.",
+     "start": 19.987,
+     "end": 20.387
+    }
+   ]
+  },
+  {
+   "id": "s1l3",
+   "text": "But one agent can't carry all of that. A soloist, however brilliant, can't play a whole symphony.",
+   "start": 21.126,
+   "end": 28.774,
+   "words": [
+    {
+     "w": "But",
+     "start": 21.126,
+     "end": 21.326
+    },
+    {
+     "w": "one",
+     "start": 21.326,
+     "end": 21.646
+    },
+    {
+     "w": "agent",
+     "start": 21.646,
+     "end": 22.086
+    },
+    {
+     "w": "can't",
+     "start": 22.086,
+     "end": 22.726
+    },
+    {
+     "w": "carry",
+     "start": 22.726,
+     "end": 23.066
+    },
+    {
+     "w": "all",
+     "start": 23.066,
+     "end": 23.406
+    },
+    {
+     "w": "of",
+     "start": 23.406,
+     "end": 23.586
+    },
+    {
+     "w": "that.",
+     "start": 23.586,
+     "end": 23.946
+    },
+    {
+     "w": "A",
+     "start": 24.506,
+     "end": 24.686
+    },
+    {
+     "w": "soloist,",
+     "start": 24.686,
+     "end": 25.326
+    },
+    {
+     "w": "however",
+     "start": 25.506,
+     "end": 25.746
+    },
+    {
+     "w": "brilliant,",
+     "start": 25.746,
+     "end": 26.286
+    },
+    {
+     "w": "can't",
+     "start": 26.886,
+     "end": 27.266
+    },
+    {
+     "w": "play",
+     "start": 27.266,
+     "end": 27.526
+    },
+    {
+     "w": "a",
+     "start": 27.526,
+     "end": 27.726
+    },
+    {
+     "w": "whole",
+     "start": 27.726,
+     "end": 28.006
+    },
+    {
+     "w": "symphony.",
+     "start": 28.006,
+     "end": 28.586
+    }
+   ]
+  }
+ ]
+}
