@@ -1,0 +1,198 @@
+{
+ "film": "fabric-full-s4",
+ "duration": 15.326,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s4l1",
+   "text": "Next, the model. Two models go head to head in an MLflow experiment.",
+   "start": 0.25,
+   "end": 5.952,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 0.25,
+     "end": 0.69
+    },
+    {
+     "w": "the",
+     "start": 1.17,
+     "end": 1.21
+    },
+    {
+     "w": "model.",
+     "start": 1.21,
+     "end": 1.57
+    },
+    {
+     "w": "Two",
+     "start": 2.23,
+     "end": 2.41
+    },
+    {
+     "w": "models",
+     "start": 2.41,
+     "end": 2.77
+    },
+    {
+     "w": "go",
+     "start": 2.77,
+     "end": 3.09
+    },
+    {
+     "w": "head",
+     "start": 3.09,
+     "end": 3.37
+    },
+    {
+     "w": "to",
+     "start": 3.37,
+     "end": 3.59
+    },
+    {
+     "w": "head",
+     "start": 3.59,
+     "end": 3.83
+    },
+    {
+     "w": "in",
+     "start": 3.83,
+     "end": 4.15
+    },
+    {
+     "w": "an",
+     "start": 4.15,
+     "end": 4.35
+    },
+    {
+     "w": "MLflow",
+     "start": 4.35,
+     "end": 5.03
+    },
+    {
+     "w": "experiment.",
+     "start": 5.03,
+     "end": 5.53
+    }
+   ]
+  },
+  {
+   "id": "s4l2",
+   "text": "The better one beats the simple baseline, and it's registered as a versioned model, so you always know which one is running.",
+   "start": 6.352,
+   "end": 14.426,
+   "words": [
+    {
+     "w": "The",
+     "start": 6.352,
+     "end": 6.552
+    },
+    {
+     "w": "better",
+     "start": 6.552,
+     "end": 6.892
+    },
+    {
+     "w": "one",
+     "start": 6.892,
+     "end": 7.232
+    },
+    {
+     "w": "beats",
+     "start": 7.232,
+     "end": 7.612
+    },
+    {
+     "w": "the",
+     "start": 7.612,
+     "end": 7.852
+    },
+    {
+     "w": "simple",
+     "start": 7.852,
+     "end": 8.312
+    },
+    {
+     "w": "baseline,",
+     "start": 8.312,
+     "end": 8.872
+    },
+    {
+     "w": "and",
+     "start": 8.872,
+     "end": 9.512
+    },
+    {
+     "w": "it's",
+     "start": 9.512,
+     "end": 9.752
+    },
+    {
+     "w": "registered",
+     "start": 9.752,
+     "end": 10.192
+    },
+    {
+     "w": "as",
+     "start": 10.192,
+     "end": 10.652
+    },
+    {
+     "w": "a",
+     "start": 10.652,
+     "end": 10.812
+    },
+    {
+     "w": "versioned",
+     "start": 10.812,
+     "end": 11.372
+    },
+    {
+     "w": "model,",
+     "start": 11.372,
+     "end": 11.692
+    },
+    {
+     "w": "so",
+     "start": 11.932,
+     "end": 12.232
+    },
+    {
+     "w": "you",
+     "start": 12.232,
+     "end": 12.412
+    },
+    {
+     "w": "always",
+     "start": 12.412,
+     "end": 12.792
+    },
+    {
+     "w": "know",
+     "start": 12.792,
+     "end": 13.132
+    },
+    {
+     "w": "which",
+     "start": 13.132,
+     "end": 13.392
+    },
+    {
+     "w": "one",
+     "start": 13.392,
+     "end": 13.652
+    },
+    {
+     "w": "is",
+     "start": 13.652,
+     "end": 13.912
+    },
+    {
+     "w": "running.",
+     "start": 13.912,
+     "end": 14.172
+    }
+   ]
+  }
+ ]
+}
