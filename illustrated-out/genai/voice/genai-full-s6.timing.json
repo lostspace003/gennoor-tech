@@ -1,0 +1,233 @@
+{
+ "film": "genai-full-s6",
+ "duration": 21.007,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "Level six is RAG: the assistant answers from your own documents, the runbooks, and shows you its source.",
+   "start": 0.25,
+   "end": 9.518,
+   "words": [
+    {
+     "w": "Level",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "six",
+     "start": 0.63,
+     "end": 1.01
+    },
+    {
+     "w": "is",
+     "start": 1.01,
+     "end": 1.53
+    },
+    {
+     "w": "RAG:",
+     "start": 1.53,
+     "end": 1.91
+    },
+    {
+     "w": "the",
+     "start": 2.61,
+     "end": 2.81
+    },
+    {
+     "w": "assistant",
+     "start": 2.81,
+     "end": 3.15
+    },
+    {
+     "w": "answers",
+     "start": 3.15,
+     "end": 3.95
+    },
+    {
+     "w": "from",
+     "start": 3.95,
+     "end": 4.37
+    },
+    {
+     "w": "your",
+     "start": 4.37,
+     "end": 4.55
+    },
+    {
+     "w": "own",
+     "start": 4.55,
+     "end": 4.81
+    },
+    {
+     "w": "documents,",
+     "start": 4.81,
+     "end": 5.33
+    },
+    {
+     "w": "the",
+     "start": 6.33,
+     "end": 6.39
+    },
+    {
+     "w": "runbooks,",
+     "start": 6.39,
+     "end": 6.93
+    },
+    {
+     "w": "and",
+     "start": 6.93,
+     "end": 7.89
+    },
+    {
+     "w": "shows",
+     "start": 7.89,
+     "end": 8.21
+    },
+    {
+     "w": "you",
+     "start": 8.21,
+     "end": 8.53
+    },
+    {
+     "w": "its",
+     "start": 8.53,
+     "end": 8.81
+    },
+    {
+     "w": "source.",
+     "start": 8.81,
+     "end": 9.15
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "And level seven, the final level: guardrails and an audit trail, so it stays within bounds, and you can see every step it took.",
+   "start": 9.918,
+   "end": 20.107,
+   "words": [
+    {
+     "w": "And",
+     "start": 9.918,
+     "end": 10.158
+    },
+    {
+     "w": "level",
+     "start": 10.158,
+     "end": 10.478
+    },
+    {
+     "w": "seven,",
+     "start": 10.527,
+     "end": 10.968
+    },
+    {
+     "w": "the",
+     "start": 11.458,
+     "end": 11.578
+    },
+    {
+     "w": "final",
+     "start": 11.578,
+     "end": 11.938
+    },
+    {
+     "w": "level:",
+     "start": 11.938,
+     "end": 12.318
+    },
+    {
+     "w": "guardrails",
+     "start": 12.374,
+     "end": 12.878
+    },
+    {
+     "w": "and",
+     "start": 13.438,
+     "end": 14.118
+    },
+    {
+     "w": "an",
+     "start": 14.118,
+     "end": 14.278
+    },
+    {
+     "w": "audit",
+     "start": 14.278,
+     "end": 14.618
+    },
+    {
+     "w": "trail,",
+     "start": 14.618,
+     "end": 15.058
+    },
+    {
+     "w": "so",
+     "start": 15.538,
+     "end": 15.858
+    },
+    {
+     "w": "it",
+     "start": 15.858,
+     "end": 16.138
+    },
+    {
+     "w": "stays",
+     "start": 16.138,
+     "end": 16.458
+    },
+    {
+     "w": "within",
+     "start": 16.458,
+     "end": 16.878
+    },
+    {
+     "w": "bounds,",
+     "start": 16.878,
+     "end": 17.218
+    },
+    {
+     "w": "and",
+     "start": 17.218,
+     "end": 17.858
+    },
+    {
+     "w": "you",
+     "start": 17.858,
+     "end": 18.018
+    },
+    {
+     "w": "can",
+     "start": 18.018,
+     "end": 18.198
+    },
+    {
+     "w": "see",
+     "start": 18.198,
+     "end": 18.538
+    },
+    {
+     "w": "every",
+     "start": 18.538,
+     "end": 19.158
+    },
+    {
+     "w": "step",
+     "start": 19.158,
+     "end": 19.418
+    },
+    {
+     "w": "it",
+     "start": 19.418,
+     "end": 19.638
+    },
+    {
+     "w": "took.",
+     "start": 19.638,
+     "end": 19.858
+    }
+   ]
+  }
+ ]
+}
