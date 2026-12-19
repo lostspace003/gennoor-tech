@@ -1,0 +1,26 @@
+{
+ "film": "agentops-full-s7",
+ "narration": "e4564285d343a382",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s7l1": 1,
+  "s7l2": 1,
+  "s7l3": 3
+ },
+ "imperfect": [
+  {
+   "line": "s7l3",
+   "text": "It's forty-five lessons, over five hours, with quizzes along the way.",
+   "heard": "It's 45 lessons over 5 hours with quizzes along the way.",
+   "words_off": 3
+  }
+ ]
+}
