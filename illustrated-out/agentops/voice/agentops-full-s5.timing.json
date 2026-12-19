@@ -1,0 +1,233 @@
+{
+ "film": "agentops-full-s5",
+ "duration": 20.043,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "Then an invoice agent turns supplier PDFs into clean data, and anything above a set amount goes to a person.",
+   "start": 0.25,
+   "end": 8.832,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "an",
+     "start": 0.93,
+     "end": 1.11
+    },
+    {
+     "w": "invoice",
+     "start": 1.11,
+     "end": 1.59
+    },
+    {
+     "w": "agent",
+     "start": 1.59,
+     "end": 2.13
+    },
+    {
+     "w": "turns",
+     "start": 2.13,
+     "end": 2.75
+    },
+    {
+     "w": "supplier",
+     "start": 2.75,
+     "end": 3.35
+    },
+    {
+     "w": "PDFs",
+     "start": 3.35,
+     "end": 4.11
+    },
+    {
+     "w": "into",
+     "start": 4.11,
+     "end": 4.35
+    },
+    {
+     "w": "clean",
+     "start": 4.35,
+     "end": 4.65
+    },
+    {
+     "w": "data,",
+     "start": 4.65,
+     "end": 5.07
+    },
+    {
+     "w": "and",
+     "start": 5.07,
+     "end": 5.77
+    },
+    {
+     "w": "anything",
+     "start": 5.77,
+     "end": 6.23
+    },
+    {
+     "w": "above",
+     "start": 6.23,
+     "end": 6.67
+    },
+    {
+     "w": "a",
+     "start": 6.67,
+     "end": 6.87
+    },
+    {
+     "w": "set",
+     "start": 6.87,
+     "end": 7.05
+    },
+    {
+     "w": "amount",
+     "start": 7.05,
+     "end": 7.47
+    },
+    {
+     "w": "goes",
+     "start": 7.47,
+     "end": 7.97
+    },
+    {
+     "w": "to",
+     "start": 7.97,
+     "end": 8.23
+    },
+    {
+     "w": "a",
+     "start": 8.23,
+     "end": 8.35
+    },
+    {
+     "w": "person.",
+     "start": 8.35,
+     "end": 8.57
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "And a collections agent, built on the Claude Agent SDK, drafts every chase email into an approval queue. It never sends one.",
+   "start": 9.232,
+   "end": 19.142,
+   "words": [
+    {
+     "w": "And",
+     "start": 9.232,
+     "end": 9.432
+    },
+    {
+     "w": "a",
+     "start": 9.432,
+     "end": 9.592
+    },
+    {
+     "w": "collections",
+     "start": 9.592,
+     "end": 10.012
+    },
+    {
+     "w": "agent,",
+     "start": 10.012,
+     "end": 10.572
+    },
+    {
+     "w": "built",
+     "start": 10.572,
+     "end": 11.132
+    },
+    {
+     "w": "on",
+     "start": 11.132,
+     "end": 11.532
+    },
+    {
+     "w": "the",
+     "start": 11.532,
+     "end": 11.712
+    },
+    {
+     "w": "Claude",
+     "start": 11.712,
+     "end": 12.012
+    },
+    {
+     "w": "Agent",
+     "start": 12.012,
+     "end": 12.472
+    },
+    {
+     "w": "SDK,",
+     "start": 12.472,
+     "end": 13.232
+    },
+    {
+     "w": "drafts",
+     "start": 13.232,
+     "end": 14.112
+    },
+    {
+     "w": "every",
+     "start": 14.112,
+     "end": 14.632
+    },
+    {
+     "w": "chase",
+     "start": 14.632,
+     "end": 14.952
+    },
+    {
+     "w": "email",
+     "start": 14.952,
+     "end": 15.432
+    },
+    {
+     "w": "into",
+     "start": 15.432,
+     "end": 15.912
+    },
+    {
+     "w": "an",
+     "start": 15.912,
+     "end": 16.092
+    },
+    {
+     "w": "approval",
+     "start": 16.092,
+     "end": 16.432
+    },
+    {
+     "w": "queue.",
+     "start": 16.432,
+     "end": 16.912
+    },
+    {
+     "w": "It",
+     "start": 17.732,
+     "end": 17.992
+    },
+    {
+     "w": "never",
+     "start": 17.992,
+     "end": 18.252
+    },
+    {
+     "w": "sends",
+     "start": 18.252,
+     "end": 18.612
+    },
+    {
+     "w": "one.",
+     "start": 18.612,
+     "end": 18.952
+    }
+   ]
+  }
+ ]
+}
