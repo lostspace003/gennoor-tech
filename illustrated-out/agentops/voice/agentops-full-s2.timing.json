@@ -1,6 +1,6 @@
 {
  "film": "agentops-full-s2",
- "duration": 13.47,
+ "duration": 20.603,
  "sr": 44100,
  "lines": [
   {
@@ -17,11 +17,11 @@
     {
      "w": "Agents",
      "start": 0.71,
-     "end": 1.19
+     "end": 1.17
     },
     {
      "w": "That",
-     "start": 1.19,
+     "start": 1.17,
      "end": 1.51
     },
     {
@@ -57,11 +57,11 @@
     {
      "w": "agents",
      "start": 3.85,
-     "end": 4.35
+     "end": 4.33
     },
     {
      "w": "that",
-     "start": 4.35,
+     "start": 4.33,
      "end": 4.61
     },
     {
@@ -82,11 +82,11 @@
     {
      "w": "work,",
      "start": 5.19,
-     "end": 5.53
+     "end": 5.51
     },
     {
      "w": "with",
-     "start": 5.53,
+     "start": 5.51,
      "end": 6.09
     },
     {
@@ -133,44 +133,132 @@
   },
   {
    "id": "s2l2",
-   "text": "And a person still approves what matters.",
+   "text": "One firm, four agents, and a whole week of work, from Monday's inbox to Monday's report.",
    "start": 9.904,
-   "end": 12.57,
+   "end": 16.637,
    "words": [
     {
-     "w": "And",
+     "w": "One",
      "start": 9.904,
-     "end": 10.124
+     "end": 10.204
+    },
+    {
+     "w": "firm,",
+     "start": 10.204,
+     "end": 10.604
+    },
+    {
+     "w": "four",
+     "start": 10.944,
+     "end": 11.184
+    },
+    {
+     "w": "agents,",
+     "start": 11.184,
+     "end": 11.664
+    },
+    {
+     "w": "and",
+     "start": 12.004,
+     "end": 12.284
     },
     {
      "w": "a",
-     "start": 10.124,
-     "end": 10.244
+     "start": 12.284,
+     "end": 12.404
+    },
+    {
+     "w": "whole",
+     "start": 12.404,
+     "end": 12.644
+    },
+    {
+     "w": "week",
+     "start": 12.644,
+     "end": 12.924
+    },
+    {
+     "w": "of",
+     "start": 12.924,
+     "end": 13.104
+    },
+    {
+     "w": "work,",
+     "start": 13.104,
+     "end": 13.444
+    },
+    {
+     "w": "from",
+     "start": 13.884,
+     "end": 14.144
+    },
+    {
+     "w": "Monday's",
+     "start": 14.144,
+     "end": 14.664
+    },
+    {
+     "w": "inbox",
+     "start": 14.664,
+     "end": 15.004
+    },
+    {
+     "w": "to",
+     "start": 15.004,
+     "end": 15.584
+    },
+    {
+     "w": "Monday's",
+     "start": 15.584,
+     "end": 16.024
+    },
+    {
+     "w": "report.",
+     "start": 16.024,
+     "end": 16.304
+    }
+   ]
+  },
+  {
+   "id": "s2l3",
+   "text": "And a person still approves what matters.",
+   "start": 17.037,
+   "end": 19.703,
+   "words": [
+    {
+     "w": "And",
+     "start": 17.037,
+     "end": 17.257
+    },
+    {
+     "w": "a",
+     "start": 17.257,
+     "end": 17.377
     },
     {
      "w": "person",
-     "start": 10.244,
-     "end": 10.564
+     "start": 17.377,
+     "end": 17.697
     },
     {
      "w": "still",
-     "start": 10.564,
-     "end": 10.984
+     "start": 17.697,
+     "end": 18.117
     },
     {
      "w": "approves",
-     "start": 10.984,
-     "end": 11.404
+     "start": 18.117,
+     "end": 18.537
     },
     {
      "w": "what",
-     "start": 11.404,
-     "end": 11.824
+     "start": 18.537,
+     "end": 18.957
     },
     {
      "w": "matters.",
-     "start": 11.824,
-     "end": 12.244
+     "start": 18.957,
+     "end": 19.377
     }
    ]
   }
