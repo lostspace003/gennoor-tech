@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s5",
- "duration": 13.904,
+ "duration": 18.068,
  "sr": 44100,
  "lines": [
   {
@@ -103,64 +103,137 @@
   },
   {
    "id": "s5l2",
-   "text": "And every night, a batch pipeline scores the open orders again.",
+   "text": "So the score is there while the customer is still at the checkout.",
    "start": 8.228,
-   "end": 13.004,
+   "end": 11.992,
    "words": [
     {
-     "w": "And",
+     "w": "So",
      "start": 8.228,
      "end": 8.408
     },
     {
-     "w": "every",
-     "start": 8.408,
-     "end": 8.688
+     "w": "the",
+     "start": 8.568,
+     "end": 8.568
     },
     {
-     "w": "night,",
-     "start": 8.688,
-     "end": 9.048
+     "w": "score",
+     "start": 8.568,
+     "end": 8.848
     },
     {
-     "w": "a",
-     "start": 9.448,
-     "end": 9.608
+     "w": "is",
+     "start": 8.848,
+     "end": 9.088
     },
     {
-     "w": "batch",
-     "start": 9.608,
-     "end": 9.948
+     "w": "there",
+     "start": 9.088,
+     "end": 9.488
     },
     {
-     "w": "pipeline",
-     "start": 9.948,
-     "end": 10.628
+     "w": "while",
+     "start": 9.488,
+     "end": 9.888
     },
     {
-     "w": "scores",
-     "start": 10.628,
+     "w": "the",
+     "start": 9.888,
+     "end": 10.068
+    },
+    {
+     "w": "customer",
+     "start": 10.068,
+     "end": 10.368
+    },
+    {
+     "w": "is",
+     "start": 10.368,
+     "end": 10.648
+    },
+    {
+     "w": "still",
+     "start": 10.648,
+     "end": 10.908
+    },
+    {
+     "w": "at",
+     "start": 10.908,
      "end": 11.188
     },
     {
      "w": "the",
      "start": 11.188,
-     "end": 11.468
+     "end": 11.348
+    },
+    {
+     "w": "checkout.",
+     "start": 11.348,
+     "end": 11.588
+    }
+   ]
+  },
+  {
+   "id": "s5l3",
+   "text": "And every night, a batch pipeline scores the open orders again.",
+   "start": 12.392,
+   "end": 17.168,
+   "words": [
+    {
+     "w": "And",
+     "start": 12.392,
+     "end": 12.572
+    },
+    {
+     "w": "every",
+     "start": 12.572,
+     "end": 12.852
+    },
+    {
+     "w": "night,",
+     "start": 12.852,
+     "end": 13.212
+    },
+    {
+     "w": "a",
+     "start": 13.612,
+     "end": 13.772
+    },
+    {
+     "w": "batch",
+     "start": 13.772,
+     "end": 14.112
+    },
+    {
+     "w": "pipeline",
+     "start": 14.112,
+     "end": 14.792
+    },
+    {
+     "w": "scores",
+     "start": 14.792,
+     "end": 15.352
+    },
+    {
+     "w": "the",
+     "start": 15.352,
+     "end": 15.632
     },
     {
      "w": "open",
-     "start": 11.468,
-     "end": 11.808
+     "start": 15.632,
+     "end": 15.972
     },
     {
      "w": "orders",
-     "start": 11.808,
-     "end": 12.228
+     "start": 15.972,
+     "end": 16.392
     },
     {
      "w": "again.",
-     "start": 12.228,
-     "end": 12.748
+     "start": 16.392,
+     "end": 16.912
     }
    ]
   }
