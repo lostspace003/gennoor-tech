@@ -36,7 +36,7 @@ jobs:
           node scripts/show/illustrated/draw.mjs illustrated-out/$FILM/art $IDS
           git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A illustrated-out && git commit -qm "Illustrated $FILM: pictures (temporary, not for main)" || exit 0
-          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
 
   voice:
     runs-on: ubuntu-latest
@@ -68,4 +68,4 @@ jobs:
           cp scripts/show/.work/$NAME.voice.wav scripts/show/.work/$NAME.timing.json scripts/show/.work/$NAME.voice.report.json illustrated-out/$FILM/voice/
           git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A illustrated-out && git commit -qm "$NAME: voice (temporary, not for main)"
-          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
