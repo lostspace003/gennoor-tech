@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s1",
- "duration": 15.836,
+ "duration": 19.703,
  "sr": 44100,
  "lines": [
   {
@@ -17,16 +17,16 @@
     {
      "w": "orders",
      "start": 0.51,
-     "end": 1.01
+     "end": 1.03
     },
     {
      "w": "arrive",
-     "start": 1.01,
-     "end": 1.69
+     "start": 1.03,
+     "end": 1.67
     },
     {
      "w": "all",
-     "start": 1.69,
+     "start": 1.67,
      "end": 2.19
     },
     {
@@ -96,109 +96,162 @@
   },
   {
    "id": "s1l3",
-   "text": "What if a model scored every order the moment it arrived, and a live dashboard showed you what it found?",
+   "text": "By then, the moment to act has already passed.",
    "start": 7.268,
-   "end": 14.936,
+   "end": 10.735,
    "words": [
     {
-     "w": "What",
+     "w": "By",
      "start": 7.268,
-     "end": 7.548
+     "end": 7.528
     },
     {
-     "w": "if",
-     "start": 7.548,
-     "end": 7.748
-    },
-    {
-     "w": "a",
-     "start": 7.748,
-     "end": 8.008
-    },
-    {
-     "w": "model",
-     "start": 8.008,
-     "end": 8.208
-    },
-    {
-     "w": "scored",
-     "start": 8.208,
-     "end": 8.648
-    },
-    {
-     "w": "every",
-     "start": 8.648,
-     "end": 9.228
-    },
-    {
-     "w": "order",
-     "start": 9.228,
-     "end": 9.768
+     "w": "then,",
+     "start": 7.528,
+     "end": 7.888
     },
     {
      "w": "the",
-     "start": 9.768,
-     "end": 10.268
+     "start": 8.348,
+     "end": 8.388
     },
     {
      "w": "moment",
-     "start": 10.268,
-     "end": 10.568
+     "start": 8.388,
+     "end": 8.708
     },
     {
-     "w": "it",
-     "start": 10.568,
-     "end": 10.928
+     "w": "to",
+     "start": 8.708,
+     "end": 8.948
     },
     {
-     "w": "arrived,",
-     "start": 10.928,
-     "end": 11.408
+     "w": "act",
+     "start": 8.948,
+     "end": 9.248
     },
     {
-     "w": "and",
-     "start": 11.408,
-     "end": 12.168
+     "w": "has",
+     "start": 9.248,
+     "end": 9.468
+    },
+    {
+     "w": "already",
+     "start": 9.468,
+     "end": 9.968
+    },
+    {
+     "w": "passed.",
+     "start": 9.968,
+     "end": 10.408
+    }
+   ]
+  },
+  {
+   "id": "s1l4",
+   "text": "What if a model scored every order the moment it arrived, and a live dashboard showed you what it found?",
+   "start": 11.135,
+   "end": 18.803,
+   "words": [
+    {
+     "w": "What",
+     "start": 11.135,
+     "end": 11.415
+    },
+    {
+     "w": "if",
+     "start": 11.415,
+     "end": 11.615
     },
     {
      "w": "a",
-     "start": 12.168,
-     "end": 12.308
+     "start": 11.615,
+     "end": 11.875
     },
     {
-     "w": "live",
-     "start": 12.308,
-     "end": 12.548
+     "w": "model",
+     "start": 11.875,
+     "end": 12.055
     },
     {
-     "w": "dashboard",
-     "start": 12.548,
-     "end": 13.028
+     "w": "scored",
+     "start": 12.055,
+     "end": 12.515
     },
     {
-     "w": "showed",
-     "start": 13.028,
-     "end": 13.488
+     "w": "every",
+     "start": 12.515,
+     "end": 13.095
     },
     {
-     "w": "you",
-     "start": 13.488,
-     "end": 13.788
+     "w": "order",
+     "start": 13.095,
+     "end": 13.635
     },
     {
-     "w": "what",
-     "start": 13.788,
-     "end": 14.168
+     "w": "the",
+     "start": 13.635,
+     "end": 14.135
+    },
+    {
+     "w": "moment",
+     "start": 14.135,
+     "end": 14.435
     },
     {
      "w": "it",
-     "start": 14.168,
-     "end": 14.348
+     "start": 14.435,
+     "end": 14.795
+    },
+    {
+     "w": "arrived,",
+     "start": 14.795,
+     "end": 15.295
+    },
+    {
+     "w": "and",
+     "start": 15.295,
+     "end": 16.035
+    },
+    {
+     "w": "a",
+     "start": 16.035,
+     "end": 16.175
+    },
+    {
+     "w": "live",
+     "start": 16.175,
+     "end": 16.415
+    },
+    {
+     "w": "dashboard",
+     "start": 16.415,
+     "end": 16.895
+    },
+    {
+     "w": "showed",
+     "start": 16.895,
+     "end": 17.355
+    },
+    {
+     "w": "you",
+     "start": 17.355,
+     "end": 17.655
+    },
+    {
+     "w": "what",
+     "start": 17.655,
+     "end": 18.035
+    },
+    {
+     "w": "it",
+     "start": 18.035,
+     "end": 18.215
     },
     {
      "w": "found?",
-     "start": 14.348,
-     "end": 14.648
+     "start": 18.215,
+     "end": 18.515
     }
    ]
   }
