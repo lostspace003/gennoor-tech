@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'ab-620-exam-update-study-guide',
+    title: 'Exam AB-620 Update Study Plan',
+    excerpt: 'Learn what changed in Microsoft Exam AB-620, how the skills weighting moved, and why teams should use the current study guide.',
+    tldr: 'Microsoft changed the skills measured for Exam AB-620, the exam for the Microsoft Certified: AI Agent Builder Associate credential, on December 18, 2026 and is updating the exam to the Microsoft Copilot harness. Anyone preparing now should use the current study guide, rebalance study time toward planning, configuration, testing, and management, remove dropped topics, and check older Standard harness materials carefully before relying on them.',
+    author: 'Gennoor Tech',
+    date: '2026-12-19',
+    readTime: '8 min read',
+    category: 'Microsoft AI',
+    tags: ['Microsoft', 'Copilot Studio', 'AI Agents', 'Education', 'AI Planning', 'Agent Testing'],
+    hashtags: ['#AB620', '#MicrosoftAI', '#CopilotStudio', '#AIAgents', '#CertificationPrep'],
+    coverColor: '#2F2A1F',
+    icon: '🎓',
+  },
+  {
     slug: 'anthropic-analytics-chat-claude-usage',
     title: 'Claude Reporting and Analytics for Managers: How to Track Adoption, Cost, and Workflow Friction',
     excerpt: 'Learn how Anthropic’s Claude reporting and Analytics Chat help managers track adoption, cost, friction, and reporting limits. The article also explains the application programming interface, or API, used for cost reporting.',
@@ -1417,6 +1431,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'ab-620-exam-update-study-guide': () => import('./content/ab-620-exam-update-study-guide'),
   'anthropic-analytics-chat-claude-usage': () => import('./content/anthropic-analytics-chat-claude-usage'),
   'local-ai-laptops-vs-cloud-workloads': () => import('./content/local-ai-laptops-vs-cloud-workloads'),
   'coding-assistants-vs-ai-agents-at-work': () => import('./content/coding-assistants-vs-ai-agents-at-work'),
