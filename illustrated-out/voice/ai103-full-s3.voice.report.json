@@ -1,0 +1,53 @@
+{
+ "film": "ai103-full-s3",
+ "narration": "cd74211ec9eed3a6",
+ "lines": 6,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s3l1": 1,
+  "s3l2": 3,
+  "s3l3": 3,
+  "s3l4": 3,
+  "s3l5": 3,
+  "s3l6": 3
+ },
+ "imperfect": [
+  {
+   "line": "s3l2",
+   "text": "In module one, it's a chat app in Python on Microsoft Foundry, with tools, file search and guardrails.",
+   "heard": "In module 1, it's a chat app in Python on Microsoft Foundry with tools, file search and guardrails.",
+   "words_off": 1
+  },
+  {
+   "line": "s3l3",
+   "text": "In module two, it becomes an agent that acts, with custom tools, an MCP server, workflows and a team of agents.",
+   "heard": "In module 2, it becomes an agent that acts with custom tools, an MCP server, workflows and a team of agents.",
+   "words_off": 1
+  },
+  {
+   "line": "s3l4",
+   "text": "In module three, it gets ears and a voice: it listens, speaks, answers the phone and translates.",
+   "heard": "In Module 3, it gets ears and a voice, it listens, speaks, answers the phone and translates.",
+   "words_off": 1
+  },
+  {
+   "line": "s3l5",
+   "text": "In module four, it gets eyes, and reads photos, invoices, recorded calls and a whole archive of documents.",
+   "heard": "In module 4, it gets eyes and reads photos, invoices, recorded calls and a whole archive of documents.",
+   "words_off": 1
+  },
+  {
+   "line": "s3l6",
+   "text": "And in module five, it goes to production, with its own identity and a pipeline that ships every change.",
+   "heard": "And in module 5, it goes to production with its own identity and a pipeline that ships every change.",
+   "words_off": 1
+  }
+ ]
+}
