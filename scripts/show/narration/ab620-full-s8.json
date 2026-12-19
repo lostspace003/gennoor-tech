@@ -1,0 +1,26 @@
+{
+ "film": "ab620-full-s8",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s8l1",
+   "pad": 0.4,
+   "text": "Our A B six twenty course rides the whole line with you, station by station, and gets you ready for all three parts of the exam.",
+   "words": "Our AB-620 course rides the whole line with you, station by station, and gets you ready for all three parts of the exam."
+  },
+  {
+   "id": "s8l2",
+   "pad": 0.4,
+   "text": "The whole course is on our YouTube channel, lesson by lesson. Subscribe, and open the A B six twenty playlist.",
+   "words": "The whole course is on our YouTube channel, lesson by lesson. Subscribe, and open the AB-620 playlist."
+  }
+ ]
+}

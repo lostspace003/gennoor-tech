@@ -1,0 +1,30 @@
+{
+ "film": "ab620-full-s5",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "The second station is integrating and extending, which means connecting the agent to your real systems."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "Connectors and M C P servers become its tools, and Foundry I Q and Fabric I Q bring in your company's own data.",
+   "words": "Connectors and MCP servers become its tools, and Foundry IQ and Fabric IQ bring in your company's own data."
+  },
+  {
+   "id": "s5l3",
+   "pad": 0.4,
+   "text": "And when one agent isn't enough, several agents can work together as a team, each one doing the part it's best at."
+  }
+ ]
+}

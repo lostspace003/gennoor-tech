@@ -1,0 +1,29 @@
+{
+ "film": "ab620-full-s1",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "Every morning, the same questions fly in: where is my order, how many leave days do I have, how do I raise a request?"
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "Someone on your team answers each one by hand, and by the next morning, they're all back again."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "Now imagine an agent that answers them for you, right inside Microsoft Teams, and doesn't just chat, but gets the work done."
+  }
+ ]
+}

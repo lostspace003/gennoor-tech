@@ -1,0 +1,35 @@
+{
+ "film": "ab620-full-s2",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s2l1",
+   "pad": 0.4,
+   "text": "The good news is, you can build that agent yourself, in Microsoft Copilot Studio, right in your browser."
+  },
+  {
+   "id": "s2l2",
+   "pad": 0.4,
+   "text": "You give it instructions, so it knows its job, knowledge, so its answers come from your own documents, and tools, so it can act."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "And to build it properly, for a real company, Microsoft has an exam made just for this, called A B six twenty.",
+   "words": "And to build it properly, for a real company, Microsoft has an exam made just for this, called AB-620."
+  },
+  {
+   "id": "s2l4",
+   "pad": 0.4,
+   "text": "Pass it, and you're a Microsoft Certified AI Agent Builder Associate."
+  }
+ ]
+}

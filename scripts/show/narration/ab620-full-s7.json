@@ -1,0 +1,24 @@
+{
+ "film": "ab620-full-s7",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "And that's the end of the line: the questions still fly in every morning, but now the agent answers them, and gets the work done."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "Put together, that's the step from a chatbot that only talks, to an agent that does real work, safely."
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "style": "Mid-century modern illustration in the style of a 1960s animated film title sequence and a vintage travel poster: flat geometric shapes with NO outlines and no black line art, a limited palette of deep navy blue, teal, burnt orange, mustard yellow, coral and warm cream, subtle paper-grain texture and fine halftone dots in the shading, soft flat offset shadows, stylized elegant proportions, crisp clean edges, calm and charming. Absolutely no text, no letters, no words, no numbers, no logos, no signs with writing and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "agent",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A charming mid-century style friendly robot helper, small and round: an egg-shaped teal body, a round cream face panel with two simple dot eyes and a small smile, a short antenna with a mustard ball on top, thin stick arms and legs, a little burnt-orange conductor's cap. Standing upright, facing the viewer, one hand raised in a friendly wave. Full body, centred."
+  },
+  {
+   "id": "train",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A streamlined 1960s passenger train seen exactly from the side, moving to the right: one rounded locomotive in teal and cream with a burnt-orange stripe and one matching carriage behind it, a row of large cream-lit windows, small round wheels. The whole train fits inside the image with space around it. No people in the windows."
+  },
+  {
+   "id": "s1_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "The inside of a bright mid-century modern office in the morning, seen from the front at eye level: a back wall with tall windows showing a stylized city skyline and a big round wall clock without numbers, a row of low wooden cabinets, potted plants, a hanging pendant lamp. The front centre of the room is open floor with nothing in it. No people."
+  },
+  {
+   "id": "s1_plane",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "One folded paper airplane made from cream paper, flying to the right and slightly upward, seen from the side, with a single soft fold shadow. Centred, the whole plane visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s1_worker",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A stylized mid-century office worker, a young person with a neat haircut in a mustard sweater, sitting at a small wooden desk with a vintage telephone, a tall wobbly pile of papers and an in-tray, looking tired and overwhelmed, one hand on the forehead. Desk seen from the front, the whole desk and chair visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s2_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A sunny mid-century design studio seen from the front: a big window with a view of hills, a long drafting table in the front centre with a large blank sheet of paper on it, a desk lamp, pencils in a cup, a pinboard on the wall with abstract shapes. The space above the table is open and calm. No people."
+  },
+  {
+   "id": "s2_scroll",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A rolled cream paper scroll, half unrolled, tied with a burnt-orange ribbon, with only wavy abstract lines on it (no writing). Centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s2_book",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A thick closed hardback book with a teal cover and a mustard bookmark ribbon, standing slightly angled, with a small glowing spark of light above it. Centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s2_toolbox",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small open vintage toolbox in coral red with a wrench, a screwdriver and a small hammer sticking out of it. Centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s3_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A wide vintage travel-poster landscape at golden hour: rolling teal and mustard hills, a few round stylized trees, a warm cream sky with a big low sun and soft layered clouds, and far away on the right a small stylized city skyline on a hill. A straight railway track runs horizontally across the lower third of the picture from the left edge to the right edge. No train, no buildings near the track, no people."
+  },
+  {
+   "id": "st1",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small charming mid-century railway station building: a flat cantilevered roof in burnt orange, cream walls, a big round window, a little platform canopy and an empty blank rectangular sign board on two posts. Seen from the front, the whole building visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "st2",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small charming mid-century railway station building with a tall teal tower and a round clock face without numbers, cream walls, a platform canopy and an empty blank rectangular sign board on two posts. Seen from the front, the whole building visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "st3",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small charming mid-century railway station building with a gently curved mustard-yellow roof and large glass windows, a little platform canopy and an empty blank rectangular sign board on two posts. Seen from the front, the whole building visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s4_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "The inside of a calm mid-century planning room in a railway station: a big wall map made only of coloured lines and dots (no writing), a long wooden table in the front, warm pendant lamps, a tall window with blue sky. The centre of the picture is open and uncluttered. No people."
+  },
+  {
+   "id": "s4_badge",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An identity badge on a lanyard: a rounded cream card with a simple portrait of a small round teal robot face and a coloured stripe, a burnt-orange lanyard strap above it. No writing on the badge. Centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s4_approver",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A stylized mid-century person in a teal jacket standing behind a small lectern, raising a big rubber stamp, about to stamp a paper, with a confident calm expression. Whole figure and lectern visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s4_flow",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A neat system of shiny copper and teal pipes running from left to right with two bends, one round valve wheel in the middle and a small mustard safety valve on top letting out a tiny puff of steam. Seen from the front, all of it visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s4_memory",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small vintage wooden card-index box with its lid open, full of index cards, a few cards lifted up, with a small glowing spark above it. Centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s4_models",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Three different stylized retro engines standing side by side on low round pedestals: a small round one in teal, a medium boxy one in burnt orange, a large streamlined one in mustard, each with a few dials without numbers. Seen from the front, all three fully visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s5_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A mid-century telephone exchange room: a huge wall-size switchboard in teal and cream filling the background with many rows of round sockets and small lamps, a polished wooden floor, warm lamps above. No people and no cables plugged in."
+  },
+  {
+   "id": "s5_operator",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "agent",
+   "prompt": "The very same small robot character from this picture, with exactly the same shape, colours, face and burnt-orange conductor's cap, now seen from the back three-quarter, reaching up with one arm and plugging a long burnt-orange cable into something above, the cable curling down behind it. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s5_team",
+   "size": "1536x1024",
+   "transparent": true,
+   "editFrom": "agent",
+   "prompt": "Three copies of the very same small robot character from this picture, same shape and face and cap, but in three body colours (teal, coral, mustard), standing in a row and passing a small cream parcel from one to the next, cheerful. All three fully visible, side by side. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s6_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A bright mid-century inspection workshop at a railway station: a long workbench along the back wall, a pegboard with neatly hung tools, round porthole windows, a small platform edge at the bottom. The centre of the picture is open and calm. No people."
+  },
+  {
+   "id": "s6_clipboard",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A wooden clipboard holding a cream checklist sheet with five rows of small round boxes and short abstract lines (no writing), a pencil clipped to the side. Upright, centred, whole object visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s6_scale",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "An elegant brass balance scale with two round pans, perfectly level, a small teal engine sitting on the left pan and a small burnt-orange engine sitting on the right pan. Seen from the front, the whole scale visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s6_crate",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A sturdy wooden shipping crate with metal corners, closed, with three blank cream luggage tags tied to its handle on strings. No writing on the crate or the tags. Seen from the front three-quarter, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "s7_agent",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "agent",
+   "prompt": "The very same small robot character from this picture, with exactly the same shape, colours, face and conductor's cap, now sitting happily at a small mid-century wooden desk, typing on a vintage laptop, a neat short stack of finished papers and a cup of tea beside it. Desk seen from the front, whole desk visible. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "thumb_hero",
+   "size": "1536x1024",
+   "transparent": true,
+   "editFrom": "agent",
+   "prompt": "The very same small robot character from this picture, with exactly the same shape, colours, face and burnt-orange conductor's cap, leaning far out of the open window of a streamlined 1960s teal and cream train locomotive that is speeding to the right, waving happily with one arm, the cap tilting in the wind, speed lines behind the train. Seen from the side and slightly below, dynamic and joyful, the whole locomotive visible. Transparent background: nothing else in the image, no ground, no rails, no shadow on the ground."
+  }
+ ]
+}

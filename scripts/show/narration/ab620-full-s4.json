@@ -1,0 +1,34 @@
+{
+ "film": "ab620-full-s4",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s4l1",
+   "pad": 0.4,
+   "text": "The first station is planning and configuring, and it's about half the exam."
+  },
+  {
+   "id": "s4l2",
+   "pad": 0.4,
+   "text": "Here you decide who the agent signs in as, where it lives, like Teams or your website, and how it stays safe and responsible."
+  },
+  {
+   "id": "s4l3",
+   "pad": 0.4,
+   "text": "You build workflows that handle errors, and that stop to let a person approve before anything important happens."
+  },
+  {
+   "id": "s4l4",
+   "pad": 0.4,
+   "text": "Then you give the agent skills, a memory for each user, and you choose the right model for the job."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "film": "ab620-full-s3",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s3l1",
+   "pad": 0.4,
+   "text": "Think of the exam as a train line, with three stations between your first idea and an agent your whole company can trust."
+  },
+  {
+   "id": "s3l2",
+   "pad": 0.4,
+   "text": "So let's ride it, one station at a time."
+  }
+ ]
+}

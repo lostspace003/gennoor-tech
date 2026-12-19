@@ -1,0 +1,29 @@
+{
+ "film": "ab620-full-s6",
+ "about": "Illustrated AB-620 course video (16:9), new mid-century train-line style. Exam facts from Microsoft Learn's AB-620 study guide (updated 25 Nov 2026); course facts only as in the approved AB-620 Short.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "The third station is testing and managing, because an agent has to prove itself before it goes live."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "You build a test set, choose how the answers are checked, review the results, and compare models before you switch."
+  },
+  {
+   "id": "s6l3",
+   "pad": 0.4,
+   "text": "Then you ship it properly, packed in a solution, with environment variables, and a pipeline that takes it from test to live."
+  }
+ ]
+}
