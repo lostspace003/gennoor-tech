@@ -1,7 +1,7 @@
 {
  "film": "fabric-full-s7",
- "narration": "e984b74ab591ee11",
- "lines": 2,
+ "narration": "3da7243bb4d87dff",
+ "lines": 3,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
   "exaggeration": 0.4,
@@ -12,7 +12,8 @@
  "device": "cpu",
  "takes": {
   "s7l1": 3,
-  "s7l2": 1
+  "s7l2": 1,
+  "s7l3": 1
  },
  "imperfect": [
   {

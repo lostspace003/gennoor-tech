@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s7",
- "duration": 12.557,
+ "duration": 18.877,
  "sr": 44100,
  "lines": [
   {
@@ -47,125 +47,203 @@
     {
      "w": "quizzes",
      "start": 3.91,
-     "end": 4.51
+     "end": 4.49
     },
     {
      "w": "along",
-     "start": 4.51,
+     "start": 4.49,
      "end": 4.81
     },
     {
      "w": "the",
      "start": 4.81,
-     "end": 5.05
+     "end": 5.07
     },
     {
      "w": "way.",
-     "start": 5.05,
+     "start": 5.07,
      "end": 5.29
     }
    ]
   },
   {
    "id": "s7l2",
-   "text": "And by the end, the whole thing works, end to end, from the first file to the live alert.",
+   "text": "You build every piece yourself, in Fabric, in the order a real team would.",
    "start": 5.831,
-   "end": 11.657,
+   "end": 11.751,
    "words": [
     {
-     "w": "And",
+     "w": "You",
      "start": 5.831,
-     "end": 6.031
+     "end": 6.071
     },
     {
-     "w": "by",
-     "start": 6.031,
-     "end": 6.231
+     "w": "build",
+     "start": 6.071,
+     "end": 6.411
     },
     {
-     "w": "the",
-     "start": 6.231,
-     "end": 6.471
+     "w": "every",
+     "start": 6.411,
+     "end": 6.951
     },
     {
-     "w": "end,",
-     "start": 6.471,
-     "end": 6.731
+     "w": "piece",
+     "start": 6.951,
+     "end": 7.331
     },
     {
-     "w": "the",
-     "start": 7.051,
-     "end": 7.151
+     "w": "yourself,",
+     "start": 7.331,
+     "end": 7.851
     },
     {
-     "w": "whole",
-     "start": 7.151,
-     "end": 7.431
-    },
-    {
-     "w": "thing",
-     "start": 7.431,
-     "end": 7.711
-    },
-    {
-     "w": "works,",
-     "start": 7.711,
-     "end": 8.091
-    },
-    {
-     "w": "end",
-     "start": 8.091,
+     "w": "in",
+     "start": 8.331,
      "end": 8.531
     },
     {
-     "w": "to",
+     "w": "Fabric,",
      "start": 8.531,
-     "end": 8.771
+     "end": 8.971
+    },
+    {
+     "w": "in",
+     "start": 9.551,
+     "end": 9.611
+    },
+    {
+     "w": "the",
+     "start": 9.611,
+     "end": 9.751
+    },
+    {
+     "w": "order",
+     "start": 9.751,
+     "end": 10.151
+    },
+    {
+     "w": "a",
+     "start": 10.151,
+     "end": 10.671
+    },
+    {
+     "w": "real",
+     "start": 10.671,
+     "end": 10.951
+    },
+    {
+     "w": "team",
+     "start": 10.951,
+     "end": 11.271
+    },
+    {
+     "w": "would.",
+     "start": 11.271,
+     "end": 11.531
+    }
+   ]
+  },
+  {
+   "id": "s7l3",
+   "text": "And by the end, the whole thing works, end to end, from the first file to the live alert.",
+   "start": 12.151,
+   "end": 17.977,
+   "words": [
+    {
+     "w": "And",
+     "start": 12.151,
+     "end": 12.351
+    },
+    {
+     "w": "by",
+     "start": 12.351,
+     "end": 12.551
+    },
+    {
+     "w": "the",
+     "start": 12.551,
+     "end": 12.791
     },
     {
      "w": "end,",
-     "start": 8.771,
-     "end": 9.091
-    },
-    {
-     "w": "from",
-     "start": 9.251,
-     "end": 9.531
+     "start": 12.791,
+     "end": 13.051
     },
     {
      "w": "the",
-     "start": 9.531,
-     "end": 9.731
+     "start": 13.371,
+     "end": 13.471
     },
     {
-     "w": "first",
-     "start": 9.731,
-     "end": 10.011
+     "w": "whole",
+     "start": 13.471,
+     "end": 13.771
     },
     {
-     "w": "file",
-     "start": 10.011,
-     "end": 10.371
+     "w": "thing",
+     "start": 13.771,
+     "end": 14.031
+    },
+    {
+     "w": "works,",
+     "start": 14.031,
+     "end": 14.411
+    },
+    {
+     "w": "end",
+     "start": 14.411,
+     "end": 14.851
     },
     {
      "w": "to",
-     "start": 10.371,
-     "end": 10.651
+     "start": 14.851,
+     "end": 15.091
+    },
+    {
+     "w": "end,",
+     "start": 15.091,
+     "end": 15.391
+    },
+    {
+     "w": "from",
+     "start": 15.571,
+     "end": 15.851
     },
     {
      "w": "the",
-     "start": 10.651,
-     "end": 10.791
+     "start": 15.851,
+     "end": 16.051
+    },
+    {
+     "w": "first",
+     "start": 16.051,
+     "end": 16.331
+    },
+    {
+     "w": "file",
+     "start": 16.331,
+     "end": 16.691
+    },
+    {
+     "w": "to",
+     "start": 16.691,
+     "end": 16.971
+    },
+    {
+     "w": "the",
+     "start": 16.971,
+     "end": 17.111
     },
     {
      "w": "live",
-     "start": 10.791,
-     "end": 11.011
+     "start": 17.111,
+     "end": 17.331
     },
     {
      "w": "alert.",
-     "start": 11.011,
-     "end": 11.331
+     "start": 17.331,
+     "end": 17.651
     }
    ]
   }
