@@ -1,0 +1,281 @@
+{
+ "film": "ai103-full-s5",
+ "duration": 26.545,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "It also prepares you for Microsoft's exam AI-103: Developing AI Apps and Agents on Azure.",
+   "start": 0.25,
+   "end": 8.965,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "also",
+     "start": 0.43,
+     "end": 0.85
+    },
+    {
+     "w": "prepares",
+     "start": 0.85,
+     "end": 1.37
+    },
+    {
+     "w": "you",
+     "start": 1.37,
+     "end": 1.63
+    },
+    {
+     "w": "for",
+     "start": 1.63,
+     "end": 1.89
+    },
+    {
+     "w": "Microsoft's",
+     "start": 1.89,
+     "end": 2.75
+    },
+    {
+     "w": "exam",
+     "start": 2.75,
+     "end": 3.15
+    },
+    {
+     "w": "AI-103:",
+     "start": 3.274,
+     "end": 4.39
+    },
+    {
+     "w": "Developing",
+     "start": 5.63,
+     "end": 6.11
+    },
+    {
+     "w": "AI",
+     "start": 6.11,
+     "end": 6.71
+    },
+    {
+     "w": "Apps",
+     "start": 6.71,
+     "end": 7.13
+    },
+    {
+     "w": "and",
+     "start": 7.13,
+     "end": 7.47
+    },
+    {
+     "w": "Agents",
+     "start": 7.47,
+     "end": 7.93
+    },
+    {
+     "w": "on",
+     "start": 7.93,
+     "end": 8.33
+    },
+    {
+     "w": "Azure.",
+     "start": 8.33,
+     "end": 8.69
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "The course covers all five of its skill domains, and wherever Microsoft is retiring a feature, you learn what replaces it.",
+   "start": 9.365,
+   "end": 17.988,
+   "words": [
+    {
+     "w": "The",
+     "start": 9.365,
+     "end": 9.565
+    },
+    {
+     "w": "course",
+     "start": 9.565,
+     "end": 9.865
+    },
+    {
+     "w": "covers",
+     "start": 9.865,
+     "end": 10.365
+    },
+    {
+     "w": "all",
+     "start": 10.365,
+     "end": 11.025
+    },
+    {
+     "w": "five",
+     "start": 11.025,
+     "end": 11.425
+    },
+    {
+     "w": "of",
+     "start": 11.425,
+     "end": 11.645
+    },
+    {
+     "w": "its",
+     "start": 11.645,
+     "end": 11.825
+    },
+    {
+     "w": "skill",
+     "start": 11.825,
+     "end": 12.085
+    },
+    {
+     "w": "domains,",
+     "start": 12.085,
+     "end": 12.505
+    },
+    {
+     "w": "and",
+     "start": 12.505,
+     "end": 13.205
+    },
+    {
+     "w": "wherever",
+     "start": 13.205,
+     "end": 13.565
+    },
+    {
+     "w": "Microsoft",
+     "start": 13.565,
+     "end": 14.185
+    },
+    {
+     "w": "is",
+     "start": 14.185,
+     "end": 14.605
+    },
+    {
+     "w": "retiring",
+     "start": 14.605,
+     "end": 15.065
+    },
+    {
+     "w": "a",
+     "start": 15.065,
+     "end": 15.325
+    },
+    {
+     "w": "feature,",
+     "start": 15.325,
+     "end": 15.725
+    },
+    {
+     "w": "you",
+     "start": 16.165,
+     "end": 16.405
+    },
+    {
+     "w": "learn",
+     "start": 16.405,
+     "end": 16.685
+    },
+    {
+     "w": "what",
+     "start": 16.685,
+     "end": 17.025
+    },
+    {
+     "w": "replaces",
+     "start": 17.025,
+     "end": 17.485
+    },
+    {
+     "w": "it.",
+     "start": 17.485,
+     "end": 17.845
+    }
+   ]
+  },
+  {
+   "id": "s5l3",
+   "text": "And the exam leads to Microsoft's Azure AI App and Agent Developer Associate certification.",
+   "start": 18.388,
+   "end": 25.645,
+   "words": [
+    {
+     "w": "And",
+     "start": 18.388,
+     "end": 18.588
+    },
+    {
+     "w": "the",
+     "start": 18.588,
+     "end": 18.688
+    },
+    {
+     "w": "exam",
+     "start": 18.688,
+     "end": 19.088
+    },
+    {
+     "w": "leads",
+     "start": 19.088,
+     "end": 19.388
+    },
+    {
+     "w": "to",
+     "start": 19.388,
+     "end": 19.888
+    },
+    {
+     "w": "Microsoft's",
+     "start": 19.888,
+     "end": 21.008
+    },
+    {
+     "w": "Azure",
+     "start": 21.008,
+     "end": 21.488
+    },
+    {
+     "w": "AI",
+     "start": 21.488,
+     "end": 22.088
+    },
+    {
+     "w": "App",
+     "start": 22.088,
+     "end": 22.608
+    },
+    {
+     "w": "and",
+     "start": 22.608,
+     "end": 23.048
+    },
+    {
+     "w": "Agent",
+     "start": 23.048,
+     "end": 23.408
+    },
+    {
+     "w": "Developer",
+     "start": 23.408,
+     "end": 23.928
+    },
+    {
+     "w": "Associate",
+     "start": 23.928,
+     "end": 24.628
+    },
+    {
+     "w": "certification.",
+     "start": 24.628,
+     "end": 25.128
+    }
+   ]
+  }
+ ]
+}
