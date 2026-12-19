@@ -1,0 +1,158 @@
+{
+ "film": "c01-full-s1",
+ "duration": 12.413,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1l1",
+   "text": "Everyone at work is talking about AI.",
+   "start": 0.25,
+   "end": 3.416,
+   "words": [
+    {
+     "w": "Everyone",
+     "start": 0.25,
+     "end": 0.75
+    },
+    {
+     "w": "at",
+     "start": 0.75,
+     "end": 0.97
+    },
+    {
+     "w": "work",
+     "start": 0.97,
+     "end": 1.31
+    },
+    {
+     "w": "is",
+     "start": 1.31,
+     "end": 1.81
+    },
+    {
+     "w": "talking",
+     "start": 1.81,
+     "end": 2.11
+    },
+    {
+     "w": "about",
+     "start": 2.11,
+     "end": 2.55
+    },
+    {
+     "w": "AI.",
+     "start": 2.55,
+     "end": 2.99
+    }
+   ]
+  },
+  {
+   "id": "s1l2",
+   "text": "Some say it will change everything. Some say it's all hype. And most people quietly wonder where to even start.",
+   "start": 3.816,
+   "end": 11.513,
+   "words": [
+    {
+     "w": "Some",
+     "start": 3.816,
+     "end": 4.136
+    },
+    {
+     "w": "say",
+     "start": 4.136,
+     "end": 4.416
+    },
+    {
+     "w": "it",
+     "start": 4.416,
+     "end": 4.636
+    },
+    {
+     "w": "will",
+     "start": 4.636,
+     "end": 4.816
+    },
+    {
+     "w": "change",
+     "start": 4.816,
+     "end": 5.116
+    },
+    {
+     "w": "everything.",
+     "start": 5.116,
+     "end": 5.716
+    },
+    {
+     "w": "Some",
+     "start": 6.416,
+     "end": 6.496
+    },
+    {
+     "w": "say",
+     "start": 6.496,
+     "end": 6.796
+    },
+    {
+     "w": "it's",
+     "start": 6.796,
+     "end": 7.096
+    },
+    {
+     "w": "all",
+     "start": 7.096,
+     "end": 7.376
+    },
+    {
+     "w": "hype.",
+     "start": 7.376,
+     "end": 7.736
+    },
+    {
+     "w": "And",
+     "start": 8.396,
+     "end": 8.476
+    },
+    {
+     "w": "most",
+     "start": 8.476,
+     "end": 8.716
+    },
+    {
+     "w": "people",
+     "start": 8.716,
+     "end": 9.076
+    },
+    {
+     "w": "quietly",
+     "start": 9.076,
+     "end": 9.536
+    },
+    {
+     "w": "wonder",
+     "start": 9.536,
+     "end": 10.036
+    },
+    {
+     "w": "where",
+     "start": 10.036,
+     "end": 10.376
+    },
+    {
+     "w": "to",
+     "start": 10.376,
+     "end": 10.616
+    },
+    {
+     "w": "even",
+     "start": 10.616,
+     "end": 10.916
+    },
+    {
+     "w": "start.",
+     "start": 10.916,
+     "end": 11.256
+    }
+   ]
+  }
+ ]
+}
