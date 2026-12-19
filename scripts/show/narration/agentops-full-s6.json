@@ -18,6 +18,11 @@
   {
    "id": "s6l2",
    "pad": 0.4,
+   "text": "So by the time the team sits down on Monday morning, the numbers are already there."
+  },
+  {
+   "id": "s6l3",
+   "pad": 0.4,
    "text": "Then you measure it and secure it: evaluations, traces, a cost meter, agent identities, Key Vault, and a prompt shield."
   }
  ]
