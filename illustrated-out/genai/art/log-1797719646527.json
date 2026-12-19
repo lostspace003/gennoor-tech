@@ -1,0 +1,1166 @@
+[
+ {
+  "id": "bg_title",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 83,
+  "usage": {
+   "input_tokens": 208,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 208
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5696
+  }
+ },
+ {
+  "id": "bg_night",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 94,
+  "usage": {
+   "input_tokens": 230,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 230
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5718
+  }
+ },
+ {
+  "id": "bg_workshop",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 50 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_plains",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 79,
+  "usage": {
+   "input_tokens": 196,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 196
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5684
+  }
+ },
+ {
+  "id": "bg_workshop",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 59 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_city",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 85,
+  "usage": {
+   "input_tokens": 193,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 193
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5681
+  }
+ },
+ {
+  "id": "bg_library",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 48 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_workshop",
+  "ok": true,
+  "transparent": false,
+  "attempt": 3,
+  "secs": 236,
+  "usage": {
+   "input_tokens": 196,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 196
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5684
+  }
+ },
+ {
+  "id": "bg_castle",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 49 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_library",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 165,
+  "usage": {
+   "input_tokens": 197,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 197
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5685
+  }
+ },
+ {
+  "id": "bg_dojo",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 48 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_castle",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 152,
+  "usage": {
+   "input_tokens": 195,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 195
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5683
+  }
+ },
+ {
+  "id": "hero",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 52 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_dojo",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 50 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_dojo",
+  "ok": false,
+  "transparent": false,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 59 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_dojo",
+  "ok": false,
+  "transparent": false,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 60 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "hero",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 178,
+  "usage": {
+   "input_tokens": 201,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 201
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5689
+  }
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 24 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 24 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_dojo",
+  "ok": true,
+  "transparent": false,
+  "attempt": 5,
+  "secs": 363,
+  "usage": {
+   "input_tokens": 204,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 204
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5692
+  }
+ },
+ {
+  "id": "pager",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 55 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 30 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 36 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 37 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "pager",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 225,
+  "usage": {
+   "input_tokens": 177,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 177
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7201
+  }
+ },
+ {
+  "id": "notebooks",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 49 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": true,
+  "attempt": 6,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 38 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "notebooks",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 57 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 46 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "notebooks",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 60 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 50 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": false,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 50 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": false,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 58 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "notebooks",
+  "ok": true,
+  "transparent": true,
+  "attempt": 4,
+  "secs": 359,
+  "usage": {
+   "input_tokens": 179,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 179
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7203
+  }
+ },
+ {
+  "id": "bot",
+  "ok": false,
+  "transparent": false,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 58 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "runbooks",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 103,
+  "usage": {
+   "input_tokens": 170,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 170
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5658
+  }
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 31 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bot",
+  "ok": true,
+  "transparent": false,
+  "attempt": 6,
+  "secs": 869,
+  "usage": {
+   "input_tokens": 215,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 215
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7239
+  }
+ },
+ {
+  "id": "it_eval",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 38 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 35 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_eval",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 47 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 44 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_eval",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 52 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 49 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_eval",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 46 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 43 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": true,
+  "attempt": 6,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 58 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 58 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_eval",
+  "ok": true,
+  "transparent": true,
+  "attempt": 5,
+  "secs": 427,
+  "usage": {
+   "input_tokens": 175,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 175
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7199
+  }
+ },
+ {
+  "id": "it_tools",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 58 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_prompt",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 594,
+  "usage": {
+   "input_tokens": 179,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 179
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7203
+  }
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 30 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 39 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_tools",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 215,
+  "usage": {
+   "input_tokens": 163,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 163
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7187
+  }
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 34 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 40 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_book",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 144,
+  "usage": {
+   "input_tokens": 171,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 171
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7195
+  }
+ },
+ {
+  "id": "it_shield",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 60 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 37 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": true,
+  "attempt": 6,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 38 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 35 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_shield",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 216,
+  "usage": {
+   "input_tokens": 169,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 169
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7193
+  }
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 43 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 34 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_scroll",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 146,
+  "usage": {
+   "input_tokens": 173,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 173
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7197
+  }
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 48 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 49 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "ghost",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 145,
+  "usage": {
+   "input_tokens": 173,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 173
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7197
+  }
+ },
+ {
+  "id": "it_graph",
+  "ok": false,
+  "transparent": false,
+  "attempt": 6,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 52 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "chest",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 60 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "dragon",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 101,
+  "usage": {
+   "input_tokens": 188,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 188
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5676
+  }
+ },
+ {
+  "id": "monitor",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 38 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "monitor",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 38 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "monitor",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 39 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "chest",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 215,
+  "usage": {
+   "input_tokens": 170,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 170
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7194
+  }
+ },
+ {
+  "id": "monitor",
+  "ok": true,
+  "transparent": true,
+  "attempt": 4,
+  "secs": 357,
+  "usage": {
+   "input_tokens": 182,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 182
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7206
+  }
+ },
+ {
+  "id": "bg_dawn",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 7 seconds. To increase your default rate limit, vi"
+ },
+ {
+  "id": "bg_dawn",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 28 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bg_dawn",
+  "ok": false,
+  "transparent": false,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 35 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bg_dawn",
+  "ok": false,
+  "transparent": false,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 56 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bg_dawn",
+  "ok": true,
+  "transparent": false,
+  "attempt": 5,
+  "secs": 366,
+  "usage": {
+   "input_tokens": 1712,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 176
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7200
+  }
+ },
+ {
+  "id": "hero_tired",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 46 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_tired",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 177,
+  "usage": {
+   "input_tokens": 1751,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 215
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7239
+  }
+ },
+ {
+  "id": "hero_run",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 112,
+  "usage": {
+   "input_tokens": 1741,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 205
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7229
+  }
+ },
+ {
+  "id": "hero_cheer",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 19 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_cheer",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 39 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_cheer",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 57 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_cheer",
+  "ok": true,
+  "transparent": true,
+  "attempt": 4,
+  "secs": 323,
+  "usage": {
+   "input_tokens": 1733,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 197
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7221
+  }
+ },
+ {
+  "id": "hero_type",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 21 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_type",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 28 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_type",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 19 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_type",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 32 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "hero_type",
+  "ok": true,
+  "transparent": true,
+  "attempt": 5,
+  "secs": 391,
+  "usage": {
+   "input_tokens": 1734,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 198
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7222
+  }
+ },
+ {
+  "id": "bot_happy",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 52 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_happy",
+  "ok": true,
+  "transparent": true,
+  "attempt": 2,
+  "secs": 220,
+  "usage": {
+   "input_tokens": 1221,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 197
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 8245
+  }
+ },
+ {
+  "id": "bot_read",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 145,
+  "usage": {
+   "input_tokens": 1215,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 191
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 8239
+  }
+ },
+ {
+  "id": "bot_tools",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 148,
+  "usage": {
+   "input_tokens": 1221,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 197
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 8245
+  }
+ },
+ {
+  "id": "bot_review",
+  "ok": true,
+  "transparent": true,
+  "attempt": 1,
+  "secs": 153,
+  "usage": {
+   "input_tokens": 1219,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 195
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 8243
+  }
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 51 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 43 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 46 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 39 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 45 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": false,
+  "transparent": true,
+  "attempt": 6,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 49 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "bot_scout",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 516,
+  "usage": {
+   "input_tokens": 1229,
+   "input_tokens_details": {
+    "image_tokens": 1024,
+    "text_tokens": 205
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 8253
+  }
+ }
+]
