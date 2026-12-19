@@ -1,0 +1,32 @@
+{
+ "film": "ai500-full-s2",
+ "narration": "3913032d102b8092",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s2l1": 2,
+  "s2l2": 3,
+  "s2l3": 3
+ },
+ "imperfect": [
+  {
+   "line": "s2l2",
+   "text": "That's what Microsoft's exam AI-500 is about: designing multi-agent AI solutions, and running them in production.",
+   "heard": "That's what Microsoft's exam AI500 is about, designing multi -agent AI solutions and running them in production.",
+   "words_off": 2
+  },
+  {
+   "line": "s2l3",
+   "text": "And the course follows one company and one claims platform, across seventeen modules, in four movements.",
+   "heard": "and the course follows one company and one claims platform across 17 modules in 4 movements.",
+   "words_off": 2
+  }
+ ]
+}
