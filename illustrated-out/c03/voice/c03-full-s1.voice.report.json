@@ -1,0 +1,19 @@
+{
+ "film": "c03-full-s1",
+ "narration": "248e143728671c3d",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s1l1": 1,
+  "s1l2": 1,
+  "s1l3": 1
+ },
+ "imperfect": []
+}
