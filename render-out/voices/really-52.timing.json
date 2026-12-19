@@ -1,0 +1,1220 @@
+{
+ "film": "really-52",
+ "duration": 91.545,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "When an AI agent changes your booking, who does the real work? Not the model.",
+   "start": 0.5,
+   "end": 6.451,
+   "words": [
+    {
+     "w": "When",
+     "start": 0.5,
+     "end": 0.74
+    },
+    {
+     "w": "an",
+     "start": 0.74,
+     "end": 0.98
+    },
+    {
+     "w": "AI",
+     "start": 0.98,
+     "end": 1.4
+    },
+    {
+     "w": "agent",
+     "start": 1.4,
+     "end": 1.82
+    },
+    {
+     "w": "changes",
+     "start": 1.82,
+     "end": 2.36
+    },
+    {
+     "w": "your",
+     "start": 2.36,
+     "end": 2.66
+    },
+    {
+     "w": "booking,",
+     "start": 2.66,
+     "end": 3.06
+    },
+    {
+     "w": "who",
+     "start": 3.44,
+     "end": 3.7
+    },
+    {
+     "w": "does",
+     "start": 3.7,
+     "end": 3.94
+    },
+    {
+     "w": "the",
+     "start": 3.94,
+     "end": 4.2
+    },
+    {
+     "w": "real",
+     "start": 4.2,
+     "end": 4.46
+    },
+    {
+     "w": "work?",
+     "start": 4.46,
+     "end": 4.92
+    },
+    {
+     "w": "Not",
+     "start": 5.48,
+     "end": 5.68
+    },
+    {
+     "w": "the",
+     "start": 5.68,
+     "end": 5.92
+    },
+    {
+     "w": "model.",
+     "start": 5.92,
+     "end": 6.18
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Think of a restaurant. The model is the waiter. It talks to the guest, but it never cooks.",
+   "start": 6.801,
+   "end": 12.538,
+   "words": [
+    {
+     "w": "Think",
+     "start": 6.801,
+     "end": 7.001
+    },
+    {
+     "w": "of",
+     "start": 7.001,
+     "end": 7.181
+    },
+    {
+     "w": "a",
+     "start": 7.181,
+     "end": 7.301
+    },
+    {
+     "w": "restaurant.",
+     "start": 7.301,
+     "end": 7.721
+    },
+    {
+     "w": "The",
+     "start": 8.181,
+     "end": 8.401
+    },
+    {
+     "w": "model",
+     "start": 8.401,
+     "end": 8.681
+    },
+    {
+     "w": "is",
+     "start": 8.681,
+     "end": 9.021
+    },
+    {
+     "w": "the",
+     "start": 9.021,
+     "end": 9.161
+    },
+    {
+     "w": "waiter.",
+     "start": 9.161,
+     "end": 9.521
+    },
+    {
+     "w": "It",
+     "start": 10.021,
+     "end": 10.141
+    },
+    {
+     "w": "talks",
+     "start": 10.141,
+     "end": 10.381
+    },
+    {
+     "w": "to",
+     "start": 10.381,
+     "end": 10.581
+    },
+    {
+     "w": "the",
+     "start": 10.581,
+     "end": 10.741
+    },
+    {
+     "w": "guest,",
+     "start": 10.741,
+     "end": 11.061
+    },
+    {
+     "w": "but",
+     "start": 11.441,
+     "end": 11.541
+    },
+    {
+     "w": "it",
+     "start": 11.541,
+     "end": 11.661
+    },
+    {
+     "w": "never",
+     "start": 11.661,
+     "end": 11.921
+    },
+    {
+     "w": "cooks.",
+     "start": 11.921,
+     "end": 12.221
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Your code is the kitchen. It holds the functions: small pieces of code that do real work.",
+   "start": 12.888,
+   "end": 20.026,
+   "words": [
+    {
+     "w": "Your",
+     "start": 12.888,
+     "end": 13.148
+    },
+    {
+     "w": "code",
+     "start": 13.148,
+     "end": 13.488
+    },
+    {
+     "w": "is",
+     "start": 13.488,
+     "end": 13.788
+    },
+    {
+     "w": "the",
+     "start": 13.788,
+     "end": 13.968
+    },
+    {
+     "w": "kitchen.",
+     "start": 13.968,
+     "end": 14.248
+    },
+    {
+     "w": "It",
+     "start": 14.988,
+     "end": 15.168
+    },
+    {
+     "w": "holds",
+     "start": 15.168,
+     "end": 15.568
+    },
+    {
+     "w": "the",
+     "start": 15.568,
+     "end": 15.808
+    },
+    {
+     "w": "functions:",
+     "start": 15.808,
+     "end": 16.308
+    },
+    {
+     "w": "small",
+     "start": 16.928,
+     "end": 17.188
+    },
+    {
+     "w": "pieces",
+     "start": 17.188,
+     "end": 17.528
+    },
+    {
+     "w": "of",
+     "start": 17.528,
+     "end": 17.788
+    },
+    {
+     "w": "code",
+     "start": 17.788,
+     "end": 18.128
+    },
+    {
+     "w": "that",
+     "start": 18.128,
+     "end": 18.628
+    },
+    {
+     "w": "do",
+     "start": 18.628,
+     "end": 18.968
+    },
+    {
+     "w": "real",
+     "start": 18.968,
+     "end": 19.408
+    },
+    {
+     "w": "work.",
+     "start": 19.408,
+     "end": 19.848
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "And the menu lists them. Each function has a name, a description of when to use it, and the details it needs.",
+   "start": 20.375,
+   "end": 28.7,
+   "words": [
+    {
+     "w": "And",
+     "start": 20.375,
+     "end": 20.775
+    },
+    {
+     "w": "the",
+     "start": 20.775,
+     "end": 21.095
+    },
+    {
+     "w": "menu",
+     "start": 21.095,
+     "end": 21.476
+    },
+    {
+     "w": "lists",
+     "start": 21.476,
+     "end": 21.875
+    },
+    {
+     "w": "them.",
+     "start": 21.875,
+     "end": 22.435
+    },
+    {
+     "w": "Each",
+     "start": 22.855,
+     "end": 23.055
+    },
+    {
+     "w": "function",
+     "start": 23.055,
+     "end": 23.375
+    },
+    {
+     "w": "has",
+     "start": 23.375,
+     "end": 24.015
+    },
+    {
+     "w": "a",
+     "start": 24.015,
+     "end": 24.335
+    },
+    {
+     "w": "name,",
+     "start": 24.335,
+     "end": 24.575
+    },
+    {
+     "w": "a",
+     "start": 25.015,
+     "end": 25.035
+    },
+    {
+     "w": "description",
+     "start": 25.035,
+     "end": 25.435
+    },
+    {
+     "w": "of",
+     "start": 25.435,
+     "end": 25.915
+    },
+    {
+     "w": "when",
+     "start": 25.915,
+     "end": 26.136
+    },
+    {
+     "w": "to",
+     "start": 26.136,
+     "end": 26.335
+    },
+    {
+     "w": "use",
+     "start": 26.335,
+     "end": 26.555
+    },
+    {
+     "w": "it,",
+     "start": 26.555,
+     "end": 26.875
+    },
+    {
+     "w": "and",
+     "start": 26.875,
+     "end": 27.255
+    },
+    {
+     "w": "the",
+     "start": 27.255,
+     "end": 27.415
+    },
+    {
+     "w": "details",
+     "start": 27.415,
+     "end": 27.755
+    },
+    {
+     "w": "it",
+     "start": 27.755,
+     "end": 28.075
+    },
+    {
+     "w": "needs.",
+     "start": 28.075,
+     "end": 28.395
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "A traveller says: move my booking to May 14.",
+   "start": 29.05,
+   "end": 32.689,
+   "words": [
+    {
+     "w": "A",
+     "start": 29.05,
+     "end": 29.27
+    },
+    {
+     "w": "traveller",
+     "start": 29.27,
+     "end": 29.57
+    },
+    {
+     "w": "says:",
+     "start": 29.57,
+     "end": 29.99
+    },
+    {
+     "w": "move",
+     "start": 30.49,
+     "end": 30.83
+    },
+    {
+     "w": "my",
+     "start": 30.83,
+     "end": 31.07
+    },
+    {
+     "w": "booking",
+     "start": 31.07,
+     "end": 31.39
+    },
+    {
+     "w": "to",
+     "start": 31.39,
+     "end": 31.67
+    },
+    {
+     "w": "May",
+     "start": 31.67,
+     "end": 31.89
+    },
+    {
+     "w": "14.",
+     "start": 31.89,
+     "end": 32.65
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "The waiter reads the menu, and writes an order ticket: change booking, with the booking number and the new date.",
+   "start": 33.039,
+   "end": 39.972,
+   "words": [
+    {
+     "w": "The",
+     "start": 33.039,
+     "end": 33.239
+    },
+    {
+     "w": "waiter",
+     "start": 33.239,
+     "end": 33.639
+    },
+    {
+     "w": "reads",
+     "start": 33.639,
+     "end": 34.139
+    },
+    {
+     "w": "the",
+     "start": 34.139,
+     "end": 34.399
+    },
+    {
+     "w": "menu,",
+     "start": 34.399,
+     "end": 34.719
+    },
+    {
+     "w": "and",
+     "start": 34.719,
+     "end": 35.099
+    },
+    {
+     "w": "writes",
+     "start": 35.099,
+     "end": 35.359
+    },
+    {
+     "w": "an",
+     "start": 35.359,
+     "end": 35.559
+    },
+    {
+     "w": "order",
+     "start": 35.559,
+     "end": 35.859
+    },
+    {
+     "w": "ticket:",
+     "start": 35.859,
+     "end": 36.279
+    },
+    {
+     "w": "change",
+     "start": 36.859,
+     "end": 37.019
+    },
+    {
+     "w": "booking,",
+     "start": 37.019,
+     "end": 37.419
+    },
+    {
+     "w": "with",
+     "start": 37.419,
+     "end": 37.939
+    },
+    {
+     "w": "the",
+     "start": 37.939,
+     "end": 38.099
+    },
+    {
+     "w": "booking",
+     "start": 38.099,
+     "end": 38.359
+    },
+    {
+     "w": "number",
+     "start": 38.359,
+     "end": 38.739
+    },
+    {
+     "w": "and",
+     "start": 38.739,
+     "end": 39.079
+    },
+    {
+     "w": "the",
+     "start": 39.079,
+     "end": 39.179
+    },
+    {
+     "w": "new",
+     "start": 39.179,
+     "end": 39.399
+    },
+    {
+     "w": "date.",
+     "start": 39.399,
+     "end": 39.679
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "That ticket is all the model makes. Microsoft's docs say your application runs the function, so you stay in control.",
+   "start": 40.322,
+   "end": 48.9,
+   "words": [
+    {
+     "w": "That",
+     "start": 40.322,
+     "end": 40.662
+    },
+    {
+     "w": "ticket",
+     "start": 40.662,
+     "end": 41.002
+    },
+    {
+     "w": "is",
+     "start": 41.002,
+     "end": 41.522
+    },
+    {
+     "w": "all",
+     "start": 41.522,
+     "end": 41.902
+    },
+    {
+     "w": "the",
+     "start": 41.902,
+     "end": 42.122
+    },
+    {
+     "w": "model",
+     "start": 42.122,
+     "end": 42.422
+    },
+    {
+     "w": "makes.",
+     "start": 42.422,
+     "end": 42.862
+    },
+    {
+     "w": "Microsoft's",
+     "start": 43.702,
+     "end": 44.182
+    },
+    {
+     "w": "docs",
+     "start": 44.182,
+     "end": 44.402
+    },
+    {
+     "w": "say",
+     "start": 44.402,
+     "end": 44.982
+    },
+    {
+     "w": "your",
+     "start": 44.982,
+     "end": 45.242
+    },
+    {
+     "w": "application",
+     "start": 45.242,
+     "end": 45.762
+    },
+    {
+     "w": "runs",
+     "start": 45.762,
+     "end": 46.242
+    },
+    {
+     "w": "the",
+     "start": 46.242,
+     "end": 46.502
+    },
+    {
+     "w": "function,",
+     "start": 46.502,
+     "end": 46.902
+    },
+    {
+     "w": "so",
+     "start": 47.122,
+     "end": 47.422
+    },
+    {
+     "w": "you",
+     "start": 47.422,
+     "end": 47.702
+    },
+    {
+     "w": "stay",
+     "start": 47.702,
+     "end": 47.962
+    },
+    {
+     "w": "in",
+     "start": 47.962,
+     "end": 48.282
+    },
+    {
+     "w": "control.",
+     "start": 48.282,
+     "end": 48.682
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "The kitchen cooks: your code changes the real booking.",
+   "start": 49.25,
+   "end": 52.633,
+   "words": [
+    {
+     "w": "The",
+     "start": 49.25,
+     "end": 49.45
+    },
+    {
+     "w": "kitchen",
+     "start": 49.45,
+     "end": 49.69
+    },
+    {
+     "w": "cooks:",
+     "start": 49.69,
+     "end": 50.03
+    },
+    {
+     "w": "your",
+     "start": 50.49,
+     "end": 50.63
+    },
+    {
+     "w": "code",
+     "start": 50.63,
+     "end": 51.01
+    },
+    {
+     "w": "changes",
+     "start": 51.01,
+     "end": 51.51
+    },
+    {
+     "w": "the",
+     "start": 51.51,
+     "end": 51.73
+    },
+    {
+     "w": "real",
+     "start": 51.73,
+     "end": 52.05
+    },
+    {
+     "w": "booking.",
+     "start": 52.05,
+     "end": 52.41
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Then the result goes back to the waiter, with the ticket's number, so it knows which order it was.",
+   "start": 52.983,
+   "end": 59.278,
+   "words": [
+    {
+     "w": "Then",
+     "start": 52.983,
+     "end": 53.303
+    },
+    {
+     "w": "the",
+     "start": 53.303,
+     "end": 53.523
+    },
+    {
+     "w": "result",
+     "start": 53.523,
+     "end": 53.823
+    },
+    {
+     "w": "goes",
+     "start": 53.823,
+     "end": 54.183
+    },
+    {
+     "w": "back",
+     "start": 54.183,
+     "end": 54.503
+    },
+    {
+     "w": "to",
+     "start": 54.503,
+     "end": 54.743
+    },
+    {
+     "w": "the",
+     "start": 54.743,
+     "end": 54.883
+    },
+    {
+     "w": "waiter,",
+     "start": 54.883,
+     "end": 55.183
+    },
+    {
+     "w": "with",
+     "start": 55.183,
+     "end": 55.683
+    },
+    {
+     "w": "the",
+     "start": 55.683,
+     "end": 55.823
+    },
+    {
+     "w": "ticket's",
+     "start": 55.823,
+     "end": 56.283
+    },
+    {
+     "w": "number,",
+     "start": 56.283,
+     "end": 56.583
+    },
+    {
+     "w": "so",
+     "start": 56.583,
+     "end": 57.223
+    },
+    {
+     "w": "it",
+     "start": 57.223,
+     "end": 57.563
+    },
+    {
+     "w": "knows",
+     "start": 57.563,
+     "end": 57.863
+    },
+    {
+     "w": "which",
+     "start": 57.863,
+     "end": 58.223
+    },
+    {
+     "w": "order",
+     "start": 58.223,
+     "end": 58.543
+    },
+    {
+     "w": "it",
+     "start": 58.543,
+     "end": 58.783
+    },
+    {
+     "w": "was.",
+     "start": 58.783,
+     "end": 59.083
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Only now does the model answer the traveller: your booking is moved.",
+   "start": 59.628,
+   "end": 63.937,
+   "words": [
+    {
+     "w": "Only",
+     "start": 59.628,
+     "end": 59.948
+    },
+    {
+     "w": "now",
+     "start": 59.948,
+     "end": 60.288
+    },
+    {
+     "w": "does",
+     "start": 60.288,
+     "end": 60.548
+    },
+    {
+     "w": "the",
+     "start": 60.548,
+     "end": 60.708
+    },
+    {
+     "w": "model",
+     "start": 60.708,
+     "end": 61.028
+    },
+    {
+     "w": "answer",
+     "start": 61.028,
+     "end": 61.448
+    },
+    {
+     "w": "the",
+     "start": 61.448,
+     "end": 61.688
+    },
+    {
+     "w": "traveller:",
+     "start": 61.688,
+     "end": 62.048
+    },
+    {
+     "w": "your",
+     "start": 62.528,
+     "end": 62.628
+    },
+    {
+     "w": "booking",
+     "start": 62.628,
+     "end": 62.968
+    },
+    {
+     "w": "is",
+     "start": 62.968,
+     "end": 63.328
+    },
+    {
+     "w": "moved.",
+     "start": 63.328,
+     "end": 63.648
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Three things to remember.",
+   "start": 64.287,
+   "end": 65.579,
+   "words": [
+    {
+     "w": "Three",
+     "start": 64.287,
+     "end": 64.507
+    },
+    {
+     "w": "things",
+     "start": 64.507,
+     "end": 64.787
+    },
+    {
+     "w": "to",
+     "start": 64.787,
+     "end": 65.027
+    },
+    {
+     "w": "remember.",
+     "start": 65.027,
+     "end": 65.307
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "One: the model only asks, with a function call.",
+   "start": 65.929,
+   "end": 69.209,
+   "words": [
+    {
+     "w": "One:",
+     "start": 65.929,
+     "end": 66.189
+    },
+    {
+     "w": "the",
+     "start": 66.589,
+     "end": 66.649
+    },
+    {
+     "w": "model",
+     "start": 66.649,
+     "end": 66.949
+    },
+    {
+     "w": "only",
+     "start": 66.949,
+     "end": 67.349
+    },
+    {
+     "w": "asks,",
+     "start": 67.349,
+     "end": 67.789
+    },
+    {
+     "w": "with",
+     "start": 67.789,
+     "end": 68.229
+    },
+    {
+     "w": "a",
+     "start": 68.229,
+     "end": 68.369
+    },
+    {
+     "w": "function",
+     "start": 68.369,
+     "end": 68.649
+    },
+    {
+     "w": "call.",
+     "start": 68.649,
+     "end": 69.029
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Two: your code runs it, so you stay in control.",
+   "start": 69.559,
+   "end": 73.466,
+   "words": [
+    {
+     "w": "Two:",
+     "start": 69.559,
+     "end": 69.819
+    },
+    {
+     "w": "your",
+     "start": 70.379,
+     "end": 70.439
+    },
+    {
+     "w": "code",
+     "start": 70.439,
+     "end": 70.779
+    },
+    {
+     "w": "runs",
+     "start": 70.779,
+     "end": 71.159
+    },
+    {
+     "w": "it,",
+     "start": 71.159,
+     "end": 71.539
+    },
+    {
+     "w": "so",
+     "start": 71.719,
+     "end": 72.019
+    },
+    {
+     "w": "you",
+     "start": 72.019,
+     "end": 72.459
+    },
+    {
+     "w": "stay",
+     "start": 72.459,
+     "end": 72.719
+    },
+    {
+     "w": "in",
+     "start": 72.719,
+     "end": 72.879
+    },
+    {
+     "w": "control.",
+     "start": 72.879,
+     "end": 73.239
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Three: the result goes back, and then the model answers.",
+   "start": 73.816,
+   "end": 77.563,
+   "words": [
+    {
+     "w": "Three:",
+     "start": 73.816,
+     "end": 73.816
+    },
+    {
+     "w": "the",
+     "start": 73.816,
+     "end": 74.596
+    },
+    {
+     "w": "result",
+     "start": 74.596,
+     "end": 74.916
+    },
+    {
+     "w": "goes",
+     "start": 74.916,
+     "end": 75.176
+    },
+    {
+     "w": "back,",
+     "start": 75.176,
+     "end": 75.556
+    },
+    {
+     "w": "and",
+     "start": 75.556,
+     "end": 76.036
+    },
+    {
+     "w": "then",
+     "start": 76.036,
+     "end": 76.256
+    },
+    {
+     "w": "the",
+     "start": 76.256,
+     "end": 76.416
+    },
+    {
+     "w": "model",
+     "start": 76.416,
+     "end": 76.716
+    },
+    {
+     "w": "answers.",
+     "start": 76.716,
+     "end": 77.236
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to give an agent real tools, step by step. The full course is on our channel.",
+   "start": 77.913,
+   "end": 83.935,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 77.913,
+     "end": 78.233
+    },
+    {
+     "w": "to",
+     "start": 78.233,
+     "end": 78.473
+    },
+    {
+     "w": "give",
+     "start": 78.473,
+     "end": 78.673
+    },
+    {
+     "w": "an",
+     "start": 78.673,
+     "end": 78.873
+    },
+    {
+     "w": "agent",
+     "start": 78.873,
+     "end": 79.273
+    },
+    {
+     "w": "real",
+     "start": 79.273,
+     "end": 79.633
+    },
+    {
+     "w": "tools,",
+     "start": 79.633,
+     "end": 80.333
+    },
+    {
+     "w": "step",
+     "start": 80.653,
+     "end": 80.953
+    },
+    {
+     "w": "by",
+     "start": 80.953,
+     "end": 81.193
+    },
+    {
+     "w": "step.",
+     "start": 81.193,
+     "end": 81.553
+    },
+    {
+     "w": "The",
+     "start": 82.053,
+     "end": 82.173
+    },
+    {
+     "w": "full",
+     "start": 82.173,
+     "end": 82.413
+    },
+    {
+     "w": "course",
+     "start": 82.413,
+     "end": 82.773
+    },
+    {
+     "w": "is",
+     "start": 82.773,
+     "end": 83.033
+    },
+    {
+     "w": "on",
+     "start": 83.033,
+     "end": 83.213
+    },
+    {
+     "w": "our",
+     "start": 83.213,
+     "end": 83.413
+    },
+    {
+     "w": "channel.",
+     "start": 83.413,
+     "end": 83.713
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the AI-103 playlist.",
+   "start": 84.285,
+   "end": 87.845,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 84.285,
+     "end": 84.945
+    },
+    {
+     "w": "and",
+     "start": 84.945,
+     "end": 85.565
+    },
+    {
+     "w": "open",
+     "start": 85.565,
+     "end": 85.905
+    },
+    {
+     "w": "the",
+     "start": 85.905,
+     "end": 86.125
+    },
+    {
+     "w": "AI-103",
+     "start": 86.17,
+     "end": 86.575
+    },
+    {
+     "w": "playlist.",
+     "start": 87.025,
+     "end": 87.505
+    }
+   ]
+  }
+ ]
+}

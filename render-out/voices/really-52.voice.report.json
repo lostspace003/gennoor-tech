@@ -1,0 +1,57 @@
+{
+ "film": "really-52",
+ "narration": "00a9008b2ac8fb9c",
+ "lines": 16,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 3,
+  "l05": 3,
+  "l06": 1,
+  "l07": 3,
+  "l08": 1,
+  "l09": 1,
+  "l10": 3,
+  "l11": 1,
+  "l12": 2,
+  "l13": 3,
+  "l14": 3,
+  "l90": 1,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l05",
+   "text": "A traveller says: move my booking to May 14.",
+   "heard": "A traveller says, move my booking to May 14th.",
+   "words_off": 1
+  },
+  {
+   "line": "l10",
+   "text": "Only now does the model answer the traveller: your booking is moved.",
+   "heard": "Only now does the model answer the traveler. Your booking is moved.",
+   "words_off": 1
+  },
+  {
+   "line": "l13",
+   "text": "Two: your code runs it, so you stay in control.",
+   "heard": "2. Your code runs it, so you stay in control.",
+   "words_off": 1
+  },
+  {
+   "line": "l14",
+   "text": "Three: the result goes back, and then the model answers.",
+   "heard": "The result goes back and then the model answers.",
+   "words_off": 1
+  }
+ ]
+}
