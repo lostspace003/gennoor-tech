@@ -1,0 +1,256 @@
+{
+ "film": "fabric-full-s6",
+ "duration": 20.901,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "And finally, you put it to work. Events flow through an eventstream into an eventhouse, and a live dashboard shows what's happening.",
+   "start": 0.25,
+   "end": 9.668,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.49
+    },
+    {
+     "w": "finally,",
+     "start": 0.49,
+     "end": 0.97
+    },
+    {
+     "w": "you",
+     "start": 1.27,
+     "end": 1.55
+    },
+    {
+     "w": "put",
+     "start": 1.55,
+     "end": 1.79
+    },
+    {
+     "w": "it",
+     "start": 1.79,
+     "end": 1.95
+    },
+    {
+     "w": "to",
+     "start": 1.95,
+     "end": 2.11
+    },
+    {
+     "w": "work.",
+     "start": 2.11,
+     "end": 2.45
+    },
+    {
+     "w": "Events",
+     "start": 3.47,
+     "end": 3.75
+    },
+    {
+     "w": "flow",
+     "start": 3.75,
+     "end": 4.13
+    },
+    {
+     "w": "through",
+     "start": 4.13,
+     "end": 4.41
+    },
+    {
+     "w": "an",
+     "start": 4.41,
+     "end": 4.63
+    },
+    {
+     "w": "eventstream",
+     "start": 4.669,
+     "end": 5.02
+    },
+    {
+     "w": "into",
+     "start": 5.41,
+     "end": 5.83
+    },
+    {
+     "w": "an",
+     "start": 5.83,
+     "end": 6.03
+    },
+    {
+     "w": "eventhouse,",
+     "start": 6.061,
+     "end": 6.34
+    },
+    {
+     "w": "and",
+     "start": 6.65,
+     "end": 7.27
+    },
+    {
+     "w": "a",
+     "start": 7.27,
+     "end": 7.39
+    },
+    {
+     "w": "live",
+     "start": 7.39,
+     "end": 7.65
+    },
+    {
+     "w": "dashboard",
+     "start": 7.65,
+     "end": 8.15
+    },
+    {
+     "w": "shows",
+     "start": 8.15,
+     "end": 8.61
+    },
+    {
+     "w": "what's",
+     "start": 8.61,
+     "end": 9.13
+    },
+    {
+     "w": "happening.",
+     "start": 9.13,
+     "end": 9.43
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "Activator raises an alert when something needs a person.",
+   "start": 10.068,
+   "end": 14.272,
+   "words": [
+    {
+     "w": "Activator",
+     "start": 10.068,
+     "end": 10.848
+    },
+    {
+     "w": "raises",
+     "start": 10.848,
+     "end": 11.208
+    },
+    {
+     "w": "an",
+     "start": 11.208,
+     "end": 11.628
+    },
+    {
+     "w": "alert",
+     "start": 11.628,
+     "end": 11.948
+    },
+    {
+     "w": "when",
+     "start": 11.948,
+     "end": 12.568
+    },
+    {
+     "w": "something",
+     "start": 12.568,
+     "end": 12.988
+    },
+    {
+     "w": "needs",
+     "start": 12.988,
+     "end": 13.428
+    },
+    {
+     "w": "a",
+     "start": 13.428,
+     "end": 13.728
+    },
+    {
+     "w": "person.",
+     "start": 13.728,
+     "end": 14.008
+    }
+   ]
+  },
+  {
+   "id": "s6l3",
+   "text": "And a Power BI report reads it all, through a Direct Lake semantic model.",
+   "start": 14.672,
+   "end": 20.001,
+   "words": [
+    {
+     "w": "And",
+     "start": 14.672,
+     "end": 15.032
+    },
+    {
+     "w": "a",
+     "start": 15.032,
+     "end": 15.312
+    },
+    {
+     "w": "Power",
+     "start": 15.312,
+     "end": 15.612
+    },
+    {
+     "w": "BI",
+     "start": 15.612,
+     "end": 16.032
+    },
+    {
+     "w": "report",
+     "start": 16.032,
+     "end": 16.452
+    },
+    {
+     "w": "reads",
+     "start": 16.452,
+     "end": 16.872
+    },
+    {
+     "w": "it",
+     "start": 16.872,
+     "end": 17.092
+    },
+    {
+     "w": "all,",
+     "start": 17.092,
+     "end": 17.432
+    },
+    {
+     "w": "through",
+     "start": 17.432,
+     "end": 18.112
+    },
+    {
+     "w": "a",
+     "start": 18.112,
+     "end": 18.312
+    },
+    {
+     "w": "Direct",
+     "start": 18.312,
+     "end": 18.612
+    },
+    {
+     "w": "Lake",
+     "start": 18.612,
+     "end": 18.892
+    },
+    {
+     "w": "semantic",
+     "start": 18.892,
+     "end": 19.392
+    },
+    {
+     "w": "model.",
+     "start": 19.392,
+     "end": 19.772
+    }
+   ]
+  }
+ ]
+}
