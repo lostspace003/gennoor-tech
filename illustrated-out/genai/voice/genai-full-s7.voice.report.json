@@ -1,0 +1,31 @@
+{
+ "film": "genai-full-s7",
+ "narration": "b1f9031dbc85c27e",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s7l1": 3,
+  "s7l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "s7l1",
+   "text": "And you don't just watch. In every activity, you try it first, then watch the solution, line by line, in real VS Code recordings.",
+   "heard": "you don't just watch. In every activity, you try it first, then watch the solution line by line in real VS Code recordings.",
+   "words_off": 1
+  },
+  {
+   "line": "s7l2",
+   "text": "There are twelve modules, sixteen hands-on labs, thirty-nine activities, and twenty-four coding exercises you run right in the browser.",
+   "heard": "There are 12 modules, 16 hands -on labs, 39 activities, and 24 coding exercises you run right in the browser.",
+   "words_off": 6
+  }
+ ]
+}

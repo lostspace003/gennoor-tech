@@ -1,0 +1,238 @@
+{
+ "film": "genai-full-s7",
+ "duration": 18.953,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s7l1",
+   "text": "And you don't just watch. In every activity, you try it first, then watch the solution, line by line, in real VS Code recordings.",
+   "start": 0.25,
+   "end": 9.042,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.25
+    },
+    {
+     "w": "you",
+     "start": 0.25,
+     "end": 0.51
+    },
+    {
+     "w": "don't",
+     "start": 0.51,
+     "end": 0.81
+    },
+    {
+     "w": "just",
+     "start": 0.81,
+     "end": 1.01
+    },
+    {
+     "w": "watch.",
+     "start": 1.01,
+     "end": 1.35
+    },
+    {
+     "w": "In",
+     "start": 1.83,
+     "end": 2.01
+    },
+    {
+     "w": "every",
+     "start": 2.01,
+     "end": 2.31
+    },
+    {
+     "w": "activity,",
+     "start": 2.31,
+     "end": 2.69
+    },
+    {
+     "w": "you",
+     "start": 2.69,
+     "end": 3.11
+    },
+    {
+     "w": "try",
+     "start": 3.11,
+     "end": 3.37
+    },
+    {
+     "w": "it",
+     "start": 3.37,
+     "end": 3.53
+    },
+    {
+     "w": "first,",
+     "start": 3.53,
+     "end": 3.85
+    },
+    {
+     "w": "then",
+     "start": 4.17,
+     "end": 4.43
+    },
+    {
+     "w": "watch",
+     "start": 4.43,
+     "end": 4.69
+    },
+    {
+     "w": "the",
+     "start": 4.69,
+     "end": 4.93
+    },
+    {
+     "w": "solution,",
+     "start": 4.93,
+     "end": 5.39
+    },
+    {
+     "w": "line",
+     "start": 5.39,
+     "end": 6.07
+    },
+    {
+     "w": "by",
+     "start": 6.07,
+     "end": 6.31
+    },
+    {
+     "w": "line,",
+     "start": 6.31,
+     "end": 6.67
+    },
+    {
+     "w": "in",
+     "start": 6.67,
+     "end": 7.13
+    },
+    {
+     "w": "real",
+     "start": 7.13,
+     "end": 7.47
+    },
+    {
+     "w": "VS",
+     "start": 7.47,
+     "end": 7.85
+    },
+    {
+     "w": "Code",
+     "start": 7.85,
+     "end": 8.17
+    },
+    {
+     "w": "recordings.",
+     "start": 8.17,
+     "end": 8.65
+    }
+   ]
+  },
+  {
+   "id": "s7l2",
+   "text": "There are twelve modules, sixteen hands-on labs, thirty-nine activities, and twenty-four coding exercises you run right in the browser.",
+   "start": 9.442,
+   "end": 18.053,
+   "words": [
+    {
+     "w": "There",
+     "start": 9.442,
+     "end": 9.662
+    },
+    {
+     "w": "are",
+     "start": 9.662,
+     "end": 9.822
+    },
+    {
+     "w": "twelve",
+     "start": 9.835,
+     "end": 9.952
+    },
+    {
+     "w": "modules,",
+     "start": 10.082,
+     "end": 10.582
+    },
+    {
+     "w": "sixteen",
+     "start": 10.635,
+     "end": 11.115
+    },
+    {
+     "w": "hands-on",
+     "start": 11.169,
+     "end": 11.649
+    },
+    {
+     "w": "labs,",
+     "start": 12.182,
+     "end": 12.542
+    },
+    {
+     "w": "thirty-nine",
+     "start": 12.586,
+     "end": 12.982
+    },
+    {
+     "w": "activities,",
+     "start": 13.422,
+     "end": 14.102
+    },
+    {
+     "w": "and",
+     "start": 14.682,
+     "end": 14.762
+    },
+    {
+     "w": "twenty-four",
+     "start": 14.786,
+     "end": 15.002
+    },
+    {
+     "w": "coding",
+     "start": 15.242,
+     "end": 15.702
+    },
+    {
+     "w": "exercises",
+     "start": 15.702,
+     "end": 16.222
+    },
+    {
+     "w": "you",
+     "start": 16.222,
+     "end": 16.682
+    },
+    {
+     "w": "run",
+     "start": 16.682,
+     "end": 16.902
+    },
+    {
+     "w": "right",
+     "start": 16.902,
+     "end": 17.182
+    },
+    {
+     "w": "in",
+     "start": 17.182,
+     "end": 17.362
+    },
+    {
+     "w": "the",
+     "start": 17.362,
+     "end": 17.482
+    },
+    {
+     "w": "browser.",
+     "start": 17.482,
+     "end": 17.682
+    }
+   ]
+  }
+ ]
+}
