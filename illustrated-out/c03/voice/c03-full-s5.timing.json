@@ -1,0 +1,258 @@
+{
+ "film": "c03-full-s5",
+ "duration": 18.394,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "You'll see what the board should get: one page, trended over four quarters, sent a week before the meeting, so the time in the room goes to decisions.",
+   "start": 0.25,
+   "end": 9.716,
+   "words": [
+    {
+     "w": "You'll",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "see",
+     "start": 0.65,
+     "end": 0.81
+    },
+    {
+     "w": "what",
+     "start": 0.81,
+     "end": 1.07
+    },
+    {
+     "w": "the",
+     "start": 1.07,
+     "end": 1.27
+    },
+    {
+     "w": "board",
+     "start": 1.27,
+     "end": 1.53
+    },
+    {
+     "w": "should",
+     "start": 1.53,
+     "end": 1.81
+    },
+    {
+     "w": "get:",
+     "start": 1.81,
+     "end": 2.11
+    },
+    {
+     "w": "one",
+     "start": 2.51,
+     "end": 2.81
+    },
+    {
+     "w": "page,",
+     "start": 2.81,
+     "end": 3.21
+    },
+    {
+     "w": "trended",
+     "start": 3.55,
+     "end": 3.97
+    },
+    {
+     "w": "over",
+     "start": 3.97,
+     "end": 4.23
+    },
+    {
+     "w": "four",
+     "start": 4.23,
+     "end": 4.53
+    },
+    {
+     "w": "quarters,",
+     "start": 4.53,
+     "end": 4.99
+    },
+    {
+     "w": "sent",
+     "start": 5.35,
+     "end": 5.59
+    },
+    {
+     "w": "a",
+     "start": 5.59,
+     "end": 5.79
+    },
+    {
+     "w": "week",
+     "start": 5.79,
+     "end": 5.97
+    },
+    {
+     "w": "before",
+     "start": 5.97,
+     "end": 6.39
+    },
+    {
+     "w": "the",
+     "start": 6.39,
+     "end": 6.57
+    },
+    {
+     "w": "meeting,",
+     "start": 6.57,
+     "end": 6.89
+    },
+    {
+     "w": "so",
+     "start": 7.25,
+     "end": 7.47
+    },
+    {
+     "w": "the",
+     "start": 7.47,
+     "end": 7.63
+    },
+    {
+     "w": "time",
+     "start": 7.63,
+     "end": 7.91
+    },
+    {
+     "w": "in",
+     "start": 7.91,
+     "end": 8.07
+    },
+    {
+     "w": "the",
+     "start": 8.07,
+     "end": 8.17
+    },
+    {
+     "w": "room",
+     "start": 8.17,
+     "end": 8.41
+    },
+    {
+     "w": "goes",
+     "start": 8.41,
+     "end": 8.67
+    },
+    {
+     "w": "to",
+     "start": 8.67,
+     "end": 8.91
+    },
+    {
+     "w": "decisions.",
+     "start": 8.91,
+     "end": 9.29
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "And the five vendor risks, from changed terms and retired models, to a vendor that closes or is bought.",
+   "start": 10.116,
+   "end": 17.494,
+   "words": [
+    {
+     "w": "And",
+     "start": 10.116,
+     "end": 10.596
+    },
+    {
+     "w": "the",
+     "start": 10.596,
+     "end": 10.976
+    },
+    {
+     "w": "five",
+     "start": 10.976,
+     "end": 11.236
+    },
+    {
+     "w": "vendor",
+     "start": 11.236,
+     "end": 11.636
+    },
+    {
+     "w": "risks,",
+     "start": 11.636,
+     "end": 12.056
+    },
+    {
+     "w": "from",
+     "start": 12.056,
+     "end": 12.676
+    },
+    {
+     "w": "changed",
+     "start": 12.676,
+     "end": 13.056
+    },
+    {
+     "w": "terms",
+     "start": 13.056,
+     "end": 13.496
+    },
+    {
+     "w": "and",
+     "start": 13.496,
+     "end": 13.816
+    },
+    {
+     "w": "retired",
+     "start": 13.816,
+     "end": 14.196
+    },
+    {
+     "w": "models,",
+     "start": 14.196,
+     "end": 14.716
+    },
+    {
+     "w": "to",
+     "start": 14.716,
+     "end": 15.236
+    },
+    {
+     "w": "a",
+     "start": 15.236,
+     "end": 15.416
+    },
+    {
+     "w": "vendor",
+     "start": 15.416,
+     "end": 15.676
+    },
+    {
+     "w": "that",
+     "start": 15.676,
+     "end": 15.956
+    },
+    {
+     "w": "closes",
+     "start": 15.956,
+     "end": 16.316
+    },
+    {
+     "w": "or",
+     "start": 16.316,
+     "end": 16.796
+    },
+    {
+     "w": "is",
+     "start": 16.796,
+     "end": 16.956
+    },
+    {
+     "w": "bought.",
+     "start": 16.956,
+     "end": 17.216
+    }
+   ]
+  }
+ ]
+}
