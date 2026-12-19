@@ -1,0 +1,331 @@
+{
+ "film": "ab620-full-s6",
+ "duration": 26.624,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "The third station is testing and managing, because an agent has to prove itself before it goes live.",
+   "start": 0.25,
+   "end": 7.213,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "third",
+     "start": 0.47,
+     "end": 0.79
+    },
+    {
+     "w": "station",
+     "start": 0.79,
+     "end": 1.23
+    },
+    {
+     "w": "is",
+     "start": 1.23,
+     "end": 1.47
+    },
+    {
+     "w": "testing",
+     "start": 1.47,
+     "end": 1.93
+    },
+    {
+     "w": "and",
+     "start": 1.93,
+     "end": 2.17
+    },
+    {
+     "w": "managing,",
+     "start": 2.17,
+     "end": 2.63
+    },
+    {
+     "w": "because",
+     "start": 2.63,
+     "end": 3.53
+    },
+    {
+     "w": "an",
+     "start": 3.53,
+     "end": 3.79
+    },
+    {
+     "w": "agent",
+     "start": 3.79,
+     "end": 4.15
+    },
+    {
+     "w": "has",
+     "start": 4.15,
+     "end": 4.49
+    },
+    {
+     "w": "to",
+     "start": 4.49,
+     "end": 4.69
+    },
+    {
+     "w": "prove",
+     "start": 4.69,
+     "end": 4.95
+    },
+    {
+     "w": "itself",
+     "start": 4.95,
+     "end": 5.43
+    },
+    {
+     "w": "before",
+     "start": 5.43,
+     "end": 6.21
+    },
+    {
+     "w": "it",
+     "start": 6.21,
+     "end": 6.41
+    },
+    {
+     "w": "goes",
+     "start": 6.41,
+     "end": 6.61
+    },
+    {
+     "w": "live.",
+     "start": 6.61,
+     "end": 7.01
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "You build a test set, choose how the answers are checked, review the results, and compare models before you switch.",
+   "start": 7.613,
+   "end": 16.577,
+   "words": [
+    {
+     "w": "You",
+     "start": 7.613,
+     "end": 7.833
+    },
+    {
+     "w": "build",
+     "start": 7.833,
+     "end": 8.233
+    },
+    {
+     "w": "a",
+     "start": 8.233,
+     "end": 8.533
+    },
+    {
+     "w": "test",
+     "start": 8.533,
+     "end": 8.753
+    },
+    {
+     "w": "set,",
+     "start": 8.753,
+     "end": 9.233
+    },
+    {
+     "w": "choose",
+     "start": 9.793,
+     "end": 9.973
+    },
+    {
+     "w": "how",
+     "start": 9.973,
+     "end": 10.373
+    },
+    {
+     "w": "the",
+     "start": 10.373,
+     "end": 10.573
+    },
+    {
+     "w": "answers",
+     "start": 10.573,
+     "end": 11.033
+    },
+    {
+     "w": "are",
+     "start": 11.033,
+     "end": 11.493
+    },
+    {
+     "w": "checked,",
+     "start": 11.493,
+     "end": 11.933
+    },
+    {
+     "w": "review",
+     "start": 12.453,
+     "end": 12.713
+    },
+    {
+     "w": "the",
+     "start": 12.713,
+     "end": 12.993
+    },
+    {
+     "w": "results,",
+     "start": 12.993,
+     "end": 13.433
+    },
+    {
+     "w": "and",
+     "start": 13.433,
+     "end": 14.153
+    },
+    {
+     "w": "compare",
+     "start": 14.153,
+     "end": 14.693
+    },
+    {
+     "w": "models",
+     "start": 14.693,
+     "end": 15.173
+    },
+    {
+     "w": "before",
+     "start": 15.173,
+     "end": 15.673
+    },
+    {
+     "w": "you",
+     "start": 15.673,
+     "end": 15.893
+    },
+    {
+     "w": "switch.",
+     "start": 15.893,
+     "end": 16.133
+    }
+   ]
+  },
+  {
+   "id": "s6l3",
+   "text": "Then you ship it properly, packed in a solution, with environment variables, and a pipeline that takes it from test to live.",
+   "start": 16.977,
+   "end": 25.724,
+   "words": [
+    {
+     "w": "Then",
+     "start": 16.977,
+     "end": 17.337
+    },
+    {
+     "w": "you",
+     "start": 17.337,
+     "end": 17.617
+    },
+    {
+     "w": "ship",
+     "start": 17.617,
+     "end": 17.857
+    },
+    {
+     "w": "it",
+     "start": 17.857,
+     "end": 18.017
+    },
+    {
+     "w": "properly,",
+     "start": 18.017,
+     "end": 18.517
+    },
+    {
+     "w": "packed",
+     "start": 18.957,
+     "end": 19.357
+    },
+    {
+     "w": "in",
+     "start": 19.357,
+     "end": 19.677
+    },
+    {
+     "w": "a",
+     "start": 19.677,
+     "end": 19.817
+    },
+    {
+     "w": "solution,",
+     "start": 19.817,
+     "end": 20.217
+    },
+    {
+     "w": "with",
+     "start": 20.217,
+     "end": 20.957
+    },
+    {
+     "w": "environment",
+     "start": 20.957,
+     "end": 21.577
+    },
+    {
+     "w": "variables,",
+     "start": 21.577,
+     "end": 22.277
+    },
+    {
+     "w": "and",
+     "start": 22.277,
+     "end": 22.917
+    },
+    {
+     "w": "a",
+     "start": 22.917,
+     "end": 23.017
+    },
+    {
+     "w": "pipeline",
+     "start": 23.017,
+     "end": 23.457
+    },
+    {
+     "w": "that",
+     "start": 23.457,
+     "end": 23.957
+    },
+    {
+     "w": "takes",
+     "start": 23.957,
+     "end": 24.197
+    },
+    {
+     "w": "it",
+     "start": 24.197,
+     "end": 24.397
+    },
+    {
+     "w": "from",
+     "start": 24.397,
+     "end": 24.597
+    },
+    {
+     "w": "test",
+     "start": 24.597,
+     "end": 24.917
+    },
+    {
+     "w": "to",
+     "start": 24.917,
+     "end": 25.277
+    },
+    {
+     "w": "live.",
+     "start": 25.277,
+     "end": 25.497
+    }
+   ]
+  }
+ ]
+}
