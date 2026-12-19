@@ -1,0 +1,29 @@
+{
+ "film": "fabric-full-s1",
+ "about": "Illustrated Build Real-Time AI on Microsoft Fabric course video (16:9), isometric low-poly 3D toy-world style. Course facts from src/data/lms/build-points.ts (the course's own 'what you build') and the Learning Studio row in scripts/catalog/catalog-data.json (27 lessons, 3.1 hours, 6 quizzes).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "Your orders arrive all day long."
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "But most reports only tell you what happened yesterday."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "What if a model scored every order the moment it arrived, and a live dashboard showed you what it found?"
+  }
+ ]
+}

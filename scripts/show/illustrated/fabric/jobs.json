@@ -1,0 +1,179 @@
+{
+ "style": "Isometric low-poly 3D illustration, like a tiny toy world: clean simple geometric shapes, soft matte materials, gentle ambient occlusion and soft shadows, smooth soft lighting from the top left, seen from a classic 30-degree isometric angle. Bright fresh palette: mint, turquoise, soft coral, sunny yellow, lavender and warm white, with deep teal accents. Clean, modern, playful, a polished high-quality 3D render. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_town",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. A tiny isometric shopping town in the morning: little shops with awnings, delivery vans, paths, trees, small parcels on doorsteps, a soft mint ground and a pale sky-blue background."
+  },
+  {
+   "id": "bg_island",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. A floating isometric island in a soft lavender sky: a winding turquoise river flows across it into a calm round lake in the middle, grassy mint land, a few rocks and trees at the edges, the lake area open."
+  },
+  {
+   "id": "bg_refinery",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. An isometric toy refinery yard: pipes, three big round tanks along the back, catwalks, a conveyor belt across the front, soft coral and warm white buildings, mint ground, the front area open."
+  },
+  {
+   "id": "bg_track",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. An isometric toy racing track seen from above at an angle: a loop of road with two lanes, a start and finish line pattern of squares, little flags, grandstands at the back, mint grass."
+  },
+  {
+   "id": "bg_street",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. An isometric shop street in the daytime: a small shop with a counter and a big window, a kiosk, benches, lamps, a few customers as simple figures, the front area open."
+  },
+  {
+   "id": "bg_night",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. An isometric warehouse yard at night: a deep teal sky with a crescent moon and stars, glowing windows, a small train track running across the yard, soft yellow lamp light."
+  },
+  {
+   "id": "bg_control",
+   "size": "1536x1024",
+   "prompt": "A wide isometric miniature scene filling the whole picture edge to edge, with a calm open area in the middle and lower part. An isometric control room: curved desks, rows of screens showing only coloured charts and graphs, plants, a big empty wall in the middle, soft turquoise light."
+  },
+  {
+   "id": "parcel",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small cardboard parcel box with a coral ribbon, chunky low-poly. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "calendar",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small desk calendar with one page torn and curling away, and a little clock beside it showing the hands pointing backwards. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "lakehouse",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small modern house built on stilts over a round turquoise pond, with a glass front and a flat roof, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "portal",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A glowing turquoise archway portal standing upright, with light swirling inside it, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "pipeline",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A short section of chunky mint pipe with a valve wheel, and five small paper documents sliding out of its open end in a row. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "notebook",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An open laptop showing a stack of coloured rectangular blocks on its screen like notebook cells, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "bar_bronze",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A single shiny bronze bar ingot, chunky and toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "bar_silver",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A single shiny silver bar ingot, chunky and toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "bar_gold",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A single shiny gold bar ingot with a little sparkle, chunky and toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "car_a",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A small toy racing car, coral red, low-poly, side view facing right, with racing stripes. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "car_b",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A small toy racing car, lavender purple, low-poly, side view facing right, with racing stripes. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "trophy",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A gold trophy cup on a small base with a turquoise ribbon, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "shelf",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A neat shelf with three labelled-looking boxes in a row, each a slightly different shade of turquoise, and a small tag hanging from each with only a coloured dot on it. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "kiosk",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small service kiosk with a window and a friendly round robot clerk inside it, waving, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "counter",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small shop checkout counter with a card terminal and a shopping basket on it, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "train",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A small night delivery train with three wagons carrying parcels, a glowing front lamp, side view facing right, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "stream",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A long flowing ribbon of turquoise water carrying small glowing cubes, curving gently from left to right, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "eventhouse",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small round building like a warehouse silo with glowing turquoise windows and pipes coming in, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "dashboard",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big standing display screen on a stand showing a line chart, a bar chart and a round gauge in bright colours, toy-like, front view. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A shiny coral alarm bell on a bracket, with motion lines around it as if ringing, toy-like. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "report",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A tall standing report board showing a big bar chart, a pie chart and small tiles of numbers shown only as coloured blocks, toy-like, front view. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "worker",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A cute small toy-like person figure, a shop manager in a mint apron with round head and simple face, standing, smiling. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground."
+  },
+  {
+   "id": "worker_alert",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same small toy-like person figure from this picture, with exactly the same mint apron and simple face, now looking surprised and pointing at something to the side. Isolated object on a transparent background: nothing else in the image, no ground tile, no base, no shadow on the ground.",
+   "editFrom": "worker"
+  }
+ ]
+}
