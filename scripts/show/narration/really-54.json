@@ -1,0 +1,489 @@
+{
+ "film": "really-54",
+ "about": "A LangGraph workflow. LangGraph docs, Graph API: 'State is the shared data that nodes read and update.' 'Nodes are sync or async functions that implement a step of the graph.' 'Edges decide where control goes next'; conditional edges: 'The routing function receives the current graph state' and its return value names the next node; 'Compose nodes and edges to build sequences, branches, and loops.'; 'The recursion limit caps how many super-steps one run may execute.' Course: Generative AI for Engineers, an on-call assistant that reads runbooks, answers with sources, and is checked by a reviewer (src/data/home-course-deck.ts); LangGraph workflows are one of its seven steps.",
+ "series": "Explained",
+ "num": "4",
+ "theme": "explaingreen",
+ "courseName": "Generative AI for Engineers",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "G",
+  "mode": "major",
+  "bpm": 106,
+  "lead": "rhodes",
+  "pad": "airy",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "How do you make AI steps work as a team, with checks along the way? Meet Lang Graph.",
+   "words": "How do you make AI steps work as a team, with checks along the way? Meet LangGraph.",
+   "key": [
+    "LangGraph."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "LangGraph",
+    "sub": "a workflow, step by step"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Think of a newsroom. A story moves from desk to desk in one folder, and everyone writes in it.",
+   "key": [
+    "one",
+    "folder,"
+   ],
+   "vis": {
+    "kind": "diagram",
+    "nodes": [
+     {
+      "id": "folder",
+      "x": 540,
+      "y": 70,
+      "icon": "folder-open",
+      "at": {
+       "line": "l02",
+       "at": 2.4
+      },
+      "label": "One folder",
+      "style": "chip",
+      "w": 520,
+      "states": [
+       {
+        "at": {
+         "line": "l03",
+         "at": 0.4
+        },
+        "label": "The folder = the state"
+       }
+      ]
+     },
+     {
+      "id": "writer",
+      "x": 170,
+      "y": 330,
+      "icon": "pen-line",
+      "at": {
+       "line": "l02",
+       "at": 1.2
+      },
+      "label": "Writer",
+      "size": "s"
+     },
+     {
+      "id": "review",
+      "x": 540,
+      "y": 330,
+      "icon": "search-check",
+      "at": {
+       "line": "l02",
+       "at": 1.8
+      },
+      "label": "Reviewer",
+      "size": "s"
+     },
+     {
+      "id": "send",
+      "x": 910,
+      "y": 330,
+      "icon": "send",
+      "at": {
+       "line": "l07",
+       "at": 0.4
+      },
+      "label": "Send",
+      "size": "s",
+      "states": [
+       {
+        "at": {
+         "line": "l09",
+         "at": 1.2
+        },
+        "tone": "good"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "writer",
+      "to": "review",
+      "at": {
+       "line": "l05",
+       "at": 0.3
+      },
+      "label": "edge"
+     },
+     {
+      "from": "review",
+      "to": "send",
+      "at": {
+       "line": "l07",
+       "at": 0.8
+      },
+      "label": "approved",
+      "tone": "good"
+     },
+     {
+      "from": "review",
+      "to": "writer",
+      "at": {
+       "line": "l07",
+       "at": 1.4
+      },
+      "label": "fix it",
+      "tone": "bad",
+      "bend": -300
+     }
+    ],
+    "marks": [
+     {
+      "on": "review",
+      "kind": "pulse",
+      "at": {
+       "line": "l06",
+       "at": 0.2
+      },
+      "out": {
+       "line": "l07",
+       "at": 0.0
+      }
+     },
+     {
+      "on": "writer",
+      "kind": "badge",
+      "text": "node",
+      "tone": "acc2",
+      "at": {
+       "line": "l04",
+       "at": 0.3
+      },
+      "out": {
+       "line": "l05",
+       "at": 0.0
+      }
+     },
+     {
+      "on": "review",
+      "kind": "badge",
+      "text": "node",
+      "tone": "acc2",
+      "at": {
+       "line": "l04",
+       "at": 0.6
+      },
+      "out": {
+       "line": "l05",
+       "at": 0.0
+      }
+     },
+     {
+      "on": "send",
+      "kind": "check",
+      "at": {
+       "line": "l09",
+       "at": 1.4
+      }
+     },
+     {
+      "on": "writer",
+      "kind": "badge",
+      "text": "recursion limit",
+      "tone": "warn",
+      "at": {
+       "line": "l10",
+       "at": 1.6
+      },
+      "dx": 190,
+      "dy": 330
+     }
+    ],
+    "labels": [
+     {
+      "x": 540,
+      "y": 720,
+      "text": "Shared data every step reads and updates",
+      "tone": "acc",
+      "size": 32,
+      "maxW": 900,
+      "at": {
+       "line": "l03",
+       "at": 1.2
+      },
+      "out": {
+       "line": "l04",
+       "at": 0.4
+      }
+     },
+     {
+      "x": 540,
+      "y": 720,
+      "text": "A small function picks the next desk",
+      "tone": "acc",
+      "size": 32,
+      "maxW": 900,
+      "at": {
+       "line": "l07",
+       "at": 2.0
+      },
+      "out": {
+       "line": "l08",
+       "at": 0.0
+      }
+     },
+     {
+      "x": 540,
+      "y": 720,
+      "text": "That's a loop",
+      "tone": "bad",
+      "size": 36,
+      "at": {
+       "line": "l08",
+       "at": 1.4
+      },
+      "out": {
+       "line": "l09",
+       "at": 0.0
+      }
+     }
+    ],
+    "tokens": [
+     {
+      "text": "draft",
+      "icon": "folder-open",
+      "tone": "acc2",
+      "path": [
+       "writer",
+       "review"
+      ],
+      "at": {
+       "line": "l05",
+       "at": 1.0
+      },
+      "hop": 1.2,
+      "out": {
+       "line": "l08",
+       "at": 0.3
+      }
+     },
+     {
+      "text": "draft + notes",
+      "icon": "folder-open",
+      "tone": "bad",
+      "path": [
+       "review",
+       "writer",
+       "writer",
+       "review"
+      ],
+      "at": {
+       "line": "l08",
+       "at": 0.3
+      },
+      "hop": 1.0,
+      "out": {
+       "line": "l09",
+       "at": 0.2
+      }
+     },
+     {
+      "text": "approved",
+      "icon": "folder-check",
+      "tone": "good",
+      "path": [
+       "review",
+       "send"
+      ],
+      "at": {
+       "line": "l09",
+       "at": 0.3
+      },
+      "hop": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In Lang Graph, that folder is the state: the shared data that every step reads and updates.",
+   "words": "In LangGraph, that folder is the state: the shared data that every step reads and updates.",
+   "key": [
+    "state:"
+   ],
+   "source": "LangGraph docs, Graph API"
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Each desk is a node: one step of the work. Say an on-call assistant drafts an answer from a runbook, the team's step-by-step guide.",
+   "key": [
+    "node:"
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "The arrows between desks are edges. They decide where the folder goes next.",
+   "key": [
+    "edges."
+   ],
+   "source": "LangGraph docs, Graph API"
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Now the reviewer checks the draft. Does every step come from the runbook? Is the source named?",
+   "key": [
+    "reviewer"
+   ]
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "This is a conditional edge: a small function reads the state, and picks the next desk.",
+   "key": [
+    "conditional",
+    "edge:"
+   ],
+   "source": "LangGraph docs, Graph API"
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "Not good enough? Back to the writer, with notes, and round again. That's a loop.",
+   "key": [
+    "loop."
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "Approved? On to send, with its sources.",
+   "key": [
+    "Approved?"
+   ]
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "And so it can't loop forever, Lang Graph has a recursion limit: a cap on how many steps one run may take.",
+   "words": "And so it can't loop forever, LangGraph has a recursion limit: a cap on how many steps one run may take.",
+   "key": [
+    "recursion",
+    "limit:"
+   ],
+   "source": "LangGraph docs, Graph API"
+  },
+  {
+   "id": "l11",
+   "pad": 0.35,
+   "text": "Three things to remember.",
+   "key": [
+    "Three"
+   ],
+   "vis": {
+    "kind": "recap",
+    "items": [
+     {
+      "title": "State",
+      "note": "the shared folder every step reads and updates",
+      "icon": "folder-open",
+      "at": {
+       "line": "l12",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Nodes",
+      "note": "the steps: write, review, send",
+      "icon": "pen-line",
+      "at": {
+       "line": "l13",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Edges",
+      "note": "where next, and when to loop back",
+      "icon": "git-branch",
+      "at": {
+       "line": "l14",
+       "at": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "One: the state is the shared folder.",
+   "key": [
+    "One:"
+   ]
+  },
+  {
+   "id": "l13",
+   "pad": 0.35,
+   "text": "Two: the nodes are the steps.",
+   "key": [
+    "Two:"
+   ]
+  },
+  {
+   "id": "l14",
+   "pad": 0.35,
+   "text": "Three: the edges decide where the work goes next, even back for another try.",
+   "key": [
+    "Three:"
+   ]
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build it, from your first prompt to a team of agents. The full course is on our channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Generative A I for Engineers playlist.",
+   "words": "Subscribe, and open the Generative AI for Engineers playlist."
+  }
+ ],
+ "youtube": {
+  "title": "LangGraph explained: state, nodes and edges #Shorts",
+  "desc": "How do you make AI steps work as a team, with checks along the way? Think of a newsroom: a story moves from desk to desk in one folder. In LangGraph, the folder is the state, the shared data every step reads and updates. Each desk is a node, one step of the work, like a writer who drafts an answer from a runbook. The arrows are edges: they decide where the folder goes next. A conditional edge is a small function that reads the state and picks the next desk: back to the writer with notes (a loop), or on to send. And a recursion limit caps how many steps one run may take.",
+  "q": "Which idea from the course should we explain next?",
+  "sources": [
+   "LangGraph documentation: Graph API overview (docs.langchain.com)"
+  ],
+  "lesson": "LangGraph workflows are one of the seven steps of the Generative AI for Engineers course, which builds an on-call assistant that reads runbooks and is checked by a reviewer.",
+  "tags": [
+   "LangGraph",
+   "AI workflow",
+   "AI agents",
+   "generative AI",
+   "Python",
+   "multi-agent",
+   "LLM",
+   "AI explained",
+   "Gennoor Tech",
+   "Explained"
+  ],
+  "hashtags": "#LangGraph #AIAgents #GenerativeAI #AIExplained #Shorts"
+ }
+}

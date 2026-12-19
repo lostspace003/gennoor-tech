@@ -1,0 +1,421 @@
+{
+ "film": "really-52",
+ "about": "Function calling. Microsoft Learn, 'How to use function calling' (last updated 25 Aug 2026): 'The model generates function calls and structured arguments based on the functions you specify. Your application executes the functions and returns the results to the model, so you remain in control of the actions taken.' AI-103 course, Module 2 lecture 'Custom Tools': 'the model never calls the API itself; it produces a structured tool call that your code or the platform executes'; the function call output is sent back with the call id; lab part 2 builds change_booking and reschedules a booking to May 14th.",
+ "series": "Explained",
+ "num": "2",
+ "theme": "explaincoral",
+ "courseName": "AI-103: Build AI Agents on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "F",
+  "mode": "major",
+  "bpm": 108,
+  "lead": "pluck",
+  "pad": "warm",
+  "drums": "pop",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "When an AI agent changes your booking, who does the real work? Not the model.",
+   "words": "When an AI agent changes your booking, who does the real work? Not the model.",
+   "key": [
+    "Not",
+    "the",
+    "model."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Function calling",
+    "sub": "who really does the work"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Think of a restaurant. The model is the waiter. It talks to the guest, but it never cooks.",
+   "key": [
+    "waiter.",
+    "never"
+   ],
+   "vis": {
+    "kind": "diagram",
+    "nodes": [
+     {
+      "id": "guest",
+      "x": 150,
+      "y": 160,
+      "icon": "user",
+      "at": {
+       "line": "l05",
+       "at": 0.0
+      },
+      "label": "Traveller",
+      "size": "s"
+     },
+     {
+      "id": "model",
+      "x": 540,
+      "y": 160,
+      "icon": "brain",
+      "at": 0.4,
+      "label": "The model",
+      "sub": "the waiter"
+     },
+     {
+      "id": "code",
+      "x": 930,
+      "y": 160,
+      "icon": "chef-hat",
+      "at": {
+       "line": "l03",
+       "at": 0.3
+      },
+      "label": "Your code",
+      "sub": "the kitchen",
+      "states": [
+       {
+        "at": {
+         "line": "l08",
+         "at": 0.3
+        },
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "id": "menu",
+      "x": 540,
+      "y": 560,
+      "icon": "notebook-tabs",
+      "at": {
+       "line": "l04",
+       "at": 0.3
+      },
+      "label": "change_booking",
+      "sub": "name, description, details",
+      "style": "card",
+      "w": 600,
+      "h": 130
+     }
+    ],
+    "links": [
+     {
+      "from": "menu",
+      "to": "model",
+      "at": {
+       "line": "l04",
+       "at": 1.0
+      },
+      "label": "the menu",
+      "dash": true
+     },
+     {
+      "from": "model",
+      "to": "code",
+      "at": {
+       "line": "l07",
+       "at": 0.3
+      },
+      "tone": "acc"
+     }
+    ],
+    "marks": [
+     {
+      "on": "model",
+      "kind": "badge",
+      "text": "never cooks",
+      "tone": "bad",
+      "at": {
+       "line": "l02",
+       "at": 2.6
+      },
+      "out": {
+       "line": "l03",
+       "at": 1.0
+      }
+     },
+     {
+      "on": "code",
+      "kind": "check",
+      "at": {
+       "line": "l08",
+       "at": 0.6
+      }
+     },
+     {
+      "on": "code",
+      "kind": "badge",
+      "text": "you stay in control",
+      "tone": "good",
+      "at": {
+       "line": "l07",
+       "at": 2.6
+      },
+      "out": {
+       "line": "l08",
+       "at": 0.0
+      },
+      "dy": 230
+     }
+    ],
+    "tokens": [
+     {
+      "text": "Move it to May 14",
+      "icon": "message-circle",
+      "tone": "ink",
+      "path": [
+       "guest",
+       "model"
+      ],
+      "at": {
+       "line": "l05",
+       "at": 0.4
+      },
+      "hop": 1.0,
+      "out": {
+       "line": "l06",
+       "at": 0.3
+      }
+     },
+     {
+      "text": "change_booking: May 14",
+      "icon": "receipt",
+      "tone": "acc2",
+      "path": [
+       "model",
+       "model",
+       "code"
+      ],
+      "at": {
+       "line": "l06",
+       "at": 0.6
+      },
+      "hop": 1.2,
+      "out": {
+       "line": "l08",
+       "at": 1.4
+      },
+      "size": 26,
+      "maxW": 380
+     },
+     {
+      "text": "Done. Same ticket number",
+      "icon": "check",
+      "tone": "good",
+      "path": [
+       "code",
+       "model"
+      ],
+      "at": {
+       "line": "l09",
+       "at": 0.3
+      },
+      "hop": 1.2,
+      "out": {
+       "line": "l10",
+       "at": 0.4
+      },
+      "size": 26,
+      "maxW": 380
+     },
+     {
+      "text": "Your booking is moved",
+      "icon": "message-square-text",
+      "tone": "good",
+      "path": [
+       "model",
+       "guest"
+      ],
+      "at": {
+       "line": "l10",
+       "at": 0.6
+      },
+      "hop": 1.2,
+      "dx": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Your code is the kitchen. It holds the functions: small pieces of code that do real work.",
+   "key": [
+    "kitchen."
+   ]
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "And the menu lists them. Each function has a name, a description of when to use it, and the details it needs.",
+   "key": [
+    "menu"
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "A traveller says: move my booking to May fourteenth.",
+   "words": "A traveller says: move my booking to May 14.",
+   "key": [
+    "May",
+    "14."
+   ]
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "The waiter reads the menu, and writes an order ticket: change booking, with the booking number and the new date.",
+   "key": [
+    "order",
+    "ticket:"
+   ],
+   "source": "AI-103 course, Module 2"
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "That ticket is all the model makes. Microsoft's docs say your application runs the function, so you stay in control.",
+   "key": [
+    "your",
+    "application"
+   ],
+   "source": "Microsoft Learn, Function calling"
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "The kitchen cooks: your code changes the real booking.",
+   "key": [
+    "real",
+    "booking."
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "Then the result goes back to the waiter, with the ticket's number, so it knows which order it was.",
+   "key": [
+    "goes",
+    "back"
+   ]
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "Only now does the model answer the traveller: your booking is moved.",
+   "key": [
+    "Only",
+    "now"
+   ]
+  },
+  {
+   "id": "l11",
+   "pad": 0.35,
+   "text": "Three things to remember.",
+   "key": [
+    "Three"
+   ],
+   "vis": {
+    "kind": "recap",
+    "items": [
+     {
+      "title": "The model asks",
+      "note": "it writes a function call, it never runs it",
+      "icon": "receipt",
+      "at": {
+       "line": "l12",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Your code runs it",
+      "note": "so you stay in control",
+      "icon": "chef-hat",
+      "at": {
+       "line": "l13",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "The result goes back",
+      "note": "then the model answers",
+      "icon": "corner-down-left",
+      "at": {
+       "line": "l14",
+       "at": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "One: the model only asks, with a function call.",
+   "key": [
+    "One:"
+   ]
+  },
+  {
+   "id": "l13",
+   "pad": 0.35,
+   "text": "Two: your code runs it, so you stay in control.",
+   "key": [
+    "Two:"
+   ]
+  },
+  {
+   "id": "l14",
+   "pad": 0.35,
+   "text": "Three: the result goes back, and then the model answers.",
+   "key": [
+    "Three:"
+   ]
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to give an agent real tools, step by step. The full course is on our channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I one oh three playlist.",
+   "words": "Subscribe, and open the AI-103 playlist."
+  }
+ ],
+ "youtube": {
+  "title": "Function calling explained: who really does the work? #Shorts",
+  "desc": "When an AI agent changes your booking, the model doesn't do the work. Think of a restaurant: the model is the waiter, your code is the kitchen, and the menu is your list of functions, each with a name, a description of when to use it, and the details it needs. The model reads the menu and writes an order ticket, a function call with the booking number and the new date. Microsoft's docs say your application runs the function, so you stay in control. Your code changes the real booking, the result goes back with the ticket's number, and only then does the model answer.",
+  "q": "Which AI-103 idea should we explain next?",
+  "sources": [
+   "Microsoft Learn: How to use function calling with Microsoft Foundry Models, last updated 25 August 2026"
+  ],
+  "lesson": "Function calling is in Module 2 of the AI-103 course (Custom Tools), where the lab builds change_booking.",
+  "tags": [
+   "function calling",
+   "AI agents",
+   "tool calling",
+   "Azure OpenAI",
+   "Microsoft Foundry",
+   "AI-103",
+   "Python",
+   "AI explained",
+   "Gennoor Tech",
+   "Explained"
+  ],
+  "hashtags": "#FunctionCalling #AIAgents #AI103 #AIExplained #Shorts"
+ }
+}

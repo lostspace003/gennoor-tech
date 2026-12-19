@@ -13,6 +13,7 @@ import { SCENES } from './scenes.mjs'
 
 import { moreVis } from './vis-more.mjs'
 import { moreVis2 } from './vis-more2.mjs'
+import { explainVis } from './vis-explain.mjs'
 const { clamp, lerp, ease, step, mix, n2, esc, g, rect, circle, line, txt, measure, wrap, grad, grad2, radial, shadow, glow } = K
 export const W = 1080, H = 1920
 const TEXT_X = 72, TEXT_Y = 246, TEXT_W = 920, VIS_Y = 690, VIS_H = 760, SRC_Y = 1468
@@ -127,6 +128,13 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       if (v.kind === 'versus') { if (v.show === 'fact') { ev(s0 + 0.1, 'stamp', 0.8); ev(s0 + 0.55, 'ding', 0.9) } else ev(s0 + 0.1, 'stamp', 1) }
       if (v.kind === 'quiz') { (v.options || []).forEach((_, oi) => ev(s0 + 0.5 + oi * 0.35, 'tick', 0.8)); if (v.timer) for (let x = 0; x < v.timer; x += 1) ev(s0 + (v.timerAt ?? 1.9) + x, 'tick', 0.5) }
       if (v.kind === 'compare') { ev(s0 + 0.1, 'swell', 0.6); ev(s0 + (v.afterAt ?? 0.9), 'ding', 0.9) }
+      if (v.kind === 'diagram') {
+        for (const n of v.nodes || []) { ev(s0 + (n.at || 0), 'pop', 0.7); for (const st of n.states || []) ev(s0 + st.at, 'tick', 0.8) }
+        for (const lk of v.links || []) ev(s0 + (lk.at || 0), 'whoosh', 0.35)
+        for (const tk of v.tokens || []) ev(s0 + (tk.at || 0), 'blip', 0.6)
+        for (const m of v.marks || []) ev(s0 + (m.at || 0), m.kind === 'check' ? 'ding' : m.kind === 'cross' ? 'stamp' : 'tick', m.kind === 'cross' ? 0.7 : 0.8)
+      }
+      if (v.kind === 'recap') (v.items || []).forEach((it, ri) => ev(s0 + (it.at ?? 0.2 + ri * 0.9), 'pop', 0.9))
       if (v.kind === 'jobcard') { (v.less || []).forEach((_, ri) => ev(s0 + 0.6 + ri * 0.4, 'tick', 0.6)); (v.more || []).forEach((_, ri) => ev(s0 + (v.moreAt ?? 1.8) + ri * 0.4, 'pop', 0.9)) }
     }
     for (const [kind, at, gain] of l.sfx || []) ev(l.start + at, kind, gain ?? 1)
@@ -534,7 +542,7 @@ export function makeFilm(spec, timing, { logo, icons = {} }) {
       return sc[v.state](vt, vdur, { ...c, mood, darkInk, ink: mood ? darkInk : c.ink, K, fam, dw, shown, t: 0 }, v)
     },
   }
-  Object.assign(VIS, moreVis({ th, K, fam, dw, darkInk }), moreVis2({ th, K, fam, dw, darkInk }))
+  Object.assign(VIS, moreVis({ th, K, fam, dw, darkInk }), moreVis2({ th, K, fam, dw, darkInk }), explainVis({ th, K, fam, dw, darkInk }))
   const darkenSafe = (cc) => (K.lum(cc) > 0.35 ? K.darken(cc, 0.35) : cc)
 
   function token(kind, s, col, { ghost = false, c } = {}) {

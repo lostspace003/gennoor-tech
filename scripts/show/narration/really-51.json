@@ -1,0 +1,538 @@
+{
+ "film": "really-51",
+ "about": "How a Copilot Studio agent chooses what to do. Microsoft Learn, 'Orchestrate agent behavior with generative AI' (last updated 9 Nov 2026): 'The most important factor is the description of the topics, tools, agents, and knowledge sources.'; 'it can select one or more tools, topics, other agents, or knowledge sources ... it calls them in sequence, after generating any questions to ask the user for missing information.'; 'The agent takes the information returned ... and summarizes an answer'. Course: AB-620 (generative orchestration, topics, tools, knowledge).",
+ "series": "Explained",
+ "num": "1",
+ "theme": "explainblue",
+ "courseName": "AB-620: Copilot Studio Agents",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "D",
+  "mode": "major",
+  "bpm": 104,
+  "lead": "marimba",
+  "pad": "airy",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "How does a Copilot Studio agent decide what to do? Let's open it up.",
+   "key": [
+    "decide"
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Who does what?",
+    "sub": "inside a Copilot Studio agent"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Picture a hotel concierge. Behind the desk is a row of doors, and every door has a label.",
+   "key": [
+    "label."
+   ],
+   "vis": {
+    "kind": "diagram",
+    "nodes": [
+     {
+      "id": "guest",
+      "x": 150,
+      "y": 150,
+      "icon": "user",
+      "at": {
+       "line": "l05",
+       "at": 0.0
+      },
+      "label": "Guest",
+      "size": "s"
+     },
+     {
+      "id": "agent",
+      "x": 540,
+      "y": 150,
+      "icon": "concierge-bell",
+      "at": 0.3,
+      "label": "The agent"
+     },
+     {
+      "id": "d1",
+      "x": 150,
+      "y": 470,
+      "icon": "messages-square",
+      "at": {
+       "line": "l02",
+       "at": 1.2
+      },
+      "label": "Leave request",
+      "sub": "topic",
+      "size": "s",
+      "tone": "acc",
+      "labelSize": 28,
+      "labelW": 230,
+      "states": [
+       {
+        "at": {
+         "line": "l07",
+         "at": 0.2
+        },
+        "tone": "soft"
+       }
+      ]
+     },
+     {
+      "id": "d2",
+      "x": 410,
+      "y": 470,
+      "icon": "package-search",
+      "at": {
+       "line": "l02",
+       "at": 1.6
+      },
+      "label": "Find order",
+      "sub": "tool",
+      "size": "s",
+      "tone": "acc",
+      "labelSize": 28,
+      "labelW": 230,
+      "states": [
+       {
+        "at": {
+         "line": "l07",
+         "at": 0.2
+        },
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "id": "d3",
+      "x": 670,
+      "y": 470,
+      "icon": "map-pin",
+      "at": {
+       "line": "l02",
+       "at": 2.0
+      },
+      "label": "Change address",
+      "sub": "tool",
+      "size": "s",
+      "tone": "acc",
+      "labelSize": 28,
+      "labelW": 230,
+      "states": [
+       {
+        "at": {
+         "line": "l07",
+         "at": 0.6
+        },
+        "tone": "good"
+       }
+      ]
+     },
+     {
+      "id": "d4",
+      "x": 930,
+      "y": 470,
+      "icon": "book-open",
+      "at": {
+       "line": "l02",
+       "at": 2.4
+      },
+      "label": "Returns policy",
+      "sub": "knowledge",
+      "size": "s",
+      "tone": "acc",
+      "labelSize": 28,
+      "labelW": 230,
+      "states": [
+       {
+        "at": {
+         "line": "l07",
+         "at": 0.2
+        },
+        "tone": "soft"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "guest",
+      "to": "agent",
+      "at": {
+       "line": "l05",
+       "at": 0.3
+      },
+      "tone": "ink"
+     },
+     {
+      "from": "agent",
+      "to": "d2",
+      "at": {
+       "line": "l07",
+       "at": 0.4
+      },
+      "label": "1",
+      "tone": "good"
+     },
+     {
+      "from": "agent",
+      "to": "d3",
+      "at": {
+       "line": "l07",
+       "at": 1.2
+      },
+      "label": "2",
+      "tone": "good"
+     }
+    ],
+    "marks": [
+     {
+      "on": "agent",
+      "kind": "pulse",
+      "at": {
+       "line": "l06",
+       "at": 0.2
+      },
+      "out": {
+       "line": "l07",
+       "at": 0.0
+      }
+     },
+     {
+      "on": "d1",
+      "kind": "badge",
+      "text": "a conversation you design",
+      "tone": "acc2",
+      "at": {
+       "line": "l04",
+       "at": 0.2
+      },
+      "out": {
+       "line": "l04",
+       "at": 2.6
+      },
+      "dy": 205
+     },
+     {
+      "on": "d2",
+      "kind": "badge",
+      "text": "takes an action",
+      "tone": "acc2",
+      "at": {
+       "line": "l04",
+       "at": 2.6
+      },
+      "out": {
+       "line": "l04",
+       "at": 5.0
+      },
+      "dy": 205
+     },
+     {
+      "on": "d4",
+      "kind": "badge",
+      "text": "documents to read",
+      "tone": "acc2",
+      "at": {
+       "line": "l04",
+       "at": 4.6
+      },
+      "out": {
+       "line": "l05",
+       "at": 0.0
+      },
+      "dy": 205
+     },
+     {
+      "on": "d2",
+      "kind": "check",
+      "at": {
+       "line": "l09",
+       "at": 0.5
+      }
+     },
+     {
+      "on": "d3",
+      "kind": "check",
+      "at": {
+       "line": "l09",
+       "at": 1.1
+      }
+     }
+    ],
+    "labels": [
+     {
+      "x": 540,
+      "y": 690,
+      "text": "Each label is a description",
+      "tone": "acc",
+      "at": {
+       "line": "l06",
+       "at": 1.0
+      },
+      "out": {
+       "line": "l07",
+       "at": 0.0
+      }
+     },
+     {
+      "x": 540,
+      "y": 690,
+      "text": "Several doors, in order",
+      "tone": "acc",
+      "at": {
+       "line": "l07",
+       "at": 1.6
+      },
+      "out": {
+       "line": "l08",
+       "at": 0.0
+      }
+     }
+    ],
+    "tokens": [
+     {
+      "text": "Where's my order? New address?",
+      "icon": "message-circle",
+      "tone": "ink",
+      "path": [
+       "guest",
+       "guest",
+       "agent"
+      ],
+      "at": {
+       "line": "l05",
+       "at": 0.2
+      },
+      "hop": 1.0,
+      "dx": 0,
+      "out": {
+       "line": "l06",
+       "at": 0.0
+      },
+      "maxW": 600,
+      "size": 28
+     },
+     {
+      "text": "What's the new address?",
+      "icon": "circle-question-mark",
+      "tone": "warn",
+      "path": [
+       "agent",
+       "guest"
+      ],
+      "at": {
+       "line": "l08",
+       "at": 0.6
+      },
+      "hop": 1.0,
+      "out": {
+       "line": "l08",
+       "at": 3.4
+      },
+      "dx": 70
+     },
+     {
+      "text": "One answer",
+      "icon": "message-square-text",
+      "tone": "good",
+      "path": [
+       "agent",
+       "guest"
+      ],
+      "at": {
+       "line": "l09",
+       "at": 1.8
+      },
+      "hop": 1.0,
+      "dx": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In Copilot Studio, the doors are your topics, your tools, and your knowledge.",
+   "key": [
+    "topics,",
+    "tools,",
+    "knowledge."
+   ]
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "A topic is a conversation you designed. A tool takes an action, like finding an order. Knowledge is the documents it can read.",
+   "key": [
+    "topic",
+    "tool",
+    "Knowledge"
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "A guest asks: where's my order, and can I change the address?",
+   "key": [
+    "change"
+   ]
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "The agent reads the labels, and picks the doors that fit. Microsoft says the most important part of a label is its description.",
+   "key": [
+    "description."
+   ],
+   "source": "Microsoft Learn, Orchestrate agent behavior"
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "Here, it picks two tools: find the order, then change the address. It can choose several, and run them in order.",
+   "key": [
+    "two",
+    "tools:"
+   ]
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "But one thing is missing: the new address. So the agent asks for it, before it runs anything.",
+   "key": [
+    "asks"
+   ],
+   "source": "Microsoft Learn, Orchestrate agent behavior"
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "Then it opens each door, and writes one answer from everything that came back.",
+   "key": [
+    "one",
+    "answer"
+   ]
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "So a vague label can send the agent to the wrong door.",
+   "key": [
+    "wrong",
+    "door."
+   ]
+  },
+  {
+   "id": "l11",
+   "pad": 0.35,
+   "text": "Three things to remember.",
+   "key": [
+    "Three"
+   ],
+   "vis": {
+    "kind": "recap",
+    "items": [
+     {
+      "title": "Labels decide",
+      "note": "the description picks the topic, tool or knowledge",
+      "icon": "tag",
+      "at": {
+       "line": "l12",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Several doors, in order",
+      "note": "it can plan more than one step",
+      "icon": "list-ordered",
+      "at": {
+       "line": "l13",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "It asks first",
+      "note": "questions for any missing details",
+      "icon": "circle-question-mark",
+      "at": {
+       "line": "l14",
+       "at": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "One: the labels decide, so write clear descriptions.",
+   "key": [
+    "One:"
+   ]
+  },
+  {
+   "id": "l13",
+   "pad": 0.35,
+   "text": "Two: it can pick several, and run them in order.",
+   "key": [
+    "Two:"
+   ]
+  },
+  {
+   "id": "l14",
+   "pad": 0.35,
+   "text": "Three: it asks for what's missing, before it acts.",
+   "key": [
+    "Three:"
+   ]
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build agents like this, step by step. The full course is on our channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A B six twenty playlist.",
+   "words": "Subscribe, and open the AB-620 playlist."
+  }
+ ],
+ "youtube": {
+  "title": "How a Copilot Studio agent decides what to do #Shorts",
+  "desc": "How does a Copilot Studio agent decide what to do? Picture a hotel concierge with a row of labelled doors. The doors are your topics (conversations you design), your tools (actions, like finding an order) and your knowledge (documents it can read). With generative orchestration, the agent reads the labels and picks the doors that fit, and Microsoft says the most important part of each label is its description. It can pick several and run them in order, it asks for any missing details first, and then it writes one answer from everything that came back. So write clear descriptions.",
+  "q": "Which Copilot Studio idea should we explain next?",
+  "sources": [
+   "Microsoft Learn: Orchestrate agent behavior with generative AI (Copilot Studio), last updated 9 November 2026"
+  ],
+  "lesson": "Generative orchestration, topics, tools and knowledge are part of the AB-620 exam prep course.",
+  "tags": [
+   "Copilot Studio",
+   "generative orchestration",
+   "AI agents",
+   "Microsoft Copilot",
+   "AB-620",
+   "topics and tools",
+   "AI explained",
+   "Power Platform",
+   "Gennoor Tech",
+   "Explained"
+  ],
+  "hashtags": "#CopilotStudio #AIAgents #AB620 #AIExplained #Shorts"
+ }
+}

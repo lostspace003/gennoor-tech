@@ -1,0 +1,584 @@
+{
+ "film": "really-53",
+ "about": "The circuit breaker. Microsoft Learn, 'Circuit Breaker pattern' (last updated 21 Mar 2025): Closed, Open ('The request from the application fails immediately'), Half-Open ('A limited number of requests ... are allowed to pass through'; success -> Closed and the failure counter is reset; any failure -> Open and the time-out timer restarts); 'These states mimic the functionality of an electrical circuit breaker'; 'helps prevent an application from repeatedly trying to run an operation that's likely to fail'. AI-500 course, Module 6 Quiz 2: 'After five consecutive failures; calls fail fast with the fallback for 30 s, then one half-open probe' and 'Storm week: the next 135 claims get a flagged fallback in milliseconds instead of waiting.'",
+ "series": "Explained",
+ "num": "3",
+ "theme": "explainviolet",
+ "courseName": "AI-500: Multi-Agent AI on Azure",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "A",
+  "mode": "minor",
+  "bpm": 100,
+  "lead": "bell",
+  "pad": "airy",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "What should an AI agent do when a tool keeps failing? Ask an electrician.",
+   "key": [
+    "electrician."
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Circuit breaker",
+    "sub": "for AI agents"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "At home, a circuit breaker cuts the power when something goes wrong, so one fault can't do more damage.",
+   "key": [
+    "cuts",
+    "the",
+    "power"
+   ],
+   "vis": {
+    "kind": "diagram",
+    "nodes": [
+     {
+      "id": "plug",
+      "x": 170,
+      "y": 260,
+      "icon": "plug",
+      "at": 0.4,
+      "label": "Appliance",
+      "size": "s",
+      "out": {
+       "line": "l03",
+       "at": 0.3
+      }
+     },
+     {
+      "id": "house",
+      "x": 910,
+      "y": 260,
+      "icon": "house",
+      "at": 0.8,
+      "label": "Your home",
+      "size": "s",
+      "out": {
+       "line": "l03",
+       "at": 0.3
+      }
+     },
+     {
+      "id": "agent",
+      "x": 170,
+      "y": 260,
+      "icon": "bot",
+      "at": {
+       "line": "l03",
+       "at": 0.5
+      },
+      "label": "Your agent"
+     },
+     {
+      "id": "tool",
+      "x": 910,
+      "y": 260,
+      "icon": "server",
+      "at": {
+       "line": "l03",
+       "at": 0.9
+      },
+      "label": "A tool",
+      "states": [
+       {
+        "at": {
+         "line": "l05",
+         "at": 0.2
+        },
+        "tone": "bad",
+        "sub": "down"
+       },
+       {
+        "at": {
+         "line": "l09",
+         "at": 0.3
+        },
+        "tone": "good",
+        "sub": "back up"
+       }
+      ]
+     },
+     {
+      "id": "brk",
+      "x": 540,
+      "y": 260,
+      "icon": "zap",
+      "at": 0.6,
+      "label": "Breaker",
+      "size": "l",
+      "states": [
+       {
+        "at": {
+         "line": "l04",
+         "at": 0.3
+        },
+        "label": "Closed",
+        "sub": "0 failures",
+        "tone": "good",
+        "icon": "toggle-right"
+       },
+       {
+        "at": {
+         "line": "l05",
+         "at": 0.5
+        },
+        "sub": "1 failure",
+        "tone": "acc"
+       },
+       {
+        "at": {
+         "line": "l05",
+         "at": 1.05
+        },
+        "sub": "2 failures",
+        "tone": "acc"
+       },
+       {
+        "at": {
+         "line": "l05",
+         "at": 1.6
+        },
+        "sub": "3 failures",
+        "tone": "acc"
+       },
+       {
+        "at": {
+         "line": "l05",
+         "at": 2.1500000000000004
+        },
+        "sub": "4 failures",
+        "tone": "acc"
+       },
+       {
+        "at": {
+         "line": "l05",
+         "at": 2.7
+        },
+        "sub": "5 failures",
+        "tone": "bad"
+       },
+       {
+        "at": {
+         "line": "l06",
+         "at": 0.3
+        },
+        "label": "Open",
+        "sub": "fail fast",
+        "tone": "bad",
+        "icon": "toggle-left"
+       },
+       {
+        "at": {
+         "line": "l08",
+         "at": 0.4
+        },
+        "label": "Half-open",
+        "sub": "one test call",
+        "tone": "warn",
+        "icon": "flask-conical"
+       },
+       {
+        "at": {
+         "line": "l09",
+         "at": 0.5
+        },
+        "label": "Closed",
+        "sub": "0 failures",
+        "tone": "good",
+        "icon": "toggle-right"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "plug",
+      "to": "brk",
+      "at": 1.0,
+      "out": {
+       "line": "l03",
+       "at": 0.3
+      }
+     },
+     {
+      "from": "brk",
+      "to": "house",
+      "at": 1.3,
+      "out": {
+       "line": "l03",
+       "at": 0.3
+      }
+     },
+     {
+      "from": "agent",
+      "to": "brk",
+      "at": {
+       "line": "l03",
+       "at": 1.2
+      }
+     },
+     {
+      "from": "brk",
+      "to": "tool",
+      "at": {
+       "line": "l03",
+       "at": 1.5
+      }
+     }
+    ],
+    "marks": [
+     {
+      "on": "brk",
+      "kind": "badge",
+      "text": "cuts the power",
+      "tone": "bad",
+      "at": {
+       "line": "l02",
+       "at": 3.0
+      },
+      "out": {
+       "line": "l03",
+       "at": 0.3
+      },
+      "dy": -150
+     },
+     {
+      "on": "brk",
+      "kind": "badge",
+      "text": "limit: 5 in a row",
+      "tone": "acc2",
+      "at": {
+       "line": "l05",
+       "at": 3.4
+      },
+      "out": {
+       "line": "l06",
+       "at": 0.2
+      },
+      "dy": -150
+     },
+     {
+      "on": "brk",
+      "kind": "badge",
+      "text": "wait 30 seconds",
+      "tone": "warn",
+      "at": {
+       "line": "l08",
+       "at": 0.2
+      },
+      "out": {
+       "line": "l09",
+       "at": 0.2
+      },
+      "dy": -150
+     },
+     {
+      "on": "tool",
+      "kind": "cross",
+      "at": {
+       "line": "l05",
+       "at": 0.5
+      },
+      "out": {
+       "line": "l09",
+       "at": 0.3
+      }
+     },
+     {
+      "on": "tool",
+      "kind": "check",
+      "at": {
+       "line": "l09",
+       "at": 0.4
+      },
+      "out": {
+       "line": "l10",
+       "at": 0.0
+      }
+     }
+    ],
+    "labels": [
+     {
+      "x": 540,
+      "y": 640,
+      "text": "135 claims answered in milliseconds",
+      "tone": "acc",
+      "size": 40,
+      "maxW": 900,
+      "at": {
+       "line": "l07",
+       "at": 1.0
+      },
+      "out": {
+       "line": "l08",
+       "at": 0.0
+      }
+     },
+     {
+      "x": 540,
+      "y": 640,
+      "text": "The count goes back to zero",
+      "tone": "good",
+      "size": 36,
+      "maxW": 900,
+      "at": {
+       "line": "l09",
+       "at": 1.2
+      },
+      "out": {
+       "line": "l10",
+       "at": 0.0
+      }
+     }
+    ],
+    "tokens": [
+     {
+      "text": "call",
+      "icon": "send",
+      "tone": "ink",
+      "path": [
+       "agent",
+       "brk",
+       "tool"
+      ],
+      "at": {
+       "line": "l04",
+       "at": 1.2
+      },
+      "hop": 0.9,
+      "out": {
+       "line": "l04",
+       "at": 3.4
+      }
+     },
+     {
+      "text": "fallback, flagged",
+      "icon": "flag",
+      "tone": "acc2",
+      "path": [
+       "brk",
+       "agent"
+      ],
+      "at": {
+       "line": "l06",
+       "at": 1.6
+      },
+      "hop": 0.5,
+      "out": {
+       "line": "l07",
+       "at": 3.0
+      },
+      "dy": 150
+     },
+     {
+      "text": "1 test call",
+      "icon": "send",
+      "tone": "warn",
+      "path": [
+       "brk",
+       "tool"
+      ],
+      "at": {
+       "line": "l08",
+       "at": 1.4
+      },
+      "hop": 1.0,
+      "out": {
+       "line": "l09",
+       "at": 0.4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "Software uses the same idea. It sits between your agent and a tool, and counts the failures.",
+   "key": [
+    "counts"
+   ],
+   "source": "Microsoft Learn, Circuit Breaker pattern"
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "While everything works, the breaker is closed: calls go straight through.",
+   "key": [
+    "closed:"
+   ]
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Now the tool goes down. One failure. Two. In the AI 500 course, the limit is five in a row.",
+   "words": "Now the tool goes down. One failure. Two. In the AI-500 course, the limit is five in a row.",
+   "key": [
+    "five"
+   ],
+   "source": "AI-500 course, Module 6"
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "At five, the breaker opens. Every call now fails fast, with a fallback, instead of waiting on a broken tool.",
+   "key": [
+    "opens."
+   ]
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "In the course's storm week, the next one hundred and thirty five claims got that flagged fallback in milliseconds.",
+   "words": "In the course's storm week, the next 135 claims got that flagged fallback in milliseconds.",
+   "key": [
+    "milliseconds."
+   ],
+   "source": "AI-500 course, Module 6"
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "After thirty seconds, it goes half open, and lets one test call through.",
+   "words": "After 30 seconds, it goes half-open, and lets one test call through.",
+   "key": [
+    "half-open,"
+   ]
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "If the test works, it closes again, and the count goes back to zero. If it fails, it opens for another wait.",
+   "key": [
+    "closes"
+   ],
+   "source": "Microsoft Learn, Circuit Breaker pattern"
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "Microsoft's advice: don't keep retrying an operation that's likely to fail.",
+   "key": [
+    "likely",
+    "to",
+    "fail."
+   ],
+   "source": "Microsoft Learn, Circuit Breaker pattern"
+  },
+  {
+   "id": "l11",
+   "pad": 0.35,
+   "text": "Three things to remember.",
+   "key": [
+    "Three"
+   ],
+   "vis": {
+    "kind": "recap",
+    "items": [
+     {
+      "title": "Count the failures",
+      "note": "closed: calls go through",
+      "icon": "toggle-right",
+      "at": {
+       "line": "l12",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Open: fail fast",
+      "note": "a fallback, not a long wait",
+      "icon": "toggle-left",
+      "at": {
+       "line": "l13",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Half-open: test once",
+      "note": "then close, or wait again",
+      "icon": "flask-conical",
+      "at": {
+       "line": "l14",
+       "at": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "One: closed, it counts the failures.",
+   "key": [
+    "One:"
+   ]
+  },
+  {
+   "id": "l13",
+   "pad": 0.35,
+   "text": "Two: open, every call fails fast, with a fallback.",
+   "key": [
+    "Two:"
+   ]
+  },
+  {
+   "id": "l14",
+   "pad": 0.35,
+   "text": "Three: half open, one test call decides what happens next.",
+   "words": "Three: half-open, one test call decides what happens next.",
+   "key": [
+    "Three:"
+   ]
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to keep a team of agents running when tools fail. The full course is on our channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the A I five hundred playlist.",
+   "words": "Subscribe, and open the AI-500 playlist."
+  }
+ ],
+ "youtube": {
+  "title": "The circuit breaker, explained for AI agents #Shorts",
+  "desc": "What should an AI agent do when a tool keeps failing? Ask an electrician. A circuit breaker sits between your agent and a tool and counts the failures. Closed: calls go straight through. In the AI-500 course the limit is five failures in a row; then it opens, and every call fails fast with a fallback instead of waiting on a broken tool. In the course's storm week, the next 135 claims got a flagged fallback in milliseconds. After 30 seconds it goes half-open and lets one test call through: if it works, the breaker closes and the count goes back to zero; if not, it opens for another wait.",
+  "q": "Which AI-500 idea should we explain next?",
+  "sources": [
+   "Microsoft Learn: Circuit Breaker pattern (Azure Architecture Center), last updated 21 March 2025"
+  ],
+  "lesson": "Retries and circuit breakers are in Module 6 of the AI-500 course (Tool Ecosystems with MCP), and again in Module 15.",
+  "tags": [
+   "circuit breaker",
+   "circuit breaker pattern",
+   "AI agents",
+   "multi-agent",
+   "resilience",
+   "Azure",
+   "AI-500",
+   "MCP",
+   "Gennoor Tech",
+   "Explained"
+  ],
+  "hashtags": "#CircuitBreaker #AIAgents #AI500 #AIExplained #Shorts"
+ }
+}

@@ -76,6 +76,25 @@ function standIn() {
   return { film: name, duration: +(t + (spec.tail ?? 3)).toFixed(3), lines, standIn: true }
 }
 
+// without the lucide-react package (a machine with only the drawing packages), the same icons are read from lucide's own
+// SVG files, fetched once into .work/icons
+async function lucideSvgIcons(names) {
+  const dir = path.join(WORK, 'icons')
+  mkdirSync(dir, { recursive: true })
+  const out = {}
+  for (const n of names) {
+    const file = path.join(dir, `${n}.svg`)
+    if (!existsSync(file)) {
+      const r = await fetch(`https://raw.githubusercontent.com/lucide-icons/lucide/0.577.0/icons/${n}.svg`)
+      if (!r.ok) throw new Error(`No lucide icon called ${n}`)
+      writeFileSync(file, await r.text())
+    }
+    const src = readFileSync(file, 'utf8')
+    out[n] = [...src.matchAll(/<(path|circle|rect|line|polyline|polygon|ellipse)\b([^>]*?)\/?>/g)].map(([, tag, attrs]) => `<${tag}${attrs.replace(/\s+/g, ' ').replace(/\s*$/, '')}/>`).join('')
+  }
+  return out
+}
+function hasLucide() { try { require.resolve('lucide-react/package.json'); return true } catch { return false } }
 function lucideIcons(names) {
   const dir = path.join(path.dirname(require.resolve('lucide-react/package.json')), 'dist', 'esm', 'icons')
   const out = {}
@@ -97,9 +116,11 @@ const ICON_NAMES = ['bell-ring', 'wrench', 'layout-grid', 'banknote', 'brain', '
   'music', 'shopping-cart', 'map-pin', 'gamepad-2', 'list-checks', 'sparkles', 'headset', 'id-card', 'rocket', 'radio', 'cpu', 'terminal', 'file-text', 'user-x', 'phone', 'wallet', 'coins', 'sun', 'moon', 'chart-line', 'scan-search', 'lock-keyhole', 'lock-open',
   'mouse-pointer-2', 'send', 'inbox', 'file-pen', 'gavel', 'monitor', 'circle-pause', 'building-2', 'store', 'ban', 'scale', 'keyboard', 'clock', 'door-open', 'message-circle-x',
   'list', 'cloud', 'crown', 'mic', 'shield', 'audio-lines', 'funnel', 'siren', 'skull']
+// and every icon the narration itself names (the explainers draw their own diagrams)
+for (const m of JSON.stringify(spec).matchAll(/"icon":"([a-z0-9-]+)"/g)) if (!ICON_NAMES.includes(m[1])) ICON_NAMES.push(m[1])
 const timing = existsSync(timingFile) ? JSON.parse(readFileSync(timingFile, 'utf8')) : standIn()
 const logo = 'data:image/png;base64,' + readFileSync(path.join(ROOT, 'public', 'logos', 'gennoor-tech-horizontal-white_1200x410_email-signature.png')).toString('base64')
-const film = makeFilm(spec, timing, { logo, icons: lucideIcons(ICON_NAMES) })
+const film = makeFilm(spec, timing, { logo, icons: hasLucide() ? lucideIcons(ICON_NAMES) : await lucideSvgIcons(ICON_NAMES) })
 const fontFiles = fontFileList()
 const draw = (svg, width = 1080) => new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' }, imageRendering: 0, shapeRendering: 2, textRendering: 1 }).render().asPng()
 console.log(`${name}: ${timing.standIn ? 'stand-in timing' : 'voice timing'}, ${film.duration.toFixed(1)}s, theme ${spec.theme}`)

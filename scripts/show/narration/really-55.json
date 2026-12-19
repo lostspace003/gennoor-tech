@@ -1,0 +1,389 @@
+{
+ "film": "really-55",
+ "about": "The medallion lakehouse. Microsoft Learn, 'Implement medallion lakehouse architecture in Fabric' (page body: last updated 17 Jul 2026): 'Bronze (Raw): Store everything exactly as it arrives. No changes are allowed.' 'Silver (Enriched): Fix errors, standardize formats, and remove duplicates.' 'Gold (Curated): Organize for reports and dashboards.' 'the original copies are preserved as a source of truth'; example gold task 'Create daily sales dashboard table'. Course (src/data/lms/build-points.ts): 'A pipeline that lands five history files', 'Bronze, silver and gold tables built with notebooks', then 'Two models compared in an MLflow experiment'. The date and duplicate example is made up to show the idea.",
+ "series": "Explained",
+ "num": "5",
+ "theme": "explainteal",
+ "courseName": "Real-time AI on Microsoft Fabric",
+ "lead": 0.5,
+ "tail": 3.4,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "music": {
+  "key": "E",
+  "mode": "major",
+  "bpm": 102,
+  "lead": "glass",
+  "pad": "warm",
+  "drums": "tick",
+  "bass": "pluck"
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "pad": 0.35,
+   "text": "Why does a Microsoft Fabric lakehouse keep your data three times? Bronze, silver and gold.",
+   "key": [
+    "three",
+    "times?"
+   ],
+   "vis": {
+    "kind": "stamp",
+    "word": "Bronze, silver, gold",
+    "sub": "the medallion lakehouse"
+   }
+  },
+  {
+   "id": "l02",
+   "pad": 0.35,
+   "text": "Think of a restaurant kitchen. Groceries come in at the back door, exactly as they're delivered.",
+   "key": [
+    "back",
+    "door,"
+   ],
+   "vis": {
+    "kind": "diagram",
+    "nodes": [
+     {
+      "id": "b",
+      "x": 170,
+      "y": 200,
+      "icon": "truck",
+      "at": {
+       "line": "l02",
+       "at": 0.8
+      },
+      "label": "Bronze",
+      "sub": "as it arrived",
+      "size": "s",
+      "tone": "#B06A2C"
+     },
+     {
+      "id": "s",
+      "x": 540,
+      "y": 200,
+      "icon": "chef-hat",
+      "at": {
+       "line": "l05",
+       "at": 0.2
+      },
+      "label": "Silver",
+      "sub": "cleaned",
+      "size": "s",
+      "tone": "#7C8A96"
+     },
+     {
+      "id": "g",
+      "x": 910,
+      "y": 200,
+      "icon": "utensils",
+      "at": {
+       "line": "l08",
+       "at": 0.2
+      },
+      "label": "Gold",
+      "sub": "ready to use",
+      "size": "s",
+      "tone": "#C99A06"
+     },
+     {
+      "id": "ex",
+      "x": 540,
+      "y": 600,
+      "icon": "files",
+      "at": {
+       "line": "l06",
+       "at": 0.4
+      },
+      "label": "5 order files",
+      "sub": "one date written two ways",
+      "style": "card",
+      "w": 820,
+      "h": 140,
+      "tone": "#B06A2C",
+      "states": [
+       {
+        "at": {
+         "line": "l06",
+         "at": 2.6
+        },
+        "sub": "and one order appears twice"
+       },
+       {
+        "at": {
+         "line": "l07",
+         "at": 0.4
+        },
+        "icon": "table",
+        "label": "One clean table",
+        "sub": "dates match, the copy is gone",
+        "tone": "#7C8A96"
+       },
+       {
+        "at": {
+         "line": "l08",
+         "at": 2.0
+        },
+        "icon": "chart-column",
+        "label": "Sales per day",
+        "sub": "ready for the dashboard",
+        "tone": "#C99A06"
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "from": "b",
+      "to": "s",
+      "at": {
+       "line": "l05",
+       "at": 0.5
+      },
+      "label": "clean"
+     },
+     {
+      "from": "s",
+      "to": "g",
+      "at": {
+       "line": "l08",
+       "at": 0.5
+      },
+      "label": "organise"
+     }
+    ],
+    "marks": [
+     {
+      "on": "b",
+      "kind": "badge",
+      "text": "no changes allowed",
+      "tone": "bad",
+      "at": {
+       "line": "l03",
+       "at": 1.6
+      },
+      "out": {
+       "line": "l04",
+       "at": 0.6
+      }
+     },
+     {
+      "on": "b",
+      "kind": "badge",
+      "text": "source of truth",
+      "tone": "acc",
+      "at": {
+       "line": "l04",
+       "at": 0.8
+      }
+     },
+     {
+      "on": "ex",
+      "kind": "cross",
+      "at": {
+       "line": "l06",
+       "at": 1.6
+      },
+      "out": {
+       "line": "l07",
+       "at": 0.4
+      }
+     },
+     {
+      "on": "ex",
+      "kind": "check",
+      "at": {
+       "line": "l07",
+       "at": 1.4
+      }
+     }
+    ],
+    "tokens": [
+     {
+      "text": "delivery",
+      "icon": "package",
+      "tone": "ink",
+      "path": [
+       "b"
+      ],
+      "at": {
+       "line": "l02",
+       "at": 1.6
+      },
+      "out": {
+       "line": "l03",
+       "at": 1.6
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l03",
+   "pad": 0.35,
+   "text": "In Fabric, that's the bronze layer. Microsoft's rule: store everything exactly as it arrives, with no changes.",
+   "key": [
+    "bronze"
+   ],
+   "source": "Microsoft Learn, Medallion lakehouse in Fabric"
+  },
+  {
+   "id": "l04",
+   "pad": 0.35,
+   "text": "Why keep it raw? It's your source of truth. If a later step goes wrong, you can build again from here.",
+   "key": [
+    "source",
+    "of",
+    "truth."
+   ],
+   "source": "Microsoft Learn, Medallion lakehouse in Fabric"
+  },
+  {
+   "id": "l05",
+   "pad": 0.35,
+   "text": "Next comes the prep station: silver. Fix errors, use one format, and remove duplicates.",
+   "key": [
+    "silver."
+   ],
+   "source": "Microsoft Learn, Medallion lakehouse in Fabric"
+  },
+  {
+   "id": "l06",
+   "pad": 0.35,
+   "text": "Say five history files of orders land in bronze. One date is written two ways, and one order appears twice.",
+   "key": [
+    "two",
+    "ways,"
+   ]
+  },
+  {
+   "id": "l07",
+   "pad": 0.35,
+   "text": "In silver, the dates match, and the copy is gone.",
+   "key": [
+    "match,"
+   ]
+  },
+  {
+   "id": "l08",
+   "pad": 0.35,
+   "text": "Then the plate: gold. It's organised for reports and dashboards, like a table of sales per day.",
+   "key": [
+    "gold."
+   ],
+   "source": "Microsoft Learn, Medallion lakehouse in Fabric"
+  },
+  {
+   "id": "l09",
+   "pad": 0.35,
+   "text": "In the course, notebooks build all three layers, and the gold data goes on to train a model.",
+   "key": [
+    "notebooks"
+   ],
+   "source": "Real-time AI on Microsoft Fabric course"
+  },
+  {
+   "id": "l10",
+   "pad": 0.35,
+   "text": "Three things to remember.",
+   "key": [
+    "Three"
+   ],
+   "vis": {
+    "kind": "recap",
+    "items": [
+     {
+      "title": "Bronze: as it arrived",
+      "note": "kept raw, your source of truth",
+      "icon": "truck",
+      "at": {
+       "line": "l11",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Silver: cleaned",
+      "note": "errors fixed, one format, no duplicates",
+      "icon": "chef-hat",
+      "at": {
+       "line": "l12",
+       "at": 0.1
+      }
+     },
+     {
+      "title": "Gold: ready to use",
+      "note": "for reports, dashboards and models",
+      "icon": "utensils",
+      "at": {
+       "line": "l13",
+       "at": 0.1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "l11",
+   "pad": 0.35,
+   "text": "One: bronze keeps the data exactly as it arrived.",
+   "key": [
+    "One:"
+   ]
+  },
+  {
+   "id": "l12",
+   "pad": 0.35,
+   "text": "Two: silver cleans it.",
+   "key": [
+    "Two:"
+   ]
+  },
+  {
+   "id": "l13",
+   "pad": 0.35,
+   "text": "Three: gold makes it ready for reports and models.",
+   "key": [
+    "Three:"
+   ]
+  },
+  {
+   "id": "l90",
+   "pad": 0.35,
+   "text": "Learn to build real-time A I on Fabric, as one real project. The full course is on our channel.",
+   "words": "Learn to build real-time AI on Fabric, as one real project. The full course is on our channel.",
+   "end": true
+  },
+  {
+   "id": "l91",
+   "pad": 0.3,
+   "text": "Subscribe, and open the Fabric course playlist.",
+   "words": "Subscribe, and open the Fabric course playlist."
+  }
+ ],
+ "youtube": {
+  "title": "Bronze, silver, gold: the medallion lakehouse explained #Shorts",
+  "desc": "Why does a Microsoft Fabric lakehouse keep your data three times? Think of a restaurant kitchen. Bronze is the back door: store everything exactly as it arrives, with no changes, so it stays your source of truth. Silver is the prep station: fix errors, use one format and remove duplicates. Gold is the plate: organised for reports and dashboards, like a table of sales per day. In the course, notebooks build all three layers and the gold data goes on to train a model. (The two date formats and the duplicate order are a made-up example.)",
+  "q": "Which Fabric idea should we explain next?",
+  "sources": [
+   "Microsoft Learn: Implement medallion lakehouse architecture in Fabric"
+  ],
+  "lesson": "The course builds bronze, silver and gold tables with notebooks in its data foundation part, then trains and serves a model on Fabric.",
+  "tags": [
+   "Microsoft Fabric",
+   "medallion architecture",
+   "lakehouse",
+   "bronze silver gold",
+   "data engineering",
+   "OneLake",
+   "real-time AI",
+   "AI explained",
+   "Gennoor Tech",
+   "Explained"
+  ],
+  "hashtags": "#MicrosoftFabric #Lakehouse #DataEngineering #AIExplained #Shorts"
+ }
+}
