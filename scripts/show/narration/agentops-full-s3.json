@@ -13,12 +13,12 @@
   {
    "id": "s3l1",
    "pad": 0.4,
-   "text": "The first agent sorts the inbox. You build it three ways: first as a prompt agent in the Foundry portal, then in Python with the Microsoft Agent Framework, deployed as a hosted agent."
+   "text": "The first agent sorts the inbox. You build it first as a prompt agent in the Foundry portal, then again in Python with the Microsoft Agent Framework, deployed as a hosted agent."
   },
   {
    "id": "s3l2",
    "pad": 0.4,
-   "text": "Then you run it on forty real emails, and compare the two."
+   "text": "Then you run both on forty real emails, and compare them."
   },
   {
    "id": "s3l3",
