@@ -1,0 +1,206 @@
+{
+ "film": "fabric-full-s1",
+ "duration": 15.836,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1l1",
+   "text": "Your orders arrive all day long.",
+   "start": 0.25,
+   "end": 2.948,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.25,
+     "end": 0.51
+    },
+    {
+     "w": "orders",
+     "start": 0.51,
+     "end": 1.01
+    },
+    {
+     "w": "arrive",
+     "start": 1.01,
+     "end": 1.69
+    },
+    {
+     "w": "all",
+     "start": 1.69,
+     "end": 2.19
+    },
+    {
+     "w": "day",
+     "start": 2.19,
+     "end": 2.53
+    },
+    {
+     "w": "long.",
+     "start": 2.53,
+     "end": 2.85
+    }
+   ]
+  },
+  {
+   "id": "s1l2",
+   "text": "But most reports only tell you what happened yesterday.",
+   "start": 3.348,
+   "end": 6.868,
+   "words": [
+    {
+     "w": "But",
+     "start": 3.348,
+     "end": 3.528
+    },
+    {
+     "w": "most",
+     "start": 3.528,
+     "end": 3.848
+    },
+    {
+     "w": "reports",
+     "start": 3.848,
+     "end": 4.388
+    },
+    {
+     "w": "only",
+     "start": 4.388,
+     "end": 5.008
+    },
+    {
+     "w": "tell",
+     "start": 5.008,
+     "end": 5.268
+    },
+    {
+     "w": "you",
+     "start": 5.268,
+     "end": 5.488
+    },
+    {
+     "w": "what",
+     "start": 5.488,
+     "end": 5.728
+    },
+    {
+     "w": "happened",
+     "start": 5.728,
+     "end": 6.088
+    },
+    {
+     "w": "yesterday.",
+     "start": 6.088,
+     "end": 6.548
+    }
+   ]
+  },
+  {
+   "id": "s1l3",
+   "text": "What if a model scored every order the moment it arrived, and a live dashboard showed you what it found?",
+   "start": 7.268,
+   "end": 14.936,
+   "words": [
+    {
+     "w": "What",
+     "start": 7.268,
+     "end": 7.548
+    },
+    {
+     "w": "if",
+     "start": 7.548,
+     "end": 7.748
+    },
+    {
+     "w": "a",
+     "start": 7.748,
+     "end": 8.008
+    },
+    {
+     "w": "model",
+     "start": 8.008,
+     "end": 8.208
+    },
+    {
+     "w": "scored",
+     "start": 8.208,
+     "end": 8.648
+    },
+    {
+     "w": "every",
+     "start": 8.648,
+     "end": 9.228
+    },
+    {
+     "w": "order",
+     "start": 9.228,
+     "end": 9.768
+    },
+    {
+     "w": "the",
+     "start": 9.768,
+     "end": 10.268
+    },
+    {
+     "w": "moment",
+     "start": 10.268,
+     "end": 10.568
+    },
+    {
+     "w": "it",
+     "start": 10.568,
+     "end": 10.928
+    },
+    {
+     "w": "arrived,",
+     "start": 10.928,
+     "end": 11.408
+    },
+    {
+     "w": "and",
+     "start": 11.408,
+     "end": 12.168
+    },
+    {
+     "w": "a",
+     "start": 12.168,
+     "end": 12.308
+    },
+    {
+     "w": "live",
+     "start": 12.308,
+     "end": 12.548
+    },
+    {
+     "w": "dashboard",
+     "start": 12.548,
+     "end": 13.028
+    },
+    {
+     "w": "showed",
+     "start": 13.028,
+     "end": 13.488
+    },
+    {
+     "w": "you",
+     "start": 13.488,
+     "end": 13.788
+    },
+    {
+     "w": "what",
+     "start": 13.788,
+     "end": 14.168
+    },
+    {
+     "w": "it",
+     "start": 14.168,
+     "end": 14.348
+    },
+    {
+     "w": "found?",
+     "start": 14.348,
+     "end": 14.648
+    }
+   ]
+  }
+ ]
+}
