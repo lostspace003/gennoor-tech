@@ -1,0 +1,21 @@
+{
+ "film": "ai103-illustrated",
+ "narration": "2539e02cb00d3983",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "i01": 1,
+  "i02": 1,
+  "i03": 1,
+  "i04": 1,
+  "i05": 1
+ },
+ "imperfect": []
+}
