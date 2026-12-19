@@ -1,0 +1,25 @@
+{
+ "film": "c02-full-s7",
+ "narration": "f3e05fcb481b719b",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s7l1": 1,
+  "s7l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "s7l2",
+   "text": "And the board gets one page: spend against outcomes, adoption, incidents and pipeline. Honest, even when the news isn't good.",
+   "heard": "and the board gets one page, spend against outcomes, adoption, incidence and pipeline. Honest, even when the news isn't good.",
+   "words_off": 1
+  }
+ ]
+}
