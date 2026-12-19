@@ -33,10 +33,14 @@ jobs:
           if [ "$IDS" = "skip" ]; then exit 0; fi
           if [ "$IDS" = "all" ]; then IDS=""; fi
           export JOBS="$FILM/jobs.json" DRAW_AT_ONCE=$(jq -r '.at_once // 2' $Q)
-          node scripts/show/illustrated/draw.mjs illustrated-out/$FILM/art $IDS
           git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add -A illustrated-out && git commit -qm "Illustrated $FILM: pictures (temporary, not for main)" || exit 0
-          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+          save() { git add -A illustrated-out && git commit -qm "Illustrated $FILM: pictures (temporary, not for main)" || return 0
+                   for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && return 0; sleep $((i*7)); done; return 1; }
+          node scripts/show/illustrated/draw.mjs illustrated-out/$FILM/art $IDS &
+          P=$!
+          N=0; while kill -0 $P 2>/dev/null; do sleep 20; N=$((N+1)); if [ $((N % 24)) -eq 0 ]; then save || true; fi; done
+          wait $P || true
+          save
 
   voice:
     runs-on: ubuntu-latest
