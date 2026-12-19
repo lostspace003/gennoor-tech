@@ -35,7 +35,7 @@ async function call(job, transparent) {
 async function run(job) {
   const t0 = Date.now()
   for (const transparent of job.transparent ? [true, false] : [false]) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 6; attempt++) {
       try {
         const { png, usage } = await call(job, transparent)
         writeFileSync(join(out, `${job.id}.png`), png)
@@ -45,6 +45,8 @@ async function run(job) {
       } catch (e) {
         log.push({ id: job.id, ok: false, transparent, attempt, error: String(e.message) })
         console.log('failed', job.id, transparent, attempt, e.message)
+        if (String(e.message).startsWith('429')) { await new Promise(r => setTimeout(r, 70_000)); continue }
+        if (attempt >= 2) break
       }
     }
   }
@@ -53,6 +55,6 @@ async function run(job) {
 const jobs = spec.jobs.filter(j => !only.length || only.includes(j.id))
 const first = jobs.filter(j => !j.editFrom), then = jobs.filter(j => j.editFrom)
 let i = 0
-await Promise.all(Array.from({ length: 4 }, async () => { while (i < first.length) await run(first[i++]) }))
+await Promise.all(Array.from({ length: Number(process.env.DRAW_AT_ONCE || 1) }, async () => { while (i < first.length) await run(first[i++]) }))
 for (const j of then) if (existsSync(join(out, `${j.editFrom}.png`))) await run(j)
 writeFileSync(join(out, `log-${Date.now()}.json`), JSON.stringify(log, null, 1))
