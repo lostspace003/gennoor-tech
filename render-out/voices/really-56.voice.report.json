@@ -1,0 +1,44 @@
+{
+ "film": "really-56",
+ "narration": "f9a7b5a44e927186",
+ "lines": 15,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l01": 1,
+  "l02": 1,
+  "l03": 1,
+  "l04": 1,
+  "l05": 1,
+  "l06": 1,
+  "l07": 1,
+  "l08": 1,
+  "l09": 1,
+  "l10": 1,
+  "l11": 1,
+  "l12": 3,
+  "l13": 3,
+  "l90": 1,
+  "l91": 1
+ },
+ "imperfect": [
+  {
+   "line": "l12",
+   "text": "Two: a rule in code decides what a person must check.",
+   "heard": "2. A rule in code decides what a person must check.",
+   "words_off": 1
+  },
+  {
+   "line": "l13",
+   "text": "Three: a person approves.",
+   "heard": "3. A person approves.",
+   "words_off": 1
+  }
+ ]
+}
