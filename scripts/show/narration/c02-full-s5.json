@@ -1,0 +1,24 @@
+{
+ "film": "c02-full-s5",
+ "about": "Illustrated AI Strategy for the C-Suite (C02) course video (16:9), art deco gold-and-black chess style. Course facts from scripts/chapters-data/ai-strategy-c-suite (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.6 hours). No prices or budget figures used.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "On people: for most companies, a hub and spoke team works best."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "And by year two, five roles: a head of AI, AI engineers, data engineers, a governance lead, and an adoption lead."
+  }
+ ]
+}

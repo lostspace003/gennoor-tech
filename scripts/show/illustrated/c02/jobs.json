@@ -1,0 +1,144 @@
+{
+ "style": "Art deco illustration in the style of a 1920s luxury poster: bold symmetrical geometry, sunbursts, stepped shapes and fine parallel gold lines, rich black and deep emerald backgrounds with shining metallic gold, ivory and a touch of ruby red, elegant and dramatic, crisp clean shapes with subtle metallic sheen and soft glow. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_hall",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. A grand art deco hall: tall black marble columns with gold inlay, a giant gold sunburst on the far wall, a polished black and ivory checkered floor stretching back in perspective."
+  },
+  {
+   "id": "bg_board",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. A giant chessboard of black and ivory squares seen from a low angle, stretching away to a horizon of gold art deco skyscrapers under a black sky with gold searchlight beams."
+  },
+  {
+   "id": "bg_skyline",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. An art deco city skyline at night: stepped gold-lit skyscrapers, searchlight beams fanning into an emerald night sky, a quiet plaza in front."
+  },
+  {
+   "id": "bg_vault",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. An art deco bank vault: a huge round gold vault door half open in the back wall, black and gold geometric walls, a polished floor."
+  },
+  {
+   "id": "bg_room",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. An art deco boardroom: a long polished black table seen from one end, tall gold-framed windows with a night skyline, a gold geometric chandelier, empty chairs."
+  },
+  {
+   "id": "bg_sun",
+   "size": "1536x1024",
+   "prompt": "A wide art deco backdrop filling the whole picture, with a calm open area in the middle for figures. A simple art deco sunburst pattern of gold rays on deep emerald, with a black band along the bottom, very clean and symmetrical."
+  },
+  {
+   "id": "king",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the king, with a crown topped with a small cross shape, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "queen",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the queen, with an elegant crown of points, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "rook",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the rook, with a castle tower top, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "bishop",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the bishop, with a mitre with a slit, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "knight",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the knight, with a horse head, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "pawn",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall art deco chess piece, the pawn, with a simple round head, sculpted in polished black lacquer with fine gold stepped bands and gold edges, standing upright, seen from the front. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "pawns_mess",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A messy scattered heap of many small gold and black chess pawns, some standing, some knocked over, in no order. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "compass",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An art deco gold drawing compass and a protractor lying over a geometric pattern of circles and lines. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "coins",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall neat stack of shining gold coins with art deco engraving on their edges. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "scale",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An elegant art deco gold balance scale, both pans level. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "ledger",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big black leather ledger book with gold corners, open, with neat rows shown only as gold lines. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "crest",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An art deco shield crest in black and gold with a stepped sunburst and a small padlock in the middle. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "gauge",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "An art deco gold dial gauge with a sunburst face and a needle pointing high, and two small dials beside it. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "page",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A single tall ivory page with an ornate gold art deco border, blank inside, slightly glowing. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "exec",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "An elegant art deco style stylised figure of a business executive in a sharp black suit, standing tall and confident, facing the viewer, gold rim light, a simplified face. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "exec_point",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same art deco executive figure from this picture, with exactly the same suit, style and colours, now moving a chess piece forward with one hand, decisive. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "exec"
+  },
+  {
+   "id": "hub",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An art deco gold hub and spoke wheel: a central gold disc with spokes reaching out to six smaller emerald discs around it. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "gears",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Five interlocking art deco gold gears of different sizes turning together. Isolated on a transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  }
+ ]
+}

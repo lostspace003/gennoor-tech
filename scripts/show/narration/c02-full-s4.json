@@ -1,0 +1,29 @@
+{
+ "film": "c02-full-s4",
+ "about": "Illustrated AI Strategy for the C-Suite (C02) course video (16:9), art deco gold-and-black chess style. Course facts from scripts/chapters-data/ai-strategy-c-suite (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.6 hours). No prices or budget figures used.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s4l1",
+   "pad": 0.4,
+   "text": "On capital: fund phases, not projects."
+  },
+  {
+   "id": "s4l2",
+   "pad": 0.4,
+   "text": "Spread it seventy, twenty, ten across maturity, and hold twenty percent back to sustain what you've built."
+  },
+  {
+   "id": "s4l3",
+   "pad": 0.4,
+   "text": "Buy what's a commodity, build what's your moat, and partner when you need speed."
+  }
+ ]
+}

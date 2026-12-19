@@ -1,0 +1,24 @@
+{
+ "film": "c02-full-s6",
+ "about": "Illustrated AI Strategy for the C-Suite (C02) course video (16:9), art deco gold-and-black chess style. Course facts from scripts/chapters-data/ai-strategy-c-suite (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.6 hours). No prices or budget figures used.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "On governance: inventory, tiering, controls and response, in that order, because you can't govern what you can't see."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "And governance reports independently, never from inside the team that builds."
+  }
+ ]
+}
