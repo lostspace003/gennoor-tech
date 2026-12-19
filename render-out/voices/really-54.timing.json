@@ -1,0 +1,1260 @@
+{
+ "film": "really-54",
+ "duration": 97.038,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "How do you make AI steps work as a team, with checks along the way? Meet LangGraph.",
+   "start": 0.5,
+   "end": 6.614,
+   "words": [
+    {
+     "w": "How",
+     "start": 0.5,
+     "end": 0.72
+    },
+    {
+     "w": "do",
+     "start": 0.72,
+     "end": 0.88
+    },
+    {
+     "w": "you",
+     "start": 0.88,
+     "end": 1.0
+    },
+    {
+     "w": "make",
+     "start": 1.0,
+     "end": 1.2
+    },
+    {
+     "w": "AI",
+     "start": 1.2,
+     "end": 1.58
+    },
+    {
+     "w": "steps",
+     "start": 1.58,
+     "end": 1.94
+    },
+    {
+     "w": "work",
+     "start": 1.94,
+     "end": 2.36
+    },
+    {
+     "w": "as",
+     "start": 2.36,
+     "end": 2.72
+    },
+    {
+     "w": "a",
+     "start": 2.72,
+     "end": 2.86
+    },
+    {
+     "w": "team,",
+     "start": 2.86,
+     "end": 3.14
+    },
+    {
+     "w": "with",
+     "start": 3.14,
+     "end": 3.72
+    },
+    {
+     "w": "checks",
+     "start": 3.72,
+     "end": 4.0
+    },
+    {
+     "w": "along",
+     "start": 4.0,
+     "end": 4.32
+    },
+    {
+     "w": "the",
+     "start": 4.32,
+     "end": 4.52
+    },
+    {
+     "w": "way?",
+     "start": 4.52,
+     "end": 5.0
+    },
+    {
+     "w": "Meet",
+     "start": 5.54,
+     "end": 5.72
+    },
+    {
+     "w": "LangGraph.",
+     "start": 5.72,
+     "end": 6.42
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Think of a newsroom. A story moves from desk to desk in one folder, and everyone writes in it.",
+   "start": 6.964,
+   "end": 13.505,
+   "words": [
+    {
+     "w": "Think",
+     "start": 6.964,
+     "end": 7.264
+    },
+    {
+     "w": "of",
+     "start": 7.264,
+     "end": 7.544
+    },
+    {
+     "w": "a",
+     "start": 7.544,
+     "end": 7.844
+    },
+    {
+     "w": "newsroom.",
+     "start": 7.844,
+     "end": 8.404
+    },
+    {
+     "w": "A",
+     "start": 8.764,
+     "end": 8.804
+    },
+    {
+     "w": "story",
+     "start": 8.804,
+     "end": 9.104
+    },
+    {
+     "w": "moves",
+     "start": 9.104,
+     "end": 9.484
+    },
+    {
+     "w": "from",
+     "start": 9.484,
+     "end": 9.844
+    },
+    {
+     "w": "desk",
+     "start": 9.844,
+     "end": 10.104
+    },
+    {
+     "w": "to",
+     "start": 10.104,
+     "end": 10.384
+    },
+    {
+     "w": "desk",
+     "start": 10.384,
+     "end": 10.684
+    },
+    {
+     "w": "in",
+     "start": 10.684,
+     "end": 10.904
+    },
+    {
+     "w": "one",
+     "start": 10.904,
+     "end": 11.184
+    },
+    {
+     "w": "folder,",
+     "start": 11.184,
+     "end": 11.604
+    },
+    {
+     "w": "and",
+     "start": 11.604,
+     "end": 12.144
+    },
+    {
+     "w": "everyone",
+     "start": 12.144,
+     "end": 12.584
+    },
+    {
+     "w": "writes",
+     "start": 12.584,
+     "end": 13.024
+    },
+    {
+     "w": "in",
+     "start": 13.024,
+     "end": 13.304
+    },
+    {
+     "w": "it.",
+     "start": 13.304,
+     "end": 13.444
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "In LangGraph, that folder is the state: the shared data that every step reads and updates.",
+   "start": 13.855,
+   "end": 20.561,
+   "words": [
+    {
+     "w": "In",
+     "start": 13.855,
+     "end": 14.035
+    },
+    {
+     "w": "LangGraph,",
+     "start": 14.086,
+     "end": 14.545
+    },
+    {
+     "w": "that",
+     "start": 15.055,
+     "end": 15.315
+    },
+    {
+     "w": "folder",
+     "start": 15.315,
+     "end": 15.695
+    },
+    {
+     "w": "is",
+     "start": 15.695,
+     "end": 16.075
+    },
+    {
+     "w": "the",
+     "start": 16.075,
+     "end": 16.255
+    },
+    {
+     "w": "state:",
+     "start": 16.255,
+     "end": 16.595
+    },
+    {
+     "w": "the",
+     "start": 17.055,
+     "end": 17.115
+    },
+    {
+     "w": "shared",
+     "start": 17.115,
+     "end": 17.435
+    },
+    {
+     "w": "data",
+     "start": 17.435,
+     "end": 17.855
+    },
+    {
+     "w": "that",
+     "start": 17.855,
+     "end": 18.155
+    },
+    {
+     "w": "every",
+     "start": 18.155,
+     "end": 18.555
+    },
+    {
+     "w": "step",
+     "start": 18.555,
+     "end": 18.895
+    },
+    {
+     "w": "reads",
+     "start": 18.895,
+     "end": 19.355
+    },
+    {
+     "w": "and",
+     "start": 19.355,
+     "end": 19.655
+    },
+    {
+     "w": "updates.",
+     "start": 19.655,
+     "end": 20.095
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Each desk is a node: one step of the work. Say an on-call assistant drafts an answer from a runbook, the team's step-by-step guide.",
+   "start": 20.911,
+   "end": 29.911,
+   "words": [
+    {
+     "w": "Each",
+     "start": 20.911,
+     "end": 21.151
+    },
+    {
+     "w": "desk",
+     "start": 21.151,
+     "end": 21.431
+    },
+    {
+     "w": "is",
+     "start": 21.431,
+     "end": 21.711
+    },
+    {
+     "w": "a",
+     "start": 21.711,
+     "end": 21.911
+    },
+    {
+     "w": "node:",
+     "start": 21.911,
+     "end": 22.191
+    },
+    {
+     "w": "one",
+     "start": 22.491,
+     "end": 22.651
+    },
+    {
+     "w": "step",
+     "start": 22.651,
+     "end": 22.931
+    },
+    {
+     "w": "of",
+     "start": 22.931,
+     "end": 23.091
+    },
+    {
+     "w": "the",
+     "start": 23.091,
+     "end": 23.211
+    },
+    {
+     "w": "work.",
+     "start": 23.211,
+     "end": 23.531
+    },
+    {
+     "w": "Say",
+     "start": 24.151,
+     "end": 24.351
+    },
+    {
+     "w": "an",
+     "start": 24.351,
+     "end": 24.551
+    },
+    {
+     "w": "on-call",
+     "start": 24.577,
+     "end": 24.811
+    },
+    {
+     "w": "assistant",
+     "start": 25.071,
+     "end": 25.611
+    },
+    {
+     "w": "drafts",
+     "start": 25.611,
+     "end": 26.271
+    },
+    {
+     "w": "an",
+     "start": 26.271,
+     "end": 26.511
+    },
+    {
+     "w": "answer",
+     "start": 26.511,
+     "end": 26.811
+    },
+    {
+     "w": "from",
+     "start": 26.811,
+     "end": 27.071
+    },
+    {
+     "w": "a",
+     "start": 27.071,
+     "end": 27.211
+    },
+    {
+     "w": "runbook,",
+     "start": 27.211,
+     "end": 27.631
+    },
+    {
+     "w": "the",
+     "start": 27.991,
+     "end": 28.091
+    },
+    {
+     "w": "team's",
+     "start": 28.091,
+     "end": 28.551
+    },
+    {
+     "w": "step-by-step",
+     "start": 28.591,
+     "end": 28.951
+    },
+    {
+     "w": "guide.",
+     "start": 29.351,
+     "end": 29.671
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "The arrows between desks are edges. They decide where the folder goes next.",
+   "start": 30.261,
+   "end": 35.688,
+   "words": [
+    {
+     "w": "The",
+     "start": 30.261,
+     "end": 30.441
+    },
+    {
+     "w": "arrows",
+     "start": 30.441,
+     "end": 30.861
+    },
+    {
+     "w": "between",
+     "start": 30.861,
+     "end": 31.381
+    },
+    {
+     "w": "desks",
+     "start": 31.381,
+     "end": 31.781
+    },
+    {
+     "w": "are",
+     "start": 31.781,
+     "end": 32.101
+    },
+    {
+     "w": "edges.",
+     "start": 32.101,
+     "end": 32.521
+    },
+    {
+     "w": "They",
+     "start": 33.161,
+     "end": 33.281
+    },
+    {
+     "w": "decide",
+     "start": 33.281,
+     "end": 33.681
+    },
+    {
+     "w": "where",
+     "start": 33.681,
+     "end": 34.101
+    },
+    {
+     "w": "the",
+     "start": 34.101,
+     "end": 34.321
+    },
+    {
+     "w": "folder",
+     "start": 34.321,
+     "end": 34.641
+    },
+    {
+     "w": "goes",
+     "start": 34.641,
+     "end": 35.021
+    },
+    {
+     "w": "next.",
+     "start": 35.021,
+     "end": 35.481
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Now the reviewer checks the draft. Does every step come from the runbook? Is the source named?",
+   "start": 36.038,
+   "end": 42.551,
+   "words": [
+    {
+     "w": "Now",
+     "start": 36.038,
+     "end": 36.298
+    },
+    {
+     "w": "the",
+     "start": 36.298,
+     "end": 36.538
+    },
+    {
+     "w": "reviewer",
+     "start": 36.538,
+     "end": 36.878
+    },
+    {
+     "w": "checks",
+     "start": 36.878,
+     "end": 37.298
+    },
+    {
+     "w": "the",
+     "start": 37.298,
+     "end": 37.578
+    },
+    {
+     "w": "draft.",
+     "start": 37.578,
+     "end": 37.958
+    },
+    {
+     "w": "Does",
+     "start": 38.658,
+     "end": 38.678
+    },
+    {
+     "w": "every",
+     "start": 38.678,
+     "end": 39.098
+    },
+    {
+     "w": "step",
+     "start": 39.098,
+     "end": 39.398
+    },
+    {
+     "w": "come",
+     "start": 39.398,
+     "end": 39.718
+    },
+    {
+     "w": "from",
+     "start": 39.718,
+     "end": 40.018
+    },
+    {
+     "w": "the",
+     "start": 40.018,
+     "end": 40.178
+    },
+    {
+     "w": "runbook?",
+     "start": 40.178,
+     "end": 40.638
+    },
+    {
+     "w": "Is",
+     "start": 41.118,
+     "end": 41.338
+    },
+    {
+     "w": "the",
+     "start": 41.338,
+     "end": 41.498
+    },
+    {
+     "w": "source",
+     "start": 41.498,
+     "end": 41.858
+    },
+    {
+     "w": "named?",
+     "start": 41.858,
+     "end": 42.278
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "This is a conditional edge: a small function reads the state, and picks the next desk.",
+   "start": 42.901,
+   "end": 49.085,
+   "words": [
+    {
+     "w": "This",
+     "start": 42.901,
+     "end": 43.161
+    },
+    {
+     "w": "is",
+     "start": 43.161,
+     "end": 43.421
+    },
+    {
+     "w": "a",
+     "start": 43.421,
+     "end": 43.621
+    },
+    {
+     "w": "conditional",
+     "start": 43.621,
+     "end": 44.081
+    },
+    {
+     "w": "edge:",
+     "start": 44.081,
+     "end": 44.601
+    },
+    {
+     "w": "a",
+     "start": 45.161,
+     "end": 45.341
+    },
+    {
+     "w": "small",
+     "start": 45.341,
+     "end": 45.721
+    },
+    {
+     "w": "function",
+     "start": 45.721,
+     "end": 46.241
+    },
+    {
+     "w": "reads",
+     "start": 46.241,
+     "end": 46.601
+    },
+    {
+     "w": "the",
+     "start": 46.601,
+     "end": 46.901
+    },
+    {
+     "w": "state,",
+     "start": 46.901,
+     "end": 47.221
+    },
+    {
+     "w": "and",
+     "start": 47.221,
+     "end": 47.741
+    },
+    {
+     "w": "picks",
+     "start": 47.741,
+     "end": 47.981
+    },
+    {
+     "w": "the",
+     "start": 47.981,
+     "end": 48.221
+    },
+    {
+     "w": "next",
+     "start": 48.221,
+     "end": 48.441
+    },
+    {
+     "w": "desk.",
+     "start": 48.441,
+     "end": 48.781
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Not good enough? Back to the writer, with notes, and round again. That's a loop.",
+   "start": 49.435,
+   "end": 56.709,
+   "words": [
+    {
+     "w": "Not",
+     "start": 49.435,
+     "end": 49.755
+    },
+    {
+     "w": "good",
+     "start": 49.755,
+     "end": 50.035
+    },
+    {
+     "w": "enough?",
+     "start": 50.035,
+     "end": 50.415
+    },
+    {
+     "w": "Back",
+     "start": 51.535,
+     "end": 51.855
+    },
+    {
+     "w": "to",
+     "start": 51.855,
+     "end": 52.055
+    },
+    {
+     "w": "the",
+     "start": 52.055,
+     "end": 52.215
+    },
+    {
+     "w": "writer,",
+     "start": 52.215,
+     "end": 52.575
+    },
+    {
+     "w": "with",
+     "start": 52.575,
+     "end": 53.095
+    },
+    {
+     "w": "notes,",
+     "start": 53.095,
+     "end": 53.515
+    },
+    {
+     "w": "and",
+     "start": 53.515,
+     "end": 54.035
+    },
+    {
+     "w": "round",
+     "start": 54.035,
+     "end": 54.315
+    },
+    {
+     "w": "again.",
+     "start": 54.315,
+     "end": 54.755
+    },
+    {
+     "w": "That's",
+     "start": 55.535,
+     "end": 56.055
+    },
+    {
+     "w": "a",
+     "start": 56.055,
+     "end": 56.215
+    },
+    {
+     "w": "loop.",
+     "start": 56.215,
+     "end": 56.435
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Approved? On to send, with its sources.",
+   "start": 57.059,
+   "end": 60.546,
+   "words": [
+    {
+     "w": "Approved?",
+     "start": 57.059,
+     "end": 57.699
+    },
+    {
+     "w": "On",
+     "start": 57.699,
+     "end": 58.439
+    },
+    {
+     "w": "to",
+     "start": 58.439,
+     "end": 58.659
+    },
+    {
+     "w": "send,",
+     "start": 58.659,
+     "end": 59.038
+    },
+    {
+     "w": "with",
+     "start": 59.038,
+     "end": 59.559
+    },
+    {
+     "w": "its",
+     "start": 59.559,
+     "end": 59.759
+    },
+    {
+     "w": "sources.",
+     "start": 59.759,
+     "end": 60.099
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "And so it can't loop forever, LangGraph has a recursion limit: a cap on how many steps one run may take.",
+   "start": 60.896,
+   "end": 68.696,
+   "words": [
+    {
+     "w": "And",
+     "start": 60.896,
+     "end": 61.076
+    },
+    {
+     "w": "so",
+     "start": 61.076,
+     "end": 61.436
+    },
+    {
+     "w": "it",
+     "start": 61.436,
+     "end": 61.676
+    },
+    {
+     "w": "can't",
+     "start": 61.676,
+     "end": 62.116
+    },
+    {
+     "w": "loop",
+     "start": 62.116,
+     "end": 62.376
+    },
+    {
+     "w": "forever,",
+     "start": 62.376,
+     "end": 63.036
+    },
+    {
+     "w": "LangGraph",
+     "start": 63.636,
+     "end": 64.016
+    },
+    {
+     "w": "has",
+     "start": 64.016,
+     "end": 64.256
+    },
+    {
+     "w": "a",
+     "start": 64.256,
+     "end": 64.396
+    },
+    {
+     "w": "recursion",
+     "start": 64.396,
+     "end": 64.816
+    },
+    {
+     "w": "limit:",
+     "start": 64.816,
+     "end": 65.216
+    },
+    {
+     "w": "a",
+     "start": 65.656,
+     "end": 65.756
+    },
+    {
+     "w": "cap",
+     "start": 65.756,
+     "end": 66.096
+    },
+    {
+     "w": "on",
+     "start": 66.096,
+     "end": 66.536
+    },
+    {
+     "w": "how",
+     "start": 66.536,
+     "end": 66.756
+    },
+    {
+     "w": "many",
+     "start": 66.756,
+     "end": 66.996
+    },
+    {
+     "w": "steps",
+     "start": 66.996,
+     "end": 67.336
+    },
+    {
+     "w": "one",
+     "start": 67.336,
+     "end": 67.676
+    },
+    {
+     "w": "run",
+     "start": 67.676,
+     "end": 67.936
+    },
+    {
+     "w": "may",
+     "start": 67.936,
+     "end": 68.136
+    },
+    {
+     "w": "take.",
+     "start": 68.136,
+     "end": 68.496
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Three things to remember.",
+   "start": 69.046,
+   "end": 70.339,
+   "words": [
+    {
+     "w": "Three",
+     "start": 69.046,
+     "end": 69.266
+    },
+    {
+     "w": "things",
+     "start": 69.266,
+     "end": 69.546
+    },
+    {
+     "w": "to",
+     "start": 69.546,
+     "end": 69.786
+    },
+    {
+     "w": "remember.",
+     "start": 69.786,
+     "end": 70.066
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "One: the state is the shared folder.",
+   "start": 70.689,
+   "end": 73.594,
+   "words": [
+    {
+     "w": "One:",
+     "start": 70.689,
+     "end": 70.689
+    },
+    {
+     "w": "the",
+     "start": 70.689,
+     "end": 71.529
+    },
+    {
+     "w": "state",
+     "start": 71.529,
+     "end": 71.929
+    },
+    {
+     "w": "is",
+     "start": 71.929,
+     "end": 72.349
+    },
+    {
+     "w": "the",
+     "start": 72.349,
+     "end": 72.569
+    },
+    {
+     "w": "shared",
+     "start": 72.569,
+     "end": 72.929
+    },
+    {
+     "w": "folder.",
+     "start": 72.929,
+     "end": 73.389
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Two: the nodes are the steps.",
+   "start": 73.944,
+   "end": 76.351,
+   "words": [
+    {
+     "w": "Two:",
+     "start": 73.944,
+     "end": 74.224
+    },
+    {
+     "w": "the",
+     "start": 74.724,
+     "end": 74.804
+    },
+    {
+     "w": "nodes",
+     "start": 74.804,
+     "end": 75.164
+    },
+    {
+     "w": "are",
+     "start": 75.164,
+     "end": 75.544
+    },
+    {
+     "w": "the",
+     "start": 75.544,
+     "end": 75.704
+    },
+    {
+     "w": "steps.",
+     "start": 75.704,
+     "end": 76.064
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Three: the edges decide where the work goes next, even back for another try.",
+   "start": 76.701,
+   "end": 82.078,
+   "words": [
+    {
+     "w": "Three:",
+     "start": 76.701,
+     "end": 77.001
+    },
+    {
+     "w": "the",
+     "start": 77.541,
+     "end": 77.621
+    },
+    {
+     "w": "edges",
+     "start": 77.621,
+     "end": 77.941
+    },
+    {
+     "w": "decide",
+     "start": 77.941,
+     "end": 78.541
+    },
+    {
+     "w": "where",
+     "start": 78.541,
+     "end": 78.981
+    },
+    {
+     "w": "the",
+     "start": 78.981,
+     "end": 79.181
+    },
+    {
+     "w": "work",
+     "start": 79.181,
+     "end": 79.441
+    },
+    {
+     "w": "goes",
+     "start": 79.441,
+     "end": 79.721
+    },
+    {
+     "w": "next,",
+     "start": 79.721,
+     "end": 80.181
+    },
+    {
+     "w": "even",
+     "start": 80.461,
+     "end": 80.721
+    },
+    {
+     "w": "back",
+     "start": 80.721,
+     "end": 81.021
+    },
+    {
+     "w": "for",
+     "start": 81.021,
+     "end": 81.201
+    },
+    {
+     "w": "another",
+     "start": 81.201,
+     "end": 81.481
+    },
+    {
+     "w": "try.",
+     "start": 81.481,
+     "end": 81.881
+    }
+   ]
+  },
+  {
+   "id": "l90",
+   "text": "Learn to build it, from your first prompt to a team of agents. The full course is on our channel.",
+   "start": 82.428,
+   "end": 88.868,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 82.428,
+     "end": 82.708
+    },
+    {
+     "w": "to",
+     "start": 82.708,
+     "end": 82.928
+    },
+    {
+     "w": "build",
+     "start": 82.928,
+     "end": 83.168
+    },
+    {
+     "w": "it,",
+     "start": 83.168,
+     "end": 83.448
+    },
+    {
+     "w": "from",
+     "start": 83.448,
+     "end": 83.928
+    },
+    {
+     "w": "your",
+     "start": 83.928,
+     "end": 84.128
+    },
+    {
+     "w": "first",
+     "start": 84.128,
+     "end": 84.428
+    },
+    {
+     "w": "prompt",
+     "start": 84.428,
+     "end": 84.908
+    },
+    {
+     "w": "to",
+     "start": 84.908,
+     "end": 85.368
+    },
+    {
+     "w": "a",
+     "start": 85.368,
+     "end": 85.488
+    },
+    {
+     "w": "team",
+     "start": 85.488,
+     "end": 85.768
+    },
+    {
+     "w": "of",
+     "start": 85.768,
+     "end": 85.948
+    },
+    {
+     "w": "agents.",
+     "start": 85.948,
+     "end": 86.388
+    },
+    {
+     "w": "The",
+     "start": 86.948,
+     "end": 87.128
+    },
+    {
+     "w": "full",
+     "start": 87.128,
+     "end": 87.348
+    },
+    {
+     "w": "course",
+     "start": 87.348,
+     "end": 87.768
+    },
+    {
+     "w": "is",
+     "start": 87.768,
+     "end": 88.068
+    },
+    {
+     "w": "on",
+     "start": 88.068,
+     "end": 88.228
+    },
+    {
+     "w": "our",
+     "start": 88.228,
+     "end": 88.388
+    },
+    {
+     "w": "channel.",
+     "start": 88.388,
+     "end": 88.688
+    }
+   ]
+  },
+  {
+   "id": "l91",
+   "text": "Subscribe, and open the Generative AI for Engineers playlist.",
+   "start": 89.218,
+   "end": 93.338,
+   "words": [
+    {
+     "w": "Subscribe,",
+     "start": 89.218,
+     "end": 89.758
+    },
+    {
+     "w": "and",
+     "start": 89.758,
+     "end": 90.278
+    },
+    {
+     "w": "open",
+     "start": 90.278,
+     "end": 90.578
+    },
+    {
+     "w": "the",
+     "start": 90.578,
+     "end": 90.778
+    },
+    {
+     "w": "Generative",
+     "start": 90.778,
+     "end": 91.298
+    },
+    {
+     "w": "AI",
+     "start": 91.298,
+     "end": 91.818
+    },
+    {
+     "w": "for",
+     "start": 91.818,
+     "end": 92.138
+    },
+    {
+     "w": "Engineers",
+     "start": 92.138,
+     "end": 92.598
+    },
+    {
+     "w": "playlist.",
+     "start": 92.598,
+     "end": 92.978
+    }
+   ]
+  }
+ ]
+}
