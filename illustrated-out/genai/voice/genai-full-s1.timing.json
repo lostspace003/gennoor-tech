@@ -1,0 +1,286 @@
+{
+ "film": "genai-full-s1",
+ "duration": 22.412,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1l1",
+   "text": "It's three in the morning. The pager goes off, and the fix is somewhere in a pile of runbooks.",
+   "start": 0.25,
+   "end": 7.38,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "three",
+     "start": 0.59,
+     "end": 0.93
+    },
+    {
+     "w": "in",
+     "start": 0.93,
+     "end": 1.21
+    },
+    {
+     "w": "the",
+     "start": 1.21,
+     "end": 1.37
+    },
+    {
+     "w": "morning.",
+     "start": 1.37,
+     "end": 1.69
+    },
+    {
+     "w": "The",
+     "start": 2.33,
+     "end": 2.53
+    },
+    {
+     "w": "pager",
+     "start": 2.53,
+     "end": 2.87
+    },
+    {
+     "w": "goes",
+     "start": 2.87,
+     "end": 3.17
+    },
+    {
+     "w": "off,",
+     "start": 3.17,
+     "end": 3.55
+    },
+    {
+     "w": "and",
+     "start": 3.55,
+     "end": 4.09
+    },
+    {
+     "w": "the",
+     "start": 4.09,
+     "end": 4.23
+    },
+    {
+     "w": "fix",
+     "start": 4.23,
+     "end": 4.47
+    },
+    {
+     "w": "is",
+     "start": 4.47,
+     "end": 4.83
+    },
+    {
+     "w": "somewhere",
+     "start": 4.83,
+     "end": 5.27
+    },
+    {
+     "w": "in",
+     "start": 5.27,
+     "end": 5.83
+    },
+    {
+     "w": "a",
+     "start": 5.83,
+     "end": 5.95
+    },
+    {
+     "w": "pile",
+     "start": 5.95,
+     "end": 6.21
+    },
+    {
+     "w": "of",
+     "start": 6.21,
+     "end": 6.43
+    },
+    {
+     "w": "runbooks.",
+     "start": 6.43,
+     "end": 7.01
+    }
+   ]
+  },
+  {
+   "id": "s1l2",
+   "text": "You could build an AI assistant for this. But most engineers learn generative AI from scattered notebooks: a prompt here, a demo there.",
+   "start": 7.78,
+   "end": 17.674,
+   "words": [
+    {
+     "w": "You",
+     "start": 7.78,
+     "end": 7.98
+    },
+    {
+     "w": "could",
+     "start": 7.98,
+     "end": 8.18
+    },
+    {
+     "w": "build",
+     "start": 8.18,
+     "end": 8.48
+    },
+    {
+     "w": "an",
+     "start": 8.48,
+     "end": 8.72
+    },
+    {
+     "w": "AI",
+     "start": 8.72,
+     "end": 9.02
+    },
+    {
+     "w": "assistant",
+     "start": 9.02,
+     "end": 9.4
+    },
+    {
+     "w": "for",
+     "start": 9.4,
+     "end": 9.78
+    },
+    {
+     "w": "this.",
+     "start": 9.78,
+     "end": 10.18
+    },
+    {
+     "w": "But",
+     "start": 10.94,
+     "end": 11.18
+    },
+    {
+     "w": "most",
+     "start": 11.18,
+     "end": 11.52
+    },
+    {
+     "w": "engineers",
+     "start": 11.52,
+     "end": 12.02
+    },
+    {
+     "w": "learn",
+     "start": 12.02,
+     "end": 12.56
+    },
+    {
+     "w": "generative",
+     "start": 12.56,
+     "end": 13.2
+    },
+    {
+     "w": "AI",
+     "start": 13.2,
+     "end": 13.6
+    },
+    {
+     "w": "from",
+     "start": 13.6,
+     "end": 14.24
+    },
+    {
+     "w": "scattered",
+     "start": 14.24,
+     "end": 14.62
+    },
+    {
+     "w": "notebooks:",
+     "start": 14.62,
+     "end": 15.18
+    },
+    {
+     "w": "a",
+     "start": 15.7,
+     "end": 15.8
+    },
+    {
+     "w": "prompt",
+     "start": 15.8,
+     "end": 16.06
+    },
+    {
+     "w": "here,",
+     "start": 16.06,
+     "end": 16.46
+    },
+    {
+     "w": "a",
+     "start": 16.9,
+     "end": 16.96
+    },
+    {
+     "w": "demo",
+     "start": 16.96,
+     "end": 17.2
+    },
+    {
+     "w": "there.",
+     "start": 17.2,
+     "end": 17.54
+    }
+   ]
+  },
+  {
+   "id": "s1l3",
+   "text": "And they never see how the pieces fit together.",
+   "start": 18.074,
+   "end": 21.512,
+   "words": [
+    {
+     "w": "And",
+     "start": 18.074,
+     "end": 18.294
+    },
+    {
+     "w": "they",
+     "start": 18.294,
+     "end": 18.434
+    },
+    {
+     "w": "never",
+     "start": 18.434,
+     "end": 18.774
+    },
+    {
+     "w": "see",
+     "start": 18.774,
+     "end": 19.134
+    },
+    {
+     "w": "how",
+     "start": 19.134,
+     "end": 19.534
+    },
+    {
+     "w": "the",
+     "start": 19.534,
+     "end": 19.774
+    },
+    {
+     "w": "pieces",
+     "start": 19.774,
+     "end": 20.214
+    },
+    {
+     "w": "fit",
+     "start": 20.214,
+     "end": 20.754
+    },
+    {
+     "w": "together.",
+     "start": 20.754,
+     "end": 21.294
+    }
+   ]
+  }
+ ]
+}
