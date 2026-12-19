@@ -1,0 +1,198 @@
+{
+ "film": "c03-full-s7",
+ "duration": 15.289,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s7l1",
+   "text": "Directors don't need to be engineers. The bar is engagement, and the board minutes are where it shows.",
+   "start": 0.25,
+   "end": 7.694,
+   "words": [
+    {
+     "w": "Directors",
+     "start": 0.25,
+     "end": 0.83
+    },
+    {
+     "w": "don't",
+     "start": 0.83,
+     "end": 1.45
+    },
+    {
+     "w": "need",
+     "start": 1.45,
+     "end": 1.69
+    },
+    {
+     "w": "to",
+     "start": 1.69,
+     "end": 1.89
+    },
+    {
+     "w": "be",
+     "start": 1.89,
+     "end": 2.05
+    },
+    {
+     "w": "engineers.",
+     "start": 2.05,
+     "end": 2.61
+    },
+    {
+     "w": "The",
+     "start": 3.47,
+     "end": 3.73
+    },
+    {
+     "w": "bar",
+     "start": 3.73,
+     "end": 4.03
+    },
+    {
+     "w": "is",
+     "start": 4.03,
+     "end": 4.31
+    },
+    {
+     "w": "engagement,",
+     "start": 4.31,
+     "end": 4.77
+    },
+    {
+     "w": "and",
+     "start": 4.77,
+     "end": 5.55
+    },
+    {
+     "w": "the",
+     "start": 5.55,
+     "end": 5.67
+    },
+    {
+     "w": "board",
+     "start": 5.67,
+     "end": 5.93
+    },
+    {
+     "w": "minutes",
+     "start": 5.93,
+     "end": 6.31
+    },
+    {
+     "w": "are",
+     "start": 6.31,
+     "end": 6.61
+    },
+    {
+     "w": "where",
+     "start": 6.61,
+     "end": 6.85
+    },
+    {
+     "w": "it",
+     "start": 6.85,
+     "end": 7.03
+    },
+    {
+     "w": "shows.",
+     "start": 7.03,
+     "end": 7.37
+    }
+   ]
+  },
+  {
+   "id": "s7l2",
+   "text": "And it ends with your AI governance charter, on one page, ready for the board to ratify.",
+   "start": 8.094,
+   "end": 14.389,
+   "words": [
+    {
+     "w": "And",
+     "start": 8.094,
+     "end": 8.294
+    },
+    {
+     "w": "it",
+     "start": 8.294,
+     "end": 8.434
+    },
+    {
+     "w": "ends",
+     "start": 8.434,
+     "end": 8.814
+    },
+    {
+     "w": "with",
+     "start": 8.814,
+     "end": 9.434
+    },
+    {
+     "w": "your",
+     "start": 9.434,
+     "end": 9.594
+    },
+    {
+     "w": "AI",
+     "start": 9.594,
+     "end": 10.034
+    },
+    {
+     "w": "governance",
+     "start": 10.034,
+     "end": 10.374
+    },
+    {
+     "w": "charter,",
+     "start": 10.374,
+     "end": 10.994
+    },
+    {
+     "w": "on",
+     "start": 10.994,
+     "end": 11.654
+    },
+    {
+     "w": "one",
+     "start": 11.654,
+     "end": 11.914
+    },
+    {
+     "w": "page,",
+     "start": 11.914,
+     "end": 12.334
+    },
+    {
+     "w": "ready",
+     "start": 12.334,
+     "end": 12.874
+    },
+    {
+     "w": "for",
+     "start": 12.874,
+     "end": 13.134
+    },
+    {
+     "w": "the",
+     "start": 13.134,
+     "end": 13.234
+    },
+    {
+     "w": "board",
+     "start": 13.234,
+     "end": 13.454
+    },
+    {
+     "w": "to",
+     "start": 13.454,
+     "end": 13.674
+    },
+    {
+     "w": "ratify.",
+     "start": 13.674,
+     "end": 14.194
+    }
+   ]
+  }
+ ]
+}
