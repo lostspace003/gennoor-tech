@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s4",
- "duration": 15.326,
+ "duration": 21.494,
  "sr": 44100,
  "lines": [
   {
@@ -16,7 +16,7 @@
     },
     {
      "w": "the",
-     "start": 1.17,
+     "start": 1.15,
      "end": 1.21
     },
     {
@@ -26,7 +26,7 @@
     },
     {
      "w": "Two",
-     "start": 2.23,
+     "start": 2.19,
      "end": 2.41
     },
     {
@@ -78,119 +78,207 @@
   },
   {
    "id": "s4l2",
-   "text": "The better one beats the simple baseline, and it's registered as a versioned model, so you always know which one is running.",
+   "text": "Every run is tracked, so you can see what was tried, and why one model won.",
    "start": 6.352,
-   "end": 14.426,
+   "end": 12.121,
    "words": [
     {
-     "w": "The",
+     "w": "Every",
      "start": 6.352,
-     "end": 6.552
+     "end": 6.752
     },
     {
-     "w": "better",
-     "start": 6.552,
-     "end": 6.892
-    },
-    {
-     "w": "one",
-     "start": 6.892,
-     "end": 7.232
-    },
-    {
-     "w": "beats",
-     "start": 7.232,
-     "end": 7.612
-    },
-    {
-     "w": "the",
-     "start": 7.612,
-     "end": 7.852
-    },
-    {
-     "w": "simple",
-     "start": 7.852,
-     "end": 8.312
-    },
-    {
-     "w": "baseline,",
-     "start": 8.312,
-     "end": 8.872
-    },
-    {
-     "w": "and",
-     "start": 8.872,
-     "end": 9.512
-    },
-    {
-     "w": "it's",
-     "start": 9.512,
-     "end": 9.752
-    },
-    {
-     "w": "registered",
-     "start": 9.752,
-     "end": 10.192
-    },
-    {
-     "w": "as",
-     "start": 10.192,
-     "end": 10.652
-    },
-    {
-     "w": "a",
-     "start": 10.652,
-     "end": 10.812
-    },
-    {
-     "w": "versioned",
-     "start": 10.812,
-     "end": 11.372
-    },
-    {
-     "w": "model,",
-     "start": 11.372,
-     "end": 11.692
-    },
-    {
-     "w": "so",
-     "start": 11.932,
-     "end": 12.232
-    },
-    {
-     "w": "you",
-     "start": 12.232,
-     "end": 12.412
-    },
-    {
-     "w": "always",
-     "start": 12.412,
-     "end": 12.792
-    },
-    {
-     "w": "know",
-     "start": 12.792,
-     "end": 13.132
-    },
-    {
-     "w": "which",
-     "start": 13.132,
-     "end": 13.392
-    },
-    {
-     "w": "one",
-     "start": 13.392,
-     "end": 13.652
+     "w": "run",
+     "start": 6.752,
+     "end": 7.032
     },
     {
      "w": "is",
-     "start": 13.652,
-     "end": 13.912
+     "start": 7.032,
+     "end": 7.252
+    },
+    {
+     "w": "tracked,",
+     "start": 7.252,
+     "end": 7.692
+    },
+    {
+     "w": "so",
+     "start": 8.052,
+     "end": 8.272
+    },
+    {
+     "w": "you",
+     "start": 8.272,
+     "end": 8.432
+    },
+    {
+     "w": "can",
+     "start": 8.432,
+     "end": 8.592
+    },
+    {
+     "w": "see",
+     "start": 8.592,
+     "end": 8.912
+    },
+    {
+     "w": "what",
+     "start": 8.912,
+     "end": 9.212
+    },
+    {
+     "w": "was",
+     "start": 9.212,
+     "end": 9.472
+    },
+    {
+     "w": "tried,",
+     "start": 9.472,
+     "end": 9.912
+    },
+    {
+     "w": "and",
+     "start": 9.912,
+     "end": 10.492
+    },
+    {
+     "w": "why",
+     "start": 10.492,
+     "end": 10.792
+    },
+    {
+     "w": "one",
+     "start": 10.792,
+     "end": 11.172
+    },
+    {
+     "w": "model",
+     "start": 11.172,
+     "end": 11.552
+    },
+    {
+     "w": "won.",
+     "start": 11.552,
+     "end": 11.932
+    }
+   ]
+  },
+  {
+   "id": "s4l3",
+   "text": "The better one beats the simple baseline, and it's registered as a versioned model, so you always know which one is running.",
+   "start": 12.521,
+   "end": 20.594,
+   "words": [
+    {
+     "w": "The",
+     "start": 12.521,
+     "end": 12.721
+    },
+    {
+     "w": "better",
+     "start": 12.721,
+     "end": 13.061
+    },
+    {
+     "w": "one",
+     "start": 13.061,
+     "end": 13.401
+    },
+    {
+     "w": "beats",
+     "start": 13.401,
+     "end": 13.781
+    },
+    {
+     "w": "the",
+     "start": 13.781,
+     "end": 14.021
+    },
+    {
+     "w": "simple",
+     "start": 14.021,
+     "end": 14.481
+    },
+    {
+     "w": "baseline,",
+     "start": 14.481,
+     "end": 15.041
+    },
+    {
+     "w": "and",
+     "start": 15.041,
+     "end": 15.681
+    },
+    {
+     "w": "it's",
+     "start": 15.681,
+     "end": 15.921
+    },
+    {
+     "w": "registered",
+     "start": 15.921,
+     "end": 16.361
+    },
+    {
+     "w": "as",
+     "start": 16.361,
+     "end": 16.821
+    },
+    {
+     "w": "a",
+     "start": 16.821,
+     "end": 16.981
+    },
+    {
+     "w": "versioned",
+     "start": 16.981,
+     "end": 17.541
+    },
+    {
+     "w": "model,",
+     "start": 17.541,
+     "end": 17.841
+    },
+    {
+     "w": "so",
+     "start": 17.841,
+     "end": 18.401
+    },
+    {
+     "w": "you",
+     "start": 18.401,
+     "end": 18.581
+    },
+    {
+     "w": "always",
+     "start": 18.581,
+     "end": 18.961
+    },
+    {
+     "w": "know",
+     "start": 18.961,
+     "end": 19.301
+    },
+    {
+     "w": "which",
+     "start": 19.301,
+     "end": 19.561
+    },
+    {
+     "w": "one",
+     "start": 19.561,
+     "end": 19.821
+    },
+    {
+     "w": "is",
+     "start": 19.821,
+     "end": 20.081
     },
     {
      "w": "running.",
-     "start": 13.912,
-     "end": 14.172
+     "start": 20.081,
+     "end": 20.341
     }
    ]
   }
