@@ -1,6 +1,6 @@
 {
  "film": "fabric-full-s2",
- "duration": 18.413,
+ "duration": 24.832,
  "sr": 44100,
  "lines": [
   {
@@ -186,6 +186,94 @@
      "w": "work.",
      "start": 16.967,
      "end": 17.267
+    }
+   ]
+  },
+  {
+   "id": "s2l3",
+   "text": "Each stage builds on the one before, so by the end, nothing is a toy example.",
+   "start": 17.913,
+   "end": 23.932,
+   "words": [
+    {
+     "w": "Each",
+     "start": 17.913,
+     "end": 18.173
+    },
+    {
+     "w": "stage",
+     "start": 18.173,
+     "end": 18.573
+    },
+    {
+     "w": "builds",
+     "start": 18.573,
+     "end": 19.053
+    },
+    {
+     "w": "on",
+     "start": 19.053,
+     "end": 19.513
+    },
+    {
+     "w": "the",
+     "start": 19.513,
+     "end": 19.653
+    },
+    {
+     "w": "one",
+     "start": 19.653,
+     "end": 19.873
+    },
+    {
+     "w": "before,",
+     "start": 19.873,
+     "end": 20.313
+    },
+    {
+     "w": "so",
+     "start": 20.773,
+     "end": 20.893
+    },
+    {
+     "w": "by",
+     "start": 20.893,
+     "end": 21.093
+    },
+    {
+     "w": "the",
+     "start": 21.093,
+     "end": 21.293
+    },
+    {
+     "w": "end,",
+     "start": 21.293,
+     "end": 21.693
+    },
+    {
+     "w": "nothing",
+     "start": 22.153,
+     "end": 22.333
+    },
+    {
+     "w": "is",
+     "start": 22.333,
+     "end": 22.773
+    },
+    {
+     "w": "a",
+     "start": 22.773,
+     "end": 22.953
+    },
+    {
+     "w": "toy",
+     "start": 22.953,
+     "end": 23.153
+    },
+    {
+     "w": "example.",
+     "start": 23.153,
+     "end": 23.613
     }
    ]
   }
