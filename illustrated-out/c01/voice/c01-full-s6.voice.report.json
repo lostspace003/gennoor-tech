@@ -1,0 +1,32 @@
+{
+ "film": "c01-full-s6",
+ "narration": "e8061a38cf2fb3cb",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s6l1": 3,
+  "s6l2": 1,
+  "s6l3": 3
+ },
+ "imperfect": [
+  {
+   "line": "s6l1",
+   "text": "Then, what to watch. Never paste personal or confidential data into a tool you're not sure about.",
+   "heard": "Then what to watch? Never paste personal or confidential data into a tool you are not sure about.",
+   "words_off": 2
+  },
+  {
+   "line": "s6l3",
+   "text": "And when a vendor promises ninety-six percent accuracy, you'll know the question to ask: on whose data?",
+   "heard": "And when a vendor promises 96 % accuracy, you'll know the question to ask on whose data?",
+   "words_off": 3
+  }
+ ]
+}
