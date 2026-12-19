@@ -1,0 +1,213 @@
+{
+ "film": "agentops-full-s6",
+ "duration": 19.98,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "The Monday report runs by itself: a hosted agent, started by a Foundry routine, posts it to Teams.",
+   "start": 0.25,
+   "end": 8.504,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "Monday",
+     "start": 0.47,
+     "end": 0.81
+    },
+    {
+     "w": "report",
+     "start": 0.81,
+     "end": 1.27
+    },
+    {
+     "w": "runs",
+     "start": 1.27,
+     "end": 1.89
+    },
+    {
+     "w": "by",
+     "start": 1.89,
+     "end": 2.19
+    },
+    {
+     "w": "itself:",
+     "start": 2.19,
+     "end": 2.61
+    },
+    {
+     "w": "a",
+     "start": 3.37,
+     "end": 3.37
+    },
+    {
+     "w": "hosted",
+     "start": 3.37,
+     "end": 3.81
+    },
+    {
+     "w": "agent,",
+     "start": 3.81,
+     "end": 4.39
+    },
+    {
+     "w": "started",
+     "start": 4.39,
+     "end": 5.15
+    },
+    {
+     "w": "by",
+     "start": 5.15,
+     "end": 5.49
+    },
+    {
+     "w": "a",
+     "start": 5.49,
+     "end": 5.65
+    },
+    {
+     "w": "Foundry",
+     "start": 5.65,
+     "end": 6.07
+    },
+    {
+     "w": "routine,",
+     "start": 6.07,
+     "end": 6.51
+    },
+    {
+     "w": "posts",
+     "start": 6.51,
+     "end": 7.15
+    },
+    {
+     "w": "it",
+     "start": 7.15,
+     "end": 7.59
+    },
+    {
+     "w": "to",
+     "start": 7.59,
+     "end": 7.91
+    },
+    {
+     "w": "Teams.",
+     "start": 7.91,
+     "end": 8.19
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "Then you measure it and secure it: evaluations, traces, a cost meter, agent identities, Key Vault, and a prompt shield.",
+   "start": 8.904,
+   "end": 19.08,
+   "words": [
+    {
+     "w": "Then",
+     "start": 8.904,
+     "end": 9.164
+    },
+    {
+     "w": "you",
+     "start": 9.164,
+     "end": 9.304
+    },
+    {
+     "w": "measure",
+     "start": 9.304,
+     "end": 9.604
+    },
+    {
+     "w": "it",
+     "start": 9.604,
+     "end": 10.004
+    },
+    {
+     "w": "and",
+     "start": 10.004,
+     "end": 10.404
+    },
+    {
+     "w": "secure",
+     "start": 10.404,
+     "end": 10.884
+    },
+    {
+     "w": "it:",
+     "start": 10.884,
+     "end": 11.304
+    },
+    {
+     "w": "evaluations,",
+     "start": 11.584,
+     "end": 12.344
+    },
+    {
+     "w": "traces,",
+     "start": 12.864,
+     "end": 13.084
+    },
+    {
+     "w": "a",
+     "start": 13.764,
+     "end": 13.784
+    },
+    {
+     "w": "cost",
+     "start": 13.784,
+     "end": 14.104
+    },
+    {
+     "w": "meter,",
+     "start": 14.104,
+     "end": 14.604
+    },
+    {
+     "w": "agent",
+     "start": 15.204,
+     "end": 15.444
+    },
+    {
+     "w": "identities,",
+     "start": 15.444,
+     "end": 16.264
+    },
+    {
+     "w": "Key",
+     "start": 16.944,
+     "end": 17.004
+    },
+    {
+     "w": "Vault,",
+     "start": 17.004,
+     "end": 17.364
+    },
+    {
+     "w": "and",
+     "start": 17.364,
+     "end": 17.904
+    },
+    {
+     "w": "a",
+     "start": 17.904,
+     "end": 18.024
+    },
+    {
+     "w": "prompt",
+     "start": 18.024,
+     "end": 18.324
+    },
+    {
+     "w": "shield.",
+     "start": 18.324,
+     "end": 18.784
+    }
+   ]
+  }
+ ]
+}
