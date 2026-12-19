@@ -1,0 +1,168 @@
+{
+ "film": "fabric-full-s5",
+ "duration": 13.904,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "Then you serve it. A real-time endpoint answers a small checkout app, the moment an order comes in.",
+   "start": 0.25,
+   "end": 7.828,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "you",
+     "start": 0.59,
+     "end": 0.93
+    },
+    {
+     "w": "serve",
+     "start": 0.93,
+     "end": 1.25
+    },
+    {
+     "w": "it.",
+     "start": 1.25,
+     "end": 1.75
+    },
+    {
+     "w": "A",
+     "start": 2.41,
+     "end": 2.63
+    },
+    {
+     "w": "real-time",
+     "start": 2.657,
+     "end": 2.9
+    },
+    {
+     "w": "endpoint",
+     "start": 3.17,
+     "end": 3.73
+    },
+    {
+     "w": "answers",
+     "start": 3.73,
+     "end": 4.33
+    },
+    {
+     "w": "a",
+     "start": 4.33,
+     "end": 4.65
+    },
+    {
+     "w": "small",
+     "start": 4.65,
+     "end": 4.95
+    },
+    {
+     "w": "checkout",
+     "start": 4.95,
+     "end": 5.35
+    },
+    {
+     "w": "app,",
+     "start": 5.35,
+     "end": 5.81
+    },
+    {
+     "w": "the",
+     "start": 6.17,
+     "end": 6.27
+    },
+    {
+     "w": "moment",
+     "start": 6.27,
+     "end": 6.53
+    },
+    {
+     "w": "an",
+     "start": 6.53,
+     "end": 6.87
+    },
+    {
+     "w": "order",
+     "start": 6.87,
+     "end": 7.17
+    },
+    {
+     "w": "comes",
+     "start": 7.17,
+     "end": 7.49
+    },
+    {
+     "w": "in.",
+     "start": 7.49,
+     "end": 7.77
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "And every night, a batch pipeline scores the open orders again.",
+   "start": 8.228,
+   "end": 13.004,
+   "words": [
+    {
+     "w": "And",
+     "start": 8.228,
+     "end": 8.408
+    },
+    {
+     "w": "every",
+     "start": 8.408,
+     "end": 8.688
+    },
+    {
+     "w": "night,",
+     "start": 8.688,
+     "end": 9.048
+    },
+    {
+     "w": "a",
+     "start": 9.448,
+     "end": 9.608
+    },
+    {
+     "w": "batch",
+     "start": 9.608,
+     "end": 9.948
+    },
+    {
+     "w": "pipeline",
+     "start": 9.948,
+     "end": 10.628
+    },
+    {
+     "w": "scores",
+     "start": 10.628,
+     "end": 11.188
+    },
+    {
+     "w": "the",
+     "start": 11.188,
+     "end": 11.468
+    },
+    {
+     "w": "open",
+     "start": 11.468,
+     "end": 11.808
+    },
+    {
+     "w": "orders",
+     "start": 11.808,
+     "end": 12.228
+    },
+    {
+     "w": "again.",
+     "start": 12.228,
+     "end": 12.748
+    }
+   ]
+  }
+ ]
+}
