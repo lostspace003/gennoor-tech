@@ -1,6 +1,6 @@
 {
  "film": "genai-full-s9",
- "duration": 18.975,
+ "duration": 17.558,
  "sr": 44100,
  "lines": [
   {
@@ -17,11 +17,11 @@
     {
      "w": "next",
      "start": 0.43,
-     "end": 0.67
+     "end": 0.65
     },
     {
      "w": "time",
-     "start": 0.67,
+     "start": 0.65,
      "end": 0.97
     },
     {
@@ -71,7 +71,7 @@
     },
     {
      "w": "your",
-     "start": 3.53,
+     "start": 3.55,
      "end": 3.65
     },
     {
@@ -138,109 +138,104 @@
   },
   {
    "id": "s9l2",
-   "text": "The whole course is on our YouTube channel, lesson by lesson. Subscribe, and open the Generative AI for Engineers playlist.",
+   "text": "The course is available in our Generative AI for Engineers playlist. Subscribe, and open the playlist on our channel.",
    "start": 8.016,
-   "end": 18.075,
+   "end": 16.658,
    "words": [
     {
      "w": "The",
      "start": 8.016,
-     "end": 8.176
-    },
-    {
-     "w": "whole",
-     "start": 8.176,
-     "end": 8.456
+     "end": 8.156
     },
     {
      "w": "course",
-     "start": 8.456,
-     "end": 8.956
+     "start": 8.156,
+     "end": 8.456
     },
     {
      "w": "is",
-     "start": 8.956,
-     "end": 9.456
+     "start": 8.456,
+     "end": 8.776
     },
     {
-     "w": "on",
-     "start": 9.456,
-     "end": 9.656
+     "w": "available",
+     "start": 8.776,
+     "end": 9.116
+    },
+    {
+     "w": "in",
+     "start": 9.116,
+     "end": 9.556
     },
     {
      "w": "our",
-     "start": 9.656,
-     "end": 9.936
-    },
-    {
-     "w": "YouTube",
-     "start": 9.936,
-     "end": 10.296
-    },
-    {
-     "w": "channel,",
-     "start": 10.296,
-     "end": 10.856
-    },
-    {
-     "w": "lesson",
-     "start": 11.556,
-     "end": 11.896
-    },
-    {
-     "w": "by",
-     "start": 11.896,
-     "end": 12.136
-    },
-    {
-     "w": "lesson.",
-     "start": 12.136,
-     "end": 12.876
-    },
-    {
-     "w": "Subscribe,",
-     "start": 13.436,
-     "end": 13.876
-    },
-    {
-     "w": "and",
-     "start": 13.876,
-     "end": 14.636
-    },
-    {
-     "w": "open",
-     "start": 14.636,
-     "end": 14.976
-    },
-    {
-     "w": "the",
-     "start": 14.976,
-     "end": 15.196
+     "start": 9.556,
+     "end": 9.736
     },
     {
      "w": "Generative",
-     "start": 15.196,
-     "end": 15.816
+     "start": 9.736,
+     "end": 10.316
     },
     {
      "w": "AI",
-     "start": 15.816,
-     "end": 16.256
+     "start": 10.316,
+     "end": 10.816
     },
     {
      "w": "for",
-     "start": 16.256,
-     "end": 16.576
+     "start": 10.816,
+     "end": 11.456
     },
     {
      "w": "Engineers",
-     "start": 16.576,
-     "end": 17.176
+     "start": 11.456,
+     "end": 11.996
     },
     {
      "w": "playlist.",
-     "start": 17.176,
-     "end": 17.536
+     "start": 11.996,
+     "end": 12.536
+    },
+    {
+     "w": "Subscribe,",
+     "start": 13.476,
+     "end": 14.056
+    },
+    {
+     "w": "and",
+     "start": 14.056,
+     "end": 14.696
+    },
+    {
+     "w": "open",
+     "start": 14.696,
+     "end": 15.016
+    },
+    {
+     "w": "the",
+     "start": 15.016,
+     "end": 15.216
+    },
+    {
+     "w": "playlist",
+     "start": 15.216,
+     "end": 15.536
+    },
+    {
+     "w": "on",
+     "start": 15.536,
+     "end": 15.936
+    },
+    {
+     "w": "our",
+     "start": 15.936,
+     "end": 16.136
+    },
+    {
+     "w": "channel.",
+     "start": 16.136,
+     "end": 16.396
     }
    ]
   }
