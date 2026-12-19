@@ -1,0 +1,206 @@
+{
+ "film": "c02-full-s1",
+ "duration": 16.013,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s1l1",
+   "text": "Every board is asking about AI.",
+   "start": 0.25,
+   "end": 2.904,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "board",
+     "start": 0.61,
+     "end": 0.95
+    },
+    {
+     "w": "is",
+     "start": 0.95,
+     "end": 1.23
+    },
+    {
+     "w": "asking",
+     "start": 1.23,
+     "end": 1.71
+    },
+    {
+     "w": "about",
+     "start": 1.71,
+     "end": 2.13
+    },
+    {
+     "w": "AI.",
+     "start": 2.13,
+     "end": 2.51
+    }
+   ]
+  },
+  {
+   "id": "s1l2",
+   "text": "And most companies answer with a pile of pilots: a chatbot here, a proof of concept there.",
+   "start": 3.304,
+   "end": 9.893,
+   "words": [
+    {
+     "w": "And",
+     "start": 3.304,
+     "end": 3.504
+    },
+    {
+     "w": "most",
+     "start": 3.504,
+     "end": 3.884
+    },
+    {
+     "w": "companies",
+     "start": 3.884,
+     "end": 4.424
+    },
+    {
+     "w": "answer",
+     "start": 4.424,
+     "end": 5.024
+    },
+    {
+     "w": "with",
+     "start": 5.024,
+     "end": 5.504
+    },
+    {
+     "w": "a",
+     "start": 5.504,
+     "end": 5.644
+    },
+    {
+     "w": "pile",
+     "start": 5.644,
+     "end": 5.924
+    },
+    {
+     "w": "of",
+     "start": 5.924,
+     "end": 6.124
+    },
+    {
+     "w": "pilots:",
+     "start": 6.124,
+     "end": 6.504
+    },
+    {
+     "w": "a",
+     "start": 6.984,
+     "end": 7.124
+    },
+    {
+     "w": "chatbot",
+     "start": 7.124,
+     "end": 7.664
+    },
+    {
+     "w": "here,",
+     "start": 7.664,
+     "end": 8.024
+    },
+    {
+     "w": "a",
+     "start": 8.384,
+     "end": 8.504
+    },
+    {
+     "w": "proof",
+     "start": 8.504,
+     "end": 8.744
+    },
+    {
+     "w": "of",
+     "start": 8.744,
+     "end": 8.944
+    },
+    {
+     "w": "concept",
+     "start": 8.944,
+     "end": 9.384
+    },
+    {
+     "w": "there.",
+     "start": 9.384,
+     "end": 9.764
+    }
+   ]
+  },
+  {
+   "id": "s1l3",
+   "text": "Year one looks busy. By year two, many of them have stalled.",
+   "start": 10.293,
+   "end": 15.113,
+   "words": [
+    {
+     "w": "Year",
+     "start": 10.293,
+     "end": 10.553
+    },
+    {
+     "w": "one",
+     "start": 10.553,
+     "end": 10.913
+    },
+    {
+     "w": "looks",
+     "start": 10.913,
+     "end": 11.293
+    },
+    {
+     "w": "busy.",
+     "start": 11.293,
+     "end": 11.813
+    },
+    {
+     "w": "By",
+     "start": 12.373,
+     "end": 12.533
+    },
+    {
+     "w": "year",
+     "start": 12.533,
+     "end": 12.713
+    },
+    {
+     "w": "two,",
+     "start": 12.713,
+     "end": 13.133
+    },
+    {
+     "w": "many",
+     "start": 13.413,
+     "end": 13.673
+    },
+    {
+     "w": "of",
+     "start": 13.673,
+     "end": 13.893
+    },
+    {
+     "w": "them",
+     "start": 13.893,
+     "end": 14.113
+    },
+    {
+     "w": "have",
+     "start": 14.113,
+     "end": 14.453
+    },
+    {
+     "w": "stalled.",
+     "start": 14.453,
+     "end": 14.833
+    }
+   ]
+  }
+ ]
+}
