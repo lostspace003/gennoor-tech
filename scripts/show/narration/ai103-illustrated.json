@@ -1,0 +1,14 @@
+{
+  "film": "ai103-illustrated",
+  "about": "Sample scene for an illustrated AI-103 course video (16:9): 'they said, in reality'. Facts from src/data/lms/ai-103.json (Module 1 guardrails, Module 2 custom tools, MCP servers, Foundry IQ, workflows, multi-agent teams, tracing; capstone to production).",
+  "lead": 0.7,
+  "tail": 3.0,
+  "voice": { "exaggeration": 0.35, "cfg_weight": 0.35, "temperature": 0.7, "takes": 3 },
+  "lines": [
+    { "id": "i01", "pad": 0.4, "text": "Everyone says an AI agent is just a chatbot with a better name." },
+    { "id": "i02", "pad": 0.45, "text": "But the moment it does real work for a business, look at what it has to carry." },
+    { "id": "i03", "pad": 0.35, "text": "Tools, so it can act. M C P servers, so it can reach your other systems. And your own data, so every answer is grounded.", "words": "Tools, so it can act. MCP servers, so it can reach your other systems. And your own data, so every answer is grounded." },
+    { "id": "i04", "pad": 0.4, "text": "Guardrails, so nobody talks it into trouble. Workflows, and a whole team of agents. And tracing, so you can see every step it took." },
+    { "id": "i05", "pad": 0.35, "text": "That's what the course A I one oh three teaches, one piece at a time, on one agent you take all the way to production.", "words": "That's what the course AI-103 teaches, one piece at a time, on one agent you take all the way to production." }
+  ]
+}
