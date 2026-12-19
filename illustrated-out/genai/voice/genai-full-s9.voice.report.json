@@ -1,0 +1,25 @@
+{
+ "film": "genai-full-s9",
+ "narration": "cd8c107fa3867ad0",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s9l1": 3,
+  "s9l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "s9l1",
+   "text": "So next time the pager goes off at three in the morning, your assistant finds the right runbook, and shows you where it found it.",
+   "heard": "So next time the pager goes off at 3 in the morning, your assistant finds the right runbook and shows you where it found it.",
+   "words_off": 1
+  }
+ ]
+}
