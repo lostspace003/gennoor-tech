@@ -1,0 +1,20 @@
+{
+ "film": "genai-full-s2",
+ "narration": "5365847fe85470b2",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s2l1": 1,
+  "s2l2": 1,
+  "s2l3": 3,
+  "s2l4": 2
+ },
+ "imperfect": []
+}

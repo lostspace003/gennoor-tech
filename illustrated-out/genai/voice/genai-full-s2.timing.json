@@ -1,0 +1,364 @@
+{
+ "film": "genai-full-s2",
+ "duration": 27.628,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s2l1",
+   "text": "This course works like a game you play from start to finish.",
+   "start": 0.25,
+   "end": 3.725,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.25,
+     "end": 0.53
+    },
+    {
+     "w": "course",
+     "start": 0.53,
+     "end": 0.83
+    },
+    {
+     "w": "works",
+     "start": 0.83,
+     "end": 1.19
+    },
+    {
+     "w": "like",
+     "start": 1.19,
+     "end": 1.49
+    },
+    {
+     "w": "a",
+     "start": 1.49,
+     "end": 1.67
+    },
+    {
+     "w": "game",
+     "start": 1.67,
+     "end": 1.85
+    },
+    {
+     "w": "you",
+     "start": 1.85,
+     "end": 2.09
+    },
+    {
+     "w": "play",
+     "start": 2.09,
+     "end": 2.29
+    },
+    {
+     "w": "from",
+     "start": 2.29,
+     "end": 2.55
+    },
+    {
+     "w": "start",
+     "start": 2.55,
+     "end": 2.89
+    },
+    {
+     "w": "to",
+     "start": 2.89,
+     "end": 3.15
+    },
+    {
+     "w": "finish.",
+     "start": 3.15,
+     "end": 3.45
+    }
+   ]
+  },
+  {
+   "id": "s2l2",
+   "text": "Generative AI for Engineers takes you from your first prompt to a team of AI agents, with one real project, built step by step in Python.",
+   "start": 4.125,
+   "end": 13.735,
+   "words": [
+    {
+     "w": "Generative",
+     "start": 4.125,
+     "end": 4.785
+    },
+    {
+     "w": "AI",
+     "start": 4.785,
+     "end": 5.245
+    },
+    {
+     "w": "for",
+     "start": 5.245,
+     "end": 5.505
+    },
+    {
+     "w": "Engineers",
+     "start": 5.505,
+     "end": 6.025
+    },
+    {
+     "w": "takes",
+     "start": 6.025,
+     "end": 6.485
+    },
+    {
+     "w": "you",
+     "start": 6.485,
+     "end": 6.845
+    },
+    {
+     "w": "from",
+     "start": 6.845,
+     "end": 7.045
+    },
+    {
+     "w": "your",
+     "start": 7.045,
+     "end": 7.265
+    },
+    {
+     "w": "first",
+     "start": 7.265,
+     "end": 7.505
+    },
+    {
+     "w": "prompt",
+     "start": 7.505,
+     "end": 7.965
+    },
+    {
+     "w": "to",
+     "start": 7.965,
+     "end": 8.445
+    },
+    {
+     "w": "a",
+     "start": 8.445,
+     "end": 8.605
+    },
+    {
+     "w": "team",
+     "start": 8.605,
+     "end": 8.825
+    },
+    {
+     "w": "of",
+     "start": 8.825,
+     "end": 9.025
+    },
+    {
+     "w": "AI",
+     "start": 9.025,
+     "end": 9.385
+    },
+    {
+     "w": "agents,",
+     "start": 9.385,
+     "end": 9.865
+    },
+    {
+     "w": "with",
+     "start": 9.865,
+     "end": 10.405
+    },
+    {
+     "w": "one",
+     "start": 10.405,
+     "end": 10.705
+    },
+    {
+     "w": "real",
+     "start": 10.705,
+     "end": 10.985
+    },
+    {
+     "w": "project,",
+     "start": 10.985,
+     "end": 11.465
+    },
+    {
+     "w": "built",
+     "start": 11.465,
+     "end": 12.065
+    },
+    {
+     "w": "step",
+     "start": 12.065,
+     "end": 12.365
+    },
+    {
+     "w": "by",
+     "start": 12.365,
+     "end": 12.565
+    },
+    {
+     "w": "step",
+     "start": 12.565,
+     "end": 12.865
+    },
+    {
+     "w": "in",
+     "start": 12.865,
+     "end": 13.185
+    },
+    {
+     "w": "Python.",
+     "start": 13.185,
+     "end": 13.485
+    }
+   ]
+  },
+  {
+   "id": "s2l3",
+   "text": "You build an on-call assistant that reads the runbooks, answers with its sources, and is checked by a reviewer and guardrails.",
+   "start": 14.135,
+   "end": 23.227,
+   "words": [
+    {
+     "w": "You",
+     "start": 14.135,
+     "end": 14.315
+    },
+    {
+     "w": "build",
+     "start": 14.315,
+     "end": 14.635
+    },
+    {
+     "w": "an",
+     "start": 14.635,
+     "end": 14.975
+    },
+    {
+     "w": "on-call",
+     "start": 15.009,
+     "end": 15.315
+    },
+    {
+     "w": "assistant",
+     "start": 15.655,
+     "end": 16.275
+    },
+    {
+     "w": "that",
+     "start": 16.275,
+     "end": 16.955
+    },
+    {
+     "w": "reads",
+     "start": 16.955,
+     "end": 17.335
+    },
+    {
+     "w": "the",
+     "start": 17.335,
+     "end": 17.655
+    },
+    {
+     "w": "runbooks,",
+     "start": 17.655,
+     "end": 18.155
+    },
+    {
+     "w": "answers",
+     "start": 18.695,
+     "end": 18.975
+    },
+    {
+     "w": "with",
+     "start": 18.975,
+     "end": 19.395
+    },
+    {
+     "w": "its",
+     "start": 19.395,
+     "end": 19.595
+    },
+    {
+     "w": "sources,",
+     "start": 19.595,
+     "end": 19.995
+    },
+    {
+     "w": "and",
+     "start": 19.995,
+     "end": 20.595
+    },
+    {
+     "w": "is",
+     "start": 20.595,
+     "end": 20.755
+    },
+    {
+     "w": "checked",
+     "start": 20.755,
+     "end": 21.055
+    },
+    {
+     "w": "by",
+     "start": 21.055,
+     "end": 21.375
+    },
+    {
+     "w": "a",
+     "start": 21.375,
+     "end": 21.515
+    },
+    {
+     "w": "reviewer",
+     "start": 21.515,
+     "end": 21.835
+    },
+    {
+     "w": "and",
+     "start": 21.835,
+     "end": 22.335
+    },
+    {
+     "w": "guardrails.",
+     "start": 22.335,
+     "end": 22.955
+    }
+   ]
+  },
+  {
+   "id": "s2l4",
+   "text": "Seven levels, in order. Let's play.",
+   "start": 23.627,
+   "end": 26.728,
+   "words": [
+    {
+     "w": "Seven",
+     "start": 23.627,
+     "end": 24.067
+    },
+    {
+     "w": "levels,",
+     "start": 24.067,
+     "end": 24.467
+    },
+    {
+     "w": "in",
+     "start": 24.467,
+     "end": 24.927
+    },
+    {
+     "w": "order.",
+     "start": 24.927,
+     "end": 25.287
+    },
+    {
+     "w": "Let's",
+     "start": 26.067,
+     "end": 26.327
+    },
+    {
+     "w": "play.",
+     "start": 26.327,
+     "end": 26.567
+    }
+   ]
+  }
+ ]
+}
