@@ -1,0 +1,283 @@
+{
+ "film": "ai103-full-s6",
+ "duration": 20.709,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "Then the capstone goes further than the exam, and takes your agent all the way to production, the way you'd do it at work.",
+   "start": 0.25,
+   "end": 8.009,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "w": "the",
+     "start": 0.55,
+     "end": 0.73
+    },
+    {
+     "w": "capstone",
+     "start": 0.73,
+     "end": 1.25
+    },
+    {
+     "w": "goes",
+     "start": 1.25,
+     "end": 1.59
+    },
+    {
+     "w": "further",
+     "start": 1.59,
+     "end": 1.95
+    },
+    {
+     "w": "than",
+     "start": 1.95,
+     "end": 2.29
+    },
+    {
+     "w": "the",
+     "start": 2.29,
+     "end": 2.43
+    },
+    {
+     "w": "exam,",
+     "start": 2.43,
+     "end": 2.85
+    },
+    {
+     "w": "and",
+     "start": 2.85,
+     "end": 3.43
+    },
+    {
+     "w": "takes",
+     "start": 3.43,
+     "end": 3.71
+    },
+    {
+     "w": "your",
+     "start": 3.71,
+     "end": 3.93
+    },
+    {
+     "w": "agent",
+     "start": 3.93,
+     "end": 4.33
+    },
+    {
+     "w": "all",
+     "start": 4.33,
+     "end": 4.71
+    },
+    {
+     "w": "the",
+     "start": 4.71,
+     "end": 4.91
+    },
+    {
+     "w": "way",
+     "start": 4.91,
+     "end": 5.09
+    },
+    {
+     "w": "to",
+     "start": 5.09,
+     "end": 5.27
+    },
+    {
+     "w": "production,",
+     "start": 5.27,
+     "end": 5.71
+    },
+    {
+     "w": "the",
+     "start": 6.23,
+     "end": 6.41
+    },
+    {
+     "w": "way",
+     "start": 6.41,
+     "end": 6.63
+    },
+    {
+     "w": "you'd",
+     "start": 6.63,
+     "end": 6.83
+    },
+    {
+     "w": "do",
+     "start": 6.83,
+     "end": 7.09
+    },
+    {
+     "w": "it",
+     "start": 7.09,
+     "end": 7.25
+    },
+    {
+     "w": "at",
+     "start": 7.25,
+     "end": 7.49
+    },
+    {
+     "w": "work.",
+     "start": 7.49,
+     "end": 7.75
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "It runs as a hosted agent with its own identity, a pipeline builds and deploys every change, and if something goes wrong, you roll back in one step.",
+   "start": 8.409,
+   "end": 19.809,
+   "words": [
+    {
+     "w": "It",
+     "start": 8.409,
+     "end": 8.589
+    },
+    {
+     "w": "runs",
+     "start": 8.589,
+     "end": 8.889
+    },
+    {
+     "w": "as",
+     "start": 8.889,
+     "end": 9.329
+    },
+    {
+     "w": "a",
+     "start": 9.329,
+     "end": 9.469
+    },
+    {
+     "w": "hosted",
+     "start": 9.469,
+     "end": 9.889
+    },
+    {
+     "w": "agent",
+     "start": 9.889,
+     "end": 10.389
+    },
+    {
+     "w": "with",
+     "start": 10.389,
+     "end": 10.989
+    },
+    {
+     "w": "its",
+     "start": 10.989,
+     "end": 11.209
+    },
+    {
+     "w": "own",
+     "start": 11.209,
+     "end": 11.509
+    },
+    {
+     "w": "identity,",
+     "start": 11.509,
+     "end": 12.229
+    },
+    {
+     "w": "a",
+     "start": 12.749,
+     "end": 13.009
+    },
+    {
+     "w": "pipeline",
+     "start": 13.009,
+     "end": 13.509
+    },
+    {
+     "w": "builds",
+     "start": 13.509,
+     "end": 13.929
+    },
+    {
+     "w": "and",
+     "start": 13.929,
+     "end": 14.269
+    },
+    {
+     "w": "deploys",
+     "start": 14.269,
+     "end": 14.949
+    },
+    {
+     "w": "every",
+     "start": 14.949,
+     "end": 15.289
+    },
+    {
+     "w": "change,",
+     "start": 15.289,
+     "end": 15.669
+    },
+    {
+     "w": "and",
+     "start": 16.369,
+     "end": 16.449
+    },
+    {
+     "w": "if",
+     "start": 16.449,
+     "end": 16.569
+    },
+    {
+     "w": "something",
+     "start": 16.569,
+     "end": 16.789
+    },
+    {
+     "w": "goes",
+     "start": 16.789,
+     "end": 17.129
+    },
+    {
+     "w": "wrong,",
+     "start": 17.129,
+     "end": 17.529
+    },
+    {
+     "w": "you",
+     "start": 18.009,
+     "end": 18.249
+    },
+    {
+     "w": "roll",
+     "start": 18.249,
+     "end": 18.509
+    },
+    {
+     "w": "back",
+     "start": 18.509,
+     "end": 18.849
+    },
+    {
+     "w": "in",
+     "start": 18.849,
+     "end": 19.169
+    },
+    {
+     "w": "one",
+     "start": 19.169,
+     "end": 19.389
+    },
+    {
+     "w": "step.",
+     "start": 19.389,
+     "end": 19.669
+    }
+   ]
+  }
+ ]
+}
