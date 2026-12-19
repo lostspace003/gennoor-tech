@@ -1,0 +1,296 @@
+{
+ "film": "c02-full-s3",
+ "duration": 25.102,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s3l1",
+   "text": "It starts with one rule: patterns before projects.",
+   "start": 0.25,
+   "end": 3.78,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "starts",
+     "start": 0.43,
+     "end": 0.75
+    },
+    {
+     "w": "with",
+     "start": 0.75,
+     "end": 1.05
+    },
+    {
+     "w": "one",
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "w": "rule:",
+     "start": 1.35,
+     "end": 1.73
+    },
+    {
+     "w": "patterns",
+     "start": 2.41,
+     "end": 2.41
+    },
+    {
+     "w": "before",
+     "start": 2.41,
+     "end": 3.01
+    },
+    {
+     "w": "projects.",
+     "start": 3.01,
+     "end": 3.41
+    }
+   ]
+  },
+  {
+   "id": "s3l2",
+   "text": "Every AI proposal must name the pattern it sits in, and the math behind it. If it can't, it isn't ready for capital.",
+   "start": 4.18,
+   "end": 13.148,
+   "words": [
+    {
+     "w": "Every",
+     "start": 4.18,
+     "end": 4.64
+    },
+    {
+     "w": "AI",
+     "start": 4.64,
+     "end": 5.06
+    },
+    {
+     "w": "proposal",
+     "start": 5.06,
+     "end": 5.54
+    },
+    {
+     "w": "must",
+     "start": 5.54,
+     "end": 5.98
+    },
+    {
+     "w": "name",
+     "start": 5.98,
+     "end": 6.36
+    },
+    {
+     "w": "the",
+     "start": 6.36,
+     "end": 6.58
+    },
+    {
+     "w": "pattern",
+     "start": 6.58,
+     "end": 6.98
+    },
+    {
+     "w": "it",
+     "start": 6.98,
+     "end": 7.24
+    },
+    {
+     "w": "sits",
+     "start": 7.24,
+     "end": 7.5
+    },
+    {
+     "w": "in,",
+     "start": 7.5,
+     "end": 7.9
+    },
+    {
+     "w": "and",
+     "start": 7.9,
+     "end": 8.38
+    },
+    {
+     "w": "the",
+     "start": 8.38,
+     "end": 8.56
+    },
+    {
+     "w": "math",
+     "start": 8.56,
+     "end": 8.86
+    },
+    {
+     "w": "behind",
+     "start": 8.86,
+     "end": 9.32
+    },
+    {
+     "w": "it.",
+     "start": 9.32,
+     "end": 9.9
+    },
+    {
+     "w": "If",
+     "start": 10.36,
+     "end": 10.6
+    },
+    {
+     "w": "it",
+     "start": 10.6,
+     "end": 10.76
+    },
+    {
+     "w": "can't,",
+     "start": 10.76,
+     "end": 11.26
+    },
+    {
+     "w": "it",
+     "start": 11.4,
+     "end": 11.62
+    },
+    {
+     "w": "isn't",
+     "start": 11.62,
+     "end": 11.94
+    },
+    {
+     "w": "ready",
+     "start": 11.94,
+     "end": 12.16
+    },
+    {
+     "w": "for",
+     "start": 12.16,
+     "end": 12.46
+    },
+    {
+     "w": "capital.",
+     "start": 12.46,
+     "end": 12.78
+    }
+   ]
+  },
+  {
+   "id": "s3l3",
+   "text": "Then you shape a portfolio, not a deck: diagnose, train, innovate, build and sustain, run as one programme, not five line items.",
+   "start": 13.548,
+   "end": 24.202,
+   "words": [
+    {
+     "w": "Then",
+     "start": 13.548,
+     "end": 13.808
+    },
+    {
+     "w": "you",
+     "start": 13.808,
+     "end": 14.008
+    },
+    {
+     "w": "shape",
+     "start": 14.008,
+     "end": 14.308
+    },
+    {
+     "w": "a",
+     "start": 14.308,
+     "end": 14.588
+    },
+    {
+     "w": "portfolio,",
+     "start": 14.588,
+     "end": 15.128
+    },
+    {
+     "w": "not",
+     "start": 15.708,
+     "end": 15.768
+    },
+    {
+     "w": "a",
+     "start": 15.768,
+     "end": 15.988
+    },
+    {
+     "w": "deck:",
+     "start": 15.988,
+     "end": 16.308
+    },
+    {
+     "w": "diagnose,",
+     "start": 17.148,
+     "end": 17.548
+    },
+    {
+     "w": "train,",
+     "start": 18.028,
+     "end": 18.168
+    },
+    {
+     "w": "innovate,",
+     "start": 18.648,
+     "end": 18.988
+    },
+    {
+     "w": "build",
+     "start": 19.528,
+     "end": 19.788
+    },
+    {
+     "w": "and",
+     "start": 19.788,
+     "end": 20.288
+    },
+    {
+     "w": "sustain,",
+     "start": 20.288,
+     "end": 20.728
+    },
+    {
+     "w": "run",
+     "start": 21.288,
+     "end": 21.468
+    },
+    {
+     "w": "as",
+     "start": 21.468,
+     "end": 21.668
+    },
+    {
+     "w": "one",
+     "start": 21.668,
+     "end": 21.908
+    },
+    {
+     "w": "programme,",
+     "start": 21.908,
+     "end": 22.368
+    },
+    {
+     "w": "not",
+     "start": 22.808,
+     "end": 22.948
+    },
+    {
+     "w": "five",
+     "start": 22.948,
+     "end": 23.288
+    },
+    {
+     "w": "line",
+     "start": 23.288,
+     "end": 23.528
+    },
+    {
+     "w": "items.",
+     "start": 23.528,
+     "end": 23.888
+    }
+   ]
+  }
+ ]
+}
