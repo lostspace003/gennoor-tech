@@ -1,7 +1,7 @@
 {
  "film": "agentops-full-s6",
- "narration": "2a477f58cf19d4de",
- "lines": 2,
+ "narration": "611a69fdc93b518a",
+ "lines": 3,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
   "exaggeration": 0.4,
@@ -12,7 +12,8 @@
  "device": "cpu",
  "takes": {
   "s6l1": 2,
-  "s6l2": 1
+  "s6l2": 1,
+  "s6l3": 1
  },
  "imperfect": []
 }
