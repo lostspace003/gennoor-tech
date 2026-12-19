@@ -1,0 +1,18 @@
+{
+ "film": "ai500-full-s8",
+ "narration": "f3d56eb61872078f",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s8l1": 1,
+  "s8l2": 1
+ },
+ "imperfect": []
+}
