@@ -1,0 +1,178 @@
+{
+ "film": "genai-full-s5",
+ "duration": 11.904,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "At level five, one agent becomes a team.",
+   "start": 0.25,
+   "end": 3.532,
+   "words": [
+    {
+     "w": "At",
+     "start": 0.25,
+     "end": 0.51
+    },
+    {
+     "w": "level",
+     "start": 0.51,
+     "end": 0.71
+    },
+    {
+     "w": "five,",
+     "start": 0.71,
+     "end": 1.15
+    },
+    {
+     "w": "one",
+     "start": 1.79,
+     "end": 1.91
+    },
+    {
+     "w": "agent",
+     "start": 1.91,
+     "end": 2.31
+    },
+    {
+     "w": "becomes",
+     "start": 2.31,
+     "end": 2.81
+    },
+    {
+     "w": "a",
+     "start": 2.81,
+     "end": 3.09
+    },
+    {
+     "w": "team.",
+     "start": 3.09,
+     "end": 3.31
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "Each agent has its own job, and they pass the work along, with a reviewer that checks the answer before it goes out.",
+   "start": 3.932,
+   "end": 11.004,
+   "words": [
+    {
+     "w": "Each",
+     "start": 3.932,
+     "end": 4.232
+    },
+    {
+     "w": "agent",
+     "start": 4.232,
+     "end": 4.592
+    },
+    {
+     "w": "has",
+     "start": 4.592,
+     "end": 4.892
+    },
+    {
+     "w": "its",
+     "start": 4.892,
+     "end": 5.072
+    },
+    {
+     "w": "own",
+     "start": 5.072,
+     "end": 5.352
+    },
+    {
+     "w": "job,",
+     "start": 5.352,
+     "end": 5.692
+    },
+    {
+     "w": "and",
+     "start": 6.052,
+     "end": 6.152
+    },
+    {
+     "w": "they",
+     "start": 6.152,
+     "end": 6.292
+    },
+    {
+     "w": "pass",
+     "start": 6.292,
+     "end": 6.552
+    },
+    {
+     "w": "the",
+     "start": 6.552,
+     "end": 6.772
+    },
+    {
+     "w": "work",
+     "start": 6.772,
+     "end": 7.012
+    },
+    {
+     "w": "along,",
+     "start": 7.012,
+     "end": 7.372
+    },
+    {
+     "w": "with",
+     "start": 7.692,
+     "end": 7.912
+    },
+    {
+     "w": "a",
+     "start": 7.912,
+     "end": 8.072
+    },
+    {
+     "w": "reviewer",
+     "start": 8.072,
+     "end": 8.452
+    },
+    {
+     "w": "that",
+     "start": 8.452,
+     "end": 8.832
+    },
+    {
+     "w": "checks",
+     "start": 8.832,
+     "end": 9.072
+    },
+    {
+     "w": "the",
+     "start": 9.072,
+     "end": 9.332
+    },
+    {
+     "w": "answer",
+     "start": 9.332,
+     "end": 9.692
+    },
+    {
+     "w": "before",
+     "start": 9.692,
+     "end": 10.112
+    },
+    {
+     "w": "it",
+     "start": 10.112,
+     "end": 10.292
+    },
+    {
+     "w": "goes",
+     "start": 10.292,
+     "end": 10.492
+    },
+    {
+     "w": "out.",
+     "start": 10.492,
+     "end": 10.812
+    }
+   ]
+  }
+ ]
+}
