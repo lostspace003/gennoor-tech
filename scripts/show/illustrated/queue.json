@@ -1,1 +1,1 @@
-{"film": "c01", "draw": "all", "voice": true, "at_once": 1}
+{"film": "genai", "draw": "skip", "voice": true, "parts": ["s9"]}
