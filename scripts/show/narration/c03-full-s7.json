@@ -1,0 +1,24 @@
+{
+ "film": "c03-full-s7",
+ "about": "Illustrated AI Governance, Risk and Boards (C03) course video (16:9), Japanese woodblock print (ukiyo-e) style, a ship and its crew at sea. Course facts from scripts/chapters-data/ai-governance-risk-boards (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.6 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "Directors don't need to be engineers. The bar is engagement, and the board minutes are where it shows."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "And it ends with your AI governance charter, on one page, ready for the board to ratify."
+  }
+ ]
+}

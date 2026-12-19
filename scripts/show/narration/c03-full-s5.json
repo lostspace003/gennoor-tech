@@ -1,0 +1,24 @@
+{
+ "film": "c03-full-s5",
+ "about": "Illustrated AI Governance, Risk and Boards (C03) course video (16:9), Japanese woodblock print (ukiyo-e) style, a ship and its crew at sea. Course facts from scripts/chapters-data/ai-governance-risk-boards (the chapters' own takeaways) and the Learning Studio row in scripts/catalog/catalog-data.json (9 lessons, 0.6 hours).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "You'll see what the board should get: one page, trended over four quarters, sent a week before the meeting, so the time in the room goes to decisions."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "And the five vendor risks, from changed terms and retired models, to a vendor that closes or is bought."
+  }
+ ]
+}

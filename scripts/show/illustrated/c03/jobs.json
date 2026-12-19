@@ -1,0 +1,131 @@
+{
+ "style": "Japanese woodblock print in the classic ukiyo-e manner: flat areas of colour, bold flowing black outlines, gentle colour gradations (bokashi), stylised clouds, waves and spray, visible wood grain and soft cream washi paper texture. Palette: Prussian blue, deep indigo, vermilion red, ochre, soft green and cream. Calm, elegant and dramatic, an original composition. Absolutely no text, no letters, no characters, no calligraphy, no seals with writing, no signatures, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_sea",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. A calm open sea at morning, soft blue gradations, a few small curling wave crests in the foreground, distant green islands and a pale sky with long stylised clouds."
+  },
+  {
+   "id": "bg_storm",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. A rough sea under a dark sky: tall rolling waves with white claw-like spray, slanting lines of rain, dark indigo clouds, the middle of the sea open."
+  },
+  {
+   "id": "bg_harbor",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. A quiet harbour at dusk: a wooden pier on one side, a tall white lighthouse on a rocky point on the other, lanterns glowing, still water with soft reflections."
+  },
+  {
+   "id": "bg_deck",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. The wide wooden deck of a large ship seen from the side at eye level, a big sail above, rigging ropes, the sea and sky beyond the rail, the deck open in the middle."
+  },
+  {
+   "id": "bg_night",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. A calm sea at night under a big full moon, indigo sky with stylised clouds, moonlight on the water, a few distant boat lanterns."
+  },
+  {
+   "id": "bg_paper",
+   "size": "1536x1024",
+   "prompt": "A wide landscape print filling the whole picture, with a calm open area in the middle for figures and words. A plain soft cream washi paper background with very faint stylised clouds in pale blue at the edges and an empty middle."
+  },
+  {
+   "id": "ship",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A large wooden merchant sailing ship with one big square cream sail and red trim, seen from the side, sailing to the right, sturdy and handsome. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "captain",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A figure in a long indigo robe with a red sash, standing on watch and holding a long brass telescope, calm and wise, full body, facing right. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "council",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Five seated figures in robes of indigo, ochre, green, red and grey, kneeling around a low dark wooden table, in serious discussion, seen from the side. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "traders",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Two cheerful merchant figures in robes carrying wooden crates with glowing contents onto a ship's gangplank, full bodies. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "compass",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An old round brass ship's compass with a red needle, in a wooden box. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "chart",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "An unrolled star chart scroll with dotted lines joining stars and a small drawn compass rose, cream paper with blue ink lines. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "lantern",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A glowing red paper lantern hanging from a short wooden pole. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "lighthouse",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall white lighthouse with a red top, its lamp glowing, standing on a small rocky base. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "wave",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A single tall stylised curling sea wave crest with white claw-like spray, Prussian blue. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "boats",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Three small wooden boats in a row, each with a small sail of a different colour, sailing to the right. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A large bronze temple bell hanging from a wooden beam, with a wooden striker beside it. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "brush",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A calligraphy brush resting on an inkstone with black ink, beside a small red round seal with an abstract pattern only. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "scroll",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall hanging scroll of blank cream paper with blue silk borders and wooden rollers, nothing written on it. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "book",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "An open bound book of minutes with cream pages and neat rows shown only as faint grey lines, beside a brush. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "crane",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A white crane with a red crown flying with wings spread wide, graceful. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  },
+  {
+   "id": "cloud",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A dark stylised storm cloud with spiral curls and a small lightning bolt. Isolated on a transparent background: nothing else in the image, no sea, no ground, no frame, no shadow."
+  }
+ ]
+}
