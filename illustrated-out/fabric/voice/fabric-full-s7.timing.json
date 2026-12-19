@@ -1,0 +1,173 @@
+{
+ "film": "fabric-full-s7",
+ "duration": 12.557,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s7l1",
+   "text": "It's twenty-seven lessons, about three hours, with quizzes along the way.",
+   "start": 0.25,
+   "end": 5.431,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "twenty-seven",
+     "start": 0.61,
+     "end": 1.19
+    },
+    {
+     "w": "lessons,",
+     "start": 1.19,
+     "end": 1.71
+    },
+    {
+     "w": "about",
+     "start": 2.11,
+     "end": 2.31
+    },
+    {
+     "w": "three",
+     "start": 2.31,
+     "end": 2.71
+    },
+    {
+     "w": "hours,",
+     "start": 2.71,
+     "end": 3.23
+    },
+    {
+     "w": "with",
+     "start": 3.67,
+     "end": 3.91
+    },
+    {
+     "w": "quizzes",
+     "start": 3.91,
+     "end": 4.51
+    },
+    {
+     "w": "along",
+     "start": 4.51,
+     "end": 4.81
+    },
+    {
+     "w": "the",
+     "start": 4.81,
+     "end": 5.05
+    },
+    {
+     "w": "way.",
+     "start": 5.05,
+     "end": 5.29
+    }
+   ]
+  },
+  {
+   "id": "s7l2",
+   "text": "And by the end, the whole thing works, end to end, from the first file to the live alert.",
+   "start": 5.831,
+   "end": 11.657,
+   "words": [
+    {
+     "w": "And",
+     "start": 5.831,
+     "end": 6.031
+    },
+    {
+     "w": "by",
+     "start": 6.031,
+     "end": 6.231
+    },
+    {
+     "w": "the",
+     "start": 6.231,
+     "end": 6.471
+    },
+    {
+     "w": "end,",
+     "start": 6.471,
+     "end": 6.731
+    },
+    {
+     "w": "the",
+     "start": 7.051,
+     "end": 7.151
+    },
+    {
+     "w": "whole",
+     "start": 7.151,
+     "end": 7.431
+    },
+    {
+     "w": "thing",
+     "start": 7.431,
+     "end": 7.711
+    },
+    {
+     "w": "works,",
+     "start": 7.711,
+     "end": 8.091
+    },
+    {
+     "w": "end",
+     "start": 8.091,
+     "end": 8.531
+    },
+    {
+     "w": "to",
+     "start": 8.531,
+     "end": 8.771
+    },
+    {
+     "w": "end,",
+     "start": 8.771,
+     "end": 9.091
+    },
+    {
+     "w": "from",
+     "start": 9.251,
+     "end": 9.531
+    },
+    {
+     "w": "the",
+     "start": 9.531,
+     "end": 9.731
+    },
+    {
+     "w": "first",
+     "start": 9.731,
+     "end": 10.011
+    },
+    {
+     "w": "file",
+     "start": 10.011,
+     "end": 10.371
+    },
+    {
+     "w": "to",
+     "start": 10.371,
+     "end": 10.651
+    },
+    {
+     "w": "the",
+     "start": 10.651,
+     "end": 10.791
+    },
+    {
+     "w": "live",
+     "start": 10.791,
+     "end": 11.011
+    },
+    {
+     "w": "alert.",
+     "start": 11.011,
+     "end": 11.331
+    }
+   ]
+  }
+ ]
+}
