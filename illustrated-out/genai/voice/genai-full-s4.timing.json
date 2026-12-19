@@ -1,0 +1,228 @@
+{
+ "film": "genai-full-s4",
+ "duration": 17.61,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s4l1",
+   "text": "Level three gives the assistant tools, so it can do more than talk.",
+   "start": 0.25,
+   "end": 5.822,
+   "words": [
+    {
+     "w": "Level",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "three",
+     "start": 0.59,
+     "end": 1.03
+    },
+    {
+     "w": "gives",
+     "start": 1.03,
+     "end": 1.67
+    },
+    {
+     "w": "the",
+     "start": 1.67,
+     "end": 1.97
+    },
+    {
+     "w": "assistant",
+     "start": 1.97,
+     "end": 2.49
+    },
+    {
+     "w": "tools,",
+     "start": 2.49,
+     "end": 3.03
+    },
+    {
+     "w": "so",
+     "start": 3.03,
+     "end": 3.83
+    },
+    {
+     "w": "it",
+     "start": 3.83,
+     "end": 4.27
+    },
+    {
+     "w": "can",
+     "start": 4.27,
+     "end": 4.47
+    },
+    {
+     "w": "do",
+     "start": 4.47,
+     "end": 4.67
+    },
+    {
+     "w": "more",
+     "start": 4.67,
+     "end": 4.95
+    },
+    {
+     "w": "than",
+     "start": 4.95,
+     "end": 5.21
+    },
+    {
+     "w": "talk.",
+     "start": 5.21,
+     "end": 5.51
+    }
+   ]
+  },
+  {
+   "id": "s4l2",
+   "text": "Level four is LangGraph: you lay the work out as a graph of steps, so the assistant follows a workflow, instead of making it up as it goes.",
+   "start": 6.222,
+   "end": 16.71,
+   "words": [
+    {
+     "w": "Level",
+     "start": 6.222,
+     "end": 6.542
+    },
+    {
+     "w": "four",
+     "start": 6.542,
+     "end": 6.962
+    },
+    {
+     "w": "is",
+     "start": 6.962,
+     "end": 7.362
+    },
+    {
+     "w": "LangGraph:",
+     "start": 7.362,
+     "end": 7.762
+    },
+    {
+     "w": "you",
+     "start": 7.762,
+     "end": 8.202
+    },
+    {
+     "w": "lay",
+     "start": 8.862,
+     "end": 8.922
+    },
+    {
+     "w": "the",
+     "start": 8.922,
+     "end": 9.142
+    },
+    {
+     "w": "work",
+     "start": 9.142,
+     "end": 9.322
+    },
+    {
+     "w": "out",
+     "start": 9.322,
+     "end": 9.702
+    },
+    {
+     "w": "as",
+     "start": 9.702,
+     "end": 10.222
+    },
+    {
+     "w": "a",
+     "start": 10.222,
+     "end": 10.362
+    },
+    {
+     "w": "graph",
+     "start": 10.362,
+     "end": 10.662
+    },
+    {
+     "w": "of",
+     "start": 10.662,
+     "end": 10.962
+    },
+    {
+     "w": "steps,",
+     "start": 10.962,
+     "end": 11.342
+    },
+    {
+     "w": "so",
+     "start": 11.682,
+     "end": 11.962
+    },
+    {
+     "w": "the",
+     "start": 11.962,
+     "end": 12.122
+    },
+    {
+     "w": "assistant",
+     "start": 12.122,
+     "end": 12.522
+    },
+    {
+     "w": "follows",
+     "start": 12.522,
+     "end": 13.042
+    },
+    {
+     "w": "a",
+     "start": 13.042,
+     "end": 13.382
+    },
+    {
+     "w": "workflow,",
+     "start": 13.382,
+     "end": 13.902
+    },
+    {
+     "w": "instead",
+     "start": 13.902,
+     "end": 14.742
+    },
+    {
+     "w": "of",
+     "start": 14.742,
+     "end": 14.962
+    },
+    {
+     "w": "making",
+     "start": 14.962,
+     "end": 15.242
+    },
+    {
+     "w": "it",
+     "start": 15.242,
+     "end": 15.502
+    },
+    {
+     "w": "up",
+     "start": 15.502,
+     "end": 15.762
+    },
+    {
+     "w": "as",
+     "start": 15.762,
+     "end": 16.002
+    },
+    {
+     "w": "it",
+     "start": 16.002,
+     "end": 16.162
+    },
+    {
+     "w": "goes.",
+     "start": 16.162,
+     "end": 16.442
+    }
+   ]
+  }
+ ]
+}

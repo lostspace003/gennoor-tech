@@ -1,0 +1,31 @@
+{
+ "film": "genai-full-s4",
+ "narration": "8b6c388ecbe53a06",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s4l1": 3,
+  "s4l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "s4l1",
+   "text": "Level three gives the assistant tools, so it can do more than talk.",
+   "heard": "Level 3 gives the assistant tools so it can do more than talk.",
+   "words_off": 1
+  },
+  {
+   "line": "s4l2",
+   "text": "Level four is LangGraph: you lay the work out as a graph of steps, so the assistant follows a workflow, instead of making it up as it goes.",
+   "heard": "Level 4 is Lang Graph. You lay the workout as a graph of steps, so the assistant follows a workflow instead of making it up as it goes.",
+   "words_off": 5
+  }
+ ]
+}
