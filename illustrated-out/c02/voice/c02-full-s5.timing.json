@@ -1,0 +1,188 @@
+{
+ "film": "c02-full-s5",
+ "duration": 16.722,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s5l1",
+   "text": "On people: for most companies, a hub and spoke team works best.",
+   "start": 0.25,
+   "end": 5.106,
+   "words": [
+    {
+     "w": "On",
+     "start": 0.25,
+     "end": 0.41
+    },
+    {
+     "w": "people:",
+     "start": 0.41,
+     "end": 0.71
+    },
+    {
+     "w": "for",
+     "start": 1.15,
+     "end": 1.23
+    },
+    {
+     "w": "most",
+     "start": 1.23,
+     "end": 1.47
+    },
+    {
+     "w": "companies,",
+     "start": 1.47,
+     "end": 2.05
+    },
+    {
+     "w": "a",
+     "start": 2.61,
+     "end": 2.65
+    },
+    {
+     "w": "hub",
+     "start": 2.65,
+     "end": 2.89
+    },
+    {
+     "w": "and",
+     "start": 2.89,
+     "end": 3.23
+    },
+    {
+     "w": "spoke",
+     "start": 3.23,
+     "end": 3.53
+    },
+    {
+     "w": "team",
+     "start": 3.53,
+     "end": 3.95
+    },
+    {
+     "w": "works",
+     "start": 3.95,
+     "end": 4.41
+    },
+    {
+     "w": "best.",
+     "start": 4.41,
+     "end": 4.77
+    }
+   ]
+  },
+  {
+   "id": "s5l2",
+   "text": "And by year two, five roles: a head of AI, AI engineers, data engineers, a governance lead, and an adoption lead.",
+   "start": 5.506,
+   "end": 15.822,
+   "words": [
+    {
+     "w": "And",
+     "start": 5.506,
+     "end": 5.686
+    },
+    {
+     "w": "by",
+     "start": 5.686,
+     "end": 5.926
+    },
+    {
+     "w": "year",
+     "start": 5.926,
+     "end": 6.246
+    },
+    {
+     "w": "two,",
+     "start": 6.246,
+     "end": 6.766
+    },
+    {
+     "w": "five",
+     "start": 7.086,
+     "end": 7.386
+    },
+    {
+     "w": "roles:",
+     "start": 7.417,
+     "end": 7.696
+    },
+    {
+     "w": "a",
+     "start": 7.727,
+     "end": 8.006
+    },
+    {
+     "w": "head",
+     "start": 8.037,
+     "end": 8.316
+    },
+    {
+     "w": "of",
+     "start": 8.626,
+     "end": 8.866
+    },
+    {
+     "w": "AI,",
+     "start": 8.866,
+     "end": 9.366
+    },
+    {
+     "w": "AI",
+     "start": 9.786,
+     "end": 10.266
+    },
+    {
+     "w": "engineers,",
+     "start": 10.266,
+     "end": 10.766
+    },
+    {
+     "w": "data",
+     "start": 11.446,
+     "end": 11.726
+    },
+    {
+     "w": "engineers,",
+     "start": 11.726,
+     "end": 12.366
+    },
+    {
+     "w": "a",
+     "start": 12.986,
+     "end": 13.046
+    },
+    {
+     "w": "governance",
+     "start": 13.046,
+     "end": 13.466
+    },
+    {
+     "w": "lead,",
+     "start": 13.466,
+     "end": 13.946
+    },
+    {
+     "w": "and",
+     "start": 13.946,
+     "end": 14.486
+    },
+    {
+     "w": "an",
+     "start": 14.486,
+     "end": 14.646
+    },
+    {
+     "w": "adoption",
+     "start": 14.646,
+     "end": 15.166
+    },
+    {
+     "w": "lead.",
+     "start": 15.166,
+     "end": 15.606
+    }
+   ]
+  }
+ ]
+}

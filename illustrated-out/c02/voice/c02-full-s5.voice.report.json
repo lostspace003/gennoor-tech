@@ -1,0 +1,25 @@
+{
+ "film": "c02-full-s5",
+ "narration": "125364b4ee7e8f16",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s5l1": 1,
+  "s5l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "s5l2",
+   "text": "And by year two, five roles: a head of AI, AI engineers, data engineers, a governance lead, and an adoption lead.",
+   "heard": "and by year two, five rows ahead of AI, AI engineers, data engineers, a governance lead and an adoption lead.",
+   "words_off": 3
+  }
+ ]
+}
