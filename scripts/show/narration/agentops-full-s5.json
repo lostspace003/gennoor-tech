@@ -1,0 +1,24 @@
+{
+ "film": "agentops-full-s5",
+ "about": "Illustrated AI Agents That Run a Business course video (16:9), film noir graphic novel style. Course facts from src/data/lms/build-points.ts (the course's own 'what you build') and the Learning Studio row in scripts/catalog/catalog-data.json (45 lessons, 5.6 hours, 10 quizzes). The 500-dollar threshold is said as 'a set amount' (no amounts in films).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "Then an invoice agent turns supplier PDFs into clean data, and anything above a set amount goes to a person."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "And a collections agent, built on the Claude Agent SDK, drafts every chase email into an approval queue. It never sends one."
+  }
+ ]
+}

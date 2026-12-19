@@ -1,0 +1,24 @@
+{
+ "film": "agentops-full-s6",
+ "about": "Illustrated AI Agents That Run a Business course video (16:9), film noir graphic novel style. Course facts from src/data/lms/build-points.ts (the course's own 'what you build') and the Learning Studio row in scripts/catalog/catalog-data.json (45 lessons, 5.6 hours, 10 quizzes). The 500-dollar threshold is said as 'a set amount' (no amounts in films).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "The Monday report runs by itself: a hosted agent, started by a Foundry routine, posts it to Teams."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "Then you measure it and secure it: evaluations, traces, a cost meter, agent identities, Key Vault, and a prompt shield."
+  }
+ ]
+}

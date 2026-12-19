@@ -1,0 +1,160 @@
+{
+ "style": "Film noir graphic novel illustration: bold black ink brushwork, deep dramatic shadows, halftone dot shading, black, white and soft greys, with a single accent colour of crimson red used sparingly, moody 1940s detective atmosphere, light through venetian blinds, rain. Original characters, cinematic and stylish. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_office",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. A detective's small office at night: a desk with a lamp and a telephone, stacks of papers, a coat rack, rain streaming down a tall window, stripes of light from venetian blinds across everything."
+  },
+  {
+   "id": "bg_street",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. A rainy city street at night: wet cobblestones shining, a lamp post, brick buildings, a glowing red neon shape over a doorway with no letters, steam from a drain."
+  },
+  {
+   "id": "bg_archive",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. A long filing room: rows of tall metal filing cabinets, one hanging bulb, a ladder, papers, deep shadows."
+  },
+  {
+   "id": "bg_lab",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. A back-room workbench lit by one hanging lamp: tools on the wall, a big metal crate on the bench, wires, shadows."
+  },
+  {
+   "id": "bg_roof",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. City rooftops at night: water towers, chimneys, a big moon behind clouds, rain, the skyline glittering below."
+  },
+  {
+   "id": "bg_dawn",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic noir scene filling the whole picture, with an open area in the middle for figures. The same kind of detective office in the early morning: soft grey light through the blinds, the rain stopped, a coffee cup steaming, calm."
+  },
+  {
+   "id": "detective",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A robot detective character: a round metal head with two glowing white eyes, a long trench coat with the collar up, a fedora hat, a red tie, standing confidently with hands in pockets. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "sorter",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same robot detective character from this picture, with exactly the same round metal head, glowing eyes, trench coat and fedora, now sorting a big armful of envelopes into three wire trays, quick and efficient. Full body. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground.",
+   "editFrom": "detective"
+  },
+  {
+   "id": "inspector",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same robot detective character from this picture, with exactly the same round metal head, glowing eyes, trench coat and fedora, now studying a sheet of paper closely through a big magnifying glass. Full body. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground.",
+   "editFrom": "detective"
+  },
+  {
+   "id": "writer",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same robot detective character from this picture, with exactly the same round metal head, glowing eyes, trench coat and fedora, now sitting at a small table typing on an old typewriter, a stack of paper beside it. Full body. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground.",
+   "editFrom": "detective"
+  },
+  {
+   "id": "reporter",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same robot detective character from this picture, with exactly the same round metal head, glowing eyes, trench coat and fedora, now holding up a single printed report sheet with charts drawn only as shapes, proudly. Full body. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground.",
+   "editFrom": "detective"
+  },
+  {
+   "id": "crew",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Four copies of the very same robot detective character from this picture standing side by side as a team, in slightly different poses, all in trench coats and fedoras, with red ties. Full bodies. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground.",
+   "editFrom": "detective"
+  },
+  {
+   "id": "boss",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A human office manager in rolled-up shirt sleeves and a waistcoat, holding a big rubber stamp raised over a paper, a serious kind face. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "envelopes",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A messy heap of many letters and envelopes spilling over, some with red stamps. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "invoices",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A thick stack of paper invoices with clips, a few loose sheets sliding off. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "crate",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A sturdy metal shipping container box with rivets and a red stripe, cables plugged into its side, like a small server. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "toolbox",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A metal toolbox with its lid open showing tools, a big red padlock on its latch. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "stamp",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big wooden rubber stamp with red ink on its base, standing upright. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "tray",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A wire in-tray stacked with typed letter drafts, each with a small red paper clip. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "poison",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A suspicious envelope with a crimson wax seal and a faint skull shape in its shadow, glowing slightly. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "lever",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A big old wall lever switch on a metal plate, with a red handle, in the up position. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "key",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A big old-fashioned iron key with an ornate bow and a red tassel. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "shield",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A heavy metal shield with a red emblem of an eye. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "meter",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "An old round gauge meter with a needle and a red zone, mounted on a small box. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "magnifier",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A large magnifying glass with a dark wooden handle. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "pigeon",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A grey carrier pigeon flying with a rolled paper message tied to its leg, wings spread. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  }
+ ]
+}

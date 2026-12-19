@@ -1,0 +1,29 @@
+{
+ "film": "agentops-full-s7",
+ "about": "Illustrated AI Agents That Run a Business course video (16:9), film noir graphic novel style. Course facts from src/data/lms/build-points.ts (the course's own 'what you build') and the Learning Studio row in scripts/catalog/catalog-data.json (45 lessons, 5.6 hours, 10 quizzes). The 500-dollar threshold is said as 'a set amount' (no amounts in films).",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "You even plant a poisoned invoice, and watch your own agents catch it. Twice."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "And you hand over a runbook, an approvals table, and a section on how to switch it all off."
+  },
+  {
+   "id": "s7l3",
+   "pad": 0.4,
+   "text": "It's forty-five lessons, over five hours, with quizzes along the way."
+  }
+ ]
+}
