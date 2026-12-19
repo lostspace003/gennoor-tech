@@ -18,6 +18,11 @@
   {
    "id": "s5l2",
    "pad": 0.4,
+   "text": "So the score is there while the customer is still at the checkout."
+  },
+  {
+   "id": "s5l3",
+   "pad": 0.4,
    "text": "And every night, a batch pipeline scores the open orders again."
   }
  ]

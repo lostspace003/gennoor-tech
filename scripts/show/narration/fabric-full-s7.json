@@ -18,6 +18,11 @@
   {
    "id": "s7l2",
    "pad": 0.4,
+   "text": "You build every piece yourself, in Fabric, in the order a real team would."
+  },
+  {
+   "id": "s7l3",
+   "pad": 0.4,
    "text": "And by the end, the whole thing works, end to end, from the first file to the live alert."
   }
  ]

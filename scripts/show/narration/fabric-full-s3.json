@@ -19,6 +19,11 @@
    "id": "s3l2",
    "pad": 0.4,
    "text": "Then notebooks refine it, step by step, into bronze, silver and gold tables."
+  },
+  {
+   "id": "s3l3",
+   "pad": 0.4,
+   "text": "Bronze is the raw data, just as it landed. Silver is cleaned up. And gold is ready for the model."
   }
  ]
 }

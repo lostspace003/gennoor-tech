@@ -19,6 +19,11 @@
    "id": "s2l2",
    "pad": 0.4,
    "text": "Build Real-Time AI on Microsoft Fabric takes you through four stages: the data, the model, serving it, and putting it to work."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "Each stage builds on the one before, so by the end, nothing is a toy example."
   }
  ]
 }

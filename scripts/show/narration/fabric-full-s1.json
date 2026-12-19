@@ -23,6 +23,11 @@
   {
    "id": "s1l3",
    "pad": 0.4,
+   "text": "By then, the moment to act has already passed."
+  },
+  {
+   "id": "s1l4",
+   "pad": 0.4,
    "text": "What if a model scored every order the moment it arrived, and a live dashboard showed you what it found?"
   }
  ]

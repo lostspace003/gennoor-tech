@@ -18,6 +18,11 @@
   {
    "id": "s4l2",
    "pad": 0.4,
+   "text": "Every run is tracked, so you can see what was tried, and why one model won."
+  },
+  {
+   "id": "s4l3",
+   "pad": 0.4,
    "text": "The better one beats the simple baseline, and it's registered as a versioned model, so you always know which one is running."
   }
  ]
