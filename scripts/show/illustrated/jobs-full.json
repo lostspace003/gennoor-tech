@@ -1,0 +1,100 @@
+{
+ "style": "Bold, colourful cartoon illustration in the style of a popular tech meme poster: thick dark outlines, flat bright colours with simple cel shading, slightly exaggerated playful proportions, clean and crisp. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "s1_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "The inside of a busy, bright travel company contact center, seen from the front at eye level: a long back wall with big windows showing a city skyline and a large wall clock without numbers, rows of empty office desks with computer monitors further back, potted plants, warm daylight. The front centre of the room is open floor with nothing in it. No people."
+  },
+  {
+   "id": "s1_worker",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A friendly cartoon contact-center agent, a young person wearing a headset with a microphone, sitting at a small office desk with a computer monitor, looking overwhelmed and tired: eyes spinning, a few sweat drops, one hand on the forehead, the other holding a phone receiver. Desk seen from the front, the whole desk and chair visible. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s1_paper",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A very tall, wobbly, leaning stack of paper files, folders and cardboard archive boxes, with papers sticking out and a few loose sheets flying off the top, dust puffs. The whole stack is visible, its flat base on the bottom edge of the image. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s1_phone",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "One old-style red desk telephone ringing wildly: the receiver bouncing above it, motion lines and small ringing marks around it. Centred, whole phone visible. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s3_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A bright, friendly robot workshop interior seen from the front: a pegboard wall full of neatly hung tools, shelves with spare robot parts, light bulbs, a workbench along the back wall, soft blue and warm yellow colours, a clean concrete floor in front. The centre of the picture is open and calm. No characters."
+  },
+  {
+   "id": "m1",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "robot_happy",
+   "prompt": "The very same robot character from this picture, with exactly the same colours, the same speech-bubble-shaped screen head and the same body, now sitting cross-legged and typing happily on an open laptop, with three small empty chat bubbles floating above the laptop. Full body, centred. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "m2",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "robot_happy",
+   "prompt": "The very same robot character from this picture, with exactly the same colours, the same speech-bubble-shaped screen head and the same body, now wearing a brown tool belt full of tools, holding a big wrench up in one hand and a plug with a cable in the other, looking determined and proud. Full body, centred, feet at the bottom edge. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "m3",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "robot_happy",
+   "prompt": "The very same robot character from this picture, with exactly the same colours, the same speech-bubble-shaped screen head and the same body, now wearing a big headset with a microphone, one hand cupped behind its ear, curved sound waves coming from its mouth and towards its ear, and a small globe floating beside it. Full body, centred, feet at the bottom edge. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "m4",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "robot_happy",
+   "prompt": "The very same robot character from this picture, with exactly the same colours, the same speech-bubble-shaped screen head and the same body, now holding a big magnifying glass over a paper invoice in its other hand, with a few photos and a stack of documents floating around it, looking curious. The paper has only wavy lines, no letters. Full body, centred, feet at the bottom edge. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "m5",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "robot_happy",
+   "prompt": "The very same robot character from this picture, with exactly the same colours, the same speech-bubble-shaped screen head and the same body, now wearing an ID badge on a lanyard around its neck, giving a big thumbs up, standing next to a small glowing server rack with a green tick light. Full body, centred, feet at the bottom edge. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s4_laptop",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A big open cartoon laptop seen from the front, slightly from above. On its screen, a code editor with neat rows of coloured horizontal bars standing in for code (no readable letters), and a green play button with a check mark in the corner. A coffee mug beside it. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s5_stairs",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A big staircase of exactly five wide, chunky steps rising from the bottom left to the top right, each step a different bright colour (blue, teal, purple, amber, green), with flat tops. On the top step stands a large shiny golden medal badge on a little pedestal, with sparkles around it. Seen from the front, slightly from the side. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s6_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A rocket launch site on a bright day: green grass field, a red and white launch tower with a gantry on the right, a concrete launch pad in the centre with nothing on it, blue sky with a few fluffy clouds, low hills far away. Wide, open, cheerful."
+  },
+  {
+   "id": "s6_rocket",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "One cartoon rocket standing upright, white with blue fins and a blue nose cone, a round window near the top through which the same kind of cute robot face looks out happily (a speech-bubble shaped screen face with a big smile). Whole rocket visible, its base at the bottom edge of the image, no flames. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "s6_flame",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A big burst of cartoon rocket exhaust: a bright orange and yellow flame jet pointing straight down in the centre, and big round white-grey smoke clouds billowing out to both sides along the bottom. Nothing else. Transparent background: nothing else in the image, no ground, no shadow."
+  }
+ ]
+}

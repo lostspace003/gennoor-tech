@@ -1,1 +1,1 @@
-{ "draw": ["bg", "b_tools", "b_data", "b_guard", "b_team", "b_trace", "cracks"], "voice": false, "run": 2 }
+{ "draw": [], "voice": true, "run": 3 }

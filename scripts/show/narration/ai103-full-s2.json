@@ -1,0 +1,41 @@
+{
+ "film": "ai103-full-s2",
+ "about": "Full illustrated AI-103 course video (16:9), scene s2. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s2l1",
+   "pad": 0.4,
+   "text": "And that's the trap, because an AI agent is not just a chatbot with a better name."
+  },
+  {
+   "id": "s2l2",
+   "pad": 0.4,
+   "text": "The moment it does real work for a business, look at what it has to carry."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "Tools, so it can act. M C P servers, so it can reach your other systems. And your own data, so every answer is grounded.",
+   "words": "Tools, so it can act. MCP servers, so it can reach your other systems. And your own data, so every answer is grounded."
+  },
+  {
+   "id": "s2l4",
+   "pad": 0.4,
+   "text": "Guardrails, so nobody talks it into trouble. Workflows, and a whole team of agents. And tracing, so you can see every step it took."
+  },
+  {
+   "id": "s2l5",
+   "pad": 0.4,
+   "text": "That's a lot of weight, and it's exactly what the course A I one oh three teaches you to carry.",
+   "words": "That's a lot of weight, and it's exactly what the course AI-103 teaches you to carry."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "film": "ai103-full-s4",
+ "about": "Full illustrated AI-103 course video (16:9), scene s4. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s4l1",
+   "pad": 0.4,
+   "text": "And you don't just watch slides. Each module opens with a short story chapter, and then the idea builds up on screen."
+  },
+  {
+   "id": "s4l2",
+   "pad": 0.4,
+   "text": "Then come the labs, where every line of Python is typed and run on camera, so you can follow along and build it yourself."
+  },
+  {
+   "id": "s4l3",
+   "pad": 0.4,
+   "text": "That's ninety two lab videos and twenty two portal demos, and every module's lab joins into one working application.",
+   "words": "That's 92 lab videos and 22 portal demos, and every module's lab joins into one working application."
+  }
+ ]
+}

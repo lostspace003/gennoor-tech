@@ -1,0 +1,29 @@
+{
+ "film": "ai103-full-s1",
+ "about": "Full illustrated AI-103 course video (16:9), scene s1. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "Picture a travel company's contact center, where the same questions come in all day, by chat and by phone, in many languages."
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "Its policies and invoices sit in an archive that nobody has time to search, and every answer takes someone's time."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "So someone says: let's just add a chatbot."
+  }
+ ]
+}

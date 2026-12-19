@@ -1,0 +1,31 @@
+{
+ "film": "ai103-full-s5",
+ "about": "Full illustrated AI-103 course video (16:9), scene s5. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "It also prepares you for Microsoft's exam A I one oh three: Developing A I Apps and Agents on Azure.",
+   "words": "It also prepares you for Microsoft's exam AI-103: Developing AI Apps and Agents on Azure."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "The course covers all five of its skill domains, and wherever Microsoft is retiring a feature, you learn what replaces it."
+  },
+  {
+   "id": "s5l3",
+   "pad": 0.4,
+   "text": "And the exam leads to Microsoft's Azure A I App and Agent Developer Associate certification.",
+   "words": "And the exam leads to Microsoft's Azure AI App and Agent Developer Associate certification."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "film": "ai103-full-s6",
+ "about": "Full illustrated AI-103 course video (16:9), scene s6. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s6l1",
+   "pad": 0.4,
+   "text": "Then the capstone goes further than the exam, and takes your agent all the way to production, the way you'd do it at work."
+  },
+  {
+   "id": "s6l2",
+   "pad": 0.4,
+   "text": "It runs as a hosted agent with its own identity, a pipeline builds and deploys every change, and if something goes wrong, you roll back in one step."
+  }
+ ]
+}

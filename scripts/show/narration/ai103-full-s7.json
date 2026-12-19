@@ -1,0 +1,25 @@
+{
+ "film": "ai103-full-s7",
+ "about": "Full illustrated AI-103 course video (16:9), scene s7. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "So if you want to go from a chatbot that only talks, to an agent that does real work, safely, this course takes you there, one step at a time."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "The whole course is on our YouTube channel, lesson by lesson. Subscribe, and open the A I one oh three playlist.",
+   "words": "The whole course is on our YouTube channel, lesson by lesson. Subscribe, and open the AI-103 playlist."
+  }
+ ]
+}

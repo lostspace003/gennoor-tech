@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const spec = JSON.parse(readFileSync(join(here, 'jobs.json'), 'utf8'))
+const spec = JSON.parse(readFileSync(join(here, process.env.JOBS || 'jobs.json'), 'utf8'))
 const [out = 'illustrated-out', ...only] = process.argv.slice(2)
 mkdirSync(out, { recursive: true })
 const base = process.env.FOUNDRY_OPENAI_BASE, key = process.env.FOUNDRY_API_KEY

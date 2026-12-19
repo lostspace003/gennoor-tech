@@ -1,0 +1,45 @@
+{
+ "film": "ai103-full-s3",
+ "about": "Full illustrated AI-103 course video (16:9), scene s3. Facts from src/data/lms/ai-103.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s3l1",
+   "pad": 0.4,
+   "text": "The course doesn't teach these pieces one service at a time. It tells one story, and you build one agent, module by module."
+  },
+  {
+   "id": "s3l2",
+   "pad": 0.4,
+   "text": "In module one, it's a chat app in Python on Microsoft Foundry, with tools, file search and guardrails."
+  },
+  {
+   "id": "s3l3",
+   "pad": 0.4,
+   "text": "In module two, it becomes an agent that acts, with custom tools, an M C P server, workflows and a team of agents.",
+   "words": "In module two, it becomes an agent that acts, with custom tools, an MCP server, workflows and a team of agents."
+  },
+  {
+   "id": "s3l4",
+   "pad": 0.4,
+   "text": "In module three, it gets ears and a voice: it listens, speaks, answers the phone and translates."
+  },
+  {
+   "id": "s3l5",
+   "pad": 0.4,
+   "text": "In module four, it gets eyes, and reads photos, invoices, recorded calls and a whole archive of documents."
+  },
+  {
+   "id": "s3l6",
+   "pad": 0.4,
+   "text": "And in module five, it goes to production, with its own identity and a pipeline that ships every change."
+  }
+ ]
+}
