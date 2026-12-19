@@ -52,7 +52,7 @@ async function run(job) {
   }
 }
 
-const jobs = spec.jobs.filter(j => !only.length || only.includes(j.id))
+const jobs = spec.jobs.filter(j => (!only.length || only.includes(j.id)) && (only.length || !existsSync(join(out, `${j.id}.png`))))
 const first = jobs.filter(j => !j.editFrom), then = jobs.filter(j => j.editFrom)
 let i = 0
 await Promise.all(Array.from({ length: Number(process.env.DRAW_AT_ONCE || 1) }, async () => { while (i < first.length) await run(first[i++]) }))
