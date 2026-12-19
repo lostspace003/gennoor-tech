@@ -1,0 +1,24 @@
+{
+ "film": "genai-full-s5",
+ "about": "Illustrated Generative AI for Engineers course video (16:9), 16-bit pixel-art video game style. Course facts from src/data/home-course-deck.ts (the course's own card deck) and the earlier approved promo script.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "At level five, one agent becomes a team."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "Each agent has its own job, and they pass the work along, with a reviewer that checks the answer before it goes out."
+  }
+ ]
+}

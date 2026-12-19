@@ -1,0 +1,24 @@
+{
+ "film": "genai-full-s4",
+ "about": "Illustrated Generative AI for Engineers course video (16:9), 16-bit pixel-art video game style. Course facts from src/data/home-course-deck.ts (the course's own card deck) and the earlier approved promo script.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s4l1",
+   "pad": 0.4,
+   "text": "Level three gives the assistant tools, so it can do more than talk."
+  },
+  {
+   "id": "s4l2",
+   "pad": 0.4,
+   "text": "Level four is LangGraph: you lay the work out as a graph of steps, so the assistant follows a workflow, instead of making it up as it goes."
+  }
+ ]
+}

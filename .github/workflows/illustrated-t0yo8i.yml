@@ -1,0 +1,71 @@
+# TEMPORARY, never merged: draws the pictures and records the voice of the illustrated course videos made on this branch,
+# and commits them to this branch. Runs only on a push to this one branch that changes scripts/show/illustrated/queue.json;
+# removed when the films are done.
+name: Illustrated course videos (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-t0yo8i]
+    paths: ['scripts/show/illustrated/queue.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: illustrated-${{ github.sha }}
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '22.x' }
+      - name: Draw
+        env:
+          FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
+        run: |
+          Q=scripts/show/illustrated/queue.json
+          FILM=$(jq -r .film $Q)
+          IDS=$(jq -r '.draw | if type=="array" then join(" ") else . end' $Q)
+          if [ "$IDS" = "skip" ]; then exit 0; fi
+          if [ "$IDS" = "all" ]; then IDS=""; fi
+          export JOBS="$FILM/jobs.json" DRAW_AT_ONCE=$(jq -r '.at_once // 2' $Q)
+          node scripts/show/illustrated/draw.mjs illustrated-out/$FILM/art $IDS
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A illustrated-out && git commit -qm "Illustrated $FILM: pictures (temporary, not for main)" || exit 0
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Voice
+        run: |
+          Q=scripts/show/illustrated/queue.json
+          FILM=$(jq -r .film $Q)
+          if [ "$(jq -r .voice $Q)" != "true" ]; then exit 0; fi
+          PARTS=$(jq -r '.parts // [] | join(" ")' $Q)
+          if [ -n "$PARTS" ] && ! echo " $PARTS " | grep -q " ${{ matrix.part }} "; then exit 0; fi
+          NAME=$FILM-full-${{ matrix.part }}
+          if [ ! -f scripts/show/narration/$NAME.json ]; then exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          mkdir -p scripts/show/.work illustrated-out/$FILM/voice
+          python scripts/show/house_voice.py $NAME
+          cp scripts/show/.work/$NAME.voice.wav scripts/show/.work/$NAME.timing.json scripts/show/.work/$NAME.voice.report.json illustrated-out/$FILM/voice/
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A illustrated-out && git commit -qm "$NAME: voice (temporary, not for main)"
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1

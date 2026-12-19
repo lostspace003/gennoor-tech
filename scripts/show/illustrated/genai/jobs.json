@@ -1,0 +1,210 @@
+{
+ "style": "16-bit retro video game pixel art, like a classic 1990s console adventure game: big crisp square pixels, a limited palette, clean dark pixel outlines, simple dithering for shading, no anti-aliasing, no blur, no gradients, no photographic detail. Palette: deep night navy, teal, hot magenta, lime green, warm amber, sky blue, cream. Bright, charming and full of character. Absolutely no text, no letters, no words, no numbers, no logos, no user interface and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_night",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. A small dark tech office at three in the morning: a desk on the right with a glowing monitor showing server graphs as coloured bars, blinking server racks on the left with tiny green and red lights, a big window with a night city skyline and a full moon, a coffee mug, cables on the floor. Moody navy and teal, lit by the monitor glow."
+  },
+  {
+   "id": "bg_title",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. A title-screen landscape at dusk: rolling blocky hills, a winding path leading to a small castle on a far hill with a glowing amber beacon on its tower, a starry magenta and navy sky with a big crescent moon, fireflies."
+  },
+  {
+   "id": "bg_plains",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. World one: sunny green plains with rounded blocky hills, puffy clouds, floating grass platforms, little flowers and a dirt road along the bottom. Bright sky blue and lime green, cheerful."
+  },
+  {
+   "id": "bg_workshop",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. World two: an underground engineering workshop cave with big turning gears, pipes, conveyor belts, glowing lanterns, a forge with orange light, workbenches with tools. Warm amber and teal."
+  },
+  {
+   "id": "bg_city",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. World three: a neon pixel city at night with tall towers, glowing windows, rope bridges and little cable cars linking the rooftops, a teal and magenta glow, stars."
+  },
+  {
+   "id": "bg_library",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. World four: a vast magical library dungeon with towering bookshelves full of coloured books, floating glowing pages, ladders, torches with flickering flames, stone floor. Deep navy with amber light."
+  },
+  {
+   "id": "bg_castle",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. The final world: a dark fortress gate on a volcanic mountain at night, lava glowing in cracks, a stone bridge along the bottom, red and magenta sky, ominous but fun."
+  },
+  {
+   "id": "bg_dojo",
+   "size": "1536x1024",
+   "prompt": "A wide side-view video game level background, seen from the side like a platform game, with a flat walkable strip along the bottom fifth and open space in the middle for characters. A cosy pixel-art coding room: a long desk with two big monitors showing a code editor as rows of colourful bars (no characters), a laptop, a plant, shelves with gadgets, posters with only shapes, a window with daylight."
+  },
+  {
+   "id": "bg_dawn",
+   "size": "1536x1024",
+   "editFrom": "bg_night",
+   "prompt": "Show the very same tech office from this picture, with the same desk, monitor, server racks and window, but now at sunrise: warm golden and pink morning light through the window, the sky bright, the room calm and lit. Keep the pixel-art style and layout exactly."
+  },
+  {
+   "id": "hero",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A pixel-art video game hero: a young software engineer with short dark hair, a teal hoodie, dark trousers, white sneakers and a headset around the neck, holding a small laptop under one arm, standing in a confident idle pose, body turned three quarters to the right. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "hero_tired",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same pixel-art engineer character from this picture, with exactly the same face, hair, teal hoodie, headset and colours, now tired at night: slumped shoulders, half-closed eyes, a yawn, holding a beeping pager up in one hand and a coffee mug in the other. Full body, centred, turned three quarters to the right. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "hero"
+  },
+  {
+   "id": "hero_run",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same pixel-art engineer character from this picture, with exactly the same face, hair, teal hoodie, headset and colours, now running fast to the right in a classic platform-game running pose, one leg forward, arms pumping, laptop tucked under one arm. Full body, centred, side view facing right. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "hero"
+  },
+  {
+   "id": "hero_cheer",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same pixel-art engineer character from this picture, with exactly the same face, hair, teal hoodie, headset and colours, now jumping in the air with joy, one fist raised high, a big smile, legs tucked. Full body, centred, facing the viewer. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "hero"
+  },
+  {
+   "id": "hero_type",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Show the very same pixel-art engineer character from this picture, with exactly the same face, hair, teal hoodie, headset and colours, now sitting cross-legged and typing happily on the open laptop on their lap, focused smile. Full body, centred, turned three quarters to the right. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "hero"
+  },
+  {
+   "id": "bot",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A cute small floating robot assistant for a video game, a companion character: a round body with a big rectangular screen face showing two friendly pixel eyes, a short antenna with a glowing lime tip, two little arms, small jet flames underneath. Cream and teal with magenta details. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "bot_happy",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Show the very same small pixel-art robot assistant from this picture, with exactly the same round shape, screen face, antenna and colours, now very happy: eyes as two happy arcs, both little arms raised in celebration, a few sparkles around it. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "bot"
+  },
+  {
+   "id": "bot_read",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Show the very same small pixel-art robot assistant from this picture, with exactly the same round shape, screen face, antenna and colours, now reading an open glowing book held in both arms, the eyes focused on the page. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "bot"
+  },
+  {
+   "id": "bot_tools",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Show the very same small pixel-art robot assistant from this picture, with exactly the same round shape, screen face, antenna and colours, now holding a big wrench in one arm and a gear in the other, with a small tool belt, looking proud. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "bot"
+  },
+  {
+   "id": "bot_review",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Show the very same small pixel-art robot assistant from this picture, with exactly the same round shape, screen face, antenna and colours, but painted amber and navy, wearing tiny round glasses and holding a big magnifying glass, inspecting something seriously. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "bot"
+  },
+  {
+   "id": "bot_scout",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Show the very same small pixel-art robot assistant from this picture, with exactly the same round shape, screen face, antenna and colours, but painted magenta and cream, carrying a small rolled map and a lantern, looking eager. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground.",
+   "editFrom": "bot"
+  },
+  {
+   "id": "pager",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A pixel-art beeping pager device, chunky and retro, with a small glowing green screen showing only a flashing bar, and zigzag alert marks bursting from it. Centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "notebooks",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A messy scattered pile of paper notebooks, loose pages and sticky notes, some open with scribbled squiggles and doodled diagrams (no letters), a few pages flying. Centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "runbooks",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A tall wobbly stack of thick ring binders and manuals in different colours, with bookmarks and sticky tabs poking out. Centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_prompt",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: a glowing cream speech bubble with a bright amber spark inside. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_eval",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: a round gauge meter with a needle pointing into the green zone, and a small gold star on top. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_tools",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: a crossed wrench and screwdriver over a gear. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_graph",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: an unrolled treasure-map scroll showing five glowing round nodes joined by arrows in a branching path. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_book",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: an open magic book with glowing pages and a red bookmark ribbon, tiny sparkles. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_shield",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: a sturdy teal and amber shield with a padlock emblem in the middle. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "it_scroll",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game inventory item icon: a long unrolled parchment scroll with a column of green tick marks and a quill pen. Bold, chunky, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "ghost",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small cartoon video game enemy: a purple ghost with a smug, sly grin and swirly eyes, holding a fake shiny gold coin. Centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "dragon",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A big video game boss: a cartoonish magenta and dark purple dragon with small wings, sharp but funny teeth, puffing a little smoke from its nose, facing left, standing on its back legs. Full body, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "chest",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A video game treasure chest wide open, spilling gold coins, with a glowing trophy and a rolled scroll inside, sparkles rising. Centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  },
+  {
+   "id": "monitor",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A retro computer monitor in pixel art showing a code editor as rows of colourful bars of different lengths (no characters) and a small green play button shape, a blinking cursor block. Front view, centred. Transparent background: nothing else in the image, no ground, no floor, no shadow on the ground."
+  }
+ ]
+}

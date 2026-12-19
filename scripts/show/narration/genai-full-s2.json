@@ -1,0 +1,34 @@
+{
+ "film": "genai-full-s2",
+ "about": "Illustrated Generative AI for Engineers course video (16:9), 16-bit pixel-art video game style. Course facts from src/data/home-course-deck.ts (the course's own card deck) and the earlier approved promo script.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s2l1",
+   "pad": 0.4,
+   "text": "This course works like a game you play from start to finish."
+  },
+  {
+   "id": "s2l2",
+   "pad": 0.4,
+   "text": "Generative AI for Engineers takes you from your first prompt to a team of AI agents, with one real project, built step by step in Python."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "You build an on-call assistant that reads the runbooks, answers with its sources, and is checked by a reviewer and guardrails."
+  },
+  {
+   "id": "s2l4",
+   "pad": 0.4,
+   "text": "Seven levels, in order. Let's play."
+  }
+ ]
+}

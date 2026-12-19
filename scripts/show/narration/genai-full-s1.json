@@ -1,0 +1,29 @@
+{
+ "film": "genai-full-s1",
+ "about": "Illustrated Generative AI for Engineers course video (16:9), 16-bit pixel-art video game style. Course facts from src/data/home-course-deck.ts (the course's own card deck) and the earlier approved promo script.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "It's three in the morning. The pager goes off, and the fix is somewhere in a pile of runbooks."
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "You could build an AI assistant for this. But most engineers learn generative AI from scattered notebooks: a prompt here, a demo there."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "And they never see how the pieces fit together."
+  }
+ ]
+}
