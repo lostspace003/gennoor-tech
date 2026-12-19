@@ -1,0 +1,376 @@
+{
+ "film": "ai500-full-s7",
+ "duration": 35.572,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s7l1",
+   "text": "And you don't just watch slides. Every module opens with a short Larkspur chapter, the idea builds up as a diagram, and then you see real Python code.",
+   "start": 0.25,
+   "end": 10.602,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "you",
+     "start": 0.47,
+     "end": 0.61
+    },
+    {
+     "w": "don't",
+     "start": 0.61,
+     "end": 0.91
+    },
+    {
+     "w": "just",
+     "start": 0.91,
+     "end": 1.13
+    },
+    {
+     "w": "watch",
+     "start": 1.13,
+     "end": 1.43
+    },
+    {
+     "w": "slides.",
+     "start": 1.43,
+     "end": 1.89
+    },
+    {
+     "w": "Every",
+     "start": 2.65,
+     "end": 2.91
+    },
+    {
+     "w": "module",
+     "start": 2.91,
+     "end": 3.35
+    },
+    {
+     "w": "opens",
+     "start": 3.35,
+     "end": 3.79
+    },
+    {
+     "w": "with",
+     "start": 3.79,
+     "end": 4.13
+    },
+    {
+     "w": "a",
+     "start": 4.13,
+     "end": 4.29
+    },
+    {
+     "w": "short",
+     "start": 4.29,
+     "end": 4.61
+    },
+    {
+     "w": "Larkspur",
+     "start": 4.644,
+     "end": 4.95
+    },
+    {
+     "w": "chapter,",
+     "start": 5.29,
+     "end": 5.71
+    },
+    {
+     "w": "the",
+     "start": 6.31,
+     "end": 6.39
+    },
+    {
+     "w": "idea",
+     "start": 6.39,
+     "end": 6.77
+    },
+    {
+     "w": "builds",
+     "start": 6.77,
+     "end": 7.07
+    },
+    {
+     "w": "up",
+     "start": 7.07,
+     "end": 7.31
+    },
+    {
+     "w": "as",
+     "start": 7.31,
+     "end": 7.55
+    },
+    {
+     "w": "a",
+     "start": 7.55,
+     "end": 7.71
+    },
+    {
+     "w": "diagram,",
+     "start": 7.71,
+     "end": 8.11
+    },
+    {
+     "w": "and",
+     "start": 8.11,
+     "end": 8.71
+    },
+    {
+     "w": "then",
+     "start": 8.71,
+     "end": 8.89
+    },
+    {
+     "w": "you",
+     "start": 8.89,
+     "end": 9.03
+    },
+    {
+     "w": "see",
+     "start": 9.03,
+     "end": 9.27
+    },
+    {
+     "w": "real",
+     "start": 9.27,
+     "end": 9.61
+    },
+    {
+     "w": "Python",
+     "start": 9.61,
+     "end": 9.99
+    },
+    {
+     "w": "code.",
+     "start": 9.99,
+     "end": 10.41
+    }
+   ]
+  },
+  {
+   "id": "s7l2",
+   "text": "In the labs, every step is run on camera: 264 lab videos and 38 portal demos, that join into one working solution.",
+   "start": 11.002,
+   "end": 22.273,
+   "words": [
+    {
+     "w": "In",
+     "start": 11.002,
+     "end": 11.202
+    },
+    {
+     "w": "the",
+     "start": 11.202,
+     "end": 11.362
+    },
+    {
+     "w": "labs,",
+     "start": 11.362,
+     "end": 11.702
+    },
+    {
+     "w": "every",
+     "start": 12.282,
+     "end": 12.662
+    },
+    {
+     "w": "step",
+     "start": 12.662,
+     "end": 13.002
+    },
+    {
+     "w": "is",
+     "start": 13.002,
+     "end": 13.282
+    },
+    {
+     "w": "run",
+     "start": 13.282,
+     "end": 13.542
+    },
+    {
+     "w": "on",
+     "start": 13.542,
+     "end": 13.882
+    },
+    {
+     "w": "camera:",
+     "start": 13.882,
+     "end": 14.322
+    },
+    {
+     "w": "264",
+     "start": 14.822,
+     "end": 15.682
+    },
+    {
+     "w": "lab",
+     "start": 15.682,
+     "end": 16.442
+    },
+    {
+     "w": "videos",
+     "start": 16.442,
+     "end": 16.922
+    },
+    {
+     "w": "and",
+     "start": 16.922,
+     "end": 17.562
+    },
+    {
+     "w": "38",
+     "start": 17.562,
+     "end": 18.262
+    },
+    {
+     "w": "portal",
+     "start": 18.262,
+     "end": 18.822
+    },
+    {
+     "w": "demos,",
+     "start": 18.822,
+     "end": 19.262
+    },
+    {
+     "w": "that",
+     "start": 19.262,
+     "end": 19.942
+    },
+    {
+     "w": "join",
+     "start": 19.942,
+     "end": 20.322
+    },
+    {
+     "w": "into",
+     "start": 20.322,
+     "end": 20.762
+    },
+    {
+     "w": "one",
+     "start": 20.762,
+     "end": 21.062
+    },
+    {
+     "w": "working",
+     "start": 21.062,
+     "end": 21.522
+    },
+    {
+     "w": "solution.",
+     "start": 21.522,
+     "end": 21.982
+    }
+   ]
+  },
+  {
+   "id": "s7l3",
+   "text": "It's aligned to the four skill areas of exam AI-500, which leads to Microsoft Certified: Multi-Agent AI Solutions Expert.",
+   "start": 22.673,
+   "end": 34.672,
+   "words": [
+    {
+     "w": "It's",
+     "start": 22.683,
+     "end": 22.773
+    },
+    {
+     "w": "aligned",
+     "start": 22.873,
+     "end": 23.373
+    },
+    {
+     "w": "to",
+     "start": 23.373,
+     "end": 23.653
+    },
+    {
+     "w": "the",
+     "start": 23.653,
+     "end": 23.773
+    },
+    {
+     "w": "four",
+     "start": 23.773,
+     "end": 24.113
+    },
+    {
+     "w": "skill",
+     "start": 24.113,
+     "end": 24.473
+    },
+    {
+     "w": "areas",
+     "start": 24.473,
+     "end": 25.053
+    },
+    {
+     "w": "of",
+     "start": 25.053,
+     "end": 25.453
+    },
+    {
+     "w": "exam",
+     "start": 25.453,
+     "end": 25.913
+    },
+    {
+     "w": "AI-500,",
+     "start": 26.04,
+     "end": 27.183
+    },
+    {
+     "w": "which",
+     "start": 28.453,
+     "end": 28.753
+    },
+    {
+     "w": "leads",
+     "start": 28.753,
+     "end": 29.113
+    },
+    {
+     "w": "to",
+     "start": 29.113,
+     "end": 29.533
+    },
+    {
+     "w": "Microsoft",
+     "start": 29.533,
+     "end": 30.293
+    },
+    {
+     "w": "Certified:",
+     "start": 30.293,
+     "end": 31.173
+    },
+    {
+     "w": "Multi-Agent",
+     "start": 31.237,
+     "end": 31.813
+    },
+    {
+     "w": "AI",
+     "start": 32.453,
+     "end": 33.133
+    },
+    {
+     "w": "Solutions",
+     "start": 33.133,
+     "end": 33.753
+    },
+    {
+     "w": "Expert.",
+     "start": 33.753,
+     "end": 34.393
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "film": "ai500-full-s7",
+ "narration": "b78aa51f66752624",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s7l1": 3,
+  "s7l2": 1,
+  "s7l3": 3
+ },
+ "imperfect": [
+  {
+   "line": "s7l1",
+   "text": "And you don't just watch slides. Every module opens with a short Larkspur chapter, the idea builds up as a diagram, and then you see real Python code.",
+   "heard": "and you don't just watch slides. Every module opens with a short larks per chapter. The idea builds up as a diagram and then you see real python code.",
+   "words_off": 2
+  },
+  {
+   "line": "s7l3",
+   "text": "It's aligned to the four skill areas of exam AI-500, which leads to Microsoft Certified: Multi-Agent AI Solutions Expert.",
+   "heard": "is aligned to the four skill areas of exam AI 500, which leads to Microsoft certified multi -agent AI solutions expert.",
+   "words_off": 1
+  }
+ ]
+}
