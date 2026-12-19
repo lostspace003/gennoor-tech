@@ -1,0 +1,25 @@
+{
+ "film": "c03-full-s3",
+ "narration": "5bdb4376f0a67f01",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s3l1": 3,
+  "s3l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "s3l1",
+   "text": "It starts with five questions for every meeting: what AI do we have, how risky is each use, what controls are in place, what's our incident scenario, and who checks independently.",
+   "heard": "It starts with 5 questions for every meeting, what AI do we have, how risky is each use, what controls are in place, what's our incident scenario and who checks independently.",
+   "words_off": 1
+  }
+ ]
+}

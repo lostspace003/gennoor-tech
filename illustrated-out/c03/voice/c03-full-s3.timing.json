@@ -1,0 +1,233 @@
+{
+ "film": "c03-full-s3",
+ "duration": 19.453,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s3l1",
+   "text": "It starts with five questions for every meeting: what AI do we have, how risky is each use, what controls are in place, what's our incident scenario, and who checks independently.",
+   "start": 0.25,
+   "end": 13.314,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "starts",
+     "start": 0.43,
+     "end": 0.75
+    },
+    {
+     "w": "with",
+     "start": 0.75,
+     "end": 1.03
+    },
+    {
+     "w": "five",
+     "start": 1.03,
+     "end": 1.37
+    },
+    {
+     "w": "questions",
+     "start": 1.37,
+     "end": 1.83
+    },
+    {
+     "w": "for",
+     "start": 1.83,
+     "end": 2.15
+    },
+    {
+     "w": "every",
+     "start": 2.15,
+     "end": 2.51
+    },
+    {
+     "w": "meeting:",
+     "start": 2.51,
+     "end": 2.89
+    },
+    {
+     "w": "what",
+     "start": 3.47,
+     "end": 3.67
+    },
+    {
+     "w": "AI",
+     "start": 3.67,
+     "end": 4.05
+    },
+    {
+     "w": "do",
+     "start": 4.05,
+     "end": 4.35
+    },
+    {
+     "w": "we",
+     "start": 4.35,
+     "end": 4.51
+    },
+    {
+     "w": "have,",
+     "start": 4.51,
+     "end": 4.85
+    },
+    {
+     "w": "how",
+     "start": 5.27,
+     "end": 5.47
+    },
+    {
+     "w": "risky",
+     "start": 5.47,
+     "end": 5.81
+    },
+    {
+     "w": "is",
+     "start": 5.81,
+     "end": 6.21
+    },
+    {
+     "w": "each",
+     "start": 6.21,
+     "end": 6.53
+    },
+    {
+     "w": "use,",
+     "start": 6.53,
+     "end": 6.93
+    },
+    {
+     "w": "what",
+     "start": 7.47,
+     "end": 7.65
+    },
+    {
+     "w": "controls",
+     "start": 7.65,
+     "end": 8.07
+    },
+    {
+     "w": "are",
+     "start": 8.07,
+     "end": 8.43
+    },
+    {
+     "w": "in",
+     "start": 8.43,
+     "end": 8.63
+    },
+    {
+     "w": "place,",
+     "start": 8.63,
+     "end": 8.89
+    },
+    {
+     "w": "what's",
+     "start": 9.49,
+     "end": 9.75
+    },
+    {
+     "w": "our",
+     "start": 9.75,
+     "end": 9.99
+    },
+    {
+     "w": "incident",
+     "start": 9.99,
+     "end": 10.51
+    },
+    {
+     "w": "scenario,",
+     "start": 10.51,
+     "end": 10.95
+    },
+    {
+     "w": "and",
+     "start": 10.95,
+     "end": 11.71
+    },
+    {
+     "w": "who",
+     "start": 11.71,
+     "end": 11.95
+    },
+    {
+     "w": "checks",
+     "start": 11.95,
+     "end": 12.27
+    },
+    {
+     "w": "independently.",
+     "start": 12.27,
+     "end": 12.85
+    }
+   ]
+  },
+  {
+   "id": "s3l2",
+   "text": "And a reminder: saying we follow a framework isn't a control.",
+   "start": 13.714,
+   "end": 18.553,
+   "words": [
+    {
+     "w": "And",
+     "start": 13.714,
+     "end": 13.894
+    },
+    {
+     "w": "a",
+     "start": 13.894,
+     "end": 14.014
+    },
+    {
+     "w": "reminder:",
+     "start": 14.014,
+     "end": 14.494
+    },
+    {
+     "w": "saying",
+     "start": 14.494,
+     "end": 15.354
+    },
+    {
+     "w": "we",
+     "start": 15.354,
+     "end": 15.874
+    },
+    {
+     "w": "follow",
+     "start": 15.874,
+     "end": 16.214
+    },
+    {
+     "w": "a",
+     "start": 16.214,
+     "end": 16.534
+    },
+    {
+     "w": "framework",
+     "start": 16.534,
+     "end": 16.994
+    },
+    {
+     "w": "isn't",
+     "start": 16.994,
+     "end": 17.754
+    },
+    {
+     "w": "a",
+     "start": 17.754,
+     "end": 17.914
+    },
+    {
+     "w": "control.",
+     "start": 17.914,
+     "end": 18.354
+    }
+   ]
+  }
+ ]
+}
