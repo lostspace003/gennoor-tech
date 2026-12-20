@@ -1,0 +1,1915 @@
+{
+ "film": "course-gh600",
+ "duration": 185.43,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a software team that just gave AI coding agents real access: they write code, open branches and send pull requests, all by themselves.",
+   "start": 0.7,
+   "end": 12.072,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.04
+    },
+    {
+     "w": "a",
+     "start": 1.04,
+     "end": 1.38
+    },
+    {
+     "w": "software",
+     "start": 1.38,
+     "end": 1.74
+    },
+    {
+     "w": "team",
+     "start": 1.74,
+     "end": 2.14
+    },
+    {
+     "w": "that",
+     "start": 2.14,
+     "end": 2.66
+    },
+    {
+     "w": "just",
+     "start": 2.66,
+     "end": 2.92
+    },
+    {
+     "w": "gave",
+     "start": 2.92,
+     "end": 3.26
+    },
+    {
+     "w": "AI",
+     "start": 3.26,
+     "end": 3.78
+    },
+    {
+     "w": "coding",
+     "start": 3.78,
+     "end": 4.08
+    },
+    {
+     "w": "agents",
+     "start": 4.08,
+     "end": 4.68
+    },
+    {
+     "w": "real",
+     "start": 4.68,
+     "end": 5.3
+    },
+    {
+     "w": "access:",
+     "start": 5.3,
+     "end": 5.86
+    },
+    {
+     "w": "they",
+     "start": 6.62,
+     "end": 6.7
+    },
+    {
+     "w": "write",
+     "start": 6.7,
+     "end": 6.96
+    },
+    {
+     "w": "code,",
+     "start": 6.96,
+     "end": 7.36
+    },
+    {
+     "w": "open",
+     "start": 8.06,
+     "end": 8.06
+    },
+    {
+     "w": "branches",
+     "start": 8.06,
+     "end": 8.52
+    },
+    {
+     "w": "and",
+     "start": 8.52,
+     "end": 9.12
+    },
+    {
+     "w": "send",
+     "start": 9.12,
+     "end": 9.42
+    },
+    {
+     "w": "pull",
+     "start": 9.42,
+     "end": 9.74
+    },
+    {
+     "w": "requests,",
+     "start": 9.74,
+     "end": 10.36
+    },
+    {
+     "w": "all",
+     "start": 10.36,
+     "end": 10.98
+    },
+    {
+     "w": "by",
+     "start": 10.98,
+     "end": 11.24
+    },
+    {
+     "w": "themselves.",
+     "start": 11.24,
+     "end": 11.6
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Then one agent rewrites a file another agent is changing, a third starts drifting off task, and nobody is sure who approved what.",
+   "start": 12.422,
+   "end": 22.116,
+   "words": [
+    {
+     "w": "Then",
+     "start": 12.422,
+     "end": 12.682
+    },
+    {
+     "w": "one",
+     "start": 12.682,
+     "end": 12.982
+    },
+    {
+     "w": "agent",
+     "start": 12.982,
+     "end": 13.402
+    },
+    {
+     "w": "rewrites",
+     "start": 13.402,
+     "end": 14.122
+    },
+    {
+     "w": "a",
+     "start": 14.122,
+     "end": 14.222
+    },
+    {
+     "w": "file",
+     "start": 14.222,
+     "end": 14.542
+    },
+    {
+     "w": "another",
+     "start": 15.262,
+     "end": 15.402
+    },
+    {
+     "w": "agent",
+     "start": 15.402,
+     "end": 15.882
+    },
+    {
+     "w": "is",
+     "start": 15.882,
+     "end": 16.142
+    },
+    {
+     "w": "changing,",
+     "start": 16.142,
+     "end": 16.562
+    },
+    {
+     "w": "a",
+     "start": 17.102,
+     "end": 17.262
+    },
+    {
+     "w": "third",
+     "start": 17.262,
+     "end": 17.502
+    },
+    {
+     "w": "starts",
+     "start": 17.502,
+     "end": 17.982
+    },
+    {
+     "w": "drifting",
+     "start": 17.982,
+     "end": 18.422
+    },
+    {
+     "w": "off",
+     "start": 18.422,
+     "end": 18.822
+    },
+    {
+     "w": "task,",
+     "start": 18.822,
+     "end": 19.222
+    },
+    {
+     "w": "and",
+     "start": 19.222,
+     "end": 19.882
+    },
+    {
+     "w": "nobody",
+     "start": 19.882,
+     "end": 20.202
+    },
+    {
+     "w": "is",
+     "start": 20.202,
+     "end": 20.542
+    },
+    {
+     "w": "sure",
+     "start": 20.542,
+     "end": 20.842
+    },
+    {
+     "w": "who",
+     "start": 20.842,
+     "end": 21.142
+    },
+    {
+     "w": "approved",
+     "start": 21.142,
+     "end": 21.562
+    },
+    {
+     "w": "what.",
+     "start": 21.562,
+     "end": 21.902
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Running AI agents safely inside real software work is the skill, and GitHub's exam GH-600 is built for it.",
+   "start": 22.466,
+   "end": 31.846,
+   "words": [
+    {
+     "w": "Running",
+     "start": 22.466,
+     "end": 22.806
+    },
+    {
+     "w": "AI",
+     "start": 22.806,
+     "end": 23.286
+    },
+    {
+     "w": "agents",
+     "start": 23.286,
+     "end": 23.766
+    },
+    {
+     "w": "safely",
+     "start": 23.766,
+     "end": 24.326
+    },
+    {
+     "w": "inside",
+     "start": 24.326,
+     "end": 24.986
+    },
+    {
+     "w": "real",
+     "start": 24.986,
+     "end": 25.306
+    },
+    {
+     "w": "software",
+     "start": 25.306,
+     "end": 25.826
+    },
+    {
+     "w": "work",
+     "start": 25.826,
+     "end": 26.306
+    },
+    {
+     "w": "is",
+     "start": 26.306,
+     "end": 26.806
+    },
+    {
+     "w": "the",
+     "start": 26.806,
+     "end": 27.006
+    },
+    {
+     "w": "skill,",
+     "start": 27.006,
+     "end": 27.366
+    },
+    {
+     "w": "and",
+     "start": 27.366,
+     "end": 28.026
+    },
+    {
+     "w": "GitHub's",
+     "start": 28.026,
+     "end": 28.666
+    },
+    {
+     "w": "exam",
+     "start": 28.666,
+     "end": 29.106
+    },
+    {
+     "w": "GH-600",
+     "start": 29.106,
+     "end": 30.406
+    },
+    {
+     "w": "is",
+     "start": 30.406,
+     "end": 30.926
+    },
+    {
+     "w": "built",
+     "start": 30.926,
+     "end": 31.186
+    },
+    {
+     "w": "for",
+     "start": 31.186,
+     "end": 31.446
+    },
+    {
+     "w": "it.",
+     "start": 31.446,
+     "end": 31.666
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say an AI agent just writes code for you.",
+   "start": 32.646,
+   "end": 35.841,
+   "words": [
+    {
+     "w": "People",
+     "start": 32.646,
+     "end": 32.946
+    },
+    {
+     "w": "say",
+     "start": 32.946,
+     "end": 33.266
+    },
+    {
+     "w": "an",
+     "start": 33.266,
+     "end": 33.526
+    },
+    {
+     "w": "AI",
+     "start": 33.526,
+     "end": 33.926
+    },
+    {
+     "w": "agent",
+     "start": 33.926,
+     "end": 34.306
+    },
+    {
+     "w": "just",
+     "start": 34.306,
+     "end": 34.626
+    },
+    {
+     "w": "writes",
+     "start": 34.626,
+     "end": 34.986
+    },
+    {
+     "w": "code",
+     "start": 34.986,
+     "end": 35.286
+    },
+    {
+     "w": "for",
+     "start": 35.286,
+     "end": 35.526
+    },
+    {
+     "w": "you.",
+     "start": 35.526,
+     "end": 35.726
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries six pieces: architecture, tools, memory, evaluation, multi agent coordination, and guardrails.",
+   "start": 36.191,
+   "end": 47.336,
+   "words": [
+    {
+     "w": "In",
+     "start": 36.191,
+     "end": 36.411
+    },
+    {
+     "w": "reality,",
+     "start": 36.411,
+     "end": 36.911
+    },
+    {
+     "w": "the",
+     "start": 37.531,
+     "end": 37.671
+    },
+    {
+     "w": "job",
+     "start": 37.671,
+     "end": 38.011
+    },
+    {
+     "w": "carries",
+     "start": 38.011,
+     "end": 38.451
+    },
+    {
+     "w": "six",
+     "start": 38.451,
+     "end": 38.771
+    },
+    {
+     "w": "pieces:",
+     "start": 38.771,
+     "end": 39.371
+    },
+    {
+     "w": "architecture,",
+     "start": 40.011,
+     "end": 40.371
+    },
+    {
+     "w": "tools,",
+     "start": 40.971,
+     "end": 41.411
+    },
+    {
+     "w": "memory,",
+     "start": 41.991,
+     "end": 42.231
+    },
+    {
+     "w": "evaluation,",
+     "start": 42.871,
+     "end": 43.631
+    },
+    {
+     "w": "multi",
+     "start": 44.271,
+     "end": 44.531
+    },
+    {
+     "w": "agent",
+     "start": 44.531,
+     "end": 44.871
+    },
+    {
+     "w": "coordination,",
+     "start": 44.871,
+     "end": 45.611
+    },
+    {
+     "w": "and",
+     "start": 46.311,
+     "end": 46.391
+    },
+    {
+     "w": "guardrails.",
+     "start": 46.391,
+     "end": 47.011
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "First, you shape the work: clear inputs, outputs and success criteria, agents that write a structured plan, and no action until that plan is checked and approved, with humans stepping in without slowing delivery.",
+   "start": 48.136,
+   "end": 61.572,
+   "words": [
+    {
+     "w": "First,",
+     "start": 48.136,
+     "end": 48.496
+    },
+    {
+     "w": "you",
+     "start": 48.956,
+     "end": 49.096
+    },
+    {
+     "w": "shape",
+     "start": 49.096,
+     "end": 49.396
+    },
+    {
+     "w": "the",
+     "start": 49.396,
+     "end": 49.676
+    },
+    {
+     "w": "work:",
+     "start": 49.676,
+     "end": 49.996
+    },
+    {
+     "w": "clear",
+     "start": 50.376,
+     "end": 50.436
+    },
+    {
+     "w": "inputs,",
+     "start": 50.436,
+     "end": 51.036
+    },
+    {
+     "w": "outputs",
+     "start": 51.296,
+     "end": 51.636
+    },
+    {
+     "w": "and",
+     "start": 51.636,
+     "end": 52.136
+    },
+    {
+     "w": "success",
+     "start": 52.136,
+     "end": 52.556
+    },
+    {
+     "w": "criteria,",
+     "start": 52.556,
+     "end": 53.256
+    },
+    {
+     "w": "agents",
+     "start": 53.896,
+     "end": 54.136
+    },
+    {
+     "w": "that",
+     "start": 54.136,
+     "end": 54.436
+    },
+    {
+     "w": "write",
+     "start": 54.436,
+     "end": 54.676
+    },
+    {
+     "w": "a",
+     "start": 54.676,
+     "end": 54.856
+    },
+    {
+     "w": "structured",
+     "start": 54.856,
+     "end": 55.156
+    },
+    {
+     "w": "plan,",
+     "start": 55.156,
+     "end": 55.576
+    },
+    {
+     "w": "and",
+     "start": 55.576,
+     "end": 56.096
+    },
+    {
+     "w": "no",
+     "start": 56.096,
+     "end": 56.316
+    },
+    {
+     "w": "action",
+     "start": 56.316,
+     "end": 56.716
+    },
+    {
+     "w": "until",
+     "start": 56.716,
+     "end": 57.116
+    },
+    {
+     "w": "that",
+     "start": 57.116,
+     "end": 57.336
+    },
+    {
+     "w": "plan",
+     "start": 57.336,
+     "end": 57.636
+    },
+    {
+     "w": "is",
+     "start": 57.636,
+     "end": 57.896
+    },
+    {
+     "w": "checked",
+     "start": 57.896,
+     "end": 58.176
+    },
+    {
+     "w": "and",
+     "start": 58.176,
+     "end": 58.416
+    },
+    {
+     "w": "approved,",
+     "start": 58.416,
+     "end": 58.756
+    },
+    {
+     "w": "with",
+     "start": 58.756,
+     "end": 59.316
+    },
+    {
+     "w": "humans",
+     "start": 59.316,
+     "end": 59.656
+    },
+    {
+     "w": "stepping",
+     "start": 59.656,
+     "end": 59.996
+    },
+    {
+     "w": "in",
+     "start": 59.996,
+     "end": 60.276
+    },
+    {
+     "w": "without",
+     "start": 60.276,
+     "end": 60.556
+    },
+    {
+     "w": "slowing",
+     "start": 60.556,
+     "end": 60.956
+    },
+    {
+     "w": "delivery.",
+     "start": 60.956,
+     "end": 61.296
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the tools: what each agent may use, MCP servers including GitHub's remote MCP server, agents that run inside CI workflows, create branches and pull requests, and retry, roll back or escalate when things fail.",
+   "start": 62.372,
+   "end": 81.105,
+   "words": [
+    {
+     "w": "Then",
+     "start": 62.372,
+     "end": 62.672
+    },
+    {
+     "w": "the",
+     "start": 62.672,
+     "end": 62.872
+    },
+    {
+     "w": "tools:",
+     "start": 62.872,
+     "end": 63.392
+    },
+    {
+     "w": "what",
+     "start": 63.392,
+     "end": 64.132
+    },
+    {
+     "w": "each",
+     "start": 64.132,
+     "end": 64.472
+    },
+    {
+     "w": "agent",
+     "start": 64.472,
+     "end": 64.872
+    },
+    {
+     "w": "may",
+     "start": 64.872,
+     "end": 65.192
+    },
+    {
+     "w": "use,",
+     "start": 65.192,
+     "end": 65.832
+    },
+    {
+     "w": "MCP",
+     "start": 66.452,
+     "end": 66.832
+    },
+    {
+     "w": "servers",
+     "start": 66.832,
+     "end": 67.412
+    },
+    {
+     "w": "including",
+     "start": 67.412,
+     "end": 68.152
+    },
+    {
+     "w": "GitHub's",
+     "start": 68.152,
+     "end": 68.932
+    },
+    {
+     "w": "remote",
+     "start": 68.932,
+     "end": 69.252
+    },
+    {
+     "w": "MCP",
+     "start": 69.252,
+     "end": 69.892
+    },
+    {
+     "w": "server,",
+     "start": 69.892,
+     "end": 70.512
+    },
+    {
+     "w": "agents",
+     "start": 71.372,
+     "end": 71.572
+    },
+    {
+     "w": "that",
+     "start": 71.572,
+     "end": 71.932
+    },
+    {
+     "w": "run",
+     "start": 71.932,
+     "end": 72.172
+    },
+    {
+     "w": "inside",
+     "start": 72.172,
+     "end": 72.712
+    },
+    {
+     "w": "CI",
+     "start": 72.712,
+     "end": 73.272
+    },
+    {
+     "w": "workflows,",
+     "start": 73.272,
+     "end": 74.052
+    },
+    {
+     "w": "create",
+     "start": 74.052,
+     "end": 74.732
+    },
+    {
+     "w": "branches",
+     "start": 74.732,
+     "end": 75.312
+    },
+    {
+     "w": "and",
+     "start": 75.312,
+     "end": 75.712
+    },
+    {
+     "w": "pull",
+     "start": 75.712,
+     "end": 75.932
+    },
+    {
+     "w": "requests,",
+     "start": 75.932,
+     "end": 76.492
+    },
+    {
+     "w": "and",
+     "start": 76.492,
+     "end": 77.212
+    },
+    {
+     "w": "retry,",
+     "start": 77.212,
+     "end": 77.832
+    },
+    {
+     "w": "roll",
+     "start": 78.612,
+     "end": 78.632
+    },
+    {
+     "w": "back",
+     "start": 78.632,
+     "end": 79.032
+    },
+    {
+     "w": "or",
+     "start": 79.032,
+     "end": 79.392
+    },
+    {
+     "w": "escalate",
+     "start": 79.392,
+     "end": 79.792
+    },
+    {
+     "w": "when",
+     "start": 79.792,
+     "end": 80.232
+    },
+    {
+     "w": "things",
+     "start": 80.232,
+     "end": 80.532
+    },
+    {
+     "w": "fail.",
+     "start": 80.532,
+     "end": 80.892
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Long tasks need memory: choosing short term, long term or external memory, saving progress and decisions as lasting records, and catching drift before it goes too far.",
+   "start": 81.905,
+   "end": 94.642,
+   "words": [
+    {
+     "w": "Long",
+     "start": 81.905,
+     "end": 82.265
+    },
+    {
+     "w": "tasks",
+     "start": 82.265,
+     "end": 82.745
+    },
+    {
+     "w": "need",
+     "start": 82.745,
+     "end": 83.185
+    },
+    {
+     "w": "memory:",
+     "start": 83.185,
+     "end": 83.725
+    },
+    {
+     "w": "choosing",
+     "start": 84.225,
+     "end": 84.545
+    },
+    {
+     "w": "short",
+     "start": 84.545,
+     "end": 84.885
+    },
+    {
+     "w": "term,",
+     "start": 84.885,
+     "end": 85.325
+    },
+    {
+     "w": "long",
+     "start": 85.685,
+     "end": 85.905
+    },
+    {
+     "w": "term",
+     "start": 85.905,
+     "end": 86.305
+    },
+    {
+     "w": "or",
+     "start": 86.305,
+     "end": 86.625
+    },
+    {
+     "w": "external",
+     "start": 86.625,
+     "end": 87.125
+    },
+    {
+     "w": "memory,",
+     "start": 87.125,
+     "end": 87.705
+    },
+    {
+     "w": "saving",
+     "start": 88.085,
+     "end": 88.485
+    },
+    {
+     "w": "progress",
+     "start": 88.485,
+     "end": 89.025
+    },
+    {
+     "w": "and",
+     "start": 89.025,
+     "end": 89.465
+    },
+    {
+     "w": "decisions",
+     "start": 89.465,
+     "end": 89.845
+    },
+    {
+     "w": "as",
+     "start": 89.845,
+     "end": 90.345
+    },
+    {
+     "w": "lasting",
+     "start": 90.345,
+     "end": 90.785
+    },
+    {
+     "w": "records,",
+     "start": 90.785,
+     "end": 91.285
+    },
+    {
+     "w": "and",
+     "start": 91.285,
+     "end": 91.965
+    },
+    {
+     "w": "catching",
+     "start": 91.965,
+     "end": 92.345
+    },
+    {
+     "w": "drift",
+     "start": 92.345,
+     "end": 92.805
+    },
+    {
+     "w": "before",
+     "start": 92.805,
+     "end": 93.385
+    },
+    {
+     "w": "it",
+     "start": 93.385,
+     "end": 93.585
+    },
+    {
+     "w": "goes",
+     "start": 93.585,
+     "end": 93.845
+    },
+    {
+     "w": "too",
+     "start": 93.845,
+     "end": 94.125
+    },
+    {
+     "w": "far.",
+     "start": 94.125,
+     "end": 94.485
+    }
+   ]
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, you judge the work: expected outcomes and constraints, automated scanning tools for signals, root causes like reasoning errors or tool misuse, and better instructions afterwards.",
+   "start": 95.442,
+   "end": 109.819,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 95.442,
+     "end": 95.862
+    },
+    {
+     "w": "you",
+     "start": 96.262,
+     "end": 96.442
+    },
+    {
+     "w": "judge",
+     "start": 96.442,
+     "end": 96.682
+    },
+    {
+     "w": "the",
+     "start": 96.682,
+     "end": 96.982
+    },
+    {
+     "w": "work:",
+     "start": 96.982,
+     "end": 97.322
+    },
+    {
+     "w": "expected",
+     "start": 97.722,
+     "end": 98.202
+    },
+    {
+     "w": "outcomes",
+     "start": 98.202,
+     "end": 98.842
+    },
+    {
+     "w": "and",
+     "start": 98.842,
+     "end": 99.282
+    },
+    {
+     "w": "constraints,",
+     "start": 99.282,
+     "end": 99.842
+    },
+    {
+     "w": "automated",
+     "start": 100.642,
+     "end": 101.042
+    },
+    {
+     "w": "scanning",
+     "start": 101.042,
+     "end": 101.482
+    },
+    {
+     "w": "tools",
+     "start": 101.482,
+     "end": 101.922
+    },
+    {
+     "w": "for",
+     "start": 101.922,
+     "end": 102.242
+    },
+    {
+     "w": "signals,",
+     "start": 102.242,
+     "end": 102.662
+    },
+    {
+     "w": "root",
+     "start": 103.502,
+     "end": 103.582
+    },
+    {
+     "w": "causes",
+     "start": 103.582,
+     "end": 103.982
+    },
+    {
+     "w": "like",
+     "start": 103.982,
+     "end": 104.442
+    },
+    {
+     "w": "reasoning",
+     "start": 104.442,
+     "end": 104.882
+    },
+    {
+     "w": "errors",
+     "start": 104.882,
+     "end": 105.362
+    },
+    {
+     "w": "or",
+     "start": 105.362,
+     "end": 106.062
+    },
+    {
+     "w": "tool",
+     "start": 106.062,
+     "end": 106.342
+    },
+    {
+     "w": "misuse,",
+     "start": 106.342,
+     "end": 106.782
+    },
+    {
+     "w": "and",
+     "start": 106.782,
+     "end": 107.602
+    },
+    {
+     "w": "better",
+     "start": 107.602,
+     "end": 107.922
+    },
+    {
+     "w": "instructions",
+     "start": 107.922,
+     "end": 108.682
+    },
+    {
+     "w": "afterwards.",
+     "start": 108.682,
+     "end": 109.402
+    }
+   ]
+  },
+  {
+   "id": "a5l1",
+   "text": "When several agents work at once, you pick an orchestration pattern, keep each agent isolated, resolve overlapping changes and contradictions, and recover with rollback or a human in the loop.",
+   "start": 110.619,
+   "end": 123.703,
+   "words": [
+    {
+     "w": "When",
+     "start": 110.619,
+     "end": 110.819
+    },
+    {
+     "w": "several",
+     "start": 110.819,
+     "end": 111.299
+    },
+    {
+     "w": "agents",
+     "start": 111.299,
+     "end": 111.779
+    },
+    {
+     "w": "work",
+     "start": 111.779,
+     "end": 112.219
+    },
+    {
+     "w": "at",
+     "start": 112.219,
+     "end": 112.419
+    },
+    {
+     "w": "once,",
+     "start": 112.419,
+     "end": 112.839
+    },
+    {
+     "w": "you",
+     "start": 113.219,
+     "end": 113.339
+    },
+    {
+     "w": "pick",
+     "start": 113.339,
+     "end": 113.519
+    },
+    {
+     "w": "an",
+     "start": 113.519,
+     "end": 113.679
+    },
+    {
+     "w": "orchestration",
+     "start": 113.679,
+     "end": 114.299
+    },
+    {
+     "w": "pattern,",
+     "start": 114.299,
+     "end": 114.759
+    },
+    {
+     "w": "keep",
+     "start": 115.099,
+     "end": 115.399
+    },
+    {
+     "w": "each",
+     "start": 115.399,
+     "end": 115.739
+    },
+    {
+     "w": "agent",
+     "start": 115.739,
+     "end": 116.159
+    },
+    {
+     "w": "isolated,",
+     "start": 116.159,
+     "end": 116.899
+    },
+    {
+     "w": "resolve",
+     "start": 117.379,
+     "end": 117.739
+    },
+    {
+     "w": "overlapping",
+     "start": 117.739,
+     "end": 118.339
+    },
+    {
+     "w": "changes",
+     "start": 118.339,
+     "end": 118.839
+    },
+    {
+     "w": "and",
+     "start": 118.839,
+     "end": 119.259
+    },
+    {
+     "w": "contradictions,",
+     "start": 119.259,
+     "end": 119.919
+    },
+    {
+     "w": "and",
+     "start": 120.399,
+     "end": 120.559
+    },
+    {
+     "w": "recover",
+     "start": 120.559,
+     "end": 120.899
+    },
+    {
+     "w": "with",
+     "start": 120.899,
+     "end": 121.239
+    },
+    {
+     "w": "rollback",
+     "start": 121.239,
+     "end": 121.819
+    },
+    {
+     "w": "or",
+     "start": 121.819,
+     "end": 122.319
+    },
+    {
+     "w": "a",
+     "start": 122.319,
+     "end": 122.459
+    },
+    {
+     "w": "human",
+     "start": 122.459,
+     "end": 122.719
+    },
+    {
+     "w": "in",
+     "start": 122.719,
+     "end": 123.099
+    },
+    {
+     "w": "the",
+     "start": 123.099,
+     "end": 123.219
+    },
+    {
+     "w": "loop.",
+     "start": 123.219,
+     "end": 123.439
+    }
+   ]
+  },
+  {
+   "id": "a6l1",
+   "text": "And guardrails: classifying actions by risk, blocking anything that breaks security, compliance or responsible AI rules, least privilege access, and only the approvals that really reduce risk.",
+   "start": 124.503,
+   "end": 138.877,
+   "words": [
+    {
+     "w": "And",
+     "start": 124.503,
+     "end": 124.723
+    },
+    {
+     "w": "guardrails:",
+     "start": 124.723,
+     "end": 125.483
+    },
+    {
+     "w": "classifying",
+     "start": 125.823,
+     "end": 126.403
+    },
+    {
+     "w": "actions",
+     "start": 126.403,
+     "end": 126.803
+    },
+    {
+     "w": "by",
+     "start": 126.803,
+     "end": 127.103
+    },
+    {
+     "w": "risk,",
+     "start": 127.103,
+     "end": 127.483
+    },
+    {
+     "w": "blocking",
+     "start": 128.083,
+     "end": 128.203
+    },
+    {
+     "w": "anything",
+     "start": 128.203,
+     "end": 128.703
+    },
+    {
+     "w": "that",
+     "start": 128.703,
+     "end": 129.003
+    },
+    {
+     "w": "breaks",
+     "start": 129.003,
+     "end": 129.283
+    },
+    {
+     "w": "security,",
+     "start": 129.283,
+     "end": 129.923
+    },
+    {
+     "w": "compliance",
+     "start": 130.483,
+     "end": 130.923
+    },
+    {
+     "w": "or",
+     "start": 130.923,
+     "end": 131.563
+    },
+    {
+     "w": "responsible",
+     "start": 131.563,
+     "end": 132.103
+    },
+    {
+     "w": "AI",
+     "start": 132.103,
+     "end": 132.503
+    },
+    {
+     "w": "rules,",
+     "start": 132.503,
+     "end": 132.943
+    },
+    {
+     "w": "least",
+     "start": 133.843,
+     "end": 133.843
+    },
+    {
+     "w": "privilege",
+     "start": 133.843,
+     "end": 134.283
+    },
+    {
+     "w": "access,",
+     "start": 134.283,
+     "end": 134.863
+    },
+    {
+     "w": "and",
+     "start": 134.863,
+     "end": 135.843
+    },
+    {
+     "w": "only",
+     "start": 135.843,
+     "end": 136.183
+    },
+    {
+     "w": "the",
+     "start": 136.183,
+     "end": 136.403
+    },
+    {
+     "w": "approvals",
+     "start": 136.403,
+     "end": 136.783
+    },
+    {
+     "w": "that",
+     "start": 136.783,
+     "end": 137.223
+    },
+    {
+     "w": "really",
+     "start": 137.223,
+     "end": 137.643
+    },
+    {
+     "w": "reduce",
+     "start": 137.643,
+     "end": 138.143
+    },
+    {
+     "w": "risk.",
+     "start": 138.143,
+     "end": 138.523
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is G H six hundred: Developing in Agentic AI Systems.",
+   "start": 139.677,
+   "end": 145.907,
+   "words": [
+    {
+     "w": "The",
+     "start": 139.677,
+     "end": 139.917
+    },
+    {
+     "w": "exam",
+     "start": 139.917,
+     "end": 140.317
+    },
+    {
+     "w": "is",
+     "start": 140.317,
+     "end": 140.717
+    },
+    {
+     "w": "G",
+     "start": 140.768,
+     "end": 141.225
+    },
+    {
+     "w": "H",
+     "start": 141.276,
+     "end": 141.733
+    },
+    {
+     "w": "six",
+     "start": 141.784,
+     "end": 142.241
+    },
+    {
+     "w": "hundred:",
+     "start": 142.292,
+     "end": 142.749
+    },
+    {
+     "w": "Developing",
+     "start": 143.257,
+     "end": 143.637
+    },
+    {
+     "w": "in",
+     "start": 143.637,
+     "end": 143.997
+    },
+    {
+     "w": "Agentic",
+     "start": 143.997,
+     "end": 144.617
+    },
+    {
+     "w": "AI",
+     "start": 144.617,
+     "end": 144.977
+    },
+    {
+     "w": "Systems.",
+     "start": 144.977,
+     "end": 145.517
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the GitHub Certified Agentic AI Developer certification, with GitHub as the place where every agent's work is controlled and recorded.",
+   "start": 146.257,
+   "end": 156.555,
+   "words": [
+    {
+     "w": "It",
+     "start": 146.257,
+     "end": 146.457
+    },
+    {
+     "w": "leads",
+     "start": 146.457,
+     "end": 146.757
+    },
+    {
+     "w": "to",
+     "start": 146.757,
+     "end": 147.137
+    },
+    {
+     "w": "the",
+     "start": 147.137,
+     "end": 147.317
+    },
+    {
+     "w": "GitHub",
+     "start": 147.317,
+     "end": 147.677
+    },
+    {
+     "w": "Certified",
+     "start": 147.677,
+     "end": 148.457
+    },
+    {
+     "w": "Agentic",
+     "start": 148.457,
+     "end": 149.217
+    },
+    {
+     "w": "AI",
+     "start": 149.217,
+     "end": 149.597
+    },
+    {
+     "w": "Developer",
+     "start": 149.597,
+     "end": 150.177
+    },
+    {
+     "w": "certification,",
+     "start": 150.177,
+     "end": 151.057
+    },
+    {
+     "w": "with",
+     "start": 151.057,
+     "end": 151.937
+    },
+    {
+     "w": "GitHub",
+     "start": 151.937,
+     "end": 152.377
+    },
+    {
+     "w": "as",
+     "start": 152.377,
+     "end": 152.737
+    },
+    {
+     "w": "the",
+     "start": 152.737,
+     "end": 152.937
+    },
+    {
+     "w": "place",
+     "start": 152.937,
+     "end": 153.177
+    },
+    {
+     "w": "where",
+     "start": 153.177,
+     "end": 153.537
+    },
+    {
+     "w": "every",
+     "start": 153.537,
+     "end": 153.857
+    },
+    {
+     "w": "agent's",
+     "start": 153.857,
+     "end": 154.457
+    },
+    {
+     "w": "work",
+     "start": 154.457,
+     "end": 154.657
+    },
+    {
+     "w": "is",
+     "start": 154.657,
+     "end": 154.937
+    },
+    {
+     "w": "controlled",
+     "start": 154.937,
+     "end": 155.397
+    },
+    {
+     "w": "and",
+     "start": 155.397,
+     "end": 155.837
+    },
+    {
+     "w": "recorded.",
+     "start": 155.837,
+     "end": 156.297
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "start": 156.905,
+   "end": 160.461,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 156.905,
+     "end": 157.745
+    },
+    {
+     "w": "official",
+     "start": 157.745,
+     "end": 158.125
+    },
+    {
+     "w": "course",
+     "start": 158.125,
+     "end": 158.705
+    },
+    {
+     "w": "for",
+     "start": 158.705,
+     "end": 158.965
+    },
+    {
+     "w": "it",
+     "start": 158.965,
+     "end": 159.245
+    },
+    {
+     "w": "takes",
+     "start": 159.245,
+     "end": 159.665
+    },
+    {
+     "w": "one",
+     "start": 159.665,
+     "end": 160.005
+    },
+    {
+     "w": "day.",
+     "start": 160.005,
+     "end": 160.305
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want AI agents on your team that move fast and stay accountable, this is your exam.",
+   "start": 161.261,
+   "end": 169.431,
+   "words": [
+    {
+     "w": "So",
+     "start": 161.261,
+     "end": 161.661
+    },
+    {
+     "w": "if",
+     "start": 162.021,
+     "end": 162.381
+    },
+    {
+     "w": "you",
+     "start": 162.381,
+     "end": 162.581
+    },
+    {
+     "w": "want",
+     "start": 162.581,
+     "end": 162.861
+    },
+    {
+     "w": "AI",
+     "start": 162.861,
+     "end": 163.341
+    },
+    {
+     "w": "agents",
+     "start": 163.341,
+     "end": 163.781
+    },
+    {
+     "w": "on",
+     "start": 163.781,
+     "end": 164.121
+    },
+    {
+     "w": "your",
+     "start": 164.121,
+     "end": 164.321
+    },
+    {
+     "w": "team",
+     "start": 164.321,
+     "end": 164.701
+    },
+    {
+     "w": "that",
+     "start": 164.701,
+     "end": 165.261
+    },
+    {
+     "w": "move",
+     "start": 165.261,
+     "end": 165.561
+    },
+    {
+     "w": "fast",
+     "start": 165.561,
+     "end": 165.961
+    },
+    {
+     "w": "and",
+     "start": 165.961,
+     "end": 166.301
+    },
+    {
+     "w": "stay",
+     "start": 166.301,
+     "end": 166.601
+    },
+    {
+     "w": "accountable,",
+     "start": 166.601,
+     "end": 167.201
+    },
+    {
+     "w": "this",
+     "start": 167.901,
+     "end": 168.161
+    },
+    {
+     "w": "is",
+     "start": 168.161,
+     "end": 168.441
+    },
+    {
+     "w": "your",
+     "start": 168.441,
+     "end": 168.701
+    },
+    {
+     "w": "exam.",
+     "start": 168.701,
+     "end": 169.161
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 169.781,
+   "end": 178.08,
+   "words": [
+    {
+     "w": "Our",
+     "start": 169.781,
+     "end": 170.041
+    },
+    {
+     "w": "full",
+     "start": 170.041,
+     "end": 170.341
+    },
+    {
+     "w": "course",
+     "start": 170.341,
+     "end": 170.721
+    },
+    {
+     "w": "on",
+     "start": 170.721,
+     "end": 170.981
+    },
+    {
+     "w": "it",
+     "start": 170.981,
+     "end": 171.161
+    },
+    {
+     "w": "is",
+     "start": 171.161,
+     "end": 171.381
+    },
+    {
+     "w": "coming",
+     "start": 171.381,
+     "end": 171.641
+    },
+    {
+     "w": "soon",
+     "start": 171.641,
+     "end": 172.021
+    },
+    {
+     "w": "on",
+     "start": 172.021,
+     "end": 172.361
+    },
+    {
+     "w": "our",
+     "start": 172.361,
+     "end": 172.621
+    },
+    {
+     "w": "YouTube",
+     "start": 172.621,
+     "end": 172.941
+    },
+    {
+     "w": "channel.",
+     "start": 172.941,
+     "end": 173.381
+    },
+    {
+     "w": "Subscribe,",
+     "start": 173.921,
+     "end": 174.281
+    },
+    {
+     "w": "stay",
+     "start": 174.681,
+     "end": 174.941
+    },
+    {
+     "w": "tuned,",
+     "start": 174.941,
+     "end": 175.261
+    },
+    {
+     "w": "and",
+     "start": 175.261,
+     "end": 175.681
+    },
+    {
+     "w": "hit",
+     "start": 175.681,
+     "end": 175.901
+    },
+    {
+     "w": "the",
+     "start": 175.901,
+     "end": 176.101
+    },
+    {
+     "w": "bell",
+     "start": 176.101,
+     "end": 176.321
+    },
+    {
+     "w": "icon",
+     "start": 176.321,
+     "end": 176.681
+    },
+    {
+     "w": "for",
+     "start": 176.681,
+     "end": 177.021
+    },
+    {
+     "w": "early",
+     "start": 177.021,
+     "end": 177.361
+    },
+    {
+     "w": "access.",
+     "start": 177.361,
+     "end": 177.781
+    }
+   ]
+  }
+ ]
+}
