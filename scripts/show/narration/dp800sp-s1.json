@@ -1,0 +1,23 @@
+{
+ "film": "dp800sp-s1",
+ "about": "dp800sp illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "In a city of brass and steam, an inventor keeps the Grand Archive: an engine that stores every record the city owns."
+  },
+  {
+   "id": "l2",
+   "text": "Now she wants it to understand what it stores. Building that kind of engine is Microsoft's exam D P eight hundred, for the SQL AI Developer.",
+   "words": "Now she wants it to understand what it stores. Building that kind of engine is Microsoft's exam DP-800, for the SQL AI Developer."
+  }
+ ]
+}

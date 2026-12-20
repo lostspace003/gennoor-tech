@@ -1,0 +1,23 @@
+{
+ "film": "dp800sp-s5",
+ "about": "dp800sp illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's D P eight hundred. It leads to Microsoft's SQL AI Developer Associate certification, and Microsoft's official course runs for three days.",
+   "words": "That's DP-800. It leads to Microsoft's SQL AI Developer Associate certification, and Microsoft's official course runs for three days."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

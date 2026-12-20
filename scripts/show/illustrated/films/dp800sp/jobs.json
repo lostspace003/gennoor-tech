@@ -1,0 +1,106 @@
+{
+ "style": "Rich steampunk illustration in a detailed painted graphic-novel style: polished brass, copper and dark teal, warm gaslight glow, fine ink linework, gears, rivets and wisps of steam. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_engine",
+   "size": "1536x1024",
+   "prompt": "A grand Victorian engine room: brass pipes and pressure gauges along the edges, riveted copper panels, dark polished wood, warm gaslight, the middle of the room open and uncluttered. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "inventor",
+   "size": "1024x1536",
+   "prompt": "A confident young Victorian inventor woman, full body, standing and facing the viewer: brass goggles pushed up on her hair, a leather apron over a teal waistcoat, rolled sleeves, a big wrench in one hand. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "archive",
+   "size": "1536x1024",
+   "prompt": "The Grand Archive: a huge brass engine-cabinet with hundreds of tiny drawers, turning gears, pipes, dials and a puff of steam on top. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "city",
+   "size": "1536x1024",
+   "prompt": "A compact cluster of steampunk city towers, chimneys and clock towers, with a small airship floating above. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tablesA",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a brass cabinet glowing warm with lit vacuum tubes; in the middle a tall cabinet with a big clock on top and stacked older copies of drawers behind it; on the right a thick ledger book bound shut with chains and a wax seal. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tablesB",
+   "size": "1536x1024",
+   "prompt": "Two separate objects side by side, well apart: on the left a corkboard with brass pins joined by red strings in a web; on the right a set of brass boxes nested one inside another, lids open. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "automata",
+   "size": "1536x1024",
+   "prompt": "A chain of brass machinery: a lever pulls a chain that turns a gear that lifts a little hammer that rings a bell, all moving by itself. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tools3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a brass adding machine printing a long paper tape; in the middle a brass sorting stencil letting only some punched cards through; on the right a large magnifying glass over a smudged name card. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "copilot",
+   "size": "1536x1024",
+   "prompt": "A small friendly brass robot assistant sitting at a drafting table, a pneumatic brass tube running from the table off to the side. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "guards3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a sealed brass capsule locked with a combination dial; in the middle a printed card with some lines hidden behind small sliding brass shutters; on the right a row of brass mailboxes, each with its own keyhole. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pipes",
+   "size": "1536x1024",
+   "prompt": "A tangle of brass pipes with two valves jammed hard against each other, steam leaking out, and a large pressure gauge with its needle in the red. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "conveyor",
+   "size": "1536x1024",
+   "prompt": "Wooden crates riding on a conveyor belt through a brass inspection station with a big magnifying lens and a stamping arm. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tubes",
+   "size": "1536x1024",
+   "prompt": "A brass service counter with many pneumatic tubes leading out from it in different directions, capsules whooshing through them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "chunks",
+   "size": "1024x1024",
+   "prompt": "A brass paper guillotine slicing a long scroll of writing into neat cards that pile up beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "embed",
+   "size": "1536x1024",
+   "prompt": "A brass machine with a slot: a written card goes in one side and a long punched tape full of holes comes out the other. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "orrery",
+   "size": "1536x1024",
+   "prompt": "A brass orrery-like star chart where small cards float as glowing points on wires, similar cards gathered close together in clusters. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scales",
+   "size": "1024x1024",
+   "prompt": "Brass balance scales weighing two stacks of cards, perfectly balanced. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "oracle",
+   "size": "1536x1024",
+   "prompt": "A brass oracle machine with a speaking horn, drawers sliding open behind it, handing an answer card to a curious visitor in a top hat. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A polished brass bell hanging from an ornate iron bracket, swinging. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "inventor_point",
+   "size": "1024x1536",
+   "editFrom": "inventor",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the wrench in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "film": "dp800sp-s4",
+ "about": "dp800sp illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And then, the engine learns meaning."
+  },
+  {
+   "id": "l2",
+   "text": "Documents are cut into chunks, and an AI model turns each chunk into an embedding: a list of numbers that captures what it means."
+  },
+  {
+   "id": "l3",
+   "text": "Vector search finds what's close in meaning, full-text search finds the exact words, and hybrid search blends both into one ranking."
+  },
+  {
+   "id": "l4",
+   "text": "At last, the archive answers questions itself: it finds the right passages and hands them to a model, straight from T S Q L. That's retrieval-augmented generation.",
+   "words": "At last, the archive answers questions itself: it finds the right passages and hands them to a model, straight from T-SQL. That's retrieval-augmented generation."
+  }
+ ]
+}
