@@ -1,0 +1,31 @@
+{
+ "film": "az401mm-s2",
+ "about": "az401mm illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts at the planning office."
+  },
+  {
+   "id": "l2",
+   "text": "Azure Boards tracks the work, business goals become measures of success, and you write down what the agents may and may not do."
+  },
+  {
+   "id": "l3",
+   "text": "M C P servers connect GitHub and Azure DevOps, so agents can read the boards and the code.",
+   "words": "MCP servers connect GitHub and Azure DevOps, so agents can read the boards and the code."
+  },
+  {
+   "id": "l4",
+   "text": "Then come the tracks: a branching strategy, branch rules that even Copilot must follow, Git hooks that check code on the way in, and moving repositories from Azure DevOps to GitHub."
+  }
+ ]
+}

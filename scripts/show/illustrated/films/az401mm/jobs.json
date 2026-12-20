@@ -1,0 +1,76 @@
+{
+ "style": "Clean flat vector illustration like a modern transit poster: simple bold shapes, a bright palette of metro-line colours (red, blue, green, yellow, purple, orange) with navy outlines-free shading, soft long shadows, friendly and clear. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "city",
+   "size": "1536x1024",
+   "prompt": "A small modern city skyline with a metro train crossing a bridge in front of it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "train",
+   "size": "1536x1024",
+   "prompt": "A friendly modern metro train seen from the side, three carriages, rounded front, big windows. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer",
+   "size": "1024x1536",
+   "prompt": "A cheerful railway engineer character, full body, standing and facing the viewer: a navy uniform with a bright orange safety vest, a cap, a tablet in one hand. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "plan3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a planning board with columns of blank sticky notes; in the middle an archery target with a small rising chart beside it; on the right a small robot reading a rule book with a checklist. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bridge",
+   "size": "1536x1024",
+   "prompt": "A bridge joining two small islands, each island with a little building, and a small robot walking across with a folder. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "src3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left railway tracks branching apart and joining again; in the middle a small signal box with a guard checking tickets at a barrier; on the right a moving truck carrying boxes. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pipe2",
+   "size": "1536x1024",
+   "prompt": "Two separate objects side by side, well apart: on the left a small robot writing on a long unrolling scroll; on the right a small metro train driven by a little robot. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pack2",
+   "size": "1536x1024",
+   "prompt": "Two separate objects side by side, well apart: on the left neat boxes with coloured tags on a conveyor belt; on the right a railway barrier with a red and green signal light and a train waiting at it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rollout3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left two identical trains side by side on parallel tracks, one blue and one green; in the middle a small yellow canary perched on a railway signal; on the right three rings of small stations around a centre. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "ship2",
+   "size": "1536x1024",
+   "prompt": "Two separate objects side by side, well apart: on the left a row of railway switch levers with little flags, some up and some down; on the right a small red emergency train speeding along an express track with motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "sec3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a small robot wearing an ID badge on a lanyard; in the middle a heavy vault door with a key; on the right a luggage scanner with suitcases passing through it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "watch3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a control desk with screens showing simple line graphs and bar charts; in the middle a big magnifying glass following a dotted path between stations; on the right a friendly robot mechanic fixing a train wheel with a wrench, a warning light above it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A shiny station bell on a bracket. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer_point",
+   "size": "1024x1536",
+   "editFrom": "engineer",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the tablet in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

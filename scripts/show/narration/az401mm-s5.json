@@ -1,0 +1,26 @@
+{
+ "film": "az401mm-s5",
+ "about": "az401mm illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the control room watches it all."
+  },
+  {
+   "id": "l2",
+   "text": "Dashboards show cycle time, lead time and time to recover, and Azure Monitor and Application Insights trace every request."
+  },
+  {
+   "id": "l3",
+   "text": "And the Azure SRE Agent spots trouble in production and helps fix it, before the passengers notice."
+  }
+ ]
+}
