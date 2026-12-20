@@ -1,0 +1,25 @@
+{
+ "film": "gh600k-s8",
+ "narration": "e70678849707125d",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's GH-600. It leads to the GitHub Certified Agentic AI Developer, and Microsoft's official course takes one day.",
+   "heard": "That's GH600. It leads to the GitHub -certified agentic AI developer and Microsoft's official course takes one day.",
+   "words_off": 2
+  }
+ ]
+}

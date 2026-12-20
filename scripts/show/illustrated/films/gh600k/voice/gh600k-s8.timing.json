@@ -1,0 +1,228 @@
+{
+ "film": "gh600k-s8",
+ "duration": 20.653,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's GH-600. It leads to the GitHub Certified Agentic AI Developer, and Microsoft's official course takes one day.",
+   "start": 0.25,
+   "end": 11.154,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.89
+    },
+    {
+     "w": "GH-600.",
+     "start": 0.89,
+     "end": 2.43
+    },
+    {
+     "w": "It",
+     "start": 3.53,
+     "end": 3.75
+    },
+    {
+     "w": "leads",
+     "start": 3.75,
+     "end": 3.99
+    },
+    {
+     "w": "to",
+     "start": 3.99,
+     "end": 4.31
+    },
+    {
+     "w": "the",
+     "start": 4.31,
+     "end": 4.45
+    },
+    {
+     "w": "GitHub",
+     "start": 4.45,
+     "end": 4.83
+    },
+    {
+     "w": "Certified",
+     "start": 4.83,
+     "end": 5.69
+    },
+    {
+     "w": "Agentic",
+     "start": 5.69,
+     "end": 6.41
+    },
+    {
+     "w": "AI",
+     "start": 6.41,
+     "end": 6.79
+    },
+    {
+     "w": "Developer,",
+     "start": 6.79,
+     "end": 7.31
+    },
+    {
+     "w": "and",
+     "start": 7.61,
+     "end": 8.03
+    },
+    {
+     "w": "Microsoft's",
+     "start": 8.03,
+     "end": 8.89
+    },
+    {
+     "w": "official",
+     "start": 8.89,
+     "end": 9.21
+    },
+    {
+     "w": "course",
+     "start": 9.21,
+     "end": 9.85
+    },
+    {
+     "w": "takes",
+     "start": 9.85,
+     "end": 10.27
+    },
+    {
+     "w": "one",
+     "start": 10.27,
+     "end": 10.69
+    },
+    {
+     "w": "day.",
+     "start": 10.69,
+     "end": 10.97
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 11.504,
+   "end": 19.803,
+   "words": [
+    {
+     "w": "Our",
+     "start": 11.504,
+     "end": 11.764
+    },
+    {
+     "w": "full",
+     "start": 11.764,
+     "end": 12.064
+    },
+    {
+     "w": "course",
+     "start": 12.064,
+     "end": 12.444
+    },
+    {
+     "w": "on",
+     "start": 12.444,
+     "end": 12.704
+    },
+    {
+     "w": "it",
+     "start": 12.704,
+     "end": 12.884
+    },
+    {
+     "w": "is",
+     "start": 12.884,
+     "end": 13.104
+    },
+    {
+     "w": "coming",
+     "start": 13.104,
+     "end": 13.364
+    },
+    {
+     "w": "soon",
+     "start": 13.364,
+     "end": 13.744
+    },
+    {
+     "w": "on",
+     "start": 13.744,
+     "end": 14.084
+    },
+    {
+     "w": "our",
+     "start": 14.084,
+     "end": 14.344
+    },
+    {
+     "w": "YouTube",
+     "start": 14.344,
+     "end": 14.664
+    },
+    {
+     "w": "channel.",
+     "start": 14.664,
+     "end": 15.104
+    },
+    {
+     "w": "Subscribe,",
+     "start": 15.644,
+     "end": 16.004
+    },
+    {
+     "w": "stay",
+     "start": 16.404,
+     "end": 16.664
+    },
+    {
+     "w": "tuned,",
+     "start": 16.664,
+     "end": 16.984
+    },
+    {
+     "w": "and",
+     "start": 16.984,
+     "end": 17.404
+    },
+    {
+     "w": "hit",
+     "start": 17.404,
+     "end": 17.624
+    },
+    {
+     "w": "the",
+     "start": 17.624,
+     "end": 17.824
+    },
+    {
+     "w": "bell",
+     "start": 17.824,
+     "end": 18.044
+    },
+    {
+     "w": "icon",
+     "start": 18.044,
+     "end": 18.404
+    },
+    {
+     "w": "for",
+     "start": 18.404,
+     "end": 18.744
+    },
+    {
+     "w": "early",
+     "start": 18.744,
+     "end": 19.084
+    },
+    {
+     "w": "access.",
+     "start": 19.084,
+     "end": 19.504
+    }
+   ]
+  }
+ ]
+}
