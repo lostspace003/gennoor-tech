@@ -1,0 +1,248 @@
+{
+ "film": "ab250nc-s5",
+ "duration": 23.165,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-250. It leads to Microsoft's Dynamics 365 Contact Center AI Engineer Associate certification, and Microsoft's official course runs for three days.",
+   "start": 0.25,
+   "end": 13.666,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.75
+    },
+    {
+     "w": "AB-250.",
+     "start": 0.837,
+     "end": 1.62
+    },
+    {
+     "w": "It",
+     "start": 2.49,
+     "end": 2.71
+    },
+    {
+     "w": "leads",
+     "start": 2.71,
+     "end": 2.95
+    },
+    {
+     "w": "to",
+     "start": 2.95,
+     "end": 3.25
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.25,
+     "end": 4.11
+    },
+    {
+     "w": "Dynamics",
+     "start": 4.11,
+     "end": 4.39
+    },
+    {
+     "w": "365",
+     "start": 4.39,
+     "end": 5.45
+    },
+    {
+     "w": "Contact",
+     "start": 5.45,
+     "end": 6.15
+    },
+    {
+     "w": "Center",
+     "start": 6.15,
+     "end": 6.71
+    },
+    {
+     "w": "AI",
+     "start": 7.37,
+     "end": 7.79
+    },
+    {
+     "w": "Engineer",
+     "start": 7.79,
+     "end": 8.31
+    },
+    {
+     "w": "Associate",
+     "start": 8.31,
+     "end": 8.95
+    },
+    {
+     "w": "certification,",
+     "start": 8.95,
+     "end": 9.61
+    },
+    {
+     "w": "and",
+     "start": 10.39,
+     "end": 10.45
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.45,
+     "end": 11.27
+    },
+    {
+     "w": "official",
+     "start": 11.27,
+     "end": 11.55
+    },
+    {
+     "w": "course",
+     "start": 11.55,
+     "end": 12.11
+    },
+    {
+     "w": "runs",
+     "start": 12.11,
+     "end": 12.59
+    },
+    {
+     "w": "for",
+     "start": 12.59,
+     "end": 12.87
+    },
+    {
+     "w": "three",
+     "start": 12.87,
+     "end": 13.11
+    },
+    {
+     "w": "days.",
+     "start": 13.11,
+     "end": 13.33
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 14.016,
+   "end": 22.315,
+   "words": [
+    {
+     "w": "Our",
+     "start": 14.016,
+     "end": 14.276
+    },
+    {
+     "w": "full",
+     "start": 14.276,
+     "end": 14.576
+    },
+    {
+     "w": "course",
+     "start": 14.576,
+     "end": 14.956
+    },
+    {
+     "w": "on",
+     "start": 14.956,
+     "end": 15.216
+    },
+    {
+     "w": "it",
+     "start": 15.216,
+     "end": 15.376
+    },
+    {
+     "w": "is",
+     "start": 15.376,
+     "end": 15.616
+    },
+    {
+     "w": "coming",
+     "start": 15.616,
+     "end": 15.856
+    },
+    {
+     "w": "soon",
+     "start": 15.856,
+     "end": 16.256
+    },
+    {
+     "w": "on",
+     "start": 16.256,
+     "end": 16.596
+    },
+    {
+     "w": "our",
+     "start": 16.596,
+     "end": 16.856
+    },
+    {
+     "w": "YouTube",
+     "start": 16.856,
+     "end": 17.176
+    },
+    {
+     "w": "channel.",
+     "start": 17.176,
+     "end": 17.616
+    },
+    {
+     "w": "Subscribe,",
+     "start": 18.156,
+     "end": 18.516
+    },
+    {
+     "w": "stay",
+     "start": 18.936,
+     "end": 19.176
+    },
+    {
+     "w": "tuned,",
+     "start": 19.176,
+     "end": 19.496
+    },
+    {
+     "w": "and",
+     "start": 19.496,
+     "end": 19.936
+    },
+    {
+     "w": "hit",
+     "start": 19.936,
+     "end": 20.116
+    },
+    {
+     "w": "the",
+     "start": 20.116,
+     "end": 20.336
+    },
+    {
+     "w": "bell",
+     "start": 20.336,
+     "end": 20.556
+    },
+    {
+     "w": "icon",
+     "start": 20.556,
+     "end": 20.916
+    },
+    {
+     "w": "for",
+     "start": 20.916,
+     "end": 21.256
+    },
+    {
+     "w": "early",
+     "start": 21.256,
+     "end": 21.596
+    },
+    {
+     "w": "access.",
+     "start": 21.596,
+     "end": 22.016
+    }
+   ]
+  }
+ ]
+}
