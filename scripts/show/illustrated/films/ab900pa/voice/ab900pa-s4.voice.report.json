@@ -1,0 +1,33 @@
+{
+ "film": "ab900pa-s4",
+ "narration": "baece9d108585576",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 3,
+  "l4": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "You compare a monthly Copilot licence with paying as you go, assign licences, and follow usage with Copilot Analytics.",
+   "heard": "You compare a monthly copilot license with paying as you go, assign licenses and follow usage with Copilot Analytics.",
+   "words_off": 2
+  },
+  {
+   "line": "l3",
+   "text": "You know when Researcher, Analyst or a custom agent fits the job, and you approve, share and monitor agents across the admin centres.",
+   "heard": "You know when researcher, analyst or a custom agent fits the job and you approve, share and monitor agents across the admin centers.",
+   "words_off": 1
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "film": "ab900pa-s4",
+ "duration": 29.476,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, the day to day.",
+   "start": 0.25,
+   "end": 2.66,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "finally,",
+     "start": 0.43,
+     "end": 0.95
+    },
+    {
+     "w": "the",
+     "start": 0.95,
+     "end": 1.65
+    },
+    {
+     "w": "day",
+     "start": 1.65,
+     "end": 1.95
+    },
+    {
+     "w": "to",
+     "start": 1.95,
+     "end": 2.23
+    },
+    {
+     "w": "day.",
+     "start": 2.23,
+     "end": 2.51
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You compare a monthly Copilot licence with paying as you go, assign licences, and follow usage with Copilot Analytics.",
+   "start": 3.01,
+   "end": 12.072,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.01,
+     "end": 3.21
+    },
+    {
+     "w": "compare",
+     "start": 3.21,
+     "end": 3.69
+    },
+    {
+     "w": "a",
+     "start": 3.69,
+     "end": 4.07
+    },
+    {
+     "w": "monthly",
+     "start": 4.07,
+     "end": 4.43
+    },
+    {
+     "w": "Copilot",
+     "start": 4.43,
+     "end": 5.09
+    },
+    {
+     "w": "licence",
+     "start": 5.09,
+     "end": 5.59
+    },
+    {
+     "w": "with",
+     "start": 5.59,
+     "end": 6.03
+    },
+    {
+     "w": "paying",
+     "start": 6.03,
+     "end": 6.31
+    },
+    {
+     "w": "as",
+     "start": 6.31,
+     "end": 6.65
+    },
+    {
+     "w": "you",
+     "start": 6.65,
+     "end": 6.81
+    },
+    {
+     "w": "go,",
+     "start": 6.81,
+     "end": 7.29
+    },
+    {
+     "w": "assign",
+     "start": 7.57,
+     "end": 7.89
+    },
+    {
+     "w": "licences,",
+     "start": 7.89,
+     "end": 8.43
+    },
+    {
+     "w": "and",
+     "start": 8.43,
+     "end": 9.19
+    },
+    {
+     "w": "follow",
+     "start": 9.19,
+     "end": 9.55
+    },
+    {
+     "w": "usage",
+     "start": 9.55,
+     "end": 10.05
+    },
+    {
+     "w": "with",
+     "start": 10.05,
+     "end": 10.53
+    },
+    {
+     "w": "Copilot",
+     "start": 10.53,
+     "end": 11.11
+    },
+    {
+     "w": "Analytics.",
+     "start": 11.11,
+     "end": 11.61
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You know when Researcher, Analyst or a custom agent fits the job, and you approve, share and monitor agents across the admin centres.",
+   "start": 12.422,
+   "end": 22.843,
+   "words": [
+    {
+     "w": "You",
+     "start": 12.422,
+     "end": 12.662
+    },
+    {
+     "w": "know",
+     "start": 12.662,
+     "end": 12.962
+    },
+    {
+     "w": "when",
+     "start": 12.962,
+     "end": 13.602
+    },
+    {
+     "w": "Researcher,",
+     "start": 13.602,
+     "end": 14.122
+    },
+    {
+     "w": "Analyst",
+     "start": 14.642,
+     "end": 15.022
+    },
+    {
+     "w": "or",
+     "start": 15.022,
+     "end": 15.522
+    },
+    {
+     "w": "a",
+     "start": 15.522,
+     "end": 15.662
+    },
+    {
+     "w": "custom",
+     "start": 15.662,
+     "end": 15.982
+    },
+    {
+     "w": "agent",
+     "start": 15.982,
+     "end": 16.442
+    },
+    {
+     "w": "fits",
+     "start": 16.442,
+     "end": 17.042
+    },
+    {
+     "w": "the",
+     "start": 17.042,
+     "end": 17.342
+    },
+    {
+     "w": "job,",
+     "start": 17.342,
+     "end": 17.622
+    },
+    {
+     "w": "and",
+     "start": 17.622,
+     "end": 18.242
+    },
+    {
+     "w": "you",
+     "start": 18.242,
+     "end": 18.402
+    },
+    {
+     "w": "approve,",
+     "start": 18.402,
+     "end": 18.902
+    },
+    {
+     "w": "share",
+     "start": 19.222,
+     "end": 19.662
+    },
+    {
+     "w": "and",
+     "start": 19.662,
+     "end": 20.022
+    },
+    {
+     "w": "monitor",
+     "start": 20.022,
+     "end": 20.422
+    },
+    {
+     "w": "agents",
+     "start": 20.422,
+     "end": 20.982
+    },
+    {
+     "w": "across",
+     "start": 20.982,
+     "end": 21.442
+    },
+    {
+     "w": "the",
+     "start": 21.442,
+     "end": 21.702
+    },
+    {
+     "w": "admin",
+     "start": 21.702,
+     "end": 22.002
+    },
+    {
+     "w": "centres.",
+     "start": 22.002,
+     "end": 22.462
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Even prompts get looked after: saved, shared, scheduled, and deleted.",
+   "start": 23.193,
+   "end": 28.626,
+   "words": [
+    {
+     "w": "Even",
+     "start": 23.193,
+     "end": 23.553
+    },
+    {
+     "w": "prompts",
+     "start": 23.553,
+     "end": 24.153
+    },
+    {
+     "w": "get",
+     "start": 24.153,
+     "end": 24.613
+    },
+    {
+     "w": "looked",
+     "start": 24.613,
+     "end": 24.913
+    },
+    {
+     "w": "after:",
+     "start": 24.913,
+     "end": 25.413
+    },
+    {
+     "w": "saved,",
+     "start": 25.693,
+     "end": 26.133
+    },
+    {
+     "w": "shared,",
+     "start": 26.433,
+     "end": 26.833
+    },
+    {
+     "w": "scheduled,",
+     "start": 27.193,
+     "end": 27.613
+    },
+    {
+     "w": "and",
+     "start": 27.613,
+     "end": 28.033
+    },
+    {
+     "w": "deleted.",
+     "start": 28.033,
+     "end": 28.393
+    }
+   ]
+  }
+ ]
+}
