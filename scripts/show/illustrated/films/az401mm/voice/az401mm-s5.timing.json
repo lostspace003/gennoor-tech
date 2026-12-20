@@ -1,0 +1,246 @@
+{
+ "film": "az401mm-s5",
+ "duration": 22.21,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the control room watches it all.",
+   "start": 0.25,
+   "end": 3.032,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "the",
+     "start": 0.59,
+     "end": 0.77
+    },
+    {
+     "w": "control",
+     "start": 0.77,
+     "end": 1.23
+    },
+    {
+     "w": "room",
+     "start": 1.23,
+     "end": 1.61
+    },
+    {
+     "w": "watches",
+     "start": 1.61,
+     "end": 2.03
+    },
+    {
+     "w": "it",
+     "start": 2.03,
+     "end": 2.43
+    },
+    {
+     "w": "all.",
+     "start": 2.43,
+     "end": 2.81
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Dashboards show cycle time, lead time and time to recover, and Azure Monitor and Application Insights trace every request.",
+   "start": 3.382,
+   "end": 12.819,
+   "words": [
+    {
+     "w": "Dashboards",
+     "start": 3.382,
+     "end": 4.022
+    },
+    {
+     "w": "show",
+     "start": 4.022,
+     "end": 4.422
+    },
+    {
+     "w": "cycle",
+     "start": 4.422,
+     "end": 4.862
+    },
+    {
+     "w": "time,",
+     "start": 4.862,
+     "end": 5.522
+    },
+    {
+     "w": "lead",
+     "start": 5.762,
+     "end": 5.962
+    },
+    {
+     "w": "time",
+     "start": 5.962,
+     "end": 6.382
+    },
+    {
+     "w": "and",
+     "start": 6.682,
+     "end": 6.782
+    },
+    {
+     "w": "time",
+     "start": 6.782,
+     "end": 7.002
+    },
+    {
+     "w": "to",
+     "start": 7.002,
+     "end": 7.262
+    },
+    {
+     "w": "recover,",
+     "start": 7.262,
+     "end": 7.642
+    },
+    {
+     "w": "and",
+     "start": 8.302,
+     "end": 8.382
+    },
+    {
+     "w": "Azure",
+     "start": 8.382,
+     "end": 8.802
+    },
+    {
+     "w": "Monitor",
+     "start": 8.802,
+     "end": 9.262
+    },
+    {
+     "w": "and",
+     "start": 9.262,
+     "end": 9.682
+    },
+    {
+     "w": "Application",
+     "start": 9.682,
+     "end": 10.202
+    },
+    {
+     "w": "Insights",
+     "start": 10.202,
+     "end": 11.122
+    },
+    {
+     "w": "trace",
+     "start": 11.122,
+     "end": 11.522
+    },
+    {
+     "w": "every",
+     "start": 11.522,
+     "end": 12.082
+    },
+    {
+     "w": "request.",
+     "start": 12.082,
+     "end": 12.462
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "And the Azure SRE Agent spots trouble in production and helps fix it, before the passengers notice.",
+   "start": 13.169,
+   "end": 21.36,
+   "words": [
+    {
+     "w": "And",
+     "start": 13.169,
+     "end": 13.369
+    },
+    {
+     "w": "the",
+     "start": 13.369,
+     "end": 13.489
+    },
+    {
+     "w": "Azure",
+     "start": 13.489,
+     "end": 14.009
+    },
+    {
+     "w": "SRE",
+     "start": 14.009,
+     "end": 14.869
+    },
+    {
+     "w": "Agent",
+     "start": 14.869,
+     "end": 15.449
+    },
+    {
+     "w": "spots",
+     "start": 15.449,
+     "end": 16.129
+    },
+    {
+     "w": "trouble",
+     "start": 16.129,
+     "end": 16.609
+    },
+    {
+     "w": "in",
+     "start": 16.609,
+     "end": 16.989
+    },
+    {
+     "w": "production",
+     "start": 16.989,
+     "end": 17.429
+    },
+    {
+     "w": "and",
+     "start": 17.429,
+     "end": 18.109
+    },
+    {
+     "w": "helps",
+     "start": 18.109,
+     "end": 18.409
+    },
+    {
+     "w": "fix",
+     "start": 18.409,
+     "end": 18.729
+    },
+    {
+     "w": "it,",
+     "start": 18.729,
+     "end": 19.109
+    },
+    {
+     "w": "before",
+     "start": 19.109,
+     "end": 19.789
+    },
+    {
+     "w": "the",
+     "start": 19.789,
+     "end": 19.989
+    },
+    {
+     "w": "passengers",
+     "start": 19.989,
+     "end": 20.449
+    },
+    {
+     "w": "notice.",
+     "start": 20.449,
+     "end": 20.929
+    }
+   ]
+  }
+ ]
+}
