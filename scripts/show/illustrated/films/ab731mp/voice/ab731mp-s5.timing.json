@@ -1,0 +1,223 @@
+{
+ "film": "ab731mp-s5",
+ "duration": 19.602,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-731. It leads to Microsoft's AI Transformation Leader certification, and Microsoft's official course takes one day.",
+   "start": 0.25,
+   "end": 10.103,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.75
+    },
+    {
+     "w": "AB-731.",
+     "start": 0.855,
+     "end": 1.8
+    },
+    {
+     "w": "It",
+     "start": 2.85,
+     "end": 3.09
+    },
+    {
+     "w": "leads",
+     "start": 3.09,
+     "end": 3.39
+    },
+    {
+     "w": "to",
+     "start": 3.39,
+     "end": 3.81
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.81,
+     "end": 4.65
+    },
+    {
+     "w": "AI",
+     "start": 4.65,
+     "end": 5.09
+    },
+    {
+     "w": "Transformation",
+     "start": 5.09,
+     "end": 5.61
+    },
+    {
+     "w": "Leader",
+     "start": 5.61,
+     "end": 6.19
+    },
+    {
+     "w": "certification,",
+     "start": 6.19,
+     "end": 6.83
+    },
+    {
+     "w": "and",
+     "start": 6.83,
+     "end": 7.57
+    },
+    {
+     "w": "Microsoft's",
+     "start": 7.57,
+     "end": 8.29
+    },
+    {
+     "w": "official",
+     "start": 8.29,
+     "end": 8.55
+    },
+    {
+     "w": "course",
+     "start": 8.55,
+     "end": 9.07
+    },
+    {
+     "w": "takes",
+     "start": 9.07,
+     "end": 9.35
+    },
+    {
+     "w": "one",
+     "start": 9.35,
+     "end": 9.71
+    },
+    {
+     "w": "day.",
+     "start": 9.71,
+     "end": 9.95
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 10.453,
+   "end": 18.752,
+   "words": [
+    {
+     "w": "Our",
+     "start": 10.453,
+     "end": 10.713
+    },
+    {
+     "w": "full",
+     "start": 10.713,
+     "end": 11.013
+    },
+    {
+     "w": "course",
+     "start": 11.013,
+     "end": 11.393
+    },
+    {
+     "w": "on",
+     "start": 11.393,
+     "end": 11.653
+    },
+    {
+     "w": "it",
+     "start": 11.653,
+     "end": 11.813
+    },
+    {
+     "w": "is",
+     "start": 11.813,
+     "end": 12.053
+    },
+    {
+     "w": "coming",
+     "start": 12.053,
+     "end": 12.293
+    },
+    {
+     "w": "soon",
+     "start": 12.293,
+     "end": 12.693
+    },
+    {
+     "w": "on",
+     "start": 12.693,
+     "end": 13.033
+    },
+    {
+     "w": "our",
+     "start": 13.033,
+     "end": 13.293
+    },
+    {
+     "w": "YouTube",
+     "start": 13.293,
+     "end": 13.613
+    },
+    {
+     "w": "channel.",
+     "start": 13.613,
+     "end": 14.053
+    },
+    {
+     "w": "Subscribe,",
+     "start": 14.593,
+     "end": 14.953
+    },
+    {
+     "w": "stay",
+     "start": 15.373,
+     "end": 15.613
+    },
+    {
+     "w": "tuned,",
+     "start": 15.613,
+     "end": 15.933
+    },
+    {
+     "w": "and",
+     "start": 15.933,
+     "end": 16.373
+    },
+    {
+     "w": "hit",
+     "start": 16.373,
+     "end": 16.553
+    },
+    {
+     "w": "the",
+     "start": 16.553,
+     "end": 16.773
+    },
+    {
+     "w": "bell",
+     "start": 16.773,
+     "end": 16.993
+    },
+    {
+     "w": "icon",
+     "start": 16.993,
+     "end": 17.353
+    },
+    {
+     "w": "for",
+     "start": 17.353,
+     "end": 17.693
+    },
+    {
+     "w": "early",
+     "start": 17.693,
+     "end": 18.033
+    },
+    {
+     "w": "access.",
+     "start": 18.033,
+     "end": 18.453
+    }
+   ]
+  }
+ ]
+}
