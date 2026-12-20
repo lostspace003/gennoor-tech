@@ -105,7 +105,7 @@ def ribbon(text, size, fill=YEL, rot=-2):
     _c[k] = im.rotate(rot, resample=Image.BICUBIC, expand=True); return _c[k]
 
 
-def area_card(i, w=300, h=112):
+def area_card(i, w=340, h=126):
     """A load on the slab: the area's icon and its short name."""
     k = ('ac', i)
     if k in _c: return _c[k]
@@ -113,11 +113,11 @@ def area_card(i, w=300, h=112):
     im = Image.new('RGBA', (w + 12, h + 14), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((8, 11, w + 8, h + 11), 18, fill=(0, 0, 0, 95))
     d.rounded_rectangle((2, 2, w, h), 18, fill=WHITE, outline=INK, width=5)
-    ic = icon(a['icon'], 88); im.alpha_composite(ic, (14 + (88 - ic.width) // 2, (h - ic.height) // 2 + 2))
-    tx = 112; cw = w - tx - 10
+    ic = icon(a['icon'], 100); im.alpha_composite(ic, (14 + (100 - ic.width) // 2, (h - ic.height) // 2 + 2))
+    tx = 124; cw = w - tx - 12
     words = a['short'].split()
-    lines = [a['short']] if d.textlength(a['short'], font=font(36, 700)) <= cw or len(words) == 1 else [' '.join(words[:len(words) // 2 + len(words) % 2]), ' '.join(words[len(words) // 2 + len(words) % 2:])]
-    size = 36
+    lines = [a['short']] if d.textlength(a['short'], font=font(40, 700)) <= cw or len(words) == 1 else [' '.join(words[:len(words) // 2 + len(words) % 2]), ' '.join(words[len(words) // 2 + len(words) % 2:])]
+    size = 40
     while any(d.textlength(x, font=font(size, 700)) > cw for x in lines): size -= 1
     if len(lines) == 1: d.text((tx, h / 2 + 2), lines[0], font=font(size, 700), fill=INK, anchor='lm')
     else:
@@ -179,7 +179,7 @@ def kicker(over, T, t0, text, y=96, colour=INK):
 
 
 # =====================================================================================
-RS = 430
+RS = 600
 def strain():
     if 'rs' in _c: return _c['rs']
     rs = Image.open(K.ART / 'robot_strain.png').convert('RGBA'); bb = rs.getbbox(); rs = rs.crop(bb)
@@ -198,7 +198,7 @@ def s_joke(T):
         dx, dy = shake(T, x + 0.2, 9); sx += dx; sy += dy
     dx, dy = shake(T, T_IN, 20, 0.6); sx += dx; sy += dy
     if T < T_IN:
-        put(c, art('robot_happy', 520), W / 2, 1050, scale=(1, 1 + 0.012 * math.sin(T * 3.2)))
+        put(c, art("robot_happy", 600), W / 2, 1060, scale=(1, 1 + 0.012 * math.sin(T * 3.2)))
     else:
         rs, seat_off = strain()
         rise = (1 - eob(prog(T, T_IN, 0.5), 1.4)) * 160
@@ -211,8 +211,8 @@ def s_joke(T):
         for i, a in enumerate(areas):
             if T < lands[i] - 0.35: continue
             row, col = divmod(i, per); cols = min(per, len(areas) - row * per)
-            x = W / 2 + (col - (cols - 1) / 2) * 316 + trem
-            y = seat - 2 - row * 116
+            x = W / 2 + (col - (cols - 1) / 2) * 360 + trem
+            y = seat - 2 - row * 130
             p = prog(T, lands[i] - 0.35, 0.5); fall = -(1 - p ** 2) * 800 if p < 1 else 0
             land = prog(T, lands[i] + 0.15, 0.35); sq = 1 - 0.15 * math.sin(math.pi * land) * (1 - land) if 0 < land < 1 else 1
             put(c, area_card(i), x, y + fall, scale=(2 - sq, sq), anchor=(0.5, 1.0), rot=(-1.5, 1, -1)[col % 3] * (1 if row else -1))
