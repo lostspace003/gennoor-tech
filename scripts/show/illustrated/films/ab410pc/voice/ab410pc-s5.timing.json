@@ -1,0 +1,233 @@
+{
+ "film": "ab410pc-s5",
+ "duration": 22.053,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-410. It leads to Microsoft's Intelligent Applications Builder Associate certification, and Microsoft's official course runs for three days.",
+   "start": 0.25,
+   "end": 12.553,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "AB-410.",
+     "start": 0.825,
+     "end": 1.68
+    },
+    {
+     "w": "It",
+     "start": 2.63,
+     "end": 2.81
+    },
+    {
+     "w": "leads",
+     "start": 2.81,
+     "end": 3.07
+    },
+    {
+     "w": "to",
+     "start": 3.07,
+     "end": 3.37
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.37,
+     "end": 4.19
+    },
+    {
+     "w": "Intelligent",
+     "start": 4.19,
+     "end": 4.99
+    },
+    {
+     "w": "Applications",
+     "start": 4.99,
+     "end": 5.89
+    },
+    {
+     "w": "Builder",
+     "start": 5.89,
+     "end": 6.39
+    },
+    {
+     "w": "Associate",
+     "start": 6.39,
+     "end": 7.07
+    },
+    {
+     "w": "certification,",
+     "start": 7.07,
+     "end": 8.13
+    },
+    {
+     "w": "and",
+     "start": 8.13,
+     "end": 9.03
+    },
+    {
+     "w": "Microsoft's",
+     "start": 9.03,
+     "end": 9.95
+    },
+    {
+     "w": "official",
+     "start": 9.95,
+     "end": 10.17
+    },
+    {
+     "w": "course",
+     "start": 10.17,
+     "end": 10.77
+    },
+    {
+     "w": "runs",
+     "start": 10.77,
+     "end": 11.33
+    },
+    {
+     "w": "for",
+     "start": 11.33,
+     "end": 11.69
+    },
+    {
+     "w": "three",
+     "start": 11.69,
+     "end": 11.95
+    },
+    {
+     "w": "days.",
+     "start": 11.95,
+     "end": 12.23
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 12.903,
+   "end": 21.203,
+   "words": [
+    {
+     "w": "Our",
+     "start": 12.903,
+     "end": 13.163
+    },
+    {
+     "w": "full",
+     "start": 13.163,
+     "end": 13.463
+    },
+    {
+     "w": "course",
+     "start": 13.463,
+     "end": 13.843
+    },
+    {
+     "w": "on",
+     "start": 13.843,
+     "end": 14.103
+    },
+    {
+     "w": "it",
+     "start": 14.103,
+     "end": 14.263
+    },
+    {
+     "w": "is",
+     "start": 14.263,
+     "end": 14.503
+    },
+    {
+     "w": "coming",
+     "start": 14.503,
+     "end": 14.743
+    },
+    {
+     "w": "soon",
+     "start": 14.743,
+     "end": 15.143
+    },
+    {
+     "w": "on",
+     "start": 15.143,
+     "end": 15.483
+    },
+    {
+     "w": "our",
+     "start": 15.483,
+     "end": 15.743
+    },
+    {
+     "w": "YouTube",
+     "start": 15.743,
+     "end": 16.063
+    },
+    {
+     "w": "channel.",
+     "start": 16.063,
+     "end": 16.503
+    },
+    {
+     "w": "Subscribe,",
+     "start": 17.043,
+     "end": 17.423
+    },
+    {
+     "w": "stay",
+     "start": 17.823,
+     "end": 18.063
+    },
+    {
+     "w": "tuned,",
+     "start": 18.063,
+     "end": 18.383
+    },
+    {
+     "w": "and",
+     "start": 18.383,
+     "end": 18.803
+    },
+    {
+     "w": "hit",
+     "start": 18.803,
+     "end": 19.023
+    },
+    {
+     "w": "the",
+     "start": 19.023,
+     "end": 19.223
+    },
+    {
+     "w": "bell",
+     "start": 19.223,
+     "end": 19.423
+    },
+    {
+     "w": "icon",
+     "start": 19.423,
+     "end": 19.803
+    },
+    {
+     "w": "for",
+     "start": 19.803,
+     "end": 20.143
+    },
+    {
+     "w": "early",
+     "start": 20.143,
+     "end": 20.483
+    },
+    {
+     "w": "access.",
+     "start": 20.483,
+     "end": 20.903
+    }
+   ]
+  }
+ ]
+}
