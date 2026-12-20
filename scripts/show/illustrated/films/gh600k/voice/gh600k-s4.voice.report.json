@@ -1,0 +1,19 @@
+{
+ "film": "gh600k-s4",
+ "narration": "e11a56666c0e2b86",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1
+ },
+ "imperfect": []
+}

@@ -1,0 +1,271 @@
+{
+ "film": "gh600k-s4",
+ "duration": 19.692,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A long service needs memory.",
+   "start": 0.25,
+   "end": 2.299,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "long",
+     "start": 0.43,
+     "end": 0.67
+    },
+    {
+     "w": "service",
+     "start": 0.67,
+     "end": 1.17
+    },
+    {
+     "w": "needs",
+     "start": 1.17,
+     "end": 1.53
+    },
+    {
+     "w": "memory.",
+     "start": 1.53,
+     "end": 1.97
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "A sticky note for now, a recipe book for later, and a ledger kept outside the kitchen.",
+   "start": 2.649,
+   "end": 8.822,
+   "words": [
+    {
+     "w": "A",
+     "start": 2.649,
+     "end": 2.849
+    },
+    {
+     "w": "sticky",
+     "start": 2.849,
+     "end": 3.089
+    },
+    {
+     "w": "note",
+     "start": 3.089,
+     "end": 3.469
+    },
+    {
+     "w": "for",
+     "start": 3.469,
+     "end": 3.669
+    },
+    {
+     "w": "now,",
+     "start": 3.669,
+     "end": 3.949
+    },
+    {
+     "w": "a",
+     "start": 4.469,
+     "end": 4.529
+    },
+    {
+     "w": "recipe",
+     "start": 4.529,
+     "end": 4.829
+    },
+    {
+     "w": "book",
+     "start": 4.829,
+     "end": 5.209
+    },
+    {
+     "w": "for",
+     "start": 5.209,
+     "end": 5.429
+    },
+    {
+     "w": "later,",
+     "start": 5.429,
+     "end": 5.789
+    },
+    {
+     "w": "and",
+     "start": 5.789,
+     "end": 6.689
+    },
+    {
+     "w": "a",
+     "start": 6.689,
+     "end": 6.929
+    },
+    {
+     "w": "ledger",
+     "start": 6.929,
+     "end": 7.229
+    },
+    {
+     "w": "kept",
+     "start": 7.229,
+     "end": 7.569
+    },
+    {
+     "w": "outside",
+     "start": 7.569,
+     "end": 8.109
+    },
+    {
+     "w": "the",
+     "start": 8.109,
+     "end": 8.349
+    },
+    {
+     "w": "kitchen.",
+     "start": 8.349,
+     "end": 8.529
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Progress and decisions are pinned up where everyone can see them, and if a cook starts drifting from the recipe, you notice, and bring it back.",
+   "start": 9.172,
+   "end": 18.842,
+   "words": [
+    {
+     "w": "Progress",
+     "start": 9.172,
+     "end": 9.652
+    },
+    {
+     "w": "and",
+     "start": 9.652,
+     "end": 10.292
+    },
+    {
+     "w": "decisions",
+     "start": 10.292,
+     "end": 10.732
+    },
+    {
+     "w": "are",
+     "start": 10.732,
+     "end": 11.172
+    },
+    {
+     "w": "pinned",
+     "start": 11.172,
+     "end": 11.412
+    },
+    {
+     "w": "up",
+     "start": 11.412,
+     "end": 11.672
+    },
+    {
+     "w": "where",
+     "start": 11.672,
+     "end": 12.172
+    },
+    {
+     "w": "everyone",
+     "start": 12.172,
+     "end": 12.632
+    },
+    {
+     "w": "can",
+     "start": 12.632,
+     "end": 12.912
+    },
+    {
+     "w": "see",
+     "start": 12.912,
+     "end": 13.152
+    },
+    {
+     "w": "them,",
+     "start": 13.152,
+     "end": 13.452
+    },
+    {
+     "w": "and",
+     "start": 13.452,
+     "end": 13.872
+    },
+    {
+     "w": "if",
+     "start": 13.872,
+     "end": 14.052
+    },
+    {
+     "w": "a",
+     "start": 14.052,
+     "end": 14.192
+    },
+    {
+     "w": "cook",
+     "start": 14.192,
+     "end": 14.452
+    },
+    {
+     "w": "starts",
+     "start": 14.452,
+     "end": 15.012
+    },
+    {
+     "w": "drifting",
+     "start": 15.012,
+     "end": 15.552
+    },
+    {
+     "w": "from",
+     "start": 15.552,
+     "end": 15.892
+    },
+    {
+     "w": "the",
+     "start": 15.892,
+     "end": 16.052
+    },
+    {
+     "w": "recipe,",
+     "start": 16.052,
+     "end": 16.452
+    },
+    {
+     "w": "you",
+     "start": 16.452,
+     "end": 16.912
+    },
+    {
+     "w": "notice,",
+     "start": 16.912,
+     "end": 17.292
+    },
+    {
+     "w": "and",
+     "start": 17.292,
+     "end": 17.932
+    },
+    {
+     "w": "bring",
+     "start": 17.932,
+     "end": 18.132
+    },
+    {
+     "w": "it",
+     "start": 18.132,
+     "end": 18.312
+    },
+    {
+     "w": "back.",
+     "start": 18.312,
+     "end": 18.572
+    }
+   ]
+  }
+ ]
+}
