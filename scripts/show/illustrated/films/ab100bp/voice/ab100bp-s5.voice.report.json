@@ -1,0 +1,35 @@
+{
+ "film": "ab100bp-s5",
+ "narration": "207413bc4ef9d362",
+ "lines": 6,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 1,
+  "l4": 1,
+  "l5": 1,
+  "l6": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Before the doors open, you decide how the agents are tested, and which numbers prove they're ready.",
+   "heard": "Before the doors open, you decide how the agents are tested and which numbers prove they are ready.",
+   "words_off": 2
+  },
+  {
+   "line": "l6",
+   "text": "And when someone slips an agent a sneaky instruction, hoping to trick it, your defences are already there.",
+   "heard": "And when someone slips an agent a sneaky instruction hoping to trick it, your defenses are already there.",
+   "words_off": 1
+  }
+ ]
+}

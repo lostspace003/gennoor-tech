@@ -1,0 +1,475 @@
+{
+ "film": "ab100bp-s5",
+ "duration": 37.537,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then comes opening day.",
+   "start": 0.25,
+   "end": 2.015,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "comes",
+     "start": 0.61,
+     "end": 1.03
+    },
+    {
+     "w": "opening",
+     "start": 1.03,
+     "end": 1.53
+    },
+    {
+     "w": "day.",
+     "start": 1.53,
+     "end": 1.87
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Before the doors open, you decide how the agents are tested, and which numbers prove they're ready.",
+   "start": 2.365,
+   "end": 8.821,
+   "words": [
+    {
+     "w": "Before",
+     "start": 2.365,
+     "end": 2.745
+    },
+    {
+     "w": "the",
+     "start": 2.745,
+     "end": 2.945
+    },
+    {
+     "w": "doors",
+     "start": 2.945,
+     "end": 3.205
+    },
+    {
+     "w": "open,",
+     "start": 3.205,
+     "end": 3.725
+    },
+    {
+     "w": "you",
+     "start": 4.145,
+     "end": 4.345
+    },
+    {
+     "w": "decide",
+     "start": 4.345,
+     "end": 4.765
+    },
+    {
+     "w": "how",
+     "start": 4.765,
+     "end": 5.065
+    },
+    {
+     "w": "the",
+     "start": 5.065,
+     "end": 5.225
+    },
+    {
+     "w": "agents",
+     "start": 5.225,
+     "end": 5.585
+    },
+    {
+     "w": "are",
+     "start": 5.585,
+     "end": 5.865
+    },
+    {
+     "w": "tested,",
+     "start": 5.865,
+     "end": 6.225
+    },
+    {
+     "w": "and",
+     "start": 6.225,
+     "end": 6.825
+    },
+    {
+     "w": "which",
+     "start": 6.825,
+     "end": 7.045
+    },
+    {
+     "w": "numbers",
+     "start": 7.045,
+     "end": 7.505
+    },
+    {
+     "w": "prove",
+     "start": 7.505,
+     "end": 7.945
+    },
+    {
+     "w": "they're",
+     "start": 7.967,
+     "end": 8.165
+    },
+    {
+     "w": "ready.",
+     "start": 8.385,
+     "end": 8.585
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Once they're live, their telemetry shows how each one is doing, so you can tune it.",
+   "start": 9.171,
+   "end": 14.734,
+   "words": [
+    {
+     "w": "Once",
+     "start": 9.171,
+     "end": 9.451
+    },
+    {
+     "w": "they're",
+     "start": 9.451,
+     "end": 9.731
+    },
+    {
+     "w": "live,",
+     "start": 9.731,
+     "end": 10.071
+    },
+    {
+     "w": "their",
+     "start": 10.571,
+     "end": 10.691
+    },
+    {
+     "w": "telemetry",
+     "start": 10.691,
+     "end": 11.211
+    },
+    {
+     "w": "shows",
+     "start": 11.211,
+     "end": 11.611
+    },
+    {
+     "w": "how",
+     "start": 11.611,
+     "end": 12.011
+    },
+    {
+     "w": "each",
+     "start": 12.011,
+     "end": 12.311
+    },
+    {
+     "w": "one",
+     "start": 12.311,
+     "end": 12.551
+    },
+    {
+     "w": "is",
+     "start": 12.551,
+     "end": 12.751
+    },
+    {
+     "w": "doing,",
+     "start": 12.751,
+     "end": 13.091
+    },
+    {
+     "w": "so",
+     "start": 13.431,
+     "end": 13.731
+    },
+    {
+     "w": "you",
+     "start": 13.731,
+     "end": 13.931
+    },
+    {
+     "w": "can",
+     "start": 13.931,
+     "end": 14.111
+    },
+    {
+     "w": "tune",
+     "start": 14.111,
+     "end": 14.351
+    },
+    {
+     "w": "it.",
+     "start": 14.351,
+     "end": 14.591
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Every change travels the same road, from development, to testing, to the real thing.",
+   "start": 15.084,
+   "end": 20.65,
+   "words": [
+    {
+     "w": "Every",
+     "start": 15.084,
+     "end": 15.444
+    },
+    {
+     "w": "change",
+     "start": 15.444,
+     "end": 15.824
+    },
+    {
+     "w": "travels",
+     "start": 15.824,
+     "end": 16.284
+    },
+    {
+     "w": "the",
+     "start": 16.284,
+     "end": 16.604
+    },
+    {
+     "w": "same",
+     "start": 16.604,
+     "end": 16.884
+    },
+    {
+     "w": "road,",
+     "start": 16.884,
+     "end": 17.244
+    },
+    {
+     "w": "from",
+     "start": 17.604,
+     "end": 17.764
+    },
+    {
+     "w": "development,",
+     "start": 17.764,
+     "end": 18.184
+    },
+    {
+     "w": "to",
+     "start": 18.184,
+     "end": 18.764
+    },
+    {
+     "w": "testing,",
+     "start": 18.764,
+     "end": 19.164
+    },
+    {
+     "w": "to",
+     "start": 19.164,
+     "end": 19.724
+    },
+    {
+     "w": "the",
+     "start": 19.724,
+     "end": 19.864
+    },
+    {
+     "w": "real",
+     "start": 19.864,
+     "end": 20.144
+    },
+    {
+     "w": "thing.",
+     "start": 20.144,
+     "end": 20.464
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "Security and governance decide what each agent may touch, and who it may act for.",
+   "start": 21.0,
+   "end": 27.81,
+   "words": [
+    {
+     "w": "Security",
+     "start": 21.0,
+     "end": 21.7
+    },
+    {
+     "w": "and",
+     "start": 21.7,
+     "end": 22.24
+    },
+    {
+     "w": "governance",
+     "start": 22.24,
+     "end": 22.7
+    },
+    {
+     "w": "decide",
+     "start": 22.7,
+     "end": 23.38
+    },
+    {
+     "w": "what",
+     "start": 23.38,
+     "end": 24.06
+    },
+    {
+     "w": "each",
+     "start": 24.06,
+     "end": 24.46
+    },
+    {
+     "w": "agent",
+     "start": 24.46,
+     "end": 24.94
+    },
+    {
+     "w": "may",
+     "start": 24.94,
+     "end": 25.2
+    },
+    {
+     "w": "touch,",
+     "start": 25.2,
+     "end": 25.52
+    },
+    {
+     "w": "and",
+     "start": 25.52,
+     "end": 26.2
+    },
+    {
+     "w": "who",
+     "start": 26.2,
+     "end": 26.58
+    },
+    {
+     "w": "it",
+     "start": 26.58,
+     "end": 26.86
+    },
+    {
+     "w": "may",
+     "start": 26.86,
+     "end": 27.08
+    },
+    {
+     "w": "act",
+     "start": 27.08,
+     "end": 27.34
+    },
+    {
+     "w": "for.",
+     "start": 27.34,
+     "end": 27.68
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "text": "And when someone slips an agent a sneaky instruction, hoping to trick it, your defences are already there.",
+   "start": 28.16,
+   "end": 36.687,
+   "words": [
+    {
+     "w": "And",
+     "start": 28.16,
+     "end": 28.36
+    },
+    {
+     "w": "when",
+     "start": 28.36,
+     "end": 28.58
+    },
+    {
+     "w": "someone",
+     "start": 28.58,
+     "end": 29.14
+    },
+    {
+     "w": "slips",
+     "start": 29.14,
+     "end": 29.54
+    },
+    {
+     "w": "an",
+     "start": 29.54,
+     "end": 29.86
+    },
+    {
+     "w": "agent",
+     "start": 29.86,
+     "end": 30.4
+    },
+    {
+     "w": "a",
+     "start": 30.4,
+     "end": 30.8
+    },
+    {
+     "w": "sneaky",
+     "start": 30.8,
+     "end": 31.22
+    },
+    {
+     "w": "instruction,",
+     "start": 31.22,
+     "end": 32.14
+    },
+    {
+     "w": "hoping",
+     "start": 32.14,
+     "end": 32.98
+    },
+    {
+     "w": "to",
+     "start": 32.98,
+     "end": 33.28
+    },
+    {
+     "w": "trick",
+     "start": 33.28,
+     "end": 33.56
+    },
+    {
+     "w": "it,",
+     "start": 33.56,
+     "end": 34.1
+    },
+    {
+     "w": "your",
+     "start": 34.38,
+     "end": 34.5
+    },
+    {
+     "w": "defences",
+     "start": 34.5,
+     "end": 35.04
+    },
+    {
+     "w": "are",
+     "start": 35.04,
+     "end": 35.62
+    },
+    {
+     "w": "already",
+     "start": 35.62,
+     "end": 36.1
+    },
+    {
+     "w": "there.",
+     "start": 36.1,
+     "end": 36.56
+    }
+   ]
+  }
+ ]
+}
