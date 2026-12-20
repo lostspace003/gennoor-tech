@@ -1,0 +1,188 @@
+{
+ "film": "ab100bp-s2",
+ "duration": 16.537,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "But nobody builds a city without a plan. Someone has to draw it first.",
+   "start": 0.25,
+   "end": 5.725,
+   "words": [
+    {
+     "w": "But",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "nobody",
+     "start": 0.47,
+     "end": 0.95
+    },
+    {
+     "w": "builds",
+     "start": 0.95,
+     "end": 1.43
+    },
+    {
+     "w": "a",
+     "start": 1.43,
+     "end": 1.65
+    },
+    {
+     "w": "city",
+     "start": 1.65,
+     "end": 1.99
+    },
+    {
+     "w": "without",
+     "start": 1.99,
+     "end": 2.47
+    },
+    {
+     "w": "a",
+     "start": 2.47,
+     "end": 2.73
+    },
+    {
+     "w": "plan.",
+     "start": 2.73,
+     "end": 3.05
+    },
+    {
+     "w": "Someone",
+     "start": 3.57,
+     "end": 4.03
+    },
+    {
+     "w": "has",
+     "start": 4.03,
+     "end": 4.37
+    },
+    {
+     "w": "to",
+     "start": 4.37,
+     "end": 4.57
+    },
+    {
+     "w": "draw",
+     "start": 4.57,
+     "end": 4.81
+    },
+    {
+     "w": "it",
+     "start": 4.81,
+     "end": 5.01
+    },
+    {
+     "w": "first.",
+     "start": 5.01,
+     "end": 5.35
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "That someone is the agentic AI business solutions architect, and Microsoft's exam AB-100 is written for exactly that job.",
+   "start": 6.075,
+   "end": 15.687,
+   "words": [
+    {
+     "w": "That",
+     "start": 6.075,
+     "end": 6.255
+    },
+    {
+     "w": "someone",
+     "start": 6.255,
+     "end": 6.695
+    },
+    {
+     "w": "is",
+     "start": 6.695,
+     "end": 7.095
+    },
+    {
+     "w": "the",
+     "start": 7.095,
+     "end": 7.315
+    },
+    {
+     "w": "agentic",
+     "start": 7.315,
+     "end": 7.935
+    },
+    {
+     "w": "AI",
+     "start": 7.935,
+     "end": 8.335
+    },
+    {
+     "w": "business",
+     "start": 8.335,
+     "end": 8.635
+    },
+    {
+     "w": "solutions",
+     "start": 8.635,
+     "end": 9.295
+    },
+    {
+     "w": "architect,",
+     "start": 9.295,
+     "end": 9.955
+    },
+    {
+     "w": "and",
+     "start": 10.315,
+     "end": 10.715
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.715,
+     "end": 11.455
+    },
+    {
+     "w": "exam",
+     "start": 11.455,
+     "end": 11.935
+    },
+    {
+     "w": "AB-100",
+     "start": 11.935,
+     "end": 13.235
+    },
+    {
+     "w": "is",
+     "start": 13.235,
+     "end": 13.755
+    },
+    {
+     "w": "written",
+     "start": 13.755,
+     "end": 14.055
+    },
+    {
+     "w": "for",
+     "start": 14.055,
+     "end": 14.375
+    },
+    {
+     "w": "exactly",
+     "start": 14.375,
+     "end": 14.775
+    },
+    {
+     "w": "that",
+     "start": 14.775,
+     "end": 15.155
+    },
+    {
+     "w": "job.",
+     "start": 15.155,
+     "end": 15.435
+    }
+   ]
+  }
+ ]
+}
