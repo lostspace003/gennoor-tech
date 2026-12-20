@@ -1,0 +1,256 @@
+{
+ "film": "ab250nc-s4",
+ "duration": 23.079,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And for the people on the other end:",
+   "start": 0.25,
+   "end": 2.357,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "w": "for",
+     "start": 0.55,
+     "end": 0.75
+    },
+    {
+     "w": "the",
+     "start": 0.75,
+     "end": 0.91
+    },
+    {
+     "w": "people",
+     "start": 0.91,
+     "end": 1.27
+    },
+    {
+     "w": "on",
+     "start": 1.27,
+     "end": 1.57
+    },
+    {
+     "w": "the",
+     "start": 1.57,
+     "end": 1.73
+    },
+    {
+     "w": "other",
+     "start": 1.73,
+     "end": 1.87
+    },
+    {
+     "w": "end:",
+     "start": 1.87,
+     "end": 2.19
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "a workspace with the right inbox, scripts, macros and knowledge search, and Teams to call in an expert.",
+   "start": 2.707,
+   "end": 10.832,
+   "words": [
+    {
+     "w": "a",
+     "start": 2.707,
+     "end": 2.907
+    },
+    {
+     "w": "workspace",
+     "start": 2.907,
+     "end": 3.447
+    },
+    {
+     "w": "with",
+     "start": 3.447,
+     "end": 3.947
+    },
+    {
+     "w": "the",
+     "start": 3.947,
+     "end": 4.127
+    },
+    {
+     "w": "right",
+     "start": 4.127,
+     "end": 4.386
+    },
+    {
+     "w": "inbox,",
+     "start": 4.386,
+     "end": 4.927
+    },
+    {
+     "w": "scripts,",
+     "start": 5.707,
+     "end": 5.787
+    },
+    {
+     "w": "macros",
+     "start": 6.447,
+     "end": 6.726
+    },
+    {
+     "w": "and",
+     "start": 6.726,
+     "end": 7.327
+    },
+    {
+     "w": "knowledge",
+     "start": 7.327,
+     "end": 7.647
+    },
+    {
+     "w": "search,",
+     "start": 7.647,
+     "end": 8.087
+    },
+    {
+     "w": "and",
+     "start": 8.087,
+     "end": 8.846
+    },
+    {
+     "w": "Teams",
+     "start": 8.846,
+     "end": 9.187
+    },
+    {
+     "w": "to",
+     "start": 9.187,
+     "end": 9.427
+    },
+    {
+     "w": "call",
+     "start": 9.427,
+     "end": 9.687
+    },
+    {
+     "w": "in",
+     "start": 9.687,
+     "end": 9.907
+    },
+    {
+     "w": "an",
+     "start": 9.907,
+     "end": 10.107
+    },
+    {
+     "w": "expert.",
+     "start": 10.107,
+     "end": 10.527
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Supervisors watch it all live, a Quality Evaluation agent reviews conversations, and Power BI tracks every number that matters.",
+   "start": 11.182,
+   "end": 22.229,
+   "words": [
+    {
+     "w": "Supervisors",
+     "start": 11.182,
+     "end": 12.142
+    },
+    {
+     "w": "watch",
+     "start": 12.142,
+     "end": 12.762
+    },
+    {
+     "w": "it",
+     "start": 12.762,
+     "end": 13.002
+    },
+    {
+     "w": "all",
+     "start": 13.002,
+     "end": 13.322
+    },
+    {
+     "w": "live,",
+     "start": 13.322,
+     "end": 13.782
+    },
+    {
+     "w": "a",
+     "start": 14.342,
+     "end": 14.382
+    },
+    {
+     "w": "Quality",
+     "start": 14.382,
+     "end": 14.842
+    },
+    {
+     "w": "Evaluation",
+     "start": 14.842,
+     "end": 15.742
+    },
+    {
+     "w": "agent",
+     "start": 15.742,
+     "end": 16.302
+    },
+    {
+     "w": "reviews",
+     "start": 16.302,
+     "end": 17.062
+    },
+    {
+     "w": "conversations,",
+     "start": 17.062,
+     "end": 17.762
+    },
+    {
+     "w": "and",
+     "start": 17.762,
+     "end": 18.622
+    },
+    {
+     "w": "Power",
+     "start": 18.622,
+     "end": 19.042
+    },
+    {
+     "w": "BI",
+     "start": 19.042,
+     "end": 19.442
+    },
+    {
+     "w": "tracks",
+     "start": 19.442,
+     "end": 19.962
+    },
+    {
+     "w": "every",
+     "start": 19.962,
+     "end": 20.742
+    },
+    {
+     "w": "number",
+     "start": 20.742,
+     "end": 21.062
+    },
+    {
+     "w": "that",
+     "start": 21.062,
+     "end": 21.442
+    },
+    {
+     "w": "matters.",
+     "start": 21.442,
+     "end": 21.862
+    }
+   ]
+  }
+ ]
+}
