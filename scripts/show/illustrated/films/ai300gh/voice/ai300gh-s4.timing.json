@@ -1,0 +1,354 @@
+{
+ "film": "ai300gh-s4",
+ "duration": 29.845,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Next door is a newer greenhouse, for generative AI, in Microsoft Foundry.",
+   "start": 0.25,
+   "end": 5.991,
+   "words": [
+    {
+     "w": "Next",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "w": "door",
+     "start": 0.55,
+     "end": 0.89
+    },
+    {
+     "w": "is",
+     "start": 0.89,
+     "end": 1.37
+    },
+    {
+     "w": "a",
+     "start": 1.37,
+     "end": 1.51
+    },
+    {
+     "w": "newer",
+     "start": 1.51,
+     "end": 1.87
+    },
+    {
+     "w": "greenhouse,",
+     "start": 1.87,
+     "end": 2.43
+    },
+    {
+     "w": "for",
+     "start": 2.43,
+     "end": 3.03
+    },
+    {
+     "w": "generative",
+     "start": 3.03,
+     "end": 3.67
+    },
+    {
+     "w": "AI,",
+     "start": 3.67,
+     "end": 4.11
+    },
+    {
+     "w": "in",
+     "start": 4.11,
+     "end": 4.79
+    },
+    {
+     "w": "Microsoft",
+     "start": 4.79,
+     "end": 5.25
+    },
+    {
+     "w": "Foundry.",
+     "start": 5.25,
+     "end": 5.83
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You set up its projects, and you bring in foundation models: rented by the hour, through a serverless endpoint, or on compute of your own.",
+   "start": 6.341,
+   "end": 16.678,
+   "words": [
+    {
+     "w": "You",
+     "start": 6.341,
+     "end": 6.501
+    },
+    {
+     "w": "set",
+     "start": 6.501,
+     "end": 6.761
+    },
+    {
+     "w": "up",
+     "start": 6.761,
+     "end": 7.001
+    },
+    {
+     "w": "its",
+     "start": 7.001,
+     "end": 7.361
+    },
+    {
+     "w": "projects,",
+     "start": 7.361,
+     "end": 7.841
+    },
+    {
+     "w": "and",
+     "start": 7.841,
+     "end": 8.501
+    },
+    {
+     "w": "you",
+     "start": 8.501,
+     "end": 8.621
+    },
+    {
+     "w": "bring",
+     "start": 8.621,
+     "end": 8.881
+    },
+    {
+     "w": "in",
+     "start": 8.881,
+     "end": 9.121
+    },
+    {
+     "w": "foundation",
+     "start": 9.121,
+     "end": 9.621
+    },
+    {
+     "w": "models:",
+     "start": 9.621,
+     "end": 10.381
+    },
+    {
+     "w": "rented",
+     "start": 10.381,
+     "end": 11.081
+    },
+    {
+     "w": "by",
+     "start": 11.081,
+     "end": 11.461
+    },
+    {
+     "w": "the",
+     "start": 11.461,
+     "end": 11.701
+    },
+    {
+     "w": "hour,",
+     "start": 11.701,
+     "end": 12.061
+    },
+    {
+     "w": "through",
+     "start": 12.061,
+     "end": 12.721
+    },
+    {
+     "w": "a",
+     "start": 12.721,
+     "end": 12.981
+    },
+    {
+     "w": "serverless",
+     "start": 12.981,
+     "end": 13.681
+    },
+    {
+     "w": "endpoint,",
+     "start": 13.681,
+     "end": 14.221
+    },
+    {
+     "w": "or",
+     "start": 14.221,
+     "end": 15.041
+    },
+    {
+     "w": "on",
+     "start": 15.041,
+     "end": 15.321
+    },
+    {
+     "w": "compute",
+     "start": 15.321,
+     "end": 15.781
+    },
+    {
+     "w": "of",
+     "start": 15.781,
+     "end": 16.121
+    },
+    {
+     "w": "your",
+     "start": 16.121,
+     "end": 16.321
+    },
+    {
+     "w": "own.",
+     "start": 16.321,
+     "end": 16.561
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "For the busiest days, you reserve capacity ahead, with provisioned throughput.",
+   "start": 17.028,
+   "end": 22.821,
+   "words": [
+    {
+     "w": "For",
+     "start": 17.028,
+     "end": 17.308
+    },
+    {
+     "w": "the",
+     "start": 17.308,
+     "end": 17.448
+    },
+    {
+     "w": "busiest",
+     "start": 17.448,
+     "end": 17.888
+    },
+    {
+     "w": "days,",
+     "start": 17.888,
+     "end": 18.348
+    },
+    {
+     "w": "you",
+     "start": 18.768,
+     "end": 19.068
+    },
+    {
+     "w": "reserve",
+     "start": 19.068,
+     "end": 19.488
+    },
+    {
+     "w": "capacity",
+     "start": 19.488,
+     "end": 20.208
+    },
+    {
+     "w": "ahead,",
+     "start": 20.208,
+     "end": 20.748
+    },
+    {
+     "w": "with",
+     "start": 20.748,
+     "end": 21.288
+    },
+    {
+     "w": "provisioned",
+     "start": 21.288,
+     "end": 22.248
+    },
+    {
+     "w": "throughput.",
+     "start": 22.248,
+     "end": 22.448
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And every prompt is kept in Git, so you can see what changed, and when.",
+   "start": 23.171,
+   "end": 28.995,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.171,
+     "end": 23.391
+    },
+    {
+     "w": "every",
+     "start": 23.391,
+     "end": 23.871
+    },
+    {
+     "w": "prompt",
+     "start": 23.871,
+     "end": 24.331
+    },
+    {
+     "w": "is",
+     "start": 24.331,
+     "end": 24.591
+    },
+    {
+     "w": "kept",
+     "start": 24.591,
+     "end": 24.891
+    },
+    {
+     "w": "in",
+     "start": 24.891,
+     "end": 25.111
+    },
+    {
+     "w": "Git,",
+     "start": 25.111,
+     "end": 25.351
+    },
+    {
+     "w": "so",
+     "start": 25.351,
+     "end": 25.911
+    },
+    {
+     "w": "you",
+     "start": 25.911,
+     "end": 26.071
+    },
+    {
+     "w": "can",
+     "start": 26.071,
+     "end": 26.251
+    },
+    {
+     "w": "see",
+     "start": 26.251,
+     "end": 26.551
+    },
+    {
+     "w": "what",
+     "start": 26.551,
+     "end": 26.831
+    },
+    {
+     "w": "changed,",
+     "start": 26.831,
+     "end": 27.311
+    },
+    {
+     "w": "and",
+     "start": 27.311,
+     "end": 28.151
+    },
+    {
+     "w": "when.",
+     "start": 28.151,
+     "end": 28.791
+    }
+   ]
+  }
+ ]
+}
