@@ -1,0 +1,233 @@
+{
+ "film": "dp800sp-s5",
+ "duration": 20.752,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's DP-800. It leads to Microsoft's SQL AI Developer Associate certification, and Microsoft's official course runs for three days.",
+   "start": 0.25,
+   "end": 11.253,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "DP-800.",
+     "start": 0.73,
+     "end": 1.79
+    },
+    {
+     "w": "It",
+     "start": 2.53,
+     "end": 2.73
+    },
+    {
+     "w": "leads",
+     "start": 2.73,
+     "end": 2.95
+    },
+    {
+     "w": "to",
+     "start": 2.95,
+     "end": 3.25
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.25,
+     "end": 4.03
+    },
+    {
+     "w": "SQL",
+     "start": 4.03,
+     "end": 4.57
+    },
+    {
+     "w": "AI",
+     "start": 4.57,
+     "end": 5.27
+    },
+    {
+     "w": "Developer",
+     "start": 5.27,
+     "end": 5.79
+    },
+    {
+     "w": "Associate",
+     "start": 5.79,
+     "end": 6.57
+    },
+    {
+     "w": "certification,",
+     "start": 6.57,
+     "end": 7.19
+    },
+    {
+     "w": "and",
+     "start": 7.55,
+     "end": 8.07
+    },
+    {
+     "w": "Microsoft's",
+     "start": 8.07,
+     "end": 8.87
+    },
+    {
+     "w": "official",
+     "start": 8.87,
+     "end": 9.15
+    },
+    {
+     "w": "course",
+     "start": 9.15,
+     "end": 9.69
+    },
+    {
+     "w": "runs",
+     "start": 9.69,
+     "end": 10.07
+    },
+    {
+     "w": "for",
+     "start": 10.07,
+     "end": 10.41
+    },
+    {
+     "w": "three",
+     "start": 10.41,
+     "end": 10.67
+    },
+    {
+     "w": "days.",
+     "start": 10.67,
+     "end": 10.93
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 11.603,
+   "end": 19.902,
+   "words": [
+    {
+     "w": "Our",
+     "start": 11.603,
+     "end": 11.863
+    },
+    {
+     "w": "full",
+     "start": 11.863,
+     "end": 12.163
+    },
+    {
+     "w": "course",
+     "start": 12.163,
+     "end": 12.543
+    },
+    {
+     "w": "on",
+     "start": 12.543,
+     "end": 12.803
+    },
+    {
+     "w": "it",
+     "start": 12.803,
+     "end": 12.963
+    },
+    {
+     "w": "is",
+     "start": 12.963,
+     "end": 13.203
+    },
+    {
+     "w": "coming",
+     "start": 13.203,
+     "end": 13.443
+    },
+    {
+     "w": "soon",
+     "start": 13.443,
+     "end": 13.843
+    },
+    {
+     "w": "on",
+     "start": 13.843,
+     "end": 14.183
+    },
+    {
+     "w": "our",
+     "start": 14.183,
+     "end": 14.443
+    },
+    {
+     "w": "YouTube",
+     "start": 14.443,
+     "end": 14.763
+    },
+    {
+     "w": "channel.",
+     "start": 14.763,
+     "end": 15.203
+    },
+    {
+     "w": "Subscribe,",
+     "start": 15.743,
+     "end": 16.103
+    },
+    {
+     "w": "stay",
+     "start": 16.523,
+     "end": 16.763
+    },
+    {
+     "w": "tuned,",
+     "start": 16.763,
+     "end": 17.083
+    },
+    {
+     "w": "and",
+     "start": 17.083,
+     "end": 17.523
+    },
+    {
+     "w": "hit",
+     "start": 17.523,
+     "end": 17.703
+    },
+    {
+     "w": "the",
+     "start": 17.703,
+     "end": 17.923
+    },
+    {
+     "w": "bell",
+     "start": 17.923,
+     "end": 18.143
+    },
+    {
+     "w": "icon",
+     "start": 18.143,
+     "end": 18.503
+    },
+    {
+     "w": "for",
+     "start": 18.503,
+     "end": 18.843
+    },
+    {
+     "w": "early",
+     "start": 18.843,
+     "end": 19.183
+    },
+    {
+     "w": "access.",
+     "start": 19.183,
+     "end": 19.603
+    }
+   ]
+  }
+ ]
+}
