@@ -1,0 +1,147 @@
+{
+ "style": "Delicate, loose watercolour illustration with fine brown ink outlines, like a lovely botanical sketchbook: soft washes, gentle colour bleeds, fresh leaf greens, warm terracotta, sky blue and honey yellow, visible paper grain, charming and cheerful. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_lab",
+   "size": "1536x1024",
+   "prompt": "A cosy scientist's workbench by a window: a single little seedling in a pot under a desk lamp, glassware, a notebook, sunlight. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "bg_greenhouse",
+   "size": "1536x1024",
+   "prompt": "The inside of a big old Victorian glass greenhouse on a sunny morning: long wooden benches with clay pots, hanging baskets, a brick path down the middle, open space in the foreground. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "bg_garden",
+   "size": "1536x1024",
+   "prompt": "A sunny market garden outside a greenhouse: rows of vegetables, a gravel path, a picket fence, hills and a blue sky, open space in the foreground. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "bg_newhouse",
+   "size": "1536x1024",
+   "prompt": "The inside of a sleek modern glass dome greenhouse at dusk, with tall exotic plants whose leaves softly glow in many colours, open space in the foreground. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "bg_night",
+   "size": "1536x1024",
+   "prompt": "An old glass greenhouse at night, lit by a few hanging lanterns, benches of pots in soft blue shadow, moonlight through the glass. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "gardener",
+   "size": "1024x1536",
+   "prompt": "One friendly young gardener character, full body, standing and facing the viewer with a warm smile: curly hair, rolled-up sleeves, a green apron with pockets, wellington boots, holding a small watering can. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "seedling",
+   "size": "1024x1024",
+   "prompt": "One small sprout with two bright leaves growing in a terracotta pot, with a tiny sparkle of light on one leaf. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "storeroom",
+   "size": "1536x1024",
+   "prompt": "A wooden potting-shed shelf unit full of glass seed jars, sacks of soil and neat boxes, next to three shiny copper growing cabinets with little round windows and pipes. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "seedswap",
+   "size": "1536x1024",
+   "prompt": "Two small glass greenhouses far apart on a hill, with a tiny cable car carrying a seed packet from one to the other. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "builder",
+   "size": "1536x1024",
+   "prompt": "A rolled-out garden plan on the ground and a cheerful little robot quickly assembling a small glass greenhouse kit from it, with spare panes stacked beside it. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "notebook",
+   "size": "1536x1024",
+   "prompt": "An open gardener's journal with pressed leaves, little sketches of seedlings in rows, small tick marks and tiny bar sketches, a pencil lying across it. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "bench",
+   "size": "1536x1024",
+   "prompt": "A long wooden bench with two dozen different seedlings in small pots, all different shapes, one in the middle clearly the tallest and healthiest with a red rosette ribbon. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "stall",
+   "size": "1024x1024",
+   "prompt": "A charming little market stall with a striped awning, full of fresh fruit and vegetables, open for business. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "crates",
+   "size": "1024x1024",
+   "prompt": "A wooden handcart stacked high with crates of fresh vegetables, ready to be delivered. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "pots3",
+   "size": "1536x1024",
+   "prompt": "Three terracotta pots in a row, each with the same new kind of flowering plant: the first two healthy and blooming, the third drooping. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "storm",
+   "size": "1536x1024",
+   "prompt": "A grey rain cloud blowing in from the left over a single plant in a pot whose leaves are starting to droop, with a weather vane spinning beside it. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tank",
+   "size": "1024x1024",
+   "prompt": "A big copper water tank on legs with a wide pipe and a large shiny valve, a little padlock on the valve and a tag hanging from it. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "cardbox",
+   "size": "1536x1024",
+   "prompt": "A wooden recipe card box, open, with neat index cards, and a little family tree of branches drawn on one card, plus a small stack of older cards tied with string. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "judges",
+   "size": "1536x1024",
+   "prompt": "Four cute bumblebee judges in a row, each sitting behind a tiny table holding up a small blank scorecard. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "inspector",
+   "size": "1024x1024",
+   "prompt": "A friendly ladybird inspector with a big magnifying glass catching a nasty-looking beetle in a little jar. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "meter",
+   "size": "1024x1024",
+   "prompt": "An old brass water meter with a round dial and a needle, a dripping tap above it, water drops falling into a can. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "cutting",
+   "size": "1536x1024",
+   "prompt": "A pair of garden scissors cutting a long strip of paper seed packets into neat pieces, next to a round garden sieve with seeds falling through. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "dogs",
+   "size": "1536x1024",
+   "prompt": "Two friendly dogs side by side looking for a seed packet among flower pots: the left one sniffing the air with its nose up, the right one wearing glasses and closely reading tags on the pots. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tubes",
+   "size": "1024x1024",
+   "prompt": "A wooden rack of glass test tubes, each with a tiny seedling growing in it, a dropper beside them. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tree",
+   "size": "1024x1024",
+   "prompt": "A strong young fruit tree newly planted in a wide open field, with a small wooden stake and a ribbon, sunshine. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "One small brass bell with a green ribbon bow, ringing, with a few leaves around it. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "gardener_note",
+   "size": "1024x1536",
+   "editFrom": "gardener",
+   "prompt": "Show the very same gardener character from this picture, with exactly the same face, hair, apron and boots, now writing happily in a small notebook with a pencil. Full body, alone in the centre of plain white paper with empty white space around."
+  },
+  {
+   "id": "gardener_point",
+   "size": "1024x1536",
+   "editFrom": "gardener",
+   "prompt": "Show the very same gardener character from this picture, with exactly the same face, hair, apron and boots, now pointing up and to the right with one hand and smiling, the watering can in the other hand. Full body, alone in the centre of plain white paper with empty white space around."
+  }
+ ]
+}

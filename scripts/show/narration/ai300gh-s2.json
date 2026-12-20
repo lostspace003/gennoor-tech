@@ -1,0 +1,30 @@
+{
+ "film": "ai300gh-s2",
+ "about": "ai300gh illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts with the greenhouse."
+  },
+  {
+   "id": "l2",
+   "text": "In Azure Machine Learning, that's a workspace, with stores for your data and machines to do the growing."
+  },
+  {
+   "id": "l3",
+   "text": "Good seeds are shared between greenhouses through a registry."
+  },
+  {
+   "id": "l4",
+   "text": "And you never build a greenhouse by hand: a Bicep file and the Azure command line describe it, and a GitHub Actions workflow builds it, the same way every time."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "film": "ai300gh-s3",
+ "about": "ai300gh illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the growing."
+  },
+  {
+   "id": "l2",
+   "text": "MLflow keeps a notebook of every experiment, so you always know which seed did best."
+  },
+  {
+   "id": "l3",
+   "text": "Automated machine learning plants dozens of varieties at once, and finds the strongest for you."
+  },
+  {
+   "id": "l4",
+   "text": "The winner goes out: at a stall that's open all day, for answers in real time, or in crates, as a batch."
+  },
+  {
+   "id": "l5",
+   "text": "A new variety goes into a few pots first. If it struggles, you roll back."
+  },
+  {
+   "id": "l6",
+   "text": "And when the weather changes, and your data drifts, you're the first to notice."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "film": "ai300gh-s4",
+ "about": "ai300gh illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Next door is a newer greenhouse, for generative AI, in Microsoft Foundry."
+  },
+  {
+   "id": "l2",
+   "text": "You set up its projects, and you bring in foundation models: rented by the hour, through a serverless endpoint, or on compute of your own."
+  },
+  {
+   "id": "l3",
+   "text": "For the busiest days, you reserve capacity ahead, with provisioned throughput."
+  },
+  {
+   "id": "l4",
+   "text": "And every prompt is kept in Git, so you can see what changed, and when."
+  }
+ ]
+}
