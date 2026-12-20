@@ -1,0 +1,25 @@
+{
+ "film": "gh300an-s5",
+ "narration": "fbcd8640cdc80975",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Content exclusions keep secret files out of its sight, and a filter blocks suggestions that match public code.",
+   "heard": "Content exclusions keep secret files out of its site and a filter blocks suggestions that match public code.",
+   "words_off": 1
+  }
+ ]
+}

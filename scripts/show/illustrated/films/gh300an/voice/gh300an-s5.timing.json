@@ -1,0 +1,133 @@
+{
+ "film": "gh300an-s5",
+ "duration": 12.547,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, the boundaries.",
+   "start": 0.25,
+   "end": 2.671,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.51
+    },
+    {
+     "w": "finally,",
+     "start": 0.51,
+     "end": 1.07
+    },
+    {
+     "w": "the",
+     "start": 1.07,
+     "end": 1.71
+    },
+    {
+     "w": "boundaries.",
+     "start": 1.71,
+     "end": 2.15
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Content exclusions keep secret files out of its sight, and a filter blocks suggestions that match public code.",
+   "start": 3.021,
+   "end": 11.697,
+   "words": [
+    {
+     "w": "Content",
+     "start": 3.021,
+     "end": 3.541
+    },
+    {
+     "w": "exclusions",
+     "start": 3.541,
+     "end": 4.681
+    },
+    {
+     "w": "keep",
+     "start": 4.681,
+     "end": 5.181
+    },
+    {
+     "w": "secret",
+     "start": 5.181,
+     "end": 5.681
+    },
+    {
+     "w": "files",
+     "start": 5.681,
+     "end": 6.221
+    },
+    {
+     "w": "out",
+     "start": 6.221,
+     "end": 6.621
+    },
+    {
+     "w": "of",
+     "start": 6.621,
+     "end": 6.821
+    },
+    {
+     "w": "its",
+     "start": 6.821,
+     "end": 6.961
+    },
+    {
+     "w": "sight,",
+     "start": 6.961,
+     "end": 7.321
+    },
+    {
+     "w": "and",
+     "start": 7.321,
+     "end": 7.821
+    },
+    {
+     "w": "a",
+     "start": 7.821,
+     "end": 7.941
+    },
+    {
+     "w": "filter",
+     "start": 7.941,
+     "end": 8.381
+    },
+    {
+     "w": "blocks",
+     "start": 8.381,
+     "end": 8.981
+    },
+    {
+     "w": "suggestions",
+     "start": 8.981,
+     "end": 9.701
+    },
+    {
+     "w": "that",
+     "start": 9.701,
+     "end": 10.281
+    },
+    {
+     "w": "match",
+     "start": 10.281,
+     "end": 10.681
+    },
+    {
+     "w": "public",
+     "start": 10.681,
+     "end": 11.121
+    },
+    {
+     "w": "code.",
+     "start": 11.121,
+     "end": 11.501
+    }
+   ]
+  }
+ ]
+}
