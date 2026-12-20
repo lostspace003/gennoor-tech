@@ -1,0 +1,251 @@
+{
+ "film": "ab100bp-s1",
+ "duration": 21.895,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every company is a little like a city.",
+   "start": 0.25,
+   "end": 3.018,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "company",
+     "start": 0.63,
+     "end": 1.05
+    },
+    {
+     "w": "is",
+     "start": 1.05,
+     "end": 1.45
+    },
+    {
+     "w": "a",
+     "start": 1.45,
+     "end": 1.61
+    },
+    {
+     "w": "little",
+     "start": 1.61,
+     "end": 1.85
+    },
+    {
+     "w": "like",
+     "start": 1.85,
+     "end": 2.39
+    },
+    {
+     "w": "a",
+     "start": 2.39,
+     "end": 2.55
+    },
+    {
+     "w": "city.",
+     "start": 2.55,
+     "end": 2.81
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Finance has a district. So do sales, and service. And right now, every district wants its own AI agent.",
+   "start": 3.368,
+   "end": 12.258,
+   "words": [
+    {
+     "w": "Finance",
+     "start": 3.368,
+     "end": 3.768
+    },
+    {
+     "w": "has",
+     "start": 3.768,
+     "end": 4.248
+    },
+    {
+     "w": "a",
+     "start": 4.248,
+     "end": 4.508
+    },
+    {
+     "w": "district.",
+     "start": 4.508,
+     "end": 4.908
+    },
+    {
+     "w": "So",
+     "start": 5.508,
+     "end": 5.628
+    },
+    {
+     "w": "do",
+     "start": 5.628,
+     "end": 6.188
+    },
+    {
+     "w": "sales,",
+     "start": 6.188,
+     "end": 6.588
+    },
+    {
+     "w": "and",
+     "start": 6.588,
+     "end": 7.128
+    },
+    {
+     "w": "service.",
+     "start": 7.128,
+     "end": 7.588
+    },
+    {
+     "w": "And",
+     "start": 8.108,
+     "end": 8.268
+    },
+    {
+     "w": "right",
+     "start": 8.268,
+     "end": 8.448
+    },
+    {
+     "w": "now,",
+     "start": 8.448,
+     "end": 8.908
+    },
+    {
+     "w": "every",
+     "start": 9.188,
+     "end": 9.608
+    },
+    {
+     "w": "district",
+     "start": 9.608,
+     "end": 10.068
+    },
+    {
+     "w": "wants",
+     "start": 10.068,
+     "end": 10.548
+    },
+    {
+     "w": "its",
+     "start": 10.548,
+     "end": 10.848
+    },
+    {
+     "w": "own",
+     "start": 10.848,
+     "end": 11.128
+    },
+    {
+     "w": "AI",
+     "start": 11.128,
+     "end": 11.588
+    },
+    {
+     "w": "agent.",
+     "start": 11.588,
+     "end": 11.988
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Finance wants one for invoices. Sales wants one for leads. Service wants one for every customer call.",
+   "start": 12.608,
+   "end": 21.045,
+   "words": [
+    {
+     "w": "Finance",
+     "start": 12.608,
+     "end": 13.268
+    },
+    {
+     "w": "wants",
+     "start": 13.268,
+     "end": 13.628
+    },
+    {
+     "w": "one",
+     "start": 13.628,
+     "end": 14.008
+    },
+    {
+     "w": "for",
+     "start": 14.008,
+     "end": 14.288
+    },
+    {
+     "w": "invoices.",
+     "start": 14.288,
+     "end": 15.068
+    },
+    {
+     "w": "Sales",
+     "start": 15.068,
+     "end": 16.008
+    },
+    {
+     "w": "wants",
+     "start": 16.008,
+     "end": 16.528
+    },
+    {
+     "w": "one",
+     "start": 16.528,
+     "end": 16.868
+    },
+    {
+     "w": "for",
+     "start": 16.868,
+     "end": 17.108
+    },
+    {
+     "w": "leads.",
+     "start": 17.108,
+     "end": 17.528
+    },
+    {
+     "w": "Service",
+     "start": 17.528,
+     "end": 18.348
+    },
+    {
+     "w": "wants",
+     "start": 18.348,
+     "end": 18.828
+    },
+    {
+     "w": "one",
+     "start": 18.828,
+     "end": 19.188
+    },
+    {
+     "w": "for",
+     "start": 19.188,
+     "end": 19.488
+    },
+    {
+     "w": "every",
+     "start": 19.488,
+     "end": 19.888
+    },
+    {
+     "w": "customer",
+     "start": 19.888,
+     "end": 20.328
+    },
+    {
+     "w": "call.",
+     "start": 20.328,
+     "end": 20.768
+    }
+   ]
+  }
+ ]
+}
