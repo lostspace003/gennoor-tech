@@ -1,0 +1,399 @@
+{
+ "film": "ab730ft-s5",
+ "duration": 26.568,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Three o'clock, and the rest of the week's work is waiting.",
+   "start": 0.25,
+   "end": 3.933,
+   "words": [
+    {
+     "w": "Three",
+     "start": 0.293,
+     "end": 0.683
+    },
+    {
+     "w": "o'clock,",
+     "start": 0.727,
+     "end": 1.117
+    },
+    {
+     "w": "and",
+     "start": 1.55,
+     "end": 1.65
+    },
+    {
+     "w": "the",
+     "start": 1.65,
+     "end": 1.77
+    },
+    {
+     "w": "rest",
+     "start": 1.77,
+     "end": 1.95
+    },
+    {
+     "w": "of",
+     "start": 1.95,
+     "end": 2.19
+    },
+    {
+     "w": "the",
+     "start": 2.19,
+     "end": 2.31
+    },
+    {
+     "w": "week's",
+     "start": 2.31,
+     "end": 2.65
+    },
+    {
+     "w": "work",
+     "start": 2.65,
+     "end": 2.95
+    },
+    {
+     "w": "is",
+     "start": 2.95,
+     "end": 3.29
+    },
+    {
+     "w": "waiting.",
+     "start": 3.29,
+     "end": 3.63
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "A prebuilt agent can take on a whole workflow, and you learn when it's enough, and when you need a custom one.",
+   "start": 4.283,
+   "end": 11.589,
+   "words": [
+    {
+     "w": "A",
+     "start": 4.283,
+     "end": 4.503
+    },
+    {
+     "w": "prebuilt",
+     "start": 4.534,
+     "end": 4.813
+    },
+    {
+     "w": "agent",
+     "start": 5.123,
+     "end": 5.523
+    },
+    {
+     "w": "can",
+     "start": 5.523,
+     "end": 6.103
+    },
+    {
+     "w": "take",
+     "start": 6.103,
+     "end": 6.383
+    },
+    {
+     "w": "on",
+     "start": 6.383,
+     "end": 6.603
+    },
+    {
+     "w": "a",
+     "start": 6.603,
+     "end": 6.743
+    },
+    {
+     "w": "whole",
+     "start": 6.743,
+     "end": 7.063
+    },
+    {
+     "w": "workflow,",
+     "start": 7.063,
+     "end": 7.623
+    },
+    {
+     "w": "and",
+     "start": 7.623,
+     "end": 8.163
+    },
+    {
+     "w": "you",
+     "start": 8.163,
+     "end": 8.323
+    },
+    {
+     "w": "learn",
+     "start": 8.323,
+     "end": 8.563
+    },
+    {
+     "w": "when",
+     "start": 8.563,
+     "end": 8.823
+    },
+    {
+     "w": "it's",
+     "start": 8.823,
+     "end": 9.063
+    },
+    {
+     "w": "enough,",
+     "start": 9.063,
+     "end": 9.363
+    },
+    {
+     "w": "and",
+     "start": 9.363,
+     "end": 9.923
+    },
+    {
+     "w": "when",
+     "start": 9.923,
+     "end": 10.103
+    },
+    {
+     "w": "you",
+     "start": 10.103,
+     "end": 10.263
+    },
+    {
+     "w": "need",
+     "start": 10.263,
+     "end": 10.503
+    },
+    {
+     "w": "a",
+     "start": 10.503,
+     "end": 10.743
+    },
+    {
+     "w": "custom",
+     "start": 10.743,
+     "end": 11.103
+    },
+    {
+     "w": "one.",
+     "start": 11.103,
+     "end": 11.423
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "And you hand a multi-step job to Copilot Cowork. It shows its plan, uses its skills one step at a time, and you check the progress, and the results.",
+   "start": 11.939,
+   "end": 21.861,
+   "words": [
+    {
+     "w": "And",
+     "start": 11.939,
+     "end": 12.139
+    },
+    {
+     "w": "you",
+     "start": 12.139,
+     "end": 12.239
+    },
+    {
+     "w": "hand",
+     "start": 12.239,
+     "end": 12.519
+    },
+    {
+     "w": "a",
+     "start": 12.519,
+     "end": 12.699
+    },
+    {
+     "w": "multi-step",
+     "start": 12.728,
+     "end": 12.989
+    },
+    {
+     "w": "job",
+     "start": 13.279,
+     "end": 13.659
+    },
+    {
+     "w": "to",
+     "start": 13.659,
+     "end": 14.119
+    },
+    {
+     "w": "Copilot",
+     "start": 14.119,
+     "end": 14.539
+    },
+    {
+     "w": "Cowork.",
+     "start": 14.585,
+     "end": 14.999
+    },
+    {
+     "w": "It",
+     "start": 15.459,
+     "end": 15.659
+    },
+    {
+     "w": "shows",
+     "start": 15.659,
+     "end": 15.979
+    },
+    {
+     "w": "its",
+     "start": 15.979,
+     "end": 16.199
+    },
+    {
+     "w": "plan,",
+     "start": 16.199,
+     "end": 16.619
+    },
+    {
+     "w": "uses",
+     "start": 16.799,
+     "end": 17.219
+    },
+    {
+     "w": "its",
+     "start": 17.219,
+     "end": 17.519
+    },
+    {
+     "w": "skills",
+     "start": 17.519,
+     "end": 17.859
+    },
+    {
+     "w": "one",
+     "start": 17.859,
+     "end": 18.259
+    },
+    {
+     "w": "step",
+     "start": 18.259,
+     "end": 18.499
+    },
+    {
+     "w": "at",
+     "start": 18.499,
+     "end": 18.679
+    },
+    {
+     "w": "a",
+     "start": 18.679,
+     "end": 18.799
+    },
+    {
+     "w": "time,",
+     "start": 18.799,
+     "end": 19.119
+    },
+    {
+     "w": "and",
+     "start": 19.299,
+     "end": 19.579
+    },
+    {
+     "w": "you",
+     "start": 19.579,
+     "end": 19.719
+    },
+    {
+     "w": "check",
+     "start": 19.719,
+     "end": 19.919
+    },
+    {
+     "w": "the",
+     "start": 19.919,
+     "end": 20.119
+    },
+    {
+     "w": "progress,",
+     "start": 20.119,
+     "end": 20.539
+    },
+    {
+     "w": "and",
+     "start": 20.539,
+     "end": 21.099
+    },
+    {
+     "w": "the",
+     "start": 21.099,
+     "end": 21.199
+    },
+    {
+     "w": "results.",
+     "start": 21.199,
+     "end": 21.499
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "You also know its limits, and what to keep secure.",
+   "start": 22.211,
+   "end": 25.718,
+   "words": [
+    {
+     "w": "You",
+     "start": 22.211,
+     "end": 22.391
+    },
+    {
+     "w": "also",
+     "start": 22.391,
+     "end": 22.811
+    },
+    {
+     "w": "know",
+     "start": 22.811,
+     "end": 23.071
+    },
+    {
+     "w": "its",
+     "start": 23.071,
+     "end": 23.351
+    },
+    {
+     "w": "limits,",
+     "start": 23.351,
+     "end": 23.731
+    },
+    {
+     "w": "and",
+     "start": 23.731,
+     "end": 24.411
+    },
+    {
+     "w": "what",
+     "start": 24.411,
+     "end": 24.651
+    },
+    {
+     "w": "to",
+     "start": 24.651,
+     "end": 24.871
+    },
+    {
+     "w": "keep",
+     "start": 24.871,
+     "end": 25.091
+    },
+    {
+     "w": "secure.",
+     "start": 25.091,
+     "end": 25.511
+    }
+   ]
+  }
+ ]
+}
