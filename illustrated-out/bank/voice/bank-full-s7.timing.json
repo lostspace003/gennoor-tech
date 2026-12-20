@@ -1,0 +1,384 @@
+{
+ "film": "bank-full-s7",
+ "duration": 31.521,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s7l1",
+   "text": "This is exactly what our AI-500 course teaches you to build.",
+   "start": 0.25,
+   "end": 6.039,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.25,
+     "end": 0.57
+    },
+    {
+     "w": "is",
+     "start": 0.57,
+     "end": 0.93
+    },
+    {
+     "w": "exactly",
+     "start": 0.93,
+     "end": 1.51
+    },
+    {
+     "w": "what",
+     "start": 1.51,
+     "end": 2.15
+    },
+    {
+     "w": "our",
+     "start": 2.15,
+     "end": 2.59
+    },
+    {
+     "w": "AI-500",
+     "start": 2.649,
+     "end": 3.18
+    },
+    {
+     "w": "course",
+     "start": 3.77,
+     "end": 4.35
+    },
+    {
+     "w": "teaches",
+     "start": 4.35,
+     "end": 4.99
+    },
+    {
+     "w": "you",
+     "start": 4.99,
+     "end": 5.37
+    },
+    {
+     "w": "to",
+     "start": 5.37,
+     "end": 5.57
+    },
+    {
+     "w": "build.",
+     "start": 5.57,
+     "end": 5.81
+    }
+   ]
+  },
+  {
+   "id": "s7l2",
+   "text": "You design a team of agents, give each one its own identity and keys, watch how they behave, put people in the loop, and handle the night something goes wrong.",
+   "start": 6.439,
+   "end": 16.854,
+   "words": [
+    {
+     "w": "You",
+     "start": 6.439,
+     "end": 6.619
+    },
+    {
+     "w": "design",
+     "start": 6.619,
+     "end": 6.999
+    },
+    {
+     "w": "a",
+     "start": 6.999,
+     "end": 7.239
+    },
+    {
+     "w": "team",
+     "start": 7.239,
+     "end": 7.479
+    },
+    {
+     "w": "of",
+     "start": 7.479,
+     "end": 7.679
+    },
+    {
+     "w": "agents,",
+     "start": 7.679,
+     "end": 8.139
+    },
+    {
+     "w": "give",
+     "start": 8.699,
+     "end": 8.839
+    },
+    {
+     "w": "each",
+     "start": 8.839,
+     "end": 9.219
+    },
+    {
+     "w": "one",
+     "start": 9.219,
+     "end": 9.559
+    },
+    {
+     "w": "its",
+     "start": 9.559,
+     "end": 9.819
+    },
+    {
+     "w": "own",
+     "start": 9.819,
+     "end": 10.059
+    },
+    {
+     "w": "identity",
+     "start": 10.059,
+     "end": 10.599
+    },
+    {
+     "w": "and",
+     "start": 10.599,
+     "end": 10.999
+    },
+    {
+     "w": "keys,",
+     "start": 10.999,
+     "end": 11.319
+    },
+    {
+     "w": "watch",
+     "start": 11.779,
+     "end": 11.999
+    },
+    {
+     "w": "how",
+     "start": 11.999,
+     "end": 12.239
+    },
+    {
+     "w": "they",
+     "start": 12.239,
+     "end": 12.459
+    },
+    {
+     "w": "behave,",
+     "start": 12.459,
+     "end": 12.799
+    },
+    {
+     "w": "put",
+     "start": 13.239,
+     "end": 13.359
+    },
+    {
+     "w": "people",
+     "start": 13.359,
+     "end": 13.679
+    },
+    {
+     "w": "in",
+     "start": 13.679,
+     "end": 13.939
+    },
+    {
+     "w": "the",
+     "start": 13.939,
+     "end": 14.059
+    },
+    {
+     "w": "loop,",
+     "start": 14.059,
+     "end": 14.299
+    },
+    {
+     "w": "and",
+     "start": 14.299,
+     "end": 14.759
+    },
+    {
+     "w": "handle",
+     "start": 14.759,
+     "end": 15.099
+    },
+    {
+     "w": "the",
+     "start": 15.099,
+     "end": 15.299
+    },
+    {
+     "w": "night",
+     "start": 15.299,
+     "end": 15.559
+    },
+    {
+     "w": "something",
+     "start": 15.559,
+     "end": 15.939
+    },
+    {
+     "w": "goes",
+     "start": 15.939,
+     "end": 16.339
+    },
+    {
+     "w": "wrong.",
+     "start": 16.339,
+     "end": 16.639
+    }
+   ]
+  },
+  {
+   "id": "s7l3",
+   "text": "The course follows one insurance company's claims platform, and the same patterns fit a payment desk.",
+   "start": 17.254,
+   "end": 23.95,
+   "words": [
+    {
+     "w": "The",
+     "start": 17.254,
+     "end": 17.414
+    },
+    {
+     "w": "course",
+     "start": 17.414,
+     "end": 17.674
+    },
+    {
+     "w": "follows",
+     "start": 17.674,
+     "end": 18.114
+    },
+    {
+     "w": "one",
+     "start": 18.114,
+     "end": 18.554
+    },
+    {
+     "w": "insurance",
+     "start": 18.554,
+     "end": 19.134
+    },
+    {
+     "w": "company's",
+     "start": 19.134,
+     "end": 19.854
+    },
+    {
+     "w": "claims",
+     "start": 19.854,
+     "end": 20.174
+    },
+    {
+     "w": "platform,",
+     "start": 20.174,
+     "end": 20.834
+    },
+    {
+     "w": "and",
+     "start": 20.834,
+     "end": 21.434
+    },
+    {
+     "w": "the",
+     "start": 21.434,
+     "end": 21.614
+    },
+    {
+     "w": "same",
+     "start": 21.614,
+     "end": 21.854
+    },
+    {
+     "w": "patterns",
+     "start": 21.854,
+     "end": 22.374
+    },
+    {
+     "w": "fit",
+     "start": 22.374,
+     "end": 22.754
+    },
+    {
+     "w": "a",
+     "start": 22.754,
+     "end": 22.994
+    },
+    {
+     "w": "payment",
+     "start": 22.994,
+     "end": 23.274
+    },
+    {
+     "w": "desk.",
+     "start": 23.274,
+     "end": 23.694
+    }
+   ]
+  },
+  {
+   "id": "s7l4",
+   "text": "And it prepares you for Microsoft's AI-500 exam, on multi-agent AI solutions.",
+   "start": 24.35,
+   "end": 30.621,
+   "words": [
+    {
+     "w": "And",
+     "start": 24.35,
+     "end": 24.53
+    },
+    {
+     "w": "it",
+     "start": 24.53,
+     "end": 24.67
+    },
+    {
+     "w": "prepares",
+     "start": 24.67,
+     "end": 25.05
+    },
+    {
+     "w": "you",
+     "start": 25.05,
+     "end": 25.33
+    },
+    {
+     "w": "for",
+     "start": 25.33,
+     "end": 25.53
+    },
+    {
+     "w": "Microsoft's",
+     "start": 25.53,
+     "end": 26.37
+    },
+    {
+     "w": "AI-500",
+     "start": 26.414,
+     "end": 26.81
+    },
+    {
+     "w": "exam,",
+     "start": 27.25,
+     "end": 27.75
+    },
+    {
+     "w": "on",
+     "start": 27.75,
+     "end": 28.33
+    },
+    {
+     "w": "multi-agent",
+     "start": 28.37,
+     "end": 28.73
+    },
+    {
+     "w": "AI",
+     "start": 29.13,
+     "end": 29.67
+    },
+    {
+     "w": "solutions.",
+     "start": 29.67,
+     "end": 30.11
+    }
+   ]
+  }
+ ]
+}
