@@ -1,0 +1,111 @@
+{
+ "style": "1960s retro-futuristic space-age illustration, like a vintage science-fiction magazine cover or an atomic-age travel poster: rounded chrome shapes, fins and portholes, a palette of deep navy, warm orange, teal, cream and soft red, screen-print grain and halftone shading, optimistic and stylish. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_orbit",
+   "size": "1536x1024",
+   "prompt": "A big ringed space station of rounded modules orbiting a blue planet, stars and a distant moon, the station on the right, open dark space on the left. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "bg_inside",
+   "size": "1536x1024",
+   "prompt": "The inside of a retro space station: a long curved corridor with round portholes showing stars, chrome pipes, glowing panels, open floor space in the middle. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "screen",
+   "size": "1024x1024",
+   "prompt": "A retro rounded computer screen on a stand showing a friendly chat conversation of blank coloured speech bubbles. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer",
+   "size": "1024x1536",
+   "prompt": "A cheerful chief engineer character in a retro orange space jumpsuit with a utility belt, no helmet, holding a big spanner, full body, facing the viewer, smiling. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pods",
+   "size": "1536x1024",
+   "prompt": "Five rounded cargo pods of different colours floating in a neat row, each with portholes and little fins, like modules of a station. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hangar",
+   "size": "1536x1024",
+   "prompt": "A hangar bay with racks holding many identical cargo pods on shelves, a little robot arm checking one. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "launch",
+   "size": "1536x1024",
+   "prompt": "A small rocket pod launching from a round launch pad with a puff of smoke and a trail, two more identical pods waiting beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "fleet",
+   "size": "1536x1024",
+   "prompt": "A fleet of many identical small pods flying in tidy formation behind one larger captain ship, with an unrolled scroll of plans floating beside the captain ship. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "stars",
+   "size": "1536x1024",
+   "prompt": "A dark round star chart: glowing dots clustered in groups, faint lines connecting nearby dots, a glowing arrow pointing at one cluster. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "silos",
+   "size": "1536x1024",
+   "prompt": "Two different glowing storage towers side by side: a round tower made of stacked rings of light on the left, and a tall cylinder with blue bands on the right. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "librarian",
+   "size": "1536x1024",
+   "prompt": "A friendly robot librarian floating up to a tall shelf to fetch a glowing book before turning to answer a little person waiting below. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "conveyor",
+   "size": "1536x1024",
+   "prompt": "A conveyor belt carrying parcels into the station, with a little sensor arch over it lighting up with a glowing lamp as each parcel passes. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "cooler",
+   "size": "1024x1024",
+   "prompt": "A rounded chrome cold-storage locker with its door open, glowing packages inside, and a small egg timer on top. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tubes",
+   "size": "1536x1024",
+   "prompt": "A mail room of pneumatic tubes carrying capsules into three different bins, with one dented capsule dropping into a separate fourth bin to the side. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tower",
+   "size": "1024x1024",
+   "prompt": "A tall retro radio broadcast tower beaming rings of signal out to three small station modules around it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "napper",
+   "size": "1536x1024",
+   "prompt": "Three small robots asleep in pods with little night caps, the middle one springing awake with a lightning bolt above it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "vault",
+   "size": "1536x1024",
+   "prompt": "A big round vault door with a spinning dial, keys hanging on hooks beside it, one key being swapped for a new shiny one. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "panel",
+   "size": "1024x1024",
+   "prompt": "A retro control panel full of round dials, toggle switches and sliders. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scope",
+   "size": "1536x1024",
+   "prompt": "A telescope pointed at a long scroll of paper floating in space, a magnifying glass over one spot on the scroll. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A shiny chrome bell with fins like a little rocket, ringing, with motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer_point",
+   "size": "1024x1536",
+   "editFrom": "engineer",
+   "prompt": "Show the very same chief engineer character from this picture, exactly the same face, hair and orange jumpsuit, now pointing up and to the right with one hand and smiling, the spanner in the other. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  }
+ ]
+}

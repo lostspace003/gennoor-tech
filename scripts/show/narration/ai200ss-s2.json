@@ -1,0 +1,30 @@
+{
+ "film": "ai200ss-s2",
+ "about": "ai200ss illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "The station is built from modules, packed in containers."
+  },
+  {
+   "id": "l2",
+   "text": "Each container image is stored and versioned in Azure Container Registry, like a hangar of spare parts."
+  },
+  {
+   "id": "l3",
+   "text": "You launch them on Azure Container Apps, each change as a new revision, and KEDA adds more copies the moment the work piles up."
+  },
+  {
+   "id": "l4",
+   "text": "For the biggest jobs, Azure Kubernetes Service runs the whole fleet, from a written manifest."
+  }
+ ]
+}

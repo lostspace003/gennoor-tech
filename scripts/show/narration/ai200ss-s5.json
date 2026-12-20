@@ -1,0 +1,27 @@
+{
+ "film": "ai200ss-s5",
+ "about": "ai200ss illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the station has to stay safe and healthy."
+  },
+  {
+   "id": "l2",
+   "text": "Secrets live in Azure Key Vault, and they're rotated. Settings live in Azure App Configuration."
+  },
+  {
+   "id": "l3",
+   "text": "OpenTelemetry traces every request as it travels through the station, and K Q L queries read the logs, to find exactly where something went wrong.",
+   "words": "OpenTelemetry traces every request as it travels through the station, and KQL queries read the logs, to find exactly where something went wrong."
+  }
+ ]
+}
