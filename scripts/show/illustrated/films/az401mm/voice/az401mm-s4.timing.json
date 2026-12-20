@@ -1,0 +1,188 @@
+{
+ "film": "az401mm-s4",
+ "duration": 17.827,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every line needs security.",
+   "start": 0.25,
+   "end": 2.52,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "line",
+     "start": 0.73,
+     "end": 1.17
+    },
+    {
+     "w": "needs",
+     "start": 1.17,
+     "end": 1.61
+    },
+    {
+     "w": "security.",
+     "start": 1.61,
+     "end": 2.15
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Managed identities replace stored passwords, secrets stay in Azure Key Vault and never leak into a pipeline, and GitHub Advanced Security scans the code, the secrets and the dependencies.",
+   "start": 2.87,
+   "end": 16.977,
+   "words": [
+    {
+     "w": "Managed",
+     "start": 2.87,
+     "end": 3.39
+    },
+    {
+     "w": "identities",
+     "start": 3.39,
+     "end": 4.11
+    },
+    {
+     "w": "replace",
+     "start": 4.11,
+     "end": 4.93
+    },
+    {
+     "w": "stored",
+     "start": 4.93,
+     "end": 5.45
+    },
+    {
+     "w": "passwords,",
+     "start": 5.45,
+     "end": 6.11
+    },
+    {
+     "w": "secrets",
+     "start": 6.87,
+     "end": 7.09
+    },
+    {
+     "w": "stay",
+     "start": 7.09,
+     "end": 7.55
+    },
+    {
+     "w": "in",
+     "start": 7.55,
+     "end": 7.83
+    },
+    {
+     "w": "Azure",
+     "start": 7.83,
+     "end": 8.25
+    },
+    {
+     "w": "Key",
+     "start": 8.25,
+     "end": 8.51
+    },
+    {
+     "w": "Vault",
+     "start": 8.51,
+     "end": 8.81
+    },
+    {
+     "w": "and",
+     "start": 8.81,
+     "end": 9.35
+    },
+    {
+     "w": "never",
+     "start": 9.35,
+     "end": 9.65
+    },
+    {
+     "w": "leak",
+     "start": 9.65,
+     "end": 9.91
+    },
+    {
+     "w": "into",
+     "start": 9.91,
+     "end": 10.21
+    },
+    {
+     "w": "a",
+     "start": 10.21,
+     "end": 10.39
+    },
+    {
+     "w": "pipeline,",
+     "start": 10.39,
+     "end": 10.81
+    },
+    {
+     "w": "and",
+     "start": 11.55,
+     "end": 11.65
+    },
+    {
+     "w": "GitHub",
+     "start": 11.65,
+     "end": 12.03
+    },
+    {
+     "w": "Advanced",
+     "start": 12.03,
+     "end": 12.69
+    },
+    {
+     "w": "Security",
+     "start": 12.69,
+     "end": 13.17
+    },
+    {
+     "w": "scans",
+     "start": 13.17,
+     "end": 13.79
+    },
+    {
+     "w": "the",
+     "start": 13.79,
+     "end": 14.15
+    },
+    {
+     "w": "code,",
+     "start": 14.15,
+     "end": 14.45
+    },
+    {
+     "w": "the",
+     "start": 14.93,
+     "end": 14.97
+    },
+    {
+     "w": "secrets",
+     "start": 14.97,
+     "end": 15.33
+    },
+    {
+     "w": "and",
+     "start": 15.33,
+     "end": 15.89
+    },
+    {
+     "w": "the",
+     "start": 15.89,
+     "end": 16.01
+    },
+    {
+     "w": "dependencies.",
+     "start": 16.01,
+     "end": 16.43
+    }
+   ]
+  }
+ ]
+}
