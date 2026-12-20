@@ -1,0 +1,30 @@
+{
+ "film": "ai901pb-s2",
+ "about": "ai901pb illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Turn the page, and the kinds of AI work stand up one by one."
+  },
+  {
+   "id": "l2",
+   "text": "AI that creates. Agents that act. AI that reads text, listens to speech, sees pictures, and pulls the facts out of a form."
+  },
+  {
+   "id": "l3",
+   "text": "Behind generative AI is a model that has read a huge amount, and writes its answer one word at a time, each word its best guess at what comes next."
+  },
+  {
+   "id": "l4",
+   "text": "Different models are good at different things: some write, some see, some speak. So you learn to pick the right one for the job."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "style": "A cheerful children's pop-up book illustration: bright flat colours with a printed paper texture, each piece looking like a cut-out of printed card with a thin white paper edge and a soft drop shadow, rounded friendly shapes, sunny palette of coral, teal, sunflower yellow, sky blue and leaf green. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_book",
+   "size": "1536x1024",
+   "prompt": "A big open hardcover picture book lying flat on a warm wooden desk, seen from slightly above and in front, its two cream pages completely blank, a desk lamp glow, a pencil and a cup of cocoa at the edge. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "question",
+   "size": "1024x1024",
+   "prompt": "A big chunky question mark cut out of yellow card with a glowing light bulb beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "work_a",
+   "size": "1536x1024",
+   "prompt": "Three separate cut-out pieces in a row, evenly spaced: on the left a paintbrush painting a rainbow swirl with sparkles; in the middle a little robot walking with a briefcase; on the right an open book under a big magnifying glass. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "work_b",
+   "size": "1536x1024",
+   "prompt": "Three separate cut-out pieces in a row, evenly spaced: on the left a big ear with sound waves; in the middle a big eye inside a camera lens; on the right a paper form with little cards flying out of it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "reader",
+   "size": "1536x1024",
+   "prompt": "A friendly round robot sitting on a huge stack of books, reading, with a long line of small blank cards coming out of its mouth one after another like a ribbon. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "models3",
+   "size": "1536x1024",
+   "prompt": "Three different little robots standing in a row, evenly spaced: on the left one holding a big pencil, in the middle one with a big camera lens for an eye, on the right one with a loudspeaker for a mouth. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prin_a",
+   "size": "1536x1024",
+   "prompt": "Three separate cut-out pieces in a row, evenly spaced: on the left a balance scale perfectly level; in the middle a shield with a big tick; on the right a padlock with a heart. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prin_b",
+   "size": "1536x1024",
+   "prompt": "Three separate cut-out pieces in a row, evenly spaced: on the left many different hands reaching in together; in the middle a clear glass box with gears visible inside; on the right a person holding a clipboard, standing tall and proud. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "workbench",
+   "size": "1536x1024",
+   "prompt": "A workbench with an open laptop, a toolbox, a screwdriver and a mug, sleeves of a jumper draped over the chair, a sense of 'let's build'. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prompts",
+   "size": "1536x1024",
+   "prompt": "Two playing-card style cut-outs side by side: the left card shows a little crown and a robot face, the right card shows a big speech bubble with a question mark. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "phone",
+   "size": "1024x1536",
+   "prompt": "A smartphone standing upright showing a chat conversation of coloured blank speech bubbles. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agent",
+   "size": "1536x1024",
+   "prompt": "A small friendly robot holding a phone in one hand, standing next to a little restaurant table set for two with a small reserved stand and a candle. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "speech",
+   "size": "1536x1024",
+   "prompt": "A friendly old-style microphone and a round loudspeaker side by side, with colourful sound waves going between them and a phone in the middle. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "funnel",
+   "size": "1536x1024",
+   "prompt": "A big colourful funnel: a paper document, a photograph, a cassette tape and a film reel are falling into the top, and neat little blank index cards are coming out of the bottom. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "foundry",
+   "size": "1536x1024",
+   "prompt": "A cheerful pop-up workshop building with big doors, a chimney with sparkles, and tools and little robots around it, like a magical factory. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rosette",
+   "size": "1024x1024",
+   "prompt": "A bright award rosette with ribbons and a gold medal in the middle. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "One bright yellow bell with a red bow, ringing, with motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  }
+ ]
+}
