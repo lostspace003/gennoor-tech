@@ -1,0 +1,23 @@
+{
+ "film": "ab210ww-s1",
+ "about": "ab210ww illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "In a gold rush, everyone's digging. The ones who strike it rich know where to look, and which nuggets are real."
+  },
+  {
+   "id": "l2",
+   "text": "Sales is much the same, and doing it with AI in Dynamics 365 Sales is Microsoft's exam A B two ten, for the Dynamics 365 Sales AI Consultant.",
+   "words": "Sales is much the same, and doing it with AI in Dynamics 365 Sales is Microsoft's exam AB-210, for the Dynamics 365 Sales AI Consultant."
+  }
+ ]
+}

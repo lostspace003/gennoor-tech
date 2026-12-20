@@ -1,0 +1,91 @@
+{
+ "style": "Painted 1960s western movie poster illustration: warm golden-hour light, burnt orange, ochre, dusty rose and deep teal, confident painterly brushwork, cinematic and friendly. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_far",
+   "size": "1536x1024",
+   "prompt": "A vast desert at golden hour: far red mesas, a huge low sun, a warm orange and violet sky with long clouds, the bottom third plain sandy ground. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "prospector",
+   "size": "1024x1536",
+   "prompt": "A cheerful frontier prospector woman, full body, standing and facing the viewer: a wide-brimmed hat, a red neckerchief, a leather vest, a gold pan under one arm. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "nuggets",
+   "size": "1024x1024",
+   "prompt": "A gold pan full of shining gold nuggets. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "camp3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a canvas tent with a lantern; in the middle a leather mail bag stuffed with letters; on the right an unrolled trail map with a dotted route. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "store3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a sheriff's star badge; in the middle a telegraph pole with wires running to small buildings; on the right a general store shelf with goods and blank price tags. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "accel",
+   "size": "1536x1024",
+   "prompt": "A stagecoach driven by a small friendly robot holding a map, horses running. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "ear",
+   "size": "1024x1024",
+   "prompt": "An old brass ear trumpet held up to a candlestick telephone. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scale",
+   "size": "1024x1024",
+   "prompt": "A gold assay balance weighing two nuggets, one side heavier. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "telescope",
+   "size": "1536x1024",
+   "prompt": "A brass telescope on a tripod on a hilltop, pointed at the horizon, with a rising trail of stars in the sky. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "fuel",
+   "size": "1024x1024",
+   "prompt": "A wooden water tower next to a stack of coins, small robots queuing to fill their canteens. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "sieve",
+   "size": "1536x1024",
+   "prompt": "A small friendly robot panning for gold in a stream, gold nuggets in the pan and rocks tossed aside. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rider",
+   "size": "1024x1024",
+   "prompt": "A small friendly robot on horseback delivering letters. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agents3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a small robot riding a horse with a satchel of letters; in the middle a small robot planning over a map with pins; on the right a small robot reading a stack of books with a magnifying glass. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "flume",
+   "size": "1536x1024",
+   "prompt": "A wooden water flume running down a hill in stages, carrying gold nuggets from one stage to the next. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "town",
+   "size": "1536x1024",
+   "prompt": "A small frontier town main street: a telegraph office, a bank, a general store and a saloon, all lively. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A brass ranch bell hanging on a wooden post. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prospector_point",
+   "size": "1024x1536",
+   "editFrom": "prospector",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the gold pan in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}
