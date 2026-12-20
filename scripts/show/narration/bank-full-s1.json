@@ -1,0 +1,30 @@
+{
+ "film": "bank-full-s1",
+ "about": "Illustrated news film (16:9): the Bank of Maharashtra cyberattack reported 19-20 Dec 2026, tied to the AI-500 course. Indian miniature painting style. News facts only from National Herald, Oneindia and Trak.in reports of 20 Dec 2026 (Pune police, the bank's disclosure); the Times of India page the owner linked could not be opened here. Course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s1l1",
+   "pad": 0.4,
+   "text": "Between the fourteenth and the seventeenth of December, money kept walking out of a bank in Poo-nay.",
+   "words": "Between the fourteenth and the seventeenth of December, money kept walking out of a bank in Pune."
+  },
+  {
+   "id": "s1l2",
+   "pad": 0.4,
+   "text": "Not through a broken wall. Through the very gate that was meant to check it."
+  },
+  {
+   "id": "s1l3",
+   "pad": 0.4,
+   "text": "About ninety-two and a half crore rupees, the reports say."
+  }
+ ]
+}

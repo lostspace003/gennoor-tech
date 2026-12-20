@@ -1,0 +1,36 @@
+{
+ "film": "bank-full-s7",
+ "about": "Illustrated news film (16:9): the Bank of Maharashtra cyberattack reported 19-20 Dec 2026, tied to the AI-500 course. Indian miniature painting style. News facts only from National Herald, Oneindia and Trak.in reports of 20 Dec 2026 (Pune police, the bank's disclosure); the Times of India page the owner linked could not be opened here. Course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s7l1",
+   "pad": 0.4,
+   "text": "This is exactly what our A I five hundred course teaches you to build.",
+   "words": "This is exactly what our AI-500 course teaches you to build."
+  },
+  {
+   "id": "s7l2",
+   "pad": 0.4,
+   "text": "You design a team of agents, give each one its own identity and keys, watch how they behave, put people in the loop, and handle the night something goes wrong."
+  },
+  {
+   "id": "s7l3",
+   "pad": 0.4,
+   "text": "The course follows one insurance company's claims platform, and the same patterns fit a payment desk."
+  },
+  {
+   "id": "s7l4",
+   "pad": 0.4,
+   "text": "And it prepares you for Microsoft's A I five hundred exam, on multi-agent AI solutions.",
+   "words": "And it prepares you for Microsoft's AI-500 exam, on multi-agent AI solutions."
+  }
+ ]
+}

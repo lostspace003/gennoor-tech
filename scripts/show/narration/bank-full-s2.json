@@ -1,0 +1,39 @@
+{
+ "film": "bank-full-s2",
+ "about": "Illustrated news film (16:9): the Bank of Maharashtra cyberattack reported 19-20 Dec 2026, tied to the AI-500 course. Indian miniature painting style. News facts only from National Herald, Oneindia and Trak.in reports of 20 Dec 2026 (Pune police, the bank's disclosure); the Times of India page the owner linked could not be opened here. Course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s2l1",
+   "pad": 0.4,
+   "text": "Here is what the police have said so far."
+  },
+  {
+   "id": "s2l2",
+   "pad": 0.4,
+   "text": "Attackers broke into the bank's systems, including the one-time password system: the codes that are meant to prove a payment is genuine."
+  },
+  {
+   "id": "s2l3",
+   "pad": 0.4,
+   "text": "Eighty-eight crore went out of the account of a state rural roads scheme, and three and a half crore out of the cricket board's account."
+  },
+  {
+   "id": "s2l4",
+   "pad": 0.4,
+   "text": "Reports say the money was then spread across nearly eleven hundred other accounts."
+  },
+  {
+   "id": "s2l5",
+   "pad": 0.4,
+   "text": "Police say ordinary customers were not affected, and how the attackers got in is still being investigated."
+  }
+ ]
+}

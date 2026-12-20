@@ -1,0 +1,136 @@
+{
+ "style": "Indian miniature painting in the Mughal and Rajput court tradition: flat perspective, fine brush detail, rich mineral pigments of lapis blue, vermilion, saffron, malachite green and ivory, touches of burnished gold, delicate patterned textiles and architecture, stylised trees and rounded hills. Original characters, elegant and charming. Absolutely no text, no letters, no words, no numbers, no logos, no religious symbols, no flags and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_fort_night",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. A great hill fort treasury at night under a deep indigo sky with small gold stars and a crescent moon: tall sandstone walls with round bastions, one big arched gate with a small lamp glowing beside it, a road winding down from the gate into dark plains with tiny villages and trees."
+  },
+  {
+   "id": "bg_treasury",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. Inside a royal treasury hall at night: scalloped arches on slender pillars, oil lamps in niches, patterned tiled floor, rows of closed wooden chests banded with brass along the walls, heaps of gold coins, rich carpets."
+  },
+  {
+   "id": "bg_gate",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. Close view of a huge arched fort gate at night: tall wooden doors studded with iron spikes standing half open, a lamp glowing on the wall, stone paving, the road outside leading away into the dark."
+  },
+  {
+   "id": "bg_plains",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. A vast plain at night seen from high above, painted like a map: dozens of tiny scattered villages with small houses, wells and trees, thin roads branching out in every direction to the horizon, a river, low rounded hills, indigo sky with stars at the top."
+  },
+  {
+   "id": "bg_ramparts",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. The top of the fort walls at dusk: crenellated ramparts, several small domed watchtowers along the wall, the plains far below, a warm saffron and rose sky turning to blue."
+  },
+  {
+   "id": "bg_court",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. A calm palace chamber in daylight: a low raised platform with cushions and a bolster under a scalloped arch, a carved window looking onto a garden with cypress trees and a fountain, patterned carpet, a low writing desk."
+  },
+  {
+   "id": "bg_dawn",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle and lower part for figures. The same kind of great hill fort at sunrise: soft gold and rose light, the gate closed and calm, birds in the sky, green fields and the winding road below, peaceful."
+  },
+  {
+   "id": "thieves",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Two stealthy thieves wrapped in dark indigo cloaks with hoods, faces hidden in shadow, tiptoeing to the right, one carrying a heavy sack of gold coins over the shoulder, the other looking back over his shoulder. Full bodies, no weapons. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "seal",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A large ornate golden signet seal stamp with a carved handle, its round face patterned with a glowing turquoise floral design, shining softly. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "cart",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A small two-wheeled bullock cart pulled by one white bullock, the cart heaped with gold coins and two sacks, a driver in an indigo cloak, side view facing right. Full picture. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "sack",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A single bulging cloth sack of gold coins tied at the top, a few coins spilling out on its side. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "gatekeeper",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A human palace gatekeeper in a white jama robe and red sash, holding up a lamp in one hand and peering closely at a small golden seal held in the other hand, standing, full body, side view facing left. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "a_watch",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "a small brass clockwork automaton figure in the spirit of medieval mechanical attendants: a smooth round polished brass head with two softly glowing turquoise eyes and no other face, a riveted brass body with visible little gears at the joints, wearing a short lapis blue robe and a gold sash, standing and looking through a long brass telescope held to its eye. Full body, facing left. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "a_count",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "a small brass clockwork automaton figure in the spirit of medieval mechanical attendants: a smooth round polished brass head with two softly glowing turquoise eyes and no other face, a riveted brass body with visible little gears at the joints, wearing a short saffron robe and a green sash, seated cross-legged with a large open account book on its lap and a wooden abacus beside it, writing with a reed pen. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "a_keys",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "a small brass clockwork automaton figure in the spirit of medieval mechanical attendants: a smooth round polished brass head with two softly glowing turquoise eyes and no other face, a riveted brass body with visible little gears at the joints, wearing a short malachite green robe and a vermilion sash, standing, holding up a big ring of small brass keys in one hand and a small lamp in the other. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "a_chief",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A larger and grander small brass clockwork automaton figure in the spirit of medieval mechanical attendants: a smooth round polished brass head with two softly glowing turquoise eyes and no other face, a riveted brass body with visible little gears at the joints, wearing a long vermilion robe with gold borders and a jewelled sash, standing calmly, holding a rolled scroll in one hand and a small brass hand bell in the other. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "a_runner",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "a small brass clockwork automaton figure in the spirit of medieval mechanical attendants: a smooth round polished brass head with two softly glowing turquoise eyes and no other face, a riveted brass body with visible little gears at the joints, wearing a short ivory robe and a blue sash, running fast to the right with a rolled scroll in its raised hand. Full body, side view. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "pigeon",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A white carrier pigeon in flight to the right, wings spread, a tiny rolled scroll tied to its leg. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "officer",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A wise woman officer of the court seated on a cushion, in an elegant saffron and lapis outfit with a shawl, holding an open scroll and reading it thoughtfully, one hand raised as if deciding. Full body, seated, facing the viewer. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "chest",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A sturdy wooden treasure chest banded with brass, closed, wrapped with a heavy iron chain and a big brass padlock. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "scroll",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A wide unrolled blank ivory paper scroll with wooden rollers at both ends and a thin gold border, completely empty in the middle, seen flat from the front. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "beacon",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small domed stone watchtower with a bright signal fire blazing on its top, sparks rising. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  },
+  {
+   "id": "ledger",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A large open account book seen from above, two pages with neat ruled columns of tiny abstract brush marks, a reed pen and an ink pot beside it, no readable writing. Isolated on a transparent background: nothing else in the image, no ground, no wall, no border, no frame."
+  }
+ ]
+}

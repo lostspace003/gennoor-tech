@@ -1,0 +1,34 @@
+{
+ "film": "bank-full-s5",
+ "about": "Illustrated news film (16:9): the Bank of Maharashtra cyberattack reported 19-20 Dec 2026, tied to the AI-500 course. Indian miniature painting style. News facts only from National Herald, Oneindia and Trak.in reports of 20 Dec 2026 (Pune police, the bank's disclosure); the Times of India page the owner linked could not be opened here. Course facts from src/data/lms/ai-500.json.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s5l1",
+   "pad": 0.4,
+   "text": "The agents pass each other what they see. When two of them raise a flag, the payment is held, not sent."
+  },
+  {
+   "id": "s5l2",
+   "pad": 0.4,
+   "text": "And for big money, the final word belongs to a person."
+  },
+  {
+   "id": "s5l3",
+   "pad": 0.4,
+   "text": "The chief agent sends a short card to an officer: this payment, these reasons, approve or stop. If nobody answers in time, it goes to the next person."
+  },
+  {
+   "id": "s5l4",
+   "pad": 0.4,
+   "text": "Every step is written down, so anyone can replay exactly what happened."
+  }
+ ]
+}
