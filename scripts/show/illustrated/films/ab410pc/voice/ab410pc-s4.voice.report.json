@@ -1,0 +1,28 @@
+{
+ "film": "ab410pc-s4",
+ "narration": "7a6a1c68bd686269",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 2,
+  "l2": 1,
+  "l3": 1,
+  "l4": 1,
+  "l5": 3
+ },
+ "imperfect": [
+  {
+   "line": "l5",
+   "text": "Business rules and business process flows guide people step by step, and calculated, rollup and formula columns do the sums for you.",
+   "heard": "Business rules and business process flows guide people step by step and calculated roll -up and formula columns do the sums for you.",
+   "words_off": 2
+  }
+ ]
+}

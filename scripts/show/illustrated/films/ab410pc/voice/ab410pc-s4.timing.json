@@ -1,0 +1,457 @@
+{
+ "film": "ab410pc-s4",
+ "duration": 35.776,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Now the moving parts, the biggest share of the exam.",
+   "start": 0.25,
+   "end": 3.57,
+   "words": [
+    {
+     "w": "Now",
+     "start": 0.25,
+     "end": 0.49
+    },
+    {
+     "w": "the",
+     "start": 0.49,
+     "end": 0.65
+    },
+    {
+     "w": "moving",
+     "start": 0.65,
+     "end": 0.93
+    },
+    {
+     "w": "parts,",
+     "start": 0.93,
+     "end": 1.39
+    },
+    {
+     "w": "the",
+     "start": 1.95,
+     "end": 1.99
+    },
+    {
+     "w": "biggest",
+     "start": 1.99,
+     "end": 2.27
+    },
+    {
+     "w": "share",
+     "start": 2.27,
+     "end": 2.67
+    },
+    {
+     "w": "of",
+     "start": 2.67,
+     "end": 2.89
+    },
+    {
+     "w": "the",
+     "start": 2.89,
+     "end": 3.03
+    },
+    {
+     "w": "exam.",
+     "start": 3.03,
+     "end": 3.35
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Cloud flows wake up on the right trigger, reach other systems through connectors, and send approvals to the right person.",
+   "start": 3.92,
+   "end": 11.68,
+   "words": [
+    {
+     "w": "Cloud",
+     "start": 3.92,
+     "end": 4.26
+    },
+    {
+     "w": "flows",
+     "start": 4.26,
+     "end": 4.72
+    },
+    {
+     "w": "wake",
+     "start": 4.72,
+     "end": 5.22
+    },
+    {
+     "w": "up",
+     "start": 5.22,
+     "end": 5.46
+    },
+    {
+     "w": "on",
+     "start": 5.46,
+     "end": 5.74
+    },
+    {
+     "w": "the",
+     "start": 5.74,
+     "end": 5.88
+    },
+    {
+     "w": "right",
+     "start": 5.88,
+     "end": 6.08
+    },
+    {
+     "w": "trigger,",
+     "start": 6.08,
+     "end": 6.54
+    },
+    {
+     "w": "reach",
+     "start": 6.92,
+     "end": 7.24
+    },
+    {
+     "w": "other",
+     "start": 7.24,
+     "end": 7.54
+    },
+    {
+     "w": "systems",
+     "start": 7.54,
+     "end": 8.02
+    },
+    {
+     "w": "through",
+     "start": 8.02,
+     "end": 8.48
+    },
+    {
+     "w": "connectors,",
+     "start": 8.48,
+     "end": 8.94
+    },
+    {
+     "w": "and",
+     "start": 8.94,
+     "end": 9.58
+    },
+    {
+     "w": "send",
+     "start": 9.58,
+     "end": 9.86
+    },
+    {
+     "w": "approvals",
+     "start": 9.86,
+     "end": 10.26
+    },
+    {
+     "w": "to",
+     "start": 10.26,
+     "end": 10.7
+    },
+    {
+     "w": "the",
+     "start": 10.7,
+     "end": 10.82
+    },
+    {
+     "w": "right",
+     "start": 10.82,
+     "end": 11.0
+    },
+    {
+     "w": "person.",
+     "start": 11.0,
+     "end": 11.36
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "In AI Hub, you build prompts, from a template or from blank, and feed them knowledge and inputs.",
+   "start": 12.03,
+   "end": 19.575,
+   "words": [
+    {
+     "w": "In",
+     "start": 12.03,
+     "end": 12.27
+    },
+    {
+     "w": "AI",
+     "start": 12.27,
+     "end": 12.79
+    },
+    {
+     "w": "Hub,",
+     "start": 12.79,
+     "end": 13.15
+    },
+    {
+     "w": "you",
+     "start": 13.75,
+     "end": 13.85
+    },
+    {
+     "w": "build",
+     "start": 13.85,
+     "end": 14.13
+    },
+    {
+     "w": "prompts,",
+     "start": 14.13,
+     "end": 14.63
+    },
+    {
+     "w": "from",
+     "start": 14.63,
+     "end": 15.27
+    },
+    {
+     "w": "a",
+     "start": 15.27,
+     "end": 15.41
+    },
+    {
+     "w": "template",
+     "start": 15.41,
+     "end": 15.81
+    },
+    {
+     "w": "or",
+     "start": 15.81,
+     "end": 16.13
+    },
+    {
+     "w": "from",
+     "start": 16.13,
+     "end": 16.35
+    },
+    {
+     "w": "blank,",
+     "start": 16.35,
+     "end": 16.71
+    },
+    {
+     "w": "and",
+     "start": 16.71,
+     "end": 17.41
+    },
+    {
+     "w": "feed",
+     "start": 17.41,
+     "end": 17.67
+    },
+    {
+     "w": "them",
+     "start": 17.67,
+     "end": 17.99
+    },
+    {
+     "w": "knowledge",
+     "start": 17.99,
+     "end": 18.33
+    },
+    {
+     "w": "and",
+     "start": 18.33,
+     "end": 18.75
+    },
+    {
+     "w": "inputs.",
+     "start": 18.75,
+     "end": 19.17
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Then those prompts and AI models work inside your apps and flows.",
+   "start": 19.925,
+   "end": 24.798,
+   "words": [
+    {
+     "w": "Then",
+     "start": 19.925,
+     "end": 20.225
+    },
+    {
+     "w": "those",
+     "start": 20.225,
+     "end": 20.585
+    },
+    {
+     "w": "prompts",
+     "start": 20.585,
+     "end": 21.045
+    },
+    {
+     "w": "and",
+     "start": 21.045,
+     "end": 21.665
+    },
+    {
+     "w": "AI",
+     "start": 21.665,
+     "end": 22.025
+    },
+    {
+     "w": "models",
+     "start": 22.025,
+     "end": 22.405
+    },
+    {
+     "w": "work",
+     "start": 22.405,
+     "end": 22.825
+    },
+    {
+     "w": "inside",
+     "start": 22.825,
+     "end": 23.305
+    },
+    {
+     "w": "your",
+     "start": 23.305,
+     "end": 23.565
+    },
+    {
+     "w": "apps",
+     "start": 23.565,
+     "end": 23.865
+    },
+    {
+     "w": "and",
+     "start": 23.865,
+     "end": 24.185
+    },
+    {
+     "w": "flows.",
+     "start": 24.185,
+     "end": 24.425
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "Business rules and business process flows guide people step by step, and calculated, rollup and formula columns do the sums for you.",
+   "start": 25.148,
+   "end": 34.926,
+   "words": [
+    {
+     "w": "Business",
+     "start": 25.148,
+     "end": 25.588
+    },
+    {
+     "w": "rules",
+     "start": 25.588,
+     "end": 26.028
+    },
+    {
+     "w": "and",
+     "start": 26.028,
+     "end": 26.508
+    },
+    {
+     "w": "business",
+     "start": 26.508,
+     "end": 26.828
+    },
+    {
+     "w": "process",
+     "start": 26.828,
+     "end": 27.308
+    },
+    {
+     "w": "flows",
+     "start": 27.308,
+     "end": 27.828
+    },
+    {
+     "w": "guide",
+     "start": 27.828,
+     "end": 28.628
+    },
+    {
+     "w": "people",
+     "start": 28.628,
+     "end": 29.088
+    },
+    {
+     "w": "step",
+     "start": 29.088,
+     "end": 29.388
+    },
+    {
+     "w": "by",
+     "start": 29.388,
+     "end": 29.608
+    },
+    {
+     "w": "step,",
+     "start": 29.608,
+     "end": 29.988
+    },
+    {
+     "w": "and",
+     "start": 29.988,
+     "end": 30.688
+    },
+    {
+     "w": "calculated,",
+     "start": 30.688,
+     "end": 31.348
+    },
+    {
+     "w": "rollup",
+     "start": 31.393,
+     "end": 31.798
+    },
+    {
+     "w": "and",
+     "start": 32.248,
+     "end": 32.648
+    },
+    {
+     "w": "formula",
+     "start": 32.648,
+     "end": 32.988
+    },
+    {
+     "w": "columns",
+     "start": 32.988,
+     "end": 33.528
+    },
+    {
+     "w": "do",
+     "start": 33.528,
+     "end": 33.888
+    },
+    {
+     "w": "the",
+     "start": 33.888,
+     "end": 34.068
+    },
+    {
+     "w": "sums",
+     "start": 34.068,
+     "end": 34.268
+    },
+    {
+     "w": "for",
+     "start": 34.268,
+     "end": 34.628
+    },
+    {
+     "w": "you.",
+     "start": 34.628,
+     "end": 34.808
+    }
+   ]
+  }
+ ]
+}
