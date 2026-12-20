@@ -1,0 +1,25 @@
+{
+ "film": "gh300an-s6",
+ "narration": "f7bbd2c261652e57",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's GH-300. It leads to the GitHub Copilot certification, and Microsoft's official course runs for one day.",
+   "heard": "That's GH300. It leads to the GitHub Copilot certification and Microsoft's official course runs for one day.",
+   "words_off": 2
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "film": "gh300an-s6",
+ "duration": 18.033,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's GH-300. It leads to the GitHub Copilot certification, and Microsoft's official course runs for one day.",
+   "start": 0.25,
+   "end": 8.534,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "GH-300.",
+     "start": 0.67,
+     "end": 1.75
+    },
+    {
+     "w": "It",
+     "start": 2.33,
+     "end": 2.53
+    },
+    {
+     "w": "leads",
+     "start": 2.53,
+     "end": 2.79
+    },
+    {
+     "w": "to",
+     "start": 2.79,
+     "end": 3.11
+    },
+    {
+     "w": "the",
+     "start": 3.11,
+     "end": 3.27
+    },
+    {
+     "w": "GitHub",
+     "start": 3.27,
+     "end": 3.61
+    },
+    {
+     "w": "Copilot",
+     "start": 3.61,
+     "end": 4.21
+    },
+    {
+     "w": "certification,",
+     "start": 4.21,
+     "end": 4.85
+    },
+    {
+     "w": "and",
+     "start": 4.85,
+     "end": 5.65
+    },
+    {
+     "w": "Microsoft's",
+     "start": 5.65,
+     "end": 6.57
+    },
+    {
+     "w": "official",
+     "start": 6.57,
+     "end": 6.77
+    },
+    {
+     "w": "course",
+     "start": 6.77,
+     "end": 7.29
+    },
+    {
+     "w": "runs",
+     "start": 7.29,
+     "end": 7.65
+    },
+    {
+     "w": "for",
+     "start": 7.65,
+     "end": 7.95
+    },
+    {
+     "w": "one",
+     "start": 7.95,
+     "end": 8.15
+    },
+    {
+     "w": "day.",
+     "start": 8.15,
+     "end": 8.37
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 8.884,
+   "end": 17.183,
+   "words": [
+    {
+     "w": "Our",
+     "start": 8.884,
+     "end": 9.144
+    },
+    {
+     "w": "full",
+     "start": 9.144,
+     "end": 9.444
+    },
+    {
+     "w": "course",
+     "start": 9.444,
+     "end": 9.824
+    },
+    {
+     "w": "on",
+     "start": 9.824,
+     "end": 10.084
+    },
+    {
+     "w": "it",
+     "start": 10.084,
+     "end": 10.264
+    },
+    {
+     "w": "is",
+     "start": 10.264,
+     "end": 10.484
+    },
+    {
+     "w": "coming",
+     "start": 10.484,
+     "end": 10.744
+    },
+    {
+     "w": "soon",
+     "start": 10.744,
+     "end": 11.124
+    },
+    {
+     "w": "on",
+     "start": 11.124,
+     "end": 11.464
+    },
+    {
+     "w": "our",
+     "start": 11.464,
+     "end": 11.724
+    },
+    {
+     "w": "YouTube",
+     "start": 11.724,
+     "end": 12.044
+    },
+    {
+     "w": "channel.",
+     "start": 12.044,
+     "end": 12.484
+    },
+    {
+     "w": "Subscribe,",
+     "start": 13.024,
+     "end": 13.384
+    },
+    {
+     "w": "stay",
+     "start": 13.784,
+     "end": 14.044
+    },
+    {
+     "w": "tuned,",
+     "start": 14.044,
+     "end": 14.364
+    },
+    {
+     "w": "and",
+     "start": 14.364,
+     "end": 14.784
+    },
+    {
+     "w": "hit",
+     "start": 14.784,
+     "end": 15.004
+    },
+    {
+     "w": "the",
+     "start": 15.004,
+     "end": 15.204
+    },
+    {
+     "w": "bell",
+     "start": 15.204,
+     "end": 15.424
+    },
+    {
+     "w": "icon",
+     "start": 15.424,
+     "end": 15.784
+    },
+    {
+     "w": "for",
+     "start": 15.784,
+     "end": 16.124
+    },
+    {
+     "w": "early",
+     "start": 16.124,
+     "end": 16.464
+    },
+    {
+     "w": "access.",
+     "start": 16.464,
+     "end": 16.884
+    }
+   ]
+  }
+ ]
+}
