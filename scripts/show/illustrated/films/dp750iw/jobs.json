@@ -1,0 +1,101 @@
+{
+ "style": "Isometric miniature 3D diorama render: soft clay-smooth low-poly shapes, a fresh palette of aqua, teal, sky blue, sand and soft white, gentle studio light with soft shadows, charming toy-like detail. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "rivers",
+   "size": "1536x1024",
+   "prompt": "An isometric island tile where three small rivers flow together into a round reservoir. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "city",
+   "size": "1024x1024",
+   "prompt": "An isometric tiny city block with houses and a water tower. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer",
+   "size": "1024x1536",
+   "prompt": "A friendly water engineer figurine, full body, standing and facing the viewer: a yellow hard hat, blue overalls, a tablet in one hand. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "compute3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a tiny pump house; in the middle a row of pumps growing in size from small to large; on the right a pump with a bright lightning bolt on it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "catalog",
+   "size": "1536x1024",
+   "prompt": "An isometric warehouse with tidy shelves of barrels, crates and tanks, neatly arranged in rows. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "taps3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a wall of water taps, some with small padlocks; in the middle a big valve wheel with a padlock; on the right pipes with coloured tags hanging from them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "lineage",
+   "size": "1536x1024",
+   "prompt": "An isometric view of pipes with a glowing dotted trail following a single water drop back to its source river. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "share",
+   "size": "1536x1024",
+   "prompt": "A water pipe crossing a small bridge to a neighbouring island, with a gate and a gatekeeper. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "intake3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a river intake with a small pump; in the middle an old hand pump; on the right a big industrial intake building with pipes. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "stream",
+   "size": "1024x1024",
+   "prompt": "An isometric waterfall pouring nonstop into a channel. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "autoloader",
+   "size": "1536x1024",
+   "prompt": "A conveyor of water buckets arriving one by one, and a robot arm picking each up as it lands. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "filter",
+   "size": "1536x1024",
+   "prompt": "An isometric filtration tank with layers of sand and gravel, and a grate stopping leaves and debris. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tanks",
+   "size": "1536x1024",
+   "prompt": "Neat round tanks grouped in clusters, and beside them a tall tower of stacked old barrels. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "control",
+   "size": "1024x1024",
+   "prompt": "A small control panel with a clock, a calendar and a red alarm lamp. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bundles",
+   "size": "1536x1024",
+   "prompt": "Crates of pipes and parts loaded on a small truck driving from a small test site to a big plant. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "clog",
+   "size": "1536x1024",
+   "prompt": "A technician with a magnifying glass inspecting a clogged pipe, water piling up on one side. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "clean",
+   "size": "1024x1024",
+   "prompt": "A little cleaning robot scrubbing a tank and pressing old sludge into neat blocks. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A shiny bell on a small post. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "engineer_point",
+   "size": "1024x1536",
+   "editFrom": "engineer",
+   "prompt": "Show the very same figurine from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the tablet in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

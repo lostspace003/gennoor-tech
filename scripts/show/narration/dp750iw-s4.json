@@ -1,0 +1,30 @@
+{
+ "film": "dp750iw-s4",
+ "about": "dp750iw illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, you keep it flowing."
+  },
+  {
+   "id": "l2",
+   "text": "Lakeflow Jobs run on schedules and on triggers, and raise an alert when something fails."
+  },
+  {
+   "id": "l3",
+   "text": "Everything lives in Git, and Declarative Automation Bundles carry it from testing to production."
+  },
+  {
+   "id": "l4",
+   "text": "When a pipeline slows, the Spark UI shows the skew, the spill or the shuffle, and OPTIMIZE and VACUUM keep the tables in shape."
+  }
+ ]
+}
