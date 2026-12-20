@@ -1,0 +1,25 @@
+{
+ "film": "dp420cs-s5",
+ "narration": "62fe5ed8716c32c4",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's DP-420. It leads to Microsoft's Azure Cosmos DB AI Developer Associate certification, and Microsoft's official course runs for four days.",
+   "heard": "That's DP420. It leads to Microsoft's Azure Cosmos DB AI Developer Associate certification and Microsoft's official course runs for four days.",
+   "words_off": 2
+  }
+ ]
+}

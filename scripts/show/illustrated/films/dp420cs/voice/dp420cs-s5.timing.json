@@ -1,0 +1,243 @@
+{
+ "film": "dp420cs-s5",
+ "duration": 23.379,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's DP-420. It leads to Microsoft's Azure Cosmos DB AI Developer Associate certification, and Microsoft's official course runs for four days.",
+   "start": 0.25,
+   "end": 13.88,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.83
+    },
+    {
+     "w": "DP-420.",
+     "start": 0.83,
+     "end": 2.49
+    },
+    {
+     "w": "It",
+     "start": 3.65,
+     "end": 3.79
+    },
+    {
+     "w": "leads",
+     "start": 3.79,
+     "end": 4.07
+    },
+    {
+     "w": "to",
+     "start": 4.07,
+     "end": 4.39
+    },
+    {
+     "w": "Microsoft's",
+     "start": 4.39,
+     "end": 5.21
+    },
+    {
+     "w": "Azure",
+     "start": 5.21,
+     "end": 5.73
+    },
+    {
+     "w": "Cosmos",
+     "start": 5.73,
+     "end": 6.19
+    },
+    {
+     "w": "DB",
+     "start": 6.19,
+     "end": 6.87
+    },
+    {
+     "w": "AI",
+     "start": 6.87,
+     "end": 7.77
+    },
+    {
+     "w": "Developer",
+     "start": 7.77,
+     "end": 8.21
+    },
+    {
+     "w": "Associate",
+     "start": 8.21,
+     "end": 8.97
+    },
+    {
+     "w": "certification,",
+     "start": 8.97,
+     "end": 9.59
+    },
+    {
+     "w": "and",
+     "start": 9.97,
+     "end": 10.53
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.53,
+     "end": 11.39
+    },
+    {
+     "w": "official",
+     "start": 11.39,
+     "end": 11.55
+    },
+    {
+     "w": "course",
+     "start": 11.55,
+     "end": 12.15
+    },
+    {
+     "w": "runs",
+     "start": 12.15,
+     "end": 12.71
+    },
+    {
+     "w": "for",
+     "start": 12.71,
+     "end": 13.09
+    },
+    {
+     "w": "four",
+     "start": 13.09,
+     "end": 13.33
+    },
+    {
+     "w": "days.",
+     "start": 13.33,
+     "end": 13.57
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 14.229,
+   "end": 22.529,
+   "words": [
+    {
+     "w": "Our",
+     "start": 14.229,
+     "end": 14.489
+    },
+    {
+     "w": "full",
+     "start": 14.489,
+     "end": 14.79
+    },
+    {
+     "w": "course",
+     "start": 14.79,
+     "end": 15.169
+    },
+    {
+     "w": "on",
+     "start": 15.169,
+     "end": 15.429
+    },
+    {
+     "w": "it",
+     "start": 15.429,
+     "end": 15.61
+    },
+    {
+     "w": "is",
+     "start": 15.61,
+     "end": 15.829
+    },
+    {
+     "w": "coming",
+     "start": 15.829,
+     "end": 16.09
+    },
+    {
+     "w": "soon",
+     "start": 16.09,
+     "end": 16.47
+    },
+    {
+     "w": "on",
+     "start": 16.47,
+     "end": 16.809
+    },
+    {
+     "w": "our",
+     "start": 16.809,
+     "end": 17.069
+    },
+    {
+     "w": "YouTube",
+     "start": 17.069,
+     "end": 17.389
+    },
+    {
+     "w": "channel.",
+     "start": 17.389,
+     "end": 17.829
+    },
+    {
+     "w": "Subscribe,",
+     "start": 18.369,
+     "end": 18.73
+    },
+    {
+     "w": "stay",
+     "start": 19.13,
+     "end": 19.389
+    },
+    {
+     "w": "tuned,",
+     "start": 19.389,
+     "end": 19.709
+    },
+    {
+     "w": "and",
+     "start": 19.709,
+     "end": 20.13
+    },
+    {
+     "w": "hit",
+     "start": 20.13,
+     "end": 20.349
+    },
+    {
+     "w": "the",
+     "start": 20.349,
+     "end": 20.55
+    },
+    {
+     "w": "bell",
+     "start": 20.55,
+     "end": 20.77
+    },
+    {
+     "w": "icon",
+     "start": 20.77,
+     "end": 21.13
+    },
+    {
+     "w": "for",
+     "start": 21.13,
+     "end": 21.47
+    },
+    {
+     "w": "early",
+     "start": 21.47,
+     "end": 21.809
+    },
+    {
+     "w": "access.",
+     "start": 21.809,
+     "end": 22.23
+    }
+   ]
+  }
+ ]
+}
