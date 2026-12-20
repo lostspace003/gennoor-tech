@@ -1,0 +1,208 @@
+{
+ "film": "gh300an-s1",
+ "duration": 19.26,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every developer dreams of a partner who never tires: one that finishes your line, explains strange code, and takes on whole tasks while you think.",
+   "start": 0.25,
+   "end": 11.33,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.69
+    },
+    {
+     "w": "developer",
+     "start": 0.69,
+     "end": 1.15
+    },
+    {
+     "w": "dreams",
+     "start": 1.15,
+     "end": 1.65
+    },
+    {
+     "w": "of",
+     "start": 1.65,
+     "end": 2.03
+    },
+    {
+     "w": "a",
+     "start": 2.03,
+     "end": 2.21
+    },
+    {
+     "w": "partner",
+     "start": 2.21,
+     "end": 2.61
+    },
+    {
+     "w": "who",
+     "start": 2.61,
+     "end": 3.13
+    },
+    {
+     "w": "never",
+     "start": 3.13,
+     "end": 3.45
+    },
+    {
+     "w": "tires:",
+     "start": 3.45,
+     "end": 3.83
+    },
+    {
+     "w": "one",
+     "start": 4.27,
+     "end": 4.57
+    },
+    {
+     "w": "that",
+     "start": 4.57,
+     "end": 4.77
+    },
+    {
+     "w": "finishes",
+     "start": 4.77,
+     "end": 5.21
+    },
+    {
+     "w": "your",
+     "start": 5.21,
+     "end": 5.73
+    },
+    {
+     "w": "line,",
+     "start": 5.73,
+     "end": 6.11
+    },
+    {
+     "w": "explains",
+     "start": 6.63,
+     "end": 7.13
+    },
+    {
+     "w": "strange",
+     "start": 7.13,
+     "end": 7.65
+    },
+    {
+     "w": "code,",
+     "start": 7.65,
+     "end": 8.17
+    },
+    {
+     "w": "and",
+     "start": 8.17,
+     "end": 8.65
+    },
+    {
+     "w": "takes",
+     "start": 8.65,
+     "end": 8.89
+    },
+    {
+     "w": "on",
+     "start": 8.89,
+     "end": 9.19
+    },
+    {
+     "w": "whole",
+     "start": 9.19,
+     "end": 9.57
+    },
+    {
+     "w": "tasks",
+     "start": 9.57,
+     "end": 10.05
+    },
+    {
+     "w": "while",
+     "start": 10.05,
+     "end": 10.59
+    },
+    {
+     "w": "you",
+     "start": 10.59,
+     "end": 10.81
+    },
+    {
+     "w": "think.",
+     "start": 10.81,
+     "end": 11.05
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Working well with that partner is GitHub's exam GH-300, for GitHub Copilot.",
+   "start": 11.68,
+   "end": 18.41,
+   "words": [
+    {
+     "w": "Working",
+     "start": 11.68,
+     "end": 12.06
+    },
+    {
+     "w": "well",
+     "start": 12.06,
+     "end": 12.38
+    },
+    {
+     "w": "with",
+     "start": 12.38,
+     "end": 12.64
+    },
+    {
+     "w": "that",
+     "start": 12.64,
+     "end": 12.84
+    },
+    {
+     "w": "partner",
+     "start": 12.84,
+     "end": 13.3
+    },
+    {
+     "w": "is",
+     "start": 13.3,
+     "end": 13.72
+    },
+    {
+     "w": "GitHub's",
+     "start": 13.72,
+     "end": 14.3
+    },
+    {
+     "w": "exam",
+     "start": 14.3,
+     "end": 14.72
+    },
+    {
+     "w": "GH-300,",
+     "start": 14.72,
+     "end": 16.3
+    },
+    {
+     "w": "for",
+     "start": 16.3,
+     "end": 17.06
+    },
+    {
+     "w": "GitHub",
+     "start": 17.06,
+     "end": 17.52
+    },
+    {
+     "w": "Copilot.",
+     "start": 17.52,
+     "end": 18.1
+    }
+   ]
+  }
+ ]
+}
