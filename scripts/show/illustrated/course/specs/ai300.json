@@ -1,0 +1,292 @@
+{
+ "code": "AI-300",
+ "code_word": "AI-300",
+ "badge_sub": "MLOps Engineer",
+ "kicker": "The machine learning operations engineer",
+ "art": {
+  "bg": "ai300_bg",
+  "char": "ai300_char",
+  "char_happy": "ai300_happy",
+  "icons": "ai300_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "slip",
+   "Why are answers worse?"
+  ],
+  [
+   "stl1",
+   "bill",
+   "Who raised the bill?"
+  ],
+  [
+   "stl2",
+   "version",
+   "Which model is live?"
+  ],
+  [
+   "stl2",
+   "tokens",
+   "So many tokens!"
+  ]
+ ],
+ "said": "\"Machine learning is just training a model\"",
+ "areas": [
+  {
+   "name": "Design and implement an MLOps infrastructure",
+   "short": "MLOps setup",
+   "weight": "15-20%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "MLOps"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "workspaces",
+     "Workspaces, datastores and compute"
+    ],
+    [
+     "a1l1",
+     "registries",
+     "Registries to share assets"
+    ],
+    [
+     "a1l1",
+     "Bicep",
+     "Infrastructure as code with Bicep and GitHub Actions"
+    ]
+   ]
+  },
+  {
+   "name": "Implement machine learning model lifecycle and operations",
+   "short": "Model lifecycle",
+   "weight": "25-30%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "lifecycle"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "MLflow",
+     "Experiment tracking with MLflow"
+    ],
+    [
+     "a2l1",
+     "automated",
+     "Automated machine learning"
+    ],
+    [
+     "a2l1",
+     "real",
+     "Real-time and batch endpoints"
+    ],
+    [
+     "a2l2",
+     "roll",
+     "Progressive rollout and safe rollback"
+    ],
+    [
+     "a2l2",
+     "drift",
+     "Detecting data drift"
+    ]
+   ]
+  },
+  {
+   "name": "Design and implement a GenAIOps infrastructure",
+   "short": "GenAIOps setup",
+   "weight": "20-25%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "GenAIOps"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "projects",
+     "Foundry projects and environments"
+    ],
+    [
+     "a3l1",
+     "serverless",
+     "Serverless and managed model deployments"
+    ],
+    [
+     "a3l1",
+     "provisioned",
+     "Provisioned throughput"
+    ],
+    [
+     "a3l1",
+     "prompts",
+     "Prompts versioned in Git"
+    ]
+   ]
+  },
+  {
+   "name": "Implement generative AI quality assurance and observability",
+   "short": "Quality checks",
+   "weight": "10-15%",
+   "icon": 3,
+   "land": [
+    "jkl2",
+    "quality"
+   ],
+   "chips": [
+    [
+     "a4l1",
+     "groundedness",
+     "Groundedness, relevance, coherence, fluency"
+    ],
+    [
+     "a4l1",
+     "safety",
+     "Risk and safety evaluations"
+    ],
+    [
+     "a4l1",
+     "token",
+     "Token and cost tracking"
+    ],
+    [
+     "a4l1",
+     "tracing",
+     "Logging and tracing"
+    ]
+   ]
+  },
+  {
+   "name": "Optimize generative AI systems and model performance",
+   "short": "Optimize",
+   "weight": "10-15%",
+   "icon": 4,
+   "land": [
+    "jkl2",
+    "optimizing"
+   ],
+   "chips": [
+    [
+     "a5l1",
+     "retrieval",
+     "Tuning retrieval: chunks and thresholds"
+    ],
+    [
+     "a5l1",
+     "hybrid",
+     "Hybrid search"
+    ],
+    [
+     "a5l1",
+     "synthetic",
+     "Synthetic data for fine-tuning"
+    ],
+    [
+     "a5l1",
+     "fine",
+     "Fine-tuned models in production"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Operationalizing Machine Learning and Generative AI Solutions",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Machine Learning Operations Engineer Associate",
+  "level": "Associate level",
+  "course": "AI-300T00 \u00b7 4 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a team whose AI model worked brilliantly in testing, and then, a month after launch, its answers started to slip, and its bill started to climb."
+  },
+  {
+   "id": "stl2",
+   "text": "Nobody could say which version was running, what changed in the data, or why every chat cost more tokens than last week."
+  },
+  {
+   "id": "stl3",
+   "text": "Keeping AI healthy in production is a job of its own, and Microsoft's exam A I three hundred is built for it.",
+   "words": "Keeping AI healthy in production is a job of its own, and Microsoft's exam AI-300 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say machine learning is just training a model."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries five pieces: the MLOps infrastructure, the model lifecycle, the GenAIOps infrastructure, quality and observability, and optimizing performance.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with the foundations: Azure Machine Learning workspaces, datastores and compute, with registries to share models and assets across teams, and everything set up as code with Bicep, the Azure command line, and GitHub Actions.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the life of a model: tracking every experiment with MLflow, letting automated machine learning search for the best model, and deploying it to real time or batch endpoints."
+  },
+  {
+   "id": "a2l2",
+   "text": "And because the world changes, you roll out new versions step by step, roll back safely, and watch for data drift.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Generative AI needs its own foundations in Microsoft Foundry: projects and environments, foundation models on serverless or managed compute, provisioned throughput for heavy traffic, and prompts kept under version control in Git.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, you measure whether answers are any good: groundedness, relevance, coherence and fluency, plus safety checks for harmful content, token costs, and tracing for when something goes wrong.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "And finally, you make it better: tuning retrieval with chunk sizes and similarity thresholds, hybrid search, synthetic data for fine tuning, and a fine tuned model carried all the way into production.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I three hundred: Operationalizing Machine Learning and Generative AI Solutions."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Machine Learning Operations Engineer Associate certification, and it took over from the data scientist exam, D P one hundred."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who keeps AI working, and affordable, long after launch day, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright modern AI operations room seen from the front: a wall of large monitors showing simple coloured line charts and gauges (no text, no numbers), server racks glowing softly at the sides, a desk with a laptop, plants, daylight. The front centre is open floor. No people.",
+  "char": "A friendly cartoon machine learning operations engineer in a hoodie, a person standing full body, holding a laptop that shows a red downward arrow, with a tangle of cables around their feet, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding the same laptop now showing a green upward arrow and a tick, giving a thumbs up.",
+  "icons": [
+   "a server rack with a small gear",
+   "a circular loop of three arrows around a small brain",
+   "a cloud with a sparkle and a small gear",
+   "a clipboard with a tick and a magnifying glass",
+   "a speedometer gauge with the needle on fast",
+   "a cute round robot head"
+  ]
+ }
+}

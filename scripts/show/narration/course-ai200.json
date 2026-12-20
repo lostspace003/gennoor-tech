@@ -1,0 +1,78 @@
+{
+ "film": "course-ai200",
+ "about": "Illustrated course film for AI-200 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture an AI app that looked great in the demo, and then real users arrived: thousands of requests, documents to search, and messages piling up."
+  },
+  {
+   "id": "stl2",
+   "text": "Behind every smart answer sits a cloud back end, with containers, databases full of vectors, queues and events, secrets, and logs."
+  },
+  {
+   "id": "stl3",
+   "text": "Building that back end is the developer's job, and Microsoft's exam A I two hundred is built for it.",
+   "words": "Building that back end is the developer's job, and Microsoft's exam AI-200 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say an AI app is just a call to a model."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: containers, data and vectors, connected services, and security and monitoring.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with containers: building and versioning images in Azure Container Registry, running apps on Azure Container Apps with event driven scaling from KEDA, and on Azure Kubernetes Service.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the data that AI needs: storing embeddings and running vector search in Azure Cosmos DB, reacting to changes with the change feed, retrieval in PostgreSQL with pg vector, and caching and vectors in Azure Managed Redis.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the parts that talk to each other: Azure Service Bus queues and topics, event driven workflows with Azure Event Grid, and serverless APIs with Azure Functions, triggers and bindings.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And keeping it safe and visible: secrets in Azure Key Vault, settings in Azure App Configuration, tracing with OpenTelemetry, and K Q L queries to read the logs.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I two hundred: Developing AI Cloud Solutions on Azure."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Azure AI Cloud Developer Associate certification, the successor to the Azure developer certification."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for five days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you build what happens behind the AI, where it has to be fast, safe and ready for real users, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

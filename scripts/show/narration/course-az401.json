@@ -1,0 +1,83 @@
+{
+ "film": "course-az401",
+ "about": "Illustrated course film for AZ-401 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a team that ships software every day, with AI agents now writing pipelines, reviewing code, and even watching production."
+  },
+  {
+   "id": "stl2",
+   "text": "It's fast, until a release breaks, a secret leaks into a pipeline, or nobody can say why the last deploy went wrong."
+  },
+  {
+   "id": "stl3",
+   "text": "Designing DevOps for the age of AI agents is the job, and Microsoft's exam A Z four oh one is built for it.",
+   "words": "Designing DevOps for the age of AI agents is the job, and Microsoft's exam AZ-401 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say DevOps is just a build pipeline."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries five pieces: processes, source control, build and release pipelines, security and compliance, and instrumentation.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, how work flows: planning and tracking in Azure Boards, turning business goals into DevOps metrics with AI tools, setting the rules for agentic development, and connecting Azure Boards and GitHub through MCP servers.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then source control: branch strategies, from trunk based to Git flow, branch protection rules, including for GitHub Copilot, Git hooks that check code, and moving a repository from Azure DevOps to GitHub.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "The biggest piece is pipelines: packages and versioning, quality gates and tests built with GitHub Copilot and MCP servers, YAML pipelines and GitHub Agentic Workflows, and safe deployments like blue green, canary and feature flags.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, security: secretless sign in with managed identities, GitHub Apps and tokens, Azure Key Vault to keep secrets out of pipelines, and code, dependency and secret scanning with GitHub Advanced Security.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "And watching production: dashboards for cycle time and recovery, Azure Monitor and Log Analytics, Azure SRE Agent and the Copilot Observability Agent, and tracing with Application Insights.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A Z four oh one: Designing and Implementing Microsoft Agentic DevOps Solutions."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Agentic DevOps Engineer Expert certification, and Microsoft lists it as a beta exam for now."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want your team shipping fast with AI agents, without breaking things, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

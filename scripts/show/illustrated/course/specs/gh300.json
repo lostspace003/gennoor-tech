@@ -1,0 +1,320 @@
+{
+ "code": "GH-300",
+ "code_word": "GH-300",
+ "badge_sub": "GitHub Copilot",
+ "kicker": "The developer who works with GitHub Copilot",
+ "art": {
+  "bg": "gh300_bg",
+  "char": "gh300_char",
+  "char_happy": "gh300_happy",
+  "icons": "gh300_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "legacy",
+   "Who wrote this?"
+  ],
+  [
+   "stl1",
+   "tests",
+   "Zero tests"
+  ],
+  [
+   "stl1",
+   "pull",
+   "Review needed!"
+  ],
+  [
+   "stl2",
+   "line",
+   "Just autocomplete?"
+  ]
+ ],
+ "said": "\"Copilot is just autocomplete\"",
+ "areas": [
+  {
+   "name": "Use GitHub Copilot responsibly",
+   "short": "Responsible use",
+   "weight": "15-20%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "responsible"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "risks",
+     "Risks and limitations"
+    ],
+    [
+     "a1l1",
+     "harms",
+     "Harms and mitigations"
+    ],
+    [
+     "a1l1",
+     "checked",
+     "Validating AI output"
+    ]
+   ]
+  },
+  {
+   "name": "Use GitHub Copilot features",
+   "short": "Features",
+   "weight": "25-30%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "features"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "inline",
+     "Inline suggestions and chat"
+    ],
+    [
+     "a2l1",
+     "command",
+     "The Copilot CLI"
+    ],
+    [
+     "a2l1",
+     "agent",
+     "Agent mode and MCP"
+    ],
+    [
+     "a2l1",
+     "sub",
+     "Delegating to sub-agents"
+    ],
+    [
+     "a2l1",
+     "pull",
+     "Pull request summaries and review"
+    ],
+    [
+     "a2l1",
+     "policies",
+     "Organization policies"
+    ]
+   ]
+  },
+  {
+   "name": "Understand GitHub Copilot data and architecture",
+   "short": "How it works",
+   "weight": "10-15%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "data"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "data",
+     "How data flows"
+    ],
+    [
+     "a3l1",
+     "prompts",
+     "How prompts are built"
+    ],
+    [
+     "a3l1",
+     "proxy",
+     "Proxy filtering and post-processing"
+    ],
+    [
+     "a3l1",
+     "life",
+     "The life of a suggestion"
+    ]
+   ]
+  },
+  {
+   "name": "Apply prompt engineering and context crafting",
+   "short": "Prompting",
+   "weight": "10-15%",
+   "icon": 3,
+   "land": [
+    "jkl2",
+    "prompting"
+   ],
+   "chips": [
+    [
+     "a4l1",
+     "context",
+     "How context is chosen"
+    ],
+    [
+     "a4l1",
+     "zero",
+     "Zero-shot and few-shot"
+    ],
+    [
+     "a4l1",
+     "best",
+     "Prompt best practices"
+    ]
+   ]
+  },
+  {
+   "name": "Improve developer productivity with GitHub Copilot",
+   "short": "Productivity",
+   "weight": "10-15%",
+   "icon": 4,
+   "land": [
+    "jkl2",
+    "productivity"
+   ],
+   "chips": [
+    [
+     "a5l1",
+     "generating",
+     "Generating and refactoring code"
+    ],
+    [
+     "a5l1",
+     "modernizing",
+     "Modernizing legacy code"
+    ],
+    [
+     "a5l1",
+     "unit",
+     "Unit and integration tests"
+    ],
+    [
+     "a5l1",
+     "security",
+     "Security and performance fixes"
+    ]
+   ]
+  },
+  {
+   "name": "Configure privacy, content exclusions, and safeguards",
+   "short": "Privacy",
+   "weight": "10-15%",
+   "icon": 5,
+   "land": [
+    "jkl2",
+    "privacy"
+   ],
+   "chips": [
+    [
+     "a6l1",
+     "content",
+     "Content exclusions"
+    ],
+    [
+     "a6l1",
+     "owns",
+     "Ownership of outputs"
+    ],
+    [
+     "a6l1",
+     "filter",
+     "Public code filter"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "GitHub Copilot",
+  "cert_kicker": "GitHub Certified",
+  "cert": "GitHub Copilot",
+  "level": "Intermediate level",
+  "course": "GH-300T00 \u00b7 1 day"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a developer with a deadline: a legacy module nobody understands, no tests, and a pull request waiting for review."
+  },
+  {
+   "id": "stl2",
+   "text": "GitHub Copilot is right there, but they only use it to finish the odd line of code."
+  },
+  {
+   "id": "stl3",
+   "text": "Getting the most from Copilot, safely, is a real skill, and GitHub's exam G H three hundred is built for it.",
+   "words": "Getting the most from Copilot, safely, is a real skill, and GitHub's exam GH-300 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say Copilot is just autocomplete."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries six pieces: responsible use, the features, data and architecture, prompting, productivity, and privacy safeguards.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, using it responsibly: the risks and limits of generative AI, possible harms and how to reduce them, and why every suggestion must be checked.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the features: inline suggestions, chat, the Copilot command line, agent mode and MCP, handing tasks to sub agents, Spaces, Spark, pull request summaries and code review, and policies for a whole organization.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, how it works inside: how your data flows, how prompts are built from your code, proxy filtering and post processing, and the life of a code suggestion.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Then prompting: how context is chosen, zero shot and few shot prompts, and the best ways to write them.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "And productivity: generating and refactoring code, documentation, modernizing legacy code, unit and integration tests with edge cases, and security and performance fixes.",
+   "pad": 0.8
+  },
+  {
+   "id": "a6l1",
+   "text": "Finally, the safeguards: content exclusions, who owns the output, and a filter that blocks suggestions matching public code.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is G H three hundred: GitHub Copilot."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the GitHub Copilot certification, for developers and the teams around them who want to build better software, faster and safer."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want Copilot to be a real teammate, not just autocomplete, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright cozy developer desk area seen from the front: an ultrawide monitor with abstract coloured code bars (no readable text), a mechanical keyboard, a rubber duck, a plant, a mug, warm daylight. The front centre is open floor. No people.",
+  "char": "A friendly cartoon software developer in a hoodie, a person standing full body, holding a laptop with a tangle of spaghetti-like cables spilling out of it, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding the same laptop with a cute little round robot copilot buddy sitting on top of it, both smiling.",
+  "icons": [
+   "a heart inside a shield",
+   "a cute round robot head with pilot goggles",
+   "a cloud with arrows flowing through a filter",
+   "a speech bubble with a magic wand",
+   "a rocket",
+   "a padlock"
+  ]
+ }
+}

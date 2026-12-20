@@ -1,0 +1,82 @@
+{
+ "film": "course-ab730",
+ "about": "Illustrated course film for AB-730 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a busy professional with forty emails, three meetings, a report due by lunch, and Copilot sitting right there in every app."
+  },
+  {
+   "id": "stl2",
+   "text": "They try it once, get a so-so answer, and go back to doing everything by hand. Sound familiar?"
+  },
+  {
+   "id": "stl3",
+   "text": "Using AI well at work is a real skill, and Microsoft's exam A B seven thirty is built for it, with no coding at all.",
+   "words": "Using AI well at work is a real skill, and Microsoft's exam AB-730 is built for it, with no coding at all.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say using AI is just typing a question."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: the basics of generative AI, prompts and chats, content and collaboration, and agents that get work done.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the basics: how Copilot keeps your organization's information private and secure, how context like Work IQ, the web or the app you're in shapes its answers, and when to use Copilot Chat, agents or Copilot Cowork."
+  },
+  {
+   "id": "a1l2",
+   "text": "And the risks: inaccurate answers, prompt injection and over reliance, with citation checks and human review to catch them.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then prompts: writing a good one and choosing the model, saving, scheduling and sharing prompts, refining them from the answers, how Copilot uses memory and instructions, and Notebooks to keep it all together.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, real content: connectors to reach other sources, images and charts, work across Word, Excel and PowerPoint, the Facilitator agent and Intelligent recap in meetings, and Copilot Pages for working together.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And agents: spotting where a prebuilt agent improves a workflow, choosing prebuilt or custom, handing multi step tasks to Copilot Cowork, then reviewing its plan, progress and results, and knowing its limits.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B seven thirty: AI Business Professional."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's AI Business Professional certification, for people in any role who use Copilot to get daily work done."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want Copilot to take real work off your plate, every single day, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

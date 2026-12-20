@@ -1,0 +1,76 @@
+{
+ "film": "course-ai901",
+ "about": "Illustrated course film for AI-901 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture someone starting out in tech, hearing about AI agents, chatbots and copilots everywhere, and wondering where on earth to begin."
+  },
+  {
+   "id": "stl2",
+   "text": "Which model does what? How does generative AI actually work? And can a beginner really build something real?"
+  },
+  {
+   "id": "stl3",
+   "text": "That first step is exactly what Microsoft's exam A I nine oh one is built for.",
+   "words": "That first step is exactly what Microsoft's exam AI-901 is built for.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say AI fundamentals is just theory."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries two pieces: the AI concepts, and real building with Microsoft Foundry, which is more than half of the exam.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the ideas: how generative AI models work, how to pick the right model for a job, and the common workloads, from generative and agentic AI to text, speech, vision and pulling information out of documents."
+  },
+  {
+   "id": "a1l2",
+   "text": "And Microsoft's six principles of responsible AI: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then you build. You write good system and user prompts, create a small chat app with the Foundry software kit, and test a single agent in the Foundry portal."
+  },
+  {
+   "id": "a2l2",
+   "text": "You add speech with Azure Speech, and use Azure Content Understanding to pull information out of documents, images, audio and video.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I nine oh one: Microsoft Azure AI Fundamentals."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the Azure AI Fundamentals certification, made for people at the start of a career in building AI, with some basic Python."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want to go from hearing about AI, to actually building with it, this is the place to start."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

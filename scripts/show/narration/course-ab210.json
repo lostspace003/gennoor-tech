@@ -1,0 +1,83 @@
+{
+ "film": "course-ab210",
+ "about": "Illustrated course film for AB-210 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a sales team with a thousand new leads, and only time to call fifty of them. Which ones are worth it?"
+  },
+  {
+   "id": "stl2",
+   "text": "Meanwhile, deals stall, notes are scattered, and nobody has time to research every customer before the call."
+  },
+  {
+   "id": "stl3",
+   "text": "Setting up AI that helps sellers win is the job, and Microsoft's exam A B two ten is built for it.",
+   "words": "Setting up AI that helps sellers win is the job, and Microsoft's exam AB-210 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say sales software is just a contact list."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries five pieces: core sales features, AI driven sales, qualifying leads with AI, developing deals, and extending Sales.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the core: deployment prerequisites and mailboxes, business process flows and the timeline, the security model, Microsoft 365 integration with Teams and Outlook, and products and price lists.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then AI driven selling: Copilot and agents in the seller's day, capacity, billing and credits for agents, the Sales accelerator and Conversation Intelligence, predictive scoring and record summaries, and forecasts and goals.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, leads: the lead and opportunity experience, tuning predictive scoring, and the Sales Qualification Agent, with its research only, or research and engage modes.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Then deals: outreach with the Sales Development Agent, opportunity products and pricing, the pipeline view, the Sales Opportunity Agent, and the Sales Research Agent.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "And going further: the Sales mobile app, Teams calling and text messages, Power Automate flows, Power Apps components, and Power B I reports.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B two ten: Accelerating Sales Pipelines with AI in Dynamics 365."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Dynamics 365 Sales AI Consultant Associate certification."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want sellers spending their time on the right customers, with AI doing the groundwork, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

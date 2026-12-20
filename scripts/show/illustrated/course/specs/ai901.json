@@ -1,0 +1,190 @@
+{
+ "code": "AI-901",
+ "code_word": "AI-901",
+ "badge_sub": "Azure AI Fundamentals",
+ "kicker": "Your first step into AI on Azure",
+ "art": {
+  "bg": "ai901_bg",
+  "char": "ai901_char",
+  "char_happy": "ai901_happy",
+  "icons": "ai901_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "agents",
+   "AI agents?"
+  ],
+  [
+   "stl1",
+   "chatbots",
+   "Chatbots?"
+  ],
+  [
+   "stl2",
+   "model",
+   "Which model?"
+  ],
+  [
+   "stl2",
+   "beginner",
+   "Can I build this?"
+  ]
+ ],
+ "said": "\"AI fundamentals is just theory\"",
+ "areas": [
+  {
+   "name": "Identify AI concepts and capabilities",
+   "short": "AI concepts",
+   "weight": "40-45%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "concepts"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "generative",
+     "How generative AI models work"
+    ],
+    [
+     "a1l1",
+     "pick",
+     "Choosing the right model"
+    ],
+    [
+     "a1l1",
+     "workloads",
+     "Generative, agentic, text, speech, vision"
+    ],
+    [
+     "a1l2",
+     "six",
+     "The six responsible AI principles"
+    ]
+   ]
+  },
+  {
+   "name": "Implement AI solutions by using Microsoft Foundry",
+   "short": "Build in Foundry",
+   "weight": "55-60%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "building"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "prompts",
+     "System and user prompts"
+    ],
+    [
+     "a2l1",
+     "chat",
+     "A chat app with the Foundry SDK"
+    ],
+    [
+     "a2l1",
+     "single",
+     "A single agent in the Foundry portal"
+    ],
+    [
+     "a2l2",
+     "speech",
+     "Speech apps with Azure Speech"
+    ],
+    [
+     "a2l2",
+     "Content",
+     "Content Understanding for documents and media"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Microsoft Azure AI Fundamentals",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Azure AI Fundamentals",
+  "level": "Fundamentals level",
+  "course": "AI-901T00 \u00b7 1 day"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture someone starting out in tech, hearing about AI agents, chatbots and copilots everywhere, and wondering where on earth to begin."
+  },
+  {
+   "id": "stl2",
+   "text": "Which model does what? How does generative AI actually work? And can a beginner really build something real?"
+  },
+  {
+   "id": "stl3",
+   "text": "That first step is exactly what Microsoft's exam A I nine oh one is built for.",
+   "words": "That first step is exactly what Microsoft's exam AI-901 is built for.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say AI fundamentals is just theory."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries two pieces: the AI concepts, and real building with Microsoft Foundry, which is more than half of the exam.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the ideas: how generative AI models work, how to pick the right model for a job, and the common workloads, from generative and agentic AI to text, speech, vision and pulling information out of documents."
+  },
+  {
+   "id": "a1l2",
+   "text": "And Microsoft's six principles of responsible AI: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then you build. You write good system and user prompts, create a small chat app with the Foundry software kit, and test a single agent in the Foundry portal."
+  },
+  {
+   "id": "a2l2",
+   "text": "You add speech with Azure Speech, and use Azure Content Understanding to pull information out of documents, images, audio and video.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I nine oh one: Microsoft Azure AI Fundamentals."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the Azure AI Fundamentals certification, made for people at the start of a career in building AI, with some basic Python."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want to go from hearing about AI, to actually building with it, this is the place to start."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A cozy bright study corner seen from the front: a desk with a laptop and a desk lamp, a bookshelf with colourful books, a window with daylight and plants, a cork board with simple doodle pictures (no text). The front centre is open floor. No people.",
+  "char": "A friendly cartoon young student with a backpack, a person standing full body, holding a laptop and scratching their head, with three small question mark shaped clouds floating around them (the clouds are just puffy shapes, no symbols), looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding the same laptop proudly, with a small friendly robot sitting on their shoulder.",
+  "icons": [
+   "a glowing brain with small sparkles",
+   "a wrench crossed with a small robot arm",
+   "a speech bubble with a sparkle",
+   "a camera eye",
+   "a document with a magnifying glass",
+   "a graduation cap"
+  ]
+ }
+}

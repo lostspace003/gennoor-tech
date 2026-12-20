@@ -1,0 +1,214 @@
+{
+ "code": "AB-900",
+ "code_word": "AB-900",
+ "badge_sub": "Copilot and Agent Admin",
+ "kicker": "Your first step into Copilot and agent administration",
+ "art": {
+  "bg": "ab900_bg",
+  "char": "ab900_char",
+  "char_happy": "ab900_happy",
+  "icons": "ab900_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "IT",
+   "Welcome aboard!"
+  ],
+  [
+   "stl1",
+   "Copilot",
+   "Copilot for everyone!"
+  ],
+  [
+   "stl2",
+   "licenses",
+   "Which license?"
+  ],
+  [
+   "stl2",
+   "files",
+   "Can it read files?"
+  ]
+ ],
+ "said": "\"IT basics are just users and passwords\"",
+ "areas": [
+  {
+   "name": "Identify the core features and objects of Microsoft 365 services",
+   "short": "Microsoft 365 core",
+   "weight": "30-35%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "core"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "licenses",
+     "How licenses affect access"
+    ],
+    [
+     "a1l1",
+     "Exchange",
+     "Exchange, SharePoint, Teams admin centers"
+    ],
+    [
+     "a1l1",
+     "Zero",
+     "Zero Trust and Defender XDR"
+    ],
+    [
+     "a1l1",
+     "Entra",
+     "Entra ID and conditional access"
+    ]
+   ]
+  },
+  {
+   "name": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
+   "short": "Data protection",
+   "weight": "35-40%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "protection"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "Graph",
+     "How Copilot reaches data"
+    ],
+    [
+     "a2l1",
+     "Purview",
+     "Purview: DLP, insider risk and more"
+    ],
+    [
+     "a2l1",
+     "responsible",
+     "Responsible AI"
+    ],
+    [
+     "a2l1",
+     "oversharing",
+     "Fixing SharePoint oversharing"
+    ]
+   ]
+  },
+  {
+   "name": "Perform basic administrative tasks for Copilot and agents",
+   "short": "Copilot admin",
+   "weight": "25-30%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "administration"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "monthly",
+     "Monthly license or pay-as-you-go"
+    ],
+    [
+     "a3l1",
+     "Researcher",
+     "Researcher, Analyst, custom agents"
+    ],
+    [
+     "a3l1",
+     "assigning",
+     "Licenses and Copilot Analytics"
+    ],
+    [
+     "a3l1",
+     "creating",
+     "Creating and monitoring agents"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+  "cert_kicker": "Microsoft 365 Certified",
+  "cert": "Copilot and Agent Administration Fundamentals",
+  "level": "Fundamentals level",
+  "course": "AB-900T00 \u00b7 1 day"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture someone new to IT, and on their first week, the company rolls out Copilot and AI agents to everyone."
+  },
+  {
+   "id": "stl2",
+   "text": "Users, licenses, admin centers, security, and now AI that can read company files. Where do you even start?"
+  },
+  {
+   "id": "stl3",
+   "text": "Those foundations are exactly what Microsoft's exam A B nine hundred is built for.",
+   "words": "Those foundations are exactly what Microsoft's exam AB-900 is built for.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say IT basics are just users and passwords."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: the core of Microsoft 365, data protection and governance, and basic Copilot and agent administration.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the core: how licenses affect what people can use, what lives in the Exchange, SharePoint and Teams admin centers, Zero Trust and Microsoft Defender X D R, and Microsoft Entra I D with conditional access and single sign on.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "The biggest piece is data: how Copilot reaches data through Microsoft Graph and permissions, Microsoft Purview tools like data loss prevention and insider risk, responsible AI, and finding and fixing oversharing in SharePoint before Copilot surfaces it.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "And the admin work: monthly licenses versus pay as you go, when to use Researcher, Analyst or a custom agent, assigning licenses and watching usage with Copilot Analytics, and creating, approving and monitoring agents.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B nine hundred: Microsoft 365 Copilot and Agent Administration Fundamentals."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the Copilot and Agent Administration Fundamentals certification, made for newer IT admins."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're starting out in IT, and want to be the person who gets Copilot right from day one, this is your first step."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright friendly IT help desk area seen from the front: a desk with a monitor showing simple coloured tiles (no text), a small server cabinet, a wall with a cloud emblem and a shield emblem, plants, daylight. The front centre is open floor. No people.",
+  "char": "A friendly cartoon new IT admin with a fresh lanyard, a person standing full body, holding a giant ring of keys and a laptop, looking lost, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding the laptop confidently with the keys neatly clipped to their belt, waving hello.",
+  "icons": [
+   "a cloud with four small app tiles",
+   "a shield with a document",
+   "a cute round robot head with a small gear",
+   "a key",
+   "a group of people",
+   "a graduation cap"
+  ]
+ }
+}

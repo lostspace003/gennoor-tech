@@ -1,0 +1,78 @@
+{
+ "film": "course-dp750",
+ "about": "Illustrated course film for DP-750 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company with data pouring in every second: orders, sensors, clicks, and files from a dozen systems."
+  },
+  {
+   "id": "stl2",
+   "text": "The analysts want clean tables by morning, the AI team wants fresh data now, and the auditors want to know who touched what."
+  },
+  {
+   "id": "stl3",
+   "text": "Building those pipelines on Azure Databricks is the job, and Microsoft's exam D P seven fifty is built for it.",
+   "words": "Building those pipelines on Azure Databricks is the job, and Microsoft's exam DP-750 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say data engineering is just moving files."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: the environment, governance with Unity Catalog, preparing and processing data, and deploying and maintaining pipelines.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the environment: choosing job, serverless or classic compute, autoscaling and Photon acceleration, and creating catalogs, schemas, tables and views in Unity Catalog.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then governance: granting privileges, row and column level security, attribute based access control with tags, data lineage and audit logs, and secure Delta Sharing.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the data itself: ingesting with Lakeflow Connect, notebooks or Azure Data Factory, streaming from Event Hubs, Lakeflow Spark Declarative Pipelines with Auto Loader, liquid clustering, slowly changing dimensions, and data quality expectations.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And running it for real: scheduling Lakeflow Jobs with alerts, Git branches and pull requests, Declarative Automation Bundles deployed with the Databricks command line, fixing skew, spill and shuffle with the Spark UI, and tuning Delta tables.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is D P seven fifty: Implementing Data Engineering Solutions Using Azure Databricks."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Azure Databricks Data Engineer Associate certification."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who turns a flood of raw data into something people can trust, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

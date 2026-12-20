@@ -1,0 +1,335 @@
+{
+ "code": "AB-250",
+ "code_word": "AB-250",
+ "badge_sub": "Contact Center AI Engineer",
+ "kicker": "The contact center AI engineer",
+ "art": {
+  "bg": "ab250_bg",
+  "char": "ab250_char",
+  "char_happy": "ab250_happy",
+  "icons": "ab250_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "phones",
+   "Ring ring!"
+  ],
+  [
+   "stl1",
+   "chats",
+   "Hola, \u00bfme ayudas?"
+  ],
+  [
+   "stl1",
+   "queue",
+   "Queue: 47 waiting"
+  ],
+  [
+   "stl2",
+   "human",
+   "I need a person!"
+  ]
+ ],
+ "said": "\"A contact center is just phones and a queue\"",
+ "areas": [
+  {
+   "name": "Deploy Dynamics 365 Contact Center",
+   "short": "Deploy",
+   "weight": "15-20%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "deployment"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "Copilot",
+     "The Copilot Service workspace"
+    ],
+    [
+     "a1l1",
+     "vendors",
+     "Copilot for third-party contact centers"
+    ],
+    [
+     "a1l1",
+     "simulation",
+     "Agent simulation and Health Agent"
+    ],
+    [
+     "a1l1",
+     "Agent",
+     "The Agent hub"
+    ],
+    [
+     "a1l1",
+     "users",
+     "Users, roles and capacity"
+    ]
+   ]
+  },
+  {
+   "name": "Implement channels",
+   "short": "Channels",
+   "weight": "30-35%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "channels"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "chat",
+     "Chat and digital channels"
+    ],
+    [
+     "a2l1",
+     "voice",
+     "Voice, transcription, translation"
+    ],
+    [
+     "a2l1",
+     "masking",
+     "Masking sensitive data"
+    ],
+    [
+     "a2l1",
+     "outbound",
+     "Proactive outbound campaigns"
+    ],
+    [
+     "a2l1",
+     "workforce",
+     "Workforce scheduling"
+    ]
+   ]
+  },
+  {
+   "name": "Configure agents and AI capabilities",
+   "short": "AI agents",
+   "weight": "10-15%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "AI"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "summaries",
+     "Copilot summaries and knowledge"
+    ],
+    [
+     "a3l1",
+     "plugins",
+     "Prompt plugins and tools"
+    ],
+    [
+     "a3l1",
+     "menus",
+     "Generative AI phone menus"
+    ],
+    [
+     "a3l1",
+     "multilingual",
+     "Multilingual voice agents"
+    ]
+   ]
+  },
+  {
+   "name": "Configure work distribution",
+   "short": "Routing",
+   "weight": "10-15%",
+   "icon": 3,
+   "land": [
+    "jkl2",
+    "distribution"
+   ],
+   "chips": [
+    [
+     "a4l1",
+     "queues",
+     "Queues, priority, overflow"
+    ],
+    [
+     "a4l1",
+     "workstreams",
+     "Workstreams and classification"
+    ],
+    [
+     "a4l1",
+     "skills",
+     "Skills- and intent-based routing"
+    ],
+    [
+     "a4l1",
+     "engagement",
+     "The engagement agent"
+    ]
+   ]
+  },
+  {
+   "name": "Configure the Dynamics 365 Contact Center representative experience",
+   "short": "Rep experience",
+   "weight": "15-20%",
+   "icon": 4,
+   "land": [
+    "jkl2",
+    "representative"
+   ],
+   "chips": [
+    [
+     "a5l1",
+     "profiles",
+     "Experience profiles"
+    ],
+    [
+     "a5l1",
+     "inbox",
+     "Agent inbox and panels"
+    ],
+    [
+     "a5l1",
+     "scripts",
+     "Scripts and macros"
+    ],
+    [
+     "a5l1",
+     "knowledge",
+     "Knowledge search and its agent"
+    ]
+   ]
+  },
+  {
+   "name": "Manage analytics for the Dynamics 365 Contact Center",
+   "short": "Analytics",
+   "weight": "10-15%",
+   "icon": 5,
+   "land": [
+    "jkl2",
+    "analytics"
+   ],
+   "chips": [
+    [
+     "a6l1",
+     "supervisor",
+     "The supervisor experience"
+    ],
+    [
+     "a6l1",
+     "Quality",
+     "Quality Evaluation agent"
+    ],
+    [
+     "a6l1",
+     "Power",
+     "Power BI reports"
+    ],
+    [
+     "a6l1",
+     "diagnostics",
+     "Conversation diagnostics"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Transforming Contact Center Experiences with AI in Dynamics 365",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Dynamics 365 Contact Center AI Engineer Associate",
+  "level": "Associate level",
+  "course": "AB-250T00 \u00b7 3 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a contact center on a Monday morning: phones ringing, chats in five languages, and a queue that keeps growing."
+  },
+  {
+   "id": "stl2",
+   "text": "Some questions an AI agent could answer in seconds. Others need a human, fast, with the whole story already on screen."
+  },
+  {
+   "id": "stl3",
+   "text": "Building a contact center where people and AI agents work together is the job, and Microsoft's exam A B two fifty is built for it.",
+   "words": "Building a contact center where people and AI agents work together is the job, and Microsoft's exam AB-250 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a contact center is just phones and a queue."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries six pieces: deployment, channels, AI agents, work distribution, the representative's experience, and analytics.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with deployment: the Copilot Service workspace, Copilot for other vendors' contact centers, agent simulation and the Health Agent, rolling out agents with the Agent hub, and users, roles and capacity.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "The biggest piece is channels: chat and digital messaging, voice with recording, transcription and real time translation, masking sensitive data, proactive outbound campaigns, and workforce scheduling.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Then AI: Copilot summaries and knowledge, prompt plugins and tools, phone menus with generative AI voice agents, the Real time Speech agent and multilingual voice agents.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, sending work to the right place: queues, priorities and overflow, workstreams and classification, skills based and intent based routing, and the engagement agent.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "Then the person on the call: experience profiles, the agent inbox, scripts and macros, Teams collaboration, knowledge search, and the Customer Knowledge Management agent.",
+   "pad": 0.8
+  },
+  {
+   "id": "a6l1",
+   "text": "And knowing how it's going: the supervisor experience, the Quality Evaluation agent, Power B I reports, and conversation diagnostics.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B two fifty: Transforming Contact Center Experiences with AI in Dynamics 365."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Dynamics 365 Contact Center AI Engineer Associate certification."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want customers helped faster, by people and AI agents working side by side, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright cartoon contact center seen from the front: rows of desks with headsets and monitors showing simple coloured bubbles (no text), a big wall screen with a queue of little coloured dots, plants, daylight. The front centre is open floor. No people.",
+  "char": "A friendly cartoon contact center agent wearing a headset, a person standing full body, holding two ringing phones at once with chat bubbles popping around, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, wearing the headset, relaxed, with a cute little robot helper beside them wearing a matching headset, both waving.",
+  "icons": [
+   "a rocket with a headset",
+   "a phone and a chat bubble together",
+   "a cute round robot head wearing a headset",
+   "a signpost with three arrows",
+   "a person at a desk with a monitor",
+   "a bar chart with a magnifying glass"
+  ]
+ }
+}

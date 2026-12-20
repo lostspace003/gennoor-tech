@@ -1,0 +1,87 @@
+{
+ "film": "course-ai300",
+ "about": "Illustrated course film for AI-300 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a team whose AI model worked brilliantly in testing, and then, a month after launch, its answers started to slip, and its bill started to climb."
+  },
+  {
+   "id": "stl2",
+   "text": "Nobody could say which version was running, what changed in the data, or why every chat cost more tokens than last week."
+  },
+  {
+   "id": "stl3",
+   "text": "Keeping AI healthy in production is a job of its own, and Microsoft's exam A I three hundred is built for it.",
+   "words": "Keeping AI healthy in production is a job of its own, and Microsoft's exam AI-300 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say machine learning is just training a model."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries five pieces: the MLOps infrastructure, the model lifecycle, the GenAIOps infrastructure, quality and observability, and optimizing performance.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with the foundations: Azure Machine Learning workspaces, datastores and compute, with registries to share models and assets across teams, and everything set up as code with Bicep, the Azure command line, and GitHub Actions.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the life of a model: tracking every experiment with MLflow, letting automated machine learning search for the best model, and deploying it to real time or batch endpoints."
+  },
+  {
+   "id": "a2l2",
+   "text": "And because the world changes, you roll out new versions step by step, roll back safely, and watch for data drift.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Generative AI needs its own foundations in Microsoft Foundry: projects and environments, foundation models on serverless or managed compute, provisioned throughput for heavy traffic, and prompts kept under version control in Git.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, you measure whether answers are any good: groundedness, relevance, coherence and fluency, plus safety checks for harmful content, token costs, and tracing for when something goes wrong.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "And finally, you make it better: tuning retrieval with chunk sizes and similarity thresholds, hybrid search, synthetic data for fine tuning, and a fine tuned model carried all the way into production.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I three hundred: Operationalizing Machine Learning and Generative AI Solutions."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Machine Learning Operations Engineer Associate certification, and it took over from the data scientist exam, D P one hundred."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who keeps AI working, and affordable, long after launch day, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "code": "GH-700",
+ "code_word": "GH-700",
+ "badge_sub": "Agentic AI Business Pro",
+ "kicker": "The agentic AI business professional",
+ "art": {
+  "bg": "gh700_bg",
+  "char": "gh700_char",
+  "char_happy": "gh700_happy",
+  "icons": "gh700_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "Monday",
+   "Status update?"
+  ],
+  [
+   "stl1",
+   "issues",
+   "Which issues moved?"
+  ],
+  [
+   "stl1",
+   "pull",
+   "Stuck again?"
+  ],
+  [
+   "stl2",
+   "agents",
+   "Could an agent do this?"
+  ]
+ ],
+ "said": "\"AI agents are only for developers\"",
+ "areas": [
+  {
+   "name": "Use GitHub platform features",
+   "short": "GitHub platform",
+   "weight": "20-25%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "platform"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "budget",
+     "Budget guardrails and token use"
+    ],
+    [
+     "a1l1",
+     "models",
+     "Choosing models and MCP servers"
+    ],
+    [
+     "a1l1",
+     "projects",
+     "Projects, issues, pull requests, wikis"
+    ]
+   ]
+  },
+  {
+   "name": "Enhance productivity by using GitHub Copilot",
+   "short": "Copilot",
+   "weight": "20-25%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "productivity"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "model",
+     "Choosing a model"
+    ],
+    [
+     "a2l1",
+     "slash",
+     "Mentions and slash commands"
+    ],
+    [
+     "a2l1",
+     "prompts",
+     "Prompts with structure and format"
+    ],
+    [
+     "a2l1",
+     "checkpoints",
+     "Checkpoints to undo"
+    ],
+    [
+     "a2l1",
+     "custom",
+     "Custom agents with guardrails"
+    ]
+   ]
+  },
+  {
+   "name": "Design and implement agentic workflows and automations",
+   "short": "Agentic workflows",
+   "weight": "25-30%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "workflows"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "breaking",
+     "Use cases into tasks and decisions"
+    ],
+    [
+     "a3l1",
+     "workflow",
+     "Agentic workflow files"
+    ],
+    [
+     "a3l1",
+     "self",
+     "Self-critique loops"
+    ],
+    [
+     "a3l1",
+     "skills",
+     "Skills and MCP servers"
+    ]
+   ]
+  },
+  {
+   "name": "Perform human-in-the-loop tasks for agentic workflows",
+   "short": "Human in the loop",
+   "weight": "20-25%",
+   "icon": 3,
+   "land": [
+    "jkl2",
+    "human"
+   ],
+   "chips": [
+    [
+     "a4l1",
+     "decisions",
+     "Decisions that need a human"
+    ],
+    [
+     "a4l1",
+     "interactive",
+     "Interactive, plan or autopilot"
+    ],
+    [
+     "a4l1",
+     "approving",
+     "Approve, reject or stop"
+    ],
+    [
+     "a4l1",
+     "reviewing",
+     "Reviewing outputs and runs"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Enhancing Operational Efficiency with Agentic AI",
+  "cert_kicker": "GitHub Certified",
+  "cert": "Agentic AI Business Professional",
+  "level": "Intermediate level",
+  "course": "GH-700T00 \u00b7 3 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a product manager who spends every Monday chasing updates: which issues moved, which pull requests are stuck, and what to tell the team."
+  },
+  {
+   "id": "stl2",
+   "text": "AI agents could do much of that work, if someone sets them up well and keeps a human in charge."
+  },
+  {
+   "id": "stl3",
+   "text": "That someone doesn't need to be a developer, and GitHub's exam G H seven hundred is built for exactly that person.",
+   "words": "That someone doesn't need to be a developer, and GitHub's exam GH-700 is built for exactly that person.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say AI agents are only for developers."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries four pieces: the GitHub platform, productivity with Copilot, agentic workflows, and a human in the loop.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the platform: budget guardrails, token use and governance, choosing between models and when to use MCP servers, plus projects, issues, pull requests and wikis.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then Copilot for business tasks: choosing a model, slash commands, prompts that set the data, structure and format of the answer, checkpoints to undo changes, and custom agents with their own guardrails.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, workflows: breaking a use case into tasks and decisions, writing agentic workflow files with schedules and permissions, self critique loops, triggers and tools, skills, and connecting to MCP servers.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And the human in charge: spotting the decisions that need judgment, choosing interactive, plan or autopilot mode, approving, rejecting or stopping a running workflow, and reviewing what it did.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is G H seven hundred: Enhancing Operational Efficiency with Agentic AI."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the GitHub Certified Agentic AI Business Professional certification, made for product managers, program managers and business analysts, and Microsoft lists it as a beta exam for now."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you lead the work, and want AI agents to do the busywork while you stay in charge, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright product team room seen from the front: a big wall board with coloured cards in columns (no text), a round table with laptops, a window with daylight, plants. The front centre is open floor. No people.",
+  "char": "A friendly cartoon product manager with a lanyard and a tablet, a person standing full body, with many coloured task cards flying around their head, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding the same tablet, with a cute little robot helper beside them carrying the coloured task cards in a neat stack.",
+  "icons": [
+   "a folder with a branching line symbol",
+   "a sparkle star on a laptop",
+   "a flowchart of three boxes with arrows",
+   "a hand pressing a big green approve button",
+   "a coin with a gauge",
+   "a cute round robot head"
+  ]
+ }
+}

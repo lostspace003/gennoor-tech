@@ -1,0 +1,78 @@
+{
+ "film": "course-gh700",
+ "about": "Illustrated course film for GH-700 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a product manager who spends every Monday chasing updates: which issues moved, which pull requests are stuck, and what to tell the team."
+  },
+  {
+   "id": "stl2",
+   "text": "AI agents could do much of that work, if someone sets them up well and keeps a human in charge."
+  },
+  {
+   "id": "stl3",
+   "text": "That someone doesn't need to be a developer, and GitHub's exam G H seven hundred is built for exactly that person.",
+   "words": "That someone doesn't need to be a developer, and GitHub's exam GH-700 is built for exactly that person.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say AI agents are only for developers."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries four pieces: the GitHub platform, productivity with Copilot, agentic workflows, and a human in the loop.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the platform: budget guardrails, token use and governance, choosing between models and when to use MCP servers, plus projects, issues, pull requests and wikis.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then Copilot for business tasks: choosing a model, slash commands, prompts that set the data, structure and format of the answer, checkpoints to undo changes, and custom agents with their own guardrails.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, workflows: breaking a use case into tasks and decisions, writing agentic workflow files with schedules and permissions, self critique loops, triggers and tools, skills, and connecting to MCP servers.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And the human in charge: spotting the decisions that need judgment, choosing interactive, plan or autopilot mode, approving, rejecting or stopping a running workflow, and reviewing what it did.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is G H seven hundred: Enhancing Operational Efficiency with Agentic AI."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the GitHub Certified Agentic AI Business Professional certification, made for product managers, program managers and business analysts, and Microsoft lists it as a beta exam for now."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you lead the work, and want AI agents to do the busywork while you stay in charge, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

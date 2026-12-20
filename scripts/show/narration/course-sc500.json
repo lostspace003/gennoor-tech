@@ -1,0 +1,78 @@
+{
+ "film": "course-sc500",
+ "about": "Illustrated course film for SC-500 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company that just moved to the cloud and switched on AI agents. Now there are identities everywhere, data in a dozen places, and alerts flashing at midnight."
+  },
+  {
+   "id": "stl2",
+   "text": "And the AI itself is new ground: which agent can reach which data, and who's watching?"
+  },
+  {
+   "id": "stl3",
+   "text": "Protecting all of it, end to end, is the job, and Microsoft's exam S C five hundred is built for it.",
+   "words": "Protecting all of it, end to end, is the job, and Microsoft's exam SC-500 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say security is just a strong password."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: identity and governance, storage, data and networks, compute and AI, and the security posture.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "First, who gets in: Privileged Identity Management and conditional access, multifactor and passwordless sign in, keys and secrets in Azure Key Vault, Azure Policy and compliance checks, and fixing over privileged access.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the data and the network: storage firewalls and Defender for Storage, database auditing and Defender for Databases, network security groups, private endpoints and Azure Firewall, and Microsoft Entra Private Access.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, compute and AI: finding Copilot and AI data risks with Microsoft Purview, managing AI agents with Microsoft Entra Agent ID, the AI Gateway and agent guardrails for Foundry, and protecting servers, containers and web apps.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "And watching it all: risks in Defender for Cloud, bringing A W S and Google Cloud in too, Microsoft Sentinel with automation and playbooks, data connectors, and Security Copilot with its agents.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is S C five hundred: Implementing End to End Security Controls for Cloud and AI Workloads."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Cloud and AI Security Engineer Associate certification, and it takes over from the Azure security engineer exam, A Z five hundred."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one standing between your company's cloud, its AI, and the attackers, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

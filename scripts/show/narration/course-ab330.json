@@ -1,0 +1,84 @@
+{
+ "film": "course-ab330",
+ "about": "Illustrated course film for AB-330 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company whose shelves are full of the wrong things: one product is out of stock, another fills the warehouse, and a big order is promised for a date nobody can meet."
+  },
+  {
+   "id": "stl2",
+   "text": "Every step, from buying to building to shipping, lives in a different spreadsheet."
+  },
+  {
+   "id": "stl3",
+   "text": "Setting up one connected, AI powered supply chain is the job, and Microsoft's exam A B three thirty is built for it.",
+   "words": "Setting up one connected, AI powered supply chain is the job, and Microsoft's exam AB-330 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a supply chain is just buying and selling."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries six end to end processes: design to retire, forecast to plan, inventory to deliver, order to cash, plan to produce, and source to pay.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with products: category hierarchies and lifecycle states, inventory dimensions, releasing products, variants and bills of materials, and trade agreements and standard costs.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then planning: forecast models and calendars, coverage groups, time fences and safety margins, and running master planning.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the warehouse: sites, locations and zones, wave and load templates, G S 1 labels, receiving on a mobile device, cross docking and cycle counting, and quality orders.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Then selling: promising dates with available to promise and capable to promise, unified pricing, quotations, orders and returns, and orders between company units.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "Then the factory floor: production floor execution, routes and resources, the production order from start to end, and subcontracting.",
+   "pad": 0.8
+  },
+  {
+   "id": "a6l1",
+   "text": "And the biggest piece, buying: procurement categories and policies, vendor collaboration, purchase agreements and delivery schedules, requisitions, requests for quotation and purchase orders.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B three thirty: Implementing AI Powered Supply Chain Operations with Dynamics 365 Supply Chain Management."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Supply Chain Management AI Consultant Associate certification, and Microsoft lists it as a beta exam for now.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want every product in the right place at the right time, with the whole chain connected, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

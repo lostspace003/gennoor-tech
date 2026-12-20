@@ -1,0 +1,229 @@
+{
+ "code": "DP-420",
+ "code_word": "DP-420",
+ "badge_sub": "Cosmos DB AI Developer",
+ "kicker": "The Azure Cosmos DB AI developer",
+ "art": {
+  "bg": "dp420_bg",
+  "char": "dp420_char",
+  "char_happy": "dp420_happy",
+  "icons": "dp420_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "millions",
+   "Millions of users"
+  ],
+  [
+   "stl1",
+   "memory",
+   "Remember me?"
+  ],
+  [
+   "stl2",
+   "milliseconds",
+   "Find it, fast!"
+  ],
+  [
+   "stl2",
+   "bill",
+   "What's the cost?"
+  ]
+ ],
+ "said": "\"A database just stores data\"",
+ "areas": [
+  {
+   "name": "Design and develop database solutions",
+   "short": "Design",
+   "weight": "40-45%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "designing"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "consistency",
+     "Consistency and request units"
+    ],
+    [
+     "a1l1",
+     "queries",
+     "Queries, point reads, batch"
+    ],
+    [
+     "a1l1",
+     "partition",
+     "Data models and partition keys"
+    ],
+    [
+     "a1l1",
+     "change",
+     "The change feed"
+    ],
+    [
+     "a1l1",
+     "Agent",
+     "Agent Kit"
+    ]
+   ]
+  },
+  {
+   "name": "Secure, optimize, and deploy database solutions",
+   "short": "Secure and deploy",
+   "weight": "30-35%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "securing"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "authentication",
+     "Authentication and network security"
+    ],
+    [
+     "a2l1",
+     "backup",
+     "Backup and multi-region writes"
+    ],
+    [
+     "a2l1",
+     "query",
+     "Query and index tuning"
+    ],
+    [
+     "a2l1",
+     "Monitor",
+     "Azure Monitor alerts"
+    ],
+    [
+     "a2l1",
+     "fleet",
+     "Fleet management"
+    ]
+   ]
+  },
+  {
+   "name": "Implement AI and analytics capabilities in database solutions",
+   "short": "AI and analytics",
+   "weight": "20-25%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "AI"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "full",
+     "Full-text, vector, hybrid search"
+    ],
+    [
+     "a3l1",
+     "vector",
+     "Vector indexes with DiskANN"
+    ],
+    [
+     "a3l1",
+     "retrieval",
+     "RAG"
+    ],
+    [
+     "a3l1",
+     "memory",
+     "Agent memory stores"
+    ],
+    [
+     "a3l1",
+     "mirroring",
+     "Mirroring into Fabric"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Building AI Applications with Azure Cosmos DB",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Azure Cosmos DB AI Developer Associate",
+  "level": "Associate level",
+  "course": "DP-420T00 \u00b7 4 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture an AI agent used by millions of people. Every chat needs memory, every answer needs the right documents, and it all has to be fast, everywhere in the world."
+  },
+  {
+   "id": "stl2",
+   "text": "Where does that memory live? How do you find the right document in milliseconds? And who pays the bill?"
+  },
+  {
+   "id": "stl3",
+   "text": "Building AI apps on Azure Cosmos DB is the skill, and Microsoft's exam D P four twenty is built for it.",
+   "words": "Building AI apps on Azure Cosmos DB is the skill, and Microsoft's exam DP-420 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a database just stores data."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: designing the solution, securing and deploying it, and the AI and analytics features.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "The biggest piece is design: consistency levels and request units, queries, point reads, patch and batch operations, data models and partition keys, the change feed, and Agent Kit to build AI apps faster.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then making it safe and fast: authentication, network security and data masking, backup, restore and multi region writes, query and index tuning, Azure Monitor alerts, and fleet management across many accounts.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "And the AI: full text, vector and hybrid search, vector indexes with Disk A N N, retrieval augmented generation, memory stores for agents and conversations, and mirroring data into Microsoft Fabric.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is D P four twenty: Building AI Applications with Azure Cosmos DB."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Azure Cosmos DB AI Developer Associate certification, rebuilt in October twenty twenty six around vector search, RAG and agent memory."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're building AI that has to remember, search and scale for millions of users, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright cartoon globe-shaped data hub seen from the front: a big friendly planet earth model in the middle background with glowing dots and lines connecting cities, database cylinders orbiting it, starry blue sky. The front centre is open floor. No people.",
+  "char": "A friendly cartoon app developer in a t-shirt, a person standing full body, trying to hold up a huge pile of chat speech bubbles that is toppling over, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, standing beside a glowing database cylinder with neat speech bubbles orbiting it like a little planet.",
+  "icons": [
+   "a database planet with a ring",
+   "a padlock with a speedometer",
+   "a brain made of connected dots",
+   "a magnifying glass over stars",
+   "a globe",
+   "a coin"
+  ]
+ }
+}

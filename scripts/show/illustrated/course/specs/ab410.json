@@ -1,0 +1,229 @@
+{
+ "code": "AB-410",
+ "code_word": "AB-410",
+ "badge_sub": "Intelligent Apps Builder",
+ "kicker": "The intelligent applications builder",
+ "art": {
+  "bg": "ab410_bg",
+  "char": "ab410_char",
+  "char_happy": "ab410_happy",
+  "icons": "ab410_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "spreadsheets",
+   "Which version is right?"
+  ],
+  [
+   "stl1",
+   "approvals",
+   "Did anyone approve?"
+  ],
+  [
+   "stl1",
+   "orders",
+   "Typed it twice!"
+  ],
+  [
+   "stl2",
+   "fast",
+   "Need it by Friday"
+  ]
+ ],
+ "said": "\"Low code apps are just forms\"",
+ "areas": [
+  {
+   "name": "Create a foundation for intelligent applications",
+   "short": "Foundation",
+   "weight": "25-30%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "foundation"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "requirements",
+     "Requirements and components"
+    ],
+    [
+     "a1l1",
+     "built",
+     "Built-in agents"
+    ],
+    [
+     "a1l1",
+     "environments",
+     "Environments and ALM"
+    ],
+    [
+     "a1l1",
+     "Dataverse",
+     "Dataverse tables and relationships"
+    ],
+    [
+     "a1l1",
+     "prompt",
+     "Prompt columns and row summaries"
+    ]
+   ]
+  },
+  {
+   "name": "Create intelligent applications",
+   "short": "Apps",
+   "weight": "25-30%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "apps"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "generative",
+     "Generative pages from natural language"
+    ],
+    [
+     "a2l1",
+     "model",
+     "Model-driven apps"
+    ],
+    [
+     "a2l1",
+     "canvas",
+     "Accessible canvas apps"
+    ],
+    [
+     "a2l1",
+     "reusable",
+     "Reusable components"
+    ],
+    [
+     "a2l1",
+     "Copilot",
+     "An agent from a canvas app"
+    ]
+   ]
+  },
+  {
+   "name": "Build business application logic and automation",
+   "short": "Automation",
+   "weight": "40-45%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "automation"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "cloud",
+     "Cloud flows, connectors, approvals"
+    ],
+    [
+     "a3l1",
+     "Hub",
+     "Prompts in AI Hub"
+    ],
+    [
+     "a3l1",
+     "inside",
+     "AI inside apps and flows"
+    ],
+    [
+     "a3l1",
+     "business",
+     "Business rules and process flows"
+    ],
+    [
+     "a3l1",
+     "formula",
+     "Calculated and formula columns"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Building Intelligent Applications",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Intelligent Applications Builder Associate",
+  "level": "Associate level",
+  "course": "AB-410T00 \u00b7 3 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company still running on spreadsheets and email approvals: orders typed twice, requests lost in inboxes, and nobody sure what's been approved."
+  },
+  {
+   "id": "stl2",
+   "text": "They don't need a big software project. They need smart apps and automation, built fast, with AI inside."
+  },
+  {
+   "id": "stl3",
+   "text": "Building those apps with Power Platform is the skill, and Microsoft's exam A B four ten is built for it.",
+   "words": "Building those apps with Power Platform is the skill, and Microsoft's exam AB-410 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say low code apps are just forms."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, they carry three pieces: a strong foundation, intelligent apps, and the business logic and automation behind them.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with the foundation: reading the requirements, choosing built in agents, picking environments and a release strategy, and shaping the data in Dataverse, with tables, relationships, prompt columns and row summaries.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the apps: generative pages made from plain language, model driven apps with forms, views and dashboards, accessible canvas apps, reusable components with Power F x, and a Copilot Studio agent made from a canvas app.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "And the biggest piece, the logic: cloud flow triggers, connectors and approvals in Power Automate, prompts built in AI Hub and used inside apps and flows, business rules, business process flows, and formula columns.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B four ten: Building Intelligent Applications."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Intelligent Applications Builder Associate certification, for app builders who use Copilot, agents and low code tools."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who turns messy manual work into smart apps that people love, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright small business office seen from the front: desks with laptops, a wall of colourful app-like tiles on a big screen (no text), stacks of paper forms in trays, a printer, plants, daylight. The front centre is open floor. No people.",
+  "char": "A friendly cartoon app builder in a cardigan, a person standing full body, buried up to the waist in paper forms and spreadsheets printouts, holding an overflowing inbox tray, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding a tablet that shows a clean colourful app screen with simple shapes, papers gone.",
+  "icons": [
+   "a database cylinder with a small table grid",
+   "a phone screen with colourful app tiles",
+   "a lightning bolt flowing between two boxes",
+   "a cute round robot head",
+   "a puzzle piece",
+   "a checklist with ticks"
+  ]
+ }
+}

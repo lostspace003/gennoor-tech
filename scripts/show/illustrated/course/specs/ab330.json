@@ -1,0 +1,325 @@
+{
+ "code": "AB-330",
+ "code_word": "AB-330",
+ "badge_sub": "Supply Chain AI Consultant",
+ "kicker": "The supply chain AI consultant",
+ "art": {
+  "bg": "ab330_bg",
+  "char": "ab330_char",
+  "char_happy": "ab330_happy",
+  "icons": "ab330_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "stock",
+   "Out of stock!"
+  ],
+  [
+   "stl1",
+   "warehouse",
+   "Warehouse is full"
+  ],
+  [
+   "stl1",
+   "promised",
+   "When will it ship?"
+  ],
+  [
+   "stl2",
+   "spreadsheet",
+   "Which sheet?"
+  ]
+ ],
+ "said": "\"A supply chain is just buying and selling\"",
+ "areas": [
+  {
+   "name": "Implement the design to retire process",
+   "short": "Design to retire",
+   "weight": "5-10%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "design"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "category",
+     "Categories and lifecycle states"
+    ],
+    [
+     "a1l1",
+     "inventory",
+     "Inventory dimensions"
+    ],
+    [
+     "a1l1",
+     "releasing",
+     "Products, variants, bills of materials"
+    ],
+    [
+     "a1l1",
+     "trade",
+     "Trade agreements and costs"
+    ]
+   ]
+  },
+  {
+   "name": "Implement the forecast to plan process",
+   "short": "Forecast to plan",
+   "weight": "1-5%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "forecast"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "forecast",
+     "Forecast models and calendars"
+    ],
+    [
+     "a2l1",
+     "coverage",
+     "Coverage groups"
+    ],
+    [
+     "a2l1",
+     "time",
+     "Time fences and safety margins"
+    ],
+    [
+     "a2l1",
+     "master",
+     "Master planning"
+    ]
+   ]
+  },
+  {
+   "name": "Implement the inventory to deliver process",
+   "short": "Inventory to deliver",
+   "weight": "20-25%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "inventory"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "sites",
+     "Sites, locations and zones"
+    ],
+    [
+     "a3l1",
+     "wave",
+     "Wave and load templates"
+    ],
+    [
+     "a3l1",
+     "labels",
+     "GS1 and license plate labels"
+    ],
+    [
+     "a3l1",
+     "mobile",
+     "Mobile receiving"
+    ],
+    [
+     "a3l1",
+     "cross",
+     "Cross docking and cycle counting"
+    ]
+   ]
+  },
+  {
+   "name": "Implement the order to cash process",
+   "short": "Order to cash",
+   "weight": "20-25%",
+   "icon": 3,
+   "land": [
+    "jkl2",
+    "order"
+   ],
+   "chips": [
+    [
+     "a4l1",
+     "promising",
+     "Available- and capable-to-promise"
+    ],
+    [
+     "a4l1",
+     "unified",
+     "Unified pricing management"
+    ],
+    [
+     "a4l1",
+     "quotations",
+     "Quotations, orders, returns"
+    ],
+    [
+     "a4l1",
+     "company",
+     "Intercompany orders"
+    ]
+   ]
+  },
+  {
+   "name": "Implement the plan to produce process",
+   "short": "Plan to produce",
+   "weight": "1-5%",
+   "icon": 4,
+   "land": [
+    "jkl2",
+    "produce"
+   ],
+   "chips": [
+    [
+     "a5l1",
+     "production",
+     "Production floor execution"
+    ],
+    [
+     "a5l1",
+     "routes",
+     "Routes and resources"
+    ],
+    [
+     "a5l1",
+     "order",
+     "Production order lifecycle"
+    ],
+    [
+     "a5l1",
+     "subcontracting",
+     "Subcontracting"
+    ]
+   ]
+  },
+  {
+   "name": "Implement the source to pay process",
+   "short": "Source to pay",
+   "weight": "30-35%",
+   "icon": 5,
+   "land": [
+    "jkl2",
+    "source"
+   ],
+   "chips": [
+    [
+     "a6l1",
+     "procurement",
+     "Procurement categories and policies"
+    ],
+    [
+     "a6l1",
+     "vendor",
+     "Vendor collaboration"
+    ],
+    [
+     "a6l1",
+     "agreements",
+     "Purchase agreements"
+    ],
+    [
+     "a6l1",
+     "requisitions",
+     "Requisitions, quotes, purchase orders"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Implementing AI-Powered Supply Chain Operations with Dynamics 365 Supply Chain Management",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "Supply Chain Management AI Consultant Associate",
+  "level": "Associate level"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company whose shelves are full of the wrong things: one product is out of stock, another fills the warehouse, and a big order is promised for a date nobody can meet."
+  },
+  {
+   "id": "stl2",
+   "text": "Every step, from buying to building to shipping, lives in a different spreadsheet."
+  },
+  {
+   "id": "stl3",
+   "text": "Setting up one connected, AI powered supply chain is the job, and Microsoft's exam A B three thirty is built for it.",
+   "words": "Setting up one connected, AI powered supply chain is the job, and Microsoft's exam AB-330 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a supply chain is just buying and selling."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries six end to end processes: design to retire, forecast to plan, inventory to deliver, order to cash, plan to produce, and source to pay.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with products: category hierarchies and lifecycle states, inventory dimensions, releasing products, variants and bills of materials, and trade agreements and standard costs.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then planning: forecast models and calendars, coverage groups, time fences and safety margins, and running master planning.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the warehouse: sites, locations and zones, wave and load templates, G S 1 labels, receiving on a mobile device, cross docking and cycle counting, and quality orders.",
+   "pad": 0.8
+  },
+  {
+   "id": "a4l1",
+   "text": "Then selling: promising dates with available to promise and capable to promise, unified pricing, quotations, orders and returns, and orders between company units.",
+   "pad": 0.8
+  },
+  {
+   "id": "a5l1",
+   "text": "Then the factory floor: production floor execution, routes and resources, the production order from start to end, and subcontracting.",
+   "pad": 0.8
+  },
+  {
+   "id": "a6l1",
+   "text": "And the biggest piece, buying: procurement categories and policies, vendor collaboration, purchase agreements and delivery schedules, requisitions, requests for quotation and purchase orders.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B three thirty: Implementing AI Powered Supply Chain Operations with Dynamics 365 Supply Chain Management."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Supply Chain Management AI Consultant Associate certification, and Microsoft lists it as a beta exam for now.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want every product in the right place at the right time, with the whole chain connected, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright cartoon warehouse seen from the front: tall shelves with colourful boxes, a forklift, a loading dock with a truck at the back, a conveyor belt, daylight through high windows. The front centre is open floor. No people.",
+  "char": "A friendly cartoon supply chain consultant in a high-visibility vest, a person standing full body, juggling boxes while a tall stack of boxes beside them wobbles, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, holding a tablet next to neatly stacked boxes on a pallet, with a cute little robot driving a tiny forklift beside them.",
+  "icons": [
+   "a box with a pencil and a ruler",
+   "a calendar with an upward chart line",
+   "a warehouse building with boxes",
+   "a shopping cart with a coin",
+   "a factory with a gear",
+   "a handshake with a document"
+  ]
+ }
+}

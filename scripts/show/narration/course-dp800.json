@@ -1,0 +1,77 @@
+{
+ "film": "course-dp800",
+ "about": "Illustrated course film for DP-800 (16:9). Facts from Microsoft Learn (research notes).",
+ "lead": 0.7,
+ "tail": 7.0,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company sitting on years of data in SQL databases, and now everyone wants AI on top of it: smart search, chat over the data, and answers that are actually right."
+  },
+  {
+   "id": "stl2",
+   "text": "Do you copy everything somewhere new? Or bring the AI into the database itself, safely?"
+  },
+  {
+   "id": "stl3",
+   "text": "Building AI right where the data lives is the skill, and Microsoft's exam D P eight hundred is built for it.",
+   "words": "Building AI right where the data lives is the skill, and Microsoft's exam DP-800 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a database just stores rows."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: designing the database, securing and deploying it, and putting AI inside it.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with design: tables of every kind, including temporal, ledger and graph tables and JSON columns, views, functions and stored procedures, and advanced T SQL with window functions, JSON, regular expressions and fuzzy matching."
+  },
+  {
+   "id": "a1l2",
+   "text": "You also bring in GitHub Copilot and Copilot in Fabric, and connect to MCP server endpoints.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then making it safe and fast: Always Encrypted, data masking and row level security, managed identity for model endpoints, query tuning with execution plans and Query Store, CI CD with SQL Database Projects, and REST and GraphQL with Data API builder.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "And AI inside the database: managing external models, chunking text and generating embeddings, choosing full text, vector or hybrid search, vector functions, reciprocal rank fusion, and retrieval augmented generation, all from T SQL.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is D P eight hundred: Developing AI Enabled Database Solutions."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's SQL AI Developer Associate certification, across SQL Server, Azure SQL and SQL databases in Microsoft Fabric."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want to build smart AI features right on top of the data your company already trusts, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

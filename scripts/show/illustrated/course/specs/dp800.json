@@ -1,0 +1,233 @@
+{
+ "code": "DP-800",
+ "code_word": "DP-800",
+ "badge_sub": "SQL AI Developer",
+ "kicker": "The SQL AI developer",
+ "art": {
+  "bg": "dp800_bg",
+  "char": "dp800_char",
+  "char_happy": "dp800_happy",
+  "icons": "dp800_icons"
+ },
+ "bubbles": [
+  [
+   "stl1",
+   "search",
+   "Smart search, please"
+  ],
+  [
+   "stl1",
+   "chat",
+   "Can I chat with it?"
+  ],
+  [
+   "stl2",
+   "copy",
+   "Copy it all again?"
+  ],
+  [
+   "stl2",
+   "safely",
+   "Is it secure?"
+  ]
+ ],
+ "said": "\"A database just stores rows\"",
+ "areas": [
+  {
+   "name": "Design and develop database solutions",
+   "short": "Design",
+   "weight": "35-40%",
+   "icon": 0,
+   "land": [
+    "jkl2",
+    "designing"
+   ],
+   "chips": [
+    [
+     "a1l1",
+     "tables",
+     "Temporal, ledger, graph, JSON"
+    ],
+    [
+     "a1l1",
+     "views",
+     "Views, functions, procedures"
+    ],
+    [
+     "a1l1",
+     "advanced",
+     "Advanced T-SQL: windows, JSON, regex"
+    ],
+    [
+     "a1l2",
+     "GitHub",
+     "GitHub Copilot and Copilot in Fabric"
+    ],
+    [
+     "a1l2",
+     "MCP",
+     "MCP server endpoints"
+    ]
+   ]
+  },
+  {
+   "name": "Secure, optimize, and deploy database solutions",
+   "short": "Secure and deploy",
+   "weight": "35-40%",
+   "icon": 1,
+   "land": [
+    "jkl2",
+    "securing"
+   ],
+   "chips": [
+    [
+     "a2l1",
+     "Always",
+     "Always Encrypted, masking, row-level security"
+    ],
+    [
+     "a2l1",
+     "managed",
+     "Managed identity for endpoints"
+    ],
+    [
+     "a2l1",
+     "execution",
+     "Execution plans and Query Store"
+    ],
+    [
+     "a2l1",
+     "Projects",
+     "CI/CD with SQL Database Projects"
+    ],
+    [
+     "a2l1",
+     "REST",
+     "REST and GraphQL with Data API builder"
+    ]
+   ]
+  },
+  {
+   "name": "Implement AI capabilities in database solutions",
+   "short": "AI inside",
+   "weight": "25-30%",
+   "icon": 2,
+   "land": [
+    "jkl2",
+    "AI"
+   ],
+   "chips": [
+    [
+     "a3l1",
+     "external",
+     "External models"
+    ],
+    [
+     "a3l1",
+     "embeddings",
+     "Chunks and embeddings"
+    ],
+    [
+     "a3l1",
+     "vector",
+     "Full-text, vector, hybrid search"
+    ],
+    [
+     "a3l1",
+     "reciprocal",
+     "Reciprocal rank fusion"
+    ],
+    [
+     "a3l1",
+     "retrieval",
+     "RAG from T-SQL"
+    ]
+   ]
+  }
+ ],
+ "exam": {
+  "title": "Developing AI-Enabled Database Solutions",
+  "cert_kicker": "Microsoft Certified",
+  "cert": "SQL AI Developer Associate",
+  "level": "Associate level",
+  "course": "DP-800T00 \u00b7 3 days"
+ },
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company sitting on years of data in SQL databases, and now everyone wants AI on top of it: smart search, chat over the data, and answers that are actually right."
+  },
+  {
+   "id": "stl2",
+   "text": "Do you copy everything somewhere new? Or bring the AI into the database itself, safely?"
+  },
+  {
+   "id": "stl3",
+   "text": "Building AI right where the data lives is the skill, and Microsoft's exam D P eight hundred is built for it.",
+   "words": "Building AI right where the data lives is the skill, and Microsoft's exam DP-800 is built for it.",
+   "pad": 0.8
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a database just stores rows."
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: designing the database, securing and deploying it, and putting AI inside it.",
+   "pad": 0.8
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with design: tables of every kind, including temporal, ledger and graph tables and JSON columns, views, functions and stored procedures, and advanced T SQL with window functions, JSON, regular expressions and fuzzy matching."
+  },
+  {
+   "id": "a1l2",
+   "text": "You also bring in GitHub Copilot and Copilot in Fabric, and connect to MCP server endpoints.",
+   "pad": 0.8
+  },
+  {
+   "id": "a2l1",
+   "text": "Then making it safe and fast: Always Encrypted, data masking and row level security, managed identity for model endpoints, query tuning with execution plans and Query Store, CI CD with SQL Database Projects, and REST and GraphQL with Data API builder.",
+   "pad": 0.8
+  },
+  {
+   "id": "a3l1",
+   "text": "And AI inside the database: managing external models, chunking text and generating embeddings, choosing full text, vector or hybrid search, vector functions, reciprocal rank fusion, and retrieval augmented generation, all from T SQL.",
+   "pad": 0.8
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is D P eight hundred: Developing AI Enabled Database Solutions."
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's SQL AI Developer Associate certification, across SQL Server, Azure SQL and SQL databases in Microsoft Fabric."
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "pad": 0.8
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want to build smart AI features right on top of the data your company already trusts, this is your exam."
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ],
+ "draw": {
+  "bg": "A bright cartoon database vault room seen from the front: tall shelves of glowing database cylinders, colourful cables running along the ceiling, a big friendly control desk with a monitor showing simple coloured bars (no text). The front centre is open floor. No people.",
+  "char": "A friendly cartoon database developer with glasses, a person standing full body, hugging a huge stack of database cylinders that is about to topple, looking overwhelmed: sweat drop, wide worried eyes.",
+  "happy": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright, standing beside one neat glowing database cylinder with a small sparkle of AI magic above it, giving a thumbs up.",
+  "icons": [
+   "a table grid with a pencil",
+   "a database cylinder with a padlock",
+   "a database cylinder with a sparkle brain",
+   "a rocket",
+   "a magnifying glass over dots",
+   "a gear"
+  ]
+ }
+}
