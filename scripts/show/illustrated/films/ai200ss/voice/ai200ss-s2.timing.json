@@ -1,0 +1,364 @@
+{
+ "film": "ai200ss-s2",
+ "duration": 31.149,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "The station is built from modules, packed in containers.",
+   "start": 0.25,
+   "end": 4.517,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "station",
+     "start": 0.47,
+     "end": 0.79
+    },
+    {
+     "w": "is",
+     "start": 0.79,
+     "end": 1.23
+    },
+    {
+     "w": "built",
+     "start": 1.23,
+     "end": 1.51
+    },
+    {
+     "w": "from",
+     "start": 1.51,
+     "end": 1.85
+    },
+    {
+     "w": "modules,",
+     "start": 1.85,
+     "end": 2.41
+    },
+    {
+     "w": "packed",
+     "start": 2.41,
+     "end": 3.09
+    },
+    {
+     "w": "in",
+     "start": 3.09,
+     "end": 3.49
+    },
+    {
+     "w": "containers.",
+     "start": 3.49,
+     "end": 4.01
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Each container image is stored and versioned in Azure Container Registry, like a hangar of spare parts.",
+   "start": 4.867,
+   "end": 12.661,
+   "words": [
+    {
+     "w": "Each",
+     "start": 4.867,
+     "end": 5.107
+    },
+    {
+     "w": "container",
+     "start": 5.107,
+     "end": 5.647
+    },
+    {
+     "w": "image",
+     "start": 5.647,
+     "end": 6.107
+    },
+    {
+     "w": "is",
+     "start": 6.107,
+     "end": 6.487
+    },
+    {
+     "w": "stored",
+     "start": 6.487,
+     "end": 6.867
+    },
+    {
+     "w": "and",
+     "start": 6.867,
+     "end": 7.307
+    },
+    {
+     "w": "versioned",
+     "start": 7.307,
+     "end": 8.047
+    },
+    {
+     "w": "in",
+     "start": 8.047,
+     "end": 8.247
+    },
+    {
+     "w": "Azure",
+     "start": 8.247,
+     "end": 8.687
+    },
+    {
+     "w": "Container",
+     "start": 8.687,
+     "end": 9.267
+    },
+    {
+     "w": "Registry,",
+     "start": 9.267,
+     "end": 9.947
+    },
+    {
+     "w": "like",
+     "start": 10.367,
+     "end": 10.727
+    },
+    {
+     "w": "a",
+     "start": 10.727,
+     "end": 10.907
+    },
+    {
+     "w": "hangar",
+     "start": 10.907,
+     "end": 11.227
+    },
+    {
+     "w": "of",
+     "start": 11.227,
+     "end": 11.587
+    },
+    {
+     "w": "spare",
+     "start": 11.587,
+     "end": 11.947
+    },
+    {
+     "w": "parts.",
+     "start": 11.947,
+     "end": 12.367
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You launch them on Azure Container Apps, each change as a new revision, and KEDA adds more copies the moment the work piles up.",
+   "start": 13.011,
+   "end": 22.801,
+   "words": [
+    {
+     "w": "You",
+     "start": 13.011,
+     "end": 13.191
+    },
+    {
+     "w": "launch",
+     "start": 13.191,
+     "end": 13.511
+    },
+    {
+     "w": "them",
+     "start": 13.511,
+     "end": 13.871
+    },
+    {
+     "w": "on",
+     "start": 13.871,
+     "end": 14.191
+    },
+    {
+     "w": "Azure",
+     "start": 14.191,
+     "end": 14.711
+    },
+    {
+     "w": "Container",
+     "start": 14.711,
+     "end": 15.251
+    },
+    {
+     "w": "Apps,",
+     "start": 15.251,
+     "end": 15.791
+    },
+    {
+     "w": "each",
+     "start": 16.431,
+     "end": 16.691
+    },
+    {
+     "w": "change",
+     "start": 16.691,
+     "end": 17.111
+    },
+    {
+     "w": "as",
+     "start": 17.111,
+     "end": 17.611
+    },
+    {
+     "w": "a",
+     "start": 17.611,
+     "end": 17.771
+    },
+    {
+     "w": "new",
+     "start": 17.771,
+     "end": 17.951
+    },
+    {
+     "w": "revision,",
+     "start": 17.951,
+     "end": 18.451
+    },
+    {
+     "w": "and",
+     "start": 19.131,
+     "end": 19.271
+    },
+    {
+     "w": "KEDA",
+     "start": 19.271,
+     "end": 19.691
+    },
+    {
+     "w": "adds",
+     "start": 19.691,
+     "end": 20.171
+    },
+    {
+     "w": "more",
+     "start": 20.171,
+     "end": 20.491
+    },
+    {
+     "w": "copies",
+     "start": 20.491,
+     "end": 20.891
+    },
+    {
+     "w": "the",
+     "start": 20.891,
+     "end": 21.191
+    },
+    {
+     "w": "moment",
+     "start": 21.191,
+     "end": 21.451
+    },
+    {
+     "w": "the",
+     "start": 21.451,
+     "end": 21.891
+    },
+    {
+     "w": "work",
+     "start": 21.891,
+     "end": 22.131
+    },
+    {
+     "w": "piles",
+     "start": 22.131,
+     "end": 22.431
+    },
+    {
+     "w": "up.",
+     "start": 22.431,
+     "end": 22.731
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "For the biggest jobs, Azure Kubernetes Service runs the whole fleet, from a written manifest.",
+   "start": 23.151,
+   "end": 30.299,
+   "words": [
+    {
+     "w": "For",
+     "start": 23.151,
+     "end": 23.411
+    },
+    {
+     "w": "the",
+     "start": 23.411,
+     "end": 23.591
+    },
+    {
+     "w": "biggest",
+     "start": 23.591,
+     "end": 23.931
+    },
+    {
+     "w": "jobs,",
+     "start": 23.931,
+     "end": 24.491
+    },
+    {
+     "w": "Azure",
+     "start": 25.131,
+     "end": 25.411
+    },
+    {
+     "w": "Kubernetes",
+     "start": 25.411,
+     "end": 26.111
+    },
+    {
+     "w": "Service",
+     "start": 26.111,
+     "end": 26.571
+    },
+    {
+     "w": "runs",
+     "start": 26.571,
+     "end": 27.291
+    },
+    {
+     "w": "the",
+     "start": 27.291,
+     "end": 27.551
+    },
+    {
+     "w": "whole",
+     "start": 27.551,
+     "end": 27.851
+    },
+    {
+     "w": "fleet,",
+     "start": 27.851,
+     "end": 28.331
+    },
+    {
+     "w": "from",
+     "start": 28.331,
+     "end": 28.891
+    },
+    {
+     "w": "a",
+     "start": 28.891,
+     "end": 29.051
+    },
+    {
+     "w": "written",
+     "start": 29.051,
+     "end": 29.371
+    },
+    {
+     "w": "manifest.",
+     "start": 29.371,
+     "end": 29.931
+    }
+   ]
+  }
+ ]
+}
