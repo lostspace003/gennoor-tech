@@ -1,0 +1,66 @@
+{
+ "film": "course-ab900",
+ "narration": "863158c43b9e1195",
+ "lines": 13,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 3,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 3,
+  "a1l1": 3,
+  "a2l1": 1,
+  "a3l1": 2,
+  "exl1": 3,
+  "exl2": 3,
+  "exl3": 1,
+  "enl1": 3,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl1",
+   "text": "Picture someone new to IT, and on their first week, the company rolls out Copilot and AI agents to everyone.",
+   "heard": "Picture someone new to IT, and on their first week, the company rolls out co -pilot and AI agents to everyone.",
+   "words_off": 2
+  },
+  {
+   "line": "stl3",
+   "text": "Those foundations are exactly what Microsoft's exam AB-900 is built for.",
+   "heard": "Those foundations are exactly what Microsoft's exam AB900 is built for.",
+   "words_off": 2
+  },
+  {
+   "line": "a1l1",
+   "text": "First, the core: how licenses affect what people can use, what lives in the Exchange, SharePoint and Teams admin centers, Zero Trust and Microsoft Defender X D R, and Microsoft Entra I D with conditional access and single sign on.",
+   "heard": "First, the core. How licenses affect what people can use, what lives in the exchange, SharePoint and Teams admin centers, Zero Trust and Microsoft Defender, XDR and Microsoft Entra ID with conditional access and single sign -on.",
+   "words_off": 5
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B nine hundred: Microsoft 365 Copilot and Agent Administration Fundamentals.",
+   "heard": "The exam is AB 900, Microsoft 365 Copilot and Agent Administration Fundamentals.",
+   "words_off": 4
+  },
+  {
+   "line": "exl2",
+   "text": "It leads to the Copilot and Agent Administration Fundamentals certification, made for newer IT admins.",
+   "heard": "It leads to the co -pilot and Agent Administration Fundamentals certification made for newer IT admins.",
+   "words_off": 2
+  },
+  {
+   "line": "enl1",
+   "text": "So if you're starting out in IT, and want to be the person who gets Copilot right from day one, this is your first step.",
+   "heard": "So if you're starting out in IT and want to be the person who gets co -pilot right from day one, this is your first step.",
+   "words_off": 2
+  }
+ ]
+}
