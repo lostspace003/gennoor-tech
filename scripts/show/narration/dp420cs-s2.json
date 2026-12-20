@@ -1,0 +1,34 @@
+{
+ "film": "dp420cs-s2",
+ "about": "dp420cs illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, you map the sky. That's the biggest share of the exam."
+  },
+  {
+   "id": "l2",
+   "text": "You model your data and choose a partition key, so the load spreads evenly across the whole database."
+  },
+  {
+   "id": "l3",
+   "text": "You pick a consistency level, from strong to eventual, and watch the request units each operation costs."
+  },
+  {
+   "id": "l4",
+   "text": "You write queries, point reads, patches, and bulk and transactional batches, and the change feed tells the rest of the system the moment anything changes."
+  },
+  {
+   "id": "l5",
+   "text": "And Agent Kit helps you follow good practice as you build."
+  }
+ ]
+}

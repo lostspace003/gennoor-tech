@@ -1,0 +1,23 @@
+{
+ "film": "dp420cs-s1",
+ "about": "dp420cs illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Picture an app used all over the world: millions of people asking at once, and an AI that must answer every one, instantly, from the right data."
+  },
+  {
+   "id": "l2",
+   "text": "Building that on Azure Cosmos DB is Microsoft's exam D P four twenty, for the Azure Cosmos DB AI Developer.",
+   "words": "Building that on Azure Cosmos DB is Microsoft's exam DP-420, for the Azure Cosmos DB AI Developer."
+  }
+ ]
+}

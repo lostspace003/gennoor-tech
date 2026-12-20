@@ -1,0 +1,101 @@
+{
+ "style": "Art nouveau celestial illustration: elegant flowing lines, gold leaf linework and ornaments, deep midnight blue and soft violet fills, tiny stars, decorative and refined like a vintage astronomy poster. Absolutely no text, no letters, no words, no numbers, no labels, no zodiac symbols, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "globe",
+   "size": "1024x1024",
+   "prompt": "An ornate celestial globe on a stand, ringed with tiny glowing stars. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "astronomer",
+   "size": "1024x1536",
+   "prompt": "A graceful astronomer woman in a flowing midnight-blue robe with gold star embroidery, full body, standing and facing the viewer, holding a small brass telescope. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "constellations",
+   "size": "1536x1024",
+   "prompt": "Groups of stars gathered into neat separate constellations, each group joined by fine gold lines, evenly balanced. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "dial",
+   "size": "1024x1024",
+   "prompt": "An ornate brass astrolabe dial with a pointer that can swing between two ends. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "coins",
+   "size": "1024x1024",
+   "prompt": "A small brass balance weighing a little pile of glowing gold coins. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "ops3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a brass telescope pointing at a single bright star; in the middle a quill pen mending a torn star chart; on the right a woven basket full of glowing stars. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "feed",
+   "size": "1536x1024",
+   "prompt": "A herald sitting on a crescent moon blowing a long trumpet, a stream of little stars pouring out of it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "kit",
+   "size": "1024x1024",
+   "prompt": "An ornate open toolbox with celestial tools: a compass, a sextant and a ruler. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "lock3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left an ornate gate with a keyhole; in the middle a small walled garden under a starry arch; on the right an elegant masquerade mask lying over a scroll. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "regions",
+   "size": "1536x1024",
+   "prompt": "An ornate world map with glowing stars over several continents, joined by graceful arcs of light. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "lanterns",
+   "size": "1536x1024",
+   "prompt": "Two ornate lanterns side by side: the left one going dark, the right one lighting up brightly. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "comet",
+   "size": "1024x1024",
+   "prompt": "A bright comet streaking swiftly past a small hourglass. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "observatory",
+   "size": "1536x1024",
+   "prompt": "An observatory dome with a great telescope pointing at a sky full of star clusters. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "search3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a brass compass with its needle pointing between stars; in the middle an open book with a magnifying glass on it; on the right the compass resting on the open book together. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "oracle",
+   "size": "1536x1024",
+   "prompt": "A mystic reading from an open star atlas and answering a curious traveller, stars rising from the page. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "memory",
+   "size": "1024x1024",
+   "prompt": "A glass jar full of small glowing stars beside a rolled scroll. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "mirror",
+   "size": "1024x1024",
+   "prompt": "An ornate standing mirror reflecting a starry sky. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "An ornate golden bell with star decorations. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "astronomer_point",
+   "size": "1024x1536",
+   "editFrom": "astronomer",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now pointing up and to the right with one hand, the telescope in the other, smiling. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}
