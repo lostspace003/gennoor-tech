@@ -1,0 +1,419 @@
+{
+ "film": "sc500tp-s3",
+ "duration": 35.027,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the walls, the biggest share of the exam.",
+   "start": 0.25,
+   "end": 3.583,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.53
+    },
+    {
+     "w": "the",
+     "start": 0.53,
+     "end": 0.73
+    },
+    {
+     "w": "walls,",
+     "start": 0.73,
+     "end": 1.09
+    },
+    {
+     "w": "the",
+     "start": 1.67,
+     "end": 1.75
+    },
+    {
+     "w": "biggest",
+     "start": 1.75,
+     "end": 2.07
+    },
+    {
+     "w": "share",
+     "start": 2.07,
+     "end": 2.53
+    },
+    {
+     "w": "of",
+     "start": 2.53,
+     "end": 2.75
+    },
+    {
+     "w": "the",
+     "start": 2.75,
+     "end": 2.89
+    },
+    {
+     "w": "exam.",
+     "start": 2.89,
+     "end": 3.29
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Storage gets its own firewall, and databases keep a written record of who looked at what, with Defender watching over both.",
+   "start": 3.933,
+   "end": 13.057,
+   "words": [
+    {
+     "w": "Storage",
+     "start": 3.933,
+     "end": 4.473
+    },
+    {
+     "w": "gets",
+     "start": 4.473,
+     "end": 4.893
+    },
+    {
+     "w": "its",
+     "start": 4.893,
+     "end": 5.193
+    },
+    {
+     "w": "own",
+     "start": 5.193,
+     "end": 5.513
+    },
+    {
+     "w": "firewall,",
+     "start": 5.513,
+     "end": 6.073
+    },
+    {
+     "w": "and",
+     "start": 6.073,
+     "end": 6.913
+    },
+    {
+     "w": "databases",
+     "start": 6.913,
+     "end": 7.433
+    },
+    {
+     "w": "keep",
+     "start": 7.433,
+     "end": 8.013
+    },
+    {
+     "w": "a",
+     "start": 8.013,
+     "end": 8.273
+    },
+    {
+     "w": "written",
+     "start": 8.273,
+     "end": 8.553
+    },
+    {
+     "w": "record",
+     "start": 8.553,
+     "end": 8.993
+    },
+    {
+     "w": "of",
+     "start": 8.993,
+     "end": 9.293
+    },
+    {
+     "w": "who",
+     "start": 9.293,
+     "end": 9.613
+    },
+    {
+     "w": "looked",
+     "start": 9.613,
+     "end": 9.893
+    },
+    {
+     "w": "at",
+     "start": 9.893,
+     "end": 10.153
+    },
+    {
+     "w": "what,",
+     "start": 10.153,
+     "end": 10.473
+    },
+    {
+     "w": "with",
+     "start": 10.473,
+     "end": 11.113
+    },
+    {
+     "w": "Defender",
+     "start": 11.113,
+     "end": 11.533
+    },
+    {
+     "w": "watching",
+     "start": 11.533,
+     "end": 12.073
+    },
+    {
+     "w": "over",
+     "start": 12.073,
+     "end": 12.473
+    },
+    {
+     "w": "both.",
+     "start": 12.473,
+     "end": 12.793
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Network security groups decide which roads lead where, and private endpoints give a service a hidden tunnel, so it never faces the open road.",
+   "start": 13.407,
+   "end": 23.972,
+   "words": [
+    {
+     "w": "Network",
+     "start": 13.407,
+     "end": 13.887
+    },
+    {
+     "w": "security",
+     "start": 13.887,
+     "end": 14.327
+    },
+    {
+     "w": "groups",
+     "start": 14.327,
+     "end": 14.927
+    },
+    {
+     "w": "decide",
+     "start": 14.927,
+     "end": 15.427
+    },
+    {
+     "w": "which",
+     "start": 15.427,
+     "end": 16.107
+    },
+    {
+     "w": "roads",
+     "start": 16.107,
+     "end": 16.567
+    },
+    {
+     "w": "lead",
+     "start": 16.567,
+     "end": 16.967
+    },
+    {
+     "w": "where,",
+     "start": 16.967,
+     "end": 17.407
+    },
+    {
+     "w": "and",
+     "start": 17.827,
+     "end": 18.167
+    },
+    {
+     "w": "private",
+     "start": 18.167,
+     "end": 18.547
+    },
+    {
+     "w": "endpoints",
+     "start": 18.547,
+     "end": 19.207
+    },
+    {
+     "w": "give",
+     "start": 19.207,
+     "end": 19.547
+    },
+    {
+     "w": "a",
+     "start": 19.547,
+     "end": 19.747
+    },
+    {
+     "w": "service",
+     "start": 19.747,
+     "end": 20.047
+    },
+    {
+     "w": "a",
+     "start": 20.047,
+     "end": 20.387
+    },
+    {
+     "w": "hidden",
+     "start": 20.387,
+     "end": 20.587
+    },
+    {
+     "w": "tunnel,",
+     "start": 20.587,
+     "end": 21.027
+    },
+    {
+     "w": "so",
+     "start": 21.647,
+     "end": 21.927
+    },
+    {
+     "w": "it",
+     "start": 21.927,
+     "end": 22.147
+    },
+    {
+     "w": "never",
+     "start": 22.147,
+     "end": 22.447
+    },
+    {
+     "w": "faces",
+     "start": 22.447,
+     "end": 22.787
+    },
+    {
+     "w": "the",
+     "start": 22.787,
+     "end": 23.147
+    },
+    {
+     "w": "open",
+     "start": 23.147,
+     "end": 23.467
+    },
+    {
+     "w": "road.",
+     "start": 23.467,
+     "end": 23.767
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Azure Firewall guards the outer wall, and Microsoft Entra Private Access lets your own people in, without opening the gate to everyone.",
+   "start": 24.322,
+   "end": 34.177,
+   "words": [
+    {
+     "w": "Azure",
+     "start": 24.322,
+     "end": 24.802
+    },
+    {
+     "w": "Firewall",
+     "start": 24.802,
+     "end": 25.462
+    },
+    {
+     "w": "guards",
+     "start": 25.462,
+     "end": 25.902
+    },
+    {
+     "w": "the",
+     "start": 25.902,
+     "end": 26.202
+    },
+    {
+     "w": "outer",
+     "start": 26.202,
+     "end": 26.442
+    },
+    {
+     "w": "wall,",
+     "start": 26.442,
+     "end": 26.922
+    },
+    {
+     "w": "and",
+     "start": 26.922,
+     "end": 27.502
+    },
+    {
+     "w": "Microsoft",
+     "start": 27.502,
+     "end": 28.062
+    },
+    {
+     "w": "Entra",
+     "start": 28.062,
+     "end": 28.702
+    },
+    {
+     "w": "Private",
+     "start": 28.702,
+     "end": 29.122
+    },
+    {
+     "w": "Access",
+     "start": 29.122,
+     "end": 29.642
+    },
+    {
+     "w": "lets",
+     "start": 29.642,
+     "end": 30.282
+    },
+    {
+     "w": "your",
+     "start": 30.282,
+     "end": 30.542
+    },
+    {
+     "w": "own",
+     "start": 30.542,
+     "end": 30.842
+    },
+    {
+     "w": "people",
+     "start": 30.842,
+     "end": 31.202
+    },
+    {
+     "w": "in,",
+     "start": 31.202,
+     "end": 31.602
+    },
+    {
+     "w": "without",
+     "start": 31.602,
+     "end": 32.262
+    },
+    {
+     "w": "opening",
+     "start": 32.262,
+     "end": 32.762
+    },
+    {
+     "w": "the",
+     "start": 32.762,
+     "end": 32.982
+    },
+    {
+     "w": "gate",
+     "start": 32.982,
+     "end": 33.202
+    },
+    {
+     "w": "to",
+     "start": 33.202,
+     "end": 33.502
+    },
+    {
+     "w": "everyone.",
+     "start": 33.502,
+     "end": 33.882
+    }
+   ]
+  }
+ ]
+}
