@@ -1,0 +1,419 @@
+{
+ "film": "bank-full-s4",
+ "duration": 31.852,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s4l1",
+   "text": "This is where we are heading: not one clever gatekeeper, but a team of AI agents, each with one job, checking each other.",
+   "start": 0.25,
+   "end": 8.804,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "is",
+     "start": 0.47,
+     "end": 0.65
+    },
+    {
+     "w": "where",
+     "start": 0.65,
+     "end": 0.93
+    },
+    {
+     "w": "we",
+     "start": 0.93,
+     "end": 1.15
+    },
+    {
+     "w": "are",
+     "start": 1.15,
+     "end": 1.33
+    },
+    {
+     "w": "heading:",
+     "start": 1.33,
+     "end": 1.65
+    },
+    {
+     "w": "not",
+     "start": 2.09,
+     "end": 2.33
+    },
+    {
+     "w": "one",
+     "start": 2.33,
+     "end": 2.67
+    },
+    {
+     "w": "clever",
+     "start": 2.67,
+     "end": 2.93
+    },
+    {
+     "w": "gatekeeper,",
+     "start": 2.93,
+     "end": 3.71
+    },
+    {
+     "w": "but",
+     "start": 4.17,
+     "end": 4.25
+    },
+    {
+     "w": "a",
+     "start": 4.25,
+     "end": 4.41
+    },
+    {
+     "w": "team",
+     "start": 4.41,
+     "end": 4.63
+    },
+    {
+     "w": "of",
+     "start": 4.63,
+     "end": 4.83
+    },
+    {
+     "w": "AI",
+     "start": 4.83,
+     "end": 5.21
+    },
+    {
+     "w": "agents,",
+     "start": 5.21,
+     "end": 5.77
+    },
+    {
+     "w": "each",
+     "start": 6.17,
+     "end": 6.37
+    },
+    {
+     "w": "with",
+     "start": 6.37,
+     "end": 6.65
+    },
+    {
+     "w": "one",
+     "start": 6.65,
+     "end": 6.95
+    },
+    {
+     "w": "job,",
+     "start": 6.95,
+     "end": 7.33
+    },
+    {
+     "w": "checking",
+     "start": 7.69,
+     "end": 7.95
+    },
+    {
+     "w": "each",
+     "start": 7.95,
+     "end": 8.35
+    },
+    {
+     "w": "other.",
+     "start": 8.35,
+     "end": 8.63
+    }
+   ]
+  },
+  {
+   "id": "s4l2",
+   "text": "One agent knows what normal looks like for every account. It has learned the rhythm of its payments.",
+   "start": 9.204,
+   "end": 16.068,
+   "words": [
+    {
+     "w": "One",
+     "start": 9.204,
+     "end": 9.524
+    },
+    {
+     "w": "agent",
+     "start": 9.524,
+     "end": 9.924
+    },
+    {
+     "w": "knows",
+     "start": 9.924,
+     "end": 10.344
+    },
+    {
+     "w": "what",
+     "start": 10.344,
+     "end": 10.824
+    },
+    {
+     "w": "normal",
+     "start": 10.824,
+     "end": 11.244
+    },
+    {
+     "w": "looks",
+     "start": 11.244,
+     "end": 11.584
+    },
+    {
+     "w": "like",
+     "start": 11.584,
+     "end": 11.904
+    },
+    {
+     "w": "for",
+     "start": 11.904,
+     "end": 12.184
+    },
+    {
+     "w": "every",
+     "start": 12.184,
+     "end": 12.584
+    },
+    {
+     "w": "account.",
+     "start": 12.584,
+     "end": 13.064
+    },
+    {
+     "w": "It",
+     "start": 13.664,
+     "end": 13.844
+    },
+    {
+     "w": "has",
+     "start": 13.844,
+     "end": 14.044
+    },
+    {
+     "w": "learned",
+     "start": 14.044,
+     "end": 14.344
+    },
+    {
+     "w": "the",
+     "start": 14.344,
+     "end": 14.584
+    },
+    {
+     "w": "rhythm",
+     "start": 14.584,
+     "end": 14.824
+    },
+    {
+     "w": "of",
+     "start": 14.824,
+     "end": 15.144
+    },
+    {
+     "w": "its",
+     "start": 15.144,
+     "end": 15.324
+    },
+    {
+     "w": "payments.",
+     "start": 15.324,
+     "end": 15.664
+    }
+   ]
+  },
+  {
+   "id": "s4l3",
+   "text": "Another one counts. Eleven hundred new names in four days? That's a flag.",
+   "start": 16.468,
+   "end": 21.68,
+   "words": [
+    {
+     "w": "Another",
+     "start": 16.468,
+     "end": 16.828
+    },
+    {
+     "w": "one",
+     "start": 16.828,
+     "end": 17.088
+    },
+    {
+     "w": "counts.",
+     "start": 17.088,
+     "end": 17.488
+    },
+    {
+     "w": "Eleven",
+     "start": 17.519,
+     "end": 17.795
+    },
+    {
+     "w": "hundred",
+     "start": 17.825,
+     "end": 18.101
+    },
+    {
+     "w": "new",
+     "start": 18.408,
+     "end": 18.968
+    },
+    {
+     "w": "names",
+     "start": 18.968,
+     "end": 19.288
+    },
+    {
+     "w": "in",
+     "start": 19.288,
+     "end": 19.608
+    },
+    {
+     "w": "four",
+     "start": 19.622,
+     "end": 19.748
+    },
+    {
+     "w": "days?",
+     "start": 19.888,
+     "end": 20.168
+    },
+    {
+     "w": "That's",
+     "start": 20.728,
+     "end": 21.108
+    },
+    {
+     "w": "a",
+     "start": 21.108,
+     "end": 21.208
+    },
+    {
+     "w": "flag.",
+     "start": 21.208,
+     "end": 21.448
+    }
+   ]
+  },
+  {
+   "id": "s4l4",
+   "text": "A third checks every request: which device, which session, which key. And each agent holds only the key it needs, nothing more.",
+   "start": 22.08,
+   "end": 30.952,
+   "words": [
+    {
+     "w": "A",
+     "start": 22.08,
+     "end": 22.28
+    },
+    {
+     "w": "third",
+     "start": 22.28,
+     "end": 22.68
+    },
+    {
+     "w": "checks",
+     "start": 22.68,
+     "end": 23.2
+    },
+    {
+     "w": "every",
+     "start": 23.2,
+     "end": 23.66
+    },
+    {
+     "w": "request:",
+     "start": 23.66,
+     "end": 24.12
+    },
+    {
+     "w": "which",
+     "start": 24.56,
+     "end": 24.68
+    },
+    {
+     "w": "device,",
+     "start": 24.68,
+     "end": 25.08
+    },
+    {
+     "w": "which",
+     "start": 25.6,
+     "end": 25.72
+    },
+    {
+     "w": "session,",
+     "start": 25.72,
+     "end": 26.14
+    },
+    {
+     "w": "which",
+     "start": 26.52,
+     "end": 26.68
+    },
+    {
+     "w": "key.",
+     "start": 26.68,
+     "end": 26.98
+    },
+    {
+     "w": "And",
+     "start": 27.38,
+     "end": 27.54
+    },
+    {
+     "w": "each",
+     "start": 27.54,
+     "end": 27.8
+    },
+    {
+     "w": "agent",
+     "start": 27.8,
+     "end": 28.2
+    },
+    {
+     "w": "holds",
+     "start": 28.2,
+     "end": 28.54
+    },
+    {
+     "w": "only",
+     "start": 28.54,
+     "end": 28.92
+    },
+    {
+     "w": "the",
+     "start": 28.92,
+     "end": 29.12
+    },
+    {
+     "w": "key",
+     "start": 29.12,
+     "end": 29.32
+    },
+    {
+     "w": "it",
+     "start": 29.32,
+     "end": 29.58
+    },
+    {
+     "w": "needs,",
+     "start": 29.58,
+     "end": 29.96
+    },
+    {
+     "w": "nothing",
+     "start": 30.22,
+     "end": 30.42
+    },
+    {
+     "w": "more.",
+     "start": 30.42,
+     "end": 30.78
+    }
+   ]
+  }
+ ]
+}
