@@ -1,0 +1,1742 @@
+{
+ "film": "course-ab330",
+ "duration": 169.71,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company whose shelves are full of the wrong things: one product is out of stock, another fills the warehouse, and a big order is promised for a date nobody can meet.",
+   "start": 0.7,
+   "end": 13.189,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.04
+    },
+    {
+     "w": "a",
+     "start": 1.04,
+     "end": 1.26
+    },
+    {
+     "w": "company",
+     "start": 1.26,
+     "end": 1.68
+    },
+    {
+     "w": "whose",
+     "start": 1.68,
+     "end": 2.32
+    },
+    {
+     "w": "shelves",
+     "start": 2.32,
+     "end": 2.76
+    },
+    {
+     "w": "are",
+     "start": 2.76,
+     "end": 3.12
+    },
+    {
+     "w": "full",
+     "start": 3.12,
+     "end": 3.34
+    },
+    {
+     "w": "of",
+     "start": 3.34,
+     "end": 3.5
+    },
+    {
+     "w": "the",
+     "start": 3.5,
+     "end": 3.64
+    },
+    {
+     "w": "wrong",
+     "start": 3.64,
+     "end": 3.86
+    },
+    {
+     "w": "things:",
+     "start": 3.86,
+     "end": 4.38
+    },
+    {
+     "w": "one",
+     "start": 4.76,
+     "end": 5.06
+    },
+    {
+     "w": "product",
+     "start": 5.06,
+     "end": 5.46
+    },
+    {
+     "w": "is",
+     "start": 5.46,
+     "end": 5.76
+    },
+    {
+     "w": "out",
+     "start": 5.76,
+     "end": 6.06
+    },
+    {
+     "w": "of",
+     "start": 6.06,
+     "end": 6.22
+    },
+    {
+     "w": "stock,",
+     "start": 6.22,
+     "end": 6.64
+    },
+    {
+     "w": "another",
+     "start": 7.1,
+     "end": 7.34
+    },
+    {
+     "w": "fills",
+     "start": 7.34,
+     "end": 7.84
+    },
+    {
+     "w": "the",
+     "start": 7.84,
+     "end": 8.1
+    },
+    {
+     "w": "warehouse,",
+     "start": 8.1,
+     "end": 8.58
+    },
+    {
+     "w": "and",
+     "start": 8.58,
+     "end": 9.26
+    },
+    {
+     "w": "a",
+     "start": 9.26,
+     "end": 9.4
+    },
+    {
+     "w": "big",
+     "start": 9.4,
+     "end": 9.6
+    },
+    {
+     "w": "order",
+     "start": 9.6,
+     "end": 10.0
+    },
+    {
+     "w": "is",
+     "start": 10.0,
+     "end": 10.36
+    },
+    {
+     "w": "promised",
+     "start": 10.36,
+     "end": 10.8
+    },
+    {
+     "w": "for",
+     "start": 10.8,
+     "end": 11.3
+    },
+    {
+     "w": "a",
+     "start": 11.3,
+     "end": 11.46
+    },
+    {
+     "w": "date",
+     "start": 11.46,
+     "end": 11.78
+    },
+    {
+     "w": "nobody",
+     "start": 11.78,
+     "end": 12.26
+    },
+    {
+     "w": "can",
+     "start": 12.26,
+     "end": 12.66
+    },
+    {
+     "w": "meet.",
+     "start": 12.66,
+     "end": 12.96
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Every step, from buying to building to shipping, lives in a different spreadsheet.",
+   "start": 13.539,
+   "end": 18.601,
+   "words": [
+    {
+     "w": "Every",
+     "start": 13.539,
+     "end": 13.859
+    },
+    {
+     "w": "step,",
+     "start": 13.859,
+     "end": 14.219
+    },
+    {
+     "w": "from",
+     "start": 14.559,
+     "end": 14.779
+    },
+    {
+     "w": "buying",
+     "start": 14.779,
+     "end": 15.079
+    },
+    {
+     "w": "to",
+     "start": 15.079,
+     "end": 15.319
+    },
+    {
+     "w": "building",
+     "start": 15.319,
+     "end": 15.579
+    },
+    {
+     "w": "to",
+     "start": 15.579,
+     "end": 15.939
+    },
+    {
+     "w": "shipping,",
+     "start": 15.939,
+     "end": 16.299
+    },
+    {
+     "w": "lives",
+     "start": 16.699,
+     "end": 16.959
+    },
+    {
+     "w": "in",
+     "start": 16.959,
+     "end": 17.279
+    },
+    {
+     "w": "a",
+     "start": 17.279,
+     "end": 17.399
+    },
+    {
+     "w": "different",
+     "start": 17.399,
+     "end": 17.759
+    },
+    {
+     "w": "spreadsheet.",
+     "start": 17.759,
+     "end": 18.219
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Setting up one connected, AI powered supply chain is the job, and Microsoft's exam AB-330 is built for it.",
+   "start": 18.951,
+   "end": 27.53,
+   "words": [
+    {
+     "w": "Setting",
+     "start": 18.951,
+     "end": 19.291
+    },
+    {
+     "w": "up",
+     "start": 19.291,
+     "end": 19.551
+    },
+    {
+     "w": "one",
+     "start": 19.551,
+     "end": 19.871
+    },
+    {
+     "w": "connected,",
+     "start": 19.871,
+     "end": 20.491
+    },
+    {
+     "w": "AI",
+     "start": 20.491,
+     "end": 21.231
+    },
+    {
+     "w": "powered",
+     "start": 21.231,
+     "end": 21.671
+    },
+    {
+     "w": "supply",
+     "start": 21.671,
+     "end": 22.091
+    },
+    {
+     "w": "chain",
+     "start": 22.091,
+     "end": 22.531
+    },
+    {
+     "w": "is",
+     "start": 22.531,
+     "end": 22.771
+    },
+    {
+     "w": "the",
+     "start": 22.771,
+     "end": 22.931
+    },
+    {
+     "w": "job,",
+     "start": 22.931,
+     "end": 23.271
+    },
+    {
+     "w": "and",
+     "start": 23.271,
+     "end": 23.811
+    },
+    {
+     "w": "Microsoft's",
+     "start": 23.811,
+     "end": 24.571
+    },
+    {
+     "w": "exam",
+     "start": 24.571,
+     "end": 25.051
+    },
+    {
+     "w": "AB-330",
+     "start": 25.111,
+     "end": 25.651
+    },
+    {
+     "w": "is",
+     "start": 26.251,
+     "end": 26.751
+    },
+    {
+     "w": "built",
+     "start": 26.751,
+     "end": 27.011
+    },
+    {
+     "w": "for",
+     "start": 27.011,
+     "end": 27.291
+    },
+    {
+     "w": "it.",
+     "start": 27.291,
+     "end": 27.471
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say a supply chain is just buying and selling.",
+   "start": 28.33,
+   "end": 31.764,
+   "words": [
+    {
+     "w": "People",
+     "start": 28.33,
+     "end": 28.63
+    },
+    {
+     "w": "say",
+     "start": 28.63,
+     "end": 28.97
+    },
+    {
+     "w": "a",
+     "start": 28.97,
+     "end": 29.23
+    },
+    {
+     "w": "supply",
+     "start": 29.23,
+     "end": 29.61
+    },
+    {
+     "w": "chain",
+     "start": 29.61,
+     "end": 30.01
+    },
+    {
+     "w": "is",
+     "start": 30.01,
+     "end": 30.31
+    },
+    {
+     "w": "just",
+     "start": 30.31,
+     "end": 30.59
+    },
+    {
+     "w": "buying",
+     "start": 30.59,
+     "end": 30.97
+    },
+    {
+     "w": "and",
+     "start": 30.97,
+     "end": 31.23
+    },
+    {
+     "w": "selling.",
+     "start": 31.23,
+     "end": 31.51
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries six end to end processes: design to retire, forecast to plan, inventory to deliver, order to cash, plan to produce, and source to pay.",
+   "start": 32.114,
+   "end": 44.214,
+   "words": [
+    {
+     "w": "In",
+     "start": 32.114,
+     "end": 32.334
+    },
+    {
+     "w": "reality,",
+     "start": 32.334,
+     "end": 32.794
+    },
+    {
+     "w": "it",
+     "start": 33.394,
+     "end": 33.594
+    },
+    {
+     "w": "carries",
+     "start": 33.594,
+     "end": 33.954
+    },
+    {
+     "w": "six",
+     "start": 33.954,
+     "end": 34.354
+    },
+    {
+     "w": "end",
+     "start": 34.354,
+     "end": 34.694
+    },
+    {
+     "w": "to",
+     "start": 34.694,
+     "end": 34.854
+    },
+    {
+     "w": "end",
+     "start": 34.854,
+     "end": 35.054
+    },
+    {
+     "w": "processes:",
+     "start": 35.054,
+     "end": 35.634
+    },
+    {
+     "w": "design",
+     "start": 35.634,
+     "end": 36.454
+    },
+    {
+     "w": "to",
+     "start": 36.454,
+     "end": 36.714
+    },
+    {
+     "w": "retire,",
+     "start": 36.714,
+     "end": 37.194
+    },
+    {
+     "w": "forecast",
+     "start": 37.754,
+     "end": 38.014
+    },
+    {
+     "w": "to",
+     "start": 38.014,
+     "end": 38.294
+    },
+    {
+     "w": "plan,",
+     "start": 38.294,
+     "end": 38.614
+    },
+    {
+     "w": "inventory",
+     "start": 39.114,
+     "end": 39.474
+    },
+    {
+     "w": "to",
+     "start": 39.474,
+     "end": 39.874
+    },
+    {
+     "w": "deliver,",
+     "start": 39.874,
+     "end": 40.234
+    },
+    {
+     "w": "order",
+     "start": 40.854,
+     "end": 40.934
+    },
+    {
+     "w": "to",
+     "start": 40.934,
+     "end": 41.154
+    },
+    {
+     "w": "cash,",
+     "start": 41.154,
+     "end": 41.474
+    },
+    {
+     "w": "plan",
+     "start": 42.094,
+     "end": 42.114
+    },
+    {
+     "w": "to",
+     "start": 42.114,
+     "end": 42.294
+    },
+    {
+     "w": "produce,",
+     "start": 42.294,
+     "end": 42.694
+    },
+    {
+     "w": "and",
+     "start": 43.214,
+     "end": 43.294
+    },
+    {
+     "w": "source",
+     "start": 43.294,
+     "end": 43.534
+    },
+    {
+     "w": "to",
+     "start": 43.534,
+     "end": 43.814
+    },
+    {
+     "w": "pay.",
+     "start": 43.814,
+     "end": 44.034
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with products: category hierarchies and lifecycle states, inventory dimensions, releasing products, variants and bills of materials, and trade agreements and standard costs.",
+   "start": 45.014,
+   "end": 58.938,
+   "words": [
+    {
+     "w": "It",
+     "start": 45.014,
+     "end": 45.234
+    },
+    {
+     "w": "starts",
+     "start": 45.234,
+     "end": 45.574
+    },
+    {
+     "w": "with",
+     "start": 45.574,
+     "end": 45.934
+    },
+    {
+     "w": "products:",
+     "start": 45.934,
+     "end": 46.434
+    },
+    {
+     "w": "category",
+     "start": 47.054,
+     "end": 47.274
+    },
+    {
+     "w": "hierarchies",
+     "start": 47.274,
+     "end": 48.234
+    },
+    {
+     "w": "and",
+     "start": 48.674,
+     "end": 48.754
+    },
+    {
+     "w": "lifecycle",
+     "start": 48.754,
+     "end": 49.334
+    },
+    {
+     "w": "states,",
+     "start": 49.334,
+     "end": 49.894
+    },
+    {
+     "w": "inventory",
+     "start": 50.394,
+     "end": 50.774
+    },
+    {
+     "w": "dimensions,",
+     "start": 50.774,
+     "end": 51.514
+    },
+    {
+     "w": "releasing",
+     "start": 52.074,
+     "end": 52.454
+    },
+    {
+     "w": "products,",
+     "start": 52.454,
+     "end": 53.054
+    },
+    {
+     "w": "variants",
+     "start": 53.494,
+     "end": 53.994
+    },
+    {
+     "w": "and",
+     "start": 54.554,
+     "end": 54.634
+    },
+    {
+     "w": "bills",
+     "start": 54.634,
+     "end": 54.894
+    },
+    {
+     "w": "of",
+     "start": 54.894,
+     "end": 55.134
+    },
+    {
+     "w": "materials,",
+     "start": 55.134,
+     "end": 55.714
+    },
+    {
+     "w": "and",
+     "start": 56.334,
+     "end": 56.414
+    },
+    {
+     "w": "trade",
+     "start": 56.414,
+     "end": 56.714
+    },
+    {
+     "w": "agreements",
+     "start": 56.714,
+     "end": 57.274
+    },
+    {
+     "w": "and",
+     "start": 57.274,
+     "end": 57.734
+    },
+    {
+     "w": "standard",
+     "start": 57.734,
+     "end": 58.174
+    },
+    {
+     "w": "costs.",
+     "start": 58.174,
+     "end": 58.534
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then planning: forecast models and calendars, coverage groups, time fences and safety margins, and running master planning.",
+   "start": 59.738,
+   "end": 68.038,
+   "words": [
+    {
+     "w": "Then",
+     "start": 59.738,
+     "end": 59.998
+    },
+    {
+     "w": "planning:",
+     "start": 59.998,
+     "end": 60.478
+    },
+    {
+     "w": "forecast",
+     "start": 61.058,
+     "end": 61.338
+    },
+    {
+     "w": "models",
+     "start": 61.338,
+     "end": 61.798
+    },
+    {
+     "w": "and",
+     "start": 61.798,
+     "end": 62.218
+    },
+    {
+     "w": "calendars,",
+     "start": 62.218,
+     "end": 62.698
+    },
+    {
+     "w": "coverage",
+     "start": 63.538,
+     "end": 63.538
+    },
+    {
+     "w": "groups,",
+     "start": 63.538,
+     "end": 64.018
+    },
+    {
+     "w": "time",
+     "start": 64.438,
+     "end": 64.598
+    },
+    {
+     "w": "fences",
+     "start": 64.598,
+     "end": 64.978
+    },
+    {
+     "w": "and",
+     "start": 64.978,
+     "end": 65.378
+    },
+    {
+     "w": "safety",
+     "start": 65.378,
+     "end": 65.678
+    },
+    {
+     "w": "margins,",
+     "start": 65.678,
+     "end": 66.138
+    },
+    {
+     "w": "and",
+     "start": 66.138,
+     "end": 66.738
+    },
+    {
+     "w": "running",
+     "start": 66.738,
+     "end": 67.018
+    },
+    {
+     "w": "master",
+     "start": 67.018,
+     "end": 67.418
+    },
+    {
+     "w": "planning.",
+     "start": 67.418,
+     "end": 67.798
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the warehouse: sites, locations and zones, wave and load templates, G S 1 labels, receiving on a mobile device, cross docking and cycle counting, and quality orders.",
+   "start": 68.838,
+   "end": 82.337,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 68.838,
+     "end": 69.258
+    },
+    {
+     "w": "the",
+     "start": 69.718,
+     "end": 69.818
+    },
+    {
+     "w": "warehouse:",
+     "start": 69.818,
+     "end": 70.278
+    },
+    {
+     "w": "sites,",
+     "start": 70.818,
+     "end": 71.098
+    },
+    {
+     "w": "locations",
+     "start": 71.678,
+     "end": 72.118
+    },
+    {
+     "w": "and",
+     "start": 72.118,
+     "end": 72.478
+    },
+    {
+     "w": "zones,",
+     "start": 72.478,
+     "end": 72.818
+    },
+    {
+     "w": "wave",
+     "start": 73.558,
+     "end": 73.658
+    },
+    {
+     "w": "and",
+     "start": 73.658,
+     "end": 73.838
+    },
+    {
+     "w": "load",
+     "start": 73.838,
+     "end": 74.078
+    },
+    {
+     "w": "templates,",
+     "start": 74.078,
+     "end": 74.678
+    },
+    {
+     "w": "G",
+     "start": 74.707,
+     "end": 74.973
+    },
+    {
+     "w": "S",
+     "start": 75.002,
+     "end": 75.268
+    },
+    {
+     "w": "1",
+     "start": 75.297,
+     "end": 75.563
+    },
+    {
+     "w": "labels,",
+     "start": 75.858,
+     "end": 76.278
+    },
+    {
+     "w": "receiving",
+     "start": 77.098,
+     "end": 77.198
+    },
+    {
+     "w": "on",
+     "start": 77.198,
+     "end": 77.538
+    },
+    {
+     "w": "a",
+     "start": 77.538,
+     "end": 77.678
+    },
+    {
+     "w": "mobile",
+     "start": 77.678,
+     "end": 77.918
+    },
+    {
+     "w": "device,",
+     "start": 77.918,
+     "end": 78.538
+    },
+    {
+     "w": "cross",
+     "start": 78.798,
+     "end": 78.918
+    },
+    {
+     "w": "docking",
+     "start": 78.918,
+     "end": 79.318
+    },
+    {
+     "w": "and",
+     "start": 79.318,
+     "end": 79.718
+    },
+    {
+     "w": "cycle",
+     "start": 79.718,
+     "end": 80.058
+    },
+    {
+     "w": "counting,",
+     "start": 80.058,
+     "end": 80.498
+    },
+    {
+     "w": "and",
+     "start": 80.938,
+     "end": 81.178
+    },
+    {
+     "w": "quality",
+     "start": 81.178,
+     "end": 81.538
+    },
+    {
+     "w": "orders.",
+     "start": 81.538,
+     "end": 81.998
+    }
+   ]
+  },
+  {
+   "id": "a4l1",
+   "text": "Then selling: promising dates with available to promise and capable to promise, unified pricing, quotations, orders and returns, and orders between company units.",
+   "start": 83.137,
+   "end": 96.015,
+   "words": [
+    {
+     "w": "Then",
+     "start": 83.137,
+     "end": 83.437
+    },
+    {
+     "w": "selling:",
+     "start": 83.437,
+     "end": 83.877
+    },
+    {
+     "w": "promising",
+     "start": 84.317,
+     "end": 84.717
+    },
+    {
+     "w": "dates",
+     "start": 84.717,
+     "end": 85.117
+    },
+    {
+     "w": "with",
+     "start": 85.117,
+     "end": 85.457
+    },
+    {
+     "w": "available",
+     "start": 85.457,
+     "end": 85.817
+    },
+    {
+     "w": "to",
+     "start": 85.817,
+     "end": 86.197
+    },
+    {
+     "w": "promise",
+     "start": 86.197,
+     "end": 86.577
+    },
+    {
+     "w": "and",
+     "start": 86.577,
+     "end": 87.277
+    },
+    {
+     "w": "capable",
+     "start": 87.277,
+     "end": 87.597
+    },
+    {
+     "w": "to",
+     "start": 87.597,
+     "end": 87.997
+    },
+    {
+     "w": "promise,",
+     "start": 87.997,
+     "end": 88.397
+    },
+    {
+     "w": "unified",
+     "start": 89.117,
+     "end": 89.477
+    },
+    {
+     "w": "pricing,",
+     "start": 89.477,
+     "end": 90.077
+    },
+    {
+     "w": "quotations,",
+     "start": 90.677,
+     "end": 91.157
+    },
+    {
+     "w": "orders",
+     "start": 91.937,
+     "end": 92.177
+    },
+    {
+     "w": "and",
+     "start": 92.177,
+     "end": 92.737
+    },
+    {
+     "w": "returns,",
+     "start": 92.737,
+     "end": 93.137
+    },
+    {
+     "w": "and",
+     "start": 93.877,
+     "end": 93.917
+    },
+    {
+     "w": "orders",
+     "start": 93.917,
+     "end": 94.337
+    },
+    {
+     "w": "between",
+     "start": 94.337,
+     "end": 94.817
+    },
+    {
+     "w": "company",
+     "start": 94.817,
+     "end": 95.257
+    },
+    {
+     "w": "units.",
+     "start": 95.257,
+     "end": 95.677
+    }
+   ]
+  },
+  {
+   "id": "a5l1",
+   "text": "Then the factory floor: production floor execution, routes and resources, the production order from start to end, and subcontracting.",
+   "start": 96.815,
+   "end": 106.792,
+   "words": [
+    {
+     "w": "Then",
+     "start": 96.815,
+     "end": 97.215
+    },
+    {
+     "w": "the",
+     "start": 97.215,
+     "end": 97.435
+    },
+    {
+     "w": "factory",
+     "start": 97.435,
+     "end": 97.775
+    },
+    {
+     "w": "floor:",
+     "start": 97.775,
+     "end": 98.215
+    },
+    {
+     "w": "production",
+     "start": 99.035,
+     "end": 99.055
+    },
+    {
+     "w": "floor",
+     "start": 99.055,
+     "end": 99.395
+    },
+    {
+     "w": "execution,",
+     "start": 99.395,
+     "end": 100.055
+    },
+    {
+     "w": "routes",
+     "start": 100.755,
+     "end": 100.955
+    },
+    {
+     "w": "and",
+     "start": 100.955,
+     "end": 101.455
+    },
+    {
+     "w": "resources,",
+     "start": 101.455,
+     "end": 101.975
+    },
+    {
+     "w": "the",
+     "start": 102.795,
+     "end": 102.795
+    },
+    {
+     "w": "production",
+     "start": 102.795,
+     "end": 103.175
+    },
+    {
+     "w": "order",
+     "start": 103.175,
+     "end": 103.635
+    },
+    {
+     "w": "from",
+     "start": 103.635,
+     "end": 103.995
+    },
+    {
+     "w": "start",
+     "start": 103.995,
+     "end": 104.335
+    },
+    {
+     "w": "to",
+     "start": 104.335,
+     "end": 104.615
+    },
+    {
+     "w": "end,",
+     "start": 104.615,
+     "end": 105.055
+    },
+    {
+     "w": "and",
+     "start": 105.055,
+     "end": 105.635
+    },
+    {
+     "w": "subcontracting.",
+     "start": 105.635,
+     "end": 106.655
+    }
+   ]
+  },
+  {
+   "id": "a6l1",
+   "text": "And the biggest piece, buying: procurement categories and policies, vendor collaboration, purchase agreements and delivery schedules, requisitions, requests for quotation and purchase orders.",
+   "start": 107.592,
+   "end": 121.639,
+   "words": [
+    {
+     "w": "And",
+     "start": 107.592,
+     "end": 107.792
+    },
+    {
+     "w": "the",
+     "start": 107.792,
+     "end": 107.892
+    },
+    {
+     "w": "biggest",
+     "start": 107.892,
+     "end": 108.172
+    },
+    {
+     "w": "piece,",
+     "start": 108.172,
+     "end": 108.732
+    },
+    {
+     "w": "buying:",
+     "start": 109.232,
+     "end": 109.592
+    },
+    {
+     "w": "procurement",
+     "start": 109.592,
+     "end": 110.572
+    },
+    {
+     "w": "categories",
+     "start": 110.572,
+     "end": 111.172
+    },
+    {
+     "w": "and",
+     "start": 111.172,
+     "end": 111.452
+    },
+    {
+     "w": "policies,",
+     "start": 111.452,
+     "end": 111.992
+    },
+    {
+     "w": "vendor",
+     "start": 112.712,
+     "end": 112.912
+    },
+    {
+     "w": "collaboration,",
+     "start": 112.912,
+     "end": 113.652
+    },
+    {
+     "w": "purchase",
+     "start": 114.452,
+     "end": 114.692
+    },
+    {
+     "w": "agreements",
+     "start": 114.692,
+     "end": 115.252
+    },
+    {
+     "w": "and",
+     "start": 115.252,
+     "end": 115.752
+    },
+    {
+     "w": "delivery",
+     "start": 115.752,
+     "end": 116.152
+    },
+    {
+     "w": "schedules,",
+     "start": 116.152,
+     "end": 116.812
+    },
+    {
+     "w": "requisitions,",
+     "start": 117.432,
+     "end": 117.932
+    },
+    {
+     "w": "requests",
+     "start": 118.692,
+     "end": 118.992
+    },
+    {
+     "w": "for",
+     "start": 118.992,
+     "end": 119.372
+    },
+    {
+     "w": "quotation",
+     "start": 119.372,
+     "end": 119.812
+    },
+    {
+     "w": "and",
+     "start": 119.812,
+     "end": 120.432
+    },
+    {
+     "w": "purchase",
+     "start": 120.432,
+     "end": 120.812
+    },
+    {
+     "w": "orders.",
+     "start": 120.812,
+     "end": 121.232
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B three thirty: Implementing AI Powered Supply Chain Operations with Dynamics 365 Supply Chain Management.",
+   "start": 122.439,
+   "end": 133.884,
+   "words": [
+    {
+     "w": "The",
+     "start": 122.439,
+     "end": 122.659
+    },
+    {
+     "w": "exam",
+     "start": 122.659,
+     "end": 123.099
+    },
+    {
+     "w": "is",
+     "start": 123.099,
+     "end": 123.519
+    },
+    {
+     "w": "A",
+     "start": 123.566,
+     "end": 123.991
+    },
+    {
+     "w": "B",
+     "start": 124.038,
+     "end": 124.463
+    },
+    {
+     "w": "three",
+     "start": 124.51,
+     "end": 124.935
+    },
+    {
+     "w": "thirty:",
+     "start": 124.982,
+     "end": 125.407
+    },
+    {
+     "w": "Implementing",
+     "start": 125.879,
+     "end": 126.659
+    },
+    {
+     "w": "AI",
+     "start": 126.659,
+     "end": 127.119
+    },
+    {
+     "w": "Powered",
+     "start": 127.119,
+     "end": 127.859
+    },
+    {
+     "w": "Supply",
+     "start": 127.859,
+     "end": 128.279
+    },
+    {
+     "w": "Chain",
+     "start": 128.279,
+     "end": 128.659
+    },
+    {
+     "w": "Operations",
+     "start": 128.659,
+     "end": 129.279
+    },
+    {
+     "w": "with",
+     "start": 129.279,
+     "end": 129.899
+    },
+    {
+     "w": "Dynamics",
+     "start": 129.899,
+     "end": 130.439
+    },
+    {
+     "w": "365",
+     "start": 130.439,
+     "end": 131.599
+    },
+    {
+     "w": "Supply",
+     "start": 131.599,
+     "end": 132.779
+    },
+    {
+     "w": "Chain",
+     "start": 132.779,
+     "end": 133.139
+    },
+    {
+     "w": "Management.",
+     "start": 133.139,
+     "end": 133.559
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Supply Chain Management AI Consultant Associate certification, and Microsoft lists it as a beta exam for now.",
+   "start": 134.234,
+   "end": 144.545,
+   "words": [
+    {
+     "w": "It",
+     "start": 134.234,
+     "end": 134.434
+    },
+    {
+     "w": "leads",
+     "start": 134.434,
+     "end": 134.734
+    },
+    {
+     "w": "to",
+     "start": 134.734,
+     "end": 135.054
+    },
+    {
+     "w": "Microsoft's",
+     "start": 135.054,
+     "end": 135.894
+    },
+    {
+     "w": "Supply",
+     "start": 135.894,
+     "end": 136.334
+    },
+    {
+     "w": "Chain",
+     "start": 136.334,
+     "end": 136.754
+    },
+    {
+     "w": "Management",
+     "start": 136.754,
+     "end": 137.294
+    },
+    {
+     "w": "AI",
+     "start": 137.294,
+     "end": 137.894
+    },
+    {
+     "w": "Consultant",
+     "start": 137.894,
+     "end": 139.334
+    },
+    {
+     "w": "Associate",
+     "start": 139.334,
+     "end": 139.334
+    },
+    {
+     "w": "certification,",
+     "start": 139.334,
+     "end": 140.314
+    },
+    {
+     "w": "and",
+     "start": 140.314,
+     "end": 141.174
+    },
+    {
+     "w": "Microsoft",
+     "start": 141.174,
+     "end": 141.774
+    },
+    {
+     "w": "lists",
+     "start": 141.774,
+     "end": 142.154
+    },
+    {
+     "w": "it",
+     "start": 142.154,
+     "end": 142.554
+    },
+    {
+     "w": "as",
+     "start": 142.554,
+     "end": 142.954
+    },
+    {
+     "w": "a",
+     "start": 142.954,
+     "end": 143.114
+    },
+    {
+     "w": "beta",
+     "start": 143.114,
+     "end": 143.334
+    },
+    {
+     "w": "exam",
+     "start": 143.334,
+     "end": 143.834
+    },
+    {
+     "w": "for",
+     "start": 143.834,
+     "end": 144.094
+    },
+    {
+     "w": "now.",
+     "start": 144.094,
+     "end": 144.334
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you want every product in the right place at the right time, with the whole chain connected, this is your exam.",
+   "start": 145.345,
+   "end": 153.711,
+   "words": [
+    {
+     "w": "So",
+     "start": 145.345,
+     "end": 145.725
+    },
+    {
+     "w": "if",
+     "start": 146.045,
+     "end": 146.265
+    },
+    {
+     "w": "you",
+     "start": 146.265,
+     "end": 146.425
+    },
+    {
+     "w": "want",
+     "start": 146.425,
+     "end": 146.705
+    },
+    {
+     "w": "every",
+     "start": 146.705,
+     "end": 147.205
+    },
+    {
+     "w": "product",
+     "start": 147.205,
+     "end": 147.645
+    },
+    {
+     "w": "in",
+     "start": 147.645,
+     "end": 148.045
+    },
+    {
+     "w": "the",
+     "start": 148.045,
+     "end": 148.185
+    },
+    {
+     "w": "right",
+     "start": 148.185,
+     "end": 148.445
+    },
+    {
+     "w": "place",
+     "start": 148.445,
+     "end": 148.865
+    },
+    {
+     "w": "at",
+     "start": 148.865,
+     "end": 149.225
+    },
+    {
+     "w": "the",
+     "start": 149.225,
+     "end": 149.365
+    },
+    {
+     "w": "right",
+     "start": 149.365,
+     "end": 149.565
+    },
+    {
+     "w": "time,",
+     "start": 149.565,
+     "end": 150.025
+    },
+    {
+     "w": "with",
+     "start": 150.485,
+     "end": 150.605
+    },
+    {
+     "w": "the",
+     "start": 150.605,
+     "end": 150.765
+    },
+    {
+     "w": "whole",
+     "start": 150.765,
+     "end": 151.085
+    },
+    {
+     "w": "chain",
+     "start": 151.085,
+     "end": 151.425
+    },
+    {
+     "w": "connected,",
+     "start": 151.425,
+     "end": 151.985
+    },
+    {
+     "w": "this",
+     "start": 152.485,
+     "end": 152.725
+    },
+    {
+     "w": "is",
+     "start": 152.725,
+     "end": 152.885
+    },
+    {
+     "w": "your",
+     "start": 152.885,
+     "end": 153.105
+    },
+    {
+     "w": "exam.",
+     "start": 153.105,
+     "end": 153.485
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 154.061,
+   "end": 162.36,
+   "words": [
+    {
+     "w": "Our",
+     "start": 154.061,
+     "end": 154.321
+    },
+    {
+     "w": "full",
+     "start": 154.321,
+     "end": 154.621
+    },
+    {
+     "w": "course",
+     "start": 154.621,
+     "end": 155.001
+    },
+    {
+     "w": "on",
+     "start": 155.001,
+     "end": 155.261
+    },
+    {
+     "w": "it",
+     "start": 155.261,
+     "end": 155.441
+    },
+    {
+     "w": "is",
+     "start": 155.441,
+     "end": 155.661
+    },
+    {
+     "w": "coming",
+     "start": 155.661,
+     "end": 155.901
+    },
+    {
+     "w": "soon",
+     "start": 155.901,
+     "end": 156.301
+    },
+    {
+     "w": "on",
+     "start": 156.301,
+     "end": 156.641
+    },
+    {
+     "w": "our",
+     "start": 156.641,
+     "end": 156.901
+    },
+    {
+     "w": "YouTube",
+     "start": 156.901,
+     "end": 157.221
+    },
+    {
+     "w": "channel.",
+     "start": 157.221,
+     "end": 157.661
+    },
+    {
+     "w": "Subscribe,",
+     "start": 158.201,
+     "end": 158.561
+    },
+    {
+     "w": "stay",
+     "start": 158.981,
+     "end": 159.221
+    },
+    {
+     "w": "tuned,",
+     "start": 159.221,
+     "end": 159.521
+    },
+    {
+     "w": "and",
+     "start": 159.521,
+     "end": 159.981
+    },
+    {
+     "w": "hit",
+     "start": 159.981,
+     "end": 160.181
+    },
+    {
+     "w": "the",
+     "start": 160.181,
+     "end": 160.381
+    },
+    {
+     "w": "bell",
+     "start": 160.381,
+     "end": 160.601
+    },
+    {
+     "w": "icon",
+     "start": 160.601,
+     "end": 160.961
+    },
+    {
+     "w": "for",
+     "start": 160.961,
+     "end": 161.301
+    },
+    {
+     "w": "early",
+     "start": 161.301,
+     "end": 161.641
+    },
+    {
+     "w": "access.",
+     "start": 161.641,
+     "end": 162.061
+    }
+   ]
+  }
+ ]
+}

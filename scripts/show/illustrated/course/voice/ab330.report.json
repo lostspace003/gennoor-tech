@@ -1,0 +1,50 @@
+{
+ "film": "course-ab330",
+ "narration": "6eb89cd756981252",
+ "lines": 15,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 2,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 3,
+  "a1l1": 2,
+  "a2l1": 1,
+  "a3l1": 3,
+  "a4l1": 1,
+  "a5l1": 2,
+  "a6l1": 1,
+  "exl1": 3,
+  "exl2": 2,
+  "enl1": 1,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "jkl2",
+   "text": "In reality, it carries six end to end processes: design to retire, forecast to plan, inventory to deliver, order to cash, plan to produce, and source to pay.",
+   "heard": "In reality, it carries six end -to -end processes designed to retire, forecast to plan, inventory to deliver, order to cash, plan to produce, and source to pay.",
+   "words_off": 1
+  },
+  {
+   "line": "a3l1",
+   "text": "Next, the warehouse: sites, locations and zones, wave and load templates, G S 1 labels, receiving on a mobile device, cross docking and cycle counting, and quality orders.",
+   "heard": "Next, the warehouse, sites, locations and zones, wave and load templates, GS1 labels, receiving on a mobile device, cross docking and cycle counting, and quality orders.",
+   "words_off": 3
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B three thirty: Implementing AI Powered Supply Chain Operations with Dynamics 365 Supply Chain Management.",
+   "heard": "The exam is AB330, Implementing AI -Powered Supply Chain Operations with Dynamics 365 Supply Chain Management.",
+   "words_off": 4
+  }
+ ]
+}
