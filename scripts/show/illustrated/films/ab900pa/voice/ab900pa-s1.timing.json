@@ -1,0 +1,263 @@
+{
+ "film": "ab900pa-s1",
+ "duration": 25.292,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Monday morning: a company switches on Microsoft 365 Copilot, and suddenly everyone has an AI assistant, plus agents that work on their own.",
+   "start": 0.25,
+   "end": 11.274,
+   "words": [
+    {
+     "w": "Monday",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "morning:",
+     "start": 0.67,
+     "end": 1.09
+    },
+    {
+     "w": "a",
+     "start": 1.71,
+     "end": 1.79
+    },
+    {
+     "w": "company",
+     "start": 1.79,
+     "end": 2.17
+    },
+    {
+     "w": "switches",
+     "start": 2.17,
+     "end": 2.61
+    },
+    {
+     "w": "on",
+     "start": 2.61,
+     "end": 2.95
+    },
+    {
+     "w": "Microsoft",
+     "start": 2.95,
+     "end": 3.53
+    },
+    {
+     "w": "365",
+     "start": 3.53,
+     "end": 4.45
+    },
+    {
+     "w": "Copilot,",
+     "start": 4.45,
+     "end": 5.21
+    },
+    {
+     "w": "and",
+     "start": 5.21,
+     "end": 5.91
+    },
+    {
+     "w": "suddenly",
+     "start": 5.91,
+     "end": 6.33
+    },
+    {
+     "w": "everyone",
+     "start": 6.33,
+     "end": 7.01
+    },
+    {
+     "w": "has",
+     "start": 7.01,
+     "end": 7.39
+    },
+    {
+     "w": "an",
+     "start": 7.39,
+     "end": 7.63
+    },
+    {
+     "w": "AI",
+     "start": 7.63,
+     "end": 8.07
+    },
+    {
+     "w": "assistant,",
+     "start": 8.07,
+     "end": 8.63
+    },
+    {
+     "w": "plus",
+     "start": 8.63,
+     "end": 9.41
+    },
+    {
+     "w": "agents",
+     "start": 9.41,
+     "end": 9.89
+    },
+    {
+     "w": "that",
+     "start": 9.89,
+     "end": 10.19
+    },
+    {
+     "w": "work",
+     "start": 10.19,
+     "end": 10.43
+    },
+    {
+     "w": "on",
+     "start": 10.43,
+     "end": 10.63
+    },
+    {
+     "w": "their",
+     "start": 10.63,
+     "end": 10.79
+    },
+    {
+     "w": "own.",
+     "start": 10.79,
+     "end": 11.05
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Someone has to keep it all safe, tidy and fair. The basics of that job are Microsoft's exam AB-900, for Copilot and Agent Administration Fundamentals.",
+   "start": 11.624,
+   "end": 24.442,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 11.624,
+     "end": 12.184
+    },
+    {
+     "w": "has",
+     "start": 12.184,
+     "end": 12.564
+    },
+    {
+     "w": "to",
+     "start": 12.564,
+     "end": 12.804
+    },
+    {
+     "w": "keep",
+     "start": 12.804,
+     "end": 12.984
+    },
+    {
+     "w": "it",
+     "start": 12.984,
+     "end": 13.144
+    },
+    {
+     "w": "all",
+     "start": 13.144,
+     "end": 13.504
+    },
+    {
+     "w": "safe,",
+     "start": 13.504,
+     "end": 13.924
+    },
+    {
+     "w": "tidy",
+     "start": 14.224,
+     "end": 14.424
+    },
+    {
+     "w": "and",
+     "start": 14.424,
+     "end": 14.824
+    },
+    {
+     "w": "fair.",
+     "start": 14.824,
+     "end": 15.204
+    },
+    {
+     "w": "The",
+     "start": 16.004,
+     "end": 16.044
+    },
+    {
+     "w": "basics",
+     "start": 16.044,
+     "end": 16.364
+    },
+    {
+     "w": "of",
+     "start": 16.364,
+     "end": 16.764
+    },
+    {
+     "w": "that",
+     "start": 16.764,
+     "end": 16.964
+    },
+    {
+     "w": "job",
+     "start": 16.964,
+     "end": 17.264
+    },
+    {
+     "w": "are",
+     "start": 17.264,
+     "end": 17.604
+    },
+    {
+     "w": "Microsoft's",
+     "start": 17.604,
+     "end": 18.464
+    },
+    {
+     "w": "exam",
+     "start": 18.464,
+     "end": 18.884
+    },
+    {
+     "w": "AB-900,",
+     "start": 18.957,
+     "end": 19.614
+    },
+    {
+     "w": "for",
+     "start": 20.344,
+     "end": 21.144
+    },
+    {
+     "w": "Copilot",
+     "start": 21.144,
+     "end": 21.684
+    },
+    {
+     "w": "and",
+     "start": 21.684,
+     "end": 22.064
+    },
+    {
+     "w": "Agent",
+     "start": 22.064,
+     "end": 22.444
+    },
+    {
+     "w": "Administration",
+     "start": 22.444,
+     "end": 23.184
+    },
+    {
+     "w": "Fundamentals.",
+     "start": 23.184,
+     "end": 24.184
+    }
+   ]
+  }
+ ]
+}
