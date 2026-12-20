@@ -1,0 +1,31 @@
+{
+ "film": "ab330pm-s1",
+ "narration": "87965721efa6f040",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "Long ago, caravans carried silk and spice across whole continents: buying in one market, storing goods in caravanserais, and selling in another.",
+   "heard": "Long ago, caravans carried silk and spice across whole continents, buying in one market, storing goods in caravanserai and selling in another.",
+   "words_off": 1
+  },
+  {
+   "line": "l2",
+   "text": "Running that journey today, in Dynamics 365 Supply Chain Management, is Microsoft's new exam AB-330, for the Supply Chain Management AI Consultant.",
+   "heard": "Running that journey today in Dynamics 365 Supply Chain Management is Microsoft's new exam AB330 for the Supply Chain Management AI Consultant.",
+   "words_off": 2
+  }
+ ]
+}

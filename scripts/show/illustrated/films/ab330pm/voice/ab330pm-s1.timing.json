@@ -1,0 +1,243 @@
+{
+ "film": "ab330pm-s1",
+ "duration": 23.997,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Long ago, caravans carried silk and spice across whole continents: buying in one market, storing goods in caravanserais, and selling in another.",
+   "start": 0.25,
+   "end": 10.517,
+   "words": [
+    {
+     "w": "Long",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "w": "ago,",
+     "start": 0.55,
+     "end": 1.03
+    },
+    {
+     "w": "caravans",
+     "start": 1.59,
+     "end": 1.97
+    },
+    {
+     "w": "carried",
+     "start": 1.97,
+     "end": 2.35
+    },
+    {
+     "w": "silk",
+     "start": 2.35,
+     "end": 2.75
+    },
+    {
+     "w": "and",
+     "start": 2.75,
+     "end": 3.09
+    },
+    {
+     "w": "spice",
+     "start": 3.09,
+     "end": 3.49
+    },
+    {
+     "w": "across",
+     "start": 3.49,
+     "end": 4.03
+    },
+    {
+     "w": "whole",
+     "start": 4.03,
+     "end": 4.53
+    },
+    {
+     "w": "continents:",
+     "start": 4.53,
+     "end": 5.11
+    },
+    {
+     "w": "buying",
+     "start": 5.55,
+     "end": 5.89
+    },
+    {
+     "w": "in",
+     "start": 5.89,
+     "end": 6.11
+    },
+    {
+     "w": "one",
+     "start": 6.11,
+     "end": 6.33
+    },
+    {
+     "w": "market,",
+     "start": 6.33,
+     "end": 6.81
+    },
+    {
+     "w": "storing",
+     "start": 7.15,
+     "end": 7.53
+    },
+    {
+     "w": "goods",
+     "start": 7.53,
+     "end": 7.85
+    },
+    {
+     "w": "in",
+     "start": 7.85,
+     "end": 8.17
+    },
+    {
+     "w": "caravanserais,",
+     "start": 8.17,
+     "end": 8.99
+    },
+    {
+     "w": "and",
+     "start": 8.99,
+     "end": 9.45
+    },
+    {
+     "w": "selling",
+     "start": 9.45,
+     "end": 9.75
+    },
+    {
+     "w": "in",
+     "start": 9.75,
+     "end": 9.99
+    },
+    {
+     "w": "another.",
+     "start": 9.99,
+     "end": 10.25
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Running that journey today, in Dynamics 365 Supply Chain Management, is Microsoft's new exam AB-330, for the Supply Chain Management AI Consultant.",
+   "start": 10.867,
+   "end": 23.147,
+   "words": [
+    {
+     "w": "Running",
+     "start": 10.867,
+     "end": 11.207
+    },
+    {
+     "w": "that",
+     "start": 11.207,
+     "end": 11.567
+    },
+    {
+     "w": "journey",
+     "start": 11.567,
+     "end": 11.867
+    },
+    {
+     "w": "today,",
+     "start": 11.867,
+     "end": 12.347
+    },
+    {
+     "w": "in",
+     "start": 12.347,
+     "end": 12.987
+    },
+    {
+     "w": "Dynamics",
+     "start": 12.987,
+     "end": 13.467
+    },
+    {
+     "w": "365",
+     "start": 13.467,
+     "end": 14.327
+    },
+    {
+     "w": "Supply",
+     "start": 14.327,
+     "end": 14.867
+    },
+    {
+     "w": "Chain",
+     "start": 14.867,
+     "end": 15.167
+    },
+    {
+     "w": "Management,",
+     "start": 15.167,
+     "end": 15.707
+    },
+    {
+     "w": "is",
+     "start": 15.707,
+     "end": 16.367
+    },
+    {
+     "w": "Microsoft's",
+     "start": 16.367,
+     "end": 17.167
+    },
+    {
+     "w": "new",
+     "start": 17.167,
+     "end": 17.367
+    },
+    {
+     "w": "exam",
+     "start": 17.367,
+     "end": 17.847
+    },
+    {
+     "w": "AB-330,",
+     "start": 17.847,
+     "end": 19.267
+    },
+    {
+     "w": "for",
+     "start": 19.267,
+     "end": 20.207
+    },
+    {
+     "w": "the",
+     "start": 20.207,
+     "end": 20.367
+    },
+    {
+     "w": "Supply",
+     "start": 20.367,
+     "end": 20.727
+    },
+    {
+     "w": "Chain",
+     "start": 20.727,
+     "end": 21.047
+    },
+    {
+     "w": "Management",
+     "start": 21.047,
+     "end": 21.647
+    },
+    {
+     "w": "AI",
+     "start": 21.647,
+     "end": 22.187
+    },
+    {
+     "w": "Consultant.",
+     "start": 22.187,
+     "end": 22.967
+    }
+   ]
+  }
+ ]
+}
