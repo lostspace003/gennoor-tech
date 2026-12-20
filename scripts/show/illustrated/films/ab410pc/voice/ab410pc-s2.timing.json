@@ -1,0 +1,457 @@
+{
+ "film": "ab410pc-s2",
+ "duration": 34.599,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, the paper itself.",
+   "start": 0.25,
+   "end": 2.546,
+   "words": [
+    {
+     "w": "First,",
+     "start": 0.25,
+     "end": 0.71
+    },
+    {
+     "w": "the",
+     "start": 1.23,
+     "end": 1.27
+    },
+    {
+     "w": "paper",
+     "start": 1.27,
+     "end": 1.63
+    },
+    {
+     "w": "itself.",
+     "start": 1.63,
+     "end": 2.27
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You read the requirements and decide which pieces you need, including the agents that already come built in.",
+   "start": 2.896,
+   "end": 10.02,
+   "words": [
+    {
+     "w": "You",
+     "start": 2.896,
+     "end": 3.076
+    },
+    {
+     "w": "read",
+     "start": 3.076,
+     "end": 3.316
+    },
+    {
+     "w": "the",
+     "start": 3.316,
+     "end": 3.536
+    },
+    {
+     "w": "requirements",
+     "start": 3.536,
+     "end": 4.136
+    },
+    {
+     "w": "and",
+     "start": 4.136,
+     "end": 4.736
+    },
+    {
+     "w": "decide",
+     "start": 4.736,
+     "end": 5.116
+    },
+    {
+     "w": "which",
+     "start": 5.116,
+     "end": 5.456
+    },
+    {
+     "w": "pieces",
+     "start": 5.456,
+     "end": 5.856
+    },
+    {
+     "w": "you",
+     "start": 5.856,
+     "end": 6.156
+    },
+    {
+     "w": "need,",
+     "start": 6.156,
+     "end": 6.516
+    },
+    {
+     "w": "including",
+     "start": 6.896,
+     "end": 7.256
+    },
+    {
+     "w": "the",
+     "start": 7.256,
+     "end": 7.536
+    },
+    {
+     "w": "agents",
+     "start": 7.536,
+     "end": 7.936
+    },
+    {
+     "w": "that",
+     "start": 7.936,
+     "end": 8.216
+    },
+    {
+     "w": "already",
+     "start": 8.216,
+     "end": 8.656
+    },
+    {
+     "w": "come",
+     "start": 8.656,
+     "end": 9.056
+    },
+    {
+     "w": "built",
+     "start": 9.056,
+     "end": 9.476
+    },
+    {
+     "w": "in.",
+     "start": 9.476,
+     "end": 9.836
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You pick the right environments, package your work as a solution, and plan how it moves from testing to live.",
+   "start": 10.37,
+   "end": 17.052,
+   "words": [
+    {
+     "w": "You",
+     "start": 10.37,
+     "end": 10.57
+    },
+    {
+     "w": "pick",
+     "start": 10.57,
+     "end": 10.75
+    },
+    {
+     "w": "the",
+     "start": 10.75,
+     "end": 10.99
+    },
+    {
+     "w": "right",
+     "start": 10.99,
+     "end": 11.25
+    },
+    {
+     "w": "environments,",
+     "start": 11.25,
+     "end": 11.95
+    },
+    {
+     "w": "package",
+     "start": 12.53,
+     "end": 12.79
+    },
+    {
+     "w": "your",
+     "start": 12.79,
+     "end": 13.05
+    },
+    {
+     "w": "work",
+     "start": 13.05,
+     "end": 13.31
+    },
+    {
+     "w": "as",
+     "start": 13.31,
+     "end": 13.51
+    },
+    {
+     "w": "a",
+     "start": 13.51,
+     "end": 13.69
+    },
+    {
+     "w": "solution,",
+     "start": 13.69,
+     "end": 14.09
+    },
+    {
+     "w": "and",
+     "start": 14.49,
+     "end": 14.69
+    },
+    {
+     "w": "plan",
+     "start": 14.69,
+     "end": 14.95
+    },
+    {
+     "w": "how",
+     "start": 14.95,
+     "end": 15.25
+    },
+    {
+     "w": "it",
+     "start": 15.25,
+     "end": 15.43
+    },
+    {
+     "w": "moves",
+     "start": 15.43,
+     "end": 15.73
+    },
+    {
+     "w": "from",
+     "start": 15.73,
+     "end": 16.03
+    },
+    {
+     "w": "testing",
+     "start": 16.03,
+     "end": 16.41
+    },
+    {
+     "w": "to",
+     "start": 16.41,
+     "end": 16.69
+    },
+    {
+     "w": "live.",
+     "start": 16.69,
+     "end": 16.91
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "In Dataverse, you lay out the tables, their columns, and how they relate.",
+   "start": 17.402,
+   "end": 22.699,
+   "words": [
+    {
+     "w": "In",
+     "start": 17.402,
+     "end": 17.622
+    },
+    {
+     "w": "Dataverse,",
+     "start": 17.622,
+     "end": 18.382
+    },
+    {
+     "w": "you",
+     "start": 19.042,
+     "end": 19.082
+    },
+    {
+     "w": "lay",
+     "start": 19.082,
+     "end": 19.342
+    },
+    {
+     "w": "out",
+     "start": 19.342,
+     "end": 19.662
+    },
+    {
+     "w": "the",
+     "start": 19.662,
+     "end": 19.902
+    },
+    {
+     "w": "tables,",
+     "start": 19.902,
+     "end": 20.262
+    },
+    {
+     "w": "their",
+     "start": 20.602,
+     "end": 20.742
+    },
+    {
+     "w": "columns,",
+     "start": 20.742,
+     "end": 21.122
+    },
+    {
+     "w": "and",
+     "start": 21.122,
+     "end": 21.542
+    },
+    {
+     "w": "how",
+     "start": 21.542,
+     "end": 21.822
+    },
+    {
+     "w": "they",
+     "start": 21.822,
+     "end": 22.042
+    },
+    {
+     "w": "relate.",
+     "start": 22.042,
+     "end": 22.382
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And the data itself gets clever: a prompt column writes its own text from a prompt, and a row summary sums up a record in a sentence.",
+   "start": 23.049,
+   "end": 33.749,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.049,
+     "end": 23.269
+    },
+    {
+     "w": "the",
+     "start": 23.269,
+     "end": 23.369
+    },
+    {
+     "w": "data",
+     "start": 23.369,
+     "end": 23.709
+    },
+    {
+     "w": "itself",
+     "start": 23.709,
+     "end": 24.229
+    },
+    {
+     "w": "gets",
+     "start": 24.229,
+     "end": 24.609
+    },
+    {
+     "w": "clever:",
+     "start": 24.609,
+     "end": 25.049
+    },
+    {
+     "w": "a",
+     "start": 25.829,
+     "end": 26.069
+    },
+    {
+     "w": "prompt",
+     "start": 26.069,
+     "end": 26.429
+    },
+    {
+     "w": "column",
+     "start": 26.429,
+     "end": 26.869
+    },
+    {
+     "w": "writes",
+     "start": 26.869,
+     "end": 27.389
+    },
+    {
+     "w": "its",
+     "start": 27.389,
+     "end": 27.769
+    },
+    {
+     "w": "own",
+     "start": 27.769,
+     "end": 28.089
+    },
+    {
+     "w": "text",
+     "start": 28.089,
+     "end": 28.509
+    },
+    {
+     "w": "from",
+     "start": 28.509,
+     "end": 28.829
+    },
+    {
+     "w": "a",
+     "start": 28.829,
+     "end": 28.989
+    },
+    {
+     "w": "prompt,",
+     "start": 28.989,
+     "end": 29.329
+    },
+    {
+     "w": "and",
+     "start": 29.789,
+     "end": 30.229
+    },
+    {
+     "w": "a",
+     "start": 30.229,
+     "end": 30.389
+    },
+    {
+     "w": "row",
+     "start": 30.389,
+     "end": 30.569
+    },
+    {
+     "w": "summary",
+     "start": 30.569,
+     "end": 31.009
+    },
+    {
+     "w": "sums",
+     "start": 31.009,
+     "end": 31.529
+    },
+    {
+     "w": "up",
+     "start": 31.529,
+     "end": 31.909
+    },
+    {
+     "w": "a",
+     "start": 31.909,
+     "end": 32.069
+    },
+    {
+     "w": "record",
+     "start": 32.069,
+     "end": 32.429
+    },
+    {
+     "w": "in",
+     "start": 32.429,
+     "end": 32.849
+    },
+    {
+     "w": "a",
+     "start": 32.849,
+     "end": 33.009
+    },
+    {
+     "w": "sentence.",
+     "start": 33.009,
+     "end": 33.269
+    }
+   ]
+  }
+ ]
+}
