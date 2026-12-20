@@ -1,0 +1,419 @@
+{
+ "film": "dp800sp-s3",
+ "duration": 38.879,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then she guards it, and tunes it.",
+   "start": 0.25,
+   "end": 2.683,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.57
+    },
+    {
+     "w": "she",
+     "start": 0.57,
+     "end": 0.81
+    },
+    {
+     "w": "guards",
+     "start": 0.81,
+     "end": 1.15
+    },
+    {
+     "w": "it,",
+     "start": 1.15,
+     "end": 1.51
+    },
+    {
+     "w": "and",
+     "start": 1.51,
+     "end": 1.87
+    },
+    {
+     "w": "tunes",
+     "start": 1.87,
+     "end": 2.21
+    },
+    {
+     "w": "it.",
+     "start": 2.21,
+     "end": 2.55
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Always Encrypted keeps secrets sealed, Dynamic Data Masking hides what most people needn't see, and Row-Level Security shows each person only their own rows.",
+   "start": 3.033,
+   "end": 15.994,
+   "words": [
+    {
+     "w": "Always",
+     "start": 3.033,
+     "end": 3.553
+    },
+    {
+     "w": "Encrypted",
+     "start": 3.553,
+     "end": 4.273
+    },
+    {
+     "w": "keeps",
+     "start": 4.273,
+     "end": 4.773
+    },
+    {
+     "w": "secrets",
+     "start": 4.773,
+     "end": 5.333
+    },
+    {
+     "w": "sealed,",
+     "start": 5.333,
+     "end": 5.953
+    },
+    {
+     "w": "Dynamic",
+     "start": 6.933,
+     "end": 6.933
+    },
+    {
+     "w": "Data",
+     "start": 6.933,
+     "end": 7.293
+    },
+    {
+     "w": "Masking",
+     "start": 7.293,
+     "end": 7.993
+    },
+    {
+     "w": "hides",
+     "start": 7.993,
+     "end": 8.473
+    },
+    {
+     "w": "what",
+     "start": 8.473,
+     "end": 8.813
+    },
+    {
+     "w": "most",
+     "start": 8.813,
+     "end": 9.153
+    },
+    {
+     "w": "people",
+     "start": 9.153,
+     "end": 9.493
+    },
+    {
+     "w": "needn't",
+     "start": 9.518,
+     "end": 9.743
+    },
+    {
+     "w": "see,",
+     "start": 9.993,
+     "end": 10.353
+    },
+    {
+     "w": "and",
+     "start": 10.353,
+     "end": 11.113
+    },
+    {
+     "w": "Row-Level",
+     "start": 11.152,
+     "end": 11.503
+    },
+    {
+     "w": "Security",
+     "start": 11.893,
+     "end": 12.473
+    },
+    {
+     "w": "shows",
+     "start": 12.473,
+     "end": 13.073
+    },
+    {
+     "w": "each",
+     "start": 13.073,
+     "end": 13.473
+    },
+    {
+     "w": "person",
+     "start": 13.473,
+     "end": 14.013
+    },
+    {
+     "w": "only",
+     "start": 14.013,
+     "end": 14.713
+    },
+    {
+     "w": "their",
+     "start": 14.713,
+     "end": 15.013
+    },
+    {
+     "w": "own",
+     "start": 15.013,
+     "end": 15.313
+    },
+    {
+     "w": "rows.",
+     "start": 15.313,
+     "end": 15.673
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "When the engine slows, execution plans and Query Store show where the steam is lost, and she clears blocking and deadlocks.",
+   "start": 16.344,
+   "end": 25.733,
+   "words": [
+    {
+     "w": "When",
+     "start": 16.344,
+     "end": 16.604
+    },
+    {
+     "w": "the",
+     "start": 16.604,
+     "end": 16.804
+    },
+    {
+     "w": "engine",
+     "start": 16.804,
+     "end": 17.224
+    },
+    {
+     "w": "slows,",
+     "start": 17.224,
+     "end": 17.724
+    },
+    {
+     "w": "execution",
+     "start": 18.424,
+     "end": 18.824
+    },
+    {
+     "w": "plans",
+     "start": 18.824,
+     "end": 19.404
+    },
+    {
+     "w": "and",
+     "start": 19.404,
+     "end": 20.044
+    },
+    {
+     "w": "Query",
+     "start": 20.044,
+     "end": 20.324
+    },
+    {
+     "w": "Store",
+     "start": 20.324,
+     "end": 20.724
+    },
+    {
+     "w": "show",
+     "start": 20.724,
+     "end": 21.364
+    },
+    {
+     "w": "where",
+     "start": 21.364,
+     "end": 21.604
+    },
+    {
+     "w": "the",
+     "start": 21.604,
+     "end": 21.764
+    },
+    {
+     "w": "steam",
+     "start": 21.764,
+     "end": 22.024
+    },
+    {
+     "w": "is",
+     "start": 22.024,
+     "end": 22.204
+    },
+    {
+     "w": "lost,",
+     "start": 22.204,
+     "end": 22.664
+    },
+    {
+     "w": "and",
+     "start": 22.664,
+     "end": 23.224
+    },
+    {
+     "w": "she",
+     "start": 23.224,
+     "end": 23.464
+    },
+    {
+     "w": "clears",
+     "start": 23.464,
+     "end": 23.844
+    },
+    {
+     "w": "blocking",
+     "start": 23.844,
+     "end": 24.304
+    },
+    {
+     "w": "and",
+     "start": 24.304,
+     "end": 24.964
+    },
+    {
+     "w": "deadlocks.",
+     "start": 24.964,
+     "end": 25.384
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Changes ship safely with SQL database projects, tested and checked for drift, and Data API builder opens the archive as REST and GraphQL endpoints.",
+   "start": 26.083,
+   "end": 38.029,
+   "words": [
+    {
+     "w": "Changes",
+     "start": 26.083,
+     "end": 26.583
+    },
+    {
+     "w": "ship",
+     "start": 26.583,
+     "end": 26.963
+    },
+    {
+     "w": "safely",
+     "start": 26.963,
+     "end": 27.623
+    },
+    {
+     "w": "with",
+     "start": 27.623,
+     "end": 27.983
+    },
+    {
+     "w": "SQL",
+     "start": 27.983,
+     "end": 28.523
+    },
+    {
+     "w": "database",
+     "start": 28.523,
+     "end": 28.963
+    },
+    {
+     "w": "projects,",
+     "start": 28.963,
+     "end": 29.743
+    },
+    {
+     "w": "tested",
+     "start": 30.163,
+     "end": 30.563
+    },
+    {
+     "w": "and",
+     "start": 30.563,
+     "end": 31.043
+    },
+    {
+     "w": "checked",
+     "start": 31.043,
+     "end": 31.343
+    },
+    {
+     "w": "for",
+     "start": 31.343,
+     "end": 31.643
+    },
+    {
+     "w": "drift,",
+     "start": 31.643,
+     "end": 32.003
+    },
+    {
+     "w": "and",
+     "start": 32.603,
+     "end": 32.663
+    },
+    {
+     "w": "Data",
+     "start": 32.663,
+     "end": 32.983
+    },
+    {
+     "w": "API",
+     "start": 32.983,
+     "end": 33.503
+    },
+    {
+     "w": "builder",
+     "start": 33.503,
+     "end": 33.863
+    },
+    {
+     "w": "opens",
+     "start": 33.863,
+     "end": 34.443
+    },
+    {
+     "w": "the",
+     "start": 34.443,
+     "end": 34.723
+    },
+    {
+     "w": "archive",
+     "start": 34.723,
+     "end": 35.183
+    },
+    {
+     "w": "as",
+     "start": 35.183,
+     "end": 35.643
+    },
+    {
+     "w": "REST",
+     "start": 35.643,
+     "end": 35.963
+    },
+    {
+     "w": "and",
+     "start": 35.963,
+     "end": 36.323
+    },
+    {
+     "w": "GraphQL",
+     "start": 36.323,
+     "end": 37.043
+    },
+    {
+     "w": "endpoints.",
+     "start": 37.043,
+     "end": 37.603
+    }
+   ]
+  }
+ ]
+}
