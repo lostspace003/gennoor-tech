@@ -1,0 +1,557 @@
+{
+ "film": "ab100bp-s3",
+ "duration": 45.301,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "The plan starts on foot. You walk each street and ask: where would an agent really help?",
+   "start": 0.25,
+   "end": 7.492,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "plan",
+     "start": 0.45,
+     "end": 0.79
+    },
+    {
+     "w": "starts",
+     "start": 0.79,
+     "end": 1.23
+    },
+    {
+     "w": "on",
+     "start": 1.23,
+     "end": 1.69
+    },
+    {
+     "w": "foot.",
+     "start": 1.69,
+     "end": 2.03
+    },
+    {
+     "w": "You",
+     "start": 2.79,
+     "end": 2.93
+    },
+    {
+     "w": "walk",
+     "start": 2.93,
+     "end": 3.21
+    },
+    {
+     "w": "each",
+     "start": 3.21,
+     "end": 3.63
+    },
+    {
+     "w": "street",
+     "start": 3.63,
+     "end": 4.05
+    },
+    {
+     "w": "and",
+     "start": 4.05,
+     "end": 4.45
+    },
+    {
+     "w": "ask:",
+     "start": 4.45,
+     "end": 4.85
+    },
+    {
+     "w": "where",
+     "start": 5.55,
+     "end": 5.69
+    },
+    {
+     "w": "would",
+     "start": 5.69,
+     "end": 5.95
+    },
+    {
+     "w": "an",
+     "start": 5.95,
+     "end": 6.15
+    },
+    {
+     "w": "agent",
+     "start": 6.15,
+     "end": 6.51
+    },
+    {
+     "w": "really",
+     "start": 6.51,
+     "end": 6.87
+    },
+    {
+     "w": "help?",
+     "start": 6.87,
+     "end": 7.27
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Doing a task, like matching invoices. Reading data, like spotting a sales trend. Or helping a person decide, like which claim to approve first.",
+   "start": 7.842,
+   "end": 18.365,
+   "words": [
+    {
+     "w": "Doing",
+     "start": 7.842,
+     "end": 8.162
+    },
+    {
+     "w": "a",
+     "start": 8.162,
+     "end": 8.342
+    },
+    {
+     "w": "task,",
+     "start": 8.342,
+     "end": 8.722
+    },
+    {
+     "w": "like",
+     "start": 8.722,
+     "end": 9.282
+    },
+    {
+     "w": "matching",
+     "start": 9.282,
+     "end": 9.702
+    },
+    {
+     "w": "invoices.",
+     "start": 9.702,
+     "end": 10.402
+    },
+    {
+     "w": "Reading",
+     "start": 11.182,
+     "end": 11.462
+    },
+    {
+     "w": "data,",
+     "start": 11.462,
+     "end": 11.882
+    },
+    {
+     "w": "like",
+     "start": 11.882,
+     "end": 12.422
+    },
+    {
+     "w": "spotting",
+     "start": 12.422,
+     "end": 12.882
+    },
+    {
+     "w": "a",
+     "start": 12.882,
+     "end": 13.082
+    },
+    {
+     "w": "sales",
+     "start": 13.082,
+     "end": 13.402
+    },
+    {
+     "w": "trend.",
+     "start": 13.402,
+     "end": 13.802
+    },
+    {
+     "w": "Or",
+     "start": 14.522,
+     "end": 14.582
+    },
+    {
+     "w": "helping",
+     "start": 14.582,
+     "end": 14.902
+    },
+    {
+     "w": "a",
+     "start": 14.902,
+     "end": 15.082
+    },
+    {
+     "w": "person",
+     "start": 15.082,
+     "end": 15.362
+    },
+    {
+     "w": "decide,",
+     "start": 15.362,
+     "end": 15.862
+    },
+    {
+     "w": "like",
+     "start": 15.862,
+     "end": 16.382
+    },
+    {
+     "w": "which",
+     "start": 16.382,
+     "end": 16.662
+    },
+    {
+     "w": "claim",
+     "start": 16.662,
+     "end": 16.962
+    },
+    {
+     "w": "to",
+     "start": 16.962,
+     "end": 17.242
+    },
+    {
+     "w": "approve",
+     "start": 17.242,
+     "end": 17.702
+    },
+    {
+     "w": "first.",
+     "start": 17.702,
+     "end": 18.062
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Then you plan how the agents work together: one in Microsoft Copilot, one built in Copilot Studio, one in Microsoft Foundry, handing work to each other.",
+   "start": 18.715,
+   "end": 29.581,
+   "words": [
+    {
+     "w": "Then",
+     "start": 18.715,
+     "end": 18.975
+    },
+    {
+     "w": "you",
+     "start": 18.975,
+     "end": 19.175
+    },
+    {
+     "w": "plan",
+     "start": 19.175,
+     "end": 19.475
+    },
+    {
+     "w": "how",
+     "start": 19.475,
+     "end": 19.815
+    },
+    {
+     "w": "the",
+     "start": 19.815,
+     "end": 19.995
+    },
+    {
+     "w": "agents",
+     "start": 19.995,
+     "end": 20.375
+    },
+    {
+     "w": "work",
+     "start": 20.375,
+     "end": 20.735
+    },
+    {
+     "w": "together:",
+     "start": 20.735,
+     "end": 21.275
+    },
+    {
+     "w": "one",
+     "start": 21.775,
+     "end": 22.135
+    },
+    {
+     "w": "in",
+     "start": 22.135,
+     "end": 22.355
+    },
+    {
+     "w": "Microsoft",
+     "start": 22.355,
+     "end": 22.875
+    },
+    {
+     "w": "Copilot,",
+     "start": 22.875,
+     "end": 23.515
+    },
+    {
+     "w": "one",
+     "start": 23.995,
+     "end": 24.255
+    },
+    {
+     "w": "built",
+     "start": 24.255,
+     "end": 24.535
+    },
+    {
+     "w": "in",
+     "start": 24.535,
+     "end": 24.735
+    },
+    {
+     "w": "Copilot",
+     "start": 24.735,
+     "end": 25.215
+    },
+    {
+     "w": "Studio,",
+     "start": 25.215,
+     "end": 25.535
+    },
+    {
+     "w": "one",
+     "start": 26.175,
+     "end": 26.475
+    },
+    {
+     "w": "in",
+     "start": 26.475,
+     "end": 26.635
+    },
+    {
+     "w": "Microsoft",
+     "start": 26.635,
+     "end": 27.115
+    },
+    {
+     "w": "Foundry,",
+     "start": 27.115,
+     "end": 27.815
+    },
+    {
+     "w": "handing",
+     "start": 28.015,
+     "end": 28.335
+    },
+    {
+     "w": "work",
+     "start": 28.335,
+     "end": 28.675
+    },
+    {
+     "w": "to",
+     "start": 28.675,
+     "end": 28.895
+    },
+    {
+     "w": "each",
+     "start": 28.895,
+     "end": 29.115
+    },
+    {
+     "w": "other.",
+     "start": 29.115,
+     "end": 29.395
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "For each one, you choose: buy it ready made, extend what Copilot already does, or build your own.",
+   "start": 29.931,
+   "end": 37.914,
+   "words": [
+    {
+     "w": "For",
+     "start": 29.931,
+     "end": 30.211
+    },
+    {
+     "w": "each",
+     "start": 30.211,
+     "end": 30.591
+    },
+    {
+     "w": "one,",
+     "start": 30.591,
+     "end": 30.991
+    },
+    {
+     "w": "you",
+     "start": 31.311,
+     "end": 31.571
+    },
+    {
+     "w": "choose:",
+     "start": 31.571,
+     "end": 32.071
+    },
+    {
+     "w": "buy",
+     "start": 32.711,
+     "end": 32.711
+    },
+    {
+     "w": "it",
+     "start": 32.711,
+     "end": 32.911
+    },
+    {
+     "w": "ready",
+     "start": 32.911,
+     "end": 33.171
+    },
+    {
+     "w": "made,",
+     "start": 33.171,
+     "end": 33.571
+    },
+    {
+     "w": "extend",
+     "start": 34.051,
+     "end": 34.331
+    },
+    {
+     "w": "what",
+     "start": 34.331,
+     "end": 34.711
+    },
+    {
+     "w": "Copilot",
+     "start": 34.711,
+     "end": 35.251
+    },
+    {
+     "w": "already",
+     "start": 35.251,
+     "end": 35.751
+    },
+    {
+     "w": "does,",
+     "start": 35.751,
+     "end": 36.331
+    },
+    {
+     "w": "or",
+     "start": 36.331,
+     "end": 36.831
+    },
+    {
+     "w": "build",
+     "start": 36.831,
+     "end": 37.031
+    },
+    {
+     "w": "your",
+     "start": 37.031,
+     "end": 37.271
+    },
+    {
+     "w": "own.",
+     "start": 37.271,
+     "end": 37.651
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And before a single brick is laid, you weigh the cost against the hours it gives back.",
+   "start": 38.264,
+   "end": 44.451,
+   "words": [
+    {
+     "w": "And",
+     "start": 38.264,
+     "end": 38.464
+    },
+    {
+     "w": "before",
+     "start": 38.464,
+     "end": 38.864
+    },
+    {
+     "w": "a",
+     "start": 38.864,
+     "end": 39.084
+    },
+    {
+     "w": "single",
+     "start": 39.084,
+     "end": 39.464
+    },
+    {
+     "w": "brick",
+     "start": 39.464,
+     "end": 39.824
+    },
+    {
+     "w": "is",
+     "start": 39.824,
+     "end": 40.144
+    },
+    {
+     "w": "laid,",
+     "start": 40.144,
+     "end": 40.544
+    },
+    {
+     "w": "you",
+     "start": 41.144,
+     "end": 41.304
+    },
+    {
+     "w": "weigh",
+     "start": 41.304,
+     "end": 41.604
+    },
+    {
+     "w": "the",
+     "start": 41.604,
+     "end": 41.824
+    },
+    {
+     "w": "cost",
+     "start": 41.824,
+     "end": 42.164
+    },
+    {
+     "w": "against",
+     "start": 42.164,
+     "end": 42.624
+    },
+    {
+     "w": "the",
+     "start": 42.624,
+     "end": 42.924
+    },
+    {
+     "w": "hours",
+     "start": 42.924,
+     "end": 43.284
+    },
+    {
+     "w": "it",
+     "start": 43.284,
+     "end": 43.584
+    },
+    {
+     "w": "gives",
+     "start": 43.584,
+     "end": 43.804
+    },
+    {
+     "w": "back.",
+     "start": 43.804,
+     "end": 44.204
+    }
+   ]
+  }
+ ]
+}
