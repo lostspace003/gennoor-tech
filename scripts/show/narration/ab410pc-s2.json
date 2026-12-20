@@ -1,0 +1,34 @@
+{
+ "film": "ab410pc-s2",
+ "about": "ab410pc illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, the paper itself."
+  },
+  {
+   "id": "l2",
+   "text": "You read the requirements and decide which pieces you need, including the agents that already come built in."
+  },
+  {
+   "id": "l3",
+   "text": "You pick the right environments, package your work as a solution, and plan how it moves from testing to live."
+  },
+  {
+   "id": "l4",
+   "text": "In Dataverse, you lay out the tables, their columns, and how they relate."
+  },
+  {
+   "id": "l5",
+   "text": "And the data itself gets clever: a prompt column writes its own text from a prompt, and a row summary sums up a record in a sentence."
+  }
+ ]
+}

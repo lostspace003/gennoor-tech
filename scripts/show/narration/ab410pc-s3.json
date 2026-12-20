@@ -1,0 +1,34 @@
+{
+ "film": "ab410pc-s3",
+ "about": "ab410pc illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the folding."
+  },
+  {
+   "id": "l2",
+   "text": "You describe a page in plain words, and a generative page appears."
+  },
+  {
+   "id": "l3",
+   "text": "A model-driven app gets its forms, views, charts and dashboards. A canvas app is designed by hand: easy for everyone to use, and quick."
+  },
+  {
+   "id": "l4",
+   "text": "Pieces you'll use again become components, with named formulas and your own functions."
+  },
+  {
+   "id": "l5",
+   "text": "And a canvas app can even become a Copilot Studio agent."
+  }
+ ]
+}

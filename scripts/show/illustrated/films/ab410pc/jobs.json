@@ -1,0 +1,91 @@
+{
+ "style": "Layered cut-paper craft and origami illustration: crisp folded and cut coloured paper with visible creases, soft realistic paper shadows giving depth, a fresh palette of coral, mint, butter yellow, cornflower blue and white paper, bright soft studio light, delightful handmade feel. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_desk",
+   "size": "1536x1024",
+   "prompt": "A tidy craft desk seen from above at an angle: a green cutting mat, a ruler, scissors, paper scraps and little paper offcuts at the edges, the middle of the mat empty. A wide scene that fills the whole picture edge to edge, with open space in the middle."
+  },
+  {
+   "id": "owner",
+   "size": "1024x1536",
+   "prompt": "A cheerful papercraft shop-owner character made of layered cut paper, full body, standing and facing the viewer: a striped apron, short hair, holding a pencil. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "napkin",
+   "size": "1536x1024",
+   "prompt": "A paper napkin with a pencil sketch of boxes and arrows on it, a paper coffee cup beside it. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pieces",
+   "size": "1536x1024",
+   "prompt": "Paper jigsaw puzzle pieces of different colours scattered and fitting together, one of the pieces shaped like a little robot. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "houses3",
+   "size": "1536x1024",
+   "prompt": "Three small folded paper houses in a row, evenly spaced, each a different colour, with a little paper parcel travelling along a paper path from the first to the last. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tables",
+   "size": "1536x1024",
+   "prompt": "Three folded paper sheets with grid lines standing up like little tables, connected to each other by strings of paper. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "quill",
+   "size": "1536x1024",
+   "prompt": "A tall paper column standing up with a paper quill pen writing on it by itself, and a short paper scroll beside it. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bubblepage",
+   "size": "1536x1024",
+   "prompt": "A big paper speech bubble on the left turning, through a little swirl of paper confetti, into a paper web page layout on the right. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "dashboard",
+   "size": "1536x1024",
+   "prompt": "A paper dashboard board with folded paper bar charts, a pie chart, a form with fields and a list, all standing up in layers. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "canvasapp",
+   "size": "1024x1536",
+   "prompt": "A tall paper smartphone app screen with paper buttons and cards, being arranged by a hand holding tweezers. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "stamps",
+   "size": "1536x1024",
+   "prompt": "Three paper rubber stamps of different shapes, each pressing a matching shape onto paper, repeated several times. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "robotfold",
+   "size": "1536x1024",
+   "prompt": "A flat paper app screen on the left folding, through two stages, into a friendly origami robot on the right. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "flow",
+   "size": "1536x1024",
+   "prompt": "A chain of paper gears and arrows running left to right, ending at a paper envelope with a big tick, and a paper bell at the start. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hub",
+   "size": "1536x1024",
+   "prompt": "A little paper library with shelves of paper books, a desk with stacks of prompt cards, and a glowing paper lamp. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "signs",
+   "size": "1536x1024",
+   "prompt": "A paper signpost with several arrows on the left, and a paper abacus and a paper calculator on the right. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A paper bell with a paper bow, ringing, with folded paper motion lines. Made alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "owner_point",
+   "size": "1024x1536",
+   "editFrom": "owner",
+   "prompt": "Show the very same papercraft shop-owner character from this picture, exactly the same face, hair and striped apron, now smiling and pointing up and to the right. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  }
+ ]
+}

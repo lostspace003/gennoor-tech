@@ -1,0 +1,34 @@
+{
+ "film": "ab410pc-s4",
+ "about": "ab410pc illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Now the moving parts, the biggest share of the exam."
+  },
+  {
+   "id": "l2",
+   "text": "Cloud flows wake up on the right trigger, reach other systems through connectors, and send approvals to the right person."
+  },
+  {
+   "id": "l3",
+   "text": "In AI Hub, you build prompts, from a template or from blank, and feed them knowledge and inputs."
+  },
+  {
+   "id": "l4",
+   "text": "Then those prompts and AI models work inside your apps and flows."
+  },
+  {
+   "id": "l5",
+   "text": "Business rules and business process flows guide people step by step, and calculated, rollup and formula columns do the sums for you."
+  }
+ ]
+}
