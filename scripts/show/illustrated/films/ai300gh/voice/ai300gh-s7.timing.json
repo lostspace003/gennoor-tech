@@ -1,0 +1,238 @@
+{
+ "film": "ai300gh-s7",
+ "duration": 22.017,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AI-300: it leads to Microsoft's Machine Learning Operations Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "start": 0.25,
+   "end": 12.518,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "AI-300:",
+     "start": 0.827,
+     "end": 1.7
+    },
+    {
+     "w": "it",
+     "start": 2.67,
+     "end": 2.87
+    },
+    {
+     "w": "leads",
+     "start": 2.87,
+     "end": 3.17
+    },
+    {
+     "w": "to",
+     "start": 3.17,
+     "end": 3.51
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.51,
+     "end": 4.31
+    },
+    {
+     "w": "Machine",
+     "start": 4.31,
+     "end": 4.73
+    },
+    {
+     "w": "Learning",
+     "start": 4.73,
+     "end": 5.17
+    },
+    {
+     "w": "Operations",
+     "start": 5.17,
+     "end": 5.95
+    },
+    {
+     "w": "Engineer",
+     "start": 5.95,
+     "end": 6.63
+    },
+    {
+     "w": "Associate",
+     "start": 6.63,
+     "end": 7.71
+    },
+    {
+     "w": "certification,",
+     "start": 7.71,
+     "end": 8.39
+    },
+    {
+     "w": "and",
+     "start": 8.39,
+     "end": 9.27
+    },
+    {
+     "w": "Microsoft's",
+     "start": 9.27,
+     "end": 10.13
+    },
+    {
+     "w": "official",
+     "start": 10.13,
+     "end": 10.39
+    },
+    {
+     "w": "course",
+     "start": 10.39,
+     "end": 10.93
+    },
+    {
+     "w": "runs",
+     "start": 10.93,
+     "end": 11.25
+    },
+    {
+     "w": "for",
+     "start": 11.25,
+     "end": 11.61
+    },
+    {
+     "w": "four",
+     "start": 11.61,
+     "end": 11.85
+    },
+    {
+     "w": "days.",
+     "start": 11.85,
+     "end": 12.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 12.868,
+   "end": 21.167,
+   "words": [
+    {
+     "w": "Our",
+     "start": 12.868,
+     "end": 13.128
+    },
+    {
+     "w": "full",
+     "start": 13.128,
+     "end": 13.428
+    },
+    {
+     "w": "course",
+     "start": 13.428,
+     "end": 13.808
+    },
+    {
+     "w": "on",
+     "start": 13.808,
+     "end": 14.068
+    },
+    {
+     "w": "it",
+     "start": 14.068,
+     "end": 14.248
+    },
+    {
+     "w": "is",
+     "start": 14.248,
+     "end": 14.468
+    },
+    {
+     "w": "coming",
+     "start": 14.468,
+     "end": 14.728
+    },
+    {
+     "w": "soon",
+     "start": 14.728,
+     "end": 15.108
+    },
+    {
+     "w": "on",
+     "start": 15.108,
+     "end": 15.448
+    },
+    {
+     "w": "our",
+     "start": 15.448,
+     "end": 15.708
+    },
+    {
+     "w": "YouTube",
+     "start": 15.708,
+     "end": 16.028
+    },
+    {
+     "w": "channel.",
+     "start": 16.028,
+     "end": 16.468
+    },
+    {
+     "w": "Subscribe,",
+     "start": 17.008,
+     "end": 17.368
+    },
+    {
+     "w": "stay",
+     "start": 17.768,
+     "end": 18.028
+    },
+    {
+     "w": "tuned,",
+     "start": 18.028,
+     "end": 18.348
+    },
+    {
+     "w": "and",
+     "start": 18.348,
+     "end": 18.768
+    },
+    {
+     "w": "hit",
+     "start": 18.768,
+     "end": 18.988
+    },
+    {
+     "w": "the",
+     "start": 18.988,
+     "end": 19.188
+    },
+    {
+     "w": "bell",
+     "start": 19.188,
+     "end": 19.408
+    },
+    {
+     "w": "icon",
+     "start": 19.408,
+     "end": 19.768
+    },
+    {
+     "w": "for",
+     "start": 19.768,
+     "end": 20.108
+    },
+    {
+     "w": "early",
+     "start": 20.108,
+     "end": 20.448
+    },
+    {
+     "w": "access.",
+     "start": 20.448,
+     "end": 20.868
+    }
+   ]
+  }
+ ]
+}
