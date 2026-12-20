@@ -1,0 +1,27 @@
+{
+ "film": "dp750iw-s4",
+ "narration": "f420e99482d44a2f",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 3
+ },
+ "imperfect": [
+  {
+   "line": "l4",
+   "text": "When a pipeline slows, the Spark UI shows the skew, the spill or the shuffle, and OPTIMIZE and VACUUM keep the tables in shape.",
+   "heard": "When a pipeline slows, the Spark UI shows the skew, the spill, or the shuffle, and OTPIs and vacuum. Keep the tables in shape.",
+   "words_off": 1
+  }
+ ]
+}

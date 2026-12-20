@@ -1,0 +1,334 @@
+{
+ "film": "dp750iw-s4",
+ "duration": 28.256,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, you keep it flowing.",
+   "start": 0.25,
+   "end": 2.558,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "finally,",
+     "start": 0.45,
+     "end": 0.85
+    },
+    {
+     "w": "you",
+     "start": 1.31,
+     "end": 1.49
+    },
+    {
+     "w": "keep",
+     "start": 1.49,
+     "end": 1.69
+    },
+    {
+     "w": "it",
+     "start": 1.69,
+     "end": 1.85
+    },
+    {
+     "w": "flowing.",
+     "start": 1.85,
+     "end": 2.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Lakeflow Jobs run on schedules and on triggers, and raise an alert when something fails.",
+   "start": 2.908,
+   "end": 9.56,
+   "words": [
+    {
+     "w": "Lakeflow",
+     "start": 2.908,
+     "end": 3.488
+    },
+    {
+     "w": "Jobs",
+     "start": 3.488,
+     "end": 3.948
+    },
+    {
+     "w": "run",
+     "start": 3.948,
+     "end": 4.308
+    },
+    {
+     "w": "on",
+     "start": 4.308,
+     "end": 4.628
+    },
+    {
+     "w": "schedules",
+     "start": 4.628,
+     "end": 5.088
+    },
+    {
+     "w": "and",
+     "start": 5.088,
+     "end": 5.788
+    },
+    {
+     "w": "on",
+     "start": 5.788,
+     "end": 6.048
+    },
+    {
+     "w": "triggers,",
+     "start": 6.048,
+     "end": 6.448
+    },
+    {
+     "w": "and",
+     "start": 6.448,
+     "end": 7.068
+    },
+    {
+     "w": "raise",
+     "start": 7.068,
+     "end": 7.368
+    },
+    {
+     "w": "an",
+     "start": 7.368,
+     "end": 7.628
+    },
+    {
+     "w": "alert",
+     "start": 7.628,
+     "end": 7.968
+    },
+    {
+     "w": "when",
+     "start": 7.968,
+     "end": 8.368
+    },
+    {
+     "w": "something",
+     "start": 8.368,
+     "end": 8.788
+    },
+    {
+     "w": "fails.",
+     "start": 8.788,
+     "end": 9.208
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Everything lives in Git, and Declarative Automation Bundles carry it from testing to production.",
+   "start": 9.91,
+   "end": 16.6,
+   "words": [
+    {
+     "w": "Everything",
+     "start": 9.91,
+     "end": 10.45
+    },
+    {
+     "w": "lives",
+     "start": 10.45,
+     "end": 10.81
+    },
+    {
+     "w": "in",
+     "start": 10.81,
+     "end": 11.17
+    },
+    {
+     "w": "Git,",
+     "start": 11.17,
+     "end": 11.37
+    },
+    {
+     "w": "and",
+     "start": 11.37,
+     "end": 12.05
+    },
+    {
+     "w": "Declarative",
+     "start": 12.05,
+     "end": 12.81
+    },
+    {
+     "w": "Automation",
+     "start": 12.81,
+     "end": 13.33
+    },
+    {
+     "w": "Bundles",
+     "start": 13.33,
+     "end": 14.09
+    },
+    {
+     "w": "carry",
+     "start": 14.09,
+     "end": 14.71
+    },
+    {
+     "w": "it",
+     "start": 14.71,
+     "end": 15.03
+    },
+    {
+     "w": "from",
+     "start": 15.03,
+     "end": 15.23
+    },
+    {
+     "w": "testing",
+     "start": 15.23,
+     "end": 15.59
+    },
+    {
+     "w": "to",
+     "start": 15.59,
+     "end": 15.87
+    },
+    {
+     "w": "production.",
+     "start": 15.87,
+     "end": 16.25
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "When a pipeline slows, the Spark UI shows the skew, the spill or the shuffle, and OPTIMIZE and VACUUM keep the tables in shape.",
+   "start": 16.95,
+   "end": 27.406,
+   "words": [
+    {
+     "w": "When",
+     "start": 16.95,
+     "end": 17.13
+    },
+    {
+     "w": "a",
+     "start": 17.13,
+     "end": 17.29
+    },
+    {
+     "w": "pipeline",
+     "start": 17.29,
+     "end": 17.75
+    },
+    {
+     "w": "slows,",
+     "start": 17.75,
+     "end": 18.19
+    },
+    {
+     "w": "the",
+     "start": 18.91,
+     "end": 19.01
+    },
+    {
+     "w": "Spark",
+     "start": 19.01,
+     "end": 19.41
+    },
+    {
+     "w": "UI",
+     "start": 19.41,
+     "end": 19.79
+    },
+    {
+     "w": "shows",
+     "start": 19.79,
+     "end": 20.21
+    },
+    {
+     "w": "the",
+     "start": 20.21,
+     "end": 20.47
+    },
+    {
+     "w": "skew,",
+     "start": 20.47,
+     "end": 20.75
+    },
+    {
+     "w": "the",
+     "start": 21.31,
+     "end": 21.37
+    },
+    {
+     "w": "spill",
+     "start": 21.37,
+     "end": 21.75
+    },
+    {
+     "w": "or",
+     "start": 22.35,
+     "end": 22.43
+    },
+    {
+     "w": "the",
+     "start": 22.43,
+     "end": 22.57
+    },
+    {
+     "w": "shuffle,",
+     "start": 22.57,
+     "end": 22.95
+    },
+    {
+     "w": "and",
+     "start": 23.55,
+     "end": 23.63
+    },
+    {
+     "w": "OPTIMIZE",
+     "start": 23.63,
+     "end": 24.55
+    },
+    {
+     "w": "and",
+     "start": 24.55,
+     "end": 24.91
+    },
+    {
+     "w": "VACUUM",
+     "start": 24.91,
+     "end": 25.29
+    },
+    {
+     "w": "keep",
+     "start": 25.63,
+     "end": 26.01
+    },
+    {
+     "w": "the",
+     "start": 26.01,
+     "end": 26.25
+    },
+    {
+     "w": "tables",
+     "start": 26.25,
+     "end": 26.61
+    },
+    {
+     "w": "in",
+     "start": 26.61,
+     "end": 26.97
+    },
+    {
+     "w": "shape.",
+     "start": 26.97,
+     "end": 27.25
+    }
+   ]
+  }
+ ]
+}
