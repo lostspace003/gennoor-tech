@@ -1,0 +1,263 @@
+{
+ "film": "ab730ft-s6",
+ "duration": 22.958,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Five o'clock. The report went out at four. That's AB-730: it leads to Microsoft's AI Business Professional certification, and Microsoft's official course takes one day.",
+   "start": 0.25,
+   "end": 13.458,
+   "words": [
+    {
+     "w": "Five",
+     "start": 0.299,
+     "end": 0.737
+    },
+    {
+     "w": "o'clock.",
+     "start": 0.785,
+     "end": 1.223
+    },
+    {
+     "w": "The",
+     "start": 1.71,
+     "end": 1.93
+    },
+    {
+     "w": "report",
+     "start": 1.93,
+     "end": 2.27
+    },
+    {
+     "w": "went",
+     "start": 2.27,
+     "end": 2.57
+    },
+    {
+     "w": "out",
+     "start": 2.57,
+     "end": 2.91
+    },
+    {
+     "w": "at",
+     "start": 2.91,
+     "end": 3.15
+    },
+    {
+     "w": "four.",
+     "start": 3.194,
+     "end": 3.59
+    },
+    {
+     "w": "That's",
+     "start": 4.03,
+     "end": 4.51
+    },
+    {
+     "w": "AB-730:",
+     "start": 4.601,
+     "end": 5.42
+    },
+    {
+     "w": "it",
+     "start": 6.33,
+     "end": 6.47
+    },
+    {
+     "w": "leads",
+     "start": 6.47,
+     "end": 6.75
+    },
+    {
+     "w": "to",
+     "start": 6.75,
+     "end": 7.11
+    },
+    {
+     "w": "Microsoft's",
+     "start": 7.11,
+     "end": 7.95
+    },
+    {
+     "w": "AI",
+     "start": 7.95,
+     "end": 8.27
+    },
+    {
+     "w": "Business",
+     "start": 8.27,
+     "end": 8.69
+    },
+    {
+     "w": "Professional",
+     "start": 8.69,
+     "end": 9.31
+    },
+    {
+     "w": "certification,",
+     "start": 9.31,
+     "end": 9.89
+    },
+    {
+     "w": "and",
+     "start": 9.89,
+     "end": 10.85
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.85,
+     "end": 11.71
+    },
+    {
+     "w": "official",
+     "start": 11.71,
+     "end": 11.89
+    },
+    {
+     "w": "course",
+     "start": 11.89,
+     "end": 12.37
+    },
+    {
+     "w": "takes",
+     "start": 12.37,
+     "end": 12.67
+    },
+    {
+     "w": "one",
+     "start": 12.67,
+     "end": 13.07
+    },
+    {
+     "w": "day.",
+     "start": 13.07,
+     "end": 13.31
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 13.808,
+   "end": 22.108,
+   "words": [
+    {
+     "w": "Our",
+     "start": 13.808,
+     "end": 14.068
+    },
+    {
+     "w": "full",
+     "start": 14.068,
+     "end": 14.368
+    },
+    {
+     "w": "course",
+     "start": 14.368,
+     "end": 14.748
+    },
+    {
+     "w": "on",
+     "start": 14.748,
+     "end": 15.008
+    },
+    {
+     "w": "it",
+     "start": 15.008,
+     "end": 15.188
+    },
+    {
+     "w": "is",
+     "start": 15.188,
+     "end": 15.408
+    },
+    {
+     "w": "coming",
+     "start": 15.408,
+     "end": 15.648
+    },
+    {
+     "w": "soon",
+     "start": 15.648,
+     "end": 16.048
+    },
+    {
+     "w": "on",
+     "start": 16.048,
+     "end": 16.388
+    },
+    {
+     "w": "our",
+     "start": 16.388,
+     "end": 16.648
+    },
+    {
+     "w": "YouTube",
+     "start": 16.648,
+     "end": 16.968
+    },
+    {
+     "w": "channel.",
+     "start": 16.968,
+     "end": 17.408
+    },
+    {
+     "w": "Subscribe,",
+     "start": 17.948,
+     "end": 18.308
+    },
+    {
+     "w": "stay",
+     "start": 18.728,
+     "end": 18.968
+    },
+    {
+     "w": "tuned,",
+     "start": 18.968,
+     "end": 19.268
+    },
+    {
+     "w": "and",
+     "start": 19.268,
+     "end": 19.728
+    },
+    {
+     "w": "hit",
+     "start": 19.728,
+     "end": 19.928
+    },
+    {
+     "w": "the",
+     "start": 19.928,
+     "end": 20.128
+    },
+    {
+     "w": "bell",
+     "start": 20.128,
+     "end": 20.348
+    },
+    {
+     "w": "icon",
+     "start": 20.348,
+     "end": 20.708
+    },
+    {
+     "w": "for",
+     "start": 20.708,
+     "end": 21.048
+    },
+    {
+     "w": "early",
+     "start": 21.048,
+     "end": 21.388
+    },
+    {
+     "w": "access.",
+     "start": 21.388,
+     "end": 21.808
+    }
+   ]
+  }
+ ]
+}
