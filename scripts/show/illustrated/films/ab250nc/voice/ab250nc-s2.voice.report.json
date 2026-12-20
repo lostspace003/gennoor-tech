@@ -1,0 +1,33 @@
+{
+ "film": "ab250nc-s2",
+ "narration": "d86708ba49b4e700",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 1,
+  "l4": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "You set up the Copilot Service workspace, connect other contact centre systems, roll out agents from the Agent hub, and give each person the right role.",
+   "heard": "You set up the Copilot service workspace, connect other contact center systems, roll out agents from the Agent Hub and give each person the right role.",
+   "words_off": 1
+  },
+  {
+   "line": "l4",
+   "text": "Sensitive details are masked, callers are recognised as they ring, outbound campaigns reach out, and shifts are forecast and scheduled.",
+   "heard": "Sensitive details are masked, callers are recognized as they ring, outbound campaigns reach out and shifts are forecast and scheduled.",
+   "words_off": 1
+  }
+ ]
+}

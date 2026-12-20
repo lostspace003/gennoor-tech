@@ -1,0 +1,429 @@
+{
+ "film": "ab250nc-s2",
+ "duration": 37.09,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, you switch on the lights.",
+   "start": 0.25,
+   "end": 2.584,
+   "words": [
+    {
+     "w": "First,",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "you",
+     "start": 1.01,
+     "end": 1.19
+    },
+    {
+     "w": "switch",
+     "start": 1.19,
+     "end": 1.49
+    },
+    {
+     "w": "on",
+     "start": 1.49,
+     "end": 1.79
+    },
+    {
+     "w": "the",
+     "start": 1.79,
+     "end": 1.95
+    },
+    {
+     "w": "lights.",
+     "start": 1.95,
+     "end": 2.19
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You set up the Copilot Service workspace, connect other contact centre systems, roll out agents from the Agent hub, and give each person the right role.",
+   "start": 2.934,
+   "end": 12.655,
+   "words": [
+    {
+     "w": "You",
+     "start": 2.934,
+     "end": 3.094
+    },
+    {
+     "w": "set",
+     "start": 3.094,
+     "end": 3.294
+    },
+    {
+     "w": "up",
+     "start": 3.294,
+     "end": 3.474
+    },
+    {
+     "w": "the",
+     "start": 3.474,
+     "end": 3.714
+    },
+    {
+     "w": "Copilot",
+     "start": 3.714,
+     "end": 4.134
+    },
+    {
+     "w": "Service",
+     "start": 4.134,
+     "end": 4.534
+    },
+    {
+     "w": "workspace,",
+     "start": 4.534,
+     "end": 5.154
+    },
+    {
+     "w": "connect",
+     "start": 5.714,
+     "end": 5.894
+    },
+    {
+     "w": "other",
+     "start": 5.894,
+     "end": 6.274
+    },
+    {
+     "w": "contact",
+     "start": 6.274,
+     "end": 6.734
+    },
+    {
+     "w": "centre",
+     "start": 6.734,
+     "end": 7.094
+    },
+    {
+     "w": "systems,",
+     "start": 7.094,
+     "end": 7.674
+    },
+    {
+     "w": "roll",
+     "start": 8.094,
+     "end": 8.294
+    },
+    {
+     "w": "out",
+     "start": 8.294,
+     "end": 8.554
+    },
+    {
+     "w": "agents",
+     "start": 8.554,
+     "end": 8.974
+    },
+    {
+     "w": "from",
+     "start": 8.974,
+     "end": 9.334
+    },
+    {
+     "w": "the",
+     "start": 9.334,
+     "end": 9.494
+    },
+    {
+     "w": "Agent",
+     "start": 9.494,
+     "end": 9.834
+    },
+    {
+     "w": "hub,",
+     "start": 9.834,
+     "end": 10.154
+    },
+    {
+     "w": "and",
+     "start": 10.154,
+     "end": 10.794
+    },
+    {
+     "w": "give",
+     "start": 10.794,
+     "end": 10.994
+    },
+    {
+     "w": "each",
+     "start": 10.994,
+     "end": 11.334
+    },
+    {
+     "w": "person",
+     "start": 11.334,
+     "end": 11.734
+    },
+    {
+     "w": "the",
+     "start": 11.734,
+     "end": 11.934
+    },
+    {
+     "w": "right",
+     "start": 11.934,
+     "end": 12.174
+    },
+    {
+     "w": "role.",
+     "start": 12.174,
+     "end": 12.474
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Then the channels, the biggest share of the exam: chat on your website, messaging apps, and voice, with phone numbers, recording, live transcription and real-time translation.",
+   "start": 13.005,
+   "end": 25.725,
+   "words": [
+    {
+     "w": "Then",
+     "start": 13.005,
+     "end": 13.285
+    },
+    {
+     "w": "the",
+     "start": 13.285,
+     "end": 13.465
+    },
+    {
+     "w": "channels,",
+     "start": 13.465,
+     "end": 13.805
+    },
+    {
+     "w": "the",
+     "start": 14.405,
+     "end": 14.445
+    },
+    {
+     "w": "biggest",
+     "start": 14.445,
+     "end": 14.785
+    },
+    {
+     "w": "share",
+     "start": 14.785,
+     "end": 15.085
+    },
+    {
+     "w": "of",
+     "start": 15.085,
+     "end": 15.285
+    },
+    {
+     "w": "the",
+     "start": 15.285,
+     "end": 15.445
+    },
+    {
+     "w": "exam:",
+     "start": 15.445,
+     "end": 15.805
+    },
+    {
+     "w": "chat",
+     "start": 16.445,
+     "end": 16.525
+    },
+    {
+     "w": "on",
+     "start": 16.525,
+     "end": 16.805
+    },
+    {
+     "w": "your",
+     "start": 16.805,
+     "end": 16.985
+    },
+    {
+     "w": "website,",
+     "start": 16.985,
+     "end": 17.425
+    },
+    {
+     "w": "messaging",
+     "start": 18.065,
+     "end": 18.345
+    },
+    {
+     "w": "apps,",
+     "start": 18.345,
+     "end": 18.865
+    },
+    {
+     "w": "and",
+     "start": 18.865,
+     "end": 19.485
+    },
+    {
+     "w": "voice,",
+     "start": 19.485,
+     "end": 19.765
+    },
+    {
+     "w": "with",
+     "start": 19.765,
+     "end": 20.485
+    },
+    {
+     "w": "phone",
+     "start": 20.485,
+     "end": 20.805
+    },
+    {
+     "w": "numbers,",
+     "start": 20.805,
+     "end": 21.285
+    },
+    {
+     "w": "recording,",
+     "start": 21.865,
+     "end": 22.245
+    },
+    {
+     "w": "live",
+     "start": 22.945,
+     "end": 23.045
+    },
+    {
+     "w": "transcription",
+     "start": 23.045,
+     "end": 23.625
+    },
+    {
+     "w": "and",
+     "start": 23.625,
+     "end": 24.265
+    },
+    {
+     "w": "real-time",
+     "start": 24.292,
+     "end": 24.535
+    },
+    {
+     "w": "translation.",
+     "start": 24.805,
+     "end": 25.285
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Sensitive details are masked, callers are recognised as they ring, outbound campaigns reach out, and shifts are forecast and scheduled.",
+   "start": 26.075,
+   "end": 36.24,
+   "words": [
+    {
+     "w": "Sensitive",
+     "start": 26.075,
+     "end": 26.835
+    },
+    {
+     "w": "details",
+     "start": 26.835,
+     "end": 27.355
+    },
+    {
+     "w": "are",
+     "start": 27.355,
+     "end": 27.635
+    },
+    {
+     "w": "masked,",
+     "start": 27.635,
+     "end": 28.175
+    },
+    {
+     "w": "callers",
+     "start": 28.935,
+     "end": 29.275
+    },
+    {
+     "w": "are",
+     "start": 29.275,
+     "end": 29.415
+    },
+    {
+     "w": "recognised",
+     "start": 29.415,
+     "end": 29.955
+    },
+    {
+     "w": "as",
+     "start": 29.955,
+     "end": 30.355
+    },
+    {
+     "w": "they",
+     "start": 30.355,
+     "end": 30.555
+    },
+    {
+     "w": "ring,",
+     "start": 30.555,
+     "end": 30.995
+    },
+    {
+     "w": "outbound",
+     "start": 31.595,
+     "end": 31.915
+    },
+    {
+     "w": "campaigns",
+     "start": 31.915,
+     "end": 32.515
+    },
+    {
+     "w": "reach",
+     "start": 32.515,
+     "end": 32.875
+    },
+    {
+     "w": "out,",
+     "start": 32.875,
+     "end": 33.355
+    },
+    {
+     "w": "and",
+     "start": 33.355,
+     "end": 33.855
+    },
+    {
+     "w": "shifts",
+     "start": 33.855,
+     "end": 34.195
+    },
+    {
+     "w": "are",
+     "start": 34.195,
+     "end": 34.455
+    },
+    {
+     "w": "forecast",
+     "start": 34.455,
+     "end": 34.955
+    },
+    {
+     "w": "and",
+     "start": 34.955,
+     "end": 35.455
+    },
+    {
+     "w": "scheduled.",
+     "start": 35.455,
+     "end": 35.895
+    }
+   ]
+  }
+ ]
+}
