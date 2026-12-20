@@ -1,0 +1,36 @@
+{
+ "style": "Bold, colourful cartoon illustration in the style of a popular tech meme poster: thick dark outlines, flat bright colours with simple cel shading, slightly exaggerated playful proportions, clean and crisp. Absolutely no text, no letters, no words, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "One shiny golden notification bell, ringing, tilted slightly, with small curved ring lines on both sides of it. Centred, whole bell visible. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "ab100_bg",
+   "size": "1536x1024",
+   "transparent": false,
+   "prompt": "A modern open-plan office meeting area seen from the front at eye level: a large empty whiteboard wall on the left, glass walls, big windows with a city view, a long table with laptops further back, plants, warm daylight. The front centre of the room is open floor. No people. No writing on the whiteboard."
+  },
+  {
+   "id": "ab100_char",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly cartoon solution architect, a person in smart casual clothes standing full body, holding a marker in one hand and a pile of sticky notes in the other, looking overwhelmed: sweat drop, wide eyes, sticky notes stuck all over their shoulders and arms. Full body, standing, centred, feet at the bottom edge of the image. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "ab100_happy",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "ab100_char",
+   "prompt": "The very same person from this picture, with exactly the same face, hair and clothes, but now calm, confident and smiling, standing upright and pointing proudly to the side with one hand, a neat tablet in the other hand. No sticky notes on them. Full body, standing, centred, feet at the bottom edge of the image. Transparent background: nothing else in the image, no ground, no shadow."
+  },
+  {
+   "id": "ab100_icons",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A sheet of six separate flat cartoon icons in a neat grid of exactly 3 columns and 2 rows, each icon centred in its own equal cell with generous empty space around it, no icon touching another or the edges, in this order from top left to bottom right: 1) a folded paper map with a dotted route line and a red location pin; 2) a blue blueprint sheet with a gear and a pencil on it; 3) a small rocket lifting off with a little shield badge on its side; 4) a cute round robot head; 5) a glowing light bulb; 6) two hands shaking. Each icon a single simple object, chunky and readable when small. Transparent background: nothing else in the image, no ground, no shadow."
+  }
+ ]
+}

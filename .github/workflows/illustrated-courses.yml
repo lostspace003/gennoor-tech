@@ -1,0 +1,108 @@
+# TEMPORARY, never merged: draws, voices and renders the illustrated Microsoft course films listed in
+# scripts/show/illustrated/course/queue.json. Runs only on a push to this one branch that changes that file.
+name: Illustrated course films (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-r9e4jt]
+    paths: ['scripts/show/illustrated/course/queue.json']
+
+permissions:
+  contents: write
+
+env:
+  C: scripts/show/illustrated/course
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slugs: ${{ steps.q.outputs.slugs }}
+      draw: ${{ steps.q.outputs.draw }}
+      voice: ${{ steps.q.outputs.voice }}
+      render: ${{ steps.q.outputs.render }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: q
+        run: |
+          Q=$C/queue.json
+          echo "slugs=$(jq -c .slugs $Q)" >> "$GITHUB_OUTPUT"
+          echo "draw=$(jq -r .draw $Q)" >> "$GITHUB_OUTPUT"
+          echo "voice=$(jq -r .voice $Q)" >> "$GITHUB_OUTPUT"
+          echo "render=$(jq -r .render $Q)" >> "$GITHUB_OUTPUT"
+
+  draw:
+    needs: plan
+    if: needs.plan.outputs.draw == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: '22.x' }
+      - name: Draw
+        env:
+          FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
+          JOBS: course/jobs.json
+        run: |
+          node scripts/show/illustrated/draw.mjs $C/art
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A $C/art && git commit -qm "Course films: pictures (temporary, not for main)" || exit 0
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+
+  voice:
+    needs: plan
+    if: needs.plan.outputs.voice == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Voice
+        run: |
+          NAME=course-${{ matrix.slug }}
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          mkdir -p scripts/show/.work
+          python scripts/show/house_voice.py $NAME
+          cp scripts/show/.work/$NAME.voice.wav $C/voice/${{ matrix.slug }}.voice.wav
+          cp scripts/show/.work/$NAME.timing.json $C/voice/${{ matrix.slug }}.timing.json
+          cp scripts/show/.work/$NAME.voice.report.json $C/voice/${{ matrix.slug }}.report.json
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A $C/voice && git commit -qm "$NAME: voice (temporary, not for main)"
+          for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
+
+  render:
+    needs: [plan, draw, voice]
+    if: always() && needs.plan.outputs.render == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: '${{ github.ref_name }}' }
+      - name: Render
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m pip install --quiet pillow numpy
+          bash $C/finish.sh ${{ matrix.slug }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ matrix.slug }}
+          path: |
+            ${{ env.C }}/out/${{ matrix.slug }}/${{ matrix.slug }}.mp4
+            ${{ env.C }}/out/${{ matrix.slug }}/f*.jpg
+            ${{ env.C }}/out/${{ matrix.slug }}/log*.txt
