@@ -1,0 +1,341 @@
+{
+ "film": "gh700sp-s4",
+ "duration": 26.932,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Now, the music itself. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 5.598,
+   "words": [
+    {
+     "w": "Now,",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "the",
+     "start": 1.03,
+     "end": 1.13
+    },
+    {
+     "w": "music",
+     "start": 1.13,
+     "end": 1.53
+    },
+    {
+     "w": "itself.",
+     "start": 1.53,
+     "end": 2.17
+    },
+    {
+     "w": "That's",
+     "start": 3.13,
+     "end": 3.63
+    },
+    {
+     "w": "the",
+     "start": 3.63,
+     "end": 3.79
+    },
+    {
+     "w": "biggest",
+     "start": 3.79,
+     "end": 4.11
+    },
+    {
+     "w": "share",
+     "start": 4.11,
+     "end": 4.53
+    },
+    {
+     "w": "of",
+     "start": 4.53,
+     "end": 4.87
+    },
+    {
+     "w": "the",
+     "start": 4.87,
+     "end": 5.05
+    },
+    {
+     "w": "exam.",
+     "start": 5.05,
+     "end": 5.41
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You break a job into steps, each with clear rules for deciding, and write it into an agentic workflow file, with its schedule, its permissions and its output.",
+   "start": 5.948,
+   "end": 16.518,
+   "words": [
+    {
+     "w": "You",
+     "start": 5.948,
+     "end": 6.128
+    },
+    {
+     "w": "break",
+     "start": 6.128,
+     "end": 6.388
+    },
+    {
+     "w": "a",
+     "start": 6.388,
+     "end": 6.548
+    },
+    {
+     "w": "job",
+     "start": 6.548,
+     "end": 6.768
+    },
+    {
+     "w": "into",
+     "start": 6.768,
+     "end": 7.008
+    },
+    {
+     "w": "steps,",
+     "start": 7.008,
+     "end": 7.628
+    },
+    {
+     "w": "each",
+     "start": 7.808,
+     "end": 8.188
+    },
+    {
+     "w": "with",
+     "start": 8.188,
+     "end": 8.448
+    },
+    {
+     "w": "clear",
+     "start": 8.448,
+     "end": 8.748
+    },
+    {
+     "w": "rules",
+     "start": 8.748,
+     "end": 9.148
+    },
+    {
+     "w": "for",
+     "start": 9.148,
+     "end": 9.348
+    },
+    {
+     "w": "deciding,",
+     "start": 9.348,
+     "end": 9.788
+    },
+    {
+     "w": "and",
+     "start": 10.288,
+     "end": 10.608
+    },
+    {
+     "w": "write",
+     "start": 10.608,
+     "end": 10.868
+    },
+    {
+     "w": "it",
+     "start": 10.868,
+     "end": 11.008
+    },
+    {
+     "w": "into",
+     "start": 11.008,
+     "end": 11.268
+    },
+    {
+     "w": "an",
+     "start": 11.268,
+     "end": 11.468
+    },
+    {
+     "w": "agentic",
+     "start": 11.468,
+     "end": 12.048
+    },
+    {
+     "w": "workflow",
+     "start": 12.048,
+     "end": 12.408
+    },
+    {
+     "w": "file,",
+     "start": 12.408,
+     "end": 12.908
+    },
+    {
+     "w": "with",
+     "start": 12.908,
+     "end": 13.488
+    },
+    {
+     "w": "its",
+     "start": 13.488,
+     "end": 13.668
+    },
+    {
+     "w": "schedule,",
+     "start": 13.668,
+     "end": 14.148
+    },
+    {
+     "w": "its",
+     "start": 14.728,
+     "end": 14.748
+    },
+    {
+     "w": "permissions",
+     "start": 14.748,
+     "end": 15.188
+    },
+    {
+     "w": "and",
+     "start": 15.188,
+     "end": 15.728
+    },
+    {
+     "w": "its",
+     "start": 15.728,
+     "end": 15.908
+    },
+    {
+     "w": "output.",
+     "start": 15.908,
+     "end": 16.268
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Triggers start it, skills and MCP servers feed it, and a self-critique loop has the agent check its own work before it's done.",
+   "start": 16.868,
+   "end": 26.082,
+   "words": [
+    {
+     "w": "Triggers",
+     "start": 16.868,
+     "end": 17.408
+    },
+    {
+     "w": "start",
+     "start": 17.408,
+     "end": 17.728
+    },
+    {
+     "w": "it,",
+     "start": 17.728,
+     "end": 18.228
+    },
+    {
+     "w": "skills",
+     "start": 18.568,
+     "end": 18.748
+    },
+    {
+     "w": "and",
+     "start": 18.748,
+     "end": 19.168
+    },
+    {
+     "w": "MCP",
+     "start": 19.168,
+     "end": 19.768
+    },
+    {
+     "w": "servers",
+     "start": 19.768,
+     "end": 20.328
+    },
+    {
+     "w": "feed",
+     "start": 20.328,
+     "end": 20.708
+    },
+    {
+     "w": "it,",
+     "start": 20.708,
+     "end": 21.128
+    },
+    {
+     "w": "and",
+     "start": 21.128,
+     "end": 21.488
+    },
+    {
+     "w": "a",
+     "start": 21.488,
+     "end": 21.628
+    },
+    {
+     "w": "self-critique",
+     "start": 21.662,
+     "end": 21.968
+    },
+    {
+     "w": "loop",
+     "start": 22.308,
+     "end": 22.628
+    },
+    {
+     "w": "has",
+     "start": 22.628,
+     "end": 23.148
+    },
+    {
+     "w": "the",
+     "start": 23.148,
+     "end": 23.328
+    },
+    {
+     "w": "agent",
+     "start": 23.328,
+     "end": 23.628
+    },
+    {
+     "w": "check",
+     "start": 23.628,
+     "end": 24.008
+    },
+    {
+     "w": "its",
+     "start": 24.008,
+     "end": 24.308
+    },
+    {
+     "w": "own",
+     "start": 24.308,
+     "end": 24.588
+    },
+    {
+     "w": "work",
+     "start": 24.588,
+     "end": 24.968
+    },
+    {
+     "w": "before",
+     "start": 24.968,
+     "end": 25.368
+    },
+    {
+     "w": "it's",
+     "start": 25.368,
+     "end": 25.668
+    },
+    {
+     "w": "done.",
+     "start": 25.668,
+     "end": 25.908
+    }
+   ]
+  }
+ ]
+}

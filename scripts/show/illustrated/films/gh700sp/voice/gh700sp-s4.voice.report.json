@@ -1,0 +1,19 @@
+{
+ "film": "gh700sp-s4",
+ "narration": "a897bb24ac79bccc",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1
+ },
+ "imperfect": []
+}
