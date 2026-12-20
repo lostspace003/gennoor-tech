@@ -1,0 +1,291 @@
+{
+ "film": "ab900pa-s2",
+ "duration": 28.748,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It begins with the building blocks.",
+   "start": 0.25,
+   "end": 2.324,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.41
+    },
+    {
+     "w": "begins",
+     "start": 0.41,
+     "end": 0.75
+    },
+    {
+     "w": "with",
+     "start": 0.75,
+     "end": 1.15
+    },
+    {
+     "w": "the",
+     "start": 1.15,
+     "end": 1.35
+    },
+    {
+     "w": "building",
+     "start": 1.35,
+     "end": 1.65
+    },
+    {
+     "w": "blocks.",
+     "start": 1.65,
+     "end": 1.97
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Licences decide who gets which features, and Exchange, SharePoint and Teams each have an admin centre of their own.",
+   "start": 2.674,
+   "end": 11.681,
+   "words": [
+    {
+     "w": "Licences",
+     "start": 2.674,
+     "end": 3.354
+    },
+    {
+     "w": "decide",
+     "start": 3.354,
+     "end": 3.894
+    },
+    {
+     "w": "who",
+     "start": 3.894,
+     "end": 4.514
+    },
+    {
+     "w": "gets",
+     "start": 4.514,
+     "end": 4.814
+    },
+    {
+     "w": "which",
+     "start": 4.814,
+     "end": 5.154
+    },
+    {
+     "w": "features,",
+     "start": 5.154,
+     "end": 5.633
+    },
+    {
+     "w": "and",
+     "start": 5.633,
+     "end": 6.293
+    },
+    {
+     "w": "Exchange,",
+     "start": 6.293,
+     "end": 6.813
+    },
+    {
+     "w": "SharePoint",
+     "start": 7.313,
+     "end": 7.694
+    },
+    {
+     "w": "and",
+     "start": 7.694,
+     "end": 8.094
+    },
+    {
+     "w": "Teams",
+     "start": 8.094,
+     "end": 8.494
+    },
+    {
+     "w": "each",
+     "start": 8.494,
+     "end": 9.053
+    },
+    {
+     "w": "have",
+     "start": 9.053,
+     "end": 9.454
+    },
+    {
+     "w": "an",
+     "start": 9.454,
+     "end": 9.733
+    },
+    {
+     "w": "admin",
+     "start": 9.733,
+     "end": 10.154
+    },
+    {
+     "w": "centre",
+     "start": 10.154,
+     "end": 10.594
+    },
+    {
+     "w": "of",
+     "start": 10.594,
+     "end": 11.014
+    },
+    {
+     "w": "their",
+     "start": 11.014,
+     "end": 11.213
+    },
+    {
+     "w": "own.",
+     "start": 11.213,
+     "end": 11.514
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Zero Trust means never assume, always check. Microsoft Entra ID handles sign-in, with conditional access, single sign-on and Privileged Identity Management, while Defender XDR watches for attacks.",
+   "start": 12.031,
+   "end": 27.898,
+   "words": [
+    {
+     "w": "Zero",
+     "start": 12.031,
+     "end": 12.511
+    },
+    {
+     "w": "Trust",
+     "start": 12.511,
+     "end": 12.891
+    },
+    {
+     "w": "means",
+     "start": 12.891,
+     "end": 13.351
+    },
+    {
+     "w": "never",
+     "start": 13.351,
+     "end": 13.851
+    },
+    {
+     "w": "assume,",
+     "start": 13.851,
+     "end": 14.351
+    },
+    {
+     "w": "always",
+     "start": 14.771,
+     "end": 15.051
+    },
+    {
+     "w": "check.",
+     "start": 15.051,
+     "end": 15.491
+    },
+    {
+     "w": "Microsoft",
+     "start": 16.491,
+     "end": 16.931
+    },
+    {
+     "w": "Entra",
+     "start": 16.931,
+     "end": 17.551
+    },
+    {
+     "w": "ID",
+     "start": 17.551,
+     "end": 17.891
+    },
+    {
+     "w": "handles",
+     "start": 17.891,
+     "end": 18.411
+    },
+    {
+     "w": "sign-in,",
+     "start": 18.442,
+     "end": 18.721
+    },
+    {
+     "w": "with",
+     "start": 19.031,
+     "end": 19.551
+    },
+    {
+     "w": "conditional",
+     "start": 19.551,
+     "end": 20.031
+    },
+    {
+     "w": "access,",
+     "start": 20.031,
+     "end": 20.611
+    },
+    {
+     "w": "single",
+     "start": 21.171,
+     "end": 21.431
+    },
+    {
+     "w": "sign-on",
+     "start": 21.463,
+     "end": 21.751
+    },
+    {
+     "w": "and",
+     "start": 22.071,
+     "end": 22.591
+    },
+    {
+     "w": "Privileged",
+     "start": 22.591,
+     "end": 22.971
+    },
+    {
+     "w": "Identity",
+     "start": 22.971,
+     "end": 23.631
+    },
+    {
+     "w": "Management,",
+     "start": 23.631,
+     "end": 24.371
+    },
+    {
+     "w": "while",
+     "start": 24.371,
+     "end": 25.071
+    },
+    {
+     "w": "Defender",
+     "start": 25.071,
+     "end": 25.491
+    },
+    {
+     "w": "XDR",
+     "start": 25.491,
+     "end": 26.311
+    },
+    {
+     "w": "watches",
+     "start": 26.311,
+     "end": 26.771
+    },
+    {
+     "w": "for",
+     "start": 26.771,
+     "end": 27.171
+    },
+    {
+     "w": "attacks.",
+     "start": 27.171,
+     "end": 27.491
+    }
+   ]
+  }
+ ]
+}
