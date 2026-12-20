@@ -1,0 +1,25 @@
+{
+ "film": "ab250nc-s1",
+ "narration": "284e0582e011b547",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Building that contact centre in Dynamics 365 is Microsoft's exam AB-250, for the Dynamics 365 Contact Center AI Engineer.",
+   "heard": "Building that contact center in Dynamics 365 is Microsoft's exam AB250 for the Dynamics 365 Contact Center AI Engineer.",
+   "words_off": 3
+  }
+ ]
+}
