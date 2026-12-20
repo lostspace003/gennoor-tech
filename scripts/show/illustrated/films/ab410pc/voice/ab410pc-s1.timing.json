@@ -1,0 +1,288 @@
+{
+ "film": "ab410pc-s1",
+ "duration": 25.895,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A shop owner sketches an idea on a napkin: an app to track every order, that reads the notes for them, and chases the late ones.",
+   "start": 0.25,
+   "end": 10.144,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.25,
+     "end": 0.41
+    },
+    {
+     "w": "shop",
+     "start": 0.41,
+     "end": 0.73
+    },
+    {
+     "w": "owner",
+     "start": 0.73,
+     "end": 1.27
+    },
+    {
+     "w": "sketches",
+     "start": 1.27,
+     "end": 1.89
+    },
+    {
+     "w": "an",
+     "start": 1.89,
+     "end": 2.31
+    },
+    {
+     "w": "idea",
+     "start": 2.31,
+     "end": 2.67
+    },
+    {
+     "w": "on",
+     "start": 2.67,
+     "end": 2.99
+    },
+    {
+     "w": "a",
+     "start": 2.99,
+     "end": 3.13
+    },
+    {
+     "w": "napkin:",
+     "start": 3.13,
+     "end": 3.65
+    },
+    {
+     "w": "an",
+     "start": 4.03,
+     "end": 4.23
+    },
+    {
+     "w": "app",
+     "start": 4.23,
+     "end": 4.47
+    },
+    {
+     "w": "to",
+     "start": 4.47,
+     "end": 4.73
+    },
+    {
+     "w": "track",
+     "start": 4.73,
+     "end": 5.01
+    },
+    {
+     "w": "every",
+     "start": 5.01,
+     "end": 5.39
+    },
+    {
+     "w": "order,",
+     "start": 5.39,
+     "end": 5.85
+    },
+    {
+     "w": "that",
+     "start": 5.85,
+     "end": 6.43
+    },
+    {
+     "w": "reads",
+     "start": 6.43,
+     "end": 6.79
+    },
+    {
+     "w": "the",
+     "start": 6.79,
+     "end": 7.07
+    },
+    {
+     "w": "notes",
+     "start": 7.07,
+     "end": 7.29
+    },
+    {
+     "w": "for",
+     "start": 7.29,
+     "end": 7.61
+    },
+    {
+     "w": "them,",
+     "start": 7.61,
+     "end": 7.93
+    },
+    {
+     "w": "and",
+     "start": 7.93,
+     "end": 8.43
+    },
+    {
+     "w": "chases",
+     "start": 8.43,
+     "end": 8.91
+    },
+    {
+     "w": "the",
+     "start": 8.91,
+     "end": 9.23
+    },
+    {
+     "w": "late",
+     "start": 9.23,
+     "end": 9.45
+    },
+    {
+     "w": "ones.",
+     "start": 9.45,
+     "end": 9.77
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Making that app with Microsoft Power Platform is like folding paper: start flat, and fold it into shape. That's Microsoft's exam AB-410, for the Intelligent Applications Builder.",
+   "start": 10.494,
+   "end": 25.045,
+   "words": [
+    {
+     "w": "Making",
+     "start": 10.494,
+     "end": 10.794
+    },
+    {
+     "w": "that",
+     "start": 10.794,
+     "end": 11.114
+    },
+    {
+     "w": "app",
+     "start": 11.114,
+     "end": 11.514
+    },
+    {
+     "w": "with",
+     "start": 11.514,
+     "end": 11.934
+    },
+    {
+     "w": "Microsoft",
+     "start": 11.934,
+     "end": 12.574
+    },
+    {
+     "w": "Power",
+     "start": 12.574,
+     "end": 13.154
+    },
+    {
+     "w": "Platform",
+     "start": 13.154,
+     "end": 13.774
+    },
+    {
+     "w": "is",
+     "start": 13.774,
+     "end": 14.414
+    },
+    {
+     "w": "like",
+     "start": 14.414,
+     "end": 14.694
+    },
+    {
+     "w": "folding",
+     "start": 14.694,
+     "end": 15.054
+    },
+    {
+     "w": "paper:",
+     "start": 15.054,
+     "end": 15.634
+    },
+    {
+     "w": "start",
+     "start": 16.034,
+     "end": 16.354
+    },
+    {
+     "w": "flat,",
+     "start": 16.354,
+     "end": 16.734
+    },
+    {
+     "w": "and",
+     "start": 16.734,
+     "end": 17.194
+    },
+    {
+     "w": "fold",
+     "start": 17.194,
+     "end": 17.494
+    },
+    {
+     "w": "it",
+     "start": 17.494,
+     "end": 17.714
+    },
+    {
+     "w": "into",
+     "start": 17.714,
+     "end": 17.994
+    },
+    {
+     "w": "shape.",
+     "start": 17.994,
+     "end": 18.374
+    },
+    {
+     "w": "That's",
+     "start": 19.054,
+     "end": 19.674
+    },
+    {
+     "w": "Microsoft's",
+     "start": 19.674,
+     "end": 20.434
+    },
+    {
+     "w": "exam",
+     "start": 20.434,
+     "end": 20.794
+    },
+    {
+     "w": "AB-410,",
+     "start": 20.794,
+     "end": 22.054
+    },
+    {
+     "w": "for",
+     "start": 22.054,
+     "end": 22.854
+    },
+    {
+     "w": "the",
+     "start": 22.854,
+     "end": 23.014
+    },
+    {
+     "w": "Intelligent",
+     "start": 23.014,
+     "end": 23.554
+    },
+    {
+     "w": "Applications",
+     "start": 23.554,
+     "end": 24.394
+    },
+    {
+     "w": "Builder.",
+     "start": 24.394,
+     "end": 24.714
+    }
+   ]
+  }
+ ]
+}
