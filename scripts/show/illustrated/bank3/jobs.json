@@ -143,6 +143,21 @@
    "transparent": true,
    "editFrom": "manager",
    "prompt": "The same woman character, exactly the same design and clothes, now firmly pressing a big glowing red button in front of her with one hand, determined face. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bg_vault2",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. Inside a cartoon bank's high-tech money room at night: a giant round vault door standing open, glowing blue server towers with blinking lights, piles of gold coins and stacks of cash on shelves, dramatic purple and blue light. The scene is completely empty of people, animals and characters: nobody at all in it."
+  },
+  {
+   "id": "bg_city2",
+   "size": "1536x1024",
+   "prompt": "A cartoon city at night seen from high above like a toy map, filling the whole picture: colourful rounded houses and towers, winding roads, a river with little bridges, hundreds of tiny warm windows, rounded green hills around, deep blue sky with stars at the very top. The scene is completely empty of people, animals and characters: nobody at all in it."
+  },
+  {
+   "id": "bg_office2",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cosy cartoon bank manager's office by day: a round wooden desk with a big empty chair, a big window with Pune's hills and rooftops, plants, a bookshelf, warm sunlight. The scene is completely empty of people, animals and characters: nobody at all in it."
   }
  ]
 }

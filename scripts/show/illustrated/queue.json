@@ -1,1 +1,1 @@
-{"film":"bank3","draw":"all","at_once":3,"voice":false}
+{"film": "bank3", "draw": ["bg_vault2", "bg_city2", "bg_office2"], "at_once": 3, "voice": false}
