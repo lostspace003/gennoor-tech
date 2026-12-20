@@ -1,0 +1,329 @@
+{
+ "film": "dp420cs-s3",
+ "duration": 30.993,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, you keep it safe, and fast, everywhere.",
+   "start": 0.25,
+   "end": 4.186,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "you",
+     "start": 0.61,
+     "end": 0.99
+    },
+    {
+     "w": "keep",
+     "start": 0.99,
+     "end": 1.21
+    },
+    {
+     "w": "it",
+     "start": 1.21,
+     "end": 1.43
+    },
+    {
+     "w": "safe,",
+     "start": 1.43,
+     "end": 1.75
+    },
+    {
+     "w": "and",
+     "start": 1.75,
+     "end": 2.41
+    },
+    {
+     "w": "fast,",
+     "start": 2.41,
+     "end": 2.87
+    },
+    {
+     "w": "everywhere.",
+     "start": 2.87,
+     "end": 3.81
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Access is locked down, networks are kept private, and sensitive fields are masked.",
+   "start": 4.536,
+   "end": 10.924,
+   "words": [
+    {
+     "w": "Access",
+     "start": 4.536,
+     "end": 5.016
+    },
+    {
+     "w": "is",
+     "start": 5.016,
+     "end": 5.356
+    },
+    {
+     "w": "locked",
+     "start": 5.356,
+     "end": 5.676
+    },
+    {
+     "w": "down,",
+     "start": 5.676,
+     "end": 6.216
+    },
+    {
+     "w": "networks",
+     "start": 6.996,
+     "end": 7.016
+    },
+    {
+     "w": "are",
+     "start": 7.016,
+     "end": 7.396
+    },
+    {
+     "w": "kept",
+     "start": 7.396,
+     "end": 7.656
+    },
+    {
+     "w": "private,",
+     "start": 7.656,
+     "end": 8.196
+    },
+    {
+     "w": "and",
+     "start": 8.196,
+     "end": 8.836
+    },
+    {
+     "w": "sensitive",
+     "start": 8.836,
+     "end": 9.356
+    },
+    {
+     "w": "fields",
+     "start": 9.356,
+     "end": 9.876
+    },
+    {
+     "w": "are",
+     "start": 9.876,
+     "end": 10.196
+    },
+    {
+     "w": "masked.",
+     "start": 10.196,
+     "end": 10.556
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Data is copied across regions, so people read and write close to home, and if one region fails, another takes over.",
+   "start": 11.274,
+   "end": 21.602,
+   "words": [
+    {
+     "w": "Data",
+     "start": 11.274,
+     "end": 11.714
+    },
+    {
+     "w": "is",
+     "start": 11.714,
+     "end": 12.294
+    },
+    {
+     "w": "copied",
+     "start": 12.294,
+     "end": 12.734
+    },
+    {
+     "w": "across",
+     "start": 12.734,
+     "end": 13.274
+    },
+    {
+     "w": "regions,",
+     "start": 13.274,
+     "end": 13.874
+    },
+    {
+     "w": "so",
+     "start": 14.494,
+     "end": 14.794
+    },
+    {
+     "w": "people",
+     "start": 14.794,
+     "end": 15.214
+    },
+    {
+     "w": "read",
+     "start": 15.214,
+     "end": 15.674
+    },
+    {
+     "w": "and",
+     "start": 15.674,
+     "end": 16.054
+    },
+    {
+     "w": "write",
+     "start": 16.054,
+     "end": 16.474
+    },
+    {
+     "w": "close",
+     "start": 16.474,
+     "end": 16.794
+    },
+    {
+     "w": "to",
+     "start": 16.794,
+     "end": 17.074
+    },
+    {
+     "w": "home,",
+     "start": 17.074,
+     "end": 17.354
+    },
+    {
+     "w": "and",
+     "start": 18.114,
+     "end": 18.294
+    },
+    {
+     "w": "if",
+     "start": 18.294,
+     "end": 18.434
+    },
+    {
+     "w": "one",
+     "start": 18.434,
+     "end": 18.754
+    },
+    {
+     "w": "region",
+     "start": 18.754,
+     "end": 19.134
+    },
+    {
+     "w": "fails,",
+     "start": 19.134,
+     "end": 19.654
+    },
+    {
+     "w": "another",
+     "start": 20.314,
+     "end": 20.454
+    },
+    {
+     "w": "takes",
+     "start": 20.454,
+     "end": 20.954
+    },
+    {
+     "w": "over.",
+     "start": 20.954,
+     "end": 21.454
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Indexes and query metrics keep things quick, while Azure Monitor and fleet analytics watch every account.",
+   "start": 21.952,
+   "end": 30.143,
+   "words": [
+    {
+     "w": "Indexes",
+     "start": 21.952,
+     "end": 22.772
+    },
+    {
+     "w": "and",
+     "start": 22.772,
+     "end": 23.052
+    },
+    {
+     "w": "query",
+     "start": 23.052,
+     "end": 23.332
+    },
+    {
+     "w": "metrics",
+     "start": 23.332,
+     "end": 23.852
+    },
+    {
+     "w": "keep",
+     "start": 23.852,
+     "end": 24.452
+    },
+    {
+     "w": "things",
+     "start": 24.452,
+     "end": 24.832
+    },
+    {
+     "w": "quick,",
+     "start": 24.832,
+     "end": 25.212
+    },
+    {
+     "w": "while",
+     "start": 25.692,
+     "end": 25.892
+    },
+    {
+     "w": "Azure",
+     "start": 25.892,
+     "end": 26.332
+    },
+    {
+     "w": "Monitor",
+     "start": 26.332,
+     "end": 26.772
+    },
+    {
+     "w": "and",
+     "start": 26.772,
+     "end": 27.432
+    },
+    {
+     "w": "fleet",
+     "start": 27.432,
+     "end": 27.712
+    },
+    {
+     "w": "analytics",
+     "start": 27.712,
+     "end": 28.332
+    },
+    {
+     "w": "watch",
+     "start": 28.332,
+     "end": 28.952
+    },
+    {
+     "w": "every",
+     "start": 28.952,
+     "end": 29.432
+    },
+    {
+     "w": "account.",
+     "start": 29.432,
+     "end": 29.832
+    }
+   ]
+  }
+ ]
+}
