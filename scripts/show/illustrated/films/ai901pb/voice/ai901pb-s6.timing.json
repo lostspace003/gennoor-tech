@@ -1,0 +1,223 @@
+{
+ "film": "ai901pb-s6",
+ "duration": 21.53,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AI-901. It leads to Microsoft's Azure AI Fundamentals certification, and Microsoft's official course takes one day.",
+   "start": 0.25,
+   "end": 12.031,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 1.05
+    },
+    {
+     "w": "AI-901.",
+     "start": 1.162,
+     "end": 2.17
+    },
+    {
+     "w": "It",
+     "start": 3.29,
+     "end": 3.47
+    },
+    {
+     "w": "leads",
+     "start": 3.47,
+     "end": 3.77
+    },
+    {
+     "w": "to",
+     "start": 3.77,
+     "end": 4.13
+    },
+    {
+     "w": "Microsoft's",
+     "start": 4.13,
+     "end": 4.97
+    },
+    {
+     "w": "Azure",
+     "start": 4.97,
+     "end": 5.63
+    },
+    {
+     "w": "AI",
+     "start": 5.63,
+     "end": 6.29
+    },
+    {
+     "w": "Fundamentals",
+     "start": 6.328,
+     "end": 6.67
+    },
+    {
+     "w": "certification,",
+     "start": 7.05,
+     "end": 8.11
+    },
+    {
+     "w": "and",
+     "start": 8.11,
+     "end": 8.97
+    },
+    {
+     "w": "Microsoft's",
+     "start": 8.97,
+     "end": 9.81
+    },
+    {
+     "w": "official",
+     "start": 9.81,
+     "end": 10.07
+    },
+    {
+     "w": "course",
+     "start": 10.07,
+     "end": 10.73
+    },
+    {
+     "w": "takes",
+     "start": 10.73,
+     "end": 11.17
+    },
+    {
+     "w": "one",
+     "start": 11.17,
+     "end": 11.53
+    },
+    {
+     "w": "day.",
+     "start": 11.53,
+     "end": 11.83
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 12.381,
+   "end": 20.68,
+   "words": [
+    {
+     "w": "Our",
+     "start": 12.381,
+     "end": 12.641
+    },
+    {
+     "w": "full",
+     "start": 12.641,
+     "end": 12.941
+    },
+    {
+     "w": "course",
+     "start": 12.941,
+     "end": 13.321
+    },
+    {
+     "w": "on",
+     "start": 13.321,
+     "end": 13.581
+    },
+    {
+     "w": "it",
+     "start": 13.581,
+     "end": 13.741
+    },
+    {
+     "w": "is",
+     "start": 13.741,
+     "end": 13.981
+    },
+    {
+     "w": "coming",
+     "start": 13.981,
+     "end": 14.221
+    },
+    {
+     "w": "soon",
+     "start": 14.221,
+     "end": 14.621
+    },
+    {
+     "w": "on",
+     "start": 14.621,
+     "end": 14.961
+    },
+    {
+     "w": "our",
+     "start": 14.961,
+     "end": 15.221
+    },
+    {
+     "w": "YouTube",
+     "start": 15.221,
+     "end": 15.541
+    },
+    {
+     "w": "channel.",
+     "start": 15.541,
+     "end": 15.981
+    },
+    {
+     "w": "Subscribe,",
+     "start": 16.521,
+     "end": 16.881
+    },
+    {
+     "w": "stay",
+     "start": 17.301,
+     "end": 17.541
+    },
+    {
+     "w": "tuned,",
+     "start": 17.541,
+     "end": 17.861
+    },
+    {
+     "w": "and",
+     "start": 17.861,
+     "end": 18.301
+    },
+    {
+     "w": "hit",
+     "start": 18.301,
+     "end": 18.481
+    },
+    {
+     "w": "the",
+     "start": 18.481,
+     "end": 18.701
+    },
+    {
+     "w": "bell",
+     "start": 18.701,
+     "end": 18.921
+    },
+    {
+     "w": "icon",
+     "start": 18.921,
+     "end": 19.281
+    },
+    {
+     "w": "for",
+     "start": 19.281,
+     "end": 19.621
+    },
+    {
+     "w": "early",
+     "start": 19.621,
+     "end": 19.961
+    },
+    {
+     "w": "access.",
+     "start": 19.961,
+     "end": 20.381
+    }
+   ]
+  }
+ ]
+}
