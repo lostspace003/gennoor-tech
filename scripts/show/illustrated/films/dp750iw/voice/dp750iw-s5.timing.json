@@ -1,0 +1,238 @@
+{
+ "film": "dp750iw-s5",
+ "duration": 21.886,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's DP-750. It leads to Microsoft's Azure Databricks Data Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "start": 0.25,
+   "end": 12.387,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.57
+    },
+    {
+     "w": "DP-750.",
+     "start": 0.57,
+     "end": 1.71
+    },
+    {
+     "w": "It",
+     "start": 2.53,
+     "end": 2.75
+    },
+    {
+     "w": "leads",
+     "start": 2.75,
+     "end": 3.03
+    },
+    {
+     "w": "to",
+     "start": 3.03,
+     "end": 3.33
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.33,
+     "end": 4.17
+    },
+    {
+     "w": "Azure",
+     "start": 4.17,
+     "end": 4.75
+    },
+    {
+     "w": "Databricks",
+     "start": 4.75,
+     "end": 5.45
+    },
+    {
+     "w": "Data",
+     "start": 5.45,
+     "end": 6.03
+    },
+    {
+     "w": "Engineer",
+     "start": 6.03,
+     "end": 6.61
+    },
+    {
+     "w": "Associate",
+     "start": 6.61,
+     "end": 7.33
+    },
+    {
+     "w": "certification,",
+     "start": 7.33,
+     "end": 8.13
+    },
+    {
+     "w": "and",
+     "start": 8.46,
+     "end": 9.03
+    },
+    {
+     "w": "Microsoft's",
+     "start": 9.03,
+     "end": 9.77
+    },
+    {
+     "w": "official",
+     "start": 9.77,
+     "end": 10.07
+    },
+    {
+     "w": "course",
+     "start": 10.07,
+     "end": 10.63
+    },
+    {
+     "w": "runs",
+     "start": 10.63,
+     "end": 11.15
+    },
+    {
+     "w": "for",
+     "start": 11.15,
+     "end": 11.51
+    },
+    {
+     "w": "four",
+     "start": 11.51,
+     "end": 11.77
+    },
+    {
+     "w": "days.",
+     "start": 11.77,
+     "end": 12.05
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 12.737,
+   "end": 21.036,
+   "words": [
+    {
+     "w": "Our",
+     "start": 12.737,
+     "end": 12.997
+    },
+    {
+     "w": "full",
+     "start": 12.997,
+     "end": 13.297
+    },
+    {
+     "w": "course",
+     "start": 13.297,
+     "end": 13.677
+    },
+    {
+     "w": "on",
+     "start": 13.677,
+     "end": 13.937
+    },
+    {
+     "w": "it",
+     "start": 13.937,
+     "end": 14.097
+    },
+    {
+     "w": "is",
+     "start": 14.097,
+     "end": 14.337
+    },
+    {
+     "w": "coming",
+     "start": 14.337,
+     "end": 14.577
+    },
+    {
+     "w": "soon",
+     "start": 14.577,
+     "end": 14.977
+    },
+    {
+     "w": "on",
+     "start": 14.977,
+     "end": 15.317
+    },
+    {
+     "w": "our",
+     "start": 15.317,
+     "end": 15.577
+    },
+    {
+     "w": "YouTube",
+     "start": 15.577,
+     "end": 15.897
+    },
+    {
+     "w": "channel.",
+     "start": 15.897,
+     "end": 16.337
+    },
+    {
+     "w": "Subscribe,",
+     "start": 16.877,
+     "end": 17.257
+    },
+    {
+     "w": "stay",
+     "start": 17.657,
+     "end": 17.897
+    },
+    {
+     "w": "tuned,",
+     "start": 17.897,
+     "end": 18.217
+    },
+    {
+     "w": "and",
+     "start": 18.217,
+     "end": 18.637
+    },
+    {
+     "w": "hit",
+     "start": 18.637,
+     "end": 18.857
+    },
+    {
+     "w": "the",
+     "start": 18.857,
+     "end": 19.057
+    },
+    {
+     "w": "bell",
+     "start": 19.057,
+     "end": 19.257
+    },
+    {
+     "w": "icon",
+     "start": 19.257,
+     "end": 19.637
+    },
+    {
+     "w": "for",
+     "start": 19.637,
+     "end": 19.977
+    },
+    {
+     "w": "early",
+     "start": 19.977,
+     "end": 20.317
+    },
+    {
+     "w": "access.",
+     "start": 20.317,
+     "end": 20.737
+    }
+   ]
+  }
+ ]
+}
