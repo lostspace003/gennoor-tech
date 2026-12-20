@@ -1,0 +1,110 @@
+{
+ "style": "Contemporary Indian editorial illustration for a television news explainer: painterly digital art with clean shapes, cinematic lighting, believable proportions but clearly illustrated, not a photograph. Set in present-day Pune, Maharashtra. A calm palette of deep navy, clear sky blue and white, with warm amber light and small touches of red. Original people, respectful and natural. Absolutely no text, no letters, no words, no numbers, no logos, no signboards with writing, no flags and no watermark anywhere in the image; any screens are blank or show only abstract shapes.",
+ "jobs": [
+  {
+   "id": "bg_street",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A street in old Pune at dusk: a dignified heritage stone building with tall arched windows and a blue and white painted facade housing a bank branch, with no sign board, an auto-rickshaw passing, a tea stall, street lamps coming on, trees, people walking home."
+  },
+  {
+   "id": "bg_branch",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. Inside a busy Indian public sector bank branch by day: a long counter with glass partitions, staff at computers, a short queue of customers holding passbooks, a passbook printing machine, ceiling fans, blue and white walls, blank notice boards."
+  },
+  {
+   "id": "bg_server",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A bank's data centre at night: long rows of server racks with small blinking blue and green lights, neat cables overhead, cool blue light, a polished floor reflecting the lights."
+  },
+  {
+   "id": "bg_ops",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A bank's back office at night: rows of desks with computer monitors glowing with blank screens, files and ledgers stacked, a wall clock, a big window showing the lights of Pune at night, almost empty, one lamp on."
+  },
+  {
+   "id": "bg_city",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A wide aerial view of a large Indian city at night seen from high above: thousands of small warm lights along streets and neighbourhoods spreading to the horizon, a river with bridges, dark hills at the edge, deep blue sky."
+  },
+  {
+   "id": "bg_soc",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A modern security operations room: a big curved wall of screens showing only abstract glowing charts, lines and maps without any writing, desks with analysts seen from behind, dim blue light with some amber."
+  },
+  {
+   "id": "bg_cabin",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A senior bank officer's cabin by day: a wooden desk with neat files, a desktop computer with a blank screen, a potted plant, a big window looking over Pune's rooftops and green hills, soft daylight."
+  },
+  {
+   "id": "bg_class",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. A bright modern training room in Pune in the evening: young professionals and students at long tables with laptops, a large blank screen at the front, warm lights, plants, a friendly focused mood."
+  },
+  {
+   "id": "bg_dawn",
+   "size": "1536x1024",
+   "prompt": "A wide scene filling the whole picture, with an open area in the middle for figures and graphics. Pune at sunrise seen from a hill: the city waking up, a river, bridges, tree-lined roads, green hills and an old fort on a hilltop far away, soft gold and pink light, birds in the sky, peaceful."
+  },
+  {
+   "id": "hackers",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Two anonymous figures in dark hoodies sitting side by side at laptops in the dark, faces completely hidden in shadow, lit only by the cold blue glow of the screens, seen from the side. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "phone",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A hand holding a smartphone, the screen glowing with a blank bright panel and a soft lock symbol shape made only of light, no writing. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "clerk",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A bank officer, a woman in her thirties in a neat formal salwar kameez with a lanyard, standing and looking carefully at a small handheld terminal in her hand. Full body, facing left. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "ag_watch",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly AI agent figure made of soft glowing light, a smooth simple round head with two bright eyes and no other face, a slim humanlike body outline with faint fine circuit lines inside, gently glowing, soft sky blue in colour, standing and studying a small floating chart of glowing bars through a round lens held up in one hand. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "ag_count",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly AI agent figure made of soft glowing light, a smooth simple round head with two bright eyes and no other face, a slim humanlike body outline with faint fine circuit lines inside, gently glowing, warm amber in colour, standing beside a small floating column of glowing tally marks, pointing at it with one finger. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "ag_keys",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly AI agent figure made of soft glowing light, a smooth simple round head with two bright eyes and no other face, a slim humanlike body outline with faint fine circuit lines inside, gently glowing, mint green in colour, standing and holding up a ring of small glowing keys in one hand. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "ag_chief",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly AI agent figure made of soft glowing light, a smooth simple round head with two bright eyes and no other face, a slim humanlike body outline with faint fine circuit lines inside, gently glowing, bright white with a gold glow, a little taller, standing calmly and holding a glowing tablet in both hands. Full body, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "officer",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A senior bank officer, a man in his fifties with grey hair and glasses, in a formal shirt and tie, seated in an office chair and looking thoughtfully at a tablet in his hands. Full body, seated, facing the viewer. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "vault",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A massive round steel bank vault door, closed and locked, with a big spoked wheel handle and heavy bolts, seen from the front. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  },
+  {
+   "id": "notes",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "Neat bundles of paper banknotes held with paper bands, stacked in a small pile, in soft generic colours, with no readable printing and no faces. Isolated on a transparent background: nothing else in the image, no floor, no wall, no frame, no shadow on the ground."
+  }
+ ]
+}
