@@ -314,10 +314,11 @@ def scene6(t, T):
     tb = cue(s, 1, 'notices') - 0.3
     if t >= tb:   # cartoon alarm: red light sweeping and flashing on the beat
         c.alpha_composite(Image.new('RGBA', (W, H), (230, 30, 40, int(30 + 50 * pulse(T, 0.2)))))
-        d = ImageDraw.Draw(c); a0 = t * 4
+        lay = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(lay); a0 = t * 4
         for k in range(2):
             ang = a0 + k * math.pi
-            d.polygon([(W / 2, 40), (W / 2 + math.cos(ang - 0.1) * 1400, 40 + abs(math.sin(ang - 0.1)) * 1400), (W / 2 + math.cos(ang + 0.1) * 1400, 40 + abs(math.sin(ang + 0.1)) * 1400)], fill=(255, 60, 60, 22))
+            d.polygon([(W / 2, 40), (W / 2 + math.cos(ang - 0.1) * 1400, 40 + abs(math.sin(ang - 0.1)) * 1400), (W / 2 + math.cos(ang + 0.1) * 1400, 40 + abs(math.sin(ang + 0.1)) * 1400)], fill=(255, 80, 80, 60))
+        c.alpha_composite(lay.filter(ImageFilter.GaussianBlur(12)))
     say(c, 'If something slips through...', W / 2, 170, t, 0.3, cue(s, 2) - 0.3, 56, T)
     for i, n in enumerate(['bot_watch_b', 'bot_count_b', 'bot_keys_b']):
         if t >= tb + 0.2 * i: hop_in(c, n, 1250 + i * 230, FLOOR, 380, t, tb + 0.2 * i, T, frm=1)
