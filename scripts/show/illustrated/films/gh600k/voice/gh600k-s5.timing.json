@@ -1,0 +1,296 @@
+{
+ "film": "gh600k-s5",
+ "duration": 23.496,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then every plate is checked against what was ordered, and the rules of the house.",
+   "start": 0.25,
+   "end": 6.546,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "every",
+     "start": 0.97,
+     "end": 1.43
+    },
+    {
+     "w": "plate",
+     "start": 1.43,
+     "end": 1.87
+    },
+    {
+     "w": "is",
+     "start": 1.87,
+     "end": 2.19
+    },
+    {
+     "w": "checked",
+     "start": 2.19,
+     "end": 2.61
+    },
+    {
+     "w": "against",
+     "start": 2.61,
+     "end": 3.15
+    },
+    {
+     "w": "what",
+     "start": 3.15,
+     "end": 3.63
+    },
+    {
+     "w": "was",
+     "start": 3.63,
+     "end": 3.91
+    },
+    {
+     "w": "ordered,",
+     "start": 3.91,
+     "end": 4.39
+    },
+    {
+     "w": "and",
+     "start": 4.39,
+     "end": 4.97
+    },
+    {
+     "w": "the",
+     "start": 4.97,
+     "end": 5.09
+    },
+    {
+     "w": "rules",
+     "start": 5.09,
+     "end": 5.41
+    },
+    {
+     "w": "of",
+     "start": 5.41,
+     "end": 5.79
+    },
+    {
+     "w": "the",
+     "start": 5.79,
+     "end": 5.93
+    },
+    {
+     "w": "house.",
+     "start": 5.93,
+     "end": 6.25
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Scanning tools taste for problems automatically.",
+   "start": 6.896,
+   "end": 10.039,
+   "words": [
+    {
+     "w": "Scanning",
+     "start": 6.896,
+     "end": 7.516
+    },
+    {
+     "w": "tools",
+     "start": 7.516,
+     "end": 7.856
+    },
+    {
+     "w": "taste",
+     "start": 7.856,
+     "end": 8.216
+    },
+    {
+     "w": "for",
+     "start": 8.216,
+     "end": 8.536
+    },
+    {
+     "w": "problems",
+     "start": 8.536,
+     "end": 8.996
+    },
+    {
+     "w": "automatically.",
+     "start": 8.996,
+     "end": 9.736
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "And when a dish goes wrong, you find out why: bad reasoning, the wrong tool, or a kitchen that wasn't set up right. Then you fix the recipe, not just the plate.",
+   "start": 10.389,
+   "end": 22.646,
+   "words": [
+    {
+     "w": "And",
+     "start": 10.389,
+     "end": 10.689
+    },
+    {
+     "w": "when",
+     "start": 10.689,
+     "end": 10.909
+    },
+    {
+     "w": "a",
+     "start": 10.909,
+     "end": 11.089
+    },
+    {
+     "w": "dish",
+     "start": 11.089,
+     "end": 11.289
+    },
+    {
+     "w": "goes",
+     "start": 11.289,
+     "end": 11.609
+    },
+    {
+     "w": "wrong,",
+     "start": 11.609,
+     "end": 12.029
+    },
+    {
+     "w": "you",
+     "start": 12.449,
+     "end": 12.649
+    },
+    {
+     "w": "find",
+     "start": 12.649,
+     "end": 12.929
+    },
+    {
+     "w": "out",
+     "start": 12.929,
+     "end": 13.149
+    },
+    {
+     "w": "why:",
+     "start": 13.149,
+     "end": 13.629
+    },
+    {
+     "w": "bad",
+     "start": 14.089,
+     "end": 14.409
+    },
+    {
+     "w": "reasoning,",
+     "start": 14.409,
+     "end": 14.889
+    },
+    {
+     "w": "the",
+     "start": 15.289,
+     "end": 15.329
+    },
+    {
+     "w": "wrong",
+     "start": 15.329,
+     "end": 15.569
+    },
+    {
+     "w": "tool,",
+     "start": 15.569,
+     "end": 15.969
+    },
+    {
+     "w": "or",
+     "start": 16.529,
+     "end": 16.649
+    },
+    {
+     "w": "a",
+     "start": 16.649,
+     "end": 16.769
+    },
+    {
+     "w": "kitchen",
+     "start": 16.769,
+     "end": 17.009
+    },
+    {
+     "w": "that",
+     "start": 17.009,
+     "end": 17.309
+    },
+    {
+     "w": "wasn't",
+     "start": 17.309,
+     "end": 17.749
+    },
+    {
+     "w": "set",
+     "start": 17.749,
+     "end": 17.949
+    },
+    {
+     "w": "up",
+     "start": 17.949,
+     "end": 18.149
+    },
+    {
+     "w": "right.",
+     "start": 18.149,
+     "end": 18.469
+    },
+    {
+     "w": "Then",
+     "start": 19.869,
+     "end": 20.189
+    },
+    {
+     "w": "you",
+     "start": 20.189,
+     "end": 20.349
+    },
+    {
+     "w": "fix",
+     "start": 20.349,
+     "end": 20.569
+    },
+    {
+     "w": "the",
+     "start": 20.569,
+     "end": 20.809
+    },
+    {
+     "w": "recipe,",
+     "start": 20.809,
+     "end": 21.289
+    },
+    {
+     "w": "not",
+     "start": 21.569,
+     "end": 21.669
+    },
+    {
+     "w": "just",
+     "start": 21.669,
+     "end": 21.949
+    },
+    {
+     "w": "the",
+     "start": 21.949,
+     "end": 22.149
+    },
+    {
+     "w": "plate.",
+     "start": 22.149,
+     "end": 22.389
+    }
+   ]
+  }
+ ]
+}
