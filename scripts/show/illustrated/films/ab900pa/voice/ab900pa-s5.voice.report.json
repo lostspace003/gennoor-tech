@@ -1,0 +1,25 @@
+{
+ "film": "ab900pa-s5",
+ "narration": "a66605a4bbf8f52c",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's AB-900. It leads to Microsoft's Copilot and Agent Administration Fundamentals certification, and Microsoft's official course runs for one day.",
+   "heard": "That's AB 900. It leads to Microsoft's co -pilot and agent administration fundamental certification, and Microsoft's official course runs for one day.",
+   "words_off": 3
+  }
+ ]
+}
