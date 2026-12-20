@@ -1,0 +1,106 @@
+{
+ "style": "Flat pastel storybook illustration in a whimsical, perfectly symmetrical style like a quirky film set: dusty pink, mint green, mustard yellow, powder blue and plum, crisp clean shapes, soft flat shading, neat and charming. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "facade",
+   "size": "1536x1024",
+   "prompt": "A grand pink hotel seen straight from the front, perfectly symmetrical: many rows of windows, a striped awning over the entrance, little flags on the roof, a doorman by the door. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "manager",
+   "size": "1024x1536",
+   "prompt": "A neat hotel manager character, full body, standing straight and facing the viewer: a plum-coloured uniform with gold buttons, a small cap, a clipboard under one arm, a warm smile. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bellbots",
+   "size": "1536x1024",
+   "prompt": "Three small friendly robot bellhops in a row, wearing little pillbox caps and hotel uniforms, one carrying a suitcase, one a tray, one a stack of letters. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "desk",
+   "size": "1536x1024",
+   "prompt": "A hotel front desk seen straight on, perfectly symmetrical, with a wall of pigeonholes and hanging room keys behind it and a small bell on the counter. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "keys3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a ring holding many identical brass room keys; in the middle one shining golden key with a little sparkle; on the right a small robot bellhop proudly holding up a key. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rooms3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a brass letterbox stuffed with letters; in the middle a round meeting table with chairs around it; on the right a tall bookcase full of neat files. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "safe",
+   "size": "1024x1024",
+   "prompt": "A big open hotel safe with neat duplicate boxes on its shelves, each box with a twin beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "ropes",
+   "size": "1536x1024",
+   "prompt": "A hotel corridor seen straight on, a housekeeper closing some doors off with red velvet rope barriers. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "people3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a small crowd of hotel staff wearing name badges; in the middle a guest with a suitcase wearing a visitor badge; on the right a clerk using a machine that stamps a whole stack of cards at once. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "keycard",
+   "size": "1536x1024",
+   "prompt": "A guest holding a key card up to a door reader with a small green light, a little phone in the other hand glowing with a confirmation tick. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "phish",
+   "size": "1536x1024",
+   "prompt": "A bellhop catching a suspicious letter that dangles from a fishing hook and line, holding it away with a net. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "drill",
+   "size": "1536x1024",
+   "prompt": "Hotel staff sitting in a little class, looking at an easel that shows a picture of a letter on a fishing hook, a trainer pointing at it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "purview3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left an envelope sealed with a coloured wax seal and a ribbon tag; in the middle a filing cabinet with an hourglass on top; on the right a large magnifying glass hovering over a small robot reading a document. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "inspector",
+   "size": "1536x1024",
+   "prompt": "An inspector with a clipboard walking down a hotel corridor, closing doors that were left wide open. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "concierge",
+   "size": "1536x1024",
+   "prompt": "A friendly glowing concierge helper at a desk, with neat cables running from the desk to bookcases and filing cabinets on either side. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "badges",
+   "size": "1536x1024",
+   "prompt": "The hotel manager pinning photo ID badges onto three small robot bellhops standing in a row. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "registry",
+   "size": "1536x1024",
+   "prompt": "A big open guest book on a stand, one page stamped with a green stamp and the other with a red stamp, a small robot bellhop waiting beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "control",
+   "size": "1536x1024",
+   "prompt": "A pastel control room seen straight on, perfectly symmetrical: dials, lamps and small screens showing simple bar charts and line graphs. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A shiny brass hotel desk bell. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "manager_point",
+   "size": "1024x1536",
+   "editFrom": "manager",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the clipboard in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

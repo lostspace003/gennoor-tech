@@ -1,0 +1,30 @@
+{
+ "film": "ab650ht-s4",
+ "about": "ab650ht illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Top floor: the new staff."
+  },
+  {
+   "id": "l2",
+   "text": "First you check the hotel is ready for Copilot: nothing overshared, nothing leaking. Then you set up Copilot, its search, and the connectors that feed it."
+  },
+  {
+   "id": "l3",
+   "text": "Each agent gets an identity of its own with Microsoft Entra Agent ID, and only the access it needs."
+  },
+  {
+   "id": "l4",
+   "text": "In the agent registry you approve agents or block them, Agent 365 watches what they do, and the Copilot Control System tracks their cost, use and adoption."
+  }
+ ]
+}
