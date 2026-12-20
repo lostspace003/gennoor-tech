@@ -1,0 +1,27 @@
+{
+ "film": "sc500tp-s4",
+ "narration": "9e34598fb35db49b",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 2,
+  "l2": 3,
+  "l3": 1,
+  "l4": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Microsoft Purview spots where Copilot and other AI apps could see more than they should, like a SharePoint site shared far too widely.",
+   "heard": "Microsoft Purview, Spotsware Copilot and other AI apps could see more than they should, like a SharePoint site shared far too widely.",
+   "words_off": 2
+  }
+ ]
+}

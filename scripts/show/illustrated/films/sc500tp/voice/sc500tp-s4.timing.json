@@ -1,0 +1,464 @@
+{
+ "film": "sc500tp-s4",
+ "duration": 42.563,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Inside, the new helpers need watching too.",
+   "start": 0.25,
+   "end": 3.475,
+   "words": [
+    {
+     "w": "Inside,",
+     "start": 0.25,
+     "end": 0.79
+    },
+    {
+     "w": "the",
+     "start": 1.27,
+     "end": 1.49
+    },
+    {
+     "w": "new",
+     "start": 1.49,
+     "end": 1.71
+    },
+    {
+     "w": "helpers",
+     "start": 1.71,
+     "end": 2.15
+    },
+    {
+     "w": "need",
+     "start": 2.15,
+     "end": 2.55
+    },
+    {
+     "w": "watching",
+     "start": 2.55,
+     "end": 2.97
+    },
+    {
+     "w": "too.",
+     "start": 2.97,
+     "end": 3.29
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Microsoft Purview spots where Copilot and other AI apps could see more than they should, like a SharePoint site shared far too widely.",
+   "start": 3.825,
+   "end": 13.679,
+   "words": [
+    {
+     "w": "Microsoft",
+     "start": 3.825,
+     "end": 4.425
+    },
+    {
+     "w": "Purview",
+     "start": 4.425,
+     "end": 5.145
+    },
+    {
+     "w": "spots",
+     "start": 5.176,
+     "end": 5.458
+    },
+    {
+     "w": "where",
+     "start": 5.49,
+     "end": 5.772
+    },
+    {
+     "w": "Copilot",
+     "start": 6.085,
+     "end": 6.825
+    },
+    {
+     "w": "and",
+     "start": 6.825,
+     "end": 7.285
+    },
+    {
+     "w": "other",
+     "start": 7.285,
+     "end": 7.545
+    },
+    {
+     "w": "AI",
+     "start": 7.545,
+     "end": 7.925
+    },
+    {
+     "w": "apps",
+     "start": 7.925,
+     "end": 8.285
+    },
+    {
+     "w": "could",
+     "start": 8.285,
+     "end": 8.505
+    },
+    {
+     "w": "see",
+     "start": 8.505,
+     "end": 8.945
+    },
+    {
+     "w": "more",
+     "start": 8.945,
+     "end": 9.565
+    },
+    {
+     "w": "than",
+     "start": 9.565,
+     "end": 9.825
+    },
+    {
+     "w": "they",
+     "start": 9.825,
+     "end": 10.025
+    },
+    {
+     "w": "should,",
+     "start": 10.025,
+     "end": 10.345
+    },
+    {
+     "w": "like",
+     "start": 10.645,
+     "end": 10.865
+    },
+    {
+     "w": "a",
+     "start": 10.865,
+     "end": 11.025
+    },
+    {
+     "w": "SharePoint",
+     "start": 11.025,
+     "end": 11.525
+    },
+    {
+     "w": "site",
+     "start": 11.525,
+     "end": 11.965
+    },
+    {
+     "w": "shared",
+     "start": 11.965,
+     "end": 12.445
+    },
+    {
+     "w": "far",
+     "start": 12.445,
+     "end": 12.845
+    },
+    {
+     "w": "too",
+     "start": 12.845,
+     "end": 13.085
+    },
+    {
+     "w": "widely.",
+     "start": 13.085,
+     "end": 13.465
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Every AI agent gets an identity of its own with Microsoft Entra Agent ID, and an AI gateway with guardrails stands between the agents and their models in Microsoft Foundry.",
+   "start": 14.029,
+   "end": 28.387,
+   "words": [
+    {
+     "w": "Every",
+     "start": 14.029,
+     "end": 14.469
+    },
+    {
+     "w": "AI",
+     "start": 14.469,
+     "end": 14.989
+    },
+    {
+     "w": "agent",
+     "start": 14.989,
+     "end": 15.489
+    },
+    {
+     "w": "gets",
+     "start": 15.489,
+     "end": 16.169
+    },
+    {
+     "w": "an",
+     "start": 16.169,
+     "end": 16.389
+    },
+    {
+     "w": "identity",
+     "start": 16.389,
+     "end": 16.949
+    },
+    {
+     "w": "of",
+     "start": 16.949,
+     "end": 17.309
+    },
+    {
+     "w": "its",
+     "start": 17.309,
+     "end": 17.509
+    },
+    {
+     "w": "own",
+     "start": 17.509,
+     "end": 17.889
+    },
+    {
+     "w": "with",
+     "start": 17.889,
+     "end": 18.449
+    },
+    {
+     "w": "Microsoft",
+     "start": 18.449,
+     "end": 19.129
+    },
+    {
+     "w": "Entra",
+     "start": 19.129,
+     "end": 19.889
+    },
+    {
+     "w": "Agent",
+     "start": 19.889,
+     "end": 20.269
+    },
+    {
+     "w": "ID,",
+     "start": 20.269,
+     "end": 20.769
+    },
+    {
+     "w": "and",
+     "start": 21.269,
+     "end": 21.589
+    },
+    {
+     "w": "an",
+     "start": 21.589,
+     "end": 21.749
+    },
+    {
+     "w": "AI",
+     "start": 21.749,
+     "end": 22.209
+    },
+    {
+     "w": "gateway",
+     "start": 22.209,
+     "end": 22.789
+    },
+    {
+     "w": "with",
+     "start": 22.789,
+     "end": 23.369
+    },
+    {
+     "w": "guardrails",
+     "start": 23.369,
+     "end": 24.109
+    },
+    {
+     "w": "stands",
+     "start": 24.109,
+     "end": 24.469
+    },
+    {
+     "w": "between",
+     "start": 24.469,
+     "end": 24.889
+    },
+    {
+     "w": "the",
+     "start": 24.889,
+     "end": 25.109
+    },
+    {
+     "w": "agents",
+     "start": 25.109,
+     "end": 25.529
+    },
+    {
+     "w": "and",
+     "start": 25.529,
+     "end": 25.949
+    },
+    {
+     "w": "their",
+     "start": 25.949,
+     "end": 26.109
+    },
+    {
+     "w": "models",
+     "start": 26.109,
+     "end": 26.469
+    },
+    {
+     "w": "in",
+     "start": 26.469,
+     "end": 27.069
+    },
+    {
+     "w": "Microsoft",
+     "start": 27.069,
+     "end": 27.669
+    },
+    {
+     "w": "Foundry.",
+     "start": 27.669,
+     "end": 28.289
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Servers are reached only across Azure Bastion, and only just in time. Containers, functions and web apps are locked down, behind a web application firewall.",
+   "start": 28.737,
+   "end": 41.713,
+   "words": [
+    {
+     "w": "Servers",
+     "start": 28.737,
+     "end": 29.537
+    },
+    {
+     "w": "are",
+     "start": 29.537,
+     "end": 29.917
+    },
+    {
+     "w": "reached",
+     "start": 29.917,
+     "end": 30.237
+    },
+    {
+     "w": "only",
+     "start": 30.237,
+     "end": 30.777
+    },
+    {
+     "w": "across",
+     "start": 30.777,
+     "end": 31.277
+    },
+    {
+     "w": "Azure",
+     "start": 31.277,
+     "end": 31.957
+    },
+    {
+     "w": "Bastion,",
+     "start": 31.957,
+     "end": 32.617
+    },
+    {
+     "w": "and",
+     "start": 32.617,
+     "end": 33.057
+    },
+    {
+     "w": "only",
+     "start": 33.057,
+     "end": 33.457
+    },
+    {
+     "w": "just",
+     "start": 33.457,
+     "end": 33.777
+    },
+    {
+     "w": "in",
+     "start": 33.777,
+     "end": 34.057
+    },
+    {
+     "w": "time.",
+     "start": 34.057,
+     "end": 34.417
+    },
+    {
+     "w": "Containers,",
+     "start": 35.197,
+     "end": 35.737
+    },
+    {
+     "w": "functions",
+     "start": 36.137,
+     "end": 36.557
+    },
+    {
+     "w": "and",
+     "start": 37.157,
+     "end": 37.277
+    },
+    {
+     "w": "web",
+     "start": 37.277,
+     "end": 37.497
+    },
+    {
+     "w": "apps",
+     "start": 37.497,
+     "end": 37.937
+    },
+    {
+     "w": "are",
+     "start": 37.937,
+     "end": 38.217
+    },
+    {
+     "w": "locked",
+     "start": 38.217,
+     "end": 38.457
+    },
+    {
+     "w": "down,",
+     "start": 38.457,
+     "end": 38.937
+    },
+    {
+     "w": "behind",
+     "start": 38.937,
+     "end": 39.597
+    },
+    {
+     "w": "a",
+     "start": 39.597,
+     "end": 39.917
+    },
+    {
+     "w": "web",
+     "start": 39.917,
+     "end": 40.137
+    },
+    {
+     "w": "application",
+     "start": 40.137,
+     "end": 40.877
+    },
+    {
+     "w": "firewall.",
+     "start": 40.877,
+     "end": 41.417
+    }
+   ]
+  }
+ ]
+}
