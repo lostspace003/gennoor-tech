@@ -1,0 +1,278 @@
+{
+ "film": "gh700sp-s6",
+ "duration": 25.22,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's GH-700, a new exam, now in beta. It leads to GitHub's Agentic AI Business Professional certification, and Microsoft's official course, planned for January, runs for three days.",
+   "start": 0.25,
+   "end": 15.721,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.81
+    },
+    {
+     "w": "GH-700,",
+     "start": 0.884,
+     "end": 1.55
+    },
+    {
+     "w": "a",
+     "start": 2.29,
+     "end": 2.41
+    },
+    {
+     "w": "new",
+     "start": 2.41,
+     "end": 2.63
+    },
+    {
+     "w": "exam,",
+     "start": 2.63,
+     "end": 3.11
+    },
+    {
+     "w": "now",
+     "start": 3.11,
+     "end": 3.85
+    },
+    {
+     "w": "in",
+     "start": 3.85,
+     "end": 4.17
+    },
+    {
+     "w": "beta.",
+     "start": 4.17,
+     "end": 4.47
+    },
+    {
+     "w": "It",
+     "start": 5.43,
+     "end": 5.65
+    },
+    {
+     "w": "leads",
+     "start": 5.65,
+     "end": 5.93
+    },
+    {
+     "w": "to",
+     "start": 5.93,
+     "end": 6.21
+    },
+    {
+     "w": "GitHub's",
+     "start": 6.21,
+     "end": 6.83
+    },
+    {
+     "w": "Agentic",
+     "start": 6.83,
+     "end": 7.45
+    },
+    {
+     "w": "AI",
+     "start": 7.45,
+     "end": 7.89
+    },
+    {
+     "w": "Business",
+     "start": 7.89,
+     "end": 8.31
+    },
+    {
+     "w": "Professional",
+     "start": 8.31,
+     "end": 9.03
+    },
+    {
+     "w": "certification,",
+     "start": 9.03,
+     "end": 9.75
+    },
+    {
+     "w": "and",
+     "start": 9.75,
+     "end": 10.61
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.61,
+     "end": 11.47
+    },
+    {
+     "w": "official",
+     "start": 11.47,
+     "end": 11.73
+    },
+    {
+     "w": "course,",
+     "start": 11.73,
+     "end": 12.41
+    },
+    {
+     "w": "planned",
+     "start": 12.41,
+     "end": 13.01
+    },
+    {
+     "w": "for",
+     "start": 13.01,
+     "end": 13.29
+    },
+    {
+     "w": "January,",
+     "start": 13.29,
+     "end": 13.91
+    },
+    {
+     "w": "runs",
+     "start": 13.91,
+     "end": 14.51
+    },
+    {
+     "w": "for",
+     "start": 14.51,
+     "end": 14.83
+    },
+    {
+     "w": "three",
+     "start": 14.83,
+     "end": 15.13
+    },
+    {
+     "w": "days.",
+     "start": 15.13,
+     "end": 15.39
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 16.071,
+   "end": 24.37,
+   "words": [
+    {
+     "w": "Our",
+     "start": 16.071,
+     "end": 16.331
+    },
+    {
+     "w": "full",
+     "start": 16.331,
+     "end": 16.631
+    },
+    {
+     "w": "course",
+     "start": 16.631,
+     "end": 17.011
+    },
+    {
+     "w": "on",
+     "start": 17.011,
+     "end": 17.271
+    },
+    {
+     "w": "it",
+     "start": 17.271,
+     "end": 17.451
+    },
+    {
+     "w": "is",
+     "start": 17.451,
+     "end": 17.671
+    },
+    {
+     "w": "coming",
+     "start": 17.671,
+     "end": 17.931
+    },
+    {
+     "w": "soon",
+     "start": 17.931,
+     "end": 18.311
+    },
+    {
+     "w": "on",
+     "start": 18.311,
+     "end": 18.651
+    },
+    {
+     "w": "our",
+     "start": 18.651,
+     "end": 18.911
+    },
+    {
+     "w": "YouTube",
+     "start": 18.911,
+     "end": 19.231
+    },
+    {
+     "w": "channel.",
+     "start": 19.231,
+     "end": 19.671
+    },
+    {
+     "w": "Subscribe,",
+     "start": 20.211,
+     "end": 20.571
+    },
+    {
+     "w": "stay",
+     "start": 20.971,
+     "end": 21.231
+    },
+    {
+     "w": "tuned,",
+     "start": 21.231,
+     "end": 21.551
+    },
+    {
+     "w": "and",
+     "start": 21.551,
+     "end": 21.971
+    },
+    {
+     "w": "hit",
+     "start": 21.971,
+     "end": 22.191
+    },
+    {
+     "w": "the",
+     "start": 22.191,
+     "end": 22.391
+    },
+    {
+     "w": "bell",
+     "start": 22.391,
+     "end": 22.611
+    },
+    {
+     "w": "icon",
+     "start": 22.611,
+     "end": 22.971
+    },
+    {
+     "w": "for",
+     "start": 22.971,
+     "end": 23.311
+    },
+    {
+     "w": "early",
+     "start": 23.311,
+     "end": 23.651
+    },
+    {
+     "w": "access.",
+     "start": 23.651,
+     "end": 24.071
+    }
+   ]
+  }
+ ]
+}
