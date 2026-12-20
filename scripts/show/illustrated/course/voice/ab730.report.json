@@ -1,0 +1,68 @@
+{
+ "film": "course-ab730",
+ "narration": "7e651629dc78c4b2",
+ "lines": 15,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 3,
+  "stl2": 1,
+  "stl3": 1,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 3,
+  "a1l2": 1,
+  "a2l1": 1,
+  "a3l1": 3,
+  "a4l1": 3,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 3,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl1",
+   "text": "Picture a busy professional with forty emails, three meetings, a report due by lunch, and Copilot sitting right there in every app.",
+   "heard": "Picture a busy professional with 40 emails, 3 meetings, a report due by lunch and copilot sitting right there in every app.",
+   "words_off": 2
+  },
+  {
+   "line": "a1l1",
+   "text": "First, the basics: how Copilot keeps your organization's information private and secure, how context like Work IQ, the web or the app you're in shapes its answers, and when to use Copilot Chat, agents or Copilot Cowork.",
+   "heard": "First, the basics. How Copilot keeps your organization's information private and secure. How context like WorkIQ, the web or the app you're in, shapes its answers and when to use Copilot Chat, Agents or Copilot Cowork.",
+   "words_off": 2
+  },
+  {
+   "line": "a3l1",
+   "text": "Next, real content: connectors to reach other sources, images and charts, work across Word, Excel and PowerPoint, the Facilitator agent and Intelligent recap in meetings, and Copilot Pages for working together.",
+   "heard": "Next, real content, connectors to reach other sources, images and charts, work across Word, Excel and PowerPoint, the facilitator agent and intelligent recap in meetings and co -pilot pages for working together.",
+   "words_off": 2
+  },
+  {
+   "line": "a4l1",
+   "text": "And agents: spotting where a prebuilt agent improves a workflow, choosing prebuilt or custom, handing multi step tasks to Copilot Cowork, then reviewing its plan, progress and results, and knowing its limits.",
+   "heard": "and agents spotting where a pre -built agent improves a workflow, choosing pre -built or custom, handing multi -step tasks to co -pilot co -work, then reviewing its plan, progress and results, and knowing its limits.",
+   "words_off": 8
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B seven thirty: AI Business Professional.",
+   "heard": "The exam is AB 730, AI Business Professional.",
+   "words_off": 4
+  },
+  {
+   "line": "enl1",
+   "text": "So if you want Copilot to take real work off your plate, every single day, this is your exam.",
+   "heard": "So, if you want copilot to take real work of your plate every single day, this is your exam.",
+   "words_off": 1
+  }
+ ]
+}
