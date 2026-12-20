@@ -1,0 +1,349 @@
+{
+ "film": "ai300gh-s2",
+ "duration": 27.885,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts with the greenhouse.",
+   "start": 0.25,
+   "end": 2.161,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "starts",
+     "start": 0.43,
+     "end": 0.77
+    },
+    {
+     "w": "with",
+     "start": 0.77,
+     "end": 1.15
+    },
+    {
+     "w": "the",
+     "start": 1.15,
+     "end": 1.31
+    },
+    {
+     "w": "greenhouse.",
+     "start": 1.31,
+     "end": 1.67
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "In Azure Machine Learning, that's a workspace, with stores for your data and machines to do the growing.",
+   "start": 2.511,
+   "end": 9.725,
+   "words": [
+    {
+     "w": "In",
+     "start": 2.511,
+     "end": 2.751
+    },
+    {
+     "w": "Azure",
+     "start": 2.751,
+     "end": 3.231
+    },
+    {
+     "w": "Machine",
+     "start": 3.231,
+     "end": 3.651
+    },
+    {
+     "w": "Learning,",
+     "start": 3.651,
+     "end": 4.151
+    },
+    {
+     "w": "that's",
+     "start": 4.431,
+     "end": 5.011
+    },
+    {
+     "w": "a",
+     "start": 5.011,
+     "end": 5.131
+    },
+    {
+     "w": "workspace,",
+     "start": 5.131,
+     "end": 5.671
+    },
+    {
+     "w": "with",
+     "start": 5.981,
+     "end": 6.351
+    },
+    {
+     "w": "stores",
+     "start": 6.351,
+     "end": 6.771
+    },
+    {
+     "w": "for",
+     "start": 6.771,
+     "end": 7.111
+    },
+    {
+     "w": "your",
+     "start": 7.111,
+     "end": 7.271
+    },
+    {
+     "w": "data",
+     "start": 7.271,
+     "end": 7.591
+    },
+    {
+     "w": "and",
+     "start": 7.591,
+     "end": 8.011
+    },
+    {
+     "w": "machines",
+     "start": 8.011,
+     "end": 8.411
+    },
+    {
+     "w": "to",
+     "start": 8.411,
+     "end": 8.831
+    },
+    {
+     "w": "do",
+     "start": 8.831,
+     "end": 8.971
+    },
+    {
+     "w": "the",
+     "start": 8.971,
+     "end": 9.151
+    },
+    {
+     "w": "growing.",
+     "start": 9.151,
+     "end": 9.411
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Good seeds are shared between greenhouses through a registry.",
+   "start": 10.075,
+   "end": 14.279,
+   "words": [
+    {
+     "w": "Good",
+     "start": 10.075,
+     "end": 10.335
+    },
+    {
+     "w": "seeds",
+     "start": 10.335,
+     "end": 10.775
+    },
+    {
+     "w": "are",
+     "start": 10.775,
+     "end": 11.015
+    },
+    {
+     "w": "shared",
+     "start": 11.015,
+     "end": 11.395
+    },
+    {
+     "w": "between",
+     "start": 11.395,
+     "end": 11.795
+    },
+    {
+     "w": "greenhouses",
+     "start": 11.795,
+     "end": 12.655
+    },
+    {
+     "w": "through",
+     "start": 12.655,
+     "end": 13.275
+    },
+    {
+     "w": "a",
+     "start": 13.275,
+     "end": 13.495
+    },
+    {
+     "w": "registry.",
+     "start": 13.495,
+     "end": 13.915
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And you never build a greenhouse by hand: a Bicep file and the Azure command line describe it, and a GitHub Actions workflow builds it, the same way every time.",
+   "start": 14.629,
+   "end": 27.035,
+   "words": [
+    {
+     "w": "And",
+     "start": 14.629,
+     "end": 14.789
+    },
+    {
+     "w": "you",
+     "start": 14.789,
+     "end": 14.909
+    },
+    {
+     "w": "never",
+     "start": 14.909,
+     "end": 15.249
+    },
+    {
+     "w": "build",
+     "start": 15.249,
+     "end": 15.609
+    },
+    {
+     "w": "a",
+     "start": 15.609,
+     "end": 15.789
+    },
+    {
+     "w": "greenhouse",
+     "start": 15.789,
+     "end": 16.209
+    },
+    {
+     "w": "by",
+     "start": 16.209,
+     "end": 16.549
+    },
+    {
+     "w": "hand:",
+     "start": 16.549,
+     "end": 16.989
+    },
+    {
+     "w": "a",
+     "start": 17.289,
+     "end": 17.329
+    },
+    {
+     "w": "Bicep",
+     "start": 17.329,
+     "end": 17.849
+    },
+    {
+     "w": "file",
+     "start": 17.849,
+     "end": 18.189
+    },
+    {
+     "w": "and",
+     "start": 18.189,
+     "end": 18.749
+    },
+    {
+     "w": "the",
+     "start": 18.749,
+     "end": 18.889
+    },
+    {
+     "w": "Azure",
+     "start": 18.889,
+     "end": 19.269
+    },
+    {
+     "w": "command",
+     "start": 19.269,
+     "end": 19.649
+    },
+    {
+     "w": "line",
+     "start": 19.649,
+     "end": 19.949
+    },
+    {
+     "w": "describe",
+     "start": 19.949,
+     "end": 20.389
+    },
+    {
+     "w": "it,",
+     "start": 20.389,
+     "end": 20.769
+    },
+    {
+     "w": "and",
+     "start": 21.129,
+     "end": 21.269
+    },
+    {
+     "w": "a",
+     "start": 21.269,
+     "end": 21.409
+    },
+    {
+     "w": "GitHub",
+     "start": 21.409,
+     "end": 21.709
+    },
+    {
+     "w": "Actions",
+     "start": 21.709,
+     "end": 22.229
+    },
+    {
+     "w": "workflow",
+     "start": 22.229,
+     "end": 22.809
+    },
+    {
+     "w": "builds",
+     "start": 22.809,
+     "end": 23.309
+    },
+    {
+     "w": "it,",
+     "start": 23.309,
+     "end": 23.749
+    },
+    {
+     "w": "the",
+     "start": 25.109,
+     "end": 25.409
+    },
+    {
+     "w": "same",
+     "start": 25.409,
+     "end": 25.649
+    },
+    {
+     "w": "way",
+     "start": 25.649,
+     "end": 26.009
+    },
+    {
+     "w": "every",
+     "start": 26.009,
+     "end": 26.429
+    },
+    {
+     "w": "time.",
+     "start": 26.429,
+     "end": 26.789
+    }
+   ]
+  }
+ ]
+}
