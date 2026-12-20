@@ -1,0 +1,34 @@
+{
+ "film": "bank-full-s2",
+ "narration": "3cd3d1d193d464d2",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s2l1": 1,
+  "s2l2": 1,
+  "s2l3": 3,
+  "s2l4": 3,
+  "s2l5": 1
+ },
+ "imperfect": [
+  {
+   "line": "s2l3",
+   "text": "Eighty-eight crore went out of the account of a state rural roads scheme, and three and a half crore out of the cricket board's account.",
+   "heard": "88 crore went out of the account of a state rural road scheme and 3 .5 crore out of the cricket board's account.",
+   "words_off": 7
+  },
+  {
+   "line": "s2l4",
+   "text": "Reports say the money was then spread across nearly eleven hundred other accounts.",
+   "heard": "Reports say the money was then spread across nearly 1100 other accounts.",
+   "words_off": 2
+  }
+ ]
+}
