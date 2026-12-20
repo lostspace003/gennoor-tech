@@ -1,0 +1,243 @@
+{
+ "film": "dp420cs-s1",
+ "duration": 22.102,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Picture an app used all over the world: millions of people asking at once, and an AI that must answer every one, instantly, from the right data.",
+   "start": 0.25,
+   "end": 10.759,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "an",
+     "start": 0.61,
+     "end": 0.87
+    },
+    {
+     "w": "app",
+     "start": 0.87,
+     "end": 1.21
+    },
+    {
+     "w": "used",
+     "start": 1.21,
+     "end": 1.67
+    },
+    {
+     "w": "all",
+     "start": 1.67,
+     "end": 2.03
+    },
+    {
+     "w": "over",
+     "start": 2.03,
+     "end": 2.27
+    },
+    {
+     "w": "the",
+     "start": 2.27,
+     "end": 2.41
+    },
+    {
+     "w": "world:",
+     "start": 2.41,
+     "end": 2.83
+    },
+    {
+     "w": "millions",
+     "start": 3.39,
+     "end": 3.61
+    },
+    {
+     "w": "of",
+     "start": 3.61,
+     "end": 3.95
+    },
+    {
+     "w": "people",
+     "start": 3.95,
+     "end": 4.29
+    },
+    {
+     "w": "asking",
+     "start": 4.29,
+     "end": 4.71
+    },
+    {
+     "w": "at",
+     "start": 4.71,
+     "end": 5.01
+    },
+    {
+     "w": "once,",
+     "start": 5.01,
+     "end": 5.39
+    },
+    {
+     "w": "and",
+     "start": 5.39,
+     "end": 5.97
+    },
+    {
+     "w": "an",
+     "start": 5.97,
+     "end": 6.11
+    },
+    {
+     "w": "AI",
+     "start": 6.11,
+     "end": 6.51
+    },
+    {
+     "w": "that",
+     "start": 6.51,
+     "end": 6.81
+    },
+    {
+     "w": "must",
+     "start": 6.81,
+     "end": 7.05
+    },
+    {
+     "w": "answer",
+     "start": 7.05,
+     "end": 7.61
+    },
+    {
+     "w": "every",
+     "start": 7.632,
+     "end": 7.83
+    },
+    {
+     "w": "one,",
+     "start": 7.852,
+     "end": 8.05
+    },
+    {
+     "w": "instantly,",
+     "start": 8.27,
+     "end": 9.03
+    },
+    {
+     "w": "from",
+     "start": 9.55,
+     "end": 9.77
+    },
+    {
+     "w": "the",
+     "start": 9.77,
+     "end": 9.95
+    },
+    {
+     "w": "right",
+     "start": 9.95,
+     "end": 10.17
+    },
+    {
+     "w": "data.",
+     "start": 10.17,
+     "end": 10.57
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Building that on Azure Cosmos DB is Microsoft's exam DP-420, for the Azure Cosmos DB AI Developer.",
+   "start": 11.109,
+   "end": 21.252,
+   "words": [
+    {
+     "w": "Building",
+     "start": 11.109,
+     "end": 11.529
+    },
+    {
+     "w": "that",
+     "start": 11.529,
+     "end": 11.829
+    },
+    {
+     "w": "on",
+     "start": 11.829,
+     "end": 12.129
+    },
+    {
+     "w": "Azure",
+     "start": 12.129,
+     "end": 12.529
+    },
+    {
+     "w": "Cosmos",
+     "start": 12.529,
+     "end": 13.029
+    },
+    {
+     "w": "DB",
+     "start": 13.029,
+     "end": 13.549
+    },
+    {
+     "w": "is",
+     "start": 13.549,
+     "end": 14.309
+    },
+    {
+     "w": "Microsoft's",
+     "start": 14.309,
+     "end": 15.189
+    },
+    {
+     "w": "exam",
+     "start": 15.189,
+     "end": 15.589
+    },
+    {
+     "w": "DP-420,",
+     "start": 15.589,
+     "end": 17.249
+    },
+    {
+     "w": "for",
+     "start": 17.249,
+     "end": 18.089
+    },
+    {
+     "w": "the",
+     "start": 18.089,
+     "end": 18.249
+    },
+    {
+     "w": "Azure",
+     "start": 18.249,
+     "end": 18.649
+    },
+    {
+     "w": "Cosmos",
+     "start": 18.649,
+     "end": 19.189
+    },
+    {
+     "w": "DB",
+     "start": 19.189,
+     "end": 19.749
+    },
+    {
+     "w": "AI",
+     "start": 19.749,
+     "end": 20.449
+    },
+    {
+     "w": "Developer.",
+     "start": 20.449,
+     "end": 20.809
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "film": "dp420cs-s1",
+ "narration": "0341db8ecfb17d10",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "Picture an app used all over the world: millions of people asking at once, and an AI that must answer every one, instantly, from the right data.",
+   "heard": "Picture an app used all over the world, millions of people asking at once and an AI that must answer everyone instantly, from the right data.",
+   "words_off": 2
+  },
+  {
+   "line": "l2",
+   "text": "Building that on Azure Cosmos DB is Microsoft's exam DP-420, for the Azure Cosmos DB AI Developer.",
+   "heard": "Building that on Azure Cosmos DB is Microsoft's exam DP420 for the Azure Cosmos DB AI Developer.",
+   "words_off": 2
+  }
+ ]
+}
