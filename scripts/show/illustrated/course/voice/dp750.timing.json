@@ -1,0 +1,1524 @@
+{
+ "film": "course-dp750",
+ "duration": 160.486,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company with data pouring in every second: orders, sensors, clicks, and files from a dozen systems.",
+   "start": 0.7,
+   "end": 10.33,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.12
+    },
+    {
+     "w": "a",
+     "start": 1.12,
+     "end": 1.46
+    },
+    {
+     "w": "company",
+     "start": 1.46,
+     "end": 1.9
+    },
+    {
+     "w": "with",
+     "start": 1.9,
+     "end": 2.34
+    },
+    {
+     "w": "data",
+     "start": 2.34,
+     "end": 2.74
+    },
+    {
+     "w": "pouring",
+     "start": 2.74,
+     "end": 3.22
+    },
+    {
+     "w": "in",
+     "start": 3.22,
+     "end": 3.62
+    },
+    {
+     "w": "every",
+     "start": 3.62,
+     "end": 4.06
+    },
+    {
+     "w": "second:",
+     "start": 4.06,
+     "end": 4.56
+    },
+    {
+     "w": "orders,",
+     "start": 5.22,
+     "end": 5.6
+    },
+    {
+     "w": "sensors,",
+     "start": 6.16,
+     "end": 6.54
+    },
+    {
+     "w": "clicks,",
+     "start": 7.12,
+     "end": 7.32
+    },
+    {
+     "w": "and",
+     "start": 7.32,
+     "end": 7.96
+    },
+    {
+     "w": "files",
+     "start": 7.96,
+     "end": 8.48
+    },
+    {
+     "w": "from",
+     "start": 8.48,
+     "end": 8.9
+    },
+    {
+     "w": "a",
+     "start": 8.9,
+     "end": 9.06
+    },
+    {
+     "w": "dozen",
+     "start": 9.06,
+     "end": 9.32
+    },
+    {
+     "w": "systems.",
+     "start": 9.32,
+     "end": 9.92
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "The analysts want clean tables by morning, the AI team wants fresh data now, and the auditors want to know who touched what.",
+   "start": 10.68,
+   "end": 19.744,
+   "words": [
+    {
+     "w": "The",
+     "start": 10.68,
+     "end": 10.92
+    },
+    {
+     "w": "analysts",
+     "start": 10.92,
+     "end": 11.4
+    },
+    {
+     "w": "want",
+     "start": 11.4,
+     "end": 11.94
+    },
+    {
+     "w": "clean",
+     "start": 11.94,
+     "end": 12.36
+    },
+    {
+     "w": "tables",
+     "start": 12.36,
+     "end": 12.84
+    },
+    {
+     "w": "by",
+     "start": 12.84,
+     "end": 13.12
+    },
+    {
+     "w": "morning,",
+     "start": 13.12,
+     "end": 13.48
+    },
+    {
+     "w": "the",
+     "start": 14.0,
+     "end": 14.24
+    },
+    {
+     "w": "AI",
+     "start": 14.24,
+     "end": 14.66
+    },
+    {
+     "w": "team",
+     "start": 14.66,
+     "end": 15.04
+    },
+    {
+     "w": "wants",
+     "start": 15.04,
+     "end": 15.42
+    },
+    {
+     "w": "fresh",
+     "start": 15.42,
+     "end": 15.76
+    },
+    {
+     "w": "data",
+     "start": 15.76,
+     "end": 16.14
+    },
+    {
+     "w": "now,",
+     "start": 16.14,
+     "end": 16.54
+    },
+    {
+     "w": "and",
+     "start": 17.0,
+     "end": 17.08
+    },
+    {
+     "w": "the",
+     "start": 17.08,
+     "end": 17.22
+    },
+    {
+     "w": "auditors",
+     "start": 17.22,
+     "end": 17.72
+    },
+    {
+     "w": "want",
+     "start": 17.72,
+     "end": 18.08
+    },
+    {
+     "w": "to",
+     "start": 18.08,
+     "end": 18.24
+    },
+    {
+     "w": "know",
+     "start": 18.24,
+     "end": 18.44
+    },
+    {
+     "w": "who",
+     "start": 18.44,
+     "end": 18.76
+    },
+    {
+     "w": "touched",
+     "start": 18.76,
+     "end": 19.12
+    },
+    {
+     "w": "what.",
+     "start": 19.12,
+     "end": 19.52
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Building those pipelines on Azure Databricks is the job, and Microsoft's exam DP-750 is built for it.",
+   "start": 20.094,
+   "end": 28.385,
+   "words": [
+    {
+     "w": "Building",
+     "start": 20.094,
+     "end": 20.454
+    },
+    {
+     "w": "those",
+     "start": 20.454,
+     "end": 20.774
+    },
+    {
+     "w": "pipelines",
+     "start": 20.774,
+     "end": 21.274
+    },
+    {
+     "w": "on",
+     "start": 21.274,
+     "end": 21.654
+    },
+    {
+     "w": "Azure",
+     "start": 21.654,
+     "end": 22.014
+    },
+    {
+     "w": "Databricks",
+     "start": 22.014,
+     "end": 22.594
+    },
+    {
+     "w": "is",
+     "start": 22.594,
+     "end": 22.974
+    },
+    {
+     "w": "the",
+     "start": 22.974,
+     "end": 23.174
+    },
+    {
+     "w": "job,",
+     "start": 23.174,
+     "end": 23.474
+    },
+    {
+     "w": "and",
+     "start": 23.474,
+     "end": 24.074
+    },
+    {
+     "w": "Microsoft's",
+     "start": 24.074,
+     "end": 24.914
+    },
+    {
+     "w": "exam",
+     "start": 24.914,
+     "end": 25.294
+    },
+    {
+     "w": "DP-750",
+     "start": 25.294,
+     "end": 26.854
+    },
+    {
+     "w": "is",
+     "start": 26.854,
+     "end": 27.474
+    },
+    {
+     "w": "built",
+     "start": 27.474,
+     "end": 27.734
+    },
+    {
+     "w": "for",
+     "start": 27.734,
+     "end": 28.014
+    },
+    {
+     "w": "it.",
+     "start": 28.014,
+     "end": 28.234
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say data engineering is just moving files.",
+   "start": 29.185,
+   "end": 32.896,
+   "words": [
+    {
+     "w": "People",
+     "start": 29.185,
+     "end": 29.485
+    },
+    {
+     "w": "say",
+     "start": 29.485,
+     "end": 29.805
+    },
+    {
+     "w": "data",
+     "start": 29.805,
+     "end": 30.225
+    },
+    {
+     "w": "engineering",
+     "start": 30.225,
+     "end": 30.805
+    },
+    {
+     "w": "is",
+     "start": 30.805,
+     "end": 31.265
+    },
+    {
+     "w": "just",
+     "start": 31.265,
+     "end": 31.605
+    },
+    {
+     "w": "moving",
+     "start": 31.605,
+     "end": 32.045
+    },
+    {
+     "w": "files.",
+     "start": 32.045,
+     "end": 32.505
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: the environment, governance with Unity Catalog, preparing and processing data, and deploying and maintaining pipelines.",
+   "start": 33.246,
+   "end": 45.747,
+   "words": [
+    {
+     "w": "In",
+     "start": 33.246,
+     "end": 33.446
+    },
+    {
+     "w": "reality,",
+     "start": 33.446,
+     "end": 33.926
+    },
+    {
+     "w": "it",
+     "start": 34.386,
+     "end": 34.586
+    },
+    {
+     "w": "carries",
+     "start": 34.586,
+     "end": 35.006
+    },
+    {
+     "w": "four",
+     "start": 35.006,
+     "end": 35.406
+    },
+    {
+     "w": "pieces:",
+     "start": 35.406,
+     "end": 35.906
+    },
+    {
+     "w": "the",
+     "start": 36.606,
+     "end": 36.666
+    },
+    {
+     "w": "environment,",
+     "start": 36.666,
+     "end": 37.346
+    },
+    {
+     "w": "governance",
+     "start": 37.986,
+     "end": 38.326
+    },
+    {
+     "w": "with",
+     "start": 38.326,
+     "end": 39.006
+    },
+    {
+     "w": "Unity",
+     "start": 39.006,
+     "end": 39.486
+    },
+    {
+     "w": "Catalog,",
+     "start": 39.486,
+     "end": 40.026
+    },
+    {
+     "w": "preparing",
+     "start": 40.746,
+     "end": 41.286
+    },
+    {
+     "w": "and",
+     "start": 41.286,
+     "end": 41.646
+    },
+    {
+     "w": "processing",
+     "start": 41.646,
+     "end": 42.086
+    },
+    {
+     "w": "data,",
+     "start": 42.086,
+     "end": 42.526
+    },
+    {
+     "w": "and",
+     "start": 43.306,
+     "end": 43.366
+    },
+    {
+     "w": "deploying",
+     "start": 43.366,
+     "end": 43.806
+    },
+    {
+     "w": "and",
+     "start": 43.806,
+     "end": 44.166
+    },
+    {
+     "w": "maintaining",
+     "start": 44.166,
+     "end": 44.686
+    },
+    {
+     "w": "pipelines.",
+     "start": 44.686,
+     "end": 45.326
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the environment: choosing job, serverless or classic compute, autoscaling and Photon acceleration, and creating catalogs, schemas, tables and views in Unity Catalog.",
+   "start": 46.547,
+   "end": 60.634,
+   "words": [
+    {
+     "w": "First,",
+     "start": 46.547,
+     "end": 47.047
+    },
+    {
+     "w": "the",
+     "start": 47.527,
+     "end": 47.627
+    },
+    {
+     "w": "environment:",
+     "start": 47.627,
+     "end": 48.247
+    },
+    {
+     "w": "choosing",
+     "start": 48.827,
+     "end": 49.267
+    },
+    {
+     "w": "job,",
+     "start": 49.267,
+     "end": 49.687
+    },
+    {
+     "w": "serverless",
+     "start": 50.247,
+     "end": 50.747
+    },
+    {
+     "w": "or",
+     "start": 50.747,
+     "end": 51.107
+    },
+    {
+     "w": "classic",
+     "start": 51.107,
+     "end": 51.527
+    },
+    {
+     "w": "compute,",
+     "start": 51.527,
+     "end": 52.147
+    },
+    {
+     "w": "autoscaling",
+     "start": 52.747,
+     "end": 53.347
+    },
+    {
+     "w": "and",
+     "start": 53.347,
+     "end": 53.747
+    },
+    {
+     "w": "Photon",
+     "start": 53.747,
+     "end": 54.107
+    },
+    {
+     "w": "acceleration,",
+     "start": 54.107,
+     "end": 54.847
+    },
+    {
+     "w": "and",
+     "start": 55.607,
+     "end": 55.667
+    },
+    {
+     "w": "creating",
+     "start": 55.667,
+     "end": 56.127
+    },
+    {
+     "w": "catalogs,",
+     "start": 56.127,
+     "end": 56.927
+    },
+    {
+     "w": "schemas,",
+     "start": 57.227,
+     "end": 57.587
+    },
+    {
+     "w": "tables",
+     "start": 57.847,
+     "end": 58.027
+    },
+    {
+     "w": "and",
+     "start": 58.487,
+     "end": 58.567
+    },
+    {
+     "w": "views",
+     "start": 58.567,
+     "end": 58.907
+    },
+    {
+     "w": "in",
+     "start": 58.907,
+     "end": 59.367
+    },
+    {
+     "w": "Unity",
+     "start": 59.367,
+     "end": 59.807
+    },
+    {
+     "w": "Catalog.",
+     "start": 59.807,
+     "end": 60.187
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then governance: granting privileges, row and column level security, attribute based access control with tags, data lineage and audit logs, and secure Delta Sharing.",
+   "start": 61.434,
+   "end": 74.27,
+   "words": [
+    {
+     "w": "Then",
+     "start": 61.434,
+     "end": 61.714
+    },
+    {
+     "w": "governance:",
+     "start": 61.714,
+     "end": 62.254
+    },
+    {
+     "w": "granting",
+     "start": 62.794,
+     "end": 63.094
+    },
+    {
+     "w": "privileges,",
+     "start": 63.094,
+     "end": 63.814
+    },
+    {
+     "w": "row",
+     "start": 64.694,
+     "end": 64.734
+    },
+    {
+     "w": "and",
+     "start": 64.734,
+     "end": 64.974
+    },
+    {
+     "w": "column",
+     "start": 64.974,
+     "end": 65.314
+    },
+    {
+     "w": "level",
+     "start": 65.314,
+     "end": 65.534
+    },
+    {
+     "w": "security,",
+     "start": 65.534,
+     "end": 66.334
+    },
+    {
+     "w": "attribute",
+     "start": 67.114,
+     "end": 67.494
+    },
+    {
+     "w": "based",
+     "start": 67.494,
+     "end": 67.854
+    },
+    {
+     "w": "access",
+     "start": 67.854,
+     "end": 68.414
+    },
+    {
+     "w": "control",
+     "start": 68.414,
+     "end": 68.934
+    },
+    {
+     "w": "with",
+     "start": 68.934,
+     "end": 69.234
+    },
+    {
+     "w": "tags,",
+     "start": 69.234,
+     "end": 69.614
+    },
+    {
+     "w": "data",
+     "start": 70.374,
+     "end": 70.434
+    },
+    {
+     "w": "lineage",
+     "start": 70.434,
+     "end": 70.814
+    },
+    {
+     "w": "and",
+     "start": 70.814,
+     "end": 71.514
+    },
+    {
+     "w": "audit",
+     "start": 71.514,
+     "end": 71.854
+    },
+    {
+     "w": "logs,",
+     "start": 71.854,
+     "end": 72.194
+    },
+    {
+     "w": "and",
+     "start": 72.194,
+     "end": 72.694
+    },
+    {
+     "w": "secure",
+     "start": 72.694,
+     "end": 73.194
+    },
+    {
+     "w": "Delta",
+     "start": 73.194,
+     "end": 73.614
+    },
+    {
+     "w": "Sharing.",
+     "start": 73.614,
+     "end": 73.954
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the data itself: ingesting with Lakeflow Connect, notebooks or Azure Data Factory, streaming from Event Hubs, Lakeflow Spark Declarative Pipelines with Auto Loader, liquid clustering, slowly changing dimensions, and data quality expectations.",
+   "start": 75.07,
+   "end": 96.374,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 75.07,
+     "end": 75.51
+    },
+    {
+     "w": "the",
+     "start": 75.97,
+     "end": 76.05
+    },
+    {
+     "w": "data",
+     "start": 76.05,
+     "end": 76.39
+    },
+    {
+     "w": "itself:",
+     "start": 76.39,
+     "end": 76.97
+    },
+    {
+     "w": "ingesting",
+     "start": 77.49,
+     "end": 78.21
+    },
+    {
+     "w": "with",
+     "start": 78.21,
+     "end": 78.41
+    },
+    {
+     "w": "Lakeflow",
+     "start": 78.41,
+     "end": 78.97
+    },
+    {
+     "w": "Connect,",
+     "start": 78.97,
+     "end": 79.35
+    },
+    {
+     "w": "notebooks",
+     "start": 80.05,
+     "end": 80.45
+    },
+    {
+     "w": "or",
+     "start": 80.45,
+     "end": 81.11
+    },
+    {
+     "w": "Azure",
+     "start": 81.11,
+     "end": 81.59
+    },
+    {
+     "w": "Data",
+     "start": 81.59,
+     "end": 81.87
+    },
+    {
+     "w": "Factory,",
+     "start": 81.87,
+     "end": 82.47
+    },
+    {
+     "w": "streaming",
+     "start": 83.09,
+     "end": 83.51
+    },
+    {
+     "w": "from",
+     "start": 83.51,
+     "end": 83.87
+    },
+    {
+     "w": "Event",
+     "start": 83.87,
+     "end": 84.31
+    },
+    {
+     "w": "Hubs,",
+     "start": 84.31,
+     "end": 85.11
+    },
+    {
+     "w": "Lakeflow",
+     "start": 85.67,
+     "end": 86.11
+    },
+    {
+     "w": "Spark",
+     "start": 86.11,
+     "end": 86.51
+    },
+    {
+     "w": "Declarative",
+     "start": 86.51,
+     "end": 87.27
+    },
+    {
+     "w": "Pipelines",
+     "start": 87.27,
+     "end": 87.85
+    },
+    {
+     "w": "with",
+     "start": 88.75,
+     "end": 88.91
+    },
+    {
+     "w": "Auto",
+     "start": 88.91,
+     "end": 89.27
+    },
+    {
+     "w": "Loader,",
+     "start": 89.27,
+     "end": 89.93
+    },
+    {
+     "w": "liquid",
+     "start": 90.45,
+     "end": 90.73
+    },
+    {
+     "w": "clustering,",
+     "start": 90.73,
+     "end": 91.39
+    },
+    {
+     "w": "slowly",
+     "start": 91.99,
+     "end": 92.25
+    },
+    {
+     "w": "changing",
+     "start": 92.25,
+     "end": 92.79
+    },
+    {
+     "w": "dimensions,",
+     "start": 92.79,
+     "end": 93.39
+    },
+    {
+     "w": "and",
+     "start": 94.17,
+     "end": 94.25
+    },
+    {
+     "w": "data",
+     "start": 94.25,
+     "end": 94.53
+    },
+    {
+     "w": "quality",
+     "start": 94.53,
+     "end": 95.01
+    },
+    {
+     "w": "expectations.",
+     "start": 95.01,
+     "end": 95.73
+    }
+   ]
+  },
+  {
+   "id": "a4l1",
+   "text": "And running it for real: scheduling Lakeflow Jobs with alerts, Git branches and pull requests, Declarative Automation Bundles deployed with the Databricks command line, fixing skew, spill and shuffle with the Spark UI, and tuning Delta tables.",
+   "start": 97.174,
+   "end": 114.658,
+   "words": [
+    {
+     "w": "And",
+     "start": 97.174,
+     "end": 97.434
+    },
+    {
+     "w": "running",
+     "start": 97.434,
+     "end": 97.754
+    },
+    {
+     "w": "it",
+     "start": 97.754,
+     "end": 97.954
+    },
+    {
+     "w": "for",
+     "start": 97.954,
+     "end": 98.154
+    },
+    {
+     "w": "real:",
+     "start": 98.154,
+     "end": 98.494
+    },
+    {
+     "w": "scheduling",
+     "start": 98.994,
+     "end": 99.394
+    },
+    {
+     "w": "Lakeflow",
+     "start": 99.394,
+     "end": 100.074
+    },
+    {
+     "w": "Jobs",
+     "start": 100.074,
+     "end": 100.434
+    },
+    {
+     "w": "with",
+     "start": 100.434,
+     "end": 100.814
+    },
+    {
+     "w": "alerts,",
+     "start": 100.814,
+     "end": 101.274
+    },
+    {
+     "w": "Git",
+     "start": 101.954,
+     "end": 101.994
+    },
+    {
+     "w": "branches",
+     "start": 101.994,
+     "end": 102.414
+    },
+    {
+     "w": "and",
+     "start": 102.414,
+     "end": 102.874
+    },
+    {
+     "w": "pull",
+     "start": 102.874,
+     "end": 103.074
+    },
+    {
+     "w": "requests,",
+     "start": 103.074,
+     "end": 103.634
+    },
+    {
+     "w": "Declarative",
+     "start": 104.234,
+     "end": 104.794
+    },
+    {
+     "w": "Automation",
+     "start": 104.794,
+     "end": 105.334
+    },
+    {
+     "w": "Bundles",
+     "start": 105.334,
+     "end": 105.814
+    },
+    {
+     "w": "deployed",
+     "start": 105.814,
+     "end": 106.334
+    },
+    {
+     "w": "with",
+     "start": 106.334,
+     "end": 106.994
+    },
+    {
+     "w": "the",
+     "start": 106.994,
+     "end": 107.194
+    },
+    {
+     "w": "Databricks",
+     "start": 107.194,
+     "end": 107.714
+    },
+    {
+     "w": "command",
+     "start": 107.714,
+     "end": 108.094
+    },
+    {
+     "w": "line,",
+     "start": 108.094,
+     "end": 108.494
+    },
+    {
+     "w": "fixing",
+     "start": 108.974,
+     "end": 109.254
+    },
+    {
+     "w": "skew,",
+     "start": 109.254,
+     "end": 109.734
+    },
+    {
+     "w": "spill",
+     "start": 110.014,
+     "end": 110.294
+    },
+    {
+     "w": "and",
+     "start": 110.294,
+     "end": 110.654
+    },
+    {
+     "w": "shuffle",
+     "start": 110.654,
+     "end": 110.974
+    },
+    {
+     "w": "with",
+     "start": 110.974,
+     "end": 111.594
+    },
+    {
+     "w": "the",
+     "start": 111.594,
+     "end": 111.774
+    },
+    {
+     "w": "Spark",
+     "start": 111.774,
+     "end": 112.054
+    },
+    {
+     "w": "UI,",
+     "start": 112.054,
+     "end": 112.494
+    },
+    {
+     "w": "and",
+     "start": 112.494,
+     "end": 113.114
+    },
+    {
+     "w": "tuning",
+     "start": 113.114,
+     "end": 113.494
+    },
+    {
+     "w": "Delta",
+     "start": 113.494,
+     "end": 113.894
+    },
+    {
+     "w": "tables.",
+     "start": 113.894,
+     "end": 114.274
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is D P seven fifty: Implementing Data Engineering Solutions Using Azure Databricks.",
+   "start": 115.458,
+   "end": 124.523,
+   "words": [
+    {
+     "w": "The",
+     "start": 115.458,
+     "end": 115.678
+    },
+    {
+     "w": "exam",
+     "start": 115.678,
+     "end": 116.098
+    },
+    {
+     "w": "is",
+     "start": 116.098,
+     "end": 116.578
+    },
+    {
+     "w": "D",
+     "start": 116.633,
+     "end": 117.126
+    },
+    {
+     "w": "P",
+     "start": 117.181,
+     "end": 117.674
+    },
+    {
+     "w": "seven",
+     "start": 117.729,
+     "end": 118.222
+    },
+    {
+     "w": "fifty:",
+     "start": 118.277,
+     "end": 118.77
+    },
+    {
+     "w": "Implementing",
+     "start": 119.318,
+     "end": 120.058
+    },
+    {
+     "w": "Data",
+     "start": 120.058,
+     "end": 120.298
+    },
+    {
+     "w": "Engineering",
+     "start": 120.298,
+     "end": 121.018
+    },
+    {
+     "w": "Solutions",
+     "start": 121.018,
+     "end": 121.678
+    },
+    {
+     "w": "Using",
+     "start": 121.678,
+     "end": 123.118
+    },
+    {
+     "w": "Azure",
+     "start": 123.118,
+     "end": 123.618
+    },
+    {
+     "w": "Databricks.",
+     "start": 123.618,
+     "end": 124.258
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Azure Databricks Data Engineer Associate certification.",
+   "start": 124.873,
+   "end": 130.817,
+   "words": [
+    {
+     "w": "It",
+     "start": 124.873,
+     "end": 125.073
+    },
+    {
+     "w": "leads",
+     "start": 125.073,
+     "end": 125.433
+    },
+    {
+     "w": "to",
+     "start": 125.433,
+     "end": 125.773
+    },
+    {
+     "w": "Microsoft's",
+     "start": 125.773,
+     "end": 126.633
+    },
+    {
+     "w": "Azure",
+     "start": 126.633,
+     "end": 127.013
+    },
+    {
+     "w": "Databricks",
+     "start": 127.013,
+     "end": 127.813
+    },
+    {
+     "w": "Data",
+     "start": 127.813,
+     "end": 128.473
+    },
+    {
+     "w": "Engineer",
+     "start": 128.473,
+     "end": 129.073
+    },
+    {
+     "w": "Associate",
+     "start": 129.073,
+     "end": 129.813
+    },
+    {
+     "w": "certification.",
+     "start": 129.813,
+     "end": 130.353
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "start": 131.167,
+   "end": 135.401,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 131.167,
+     "end": 132.347
+    },
+    {
+     "w": "official",
+     "start": 132.347,
+     "end": 132.447
+    },
+    {
+     "w": "course",
+     "start": 132.447,
+     "end": 133.047
+    },
+    {
+     "w": "for",
+     "start": 133.047,
+     "end": 133.347
+    },
+    {
+     "w": "it",
+     "start": 133.347,
+     "end": 133.607
+    },
+    {
+     "w": "runs",
+     "start": 133.607,
+     "end": 134.127
+    },
+    {
+     "w": "for",
+     "start": 134.127,
+     "end": 134.507
+    },
+    {
+     "w": "four",
+     "start": 134.507,
+     "end": 134.787
+    },
+    {
+     "w": "days.",
+     "start": 134.787,
+     "end": 135.067
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who turns a flood of raw data into something people can trust, this is your exam.",
+   "start": 136.201,
+   "end": 144.487,
+   "words": [
+    {
+     "w": "So",
+     "start": 136.201,
+     "end": 136.581
+    },
+    {
+     "w": "if",
+     "start": 136.881,
+     "end": 137.121
+    },
+    {
+     "w": "you're",
+     "start": 137.121,
+     "end": 137.401
+    },
+    {
+     "w": "the",
+     "start": 137.401,
+     "end": 137.521
+    },
+    {
+     "w": "one",
+     "start": 137.521,
+     "end": 137.801
+    },
+    {
+     "w": "who",
+     "start": 137.801,
+     "end": 138.301
+    },
+    {
+     "w": "turns",
+     "start": 138.301,
+     "end": 138.641
+    },
+    {
+     "w": "a",
+     "start": 138.641,
+     "end": 138.861
+    },
+    {
+     "w": "flood",
+     "start": 138.861,
+     "end": 139.141
+    },
+    {
+     "w": "of",
+     "start": 139.141,
+     "end": 139.341
+    },
+    {
+     "w": "raw",
+     "start": 139.341,
+     "end": 139.641
+    },
+    {
+     "w": "data",
+     "start": 139.641,
+     "end": 140.061
+    },
+    {
+     "w": "into",
+     "start": 140.061,
+     "end": 140.661
+    },
+    {
+     "w": "something",
+     "start": 140.661,
+     "end": 141.081
+    },
+    {
+     "w": "people",
+     "start": 141.081,
+     "end": 141.441
+    },
+    {
+     "w": "can",
+     "start": 141.441,
+     "end": 141.741
+    },
+    {
+     "w": "trust,",
+     "start": 141.741,
+     "end": 142.201
+    },
+    {
+     "w": "this",
+     "start": 142.761,
+     "end": 143.101
+    },
+    {
+     "w": "is",
+     "start": 143.101,
+     "end": 143.521
+    },
+    {
+     "w": "your",
+     "start": 143.521,
+     "end": 143.741
+    },
+    {
+     "w": "exam.",
+     "start": 143.741,
+     "end": 144.161
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 144.837,
+   "end": 153.136,
+   "words": [
+    {
+     "w": "Our",
+     "start": 144.837,
+     "end": 145.097
+    },
+    {
+     "w": "full",
+     "start": 145.097,
+     "end": 145.397
+    },
+    {
+     "w": "course",
+     "start": 145.397,
+     "end": 145.777
+    },
+    {
+     "w": "on",
+     "start": 145.777,
+     "end": 146.037
+    },
+    {
+     "w": "it",
+     "start": 146.037,
+     "end": 146.197
+    },
+    {
+     "w": "is",
+     "start": 146.197,
+     "end": 146.437
+    },
+    {
+     "w": "coming",
+     "start": 146.437,
+     "end": 146.677
+    },
+    {
+     "w": "soon",
+     "start": 146.677,
+     "end": 147.077
+    },
+    {
+     "w": "on",
+     "start": 147.077,
+     "end": 147.417
+    },
+    {
+     "w": "our",
+     "start": 147.417,
+     "end": 147.677
+    },
+    {
+     "w": "YouTube",
+     "start": 147.677,
+     "end": 147.997
+    },
+    {
+     "w": "channel.",
+     "start": 147.997,
+     "end": 148.437
+    },
+    {
+     "w": "Subscribe,",
+     "start": 148.977,
+     "end": 149.337
+    },
+    {
+     "w": "stay",
+     "start": 149.757,
+     "end": 149.997
+    },
+    {
+     "w": "tuned,",
+     "start": 149.997,
+     "end": 150.317
+    },
+    {
+     "w": "and",
+     "start": 150.317,
+     "end": 150.757
+    },
+    {
+     "w": "hit",
+     "start": 150.757,
+     "end": 150.937
+    },
+    {
+     "w": "the",
+     "start": 150.937,
+     "end": 151.157
+    },
+    {
+     "w": "bell",
+     "start": 151.157,
+     "end": 151.377
+    },
+    {
+     "w": "icon",
+     "start": 151.377,
+     "end": 151.737
+    },
+    {
+     "w": "for",
+     "start": 151.737,
+     "end": 152.077
+    },
+    {
+     "w": "early",
+     "start": 152.077,
+     "end": 152.417
+    },
+    {
+     "w": "access.",
+     "start": 152.417,
+     "end": 152.837
+    }
+   ]
+  }
+ ]
+}

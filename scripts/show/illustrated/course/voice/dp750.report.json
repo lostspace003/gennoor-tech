@@ -1,0 +1,49 @@
+{
+ "film": "course-dp750",
+ "narration": "9a4794edf2dd41a5",
+ "lines": 14,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 1,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 3,
+  "a2l1": 1,
+  "a3l1": 2,
+  "a4l1": 3,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 1,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl3",
+   "text": "Building those pipelines on Azure Databricks is the job, and Microsoft's exam DP-750 is built for it.",
+   "heard": "Building those pipelines on Azure Databricks is the job and Microsoft's exam DP750 is built for it.",
+   "words_off": 2
+  },
+  {
+   "line": "a1l1",
+   "text": "First, the environment: choosing job, serverless or classic compute, autoscaling and Photon acceleration, and creating catalogs, schemas, tables and views in Unity Catalog.",
+   "heard": "First, the environment, choosing job, serverless or classic compute, autoscaling and photon acceleration, and creating catalogues, schemas, tables, and views in Unity Catalog.",
+   "words_off": 1
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is D P seven fifty: Implementing Data Engineering Solutions Using Azure Databricks.",
+   "heard": "The exam is DP750, Implementing Data Engineering Solutions using Azure Databricks.",
+   "words_off": 4
+  }
+ ]
+}
