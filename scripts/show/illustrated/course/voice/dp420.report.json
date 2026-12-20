@@ -1,0 +1,54 @@
+{
+ "film": "course-dp420",
+ "narration": "720147f9ea05a47e",
+ "lines": 13,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 1,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 1,
+  "a2l1": 1,
+  "a3l1": 3,
+  "exl1": 3,
+  "exl2": 3,
+  "exl3": 1,
+  "enl1": 1,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl3",
+   "text": "Building AI apps on Azure Cosmos DB is the skill, and Microsoft's exam DP-420 is built for it.",
+   "heard": "Building AI apps on Azure Cosmos DB is the skill and Microsoft's exam DP420 is built for it.",
+   "words_off": 2
+  },
+  {
+   "line": "a3l1",
+   "text": "And the AI: full text, vector and hybrid search, vector indexes with Disk A N N, retrieval augmented generation, memory stores for agents and conversations, and mirroring data into Microsoft Fabric.",
+   "heard": "and the AI, full -text, vector, and hybrid search, vector indexes with disk ANN, retrieval augmented generation, memory stores for agents and conversations, and mirroring data into Microsoft Fabric.",
+   "words_off": 3
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is D P four twenty: Building AI Applications with Azure Cosmos DB.",
+   "heard": "The exam is DP420, Building AI Applications with Azure Cosmos DB.",
+   "words_off": 4
+  },
+  {
+   "line": "exl2",
+   "text": "It leads to Microsoft's Azure Cosmos DB AI Developer Associate certification, rebuilt in October twenty twenty six around vector search, RAG and agent memory.",
+   "heard": "It leads to Microsoft's Azure Cosmos DB AI developer. Associate certification, rebuilt in October, 2026 around vector search, rag and agent memory.",
+   "words_off": 3
+  }
+ ]
+}
