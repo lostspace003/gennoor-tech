@@ -1,0 +1,23 @@
+{
+ "film": "gh300an-s6",
+ "about": "gh300an illustrated course film, scene s6. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's G H three hundred. It leads to the GitHub Copilot certification, and Microsoft's official course runs for one day.",
+   "words": "That's GH-300. It leads to the GitHub Copilot certification, and Microsoft's official course runs for one day."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

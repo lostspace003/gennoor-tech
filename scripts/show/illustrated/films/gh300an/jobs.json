@@ -1,0 +1,98 @@
+{
+ "style": "Vibrant Japanese anime cel-shaded illustration: clean confident line art, bright saturated colours, soft gradient skies, glowing highlights and sparkles, expressive characters. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_room",
+   "size": "1536x1024",
+   "prompt": "A cosy developer's bedroom at dusk: a desk with two glowing monitors, plants, posters without writing, a big window showing a city skyline under a pink and violet sky. A wide scene that fills the whole picture edge to edge, with open space in the middle."
+  },
+  {
+   "id": "bg_sky",
+   "size": "1536x1024",
+   "prompt": "A vast bright sky with towering sunlit clouds, a few birds, soft light rays. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "hero",
+   "size": "1024x1536",
+   "prompt": "A young developer character, full body, standing confidently and facing the viewer: a teal hoodie, headphones around the neck, sneakers, short dark hair, a determined smile. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "fox",
+   "size": "1024x1024",
+   "prompt": "A small magical spirit fox made of soft glowing light, sky blue and white, with a long flowing tail of sparkles, floating happily. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pipeline3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a glowing folded paper message holding scraps of code; in the middle a shining gate with a fine mesh across it like a sieve; on the right a giant softly glowing cloud with sparks inside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "powers3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a glowing cursor trailing faint ghostly lines; in the middle two empty speech bubbles; on the right a small dark terminal window with a glowing green prompt symbol. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agentmode",
+   "size": "1536x1024",
+   "prompt": "The small glowing spirit fox splitting into four smaller fox copies, each one carrying a paper file and dashing off in a different direction. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "mcp",
+   "size": "1024x1024",
+   "prompt": "A glowing magic circle on the ground with tools orbiting above it: a wrench, a key, a book and a plug. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pr",
+   "size": "1536x1024",
+   "prompt": "Two glowing scrolls joining into one, and a small glowing spirit fox pressing a round seal onto it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "council",
+   "size": "1536x1024",
+   "prompt": "A tall office tower with a big shield banner hanging on its front and an open ledger book on a lectern before it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prompt3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left an archery target with an arrow in the bullseye; in the middle a few glowing open folders; on the right two example cards pinned side by side. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "work3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a little glowing spirit fox sweeping messy blocks into neat stacks; in the middle a cracked old stone tablet turning into a shiny new one; on the right a bug net catching bugs at the edge of a cliff. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "exclusion",
+   "size": "1536x1024",
+   "prompt": "A shining barrier with a padlock keeping a chest of secret scrolls safe, while a small glowing spirit fox looks at it from outside, respectfully. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "sieve",
+   "size": "1024x1024",
+   "prompt": "A big wooden sieve letting new glowing scrolls fall through, but catching a few old copied scrolls. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A shiny golden bell with a red ribbon, ringing, with little motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hero_point",
+   "size": "1024x1536",
+   "editFrom": "hero",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the other hand on the hip. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "hero_check",
+   "size": "1024x1536",
+   "editFrom": "hero",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now holding up a big magnifying glass and carefully inspecting something in front of them, one eyebrow raised. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "fox_think",
+   "size": "1024x1024",
+   "editFrom": "fox",
+   "prompt": "Show the very same spirit fox from this picture, exactly the same design and colours, now sitting with its head tilted, a little puzzled, a small question-mark-shaped wisp of light above its head. Alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

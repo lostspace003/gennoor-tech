@@ -1,0 +1,23 @@
+{
+ "film": "gh300an-s1",
+ "about": "gh300an illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every developer dreams of a partner who never tires: one that finishes your line, explains strange code, and takes on whole tasks while you think."
+  },
+  {
+   "id": "l2",
+   "text": "Working well with that partner is GitHub's exam G H three hundred, for GitHub Copilot.",
+   "words": "Working well with that partner is GitHub's exam GH-300, for GitHub Copilot."
+  }
+ ]
+}
