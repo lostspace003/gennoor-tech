@@ -1,0 +1,276 @@
+{
+ "film": "gh600k-s6",
+ "duration": 19.018,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A big night needs a whole brigade.",
+   "start": 0.25,
+   "end": 3.221,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "big",
+     "start": 0.45,
+     "end": 0.69
+    },
+    {
+     "w": "night",
+     "start": 0.69,
+     "end": 1.23
+    },
+    {
+     "w": "needs",
+     "start": 1.23,
+     "end": 1.73
+    },
+    {
+     "w": "a",
+     "start": 1.73,
+     "end": 2.13
+    },
+    {
+     "w": "whole",
+     "start": 2.13,
+     "end": 2.47
+    },
+    {
+     "w": "brigade.",
+     "start": 2.47,
+     "end": 2.89
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You choose how the cooks work together, and give each one its own station, so they can work side by side.",
+   "start": 3.571,
+   "end": 11.225,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.571,
+     "end": 3.811
+    },
+    {
+     "w": "choose",
+     "start": 3.811,
+     "end": 4.151
+    },
+    {
+     "w": "how",
+     "start": 4.151,
+     "end": 4.511
+    },
+    {
+     "w": "the",
+     "start": 4.511,
+     "end": 4.711
+    },
+    {
+     "w": "cooks",
+     "start": 4.711,
+     "end": 5.031
+    },
+    {
+     "w": "work",
+     "start": 5.031,
+     "end": 5.451
+    },
+    {
+     "w": "together,",
+     "start": 5.451,
+     "end": 5.971
+    },
+    {
+     "w": "and",
+     "start": 5.971,
+     "end": 6.611
+    },
+    {
+     "w": "give",
+     "start": 6.611,
+     "end": 6.871
+    },
+    {
+     "w": "each",
+     "start": 6.871,
+     "end": 7.251
+    },
+    {
+     "w": "one",
+     "start": 7.251,
+     "end": 7.591
+    },
+    {
+     "w": "its",
+     "start": 7.591,
+     "end": 7.871
+    },
+    {
+     "w": "own",
+     "start": 7.871,
+     "end": 8.171
+    },
+    {
+     "w": "station,",
+     "start": 8.171,
+     "end": 8.711
+    },
+    {
+     "w": "so",
+     "start": 8.711,
+     "end": 9.271
+    },
+    {
+     "w": "they",
+     "start": 9.271,
+     "end": 9.471
+    },
+    {
+     "w": "can",
+     "start": 9.471,
+     "end": 9.651
+    },
+    {
+     "w": "work",
+     "start": 9.651,
+     "end": 9.971
+    },
+    {
+     "w": "side",
+     "start": 9.971,
+     "end": 10.291
+    },
+    {
+     "w": "by",
+     "start": 10.291,
+     "end": 10.591
+    },
+    {
+     "w": "side.",
+     "start": 10.591,
+     "end": 10.971
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "When two of them change the same dish, or disagree, you sort it out, roll back, or bring in a person.",
+   "start": 11.575,
+   "end": 18.168,
+   "words": [
+    {
+     "w": "When",
+     "start": 11.575,
+     "end": 11.775
+    },
+    {
+     "w": "two",
+     "start": 11.775,
+     "end": 12.015
+    },
+    {
+     "w": "of",
+     "start": 12.015,
+     "end": 12.175
+    },
+    {
+     "w": "them",
+     "start": 12.175,
+     "end": 12.415
+    },
+    {
+     "w": "change",
+     "start": 12.415,
+     "end": 12.735
+    },
+    {
+     "w": "the",
+     "start": 12.735,
+     "end": 12.995
+    },
+    {
+     "w": "same",
+     "start": 12.995,
+     "end": 13.275
+    },
+    {
+     "w": "dish,",
+     "start": 13.275,
+     "end": 13.615
+    },
+    {
+     "w": "or",
+     "start": 13.615,
+     "end": 14.135
+    },
+    {
+     "w": "disagree,",
+     "start": 14.135,
+     "end": 14.515
+    },
+    {
+     "w": "you",
+     "start": 15.155,
+     "end": 15.235
+    },
+    {
+     "w": "sort",
+     "start": 15.235,
+     "end": 15.495
+    },
+    {
+     "w": "it",
+     "start": 15.495,
+     "end": 15.655
+    },
+    {
+     "w": "out,",
+     "start": 15.655,
+     "end": 15.975
+    },
+    {
+     "w": "roll",
+     "start": 16.255,
+     "end": 16.395
+    },
+    {
+     "w": "back,",
+     "start": 16.395,
+     "end": 16.755
+    },
+    {
+     "w": "or",
+     "start": 16.755,
+     "end": 17.095
+    },
+    {
+     "w": "bring",
+     "start": 17.095,
+     "end": 17.295
+    },
+    {
+     "w": "in",
+     "start": 17.295,
+     "end": 17.455
+    },
+    {
+     "w": "a",
+     "start": 17.455,
+     "end": 17.575
+    },
+    {
+     "w": "person.",
+     "start": 17.575,
+     "end": 17.835
+    }
+   ]
+  }
+ ]
+}
