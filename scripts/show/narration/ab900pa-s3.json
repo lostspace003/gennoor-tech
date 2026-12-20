@@ -1,0 +1,30 @@
+{
+ "film": "ab900pa-s3",
+ "about": "ab900pa illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, protecting the data. That's the biggest share of the exam."
+  },
+  {
+   "id": "l2",
+   "text": "Copilot sees only what each person is allowed to see, through Microsoft Graph, so a file shared too widely becomes everyone's problem."
+  },
+  {
+   "id": "l3",
+   "text": "Microsoft Purview labels sensitive files, stops leaks, watches for risky behaviour, and shows what AI is doing with your data."
+  },
+  {
+   "id": "l4",
+   "text": "SharePoint reports reveal sites shared too widely, restricted access closes them, and responsible AI principles guide it all."
+  }
+ ]
+}

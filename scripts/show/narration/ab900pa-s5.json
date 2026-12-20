@@ -1,0 +1,23 @@
+{
+ "film": "ab900pa-s5",
+ "about": "ab900pa illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's A B nine hundred. It leads to Microsoft's Copilot and Agent Administration Fundamentals certification, and Microsoft's official course runs for one day.",
+   "words": "That's AB-900. It leads to Microsoft's Copilot and Agent Administration Fundamentals certification, and Microsoft's official course runs for one day."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

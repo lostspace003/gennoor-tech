@@ -1,0 +1,26 @@
+{
+ "film": "ab900pa-s2",
+ "about": "ab900pa illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It begins with the building blocks."
+  },
+  {
+   "id": "l2",
+   "text": "Licences decide who gets which features, and Exchange, SharePoint and Teams each have an admin centre of their own."
+  },
+  {
+   "id": "l3",
+   "text": "Zero Trust means never assume, always check. Microsoft Entra ID handles sign-in, with conditional access, single sign-on and Privileged Identity Management, while Defender XDR watches for attacks."
+  }
+ ]
+}

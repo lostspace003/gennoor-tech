@@ -1,0 +1,81 @@
+{
+ "style": "1960s pop-art comic book illustration: bold black ink outlines, flat primary colours (red, yellow, blue) with Ben-Day halftone dots for shading, dramatic poses, crisp and punchy. Absolutely no text, no letters, no words, no numbers, no labels, no logos, no speech balloons with writing and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "admin",
+   "size": "1024x1536",
+   "prompt": "A confident IT administrator heroine in smart office clothes and a headset, full body, standing in a heroic pose with hands on hips, facing the viewer, a small tablet clipped to her belt. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "office",
+   "size": "1536x1024",
+   "prompt": "Office workers at their desks, each with a small glowing friendly AI helper floating beside their screen, everyone amazed. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agents",
+   "size": "1536x1024",
+   "prompt": "Small friendly robots zooming around carrying folders, envelopes and calendars, with motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "blocks3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a membership key card with a star on it; in the middle an envelope, a folder and a chat bubble stacked like building blocks; on the right a guard at a doorway checking an ID card with a torch. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "shield",
+   "size": "1024x1024",
+   "prompt": "A big round hero shield blocking a volley of incoming arrows, sparks flying. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "graph",
+   "size": "1536x1024",
+   "prompt": "A glowing web of strands linking little people, documents and chat bubbles, with a friendly AI helper in the middle following the strands. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "purview3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a document with a bright red ribbon tag tied to its corner; in the middle a hand plugging a leaking pipe full of papers; on the right a big magnifying glass over a small robot reading documents. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "overshare",
+   "size": "1536x1024",
+   "prompt": "An office door flung wide open with papers flying out, and a hand pulling a red velvet rope across it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scales",
+   "size": "1024x1024",
+   "prompt": "Balanced scales of justice with a heart on one side and a gear on the other. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "billing2",
+   "size": "1536x1024",
+   "prompt": "Two separate objects side by side, well apart: on the left a big calendar page with a stack of coins; on the right a coin meter with a slot, a coin dropping in. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "dashboard",
+   "size": "1536x1024",
+   "prompt": "A big analytics dashboard screen with bar charts, a line chart and round gauges, all simple shapes, no writing. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agents3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a robot detective with a magnifying glass; in the middle a robot with a calculator and a pie chart; on the right a robot being assembled from parts by a little wrench. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "prompts",
+   "size": "1536x1024",
+   "prompt": "Four index cards in a row: one being dropped into a filing box, one handed from one hand to another, one with a little alarm clock on it, and one falling into a waste bin. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A big bright yellow bell ringing, with bold motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "admin_point",
+   "size": "1024x1536",
+   "editFrom": "admin",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the other on her hip. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}
