@@ -1,0 +1,25 @@
+{
+ "film": "az401mm-s6",
+ "narration": "a7bea68d73baccff",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's AZ-401, a new exam, now in beta. It leads to Microsoft's Agentic DevOps Engineer Expert certification, and Microsoft's official course runs for four days.",
+   "heard": "That's AZ401, a new exam, now in beta. It leads to Microsoft's agentic DevOps Engineer Expert certification, and Microsoft's official course runs for four days.",
+   "words_off": 2
+  }
+ ]
+}

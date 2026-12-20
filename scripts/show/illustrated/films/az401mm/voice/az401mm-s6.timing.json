@@ -1,0 +1,263 @@
+{
+ "film": "az401mm-s6",
+ "duration": 23.137,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AZ-401, a new exam, now in beta. It leads to Microsoft's Agentic DevOps Engineer Expert certification, and Microsoft's official course runs for four days.",
+   "start": 0.25,
+   "end": 13.637,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "AZ-401,",
+     "start": 0.65,
+     "end": 1.61
+    },
+    {
+     "w": "a",
+     "start": 2.05,
+     "end": 2.23
+    },
+    {
+     "w": "new",
+     "start": 2.23,
+     "end": 2.39
+    },
+    {
+     "w": "exam,",
+     "start": 2.39,
+     "end": 2.85
+    },
+    {
+     "w": "now",
+     "start": 3.27,
+     "end": 3.65
+    },
+    {
+     "w": "in",
+     "start": 3.65,
+     "end": 3.97
+    },
+    {
+     "w": "beta.",
+     "start": 3.97,
+     "end": 4.25
+    },
+    {
+     "w": "It",
+     "start": 5.17,
+     "end": 5.31
+    },
+    {
+     "w": "leads",
+     "start": 5.31,
+     "end": 5.57
+    },
+    {
+     "w": "to",
+     "start": 5.57,
+     "end": 5.85
+    },
+    {
+     "w": "Microsoft's",
+     "start": 5.85,
+     "end": 6.63
+    },
+    {
+     "w": "Agentic",
+     "start": 6.63,
+     "end": 7.25
+    },
+    {
+     "w": "DevOps",
+     "start": 7.25,
+     "end": 7.73
+    },
+    {
+     "w": "Engineer",
+     "start": 7.73,
+     "end": 8.21
+    },
+    {
+     "w": "Expert",
+     "start": 8.21,
+     "end": 8.81
+    },
+    {
+     "w": "certification,",
+     "start": 8.81,
+     "end": 9.43
+    },
+    {
+     "w": "and",
+     "start": 10.19,
+     "end": 10.41
+    },
+    {
+     "w": "Microsoft's",
+     "start": 10.41,
+     "end": 11.23
+    },
+    {
+     "w": "official",
+     "start": 11.23,
+     "end": 11.45
+    },
+    {
+     "w": "course",
+     "start": 11.45,
+     "end": 11.97
+    },
+    {
+     "w": "runs",
+     "start": 11.97,
+     "end": 12.57
+    },
+    {
+     "w": "for",
+     "start": 12.57,
+     "end": 12.89
+    },
+    {
+     "w": "four",
+     "start": 12.89,
+     "end": 13.11
+    },
+    {
+     "w": "days.",
+     "start": 13.11,
+     "end": 13.35
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 13.987,
+   "end": 22.287,
+   "words": [
+    {
+     "w": "Our",
+     "start": 13.987,
+     "end": 14.247
+    },
+    {
+     "w": "full",
+     "start": 14.247,
+     "end": 14.547
+    },
+    {
+     "w": "course",
+     "start": 14.547,
+     "end": 14.927
+    },
+    {
+     "w": "on",
+     "start": 14.927,
+     "end": 15.187
+    },
+    {
+     "w": "it",
+     "start": 15.187,
+     "end": 15.367
+    },
+    {
+     "w": "is",
+     "start": 15.367,
+     "end": 15.587
+    },
+    {
+     "w": "coming",
+     "start": 15.587,
+     "end": 15.847
+    },
+    {
+     "w": "soon",
+     "start": 15.847,
+     "end": 16.227
+    },
+    {
+     "w": "on",
+     "start": 16.227,
+     "end": 16.567
+    },
+    {
+     "w": "our",
+     "start": 16.567,
+     "end": 16.827
+    },
+    {
+     "w": "YouTube",
+     "start": 16.827,
+     "end": 17.147
+    },
+    {
+     "w": "channel.",
+     "start": 17.147,
+     "end": 17.587
+    },
+    {
+     "w": "Subscribe,",
+     "start": 18.127,
+     "end": 18.487
+    },
+    {
+     "w": "stay",
+     "start": 18.887,
+     "end": 19.147
+    },
+    {
+     "w": "tuned,",
+     "start": 19.147,
+     "end": 19.467
+    },
+    {
+     "w": "and",
+     "start": 19.467,
+     "end": 19.887
+    },
+    {
+     "w": "hit",
+     "start": 19.887,
+     "end": 20.107
+    },
+    {
+     "w": "the",
+     "start": 20.107,
+     "end": 20.307
+    },
+    {
+     "w": "bell",
+     "start": 20.307,
+     "end": 20.527
+    },
+    {
+     "w": "icon",
+     "start": 20.527,
+     "end": 20.887
+    },
+    {
+     "w": "for",
+     "start": 20.887,
+     "end": 21.227
+    },
+    {
+     "w": "early",
+     "start": 21.227,
+     "end": 21.567
+    },
+    {
+     "w": "access.",
+     "start": 21.567,
+     "end": 21.987
+    }
+   ]
+  }
+ ]
+}
