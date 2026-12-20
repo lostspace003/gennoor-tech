@@ -1,0 +1,314 @@
+{
+ "film": "ai300gh-s6",
+ "duration": 22.597,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Finally, you make it better.",
+   "start": 0.25,
+   "end": 2.206,
+   "words": [
+    {
+     "w": "Finally,",
+     "start": 0.25,
+     "end": 0.81
+    },
+    {
+     "w": "you",
+     "start": 1.17,
+     "end": 1.25
+    },
+    {
+     "w": "make",
+     "start": 1.25,
+     "end": 1.47
+    },
+    {
+     "w": "it",
+     "start": 1.47,
+     "end": 1.67
+    },
+    {
+     "w": "better.",
+     "start": 1.67,
+     "end": 2.01
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You tune how documents are cut into chunks, and how close a match must be before it's used.",
+   "start": 2.556,
+   "end": 9.253,
+   "words": [
+    {
+     "w": "You",
+     "start": 2.556,
+     "end": 2.796
+    },
+    {
+     "w": "tune",
+     "start": 2.796,
+     "end": 3.156
+    },
+    {
+     "w": "how",
+     "start": 3.156,
+     "end": 3.496
+    },
+    {
+     "w": "documents",
+     "start": 3.496,
+     "end": 4.076
+    },
+    {
+     "w": "are",
+     "start": 4.076,
+     "end": 4.356
+    },
+    {
+     "w": "cut",
+     "start": 4.356,
+     "end": 4.656
+    },
+    {
+     "w": "into",
+     "start": 4.656,
+     "end": 5.036
+    },
+    {
+     "w": "chunks,",
+     "start": 5.036,
+     "end": 5.436
+    },
+    {
+     "w": "and",
+     "start": 5.436,
+     "end": 6.136
+    },
+    {
+     "w": "how",
+     "start": 6.136,
+     "end": 6.356
+    },
+    {
+     "w": "close",
+     "start": 6.356,
+     "end": 6.756
+    },
+    {
+     "w": "a",
+     "start": 6.756,
+     "end": 7.036
+    },
+    {
+     "w": "match",
+     "start": 7.036,
+     "end": 7.296
+    },
+    {
+     "w": "must",
+     "start": 7.296,
+     "end": 7.616
+    },
+    {
+     "w": "be",
+     "start": 7.616,
+     "end": 7.976
+    },
+    {
+     "w": "before",
+     "start": 7.976,
+     "end": 8.356
+    },
+    {
+     "w": "it's",
+     "start": 8.356,
+     "end": 8.676
+    },
+    {
+     "w": "used.",
+     "start": 8.676,
+     "end": 8.996
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Hybrid search looks for the meaning and the exact words at the same time.",
+   "start": 9.603,
+   "end": 14.362,
+   "words": [
+    {
+     "w": "Hybrid",
+     "start": 9.603,
+     "end": 10.023
+    },
+    {
+     "w": "search",
+     "start": 10.023,
+     "end": 10.443
+    },
+    {
+     "w": "looks",
+     "start": 10.443,
+     "end": 11.003
+    },
+    {
+     "w": "for",
+     "start": 11.003,
+     "end": 11.323
+    },
+    {
+     "w": "the",
+     "start": 11.323,
+     "end": 11.463
+    },
+    {
+     "w": "meaning",
+     "start": 11.463,
+     "end": 11.783
+    },
+    {
+     "w": "and",
+     "start": 11.783,
+     "end": 12.183
+    },
+    {
+     "w": "the",
+     "start": 12.183,
+     "end": 12.283
+    },
+    {
+     "w": "exact",
+     "start": 12.283,
+     "end": 12.623
+    },
+    {
+     "w": "words",
+     "start": 12.623,
+     "end": 13.083
+    },
+    {
+     "w": "at",
+     "start": 13.083,
+     "end": 13.483
+    },
+    {
+     "w": "the",
+     "start": 13.483,
+     "end": 13.623
+    },
+    {
+     "w": "same",
+     "start": 13.623,
+     "end": 13.843
+    },
+    {
+     "w": "time.",
+     "start": 13.843,
+     "end": 14.203
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And you grow synthetic data to fine-tune a model, then carry that model all the way into production.",
+   "start": 14.712,
+   "end": 21.747,
+   "words": [
+    {
+     "w": "And",
+     "start": 14.712,
+     "end": 14.912
+    },
+    {
+     "w": "you",
+     "start": 14.912,
+     "end": 15.072
+    },
+    {
+     "w": "grow",
+     "start": 15.072,
+     "end": 15.412
+    },
+    {
+     "w": "synthetic",
+     "start": 15.412,
+     "end": 15.912
+    },
+    {
+     "w": "data",
+     "start": 15.912,
+     "end": 16.472
+    },
+    {
+     "w": "to",
+     "start": 16.472,
+     "end": 16.932
+    },
+    {
+     "w": "fine-tune",
+     "start": 16.968,
+     "end": 17.292
+    },
+    {
+     "w": "a",
+     "start": 17.652,
+     "end": 17.792
+    },
+    {
+     "w": "model,",
+     "start": 17.792,
+     "end": 18.172
+    },
+    {
+     "w": "then",
+     "start": 18.192,
+     "end": 18.872
+    },
+    {
+     "w": "carry",
+     "start": 18.872,
+     "end": 19.212
+    },
+    {
+     "w": "that",
+     "start": 19.212,
+     "end": 19.492
+    },
+    {
+     "w": "model",
+     "start": 19.492,
+     "end": 19.912
+    },
+    {
+     "w": "all",
+     "start": 19.912,
+     "end": 20.312
+    },
+    {
+     "w": "the",
+     "start": 20.312,
+     "end": 20.492
+    },
+    {
+     "w": "way",
+     "start": 20.492,
+     "end": 20.712
+    },
+    {
+     "w": "into",
+     "start": 20.712,
+     "end": 21.032
+    },
+    {
+     "w": "production.",
+     "start": 21.032,
+     "end": 21.372
+    }
+   ]
+  }
+ ]
+}
