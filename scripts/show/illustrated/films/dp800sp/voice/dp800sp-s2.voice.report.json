@@ -1,0 +1,28 @@
+{
+ "film": "dp800sp-s2",
+ "narration": "6c0c645e78bbad8a",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 3,
+  "l5": 1
+ },
+ "imperfect": [
+  {
+   "line": "l4",
+   "text": "Her T-SQL grows clever: running totals, patterns matched with regular expressions, and names found even when they're spelled a little wrong.",
+   "heard": "Her T -S -Q -L grows clever, running totals, patterns matched with regular expressions and names found even when they're spelled a little wrong.",
+   "words_off": 3
+  }
+ ]
+}

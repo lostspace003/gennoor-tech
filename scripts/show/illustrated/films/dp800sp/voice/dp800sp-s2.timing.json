@@ -1,0 +1,452 @@
+{
+ "film": "dp800sp-s2",
+ "duration": 41.35,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, she builds the engine itself.",
+   "start": 0.25,
+   "end": 3.259,
+   "words": [
+    {
+     "w": "First,",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "she",
+     "start": 1.03,
+     "end": 1.23
+    },
+    {
+     "w": "builds",
+     "start": 1.23,
+     "end": 1.59
+    },
+    {
+     "w": "the",
+     "start": 1.59,
+     "end": 1.93
+    },
+    {
+     "w": "engine",
+     "start": 1.93,
+     "end": 2.31
+    },
+    {
+     "w": "itself.",
+     "start": 2.31,
+     "end": 2.91
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Tables of every kind: some kept in fast memory, some that remember every past version, some sealed like a ledger, and some that map connections, plus columns that hold JSON.",
+   "start": 3.609,
+   "end": 16.468,
+   "words": [
+    {
+     "w": "Tables",
+     "start": 3.609,
+     "end": 4.009
+    },
+    {
+     "w": "of",
+     "start": 4.009,
+     "end": 4.249
+    },
+    {
+     "w": "every",
+     "start": 4.249,
+     "end": 4.549
+    },
+    {
+     "w": "kind:",
+     "start": 4.549,
+     "end": 4.949
+    },
+    {
+     "w": "some",
+     "start": 5.389,
+     "end": 5.649
+    },
+    {
+     "w": "kept",
+     "start": 5.649,
+     "end": 5.929
+    },
+    {
+     "w": "in",
+     "start": 5.929,
+     "end": 6.229
+    },
+    {
+     "w": "fast",
+     "start": 6.229,
+     "end": 6.569
+    },
+    {
+     "w": "memory,",
+     "start": 6.569,
+     "end": 7.069
+    },
+    {
+     "w": "some",
+     "start": 7.569,
+     "end": 7.689
+    },
+    {
+     "w": "that",
+     "start": 7.689,
+     "end": 7.929
+    },
+    {
+     "w": "remember",
+     "start": 7.929,
+     "end": 8.389
+    },
+    {
+     "w": "every",
+     "start": 8.389,
+     "end": 8.989
+    },
+    {
+     "w": "past",
+     "start": 8.989,
+     "end": 9.349
+    },
+    {
+     "w": "version,",
+     "start": 9.349,
+     "end": 9.849
+    },
+    {
+     "w": "some",
+     "start": 10.289,
+     "end": 10.489
+    },
+    {
+     "w": "sealed",
+     "start": 10.489,
+     "end": 10.889
+    },
+    {
+     "w": "like",
+     "start": 10.889,
+     "end": 11.369
+    },
+    {
+     "w": "a",
+     "start": 11.369,
+     "end": 11.549
+    },
+    {
+     "w": "ledger,",
+     "start": 11.549,
+     "end": 11.789
+    },
+    {
+     "w": "and",
+     "start": 12.329,
+     "end": 12.509
+    },
+    {
+     "w": "some",
+     "start": 12.509,
+     "end": 12.729
+    },
+    {
+     "w": "that",
+     "start": 12.729,
+     "end": 12.989
+    },
+    {
+     "w": "map",
+     "start": 12.989,
+     "end": 13.289
+    },
+    {
+     "w": "connections,",
+     "start": 13.289,
+     "end": 13.829
+    },
+    {
+     "w": "plus",
+     "start": 13.829,
+     "end": 14.489
+    },
+    {
+     "w": "columns",
+     "start": 14.489,
+     "end": 14.909
+    },
+    {
+     "w": "that",
+     "start": 14.909,
+     "end": 15.269
+    },
+    {
+     "w": "hold",
+     "start": 15.269,
+     "end": 15.589
+    },
+    {
+     "w": "JSON.",
+     "start": 15.589,
+     "end": 16.089
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Views, functions, stored procedures and triggers make the gears turn by themselves.",
+   "start": 16.818,
+   "end": 22.971,
+   "words": [
+    {
+     "w": "Views,",
+     "start": 16.818,
+     "end": 17.258
+    },
+    {
+     "w": "functions,",
+     "start": 17.718,
+     "end": 18.118
+    },
+    {
+     "w": "stored",
+     "start": 18.558,
+     "end": 18.958
+    },
+    {
+     "w": "procedures",
+     "start": 18.958,
+     "end": 19.498
+    },
+    {
+     "w": "and",
+     "start": 19.498,
+     "end": 19.918
+    },
+    {
+     "w": "triggers",
+     "start": 19.918,
+     "end": 20.278
+    },
+    {
+     "w": "make",
+     "start": 20.278,
+     "end": 20.958
+    },
+    {
+     "w": "the",
+     "start": 20.958,
+     "end": 21.158
+    },
+    {
+     "w": "gears",
+     "start": 21.158,
+     "end": 21.478
+    },
+    {
+     "w": "turn",
+     "start": 21.478,
+     "end": 21.878
+    },
+    {
+     "w": "by",
+     "start": 21.878,
+     "end": 22.118
+    },
+    {
+     "w": "themselves.",
+     "start": 22.118,
+     "end": 22.538
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Her T-SQL grows clever: running totals, patterns matched with regular expressions, and names found even when they're spelled a little wrong.",
+   "start": 23.321,
+   "end": 33.626,
+   "words": [
+    {
+     "w": "Her",
+     "start": 23.321,
+     "end": 23.541
+    },
+    {
+     "w": "T-SQL",
+     "start": 23.606,
+     "end": 24.191
+    },
+    {
+     "w": "grows",
+     "start": 24.841,
+     "end": 25.421
+    },
+    {
+     "w": "clever:",
+     "start": 25.421,
+     "end": 25.921
+    },
+    {
+     "w": "running",
+     "start": 26.301,
+     "end": 26.681
+    },
+    {
+     "w": "totals,",
+     "start": 26.681,
+     "end": 27.101
+    },
+    {
+     "w": "patterns",
+     "start": 27.681,
+     "end": 28.021
+    },
+    {
+     "w": "matched",
+     "start": 28.021,
+     "end": 28.561
+    },
+    {
+     "w": "with",
+     "start": 28.561,
+     "end": 28.901
+    },
+    {
+     "w": "regular",
+     "start": 28.901,
+     "end": 29.361
+    },
+    {
+     "w": "expressions,",
+     "start": 29.361,
+     "end": 29.961
+    },
+    {
+     "w": "and",
+     "start": 29.961,
+     "end": 30.661
+    },
+    {
+     "w": "names",
+     "start": 30.661,
+     "end": 30.981
+    },
+    {
+     "w": "found",
+     "start": 30.981,
+     "end": 31.401
+    },
+    {
+     "w": "even",
+     "start": 31.401,
+     "end": 31.821
+    },
+    {
+     "w": "when",
+     "start": 31.821,
+     "end": 32.061
+    },
+    {
+     "w": "they're",
+     "start": 32.061,
+     "end": 32.321
+    },
+    {
+     "w": "spelled",
+     "start": 32.321,
+     "end": 32.661
+    },
+    {
+     "w": "a",
+     "start": 32.661,
+     "end": 32.941
+    },
+    {
+     "w": "little",
+     "start": 32.941,
+     "end": 33.121
+    },
+    {
+     "w": "wrong.",
+     "start": 33.121,
+     "end": 33.481
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And GitHub Copilot works beside her, reaching the archive through MCP servers.",
+   "start": 33.976,
+   "end": 40.5,
+   "words": [
+    {
+     "w": "And",
+     "start": 33.976,
+     "end": 34.316
+    },
+    {
+     "w": "GitHub",
+     "start": 34.316,
+     "end": 34.756
+    },
+    {
+     "w": "Copilot",
+     "start": 34.756,
+     "end": 35.376
+    },
+    {
+     "w": "works",
+     "start": 35.376,
+     "end": 35.856
+    },
+    {
+     "w": "beside",
+     "start": 35.856,
+     "end": 36.356
+    },
+    {
+     "w": "her,",
+     "start": 36.356,
+     "end": 36.716
+    },
+    {
+     "w": "reaching",
+     "start": 37.096,
+     "end": 37.496
+    },
+    {
+     "w": "the",
+     "start": 37.496,
+     "end": 37.836
+    },
+    {
+     "w": "archive",
+     "start": 37.836,
+     "end": 38.276
+    },
+    {
+     "w": "through",
+     "start": 38.276,
+     "end": 38.756
+    },
+    {
+     "w": "MCP",
+     "start": 38.756,
+     "end": 39.556
+    },
+    {
+     "w": "servers.",
+     "start": 39.556,
+     "end": 40.096
+    }
+   ]
+  }
+ ]
+}
