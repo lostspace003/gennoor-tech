@@ -1,0 +1,1785 @@
+{
+ "film": "course-ab100",
+ "duration": 171.282,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company where every team wants an AI agent: finance wants one for invoices, sales wants one for leads, and service wants one for every customer call.",
+   "start": 0.7,
+   "end": 12.647,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.04
+    },
+    {
+     "w": "a",
+     "start": 1.04,
+     "end": 1.36
+    },
+    {
+     "w": "company",
+     "start": 1.36,
+     "end": 1.7
+    },
+    {
+     "w": "where",
+     "start": 1.7,
+     "end": 2.18
+    },
+    {
+     "w": "every",
+     "start": 2.18,
+     "end": 2.66
+    },
+    {
+     "w": "team",
+     "start": 2.66,
+     "end": 3.02
+    },
+    {
+     "w": "wants",
+     "start": 3.02,
+     "end": 3.36
+    },
+    {
+     "w": "an",
+     "start": 3.36,
+     "end": 3.66
+    },
+    {
+     "w": "AI",
+     "start": 3.66,
+     "end": 4.12
+    },
+    {
+     "w": "agent:",
+     "start": 4.12,
+     "end": 4.62
+    },
+    {
+     "w": "finance",
+     "start": 5.26,
+     "end": 5.5
+    },
+    {
+     "w": "wants",
+     "start": 5.5,
+     "end": 5.92
+    },
+    {
+     "w": "one",
+     "start": 5.92,
+     "end": 6.26
+    },
+    {
+     "w": "for",
+     "start": 6.26,
+     "end": 6.52
+    },
+    {
+     "w": "invoices,",
+     "start": 6.52,
+     "end": 7.2
+    },
+    {
+     "w": "sales",
+     "start": 7.8,
+     "end": 8.04
+    },
+    {
+     "w": "wants",
+     "start": 8.04,
+     "end": 8.44
+    },
+    {
+     "w": "one",
+     "start": 8.44,
+     "end": 8.76
+    },
+    {
+     "w": "for",
+     "start": 8.76,
+     "end": 9.0
+    },
+    {
+     "w": "leads,",
+     "start": 9.0,
+     "end": 9.28
+    },
+    {
+     "w": "and",
+     "start": 9.84,
+     "end": 9.94
+    },
+    {
+     "w": "service",
+     "start": 9.94,
+     "end": 10.28
+    },
+    {
+     "w": "wants",
+     "start": 10.28,
+     "end": 10.72
+    },
+    {
+     "w": "one",
+     "start": 10.72,
+     "end": 11.06
+    },
+    {
+     "w": "for",
+     "start": 11.06,
+     "end": 11.3
+    },
+    {
+     "w": "every",
+     "start": 11.3,
+     "end": 11.64
+    },
+    {
+     "w": "customer",
+     "start": 11.64,
+     "end": 12.04
+    },
+    {
+     "w": "call.",
+     "start": 12.04,
+     "end": 12.4
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Someone has to decide where agents really help, how they work together, and whether they're worth the cost.",
+   "start": 12.997,
+   "end": 20.026,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 12.997,
+     "end": 13.457
+    },
+    {
+     "w": "has",
+     "start": 13.457,
+     "end": 13.737
+    },
+    {
+     "w": "to",
+     "start": 13.737,
+     "end": 13.917
+    },
+    {
+     "w": "decide",
+     "start": 13.917,
+     "end": 14.297
+    },
+    {
+     "w": "where",
+     "start": 14.297,
+     "end": 14.677
+    },
+    {
+     "w": "agents",
+     "start": 14.677,
+     "end": 15.197
+    },
+    {
+     "w": "really",
+     "start": 15.197,
+     "end": 15.717
+    },
+    {
+     "w": "help,",
+     "start": 15.717,
+     "end": 16.177
+    },
+    {
+     "w": "how",
+     "start": 16.537,
+     "end": 16.837
+    },
+    {
+     "w": "they",
+     "start": 16.837,
+     "end": 17.017
+    },
+    {
+     "w": "work",
+     "start": 17.017,
+     "end": 17.257
+    },
+    {
+     "w": "together,",
+     "start": 17.257,
+     "end": 17.657
+    },
+    {
+     "w": "and",
+     "start": 17.657,
+     "end": 18.217
+    },
+    {
+     "w": "whether",
+     "start": 18.217,
+     "end": 18.497
+    },
+    {
+     "w": "they're",
+     "start": 18.497,
+     "end": 18.897
+    },
+    {
+     "w": "worth",
+     "start": 18.897,
+     "end": 19.137
+    },
+    {
+     "w": "the",
+     "start": 19.137,
+     "end": 19.417
+    },
+    {
+     "w": "cost.",
+     "start": 19.417,
+     "end": 19.697
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "That someone is the agentic AI business solutions architect, and Microsoft's exam AB-100 is built for that role.",
+   "start": 20.376,
+   "end": 29.825,
+   "words": [
+    {
+     "w": "That",
+     "start": 20.376,
+     "end": 20.556
+    },
+    {
+     "w": "someone",
+     "start": 20.556,
+     "end": 20.996
+    },
+    {
+     "w": "is",
+     "start": 20.996,
+     "end": 21.396
+    },
+    {
+     "w": "the",
+     "start": 21.396,
+     "end": 21.616
+    },
+    {
+     "w": "agentic",
+     "start": 21.616,
+     "end": 22.336
+    },
+    {
+     "w": "AI",
+     "start": 22.336,
+     "end": 22.776
+    },
+    {
+     "w": "business",
+     "start": 22.776,
+     "end": 23.076
+    },
+    {
+     "w": "solutions",
+     "start": 23.076,
+     "end": 23.836
+    },
+    {
+     "w": "architect,",
+     "start": 23.836,
+     "end": 24.516
+    },
+    {
+     "w": "and",
+     "start": 24.516,
+     "end": 25.176
+    },
+    {
+     "w": "Microsoft's",
+     "start": 25.176,
+     "end": 25.956
+    },
+    {
+     "w": "exam",
+     "start": 25.956,
+     "end": 26.456
+    },
+    {
+     "w": "AB-100",
+     "start": 26.456,
+     "end": 27.936
+    },
+    {
+     "w": "is",
+     "start": 27.936,
+     "end": 28.496
+    },
+    {
+     "w": "built",
+     "start": 28.496,
+     "end": 28.776
+    },
+    {
+     "w": "for",
+     "start": 28.776,
+     "end": 29.096
+    },
+    {
+     "w": "that",
+     "start": 29.096,
+     "end": 29.296
+    },
+    {
+     "w": "role.",
+     "start": 29.296,
+     "end": 29.656
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say an architect just draws the boxes.",
+   "start": 30.625,
+   "end": 34.165,
+   "words": [
+    {
+     "w": "People",
+     "start": 30.625,
+     "end": 30.965
+    },
+    {
+     "w": "say",
+     "start": 30.965,
+     "end": 31.265
+    },
+    {
+     "w": "an",
+     "start": 31.265,
+     "end": 31.425
+    },
+    {
+     "w": "architect",
+     "start": 31.425,
+     "end": 32.005
+    },
+    {
+     "w": "just",
+     "start": 32.005,
+     "end": 32.765
+    },
+    {
+     "w": "draws",
+     "start": 32.765,
+     "end": 33.225
+    },
+    {
+     "w": "the",
+     "start": 33.225,
+     "end": 33.485
+    },
+    {
+     "w": "boxes.",
+     "start": 33.485,
+     "end": 33.785
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries three big pieces: planning the solution, designing the agents, and deploying them safely.",
+   "start": 34.515,
+   "end": 43.72,
+   "words": [
+    {
+     "w": "In",
+     "start": 34.515,
+     "end": 34.755
+    },
+    {
+     "w": "reality,",
+     "start": 34.755,
+     "end": 35.215
+    },
+    {
+     "w": "the",
+     "start": 35.775,
+     "end": 35.975
+    },
+    {
+     "w": "job",
+     "start": 35.975,
+     "end": 36.275
+    },
+    {
+     "w": "carries",
+     "start": 36.275,
+     "end": 36.735
+    },
+    {
+     "w": "three",
+     "start": 36.735,
+     "end": 37.095
+    },
+    {
+     "w": "big",
+     "start": 37.095,
+     "end": 37.355
+    },
+    {
+     "w": "pieces:",
+     "start": 37.355,
+     "end": 37.935
+    },
+    {
+     "w": "planning",
+     "start": 38.495,
+     "end": 38.855
+    },
+    {
+     "w": "the",
+     "start": 38.855,
+     "end": 39.115
+    },
+    {
+     "w": "solution,",
+     "start": 39.115,
+     "end": 39.655
+    },
+    {
+     "w": "designing",
+     "start": 40.435,
+     "end": 40.815
+    },
+    {
+     "w": "the",
+     "start": 40.815,
+     "end": 41.135
+    },
+    {
+     "w": "agents,",
+     "start": 41.135,
+     "end": 41.575
+    },
+    {
+     "w": "and",
+     "start": 41.575,
+     "end": 42.175
+    },
+    {
+     "w": "deploying",
+     "start": 42.175,
+     "end": 42.555
+    },
+    {
+     "w": "them",
+     "start": 42.555,
+     "end": 42.915
+    },
+    {
+     "w": "safely.",
+     "start": 42.915,
+     "end": 43.315
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with planning. You look at each business process and decide where agents help, automating tasks, analysing data, or supporting decisions, and you shape multi-agent designs across Microsoft Copilot, Copilot Studio and Microsoft Foundry.",
+   "start": 44.52,
+   "end": 65.104,
+   "words": [
+    {
+     "w": "It",
+     "start": 44.52,
+     "end": 44.72
+    },
+    {
+     "w": "starts",
+     "start": 44.72,
+     "end": 45.14
+    },
+    {
+     "w": "with",
+     "start": 45.14,
+     "end": 45.54
+    },
+    {
+     "w": "planning.",
+     "start": 45.54,
+     "end": 45.98
+    },
+    {
+     "w": "You",
+     "start": 46.74,
+     "end": 46.9
+    },
+    {
+     "w": "look",
+     "start": 46.9,
+     "end": 47.12
+    },
+    {
+     "w": "at",
+     "start": 47.12,
+     "end": 47.34
+    },
+    {
+     "w": "each",
+     "start": 47.34,
+     "end": 47.66
+    },
+    {
+     "w": "business",
+     "start": 47.66,
+     "end": 48.12
+    },
+    {
+     "w": "process",
+     "start": 48.12,
+     "end": 48.74
+    },
+    {
+     "w": "and",
+     "start": 49.0,
+     "end": 49.48
+    },
+    {
+     "w": "decide",
+     "start": 49.48,
+     "end": 49.92
+    },
+    {
+     "w": "where",
+     "start": 49.92,
+     "end": 50.28
+    },
+    {
+     "w": "agents",
+     "start": 50.28,
+     "end": 50.78
+    },
+    {
+     "w": "help,",
+     "start": 50.78,
+     "end": 51.32
+    },
+    {
+     "w": "automating",
+     "start": 52.0,
+     "end": 52.52
+    },
+    {
+     "w": "tasks,",
+     "start": 52.52,
+     "end": 52.96
+    },
+    {
+     "w": "analysing",
+     "start": 53.014,
+     "end": 53.5
+    },
+    {
+     "w": "data,",
+     "start": 54.04,
+     "end": 54.54
+    },
+    {
+     "w": "or",
+     "start": 55.1,
+     "end": 55.18
+    },
+    {
+     "w": "supporting",
+     "start": 55.18,
+     "end": 55.7
+    },
+    {
+     "w": "decisions,",
+     "start": 55.7,
+     "end": 56.28
+    },
+    {
+     "w": "and",
+     "start": 56.94,
+     "end": 57.16
+    },
+    {
+     "w": "you",
+     "start": 57.16,
+     "end": 57.32
+    },
+    {
+     "w": "shape",
+     "start": 57.32,
+     "end": 57.68
+    },
+    {
+     "w": "multi-agent",
+     "start": 57.723,
+     "end": 58.11
+    },
+    {
+     "w": "designs",
+     "start": 58.54,
+     "end": 59.26
+    },
+    {
+     "w": "across",
+     "start": 59.26,
+     "end": 59.98
+    },
+    {
+     "w": "Microsoft",
+     "start": 59.98,
+     "end": 60.7
+    },
+    {
+     "w": "Copilot,",
+     "start": 60.7,
+     "end": 61.44
+    },
+    {
+     "w": "Copilot",
+     "start": 61.92,
+     "end": 62.52
+    },
+    {
+     "w": "Studio",
+     "start": 62.52,
+     "end": 62.88
+    },
+    {
+     "w": "and",
+     "start": 63.72,
+     "end": 63.8
+    },
+    {
+     "w": "Microsoft",
+     "start": 63.8,
+     "end": 64.36
+    },
+    {
+     "w": "Foundry.",
+     "start": 64.36,
+     "end": 64.96
+    }
+   ]
+  },
+  {
+   "id": "a1l2",
+   "text": "Then you choose whether to build a custom agent, buy one, or extend Microsoft Copilot, and you back that choice with a return on investment analysis.",
+   "start": 65.454,
+   "end": 76.076,
+   "words": [
+    {
+     "w": "Then",
+     "start": 65.454,
+     "end": 65.714
+    },
+    {
+     "w": "you",
+     "start": 65.714,
+     "end": 65.934
+    },
+    {
+     "w": "choose",
+     "start": 65.934,
+     "end": 66.234
+    },
+    {
+     "w": "whether",
+     "start": 66.234,
+     "end": 66.674
+    },
+    {
+     "w": "to",
+     "start": 66.674,
+     "end": 66.934
+    },
+    {
+     "w": "build",
+     "start": 66.934,
+     "end": 67.154
+    },
+    {
+     "w": "a",
+     "start": 67.154,
+     "end": 67.694
+    },
+    {
+     "w": "custom",
+     "start": 67.694,
+     "end": 67.694
+    },
+    {
+     "w": "agent,",
+     "start": 67.694,
+     "end": 68.174
+    },
+    {
+     "w": "buy",
+     "start": 68.694,
+     "end": 68.874
+    },
+    {
+     "w": "one,",
+     "start": 68.874,
+     "end": 69.234
+    },
+    {
+     "w": "or",
+     "start": 69.754,
+     "end": 69.854
+    },
+    {
+     "w": "extend",
+     "start": 69.854,
+     "end": 70.374
+    },
+    {
+     "w": "Microsoft",
+     "start": 70.374,
+     "end": 71.034
+    },
+    {
+     "w": "Copilot,",
+     "start": 71.034,
+     "end": 71.714
+    },
+    {
+     "w": "and",
+     "start": 71.714,
+     "end": 72.354
+    },
+    {
+     "w": "you",
+     "start": 72.354,
+     "end": 72.474
+    },
+    {
+     "w": "back",
+     "start": 72.474,
+     "end": 72.794
+    },
+    {
+     "w": "that",
+     "start": 72.794,
+     "end": 73.094
+    },
+    {
+     "w": "choice",
+     "start": 73.094,
+     "end": 73.434
+    },
+    {
+     "w": "with",
+     "start": 73.434,
+     "end": 73.794
+    },
+    {
+     "w": "a",
+     "start": 73.794,
+     "end": 73.914
+    },
+    {
+     "w": "return",
+     "start": 73.914,
+     "end": 74.214
+    },
+    {
+     "w": "on",
+     "start": 74.214,
+     "end": 74.514
+    },
+    {
+     "w": "investment",
+     "start": 74.514,
+     "end": 75.034
+    },
+    {
+     "w": "analysis.",
+     "start": 75.034,
+     "end": 75.634
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Next comes design. You shape task agents, autonomous agents, and prompt-and-response agents, and you build agents and workflows with Copilot Studio.",
+   "start": 76.876,
+   "end": 88.312,
+   "words": [
+    {
+     "w": "Next",
+     "start": 76.876,
+     "end": 77.296
+    },
+    {
+     "w": "comes",
+     "start": 77.296,
+     "end": 77.816
+    },
+    {
+     "w": "design.",
+     "start": 77.816,
+     "end": 78.396
+    },
+    {
+     "w": "You",
+     "start": 79.156,
+     "end": 79.336
+    },
+    {
+     "w": "shape",
+     "start": 79.336,
+     "end": 79.676
+    },
+    {
+     "w": "task",
+     "start": 79.676,
+     "end": 80.076
+    },
+    {
+     "w": "agents,",
+     "start": 80.076,
+     "end": 80.536
+    },
+    {
+     "w": "autonomous",
+     "start": 81.076,
+     "end": 81.316
+    },
+    {
+     "w": "agents,",
+     "start": 81.316,
+     "end": 81.936
+    },
+    {
+     "w": "and",
+     "start": 81.936,
+     "end": 82.576
+    },
+    {
+     "w": "prompt-and-response",
+     "start": 82.634,
+     "end": 83.156
+    },
+    {
+     "w": "agents,",
+     "start": 83.736,
+     "end": 84.296
+    },
+    {
+     "w": "and",
+     "start": 84.296,
+     "end": 84.896
+    },
+    {
+     "w": "you",
+     "start": 84.896,
+     "end": 85.036
+    },
+    {
+     "w": "build",
+     "start": 85.036,
+     "end": 85.336
+    },
+    {
+     "w": "agents",
+     "start": 85.336,
+     "end": 85.756
+    },
+    {
+     "w": "and",
+     "start": 85.756,
+     "end": 85.976
+    },
+    {
+     "w": "workflows",
+     "start": 85.976,
+     "end": 86.536
+    },
+    {
+     "w": "with",
+     "start": 86.536,
+     "end": 87.116
+    },
+    {
+     "w": "Copilot",
+     "start": 87.116,
+     "end": 87.636
+    },
+    {
+     "w": "Studio.",
+     "start": 87.636,
+     "end": 87.936
+    }
+   ]
+  },
+  {
+   "id": "a2l2",
+   "text": "You extend them with the Model Context Protocol, let them work in apps and websites with Computer Use, and orchestrate the AI inside Dynamics 365.",
+   "start": 88.662,
+   "end": 99.7,
+   "words": [
+    {
+     "w": "You",
+     "start": 88.662,
+     "end": 88.882
+    },
+    {
+     "w": "extend",
+     "start": 88.882,
+     "end": 89.362
+    },
+    {
+     "w": "them",
+     "start": 89.362,
+     "end": 89.642
+    },
+    {
+     "w": "with",
+     "start": 89.642,
+     "end": 89.902
+    },
+    {
+     "w": "the",
+     "start": 89.902,
+     "end": 90.082
+    },
+    {
+     "w": "Model",
+     "start": 90.082,
+     "end": 90.282
+    },
+    {
+     "w": "Context",
+     "start": 90.282,
+     "end": 90.822
+    },
+    {
+     "w": "Protocol,",
+     "start": 90.822,
+     "end": 91.342
+    },
+    {
+     "w": "let",
+     "start": 91.922,
+     "end": 92.082
+    },
+    {
+     "w": "them",
+     "start": 92.082,
+     "end": 92.282
+    },
+    {
+     "w": "work",
+     "start": 92.282,
+     "end": 92.562
+    },
+    {
+     "w": "in",
+     "start": 92.562,
+     "end": 92.802
+    },
+    {
+     "w": "apps",
+     "start": 92.802,
+     "end": 93.082
+    },
+    {
+     "w": "and",
+     "start": 93.082,
+     "end": 93.502
+    },
+    {
+     "w": "websites",
+     "start": 93.502,
+     "end": 93.882
+    },
+    {
+     "w": "with",
+     "start": 93.882,
+     "end": 94.242
+    },
+    {
+     "w": "Computer",
+     "start": 94.242,
+     "end": 94.622
+    },
+    {
+     "w": "Use,",
+     "start": 94.622,
+     "end": 95.042
+    },
+    {
+     "w": "and",
+     "start": 95.042,
+     "end": 95.562
+    },
+    {
+     "w": "orchestrate",
+     "start": 95.562,
+     "end": 96.182
+    },
+    {
+     "w": "the",
+     "start": 96.182,
+     "end": 96.422
+    },
+    {
+     "w": "AI",
+     "start": 96.422,
+     "end": 96.862
+    },
+    {
+     "w": "inside",
+     "start": 96.862,
+     "end": 97.462
+    },
+    {
+     "w": "Dynamics",
+     "start": 97.462,
+     "end": 98.102
+    },
+    {
+     "w": "365.",
+     "start": 98.102,
+     "end": 99.082
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Then the agents go live. You decide how they're tested and which metrics to watch, and you read their telemetry to tune how they perform.",
+   "start": 100.5,
+   "end": 110.677,
+   "words": [
+    {
+     "w": "Then",
+     "start": 100.5,
+     "end": 100.86
+    },
+    {
+     "w": "the",
+     "start": 100.86,
+     "end": 101.1
+    },
+    {
+     "w": "agents",
+     "start": 101.1,
+     "end": 101.54
+    },
+    {
+     "w": "go",
+     "start": 101.54,
+     "end": 101.9
+    },
+    {
+     "w": "live.",
+     "start": 101.9,
+     "end": 102.26
+    },
+    {
+     "w": "You",
+     "start": 103.06,
+     "end": 103.2
+    },
+    {
+     "w": "decide",
+     "start": 103.2,
+     "end": 103.56
+    },
+    {
+     "w": "how",
+     "start": 103.56,
+     "end": 103.94
+    },
+    {
+     "w": "they're",
+     "start": 103.94,
+     "end": 104.22
+    },
+    {
+     "w": "tested",
+     "start": 104.22,
+     "end": 104.58
+    },
+    {
+     "w": "and",
+     "start": 104.58,
+     "end": 105.22
+    },
+    {
+     "w": "which",
+     "start": 105.22,
+     "end": 105.46
+    },
+    {
+     "w": "metrics",
+     "start": 105.46,
+     "end": 105.92
+    },
+    {
+     "w": "to",
+     "start": 105.92,
+     "end": 106.22
+    },
+    {
+     "w": "watch,",
+     "start": 106.22,
+     "end": 106.56
+    },
+    {
+     "w": "and",
+     "start": 107.26,
+     "end": 107.36
+    },
+    {
+     "w": "you",
+     "start": 107.36,
+     "end": 107.52
+    },
+    {
+     "w": "read",
+     "start": 107.52,
+     "end": 107.76
+    },
+    {
+     "w": "their",
+     "start": 107.76,
+     "end": 108.04
+    },
+    {
+     "w": "telemetry",
+     "start": 108.04,
+     "end": 108.62
+    },
+    {
+     "w": "to",
+     "start": 108.62,
+     "end": 109.02
+    },
+    {
+     "w": "tune",
+     "start": 109.02,
+     "end": 109.4
+    },
+    {
+     "w": "how",
+     "start": 109.4,
+     "end": 109.78
+    },
+    {
+     "w": "they",
+     "start": 109.78,
+     "end": 110.0
+    },
+    {
+     "w": "perform.",
+     "start": 110.0,
+     "end": 110.38
+    }
+   ]
+  },
+  {
+   "id": "a3l2",
+   "text": "You design the release process for agents and their connectors, their security and governance, and the defences against attacks like prompt manipulation.",
+   "start": 111.027,
+   "end": 121.816,
+   "words": [
+    {
+     "w": "You",
+     "start": 111.027,
+     "end": 111.267
+    },
+    {
+     "w": "design",
+     "start": 111.267,
+     "end": 111.667
+    },
+    {
+     "w": "the",
+     "start": 111.667,
+     "end": 111.907
+    },
+    {
+     "w": "release",
+     "start": 111.907,
+     "end": 112.267
+    },
+    {
+     "w": "process",
+     "start": 112.267,
+     "end": 112.827
+    },
+    {
+     "w": "for",
+     "start": 112.827,
+     "end": 113.527
+    },
+    {
+     "w": "agents",
+     "start": 113.527,
+     "end": 113.967
+    },
+    {
+     "w": "and",
+     "start": 113.967,
+     "end": 114.467
+    },
+    {
+     "w": "their",
+     "start": 114.467,
+     "end": 114.647
+    },
+    {
+     "w": "connectors,",
+     "start": 114.647,
+     "end": 115.187
+    },
+    {
+     "w": "their",
+     "start": 115.867,
+     "end": 115.927
+    },
+    {
+     "w": "security",
+     "start": 115.927,
+     "end": 116.427
+    },
+    {
+     "w": "and",
+     "start": 116.427,
+     "end": 117.067
+    },
+    {
+     "w": "governance,",
+     "start": 117.067,
+     "end": 117.507
+    },
+    {
+     "w": "and",
+     "start": 117.507,
+     "end": 118.367
+    },
+    {
+     "w": "the",
+     "start": 118.367,
+     "end": 118.507
+    },
+    {
+     "w": "defences",
+     "start": 118.507,
+     "end": 118.907
+    },
+    {
+     "w": "against",
+     "start": 118.907,
+     "end": 119.527
+    },
+    {
+     "w": "attacks",
+     "start": 119.527,
+     "end": 120.107
+    },
+    {
+     "w": "like",
+     "start": 120.107,
+     "end": 120.467
+    },
+    {
+     "w": "prompt",
+     "start": 120.467,
+     "end": 120.847
+    },
+    {
+     "w": "manipulation.",
+     "start": 120.847,
+     "end": 121.367
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is AB-100: Agentic AI Business Solutions Architect.",
+   "start": 122.616,
+   "end": 129.738,
+   "words": [
+    {
+     "w": "The",
+     "start": 122.616,
+     "end": 122.876
+    },
+    {
+     "w": "exam",
+     "start": 122.876,
+     "end": 123.476
+    },
+    {
+     "w": "is",
+     "start": 123.476,
+     "end": 124.056
+    },
+    {
+     "w": "AB-100:",
+     "start": 124.172,
+     "end": 125.216
+    },
+    {
+     "w": "Agentic",
+     "start": 126.376,
+     "end": 126.896
+    },
+    {
+     "w": "AI",
+     "start": 126.896,
+     "end": 127.316
+    },
+    {
+     "w": "Business",
+     "start": 127.756,
+     "end": 128.016
+    },
+    {
+     "w": "Solutions",
+     "start": 128.016,
+     "end": 128.716
+    },
+    {
+     "w": "Architect.",
+     "start": 128.716,
+     "end": 129.296
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's expert certification of the same name, so alongside it, you'll also need one associate certification from Microsoft's list.",
+   "start": 130.088,
+   "end": 140.427,
+   "words": [
+    {
+     "w": "It",
+     "start": 130.088,
+     "end": 130.288
+    },
+    {
+     "w": "leads",
+     "start": 130.288,
+     "end": 130.608
+    },
+    {
+     "w": "to",
+     "start": 130.608,
+     "end": 130.928
+    },
+    {
+     "w": "Microsoft's",
+     "start": 130.928,
+     "end": 131.688
+    },
+    {
+     "w": "expert",
+     "start": 131.688,
+     "end": 132.108
+    },
+    {
+     "w": "certification",
+     "start": 132.108,
+     "end": 132.848
+    },
+    {
+     "w": "of",
+     "start": 132.848,
+     "end": 133.168
+    },
+    {
+     "w": "the",
+     "start": 133.168,
+     "end": 133.308
+    },
+    {
+     "w": "same",
+     "start": 133.308,
+     "end": 133.568
+    },
+    {
+     "w": "name,",
+     "start": 133.568,
+     "end": 133.988
+    },
+    {
+     "w": "so",
+     "start": 134.348,
+     "end": 134.648
+    },
+    {
+     "w": "alongside",
+     "start": 134.648,
+     "end": 135.108
+    },
+    {
+     "w": "it,",
+     "start": 135.108,
+     "end": 135.628
+    },
+    {
+     "w": "you'll",
+     "start": 135.848,
+     "end": 136.168
+    },
+    {
+     "w": "also",
+     "start": 136.168,
+     "end": 136.588
+    },
+    {
+     "w": "need",
+     "start": 136.588,
+     "end": 136.868
+    },
+    {
+     "w": "one",
+     "start": 136.868,
+     "end": 137.208
+    },
+    {
+     "w": "associate",
+     "start": 137.208,
+     "end": 137.748
+    },
+    {
+     "w": "certification",
+     "start": 137.748,
+     "end": 138.468
+    },
+    {
+     "w": "from",
+     "start": 138.468,
+     "end": 139.168
+    },
+    {
+     "w": "Microsoft's",
+     "start": 139.168,
+     "end": 139.948
+    },
+    {
+     "w": "list.",
+     "start": 139.948,
+     "end": 140.148
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "And Microsoft's official course for it runs for three days.",
+   "start": 140.777,
+   "end": 145.86,
+   "words": [
+    {
+     "w": "And",
+     "start": 140.777,
+     "end": 140.997
+    },
+    {
+     "w": "Microsoft's",
+     "start": 140.997,
+     "end": 142.157
+    },
+    {
+     "w": "official",
+     "start": 142.157,
+     "end": 142.557
+    },
+    {
+     "w": "course",
+     "start": 142.557,
+     "end": 143.217
+    },
+    {
+     "w": "for",
+     "start": 143.217,
+     "end": 143.517
+    },
+    {
+     "w": "it",
+     "start": 143.517,
+     "end": 143.817
+    },
+    {
+     "w": "runs",
+     "start": 143.817,
+     "end": 144.337
+    },
+    {
+     "w": "for",
+     "start": 144.337,
+     "end": 144.737
+    },
+    {
+     "w": "three",
+     "start": 144.737,
+     "end": 145.077
+    },
+    {
+     "w": "days.",
+     "start": 145.077,
+     "end": 145.477
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who turns every team's wish list of agents into one plan that works, this is your exam.",
+   "start": 146.66,
+   "end": 155.282,
+   "words": [
+    {
+     "w": "So",
+     "start": 146.66,
+     "end": 147.06
+    },
+    {
+     "w": "if",
+     "start": 147.36,
+     "end": 147.64
+    },
+    {
+     "w": "you're",
+     "start": 147.64,
+     "end": 147.94
+    },
+    {
+     "w": "the",
+     "start": 147.94,
+     "end": 148.1
+    },
+    {
+     "w": "one",
+     "start": 148.1,
+     "end": 148.32
+    },
+    {
+     "w": "who",
+     "start": 148.32,
+     "end": 148.64
+    },
+    {
+     "w": "turns",
+     "start": 148.64,
+     "end": 149.0
+    },
+    {
+     "w": "every",
+     "start": 149.0,
+     "end": 149.54
+    },
+    {
+     "w": "team's",
+     "start": 149.54,
+     "end": 150.16
+    },
+    {
+     "w": "wish",
+     "start": 150.16,
+     "end": 150.46
+    },
+    {
+     "w": "list",
+     "start": 150.46,
+     "end": 150.78
+    },
+    {
+     "w": "of",
+     "start": 150.78,
+     "end": 151.06
+    },
+    {
+     "w": "agents",
+     "start": 151.06,
+     "end": 151.54
+    },
+    {
+     "w": "into",
+     "start": 151.54,
+     "end": 152.2
+    },
+    {
+     "w": "one",
+     "start": 152.2,
+     "end": 152.52
+    },
+    {
+     "w": "plan",
+     "start": 152.52,
+     "end": 152.84
+    },
+    {
+     "w": "that",
+     "start": 152.84,
+     "end": 153.06
+    },
+    {
+     "w": "works,",
+     "start": 153.06,
+     "end": 153.4
+    },
+    {
+     "w": "this",
+     "start": 153.84,
+     "end": 154.14
+    },
+    {
+     "w": "is",
+     "start": 154.14,
+     "end": 154.4
+    },
+    {
+     "w": "your",
+     "start": 154.4,
+     "end": 154.64
+    },
+    {
+     "w": "exam.",
+     "start": 154.64,
+     "end": 155.04
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 155.632,
+   "end": 163.932,
+   "words": [
+    {
+     "w": "Our",
+     "start": 155.632,
+     "end": 155.892
+    },
+    {
+     "w": "full",
+     "start": 155.892,
+     "end": 156.192
+    },
+    {
+     "w": "course",
+     "start": 156.192,
+     "end": 156.572
+    },
+    {
+     "w": "on",
+     "start": 156.572,
+     "end": 156.832
+    },
+    {
+     "w": "it",
+     "start": 156.832,
+     "end": 157.012
+    },
+    {
+     "w": "is",
+     "start": 157.012,
+     "end": 157.232
+    },
+    {
+     "w": "coming",
+     "start": 157.232,
+     "end": 157.492
+    },
+    {
+     "w": "soon",
+     "start": 157.492,
+     "end": 157.872
+    },
+    {
+     "w": "on",
+     "start": 157.872,
+     "end": 158.212
+    },
+    {
+     "w": "our",
+     "start": 158.212,
+     "end": 158.472
+    },
+    {
+     "w": "YouTube",
+     "start": 158.472,
+     "end": 158.792
+    },
+    {
+     "w": "channel.",
+     "start": 158.792,
+     "end": 159.232
+    },
+    {
+     "w": "Subscribe,",
+     "start": 159.772,
+     "end": 160.132
+    },
+    {
+     "w": "stay",
+     "start": 160.532,
+     "end": 160.792
+    },
+    {
+     "w": "tuned,",
+     "start": 160.792,
+     "end": 161.112
+    },
+    {
+     "w": "and",
+     "start": 161.112,
+     "end": 161.532
+    },
+    {
+     "w": "hit",
+     "start": 161.532,
+     "end": 161.752
+    },
+    {
+     "w": "the",
+     "start": 161.752,
+     "end": 161.952
+    },
+    {
+     "w": "bell",
+     "start": 161.952,
+     "end": 162.172
+    },
+    {
+     "w": "icon",
+     "start": 162.172,
+     "end": 162.532
+    },
+    {
+     "w": "for",
+     "start": 162.532,
+     "end": 162.872
+    },
+    {
+     "w": "early",
+     "start": 162.872,
+     "end": 163.212
+    },
+    {
+     "w": "access.",
+     "start": 163.212,
+     "end": 163.632
+    }
+   ]
+  }
+ ]
+}
