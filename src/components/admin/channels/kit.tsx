@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 
-// Small pieces the two tabs of the Channels page share.
+// Small pieces the tabs of the Channels page share.
 
 const IST = 'Asia/Kolkata'
 

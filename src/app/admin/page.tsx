@@ -122,7 +122,7 @@ export default function AdminOverview() {
             </Section>
           </div>
           <p className="text-xs text-gray-500">
-            More: <Link href="/admin/analytics/traffic" className="underline">Traffic</Link> · <Link href="/admin/bookings" className="underline">Calls &amp; bookings</Link> · <Link href="/admin/learners" className="underline">Learner analytics</Link> · <Link href="/admin/payments" className="underline">Payments</Link> · <Link href="/admin/channels" className="underline">YouTube &amp; Instagram</Link>
+            More: <Link href="/admin/analytics/traffic" className="underline">Traffic</Link> · <Link href="/admin/bookings" className="underline">Calls &amp; bookings</Link> · <Link href="/admin/learners" className="underline">Learner analytics</Link> · <Link href="/admin/payments" className="underline">Payments</Link> · <Link href="/admin/channels" className="underline">YouTube, Instagram &amp; Threads</Link>
           </p>
         </div>
       )}
