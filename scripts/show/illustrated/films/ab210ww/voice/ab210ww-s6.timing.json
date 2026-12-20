@@ -1,0 +1,243 @@
+{
+ "film": "ab210ww-s6",
+ "duration": 22.668,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-210. It leads to Microsoft's Dynamics 365 Sales AI Consultant Associate certification, and Microsoft's official course runs for three days.",
+   "start": 0.25,
+   "end": 13.169,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.77
+    },
+    {
+     "w": "AB-210.",
+     "start": 0.871,
+     "end": 1.78
+    },
+    {
+     "w": "It",
+     "start": 2.79,
+     "end": 2.89
+    },
+    {
+     "w": "leads",
+     "start": 2.89,
+     "end": 3.19
+    },
+    {
+     "w": "to",
+     "start": 3.19,
+     "end": 3.51
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.51,
+     "end": 4.27
+    },
+    {
+     "w": "Dynamics",
+     "start": 4.27,
+     "end": 4.71
+    },
+    {
+     "w": "365",
+     "start": 4.71,
+     "end": 5.65
+    },
+    {
+     "w": "Sales",
+     "start": 5.65,
+     "end": 6.25
+    },
+    {
+     "w": "AI",
+     "start": 6.25,
+     "end": 6.91
+    },
+    {
+     "w": "Consultant",
+     "start": 6.91,
+     "end": 7.63
+    },
+    {
+     "w": "Associate",
+     "start": 7.63,
+     "end": 8.13
+    },
+    {
+     "w": "certification,",
+     "start": 8.13,
+     "end": 8.71
+    },
+    {
+     "w": "and",
+     "start": 8.71,
+     "end": 9.63
+    },
+    {
+     "w": "Microsoft's",
+     "start": 9.63,
+     "end": 10.43
+    },
+    {
+     "w": "official",
+     "start": 10.43,
+     "end": 10.65
+    },
+    {
+     "w": "course",
+     "start": 10.65,
+     "end": 11.31
+    },
+    {
+     "w": "runs",
+     "start": 11.31,
+     "end": 11.91
+    },
+    {
+     "w": "for",
+     "start": 11.91,
+     "end": 12.33
+    },
+    {
+     "w": "three",
+     "start": 12.33,
+     "end": 12.55
+    },
+    {
+     "w": "days.",
+     "start": 12.55,
+     "end": 12.81
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 13.519,
+   "end": 21.818,
+   "words": [
+    {
+     "w": "Our",
+     "start": 13.519,
+     "end": 13.779
+    },
+    {
+     "w": "full",
+     "start": 13.779,
+     "end": 14.079
+    },
+    {
+     "w": "course",
+     "start": 14.079,
+     "end": 14.459
+    },
+    {
+     "w": "on",
+     "start": 14.459,
+     "end": 14.719
+    },
+    {
+     "w": "it",
+     "start": 14.719,
+     "end": 14.879
+    },
+    {
+     "w": "is",
+     "start": 14.879,
+     "end": 15.119
+    },
+    {
+     "w": "coming",
+     "start": 15.119,
+     "end": 15.359
+    },
+    {
+     "w": "soon",
+     "start": 15.359,
+     "end": 15.759
+    },
+    {
+     "w": "on",
+     "start": 15.759,
+     "end": 16.099
+    },
+    {
+     "w": "our",
+     "start": 16.099,
+     "end": 16.359
+    },
+    {
+     "w": "YouTube",
+     "start": 16.359,
+     "end": 16.679
+    },
+    {
+     "w": "channel.",
+     "start": 16.679,
+     "end": 17.119
+    },
+    {
+     "w": "Subscribe,",
+     "start": 17.659,
+     "end": 18.039
+    },
+    {
+     "w": "stay",
+     "start": 18.439,
+     "end": 18.679
+    },
+    {
+     "w": "tuned,",
+     "start": 18.679,
+     "end": 18.999
+    },
+    {
+     "w": "and",
+     "start": 18.999,
+     "end": 19.419
+    },
+    {
+     "w": "hit",
+     "start": 19.419,
+     "end": 19.639
+    },
+    {
+     "w": "the",
+     "start": 19.639,
+     "end": 19.839
+    },
+    {
+     "w": "bell",
+     "start": 19.839,
+     "end": 20.039
+    },
+    {
+     "w": "icon",
+     "start": 20.039,
+     "end": 20.419
+    },
+    {
+     "w": "for",
+     "start": 20.419,
+     "end": 20.759
+    },
+    {
+     "w": "early",
+     "start": 20.759,
+     "end": 21.099
+    },
+    {
+     "w": "access.",
+     "start": 21.099,
+     "end": 21.519
+    }
+   ]
+  }
+ ]
+}
