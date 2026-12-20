@@ -1,0 +1,44 @@
+{
+ "film": "course-ab731",
+ "narration": "4e5bb35277ad4514",
+ "lines": 15,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 1,
+  "stl2": 1,
+  "stl3": 1,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 1,
+  "a1l2": 3,
+  "a2l1": 1,
+  "a2l2": 3,
+  "a3l1": 2,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 2,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "a2l2",
+   "text": "And when to build, buy or extend, and how Microsoft Foundry and its tools match an AI model to a business need.",
+   "heard": "and when to build by or extend and how Microsoft Foundry and its tools match an AI model to a business need.",
+   "words_off": 1
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B seven thirty one: AI Transformation Leader.",
+   "heard": "The exam is AB 731, AI transformation leader.",
+   "words_off": 5
+  }
+ ]
+}

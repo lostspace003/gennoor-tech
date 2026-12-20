@@ -1,0 +1,1657 @@
+{
+ "film": "course-ab731",
+ "duration": 156.648,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a leader whose board just asked: what is our AI plan? Every vendor promises magic, every team wants a different tool, and the budget is real.",
+   "start": 0.7,
+   "end": 12.408,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.1
+    },
+    {
+     "w": "a",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "w": "leader",
+     "start": 1.44,
+     "end": 1.78
+    },
+    {
+     "w": "whose",
+     "start": 1.78,
+     "end": 2.42
+    },
+    {
+     "w": "board",
+     "start": 2.42,
+     "end": 2.76
+    },
+    {
+     "w": "just",
+     "start": 2.76,
+     "end": 3.08
+    },
+    {
+     "w": "asked:",
+     "start": 3.08,
+     "end": 3.52
+    },
+    {
+     "w": "what",
+     "start": 4.14,
+     "end": 4.38
+    },
+    {
+     "w": "is",
+     "start": 4.38,
+     "end": 4.56
+    },
+    {
+     "w": "our",
+     "start": 4.56,
+     "end": 4.8
+    },
+    {
+     "w": "AI",
+     "start": 4.8,
+     "end": 5.24
+    },
+    {
+     "w": "plan?",
+     "start": 5.24,
+     "end": 5.64
+    },
+    {
+     "w": "Every",
+     "start": 6.42,
+     "end": 6.78
+    },
+    {
+     "w": "vendor",
+     "start": 6.78,
+     "end": 7.12
+    },
+    {
+     "w": "promises",
+     "start": 7.12,
+     "end": 7.7
+    },
+    {
+     "w": "magic,",
+     "start": 7.7,
+     "end": 8.22
+    },
+    {
+     "w": "every",
+     "start": 8.9,
+     "end": 9.24
+    },
+    {
+     "w": "team",
+     "start": 9.24,
+     "end": 9.5
+    },
+    {
+     "w": "wants",
+     "start": 9.5,
+     "end": 9.84
+    },
+    {
+     "w": "a",
+     "start": 9.84,
+     "end": 10.04
+    },
+    {
+     "w": "different",
+     "start": 10.04,
+     "end": 10.34
+    },
+    {
+     "w": "tool,",
+     "start": 10.34,
+     "end": 10.7
+    },
+    {
+     "w": "and",
+     "start": 10.7,
+     "end": 11.26
+    },
+    {
+     "w": "the",
+     "start": 11.26,
+     "end": 11.4
+    },
+    {
+     "w": "budget",
+     "start": 11.4,
+     "end": 11.62
+    },
+    {
+     "w": "is",
+     "start": 11.62,
+     "end": 11.9
+    },
+    {
+     "w": "real.",
+     "start": 11.9,
+     "end": 12.18
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Which AI actually creates value here? What does it cost? And how do you get people to use it, safely?",
+   "start": 12.758,
+   "end": 20.242,
+   "words": [
+    {
+     "w": "Which",
+     "start": 12.758,
+     "end": 13.078
+    },
+    {
+     "w": "AI",
+     "start": 13.078,
+     "end": 13.498
+    },
+    {
+     "w": "actually",
+     "start": 13.498,
+     "end": 14.038
+    },
+    {
+     "w": "creates",
+     "start": 14.038,
+     "end": 14.578
+    },
+    {
+     "w": "value",
+     "start": 14.578,
+     "end": 15.078
+    },
+    {
+     "w": "here?",
+     "start": 15.078,
+     "end": 15.538
+    },
+    {
+     "w": "What",
+     "start": 15.918,
+     "end": 16.118
+    },
+    {
+     "w": "does",
+     "start": 16.118,
+     "end": 16.338
+    },
+    {
+     "w": "it",
+     "start": 16.338,
+     "end": 16.518
+    },
+    {
+     "w": "cost?",
+     "start": 16.518,
+     "end": 16.798
+    },
+    {
+     "w": "And",
+     "start": 16.798,
+     "end": 17.518
+    },
+    {
+     "w": "how",
+     "start": 17.518,
+     "end": 17.838
+    },
+    {
+     "w": "do",
+     "start": 17.838,
+     "end": 17.978
+    },
+    {
+     "w": "you",
+     "start": 17.978,
+     "end": 18.098
+    },
+    {
+     "w": "get",
+     "start": 18.098,
+     "end": 18.258
+    },
+    {
+     "w": "people",
+     "start": 18.258,
+     "end": 18.618
+    },
+    {
+     "w": "to",
+     "start": 18.618,
+     "end": 18.838
+    },
+    {
+     "w": "use",
+     "start": 18.838,
+     "end": 19.078
+    },
+    {
+     "w": "it,",
+     "start": 19.078,
+     "end": 19.398
+    },
+    {
+     "w": "safely?",
+     "start": 19.398,
+     "end": 19.858
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Leading that change is a skill of its own, and Microsoft's exam AB-731 is built for it, with no coding at all.",
+   "start": 20.592,
+   "end": 30.022,
+   "words": [
+    {
+     "w": "Leading",
+     "start": 20.592,
+     "end": 20.972
+    },
+    {
+     "w": "that",
+     "start": 20.972,
+     "end": 21.312
+    },
+    {
+     "w": "change",
+     "start": 21.312,
+     "end": 21.732
+    },
+    {
+     "w": "is",
+     "start": 21.732,
+     "end": 22.292
+    },
+    {
+     "w": "a",
+     "start": 22.292,
+     "end": 22.452
+    },
+    {
+     "w": "skill",
+     "start": 22.452,
+     "end": 22.772
+    },
+    {
+     "w": "of",
+     "start": 22.772,
+     "end": 23.072
+    },
+    {
+     "w": "its",
+     "start": 23.072,
+     "end": 23.272
+    },
+    {
+     "w": "own,",
+     "start": 23.272,
+     "end": 23.552
+    },
+    {
+     "w": "and",
+     "start": 23.552,
+     "end": 24.132
+    },
+    {
+     "w": "Microsoft's",
+     "start": 24.132,
+     "end": 24.912
+    },
+    {
+     "w": "exam",
+     "start": 24.912,
+     "end": 25.372
+    },
+    {
+     "w": "AB-731",
+     "start": 25.465,
+     "end": 26.302
+    },
+    {
+     "w": "is",
+     "start": 27.232,
+     "end": 27.632
+    },
+    {
+     "w": "built",
+     "start": 27.632,
+     "end": 27.912
+    },
+    {
+     "w": "for",
+     "start": 27.912,
+     "end": 28.192
+    },
+    {
+     "w": "it,",
+     "start": 28.192,
+     "end": 28.472
+    },
+    {
+     "w": "with",
+     "start": 28.472,
+     "end": 28.892
+    },
+    {
+     "w": "no",
+     "start": 28.892,
+     "end": 29.132
+    },
+    {
+     "w": "coding",
+     "start": 29.132,
+     "end": 29.432
+    },
+    {
+     "w": "at",
+     "start": 29.432,
+     "end": 29.612
+    },
+    {
+     "w": "all.",
+     "start": 29.612,
+     "end": 29.872
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say AI strategy is just buying licenses.",
+   "start": 30.822,
+   "end": 35.105,
+   "words": [
+    {
+     "w": "People",
+     "start": 30.822,
+     "end": 31.142
+    },
+    {
+     "w": "say",
+     "start": 31.142,
+     "end": 31.582
+    },
+    {
+     "w": "AI",
+     "start": 31.582,
+     "end": 32.222
+    },
+    {
+     "w": "strategy",
+     "start": 32.222,
+     "end": 32.762
+    },
+    {
+     "w": "is",
+     "start": 32.762,
+     "end": 33.242
+    },
+    {
+     "w": "just",
+     "start": 33.242,
+     "end": 33.582
+    },
+    {
+     "w": "buying",
+     "start": 33.582,
+     "end": 34.082
+    },
+    {
+     "w": "licenses.",
+     "start": 34.082,
+     "end": 34.602
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: knowing the business value, knowing Microsoft's AI apps and services, and a plan to adopt them.",
+   "start": 35.455,
+   "end": 45.012,
+   "words": [
+    {
+     "w": "In",
+     "start": 35.455,
+     "end": 35.655
+    },
+    {
+     "w": "reality,",
+     "start": 35.655,
+     "end": 36.115
+    },
+    {
+     "w": "it",
+     "start": 36.615,
+     "end": 36.775
+    },
+    {
+     "w": "carries",
+     "start": 36.775,
+     "end": 37.175
+    },
+    {
+     "w": "three",
+     "start": 37.175,
+     "end": 37.515
+    },
+    {
+     "w": "pieces:",
+     "start": 37.515,
+     "end": 38.035
+    },
+    {
+     "w": "knowing",
+     "start": 38.475,
+     "end": 38.755
+    },
+    {
+     "w": "the",
+     "start": 38.755,
+     "end": 38.955
+    },
+    {
+     "w": "business",
+     "start": 38.955,
+     "end": 39.315
+    },
+    {
+     "w": "value,",
+     "start": 39.315,
+     "end": 39.855
+    },
+    {
+     "w": "knowing",
+     "start": 40.355,
+     "end": 40.555
+    },
+    {
+     "w": "Microsoft's",
+     "start": 40.555,
+     "end": 41.355
+    },
+    {
+     "w": "AI",
+     "start": 41.355,
+     "end": 41.675
+    },
+    {
+     "w": "apps",
+     "start": 41.675,
+     "end": 42.095
+    },
+    {
+     "w": "and",
+     "start": 42.095,
+     "end": 42.395
+    },
+    {
+     "w": "services,",
+     "start": 42.395,
+     "end": 42.875
+    },
+    {
+     "w": "and",
+     "start": 43.315,
+     "end": 43.595
+    },
+    {
+     "w": "a",
+     "start": 43.595,
+     "end": 43.695
+    },
+    {
+     "w": "plan",
+     "start": 43.695,
+     "end": 43.935
+    },
+    {
+     "w": "to",
+     "start": 43.935,
+     "end": 44.175
+    },
+    {
+     "w": "adopt",
+     "start": 44.175,
+     "end": 44.475
+    },
+    {
+     "w": "them.",
+     "start": 44.475,
+     "end": 44.795
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the value: how generative AI differs from other AI, what drives its cost, like tokens and return on investment, and its weak spots, like fabrications, unreliable answers and bias.",
+   "start": 45.812,
+   "end": 61.953,
+   "words": [
+    {
+     "w": "First,",
+     "start": 45.812,
+     "end": 46.272
+    },
+    {
+     "w": "the",
+     "start": 46.632,
+     "end": 46.792
+    },
+    {
+     "w": "value:",
+     "start": 46.792,
+     "end": 47.252
+    },
+    {
+     "w": "how",
+     "start": 47.632,
+     "end": 48.012
+    },
+    {
+     "w": "generative",
+     "start": 48.012,
+     "end": 48.672
+    },
+    {
+     "w": "AI",
+     "start": 48.672,
+     "end": 49.072
+    },
+    {
+     "w": "differs",
+     "start": 49.072,
+     "end": 49.552
+    },
+    {
+     "w": "from",
+     "start": 49.552,
+     "end": 49.952
+    },
+    {
+     "w": "other",
+     "start": 49.952,
+     "end": 50.272
+    },
+    {
+     "w": "AI,",
+     "start": 50.272,
+     "end": 50.792
+    },
+    {
+     "w": "what",
+     "start": 51.112,
+     "end": 51.552
+    },
+    {
+     "w": "drives",
+     "start": 51.552,
+     "end": 51.932
+    },
+    {
+     "w": "its",
+     "start": 51.932,
+     "end": 52.372
+    },
+    {
+     "w": "cost,",
+     "start": 52.372,
+     "end": 52.752
+    },
+    {
+     "w": "like",
+     "start": 53.532,
+     "end": 53.652
+    },
+    {
+     "w": "tokens",
+     "start": 53.652,
+     "end": 54.112
+    },
+    {
+     "w": "and",
+     "start": 54.112,
+     "end": 54.632
+    },
+    {
+     "w": "return",
+     "start": 54.632,
+     "end": 54.992
+    },
+    {
+     "w": "on",
+     "start": 54.992,
+     "end": 55.312
+    },
+    {
+     "w": "investment,",
+     "start": 55.312,
+     "end": 55.812
+    },
+    {
+     "w": "and",
+     "start": 55.812,
+     "end": 56.672
+    },
+    {
+     "w": "its",
+     "start": 56.672,
+     "end": 56.872
+    },
+    {
+     "w": "weak",
+     "start": 56.872,
+     "end": 57.152
+    },
+    {
+     "w": "spots,",
+     "start": 57.152,
+     "end": 57.552
+    },
+    {
+     "w": "like",
+     "start": 58.152,
+     "end": 58.212
+    },
+    {
+     "w": "fabrications,",
+     "start": 58.212,
+     "end": 59.152
+    },
+    {
+     "w": "unreliable",
+     "start": 59.692,
+     "end": 60.052
+    },
+    {
+     "w": "answers",
+     "start": 60.052,
+     "end": 60.732
+    },
+    {
+     "w": "and",
+     "start": 60.732,
+     "end": 61.252
+    },
+    {
+     "w": "bias.",
+     "start": 61.252,
+     "end": 61.612
+    }
+   ]
+  },
+  {
+   "id": "a1l2",
+   "text": "You also learn how grounding with retrieval augmented generation works, and what security means for AI systems.",
+   "start": 62.303,
+   "end": 70.403,
+   "words": [
+    {
+     "w": "You",
+     "start": 62.303,
+     "end": 62.463
+    },
+    {
+     "w": "also",
+     "start": 62.463,
+     "end": 62.863
+    },
+    {
+     "w": "learn",
+     "start": 62.863,
+     "end": 63.183
+    },
+    {
+     "w": "how",
+     "start": 63.183,
+     "end": 63.543
+    },
+    {
+     "w": "grounding",
+     "start": 63.543,
+     "end": 63.963
+    },
+    {
+     "w": "with",
+     "start": 63.963,
+     "end": 64.303
+    },
+    {
+     "w": "retrieval",
+     "start": 64.303,
+     "end": 64.903
+    },
+    {
+     "w": "augmented",
+     "start": 64.903,
+     "end": 65.823
+    },
+    {
+     "w": "generation",
+     "start": 65.823,
+     "end": 66.323
+    },
+    {
+     "w": "works,",
+     "start": 66.323,
+     "end": 66.903
+    },
+    {
+     "w": "and",
+     "start": 66.903,
+     "end": 67.583
+    },
+    {
+     "w": "what",
+     "start": 67.583,
+     "end": 67.783
+    },
+    {
+     "w": "security",
+     "start": 67.783,
+     "end": 68.283
+    },
+    {
+     "w": "means",
+     "start": 68.283,
+     "end": 68.823
+    },
+    {
+     "w": "for",
+     "start": 68.823,
+     "end": 69.223
+    },
+    {
+     "w": "AI",
+     "start": 69.223,
+     "end": 69.563
+    },
+    {
+     "w": "systems.",
+     "start": 69.563,
+     "end": 69.963
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the tools: mapping business processes to Copilot, what Copilot Chat, Copilot in the Microsoft 365 apps and Copilot Studio can do, and when to use Researcher or Analyst.",
+   "start": 71.203,
+   "end": 85.73,
+   "words": [
+    {
+     "w": "Then",
+     "start": 71.203,
+     "end": 71.443
+    },
+    {
+     "w": "the",
+     "start": 71.443,
+     "end": 71.623
+    },
+    {
+     "w": "tools:",
+     "start": 71.623,
+     "end": 72.043
+    },
+    {
+     "w": "mapping",
+     "start": 72.843,
+     "end": 72.843
+    },
+    {
+     "w": "business",
+     "start": 72.843,
+     "end": 73.323
+    },
+    {
+     "w": "processes",
+     "start": 73.323,
+     "end": 73.923
+    },
+    {
+     "w": "to",
+     "start": 73.923,
+     "end": 74.403
+    },
+    {
+     "w": "Copilot,",
+     "start": 74.403,
+     "end": 75.323
+    },
+    {
+     "w": "what",
+     "start": 75.843,
+     "end": 75.963
+    },
+    {
+     "w": "Copilot",
+     "start": 75.963,
+     "end": 76.503
+    },
+    {
+     "w": "Chat,",
+     "start": 76.503,
+     "end": 76.823
+    },
+    {
+     "w": "Copilot",
+     "start": 77.423,
+     "end": 77.823
+    },
+    {
+     "w": "in",
+     "start": 77.823,
+     "end": 78.083
+    },
+    {
+     "w": "the",
+     "start": 78.083,
+     "end": 78.223
+    },
+    {
+     "w": "Microsoft",
+     "start": 78.223,
+     "end": 78.703
+    },
+    {
+     "w": "365",
+     "start": 78.703,
+     "end": 79.663
+    },
+    {
+     "w": "apps",
+     "start": 79.663,
+     "end": 80.243
+    },
+    {
+     "w": "and",
+     "start": 80.243,
+     "end": 80.623
+    },
+    {
+     "w": "Copilot",
+     "start": 80.623,
+     "end": 81.123
+    },
+    {
+     "w": "Studio",
+     "start": 81.123,
+     "end": 81.483
+    },
+    {
+     "w": "can",
+     "start": 81.483,
+     "end": 81.843
+    },
+    {
+     "w": "do,",
+     "start": 81.843,
+     "end": 82.163
+    },
+    {
+     "w": "and",
+     "start": 82.163,
+     "end": 82.763
+    },
+    {
+     "w": "when",
+     "start": 82.763,
+     "end": 82.983
+    },
+    {
+     "w": "to",
+     "start": 82.983,
+     "end": 83.203
+    },
+    {
+     "w": "use",
+     "start": 83.203,
+     "end": 83.583
+    },
+    {
+     "w": "Researcher",
+     "start": 83.583,
+     "end": 84.283
+    },
+    {
+     "w": "or",
+     "start": 84.283,
+     "end": 84.903
+    },
+    {
+     "w": "Analyst.",
+     "start": 84.903,
+     "end": 85.323
+    }
+   ]
+  },
+  {
+   "id": "a2l2",
+   "text": "And when to build, buy or extend, and how Microsoft Foundry and its tools match an AI model to a business need.",
+   "start": 86.081,
+   "end": 95.175,
+   "words": [
+    {
+     "w": "And",
+     "start": 86.081,
+     "end": 86.341
+    },
+    {
+     "w": "when",
+     "start": 86.341,
+     "end": 86.52
+    },
+    {
+     "w": "to",
+     "start": 86.52,
+     "end": 86.761
+    },
+    {
+     "w": "build,",
+     "start": 86.761,
+     "end": 87.141
+    },
+    {
+     "w": "buy",
+     "start": 87.141,
+     "end": 87.941
+    },
+    {
+     "w": "or",
+     "start": 87.941,
+     "end": 88.281
+    },
+    {
+     "w": "extend,",
+     "start": 88.281,
+     "end": 88.701
+    },
+    {
+     "w": "and",
+     "start": 88.701,
+     "end": 89.4
+    },
+    {
+     "w": "how",
+     "start": 89.4,
+     "end": 89.68
+    },
+    {
+     "w": "Microsoft",
+     "start": 89.68,
+     "end": 90.24
+    },
+    {
+     "w": "Foundry",
+     "start": 90.24,
+     "end": 90.9
+    },
+    {
+     "w": "and",
+     "start": 90.9,
+     "end": 91.18
+    },
+    {
+     "w": "its",
+     "start": 91.18,
+     "end": 91.4
+    },
+    {
+     "w": "tools",
+     "start": 91.4,
+     "end": 91.8
+    },
+    {
+     "w": "match",
+     "start": 91.8,
+     "end": 92.52
+    },
+    {
+     "w": "an",
+     "start": 92.52,
+     "end": 92.861
+    },
+    {
+     "w": "AI",
+     "start": 92.861,
+     "end": 93.261
+    },
+    {
+     "w": "model",
+     "start": 93.261,
+     "end": 93.641
+    },
+    {
+     "w": "to",
+     "start": 93.641,
+     "end": 94.201
+    },
+    {
+     "w": "a",
+     "start": 94.201,
+     "end": 94.32
+    },
+    {
+     "w": "business",
+     "start": 94.32,
+     "end": 94.62
+    },
+    {
+     "w": "need.",
+     "start": 94.62,
+     "end": 94.96
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Finally, the people side: governance principles, an AI council to guide strategy, responsible AI standards, an adoption team with AI champions, and the licensing and billing options that fit.",
+   "start": 95.975,
+   "end": 112.226,
+   "words": [
+    {
+     "w": "Finally,",
+     "start": 95.975,
+     "end": 96.515
+    },
+    {
+     "w": "the",
+     "start": 97.055,
+     "end": 97.135
+    },
+    {
+     "w": "people",
+     "start": 97.135,
+     "end": 97.495
+    },
+    {
+     "w": "side:",
+     "start": 97.495,
+     "end": 97.915
+    },
+    {
+     "w": "governance",
+     "start": 98.575,
+     "end": 98.935
+    },
+    {
+     "w": "principles,",
+     "start": 98.935,
+     "end": 99.675
+    },
+    {
+     "w": "an",
+     "start": 100.455,
+     "end": 100.515
+    },
+    {
+     "w": "AI",
+     "start": 100.515,
+     "end": 100.975
+    },
+    {
+     "w": "council",
+     "start": 100.975,
+     "end": 101.375
+    },
+    {
+     "w": "to",
+     "start": 101.375,
+     "end": 101.815
+    },
+    {
+     "w": "guide",
+     "start": 101.815,
+     "end": 102.115
+    },
+    {
+     "w": "strategy,",
+     "start": 102.115,
+     "end": 102.855
+    },
+    {
+     "w": "responsible",
+     "start": 103.895,
+     "end": 104.275
+    },
+    {
+     "w": "AI",
+     "start": 104.275,
+     "end": 104.955
+    },
+    {
+     "w": "standards,",
+     "start": 104.955,
+     "end": 105.515
+    },
+    {
+     "w": "an",
+     "start": 106.415,
+     "end": 106.515
+    },
+    {
+     "w": "adoption",
+     "start": 106.515,
+     "end": 106.895
+    },
+    {
+     "w": "team",
+     "start": 106.895,
+     "end": 107.375
+    },
+    {
+     "w": "with",
+     "start": 107.375,
+     "end": 107.715
+    },
+    {
+     "w": "AI",
+     "start": 107.715,
+     "end": 108.175
+    },
+    {
+     "w": "champions,",
+     "start": 108.175,
+     "end": 108.675
+    },
+    {
+     "w": "and",
+     "start": 108.675,
+     "end": 109.495
+    },
+    {
+     "w": "the",
+     "start": 109.495,
+     "end": 109.635
+    },
+    {
+     "w": "licensing",
+     "start": 109.635,
+     "end": 110.075
+    },
+    {
+     "w": "and",
+     "start": 110.075,
+     "end": 110.515
+    },
+    {
+     "w": "billing",
+     "start": 110.515,
+     "end": 110.795
+    },
+    {
+     "w": "options",
+     "start": 110.795,
+     "end": 111.315
+    },
+    {
+     "w": "that",
+     "start": 111.315,
+     "end": 111.715
+    },
+    {
+     "w": "fit.",
+     "start": 111.715,
+     "end": 111.955
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B seven thirty one: AI Transformation Leader.",
+   "start": 113.026,
+   "end": 118.058,
+   "words": [
+    {
+     "w": "The",
+     "start": 113.026,
+     "end": 113.246
+    },
+    {
+     "w": "exam",
+     "start": 113.246,
+     "end": 113.606
+    },
+    {
+     "w": "is",
+     "start": 113.606,
+     "end": 114.086
+    },
+    {
+     "w": "A",
+     "start": 114.125,
+     "end": 114.476
+    },
+    {
+     "w": "B",
+     "start": 114.515,
+     "end": 114.866
+    },
+    {
+     "w": "seven",
+     "start": 114.905,
+     "end": 115.256
+    },
+    {
+     "w": "thirty",
+     "start": 115.295,
+     "end": 115.646
+    },
+    {
+     "w": "one:",
+     "start": 115.685,
+     "end": 116.036
+    },
+    {
+     "w": "AI",
+     "start": 116.426,
+     "end": 116.686
+    },
+    {
+     "w": "Transformation",
+     "start": 116.686,
+     "end": 117.306
+    },
+    {
+     "w": "Leader.",
+     "start": 117.306,
+     "end": 117.826
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's AI Transformation Leader certification, made for business decision makers, with no coding needed.",
+   "start": 118.408,
+   "end": 127.284,
+   "words": [
+    {
+     "w": "It",
+     "start": 118.408,
+     "end": 118.608
+    },
+    {
+     "w": "leads",
+     "start": 118.608,
+     "end": 118.948
+    },
+    {
+     "w": "to",
+     "start": 118.948,
+     "end": 119.288
+    },
+    {
+     "w": "Microsoft's",
+     "start": 119.288,
+     "end": 120.168
+    },
+    {
+     "w": "AI",
+     "start": 120.168,
+     "end": 120.748
+    },
+    {
+     "w": "Transformation",
+     "start": 120.748,
+     "end": 121.328
+    },
+    {
+     "w": "Leader",
+     "start": 121.328,
+     "end": 121.868
+    },
+    {
+     "w": "certification,",
+     "start": 121.868,
+     "end": 122.628
+    },
+    {
+     "w": "made",
+     "start": 122.628,
+     "end": 123.448
+    },
+    {
+     "w": "for",
+     "start": 123.448,
+     "end": 123.828
+    },
+    {
+     "w": "business",
+     "start": 123.828,
+     "end": 124.288
+    },
+    {
+     "w": "decision",
+     "start": 124.288,
+     "end": 124.768
+    },
+    {
+     "w": "makers,",
+     "start": 124.768,
+     "end": 125.308
+    },
+    {
+     "w": "with",
+     "start": 125.308,
+     "end": 125.928
+    },
+    {
+     "w": "no",
+     "start": 125.928,
+     "end": 126.248
+    },
+    {
+     "w": "coding",
+     "start": 126.248,
+     "end": 126.608
+    },
+    {
+     "w": "needed.",
+     "start": 126.608,
+     "end": 127.028
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it takes one day.",
+   "start": 127.634,
+   "end": 131.19,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 127.634,
+     "end": 128.474
+    },
+    {
+     "w": "official",
+     "start": 128.474,
+     "end": 128.854
+    },
+    {
+     "w": "course",
+     "start": 128.854,
+     "end": 129.434
+    },
+    {
+     "w": "for",
+     "start": 129.434,
+     "end": 129.694
+    },
+    {
+     "w": "it",
+     "start": 129.694,
+     "end": 129.974
+    },
+    {
+     "w": "takes",
+     "start": 129.974,
+     "end": 130.394
+    },
+    {
+     "w": "one",
+     "start": 130.394,
+     "end": 130.734
+    },
+    {
+     "w": "day.",
+     "start": 130.734,
+     "end": 131.034
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who has to turn AI excitement into real results for your organization, this is your exam.",
+   "start": 131.99,
+   "end": 140.649,
+   "words": [
+    {
+     "w": "So",
+     "start": 131.99,
+     "end": 132.29
+    },
+    {
+     "w": "if",
+     "start": 132.41,
+     "end": 132.59
+    },
+    {
+     "w": "you're",
+     "start": 132.59,
+     "end": 132.91
+    },
+    {
+     "w": "the",
+     "start": 132.91,
+     "end": 133.03
+    },
+    {
+     "w": "one",
+     "start": 133.03,
+     "end": 133.37
+    },
+    {
+     "w": "who",
+     "start": 133.37,
+     "end": 133.93
+    },
+    {
+     "w": "has",
+     "start": 133.93,
+     "end": 134.15
+    },
+    {
+     "w": "to",
+     "start": 134.15,
+     "end": 134.39
+    },
+    {
+     "w": "turn",
+     "start": 134.39,
+     "end": 134.77
+    },
+    {
+     "w": "AI",
+     "start": 134.77,
+     "end": 135.19
+    },
+    {
+     "w": "excitement",
+     "start": 135.19,
+     "end": 135.81
+    },
+    {
+     "w": "into",
+     "start": 135.81,
+     "end": 136.59
+    },
+    {
+     "w": "real",
+     "start": 136.59,
+     "end": 136.97
+    },
+    {
+     "w": "results",
+     "start": 136.97,
+     "end": 137.49
+    },
+    {
+     "w": "for",
+     "start": 137.49,
+     "end": 137.79
+    },
+    {
+     "w": "your",
+     "start": 137.79,
+     "end": 137.95
+    },
+    {
+     "w": "organization,",
+     "start": 137.95,
+     "end": 138.53
+    },
+    {
+     "w": "this",
+     "start": 139.29,
+     "end": 139.55
+    },
+    {
+     "w": "is",
+     "start": 139.55,
+     "end": 139.73
+    },
+    {
+     "w": "your",
+     "start": 139.73,
+     "end": 139.93
+    },
+    {
+     "w": "exam.",
+     "start": 139.93,
+     "end": 140.35
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 140.999,
+   "end": 149.298,
+   "words": [
+    {
+     "w": "Our",
+     "start": 140.999,
+     "end": 141.259
+    },
+    {
+     "w": "full",
+     "start": 141.259,
+     "end": 141.559
+    },
+    {
+     "w": "course",
+     "start": 141.559,
+     "end": 141.939
+    },
+    {
+     "w": "on",
+     "start": 141.939,
+     "end": 142.199
+    },
+    {
+     "w": "it",
+     "start": 142.199,
+     "end": 142.379
+    },
+    {
+     "w": "is",
+     "start": 142.379,
+     "end": 142.599
+    },
+    {
+     "w": "coming",
+     "start": 142.599,
+     "end": 142.859
+    },
+    {
+     "w": "soon",
+     "start": 142.859,
+     "end": 143.239
+    },
+    {
+     "w": "on",
+     "start": 143.239,
+     "end": 143.579
+    },
+    {
+     "w": "our",
+     "start": 143.579,
+     "end": 143.839
+    },
+    {
+     "w": "YouTube",
+     "start": 143.839,
+     "end": 144.159
+    },
+    {
+     "w": "channel.",
+     "start": 144.159,
+     "end": 144.599
+    },
+    {
+     "w": "Subscribe,",
+     "start": 145.139,
+     "end": 145.499
+    },
+    {
+     "w": "stay",
+     "start": 145.899,
+     "end": 146.159
+    },
+    {
+     "w": "tuned,",
+     "start": 146.159,
+     "end": 146.479
+    },
+    {
+     "w": "and",
+     "start": 146.479,
+     "end": 146.899
+    },
+    {
+     "w": "hit",
+     "start": 146.899,
+     "end": 147.119
+    },
+    {
+     "w": "the",
+     "start": 147.119,
+     "end": 147.319
+    },
+    {
+     "w": "bell",
+     "start": 147.319,
+     "end": 147.539
+    },
+    {
+     "w": "icon",
+     "start": 147.539,
+     "end": 147.899
+    },
+    {
+     "w": "for",
+     "start": 147.899,
+     "end": 148.239
+    },
+    {
+     "w": "early",
+     "start": 148.239,
+     "end": 148.579
+    },
+    {
+     "w": "access.",
+     "start": 148.579,
+     "end": 148.999
+    }
+   ]
+  }
+ ]
+}
