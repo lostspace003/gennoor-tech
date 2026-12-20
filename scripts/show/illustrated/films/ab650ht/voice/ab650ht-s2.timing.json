@@ -1,0 +1,364 @@
+{
+ "film": "ab650ht-s2",
+ "duration": 31.926,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts at the front desk.",
+   "start": 0.25,
+   "end": 2.428,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "starts",
+     "start": 0.43,
+     "end": 0.79
+    },
+    {
+     "w": "at",
+     "start": 0.79,
+     "end": 1.23
+    },
+    {
+     "w": "the",
+     "start": 1.23,
+     "end": 1.47
+    },
+    {
+     "w": "front",
+     "start": 1.47,
+     "end": 1.63
+    },
+    {
+     "w": "desk.",
+     "start": 1.63,
+     "end": 2.09
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Licences go out to the right people, often by group, and that includes licences for Copilot, Agent 365 and Copilot Studio.",
+   "start": 2.778,
+   "end": 12.549,
+   "words": [
+    {
+     "w": "Licences",
+     "start": 2.778,
+     "end": 3.458
+    },
+    {
+     "w": "go",
+     "start": 3.458,
+     "end": 3.818
+    },
+    {
+     "w": "out",
+     "start": 3.818,
+     "end": 4.138
+    },
+    {
+     "w": "to",
+     "start": 4.138,
+     "end": 4.298
+    },
+    {
+     "w": "the",
+     "start": 4.298,
+     "end": 4.418
+    },
+    {
+     "w": "right",
+     "start": 4.418,
+     "end": 4.618
+    },
+    {
+     "w": "people,",
+     "start": 4.618,
+     "end": 5.098
+    },
+    {
+     "w": "often",
+     "start": 5.358,
+     "end": 5.538
+    },
+    {
+     "w": "by",
+     "start": 5.538,
+     "end": 5.858
+    },
+    {
+     "w": "group,",
+     "start": 5.858,
+     "end": 6.218
+    },
+    {
+     "w": "and",
+     "start": 6.738,
+     "end": 6.758
+    },
+    {
+     "w": "that",
+     "start": 6.758,
+     "end": 6.998
+    },
+    {
+     "w": "includes",
+     "start": 6.998,
+     "end": 7.398
+    },
+    {
+     "w": "licences",
+     "start": 7.398,
+     "end": 8.038
+    },
+    {
+     "w": "for",
+     "start": 8.038,
+     "end": 8.458
+    },
+    {
+     "w": "Copilot,",
+     "start": 8.458,
+     "end": 9.098
+    },
+    {
+     "w": "Agent",
+     "start": 9.558,
+     "end": 9.718
+    },
+    {
+     "w": "365",
+     "start": 9.718,
+     "end": 10.338
+    },
+    {
+     "w": "and",
+     "start": 11.218,
+     "end": 11.318
+    },
+    {
+     "w": "Copilot",
+     "start": 11.318,
+     "end": 11.878
+    },
+    {
+     "w": "Studio.",
+     "start": 11.878,
+     "end": 12.178
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You set up mailboxes, teams and SharePoint sites, and Microsoft 365 Backup keeps a copy of everything, ready to restore.",
+   "start": 12.899,
+   "end": 22.799,
+   "words": [
+    {
+     "w": "You",
+     "start": 12.899,
+     "end": 13.159
+    },
+    {
+     "w": "set",
+     "start": 13.159,
+     "end": 13.419
+    },
+    {
+     "w": "up",
+     "start": 13.419,
+     "end": 13.619
+    },
+    {
+     "w": "mailboxes,",
+     "start": 13.619,
+     "end": 14.359
+    },
+    {
+     "w": "teams",
+     "start": 14.779,
+     "end": 14.999
+    },
+    {
+     "w": "and",
+     "start": 14.999,
+     "end": 15.419
+    },
+    {
+     "w": "SharePoint",
+     "start": 15.419,
+     "end": 15.939
+    },
+    {
+     "w": "sites,",
+     "start": 15.939,
+     "end": 16.379
+    },
+    {
+     "w": "and",
+     "start": 16.859,
+     "end": 17.079
+    },
+    {
+     "w": "Microsoft",
+     "start": 17.079,
+     "end": 17.559
+    },
+    {
+     "w": "365",
+     "start": 17.559,
+     "end": 18.479
+    },
+    {
+     "w": "Backup",
+     "start": 18.479,
+     "end": 19.099
+    },
+    {
+     "w": "keeps",
+     "start": 19.099,
+     "end": 19.759
+    },
+    {
+     "w": "a",
+     "start": 19.759,
+     "end": 19.999
+    },
+    {
+     "w": "copy",
+     "start": 19.999,
+     "end": 20.219
+    },
+    {
+     "w": "of",
+     "start": 20.219,
+     "end": 20.619
+    },
+    {
+     "w": "everything,",
+     "start": 20.619,
+     "end": 21.319
+    },
+    {
+     "w": "ready",
+     "start": 21.659,
+     "end": 21.859
+    },
+    {
+     "w": "to",
+     "start": 21.859,
+     "end": 22.159
+    },
+    {
+     "w": "restore.",
+     "start": 22.159,
+     "end": 22.539
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And before Copilot moves in, SharePoint and OneDrive are tidied, so private sites stay out of its reach.",
+   "start": 23.149,
+   "end": 31.076,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.149,
+     "end": 23.469
+    },
+    {
+     "w": "before",
+     "start": 23.469,
+     "end": 23.829
+    },
+    {
+     "w": "Copilot",
+     "start": 23.829,
+     "end": 24.429
+    },
+    {
+     "w": "moves",
+     "start": 24.429,
+     "end": 24.829
+    },
+    {
+     "w": "in,",
+     "start": 24.829,
+     "end": 25.489
+    },
+    {
+     "w": "SharePoint",
+     "start": 25.789,
+     "end": 26.229
+    },
+    {
+     "w": "and",
+     "start": 26.229,
+     "end": 26.609
+    },
+    {
+     "w": "OneDrive",
+     "start": 26.609,
+     "end": 27.129
+    },
+    {
+     "w": "are",
+     "start": 27.129,
+     "end": 27.529
+    },
+    {
+     "w": "tidied,",
+     "start": 27.529,
+     "end": 28.009
+    },
+    {
+     "w": "so",
+     "start": 28.489,
+     "end": 28.709
+    },
+    {
+     "w": "private",
+     "start": 28.709,
+     "end": 29.029
+    },
+    {
+     "w": "sites",
+     "start": 29.029,
+     "end": 29.469
+    },
+    {
+     "w": "stay",
+     "start": 29.469,
+     "end": 29.929
+    },
+    {
+     "w": "out",
+     "start": 29.929,
+     "end": 30.189
+    },
+    {
+     "w": "of",
+     "start": 30.189,
+     "end": 30.329
+    },
+    {
+     "w": "its",
+     "start": 30.329,
+     "end": 30.489
+    },
+    {
+     "w": "reach.",
+     "start": 30.489,
+     "end": 30.809
+    }
+   ]
+  }
+ ]
+}

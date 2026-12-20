@@ -1,0 +1,27 @@
+{
+ "film": "ab650ht-s2",
+ "narration": "f4259ea8d43f4a74",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 1,
+  "l4": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Licences go out to the right people, often by group, and that includes licences for Copilot, Agent 365 and Copilot Studio.",
+   "heard": "Licenses go out to the right people, often by group, and that includes licenses for Copilot, Agent 365, and Copilot Studio.",
+   "words_off": 2
+  }
+ ]
+}
