@@ -72,6 +72,20 @@ export async function POST(request: NextRequest) {
         value: process.env.NEXT_PUBLIC_SITE_URL || '',
       },
 
+      // YouTube channel (comments, Channels page)
+      youtubeChannel: {
+        label: 'YouTube channel sign-in',
+        description: 'Comment replies and the Channels page (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN)',
+        configured: !!(process.env.YOUTUBE_CLIENT_ID && process.env.YOUTUBE_CLIENT_SECRET && process.env.YOUTUBE_REFRESH_TOKEN),
+      },
+
+      // Instagram via the Facebook Page (Channels page). Only whether it is set, never the token.
+      metaInstagram: {
+        label: 'Instagram (Meta Page token)',
+        description: 'The Instagram tab of the Channels page (META_PAGE_TOKEN, META_PAGE_ID, META_IG_USER_ID)',
+        configured: !!(process.env.META_PAGE_TOKEN && process.env.META_PAGE_ID && process.env.META_IG_USER_ID),
+      },
+
       // Blob storage URL
       blobUrl: {
         label: 'Blob Storage URL',
