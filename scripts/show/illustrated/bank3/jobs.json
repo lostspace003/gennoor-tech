@@ -1,0 +1,148 @@
+{
+ "style": "Bright, playful 3D animated feature film style: rounded friendly shapes, soft glossy materials, warm cinematic lighting with gentle rim light, rich saturated colours (sky blue, sunny yellow, coral, mint, purple), expressive cartoon characters with big eyes, polished family-film render quality. Original designs only, not based on any existing film, studio character or mascot. Set in a cheerful cartoon version of Pune, India. Absolutely no text, no letters, no words, no numbers, no logos, no signboards with writing and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_street",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cheerful cartoon street in old Pune at golden hour: a charming rounded heritage bank building with blue and white walls, arched windows and no sign, a yellow and green auto-rickshaw, a tea stall, trees, warm street lamps, a few cartoon people far away."
+  },
+  {
+   "id": "bg_vault",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. Inside a cartoon bank's high-tech money room at night: a giant round vault door, glowing blue server towers with blinking lights, piles of gold coins and stacks of cash on shelves, dramatic purple and blue light."
+  },
+  {
+   "id": "bg_city",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cartoon city at night seen from high above, like a toy map: colourful rounded houses and towers, winding roads, a river with little bridges, hundreds of tiny warm windows, rounded green hills around, deep blue sky with stars."
+  },
+  {
+   "id": "bg_gate",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cartoon bank's checkpoint hallway: a big shiny round security gate standing open in the middle, glowing blue floor lines leading through it, a little control desk, cheerful but a bit spooky night lighting."
+  },
+  {
+   "id": "bg_control",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A bright cartoon control room: a big curved wall of colourful screens showing only simple glowing shapes, charts and dots, round desks, comfy chairs, cheerful blue and orange light."
+  },
+  {
+   "id": "bg_office",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cosy cartoon bank manager's office by day: a round wooden desk, a big window with Pune's hills and rooftops, plants, a bookshelf, warm sunlight."
+  },
+  {
+   "id": "bg_class",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A lively cartoon classroom in the evening: rounded desks with laptops, a big blank screen at the front, string lights, plants, a city view through big windows."
+  },
+  {
+   "id": "bg_sunrise",
+   "size": "1536x1024",
+   "prompt": "A wide cinematic scene filling the whole picture, with an open area in the middle and lower part for characters. A cartoon Pune at sunrise seen from a hill: rounded rooftops, a river with bridges, green hills, an old fort far away on a hilltop, pink and gold sky, birds."
+  },
+  {
+   "id": "bot_watch",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small cute round robot character with a big glossy dome head, one wide friendly screen face with two big bright eyes, short stubby arms and legs, bright sky blue with a yellow antenna, holding a big round magnifying glass up to one eye, curious and alert. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_count",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small cute round robot character with a big glossy dome head, one wide friendly screen face with two big bright eyes, short stubby arms and legs, sunny orange with a little abacus built into its belly, holding a clipboard and counting on its fingers, focused. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_keys",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small cute round robot character with a big glossy dome head, one wide friendly screen face with two big bright eyes, short stubby arms and legs, mint green with a purple antenna, proudly holding up a big ring of colourful keys, confident. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_chief",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A small cute round robot character with a big glossy dome head, one wide friendly screen face with two big bright eyes, short stubby arms and legs, a little taller, white and gold with a tiny bow tie, holding a glowing tablet, calm and wise. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "raccoons",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "Two sneaky cartoon raccoons in dark purple hoodies tiptoeing to the right on their toes, one carrying a glowing laptop, the other carrying a lumpy sack of gold coins over its shoulder, mischievous grins, side view. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "lock",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A cute cartoon golden padlock character with a round face and big eyes, standing proudly with a glowing blue shield badge on its chest, smiling. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "manager",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "A friendly cartoon bank manager, an Indian woman in her forties with glasses, a smart blue sari and a lanyard, holding a glowing tablet and looking at it thoughtfully. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "moneybag",
+   "size": "1024x1024",
+   "transparent": true,
+   "prompt": "A cartoon money bag full of gold coins with little white wings, flying away to the right, coins spilling out, cheeky. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "crowd",
+   "size": "1536x1024",
+   "transparent": true,
+   "prompt": "A cheerful group of cartoon students and young professionals of different backgrounds cheering and clapping together, laptops and notebooks in hand. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_watch_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "bot_watch",
+   "prompt": "The same robot character, exactly the same design and colours, now jumping with one arm raised high and pointing excitedly, surprised face. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_count_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "bot_count",
+   "prompt": "The same robot character, exactly the same design and colours, now holding up a big red flag on a stick, alarmed wide eyes. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_keys_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "bot_keys",
+   "prompt": "The same robot character, exactly the same design and colours, now holding up one hand like a stop sign, serious face, keys in the other hand. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "bot_chief_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "bot_chief",
+   "prompt": "The same robot character, exactly the same design and colours, now cheering with both arms up and a big happy smile. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "raccoons_b",
+   "size": "1536x1024",
+   "transparent": true,
+   "editFrom": "raccoons",
+   "prompt": "The same two raccoon characters, exactly the same design and colours, now running fast to the right with big grins, the sack bulging, speed and motion in their poses. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "lock_b",
+   "size": "1024x1024",
+   "transparent": true,
+   "editFrom": "lock",
+   "prompt": "The same padlock character, exactly the same design, now dizzy and cracked open, its shackle popped up, swirly eyes, a little crack across its body. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  },
+  {
+   "id": "manager_b",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "manager",
+   "prompt": "The same woman character, exactly the same design and clothes, now firmly pressing a big glowing red button in front of her with one hand, determined face. Full body, isolated on a transparent background: nothing else in the image, no floor, no shadow, no frame."
+  }
+ ]
+}
