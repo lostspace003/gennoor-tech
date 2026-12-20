@@ -1,0 +1,101 @@
+{
+ "style": "An antique hand-drawn sea chart illustration, like an old explorer's map engraving: fine sepia and brown ink linework with cross-hatching, delicate hand-coloured washes of faded teal, ochre, brick red and sea green, aged parchment feel, charming and adventurous. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_map",
+   "size": "1536x1024",
+   "prompt": "A wide antique sea chart: an old coastline on the left with a harbour town, scattered islands, a large mysterious new land on the far right, a big decorative compass rose, curling waves, a few tiny ships, and wide open sea in the middle. A wide map that fills the whole picture edge to edge."
+  },
+  {
+   "id": "captain",
+   "size": "1024x1536",
+   "prompt": "A confident ship captain character, full body, standing and facing the viewer with a kind smile: a long navy coat with brass buttons, a captain's hat, a rolled map under one arm and a brass spyglass in the other hand. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "crew",
+   "size": "1536x1024",
+   "prompt": "A small crowd of sailors on a ship's deck, some cheering and waving their hats with excitement, a few looking nervous and holding on to ropes. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "ship",
+   "size": "1024x1024",
+   "prompt": "One proud three-masted sailing ship with full sails and pennants, sailing to the right on little curling waves. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "islands2",
+   "size": "1536x1024",
+   "prompt": "Two small islands side by side: on the left an island where an artist paints a new picture on an easel; on the right an island with a lighthouse whose keeper sorts fish into baskets. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "chest",
+   "size": "1024x1024",
+   "prompt": "An open treasure chest of gold coins beside an old brass balance scale weighing coins against an hourglass. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "monsters3",
+   "size": "1536x1024",
+   "prompt": "Three different friendly-scary sea creatures in a row, evenly spaced: on the left a misty phantom ship made of fog; in the middle a big octopus wobbling a rickety rope bridge; on the right a crooked sea serpent holding a tipped balance scale. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "anchor",
+   "size": "1024x1024",
+   "prompt": "A heavy ship's anchor resting firmly on a neat pile of old books and scrolls on the sea bed, small fish around it. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "fort",
+   "size": "1536x1024",
+   "prompt": "A stone harbour fortress with towers and a great iron chain stretched across the harbour mouth, a lantern on each tower. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "fleet",
+   "size": "1536x1024",
+   "prompt": "A fleet of four different sailing ships in a neat line, each with differently coloured sails: a small quick sloop, a sturdy merchant ship, a ship under construction with scaffolding, and a ship flying many signal flags. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "navigators2",
+   "size": "1536x1024",
+   "prompt": "Two explorers side by side: on the left one peering through a big telescope beside a tall stack of books and scrolls; on the right one bent over a table of charts with brass dividers, an abacus and columns of tally marks. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "shipyard",
+   "size": "1536x1024",
+   "prompt": "A busy little shipyard with three ships in a row: on the left a finished ship with a ribbon on its bow, in the middle a ship having an extra mast added, on the right a bare hull being built on a slipway. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "forge",
+   "size": "1536x1024",
+   "prompt": "A harbourside workshop with a glowing forge, a giant magnifying lens on a stand, and a great cabinet of labelled drawers, with apprentices at work. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "council",
+   "size": "1536x1024",
+   "prompt": "A round table on a ship's deck with five officers in different coats gathered around an unrolled map, pointing and discussing. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "articles",
+   "size": "1024x1024",
+   "prompt": "An old ship's rulebook lying open with a quill pen and a red wax seal on a ribbon. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "champions",
+   "size": "1536x1024",
+   "prompt": "Cheerful sailors high in a ship's rigging waving bright flags to sailors on other ships nearby. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "purses",
+   "size": "1536x1024",
+   "prompt": "On the left a small leather purse with coins dropping out one at a time into a hand; on the right a large locked chest of coins with a ribbon. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A polished brass ship's bell on a bracket with a rope, ringing. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "captain_point",
+   "size": "1024x1536",
+   "editFrom": "captain",
+   "prompt": "Show the very same ship captain character from this picture, exactly the same face, coat and hat, now pointing forward and to the right with the spyglass, smiling. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  }
+ ]
+}

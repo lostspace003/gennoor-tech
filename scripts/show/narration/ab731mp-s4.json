@@ -1,0 +1,34 @@
+{
+ "film": "ab731mp-s4",
+ "about": "ab731mp illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, you bring the whole crew along."
+  },
+  {
+   "id": "l2",
+   "text": "You set the rules for using AI, and you form an AI council to steer, watch, and keep every department in step."
+  },
+  {
+   "id": "l3",
+   "text": "Every solution meets Microsoft's standards for responsible AI."
+  },
+  {
+   "id": "l4",
+   "text": "An adoption team and AI champions spread the word, and clear away what holds people back."
+  },
+  {
+   "id": "l5",
+   "text": "And you understand what it costs: Copilot licences and billing, and Foundry's pay as you go, or commitment tiers."
+  }
+ ]
+}

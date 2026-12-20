@@ -1,0 +1,34 @@
+{
+ "film": "ab731mp-s2",
+ "about": "ab731mp illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, know what you're sailing towards."
+  },
+  {
+   "id": "l2",
+   "text": "Generative AI creates new text and images, where older kinds of AI sort, predict, or spot things."
+  },
+  {
+   "id": "l3",
+   "text": "It runs on tokens, and tokens cost money, so every trip needs a return on investment."
+  },
+  {
+   "id": "l4",
+   "text": "There are sea monsters too: answers it makes up, answers that aren't reliable, and bias."
+  },
+  {
+   "id": "l5",
+   "text": "So you keep it grounded in your own documents, with retrieval augmented generation, and you plan for security, all the way through a model's life."
+  }
+ ]
+}

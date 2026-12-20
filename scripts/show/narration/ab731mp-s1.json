@@ -1,0 +1,23 @@
+{
+ "film": "ab731mp-s1",
+ "about": "ab731mp illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every company is setting sail for the same new world: AI. Most of the crew is excited. Some are nervous. And somebody has to chart the course."
+  },
+  {
+   "id": "l2",
+   "text": "That's the leader Microsoft's exam A B seven three one is made for: the AI Transformation Leader. No code needed, just a clear head and a good map.",
+   "words": "That's the leader Microsoft's exam AB-731 is made for: the AI Transformation Leader. No code needed, just a clear head and a good map."
+  }
+ ]
+}
