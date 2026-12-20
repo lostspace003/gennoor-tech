@@ -1,0 +1,248 @@
+{
+ "film": "dp800sp-s1",
+ "duration": 21.294,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "In a city of brass and steam, an inventor keeps the Grand Archive: an engine that stores every record the city owns.",
+   "start": 0.25,
+   "end": 9.335,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "a",
+     "start": 0.43,
+     "end": 0.57
+    },
+    {
+     "w": "city",
+     "start": 0.57,
+     "end": 0.87
+    },
+    {
+     "w": "of",
+     "start": 0.87,
+     "end": 1.15
+    },
+    {
+     "w": "brass",
+     "start": 1.15,
+     "end": 1.45
+    },
+    {
+     "w": "and",
+     "start": 1.45,
+     "end": 1.75
+    },
+    {
+     "w": "steam,",
+     "start": 1.75,
+     "end": 2.21
+    },
+    {
+     "w": "an",
+     "start": 2.83,
+     "end": 2.91
+    },
+    {
+     "w": "inventor",
+     "start": 2.91,
+     "end": 3.37
+    },
+    {
+     "w": "keeps",
+     "start": 3.37,
+     "end": 3.81
+    },
+    {
+     "w": "the",
+     "start": 3.81,
+     "end": 4.09
+    },
+    {
+     "w": "Grand",
+     "start": 4.09,
+     "end": 4.45
+    },
+    {
+     "w": "Archive:",
+     "start": 4.45,
+     "end": 5.07
+    },
+    {
+     "w": "an",
+     "start": 5.75,
+     "end": 5.85
+    },
+    {
+     "w": "engine",
+     "start": 5.85,
+     "end": 6.15
+    },
+    {
+     "w": "that",
+     "start": 6.15,
+     "end": 6.45
+    },
+    {
+     "w": "stores",
+     "start": 6.45,
+     "end": 6.85
+    },
+    {
+     "w": "every",
+     "start": 6.85,
+     "end": 7.33
+    },
+    {
+     "w": "record",
+     "start": 7.33,
+     "end": 7.81
+    },
+    {
+     "w": "the",
+     "start": 7.81,
+     "end": 8.17
+    },
+    {
+     "w": "city",
+     "start": 8.17,
+     "end": 8.47
+    },
+    {
+     "w": "owns.",
+     "start": 8.47,
+     "end": 8.93
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Now she wants it to understand what it stores. Building that kind of engine is Microsoft's exam DP-800, for the SQL AI Developer.",
+   "start": 9.685,
+   "end": 20.444,
+   "words": [
+    {
+     "w": "Now",
+     "start": 9.685,
+     "end": 9.965
+    },
+    {
+     "w": "she",
+     "start": 9.965,
+     "end": 10.205
+    },
+    {
+     "w": "wants",
+     "start": 10.205,
+     "end": 10.425
+    },
+    {
+     "w": "it",
+     "start": 10.425,
+     "end": 10.665
+    },
+    {
+     "w": "to",
+     "start": 10.665,
+     "end": 10.845
+    },
+    {
+     "w": "understand",
+     "start": 10.845,
+     "end": 11.325
+    },
+    {
+     "w": "what",
+     "start": 11.325,
+     "end": 11.765
+    },
+    {
+     "w": "it",
+     "start": 11.765,
+     "end": 11.925
+    },
+    {
+     "w": "stores.",
+     "start": 11.925,
+     "end": 12.325
+    },
+    {
+     "w": "Building",
+     "start": 13.185,
+     "end": 13.465
+    },
+    {
+     "w": "that",
+     "start": 13.465,
+     "end": 13.725
+    },
+    {
+     "w": "kind",
+     "start": 13.725,
+     "end": 13.925
+    },
+    {
+     "w": "of",
+     "start": 13.925,
+     "end": 14.085
+    },
+    {
+     "w": "engine",
+     "start": 14.085,
+     "end": 14.425
+    },
+    {
+     "w": "is",
+     "start": 14.425,
+     "end": 14.845
+    },
+    {
+     "w": "Microsoft's",
+     "start": 14.845,
+     "end": 15.605
+    },
+    {
+     "w": "exam",
+     "start": 15.605,
+     "end": 16.025
+    },
+    {
+     "w": "DP-800,",
+     "start": 16.119,
+     "end": 16.965
+    },
+    {
+     "w": "for",
+     "start": 17.905,
+     "end": 18.745
+    },
+    {
+     "w": "the",
+     "start": 18.745,
+     "end": 18.885
+    },
+    {
+     "w": "SQL",
+     "start": 18.885,
+     "end": 19.265
+    },
+    {
+     "w": "AI",
+     "start": 19.265,
+     "end": 19.745
+    },
+    {
+     "w": "Developer.",
+     "start": 19.745,
+     "end": 20.125
+    }
+   ]
+  }
+ ]
+}
