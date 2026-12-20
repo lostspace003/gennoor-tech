@@ -1,0 +1,412 @@
+{
+ "film": "ab731mp-s4",
+ "duration": 33.464,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And finally, you bring the whole crew along.",
+   "start": 0.25,
+   "end": 3.405,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.51
+    },
+    {
+     "w": "finally,",
+     "start": 0.51,
+     "end": 1.05
+    },
+    {
+     "w": "you",
+     "start": 1.43,
+     "end": 1.71
+    },
+    {
+     "w": "bring",
+     "start": 1.71,
+     "end": 1.95
+    },
+    {
+     "w": "the",
+     "start": 1.95,
+     "end": 2.15
+    },
+    {
+     "w": "whole",
+     "start": 2.15,
+     "end": 2.45
+    },
+    {
+     "w": "crew",
+     "start": 2.45,
+     "end": 2.79
+    },
+    {
+     "w": "along.",
+     "start": 2.79,
+     "end": 3.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You set the rules for using AI, and you form an AI council to steer, watch, and keep every department in step.",
+   "start": 3.755,
+   "end": 12.167,
+   "words": [
+    {
+     "w": "You",
+     "start": 3.755,
+     "end": 3.915
+    },
+    {
+     "w": "set",
+     "start": 3.915,
+     "end": 4.175
+    },
+    {
+     "w": "the",
+     "start": 4.175,
+     "end": 4.375
+    },
+    {
+     "w": "rules",
+     "start": 4.375,
+     "end": 4.675
+    },
+    {
+     "w": "for",
+     "start": 4.675,
+     "end": 5.015
+    },
+    {
+     "w": "using",
+     "start": 5.015,
+     "end": 5.435
+    },
+    {
+     "w": "AI,",
+     "start": 5.435,
+     "end": 5.935
+    },
+    {
+     "w": "and",
+     "start": 6.315,
+     "end": 6.555
+    },
+    {
+     "w": "you",
+     "start": 6.555,
+     "end": 6.675
+    },
+    {
+     "w": "form",
+     "start": 6.675,
+     "end": 6.975
+    },
+    {
+     "w": "an",
+     "start": 6.975,
+     "end": 7.175
+    },
+    {
+     "w": "AI",
+     "start": 7.175,
+     "end": 7.535
+    },
+    {
+     "w": "council",
+     "start": 7.535,
+     "end": 7.975
+    },
+    {
+     "w": "to",
+     "start": 7.975,
+     "end": 8.315
+    },
+    {
+     "w": "steer,",
+     "start": 8.315,
+     "end": 8.775
+    },
+    {
+     "w": "watch,",
+     "start": 9.155,
+     "end": 9.515
+    },
+    {
+     "w": "and",
+     "start": 10.015,
+     "end": 10.095
+    },
+    {
+     "w": "keep",
+     "start": 10.095,
+     "end": 10.355
+    },
+    {
+     "w": "every",
+     "start": 10.355,
+     "end": 10.815
+    },
+    {
+     "w": "department",
+     "start": 10.815,
+     "end": 11.335
+    },
+    {
+     "w": "in",
+     "start": 11.335,
+     "end": 11.775
+    },
+    {
+     "w": "step.",
+     "start": 11.775,
+     "end": 12.035
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Every solution meets Microsoft's standards for responsible AI.",
+   "start": 12.517,
+   "end": 16.788,
+   "words": [
+    {
+     "w": "Every",
+     "start": 12.517,
+     "end": 12.877
+    },
+    {
+     "w": "solution",
+     "start": 12.877,
+     "end": 13.317
+    },
+    {
+     "w": "meets",
+     "start": 13.317,
+     "end": 13.857
+    },
+    {
+     "w": "Microsoft's",
+     "start": 13.857,
+     "end": 14.677
+    },
+    {
+     "w": "standards",
+     "start": 14.677,
+     "end": 15.097
+    },
+    {
+     "w": "for",
+     "start": 15.097,
+     "end": 15.477
+    },
+    {
+     "w": "responsible",
+     "start": 15.477,
+     "end": 16.057
+    },
+    {
+     "w": "AI.",
+     "start": 16.057,
+     "end": 16.477
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "An adoption team and AI champions spread the word, and clear away what holds people back.",
+   "start": 17.138,
+   "end": 24.035,
+   "words": [
+    {
+     "w": "An",
+     "start": 17.138,
+     "end": 17.338
+    },
+    {
+     "w": "adoption",
+     "start": 17.338,
+     "end": 17.738
+    },
+    {
+     "w": "team",
+     "start": 17.738,
+     "end": 18.238
+    },
+    {
+     "w": "and",
+     "start": 18.238,
+     "end": 18.638
+    },
+    {
+     "w": "AI",
+     "start": 18.638,
+     "end": 19.118
+    },
+    {
+     "w": "champions",
+     "start": 19.118,
+     "end": 19.678
+    },
+    {
+     "w": "spread",
+     "start": 19.678,
+     "end": 20.498
+    },
+    {
+     "w": "the",
+     "start": 20.498,
+     "end": 20.698
+    },
+    {
+     "w": "word,",
+     "start": 20.698,
+     "end": 21.138
+    },
+    {
+     "w": "and",
+     "start": 21.138,
+     "end": 21.698
+    },
+    {
+     "w": "clear",
+     "start": 21.698,
+     "end": 21.978
+    },
+    {
+     "w": "away",
+     "start": 21.978,
+     "end": 22.318
+    },
+    {
+     "w": "what",
+     "start": 22.318,
+     "end": 22.598
+    },
+    {
+     "w": "holds",
+     "start": 22.598,
+     "end": 22.998
+    },
+    {
+     "w": "people",
+     "start": 22.998,
+     "end": 23.298
+    },
+    {
+     "w": "back.",
+     "start": 23.298,
+     "end": 23.718
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And you understand what it costs: Copilot licences and billing, and Foundry's pay as you go, or commitment tiers.",
+   "start": 24.385,
+   "end": 32.614,
+   "words": [
+    {
+     "w": "And",
+     "start": 24.385,
+     "end": 24.565
+    },
+    {
+     "w": "you",
+     "start": 24.565,
+     "end": 24.685
+    },
+    {
+     "w": "understand",
+     "start": 24.685,
+     "end": 25.245
+    },
+    {
+     "w": "what",
+     "start": 25.245,
+     "end": 25.565
+    },
+    {
+     "w": "it",
+     "start": 25.565,
+     "end": 25.725
+    },
+    {
+     "w": "costs:",
+     "start": 25.725,
+     "end": 26.285
+    },
+    {
+     "w": "Copilot",
+     "start": 26.845,
+     "end": 27.205
+    },
+    {
+     "w": "licences",
+     "start": 27.205,
+     "end": 27.725
+    },
+    {
+     "w": "and",
+     "start": 27.725,
+     "end": 28.365
+    },
+    {
+     "w": "billing,",
+     "start": 28.365,
+     "end": 28.685
+    },
+    {
+     "w": "and",
+     "start": 28.685,
+     "end": 29.385
+    },
+    {
+     "w": "Foundry's",
+     "start": 29.385,
+     "end": 29.905
+    },
+    {
+     "w": "pay",
+     "start": 29.905,
+     "end": 30.165
+    },
+    {
+     "w": "as",
+     "start": 30.165,
+     "end": 30.405
+    },
+    {
+     "w": "you",
+     "start": 30.405,
+     "end": 30.565
+    },
+    {
+     "w": "go,",
+     "start": 30.565,
+     "end": 30.845
+    },
+    {
+     "w": "or",
+     "start": 30.845,
+     "end": 31.385
+    },
+    {
+     "w": "commitment",
+     "start": 31.385,
+     "end": 31.745
+    },
+    {
+     "w": "tiers.",
+     "start": 31.745,
+     "end": 32.245
+    }
+   ]
+  }
+ ]
+}
