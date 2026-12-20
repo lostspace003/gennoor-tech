@@ -1,0 +1,278 @@
+{
+ "film": "ab731mp-s1",
+ "duration": 22.43,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every company is setting sail for the same new world: AI. Most of the crew is excited. Some are nervous. And somebody has to chart the course.",
+   "start": 0.25,
+   "end": 10.469,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "company",
+     "start": 0.65,
+     "end": 0.95
+    },
+    {
+     "w": "is",
+     "start": 0.95,
+     "end": 1.33
+    },
+    {
+     "w": "setting",
+     "start": 1.33,
+     "end": 1.61
+    },
+    {
+     "w": "sail",
+     "start": 1.61,
+     "end": 1.95
+    },
+    {
+     "w": "for",
+     "start": 1.95,
+     "end": 2.19
+    },
+    {
+     "w": "the",
+     "start": 2.19,
+     "end": 2.33
+    },
+    {
+     "w": "same",
+     "start": 2.33,
+     "end": 2.59
+    },
+    {
+     "w": "new",
+     "start": 2.59,
+     "end": 2.87
+    },
+    {
+     "w": "world:",
+     "start": 2.87,
+     "end": 3.23
+    },
+    {
+     "w": "AI.",
+     "start": 3.57,
+     "end": 3.73
+    },
+    {
+     "w": "Most",
+     "start": 4.87,
+     "end": 4.99
+    },
+    {
+     "w": "of",
+     "start": 4.99,
+     "end": 5.17
+    },
+    {
+     "w": "the",
+     "start": 5.17,
+     "end": 5.31
+    },
+    {
+     "w": "crew",
+     "start": 5.31,
+     "end": 5.53
+    },
+    {
+     "w": "is",
+     "start": 5.53,
+     "end": 5.79
+    },
+    {
+     "w": "excited.",
+     "start": 5.79,
+     "end": 6.29
+    },
+    {
+     "w": "Some",
+     "start": 6.83,
+     "end": 7.11
+    },
+    {
+     "w": "are",
+     "start": 7.11,
+     "end": 7.31
+    },
+    {
+     "w": "nervous.",
+     "start": 7.31,
+     "end": 7.63
+    },
+    {
+     "w": "And",
+     "start": 8.19,
+     "end": 8.51
+    },
+    {
+     "w": "somebody",
+     "start": 8.51,
+     "end": 8.87
+    },
+    {
+     "w": "has",
+     "start": 8.87,
+     "end": 9.29
+    },
+    {
+     "w": "to",
+     "start": 9.29,
+     "end": 9.47
+    },
+    {
+     "w": "chart",
+     "start": 9.47,
+     "end": 9.71
+    },
+    {
+     "w": "the",
+     "start": 9.71,
+     "end": 9.89
+    },
+    {
+     "w": "course.",
+     "start": 9.89,
+     "end": 10.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "That's the leader Microsoft's exam AB-731 is made for: the AI Transformation Leader. No code needed, just a clear head and a good map.",
+   "start": 10.819,
+   "end": 21.58,
+   "words": [
+    {
+     "w": "That's",
+     "start": 10.819,
+     "end": 11.239
+    },
+    {
+     "w": "the",
+     "start": 11.239,
+     "end": 11.358
+    },
+    {
+     "w": "leader",
+     "start": 11.358,
+     "end": 11.659
+    },
+    {
+     "w": "Microsoft's",
+     "start": 11.659,
+     "end": 12.579
+    },
+    {
+     "w": "exam",
+     "start": 12.579,
+     "end": 13.079
+    },
+    {
+     "w": "AB-731",
+     "start": 13.168,
+     "end": 13.979
+    },
+    {
+     "w": "is",
+     "start": 14.878,
+     "end": 15.378
+    },
+    {
+     "w": "made",
+     "start": 15.378,
+     "end": 15.619
+    },
+    {
+     "w": "for:",
+     "start": 15.619,
+     "end": 16.018
+    },
+    {
+     "w": "the",
+     "start": 16.319,
+     "end": 16.599
+    },
+    {
+     "w": "AI",
+     "start": 16.599,
+     "end": 16.998
+    },
+    {
+     "w": "Transformation",
+     "start": 16.998,
+     "end": 17.538
+    },
+    {
+     "w": "Leader.",
+     "start": 17.538,
+     "end": 18.198
+    },
+    {
+     "w": "No",
+     "start": 18.639,
+     "end": 18.819
+    },
+    {
+     "w": "code",
+     "start": 18.819,
+     "end": 19.078
+    },
+    {
+     "w": "needed,",
+     "start": 19.078,
+     "end": 19.498
+    },
+    {
+     "w": "just",
+     "start": 19.699,
+     "end": 19.898
+    },
+    {
+     "w": "a",
+     "start": 19.898,
+     "end": 20.078
+    },
+    {
+     "w": "clear",
+     "start": 20.078,
+     "end": 20.299
+    },
+    {
+     "w": "head",
+     "start": 20.299,
+     "end": 20.619
+    },
+    {
+     "w": "and",
+     "start": 20.619,
+     "end": 20.938
+    },
+    {
+     "w": "a",
+     "start": 20.938,
+     "end": 21.059
+    },
+    {
+     "w": "good",
+     "start": 21.059,
+     "end": 21.239
+    },
+    {
+     "w": "map.",
+     "start": 21.239,
+     "end": 21.459
+    }
+   ]
+  }
+ ]
+}
