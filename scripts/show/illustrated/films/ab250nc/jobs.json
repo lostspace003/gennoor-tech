@@ -1,0 +1,106 @@
+{
+ "style": "Neon sign line art: bold glowing tube-like outlines in hot pink, electric cyan, violet and lime, simple clean shapes with light flat fills, like a modern neon sign drawing. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_city",
+   "size": "1536x1024",
+   "prompt": "A rainy city street at night lit by glowing neon signs in pink, cyan and violet (signs with abstract shapes only), wet pavement reflecting the lights, tall buildings, the middle of the street open. A wide scene that fills the whole picture edge to edge. Painted in a rich cinematic synthwave style rather than line art."
+  },
+  {
+   "id": "customers3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a ringing telephone; in the middle two chat bubbles; on the right a smartphone with a small moon above it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rep",
+   "size": "1024x1536",
+   "prompt": "A friendly contact centre representative with a headset, full body, standing and facing the viewer, one hand raised in a wave. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "workspace",
+   "size": "1536x1024",
+   "prompt": "A desk with two screens and a small friendly robot helper sitting beside the keyboard. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hub",
+   "size": "1024x1024",
+   "prompt": "A round launch pad sending three small robots flying out in different directions. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "roles",
+   "size": "1024x1024",
+   "prompt": "Three ID badges on lanyards, each a different shape. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "channels3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a website window with a small chat box in its corner; in the middle a phone with messaging bubbles; on the right a telephone handset with sound waves. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "voice3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a microphone with a recording dot; in the middle a sound wave turning into straight lines; on the right two speech bubbles joined by a small globe. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "mask",
+   "size": "1024x1024",
+   "prompt": "A masquerade mask lying over a payment card. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "outbound",
+   "size": "1024x1024",
+   "prompt": "A megaphone sending waves out toward several small phones. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "calendar",
+   "size": "1024x1024",
+   "prompt": "A calendar with coloured shift blocks and a clock beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "routing",
+   "size": "1536x1024",
+   "prompt": "A road junction with glowing arrows splitting off toward three different doors. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "copilot",
+   "size": "1536x1024",
+   "prompt": "A friendly robot assistant turning a long scroll into a short neat card. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "voicebot",
+   "size": "1024x1024",
+   "prompt": "A friendly robot wearing a headset, with speech bubbles and a small globe around it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "inbox",
+   "size": "1536x1024",
+   "prompt": "An inbox tray with neat cards, a clipboard with a checklist, and a magnifying glass beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "teams",
+   "size": "1024x1024",
+   "prompt": "Two people talking on a video call on one screen. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "supervisor",
+   "size": "1536x1024",
+   "prompt": "A supervisor watching a wall of live screens with simple charts. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "quality",
+   "size": "1024x1024",
+   "prompt": "A small robot holding a checklist, with a row of stars above it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A bell with sound waves around it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rep_point",
+   "size": "1024x1536",
+   "editFrom": "rep",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and style, now cheerfully pointing up and to the right with one hand. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "film": "ab250nc-s2",
+ "about": "ab250nc illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, you switch on the lights."
+  },
+  {
+   "id": "l2",
+   "text": "You set up the Copilot Service workspace, connect other contact centre systems, roll out agents from the Agent hub, and give each person the right role."
+  },
+  {
+   "id": "l3",
+   "text": "Then the channels, the biggest share of the exam: chat on your website, messaging apps, and voice, with phone numbers, recording, live transcription and real-time translation."
+  },
+  {
+   "id": "l4",
+   "text": "Sensitive details are masked, callers are recognised as they ring, outbound campaigns reach out, and shifts are forecast and scheduled."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "film": "ab250nc-s3",
+ "about": "ab250nc illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, every request finds its way."
+  },
+  {
+   "id": "l2",
+   "text": "Queues, workstreams and classification rules sort the work, and routing sends it by skill, or by what the customer actually needs."
+  },
+  {
+   "id": "l3",
+   "text": "Copilot sums up conversations and answers questions from your knowledge, and voice agents greet callers in many languages."
+  }
+ ]
+}
