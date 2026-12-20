@@ -1,0 +1,148 @@
+{
+ "film": "ai901pb-s3",
+ "duration": 17.986,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then comes the page about doing it right.",
+   "start": 0.25,
+   "end": 3.255,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "comes",
+     "start": 0.61,
+     "end": 0.99
+    },
+    {
+     "w": "the",
+     "start": 0.99,
+     "end": 1.21
+    },
+    {
+     "w": "page",
+     "start": 1.21,
+     "end": 1.59
+    },
+    {
+     "w": "about",
+     "start": 1.59,
+     "end": 2.01
+    },
+    {
+     "w": "doing",
+     "start": 2.01,
+     "end": 2.43
+    },
+    {
+     "w": "it",
+     "start": 2.43,
+     "end": 2.65
+    },
+    {
+     "w": "right.",
+     "start": 2.65,
+     "end": 2.95
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Microsoft's six principles of responsible AI: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+   "start": 3.605,
+   "end": 17.136,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 3.605,
+     "end": 4.505
+    },
+    {
+     "w": "six",
+     "start": 4.505,
+     "end": 4.745
+    },
+    {
+     "w": "principles",
+     "start": 4.745,
+     "end": 5.325
+    },
+    {
+     "w": "of",
+     "start": 5.325,
+     "end": 5.825
+    },
+    {
+     "w": "responsible",
+     "start": 5.825,
+     "end": 6.465
+    },
+    {
+     "w": "AI:",
+     "start": 6.465,
+     "end": 7.165
+    },
+    {
+     "w": "fairness,",
+     "start": 8.225,
+     "end": 8.225
+    },
+    {
+     "w": "reliability",
+     "start": 8.505,
+     "end": 9.005
+    },
+    {
+     "w": "and",
+     "start": 9.005,
+     "end": 9.565
+    },
+    {
+     "w": "safety,",
+     "start": 9.565,
+     "end": 10.025
+    },
+    {
+     "w": "privacy",
+     "start": 10.705,
+     "end": 10.985
+    },
+    {
+     "w": "and",
+     "start": 10.985,
+     "end": 11.465
+    },
+    {
+     "w": "security,",
+     "start": 11.465,
+     "end": 12.105
+    },
+    {
+     "w": "inclusiveness,",
+     "start": 12.725,
+     "end": 13.525
+    },
+    {
+     "w": "transparency,",
+     "start": 14.025,
+     "end": 14.745
+    },
+    {
+     "w": "and",
+     "start": 14.745,
+     "end": 15.865
+    },
+    {
+     "w": "accountability.",
+     "start": 15.865,
+     "end": 16.585
+    }
+   ]
+  }
+ ]
+}
