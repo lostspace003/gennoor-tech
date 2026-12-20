@@ -1,0 +1,309 @@
+{
+ "film": "sc500tp-s5",
+ "duration": 27.536,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the watchtower never sleeps.",
+   "start": 0.25,
+   "end": 2.417,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "the",
+     "start": 0.61,
+     "end": 0.75
+    },
+    {
+     "w": "watchtower",
+     "start": 0.75,
+     "end": 1.29
+    },
+    {
+     "w": "never",
+     "start": 1.29,
+     "end": 1.65
+    },
+    {
+     "w": "sleeps.",
+     "start": 1.65,
+     "end": 2.07
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Defender for Cloud scores your defences, even across lands run on Amazon Web Services and Google Cloud.",
+   "start": 2.767,
+   "end": 11.152,
+   "words": [
+    {
+     "w": "Defender",
+     "start": 2.767,
+     "end": 3.287
+    },
+    {
+     "w": "for",
+     "start": 3.287,
+     "end": 3.587
+    },
+    {
+     "w": "Cloud",
+     "start": 3.587,
+     "end": 3.967
+    },
+    {
+     "w": "scores",
+     "start": 3.967,
+     "end": 4.707
+    },
+    {
+     "w": "your",
+     "start": 4.707,
+     "end": 5.007
+    },
+    {
+     "w": "defences,",
+     "start": 5.007,
+     "end": 5.527
+    },
+    {
+     "w": "even",
+     "start": 5.527,
+     "end": 6.407
+    },
+    {
+     "w": "across",
+     "start": 6.407,
+     "end": 6.767
+    },
+    {
+     "w": "lands",
+     "start": 6.767,
+     "end": 7.327
+    },
+    {
+     "w": "run",
+     "start": 7.327,
+     "end": 7.907
+    },
+    {
+     "w": "on",
+     "start": 7.907,
+     "end": 8.147
+    },
+    {
+     "w": "Amazon",
+     "start": 8.147,
+     "end": 8.607
+    },
+    {
+     "w": "Web",
+     "start": 8.607,
+     "end": 8.887
+    },
+    {
+     "w": "Services",
+     "start": 8.887,
+     "end": 9.467
+    },
+    {
+     "w": "and",
+     "start": 9.467,
+     "end": 10.187
+    },
+    {
+     "w": "Google",
+     "start": 10.187,
+     "end": 10.427
+    },
+    {
+     "w": "Cloud.",
+     "start": 10.427,
+     "end": 10.867
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Microsoft Sentinel gathers every signal from every corner, and its playbooks raise the drawbridge by themselves.",
+   "start": 11.502,
+   "end": 19.595,
+   "words": [
+    {
+     "w": "Microsoft",
+     "start": 11.502,
+     "end": 12.102
+    },
+    {
+     "w": "Sentinel",
+     "start": 12.102,
+     "end": 12.742
+    },
+    {
+     "w": "gathers",
+     "start": 12.742,
+     "end": 13.462
+    },
+    {
+     "w": "every",
+     "start": 13.462,
+     "end": 14.082
+    },
+    {
+     "w": "signal",
+     "start": 14.082,
+     "end": 14.562
+    },
+    {
+     "w": "from",
+     "start": 14.562,
+     "end": 14.902
+    },
+    {
+     "w": "every",
+     "start": 14.902,
+     "end": 15.322
+    },
+    {
+     "w": "corner,",
+     "start": 15.322,
+     "end": 15.742
+    },
+    {
+     "w": "and",
+     "start": 15.742,
+     "end": 16.282
+    },
+    {
+     "w": "its",
+     "start": 16.282,
+     "end": 16.502
+    },
+    {
+     "w": "playbooks",
+     "start": 16.502,
+     "end": 17.082
+    },
+    {
+     "w": "raise",
+     "start": 17.082,
+     "end": 17.542
+    },
+    {
+     "w": "the",
+     "start": 17.542,
+     "end": 17.782
+    },
+    {
+     "w": "drawbridge",
+     "start": 17.782,
+     "end": 18.302
+    },
+    {
+     "w": "by",
+     "start": 18.302,
+     "end": 18.642
+    },
+    {
+     "w": "themselves.",
+     "start": 18.642,
+     "end": 19.022
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And Security Copilot, with agents of its own, helps the watch make sense of it all.",
+   "start": 19.945,
+   "end": 26.686,
+   "words": [
+    {
+     "w": "And",
+     "start": 19.945,
+     "end": 20.185
+    },
+    {
+     "w": "Security",
+     "start": 20.185,
+     "end": 20.785
+    },
+    {
+     "w": "Copilot,",
+     "start": 20.785,
+     "end": 21.565
+    },
+    {
+     "w": "with",
+     "start": 21.565,
+     "end": 22.165
+    },
+    {
+     "w": "agents",
+     "start": 22.165,
+     "end": 22.625
+    },
+    {
+     "w": "of",
+     "start": 22.625,
+     "end": 22.885
+    },
+    {
+     "w": "its",
+     "start": 22.885,
+     "end": 23.125
+    },
+    {
+     "w": "own,",
+     "start": 23.125,
+     "end": 23.545
+    },
+    {
+     "w": "helps",
+     "start": 23.545,
+     "end": 24.325
+    },
+    {
+     "w": "the",
+     "start": 24.325,
+     "end": 24.625
+    },
+    {
+     "w": "watch",
+     "start": 24.625,
+     "end": 24.965
+    },
+    {
+     "w": "make",
+     "start": 24.965,
+     "end": 25.285
+    },
+    {
+     "w": "sense",
+     "start": 25.285,
+     "end": 25.745
+    },
+    {
+     "w": "of",
+     "start": 25.745,
+     "end": 25.965
+    },
+    {
+     "w": "it",
+     "start": 25.965,
+     "end": 26.125
+    },
+    {
+     "w": "all.",
+     "start": 26.125,
+     "end": 26.505
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "film": "sc500tp-s5",
+ "narration": "4c2bcc6603cf26f2",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 1,
+  "l4": 2
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Defender for Cloud scores your defences, even across lands run on Amazon Web Services and Google Cloud.",
+   "heard": "Defender for cloud scores your defenses even across lands run on amazon web services and google cloud",
+   "words_off": 1
+  }
+ ]
+}
