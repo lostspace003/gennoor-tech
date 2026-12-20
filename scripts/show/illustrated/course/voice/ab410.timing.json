@@ -1,0 +1,1456 @@
+{
+ "film": "course-ab410",
+ "duration": 144.066,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a company still running on spreadsheets and email approvals: orders typed twice, requests lost in inboxes, and nobody sure what's been approved.",
+   "start": 0.7,
+   "end": 11.494,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.04
+    },
+    {
+     "w": "a",
+     "start": 1.04,
+     "end": 1.28
+    },
+    {
+     "w": "company",
+     "start": 1.28,
+     "end": 1.64
+    },
+    {
+     "w": "still",
+     "start": 1.64,
+     "end": 2.02
+    },
+    {
+     "w": "running",
+     "start": 2.02,
+     "end": 2.34
+    },
+    {
+     "w": "on",
+     "start": 2.34,
+     "end": 2.64
+    },
+    {
+     "w": "spreadsheets",
+     "start": 2.64,
+     "end": 3.34
+    },
+    {
+     "w": "and",
+     "start": 3.34,
+     "end": 3.86
+    },
+    {
+     "w": "email",
+     "start": 3.86,
+     "end": 4.2
+    },
+    {
+     "w": "approvals:",
+     "start": 4.2,
+     "end": 4.76
+    },
+    {
+     "w": "orders",
+     "start": 5.36,
+     "end": 5.58
+    },
+    {
+     "w": "typed",
+     "start": 5.58,
+     "end": 5.96
+    },
+    {
+     "w": "twice,",
+     "start": 5.96,
+     "end": 6.48
+    },
+    {
+     "w": "requests",
+     "start": 7.06,
+     "end": 7.4
+    },
+    {
+     "w": "lost",
+     "start": 7.4,
+     "end": 7.94
+    },
+    {
+     "w": "in",
+     "start": 7.94,
+     "end": 8.28
+    },
+    {
+     "w": "inboxes,",
+     "start": 8.28,
+     "end": 9.18
+    },
+    {
+     "w": "and",
+     "start": 9.18,
+     "end": 9.5
+    },
+    {
+     "w": "nobody",
+     "start": 9.5,
+     "end": 9.8
+    },
+    {
+     "w": "sure",
+     "start": 9.8,
+     "end": 10.22
+    },
+    {
+     "w": "what's",
+     "start": 10.22,
+     "end": 10.64
+    },
+    {
+     "w": "been",
+     "start": 10.64,
+     "end": 10.78
+    },
+    {
+     "w": "approved.",
+     "start": 10.78,
+     "end": 11.18
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "They don't need a big software project. They need smart apps and automation, built fast, with AI inside.",
+   "start": 11.844,
+   "end": 19.943,
+   "words": [
+    {
+     "w": "They",
+     "start": 11.844,
+     "end": 12.024
+    },
+    {
+     "w": "don't",
+     "start": 12.024,
+     "end": 12.344
+    },
+    {
+     "w": "need",
+     "start": 12.344,
+     "end": 12.584
+    },
+    {
+     "w": "a",
+     "start": 12.584,
+     "end": 12.804
+    },
+    {
+     "w": "big",
+     "start": 12.804,
+     "end": 13.044
+    },
+    {
+     "w": "software",
+     "start": 13.044,
+     "end": 13.524
+    },
+    {
+     "w": "project.",
+     "start": 13.524,
+     "end": 14.064
+    },
+    {
+     "w": "They",
+     "start": 14.684,
+     "end": 14.744
+    },
+    {
+     "w": "need",
+     "start": 14.744,
+     "end": 15.024
+    },
+    {
+     "w": "smart",
+     "start": 15.024,
+     "end": 15.464
+    },
+    {
+     "w": "apps",
+     "start": 15.464,
+     "end": 15.864
+    },
+    {
+     "w": "and",
+     "start": 15.864,
+     "end": 16.244
+    },
+    {
+     "w": "automation,",
+     "start": 16.244,
+     "end": 16.884
+    },
+    {
+     "w": "built",
+     "start": 16.884,
+     "end": 17.644
+    },
+    {
+     "w": "fast,",
+     "start": 17.644,
+     "end": 18.184
+    },
+    {
+     "w": "with",
+     "start": 18.184,
+     "end": 18.644
+    },
+    {
+     "w": "AI",
+     "start": 18.644,
+     "end": 19.104
+    },
+    {
+     "w": "inside.",
+     "start": 19.104,
+     "end": 19.644
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Building those apps with Power Platform is the skill, and Microsoft's exam AB-410 is built for it.",
+   "start": 20.293,
+   "end": 29.224,
+   "words": [
+    {
+     "w": "Building",
+     "start": 20.293,
+     "end": 20.833
+    },
+    {
+     "w": "those",
+     "start": 20.833,
+     "end": 21.193
+    },
+    {
+     "w": "apps",
+     "start": 21.193,
+     "end": 21.573
+    },
+    {
+     "w": "with",
+     "start": 21.573,
+     "end": 22.213
+    },
+    {
+     "w": "Power",
+     "start": 22.213,
+     "end": 22.493
+    },
+    {
+     "w": "Platform",
+     "start": 22.493,
+     "end": 23.093
+    },
+    {
+     "w": "is",
+     "start": 23.093,
+     "end": 23.673
+    },
+    {
+     "w": "the",
+     "start": 23.673,
+     "end": 23.853
+    },
+    {
+     "w": "skill,",
+     "start": 23.853,
+     "end": 24.193
+    },
+    {
+     "w": "and",
+     "start": 24.193,
+     "end": 25.013
+    },
+    {
+     "w": "Microsoft's",
+     "start": 25.013,
+     "end": 25.833
+    },
+    {
+     "w": "exam",
+     "start": 25.833,
+     "end": 26.333
+    },
+    {
+     "w": "AB-410",
+     "start": 26.404,
+     "end": 27.043
+    },
+    {
+     "w": "is",
+     "start": 27.753,
+     "end": 28.253
+    },
+    {
+     "w": "built",
+     "start": 28.253,
+     "end": 28.533
+    },
+    {
+     "w": "for",
+     "start": 28.533,
+     "end": 28.793
+    },
+    {
+     "w": "it.",
+     "start": 28.793,
+     "end": 29.013
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say low code apps are just forms.",
+   "start": 30.024,
+   "end": 33.495,
+   "words": [
+    {
+     "w": "People",
+     "start": 30.024,
+     "end": 30.264
+    },
+    {
+     "w": "say",
+     "start": 30.264,
+     "end": 30.704
+    },
+    {
+     "w": "low",
+     "start": 30.704,
+     "end": 31.264
+    },
+    {
+     "w": "code",
+     "start": 31.264,
+     "end": 31.584
+    },
+    {
+     "w": "apps",
+     "start": 31.584,
+     "end": 32.064
+    },
+    {
+     "w": "are",
+     "start": 32.064,
+     "end": 32.464
+    },
+    {
+     "w": "just",
+     "start": 32.464,
+     "end": 32.744
+    },
+    {
+     "w": "forms.",
+     "start": 32.744,
+     "end": 33.124
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, they carry three pieces: a strong foundation, intelligent apps, and the business logic and automation behind them.",
+   "start": 33.845,
+   "end": 42.785,
+   "words": [
+    {
+     "w": "In",
+     "start": 33.845,
+     "end": 34.065
+    },
+    {
+     "w": "reality,",
+     "start": 34.065,
+     "end": 34.565
+    },
+    {
+     "w": "they",
+     "start": 35.085,
+     "end": 35.205
+    },
+    {
+     "w": "carry",
+     "start": 35.205,
+     "end": 35.505
+    },
+    {
+     "w": "three",
+     "start": 35.505,
+     "end": 35.845
+    },
+    {
+     "w": "pieces:",
+     "start": 35.845,
+     "end": 36.385
+    },
+    {
+     "w": "a",
+     "start": 36.905,
+     "end": 36.965
+    },
+    {
+     "w": "strong",
+     "start": 36.965,
+     "end": 37.265
+    },
+    {
+     "w": "foundation,",
+     "start": 37.265,
+     "end": 37.845
+    },
+    {
+     "w": "intelligent",
+     "start": 38.445,
+     "end": 38.865
+    },
+    {
+     "w": "apps,",
+     "start": 38.865,
+     "end": 39.305
+    },
+    {
+     "w": "and",
+     "start": 39.965,
+     "end": 40.065
+    },
+    {
+     "w": "the",
+     "start": 40.065,
+     "end": 40.185
+    },
+    {
+     "w": "business",
+     "start": 40.185,
+     "end": 40.545
+    },
+    {
+     "w": "logic",
+     "start": 40.545,
+     "end": 40.945
+    },
+    {
+     "w": "and",
+     "start": 40.945,
+     "end": 41.285
+    },
+    {
+     "w": "automation",
+     "start": 41.285,
+     "end": 41.785
+    },
+    {
+     "w": "behind",
+     "start": 41.785,
+     "end": 42.385
+    },
+    {
+     "w": "them.",
+     "start": 42.385,
+     "end": 42.665
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with the foundation: reading the requirements, choosing built in agents, picking environments and a release strategy, and shaping the data in Dataverse, with tables, relationships, prompt columns and row summaries.",
+   "start": 43.585,
+   "end": 61.082,
+   "words": [
+    {
+     "w": "It",
+     "start": 43.585,
+     "end": 43.745
+    },
+    {
+     "w": "starts",
+     "start": 43.745,
+     "end": 44.145
+    },
+    {
+     "w": "with",
+     "start": 44.145,
+     "end": 44.465
+    },
+    {
+     "w": "the",
+     "start": 44.465,
+     "end": 44.645
+    },
+    {
+     "w": "foundation:",
+     "start": 44.645,
+     "end": 45.185
+    },
+    {
+     "w": "reading",
+     "start": 45.985,
+     "end": 46.325
+    },
+    {
+     "w": "the",
+     "start": 46.325,
+     "end": 46.605
+    },
+    {
+     "w": "requirements,",
+     "start": 46.605,
+     "end": 47.265
+    },
+    {
+     "w": "choosing",
+     "start": 47.965,
+     "end": 48.425
+    },
+    {
+     "w": "built",
+     "start": 48.425,
+     "end": 48.745
+    },
+    {
+     "w": "in",
+     "start": 48.745,
+     "end": 48.985
+    },
+    {
+     "w": "agents,",
+     "start": 48.985,
+     "end": 49.505
+    },
+    {
+     "w": "picking",
+     "start": 50.145,
+     "end": 50.445
+    },
+    {
+     "w": "environments",
+     "start": 50.445,
+     "end": 50.985
+    },
+    {
+     "w": "and",
+     "start": 50.985,
+     "end": 51.525
+    },
+    {
+     "w": "a",
+     "start": 51.525,
+     "end": 51.625
+    },
+    {
+     "w": "release",
+     "start": 51.625,
+     "end": 51.905
+    },
+    {
+     "w": "strategy,",
+     "start": 51.905,
+     "end": 52.525
+    },
+    {
+     "w": "and",
+     "start": 53.345,
+     "end": 53.405
+    },
+    {
+     "w": "shaping",
+     "start": 53.405,
+     "end": 53.785
+    },
+    {
+     "w": "the",
+     "start": 53.785,
+     "end": 54.065
+    },
+    {
+     "w": "data",
+     "start": 54.065,
+     "end": 54.405
+    },
+    {
+     "w": "in",
+     "start": 54.405,
+     "end": 54.705
+    },
+    {
+     "w": "Dataverse,",
+     "start": 54.705,
+     "end": 55.285
+    },
+    {
+     "w": "with",
+     "start": 56.205,
+     "end": 56.385
+    },
+    {
+     "w": "tables,",
+     "start": 56.385,
+     "end": 56.885
+    },
+    {
+     "w": "relationships,",
+     "start": 57.505,
+     "end": 57.985
+    },
+    {
+     "w": "prompt",
+     "start": 58.905,
+     "end": 59.085
+    },
+    {
+     "w": "columns",
+     "start": 59.085,
+     "end": 59.545
+    },
+    {
+     "w": "and",
+     "start": 59.545,
+     "end": 59.965
+    },
+    {
+     "w": "row",
+     "start": 59.965,
+     "end": 60.225
+    },
+    {
+     "w": "summaries.",
+     "start": 60.225,
+     "end": 60.685
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the apps: generative pages made from plain language, model driven apps with forms, views and dashboards, accessible canvas apps, reusable components with Power F x, and a Copilot Studio agent made from a canvas app.",
+   "start": 61.882,
+   "end": 80.278,
+   "words": [
+    {
+     "w": "Then",
+     "start": 61.882,
+     "end": 62.162
+    },
+    {
+     "w": "the",
+     "start": 62.162,
+     "end": 62.422
+    },
+    {
+     "w": "apps:",
+     "start": 62.422,
+     "end": 62.822
+    },
+    {
+     "w": "generative",
+     "start": 63.222,
+     "end": 63.762
+    },
+    {
+     "w": "pages",
+     "start": 63.762,
+     "end": 64.242
+    },
+    {
+     "w": "made",
+     "start": 64.242,
+     "end": 64.942
+    },
+    {
+     "w": "from",
+     "start": 64.942,
+     "end": 65.222
+    },
+    {
+     "w": "plain",
+     "start": 65.222,
+     "end": 65.542
+    },
+    {
+     "w": "language,",
+     "start": 65.542,
+     "end": 66.202
+    },
+    {
+     "w": "model",
+     "start": 66.862,
+     "end": 67.102
+    },
+    {
+     "w": "driven",
+     "start": 67.102,
+     "end": 67.402
+    },
+    {
+     "w": "apps",
+     "start": 67.402,
+     "end": 67.962
+    },
+    {
+     "w": "with",
+     "start": 67.962,
+     "end": 68.602
+    },
+    {
+     "w": "forms,",
+     "start": 68.602,
+     "end": 69.122
+    },
+    {
+     "w": "views",
+     "start": 69.502,
+     "end": 69.822
+    },
+    {
+     "w": "and",
+     "start": 69.822,
+     "end": 70.402
+    },
+    {
+     "w": "dashboards,",
+     "start": 70.402,
+     "end": 71.102
+    },
+    {
+     "w": "accessible",
+     "start": 71.722,
+     "end": 72.122
+    },
+    {
+     "w": "canvas",
+     "start": 72.122,
+     "end": 72.662
+    },
+    {
+     "w": "apps,",
+     "start": 72.662,
+     "end": 73.222
+    },
+    {
+     "w": "reusable",
+     "start": 73.862,
+     "end": 74.102
+    },
+    {
+     "w": "components",
+     "start": 74.102,
+     "end": 74.902
+    },
+    {
+     "w": "with",
+     "start": 74.902,
+     "end": 75.302
+    },
+    {
+     "w": "Power",
+     "start": 75.324,
+     "end": 75.522
+    },
+    {
+     "w": "F",
+     "start": 75.544,
+     "end": 75.742
+    },
+    {
+     "w": "x,",
+     "start": 75.764,
+     "end": 75.962
+    },
+    {
+     "w": "and",
+     "start": 76.182,
+     "end": 76.922
+    },
+    {
+     "w": "a",
+     "start": 76.922,
+     "end": 77.082
+    },
+    {
+     "w": "Copilot",
+     "start": 77.082,
+     "end": 77.542
+    },
+    {
+     "w": "Studio",
+     "start": 77.542,
+     "end": 78.002
+    },
+    {
+     "w": "agent",
+     "start": 78.002,
+     "end": 78.542
+    },
+    {
+     "w": "made",
+     "start": 78.542,
+     "end": 79.042
+    },
+    {
+     "w": "from",
+     "start": 79.042,
+     "end": 79.302
+    },
+    {
+     "w": "a",
+     "start": 79.302,
+     "end": 79.422
+    },
+    {
+     "w": "canvas",
+     "start": 79.422,
+     "end": 79.822
+    },
+    {
+     "w": "app.",
+     "start": 79.822,
+     "end": 80.142
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "And the biggest piece, the logic: cloud flow triggers, connectors and approvals in Power Automate, prompts built in AI Hub and used inside apps and flows, business rules, business process flows, and formula columns.",
+   "start": 81.078,
+   "end": 97.236,
+   "words": [
+    {
+     "w": "And",
+     "start": 81.078,
+     "end": 81.258
+    },
+    {
+     "w": "the",
+     "start": 81.258,
+     "end": 81.358
+    },
+    {
+     "w": "biggest",
+     "start": 81.358,
+     "end": 81.698
+    },
+    {
+     "w": "piece,",
+     "start": 81.698,
+     "end": 82.158
+    },
+    {
+     "w": "the",
+     "start": 82.638,
+     "end": 82.758
+    },
+    {
+     "w": "logic:",
+     "start": 82.758,
+     "end": 83.138
+    },
+    {
+     "w": "cloud",
+     "start": 83.138,
+     "end": 83.858
+    },
+    {
+     "w": "flow",
+     "start": 83.858,
+     "end": 84.238
+    },
+    {
+     "w": "triggers,",
+     "start": 84.238,
+     "end": 84.798
+    },
+    {
+     "w": "connectors",
+     "start": 84.798,
+     "end": 85.578
+    },
+    {
+     "w": "and",
+     "start": 85.578,
+     "end": 86.018
+    },
+    {
+     "w": "approvals",
+     "start": 86.018,
+     "end": 86.458
+    },
+    {
+     "w": "in",
+     "start": 86.458,
+     "end": 86.878
+    },
+    {
+     "w": "Power",
+     "start": 86.878,
+     "end": 87.138
+    },
+    {
+     "w": "Automate,",
+     "start": 87.138,
+     "end": 87.938
+    },
+    {
+     "w": "prompts",
+     "start": 88.378,
+     "end": 88.758
+    },
+    {
+     "w": "built",
+     "start": 88.758,
+     "end": 89.298
+    },
+    {
+     "w": "in",
+     "start": 89.298,
+     "end": 89.558
+    },
+    {
+     "w": "AI",
+     "start": 89.558,
+     "end": 90.018
+    },
+    {
+     "w": "Hub",
+     "start": 90.018,
+     "end": 90.298
+    },
+    {
+     "w": "and",
+     "start": 90.298,
+     "end": 90.858
+    },
+    {
+     "w": "used",
+     "start": 90.858,
+     "end": 91.238
+    },
+    {
+     "w": "inside",
+     "start": 91.238,
+     "end": 91.698
+    },
+    {
+     "w": "apps",
+     "start": 91.698,
+     "end": 92.098
+    },
+    {
+     "w": "and",
+     "start": 92.098,
+     "end": 92.358
+    },
+    {
+     "w": "flows,",
+     "start": 92.358,
+     "end": 92.698
+    },
+    {
+     "w": "business",
+     "start": 93.298,
+     "end": 93.498
+    },
+    {
+     "w": "rules,",
+     "start": 93.498,
+     "end": 93.998
+    },
+    {
+     "w": "business",
+     "start": 94.438,
+     "end": 94.638
+    },
+    {
+     "w": "process",
+     "start": 94.638,
+     "end": 95.138
+    },
+    {
+     "w": "flows,",
+     "start": 95.138,
+     "end": 95.538
+    },
+    {
+     "w": "and",
+     "start": 95.538,
+     "end": 96.078
+    },
+    {
+     "w": "formula",
+     "start": 96.078,
+     "end": 96.458
+    },
+    {
+     "w": "columns.",
+     "start": 96.458,
+     "end": 96.898
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B four ten: Building Intelligent Applications.",
+   "start": 98.036,
+   "end": 103.777,
+   "words": [
+    {
+     "w": "The",
+     "start": 98.036,
+     "end": 98.276
+    },
+    {
+     "w": "exam",
+     "start": 98.276,
+     "end": 98.696
+    },
+    {
+     "w": "is",
+     "start": 98.696,
+     "end": 99.116
+    },
+    {
+     "w": "A",
+     "start": 99.164,
+     "end": 99.596
+    },
+    {
+     "w": "B",
+     "start": 99.644,
+     "end": 100.076
+    },
+    {
+     "w": "four",
+     "start": 100.124,
+     "end": 100.556
+    },
+    {
+     "w": "ten:",
+     "start": 100.604,
+     "end": 101.036
+    },
+    {
+     "w": "Building",
+     "start": 101.516,
+     "end": 101.736
+    },
+    {
+     "w": "Intelligent",
+     "start": 101.736,
+     "end": 102.456
+    },
+    {
+     "w": "Applications.",
+     "start": 102.456,
+     "end": 103.136
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Intelligent Applications Builder Associate certification, for app builders who use Copilot, agents and low code tools.",
+   "start": 104.127,
+   "end": 114.778,
+   "words": [
+    {
+     "w": "It",
+     "start": 104.127,
+     "end": 104.327
+    },
+    {
+     "w": "leads",
+     "start": 104.327,
+     "end": 104.607
+    },
+    {
+     "w": "to",
+     "start": 104.607,
+     "end": 104.907
+    },
+    {
+     "w": "Microsoft's",
+     "start": 104.907,
+     "end": 105.767
+    },
+    {
+     "w": "Intelligent",
+     "start": 105.767,
+     "end": 106.387
+    },
+    {
+     "w": "Applications",
+     "start": 106.387,
+     "end": 107.227
+    },
+    {
+     "w": "Builder",
+     "start": 107.227,
+     "end": 107.687
+    },
+    {
+     "w": "Associate",
+     "start": 107.687,
+     "end": 108.407
+    },
+    {
+     "w": "certification,",
+     "start": 108.407,
+     "end": 109.107
+    },
+    {
+     "w": "for",
+     "start": 109.107,
+     "end": 109.947
+    },
+    {
+     "w": "app",
+     "start": 109.947,
+     "end": 110.247
+    },
+    {
+     "w": "builders",
+     "start": 110.247,
+     "end": 110.707
+    },
+    {
+     "w": "who",
+     "start": 110.707,
+     "end": 111.067
+    },
+    {
+     "w": "use",
+     "start": 111.067,
+     "end": 111.367
+    },
+    {
+     "w": "Copilot,",
+     "start": 111.367,
+     "end": 112.047
+    },
+    {
+     "w": "agents",
+     "start": 112.607,
+     "end": 112.867
+    },
+    {
+     "w": "and",
+     "start": 113.487,
+     "end": 113.507
+    },
+    {
+     "w": "low",
+     "start": 113.507,
+     "end": 113.747
+    },
+    {
+     "w": "code",
+     "start": 113.747,
+     "end": 113.987
+    },
+    {
+     "w": "tools.",
+     "start": 113.987,
+     "end": 114.487
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "start": 115.128,
+   "end": 119.816,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 115.128,
+     "end": 116.268
+    },
+    {
+     "w": "official",
+     "start": 116.268,
+     "end": 116.388
+    },
+    {
+     "w": "course",
+     "start": 116.388,
+     "end": 117.108
+    },
+    {
+     "w": "for",
+     "start": 117.108,
+     "end": 117.508
+    },
+    {
+     "w": "it",
+     "start": 117.508,
+     "end": 117.788
+    },
+    {
+     "w": "runs",
+     "start": 117.788,
+     "end": 118.348
+    },
+    {
+     "w": "for",
+     "start": 118.348,
+     "end": 118.708
+    },
+    {
+     "w": "three",
+     "start": 118.708,
+     "end": 119.028
+    },
+    {
+     "w": "days.",
+     "start": 119.028,
+     "end": 119.408
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who turns messy manual work into smart apps that people love, this is your exam.",
+   "start": 120.616,
+   "end": 128.067,
+   "words": [
+    {
+     "w": "So",
+     "start": 120.616,
+     "end": 120.996
+    },
+    {
+     "w": "if",
+     "start": 121.336,
+     "end": 121.556
+    },
+    {
+     "w": "you're",
+     "start": 121.556,
+     "end": 121.796
+    },
+    {
+     "w": "the",
+     "start": 121.796,
+     "end": 121.916
+    },
+    {
+     "w": "one",
+     "start": 121.916,
+     "end": 122.116
+    },
+    {
+     "w": "who",
+     "start": 122.116,
+     "end": 122.336
+    },
+    {
+     "w": "turns",
+     "start": 122.336,
+     "end": 122.696
+    },
+    {
+     "w": "messy",
+     "start": 122.696,
+     "end": 123.096
+    },
+    {
+     "w": "manual",
+     "start": 123.096,
+     "end": 123.536
+    },
+    {
+     "w": "work",
+     "start": 123.536,
+     "end": 124.016
+    },
+    {
+     "w": "into",
+     "start": 124.016,
+     "end": 124.516
+    },
+    {
+     "w": "smart",
+     "start": 124.516,
+     "end": 124.896
+    },
+    {
+     "w": "apps",
+     "start": 124.896,
+     "end": 125.256
+    },
+    {
+     "w": "that",
+     "start": 125.256,
+     "end": 125.536
+    },
+    {
+     "w": "people",
+     "start": 125.536,
+     "end": 125.776
+    },
+    {
+     "w": "love,",
+     "start": 125.776,
+     "end": 126.196
+    },
+    {
+     "w": "this",
+     "start": 126.596,
+     "end": 126.896
+    },
+    {
+     "w": "is",
+     "start": 126.896,
+     "end": 127.216
+    },
+    {
+     "w": "your",
+     "start": 127.216,
+     "end": 127.436
+    },
+    {
+     "w": "exam.",
+     "start": 127.436,
+     "end": 127.836
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 128.417,
+   "end": 136.716,
+   "words": [
+    {
+     "w": "Our",
+     "start": 128.417,
+     "end": 128.677
+    },
+    {
+     "w": "full",
+     "start": 128.677,
+     "end": 128.977
+    },
+    {
+     "w": "course",
+     "start": 128.977,
+     "end": 129.357
+    },
+    {
+     "w": "on",
+     "start": 129.357,
+     "end": 129.617
+    },
+    {
+     "w": "it",
+     "start": 129.617,
+     "end": 129.777
+    },
+    {
+     "w": "is",
+     "start": 129.777,
+     "end": 130.017
+    },
+    {
+     "w": "coming",
+     "start": 130.017,
+     "end": 130.257
+    },
+    {
+     "w": "soon",
+     "start": 130.257,
+     "end": 130.657
+    },
+    {
+     "w": "on",
+     "start": 130.657,
+     "end": 130.997
+    },
+    {
+     "w": "our",
+     "start": 130.997,
+     "end": 131.257
+    },
+    {
+     "w": "YouTube",
+     "start": 131.257,
+     "end": 131.577
+    },
+    {
+     "w": "channel.",
+     "start": 131.577,
+     "end": 132.017
+    },
+    {
+     "w": "Subscribe,",
+     "start": 132.557,
+     "end": 132.937
+    },
+    {
+     "w": "stay",
+     "start": 133.337,
+     "end": 133.577
+    },
+    {
+     "w": "tuned,",
+     "start": 133.577,
+     "end": 133.897
+    },
+    {
+     "w": "and",
+     "start": 133.897,
+     "end": 134.317
+    },
+    {
+     "w": "hit",
+     "start": 134.317,
+     "end": 134.537
+    },
+    {
+     "w": "the",
+     "start": 134.537,
+     "end": 134.737
+    },
+    {
+     "w": "bell",
+     "start": 134.737,
+     "end": 134.937
+    },
+    {
+     "w": "icon",
+     "start": 134.937,
+     "end": 135.317
+    },
+    {
+     "w": "for",
+     "start": 135.317,
+     "end": 135.657
+    },
+    {
+     "w": "early",
+     "start": 135.657,
+     "end": 135.997
+    },
+    {
+     "w": "access.",
+     "start": 135.997,
+     "end": 136.417
+    }
+   ]
+  }
+ ]
+}
