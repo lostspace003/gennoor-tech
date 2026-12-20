@@ -1,0 +1,26 @@
+{
+ "film": "gh600k-s7",
+ "about": "gh600k illustrated course film, scene s7. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the house rules keep everyone safe."
+  },
+  {
+   "id": "l2",
+   "text": "Every action is weighed for risk. Anything that breaks security, compliance, or Microsoft's responsible AI rules is stopped at the door."
+  },
+  {
+   "id": "l3",
+   "text": "Each cook has the least access it needs, and you skip the approvals that don't really lower the risk, so the kitchen stays fast."
+  }
+ ]
+}

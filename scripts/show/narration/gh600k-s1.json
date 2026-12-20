@@ -1,0 +1,27 @@
+{
+ "film": "gh600k-s1",
+ "about": "gh600k illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Picture a kitchen on a Friday night. The orders never stop, and the cooks are AI agents."
+  },
+  {
+   "id": "l2",
+   "text": "They're fast, and they never get tired. But somebody has to run this kitchen, so that what comes out is right."
+  },
+  {
+   "id": "l3",
+   "text": "That's the job of GitHub's exam G H six hundred: developing in agentic AI systems.",
+   "words": "That's the job of GitHub's exam GH-600: developing in agentic AI systems."
+  }
+ ]
+}

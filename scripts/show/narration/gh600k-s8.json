@@ -1,0 +1,23 @@
+{
+ "film": "gh600k-s8",
+ "about": "gh600k illustrated course film, scene s8. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's G H six hundred. It leads to the GitHub Certified Agentic AI Developer, and Microsoft's official course takes one day.",
+   "words": "That's GH-600. It leads to the GitHub Certified Agentic AI Developer, and Microsoft's official course takes one day."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}

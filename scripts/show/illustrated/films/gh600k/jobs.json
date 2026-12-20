@@ -1,0 +1,125 @@
+{
+ "style": "1950s mid-century modern cartoon illustration, like a classic retro animated commercial: flat stylised shapes, bold limited palette of turquoise, tangerine orange, mustard yellow, cherry red and cream, crisp black line accents, subtle print texture, playful and full of charm. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_kitchen",
+   "size": "1536x1024",
+   "prompt": "A busy retro restaurant kitchen at night: chrome stoves with flames, hanging pans, a long serving pass window with heat lamps, an empty order rail above it, a black and white checkered floor. A wide scene that fills the whole picture edge to edge, with open floor space in the middle foreground."
+  },
+  {
+   "id": "bg_pantry",
+   "size": "1536x1024",
+   "prompt": "The back room of a retro restaurant: tall shelves of cans and crates, a small hatch window in the back wall with a little conveyor coming through it, warm light. A wide scene that fills the whole picture edge to edge, with open floor space in the middle foreground."
+  },
+  {
+   "id": "bg_line",
+   "size": "1536x1024",
+   "prompt": "A long retro kitchen line seen from the front: six separate cooking stations side by side, each with its own stove, hood and tools, chrome and turquoise tiles. A wide scene that fills the whole picture edge to edge, with open floor space in the middle foreground."
+  },
+  {
+   "id": "chef",
+   "size": "1024x1536",
+   "prompt": "A confident head chef character, full body, standing facing the viewer with a warm smile: white double-breasted chef jacket, tall chef hat, a red neckerchief, holding a small paper order ticket. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "robocook",
+   "size": "1024x1536",
+   "prompt": "A cute retro robot cook, full body, facing the viewer: a rounded turquoise metal body, a little antenna, a tall white chef hat, a red neckerchief, holding a frying pan, friendly eyes. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tools",
+   "size": "1536x1024",
+   "prompt": "A kitchen wall rack of knives, ladles, whisks and pans; part of the rack is closed behind a small metal grille door with a padlock. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hatch",
+   "size": "1536x1024",
+   "prompt": "A small pantry hatch window in a tiled wall with a short conveyor belt bringing a crate of vegetables through it, a little turnstile gate beside it, and a clipboard hanging on a nail. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "printer",
+   "size": "1024x1024",
+   "prompt": "A chunky retro ticket printing machine with buttons and a crank, a long paper ticket curling out of its mouth. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "plate",
+   "size": "1536x1024",
+   "prompt": "A shining silver dome cloche on a plate, placed on a serving counter under a heat lamp, with a small bell beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "burnt",
+   "size": "1024x1024",
+   "prompt": "A frying pan with a burnt black pancake, curly smoke rising, a little fire extinguisher beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "memory3",
+   "size": "1536x1024",
+   "prompt": "Three separate objects in a row, evenly spaced: on the left a single yellow sticky note; in the middle a thick open recipe book with ribbons; on the right a big leather ledger book with a lock on its cover. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "corkboard",
+   "size": "1536x1024",
+   "prompt": "A corkboard on a kitchen wall covered in pinned paper slips, little photos of dishes and coloured string connecting some of them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "inspector",
+   "size": "1024x1536",
+   "prompt": "A cute retro robot food inspector, full body: round glasses, a clipboard, a big thermometer in one hand, looking closely. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "causes3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a confused little robot cook reading a recipe card upside down; in the middle a robot cook trying to cut a loaf of bread with a whisk; on the right an oven with its door hanging off and smoke puffing out. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "clash",
+   "size": "1536x1024",
+   "prompt": "Two retro robot cooks on either side of one big soup pot, both pouring salt into it at the same time and looking at each other in surprise. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "doorman",
+   "size": "1024x1536",
+   "prompt": "A sturdy retro robot doorman in a red uniform cap, full body, holding up one hand to stop, standing in front of a crate marked with a skull-free warning stripe pattern. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "keyring",
+   "size": "1024x1024",
+   "prompt": "A brass key ring holding three keys of different shapes, each with a small blank paper tag, and one big key lying aside. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "One shiny chrome service desk bell, being tapped, with little motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "chef_taste",
+   "size": "1024x1536",
+   "editFrom": "chef",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now tasting from a small spoon with eyes closed, delighted. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "chef_stop",
+   "size": "1024x1536",
+   "editFrom": "chef",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now holding up one hand in a calm 'wait' gesture, smiling, the ticket in the other hand. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "robo_plan",
+   "size": "1024x1536",
+   "editFrom": "robocook",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now proudly holding up a clipboard with a written plan facing the viewer (scribbles only, no readable writing). Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "robo_drift",
+   "size": "1024x1536",
+   "editFrom": "robocook",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now wandering off to the side, distracted, holding a recipe card and looking the wrong way. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "robo_point",
+   "size": "1024x1536",
+   "editFrom": "robocook",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the frying pan in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "film": "gh600k-s6",
+ "about": "gh600k illustrated course film, scene s6. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A big night needs a whole brigade."
+  },
+  {
+   "id": "l2",
+   "text": "You choose how the cooks work together, and give each one its own station, so they can work side by side."
+  },
+  {
+   "id": "l3",
+   "text": "When two of them change the same dish, or disagree, you sort it out, roll back, or bring in a person."
+  }
+ ]
+}
