@@ -1,0 +1,218 @@
+{
+ "film": "ai300gh-s1",
+ "duration": 16.841,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Growing a model in the lab is the easy part. Keeping it healthy out in the real world is a job of its own.",
+   "start": 0.25,
+   "end": 7.247,
+   "words": [
+    {
+     "w": "Growing",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "a",
+     "start": 0.63,
+     "end": 0.81
+    },
+    {
+     "w": "model",
+     "start": 0.81,
+     "end": 1.05
+    },
+    {
+     "w": "in",
+     "start": 1.05,
+     "end": 1.41
+    },
+    {
+     "w": "the",
+     "start": 1.41,
+     "end": 1.55
+    },
+    {
+     "w": "lab",
+     "start": 1.55,
+     "end": 1.83
+    },
+    {
+     "w": "is",
+     "start": 1.83,
+     "end": 2.19
+    },
+    {
+     "w": "the",
+     "start": 2.19,
+     "end": 2.35
+    },
+    {
+     "w": "easy",
+     "start": 2.35,
+     "end": 2.65
+    },
+    {
+     "w": "part.",
+     "start": 2.65,
+     "end": 3.09
+    },
+    {
+     "w": "Keeping",
+     "start": 3.65,
+     "end": 3.83
+    },
+    {
+     "w": "it",
+     "start": 3.83,
+     "end": 4.11
+    },
+    {
+     "w": "healthy",
+     "start": 4.11,
+     "end": 4.43
+    },
+    {
+     "w": "out",
+     "start": 4.43,
+     "end": 4.83
+    },
+    {
+     "w": "in",
+     "start": 4.83,
+     "end": 5.03
+    },
+    {
+     "w": "the",
+     "start": 5.03,
+     "end": 5.13
+    },
+    {
+     "w": "real",
+     "start": 5.13,
+     "end": 5.37
+    },
+    {
+     "w": "world",
+     "start": 5.37,
+     "end": 5.69
+    },
+    {
+     "w": "is",
+     "start": 5.69,
+     "end": 5.97
+    },
+    {
+     "w": "a",
+     "start": 5.97,
+     "end": 6.13
+    },
+    {
+     "w": "job",
+     "start": 6.13,
+     "end": 6.39
+    },
+    {
+     "w": "of",
+     "start": 6.39,
+     "end": 6.57
+    },
+    {
+     "w": "its",
+     "start": 6.57,
+     "end": 6.77
+    },
+    {
+     "w": "own.",
+     "start": 6.77,
+     "end": 7.07
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "That job has a name: AI operations. And Microsoft's exam AI-300 is built around it.",
+   "start": 7.597,
+   "end": 15.991,
+   "words": [
+    {
+     "w": "That",
+     "start": 7.597,
+     "end": 7.877
+    },
+    {
+     "w": "job",
+     "start": 7.877,
+     "end": 8.197
+    },
+    {
+     "w": "has",
+     "start": 8.197,
+     "end": 8.777
+    },
+    {
+     "w": "a",
+     "start": 8.777,
+     "end": 8.977
+    },
+    {
+     "w": "name:",
+     "start": 8.977,
+     "end": 9.277
+    },
+    {
+     "w": "AI",
+     "start": 9.277,
+     "end": 10.137
+    },
+    {
+     "w": "operations.",
+     "start": 10.137,
+     "end": 10.837
+    },
+    {
+     "w": "And",
+     "start": 10.837,
+     "end": 11.857
+    },
+    {
+     "w": "Microsoft's",
+     "start": 11.857,
+     "end": 12.657
+    },
+    {
+     "w": "exam",
+     "start": 12.657,
+     "end": 13.077
+    },
+    {
+     "w": "AI-300",
+     "start": 13.143,
+     "end": 13.737
+    },
+    {
+     "w": "is",
+     "start": 14.397,
+     "end": 14.817
+    },
+    {
+     "w": "built",
+     "start": 14.817,
+     "end": 15.117
+    },
+    {
+     "w": "around",
+     "start": 15.117,
+     "end": 15.477
+    },
+    {
+     "w": "it.",
+     "start": 15.477,
+     "end": 15.837
+    }
+   ]
+  }
+ ]
+}
