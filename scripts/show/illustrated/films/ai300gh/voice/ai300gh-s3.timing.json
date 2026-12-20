@@ -1,0 +1,475 @@
+{
+ "film": "ai300gh-s3",
+ "duration": 35.734,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the growing.",
+   "start": 0.25,
+   "end": 1.415,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "the",
+     "start": 0.59,
+     "end": 0.83
+    },
+    {
+     "w": "growing.",
+     "start": 0.83,
+     "end": 1.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "MLflow keeps a notebook of every experiment, so you always know which seed did best.",
+   "start": 1.765,
+   "end": 8.572,
+   "words": [
+    {
+     "w": "MLflow",
+     "start": 1.765,
+     "end": 2.605
+    },
+    {
+     "w": "keeps",
+     "start": 2.605,
+     "end": 3.225
+    },
+    {
+     "w": "a",
+     "start": 3.225,
+     "end": 3.445
+    },
+    {
+     "w": "notebook",
+     "start": 3.445,
+     "end": 3.805
+    },
+    {
+     "w": "of",
+     "start": 3.805,
+     "end": 4.205
+    },
+    {
+     "w": "every",
+     "start": 4.205,
+     "end": 4.585
+    },
+    {
+     "w": "experiment,",
+     "start": 4.585,
+     "end": 5.205
+    },
+    {
+     "w": "so",
+     "start": 5.505,
+     "end": 5.825
+    },
+    {
+     "w": "you",
+     "start": 5.825,
+     "end": 6.045
+    },
+    {
+     "w": "always",
+     "start": 6.045,
+     "end": 6.465
+    },
+    {
+     "w": "know",
+     "start": 6.465,
+     "end": 6.825
+    },
+    {
+     "w": "which",
+     "start": 6.825,
+     "end": 7.145
+    },
+    {
+     "w": "seed",
+     "start": 7.145,
+     "end": 7.525
+    },
+    {
+     "w": "did",
+     "start": 7.525,
+     "end": 7.885
+    },
+    {
+     "w": "best.",
+     "start": 7.885,
+     "end": 8.225
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Automated machine learning plants dozens of varieties at once, and finds the strongest for you.",
+   "start": 8.922,
+   "end": 16.161,
+   "words": [
+    {
+     "w": "Automated",
+     "start": 8.922,
+     "end": 9.742
+    },
+    {
+     "w": "machine",
+     "start": 9.742,
+     "end": 10.122
+    },
+    {
+     "w": "learning",
+     "start": 10.122,
+     "end": 10.562
+    },
+    {
+     "w": "plants",
+     "start": 10.562,
+     "end": 11.102
+    },
+    {
+     "w": "dozens",
+     "start": 11.102,
+     "end": 11.922
+    },
+    {
+     "w": "of",
+     "start": 11.922,
+     "end": 12.322
+    },
+    {
+     "w": "varieties",
+     "start": 12.322,
+     "end": 12.942
+    },
+    {
+     "w": "at",
+     "start": 12.942,
+     "end": 13.342
+    },
+    {
+     "w": "once,",
+     "start": 13.342,
+     "end": 13.822
+    },
+    {
+     "w": "and",
+     "start": 13.822,
+     "end": 14.362
+    },
+    {
+     "w": "finds",
+     "start": 14.362,
+     "end": 14.722
+    },
+    {
+     "w": "the",
+     "start": 14.722,
+     "end": 14.982
+    },
+    {
+     "w": "strongest",
+     "start": 14.982,
+     "end": 15.402
+    },
+    {
+     "w": "for",
+     "start": 15.402,
+     "end": 15.782
+    },
+    {
+     "w": "you.",
+     "start": 15.782,
+     "end": 16.022
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "The winner goes out: at a stall that's open all day, for answers in real time, or in crates, as a batch.",
+   "start": 16.511,
+   "end": 23.702,
+   "words": [
+    {
+     "w": "The",
+     "start": 16.511,
+     "end": 16.711
+    },
+    {
+     "w": "winner",
+     "start": 16.711,
+     "end": 16.931
+    },
+    {
+     "w": "goes",
+     "start": 16.931,
+     "end": 17.251
+    },
+    {
+     "w": "out:",
+     "start": 17.251,
+     "end": 17.691
+    },
+    {
+     "w": "at",
+     "start": 17.691,
+     "end": 18.191
+    },
+    {
+     "w": "a",
+     "start": 18.191,
+     "end": 18.391
+    },
+    {
+     "w": "stall",
+     "start": 18.391,
+     "end": 18.571
+    },
+    {
+     "w": "that's",
+     "start": 18.571,
+     "end": 18.931
+    },
+    {
+     "w": "open",
+     "start": 18.931,
+     "end": 19.171
+    },
+    {
+     "w": "all",
+     "start": 19.171,
+     "end": 19.471
+    },
+    {
+     "w": "day,",
+     "start": 19.471,
+     "end": 19.751
+    },
+    {
+     "w": "for",
+     "start": 19.751,
+     "end": 20.211
+    },
+    {
+     "w": "answers",
+     "start": 20.211,
+     "end": 20.551
+    },
+    {
+     "w": "in",
+     "start": 20.551,
+     "end": 20.891
+    },
+    {
+     "w": "real",
+     "start": 20.891,
+     "end": 21.091
+    },
+    {
+     "w": "time,",
+     "start": 21.091,
+     "end": 21.491
+    },
+    {
+     "w": "or",
+     "start": 21.491,
+     "end": 22.011
+    },
+    {
+     "w": "in",
+     "start": 22.011,
+     "end": 22.171
+    },
+    {
+     "w": "crates,",
+     "start": 22.171,
+     "end": 22.531
+    },
+    {
+     "w": "as",
+     "start": 22.531,
+     "end": 23.071
+    },
+    {
+     "w": "a",
+     "start": 23.071,
+     "end": 23.191
+    },
+    {
+     "w": "batch.",
+     "start": 23.191,
+     "end": 23.411
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "A new variety goes into a few pots first. If it struggles, you roll back.",
+   "start": 24.052,
+   "end": 29.855,
+   "words": [
+    {
+     "w": "A",
+     "start": 24.052,
+     "end": 24.232
+    },
+    {
+     "w": "new",
+     "start": 24.232,
+     "end": 24.452
+    },
+    {
+     "w": "variety",
+     "start": 24.452,
+     "end": 24.812
+    },
+    {
+     "w": "goes",
+     "start": 24.812,
+     "end": 25.232
+    },
+    {
+     "w": "into",
+     "start": 25.232,
+     "end": 25.632
+    },
+    {
+     "w": "a",
+     "start": 25.632,
+     "end": 25.812
+    },
+    {
+     "w": "few",
+     "start": 25.812,
+     "end": 26.032
+    },
+    {
+     "w": "pots",
+     "start": 26.032,
+     "end": 26.352
+    },
+    {
+     "w": "first.",
+     "start": 26.352,
+     "end": 26.832
+    },
+    {
+     "w": "If",
+     "start": 27.372,
+     "end": 27.632
+    },
+    {
+     "w": "it",
+     "start": 27.632,
+     "end": 27.772
+    },
+    {
+     "w": "struggles,",
+     "start": 27.772,
+     "end": 28.272
+    },
+    {
+     "w": "you",
+     "start": 28.692,
+     "end": 28.932
+    },
+    {
+     "w": "roll",
+     "start": 28.932,
+     "end": 29.172
+    },
+    {
+     "w": "back.",
+     "start": 29.172,
+     "end": 29.532
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "text": "And when the weather changes, and your data drifts, you're the first to notice.",
+   "start": 30.204,
+   "end": 34.885,
+   "words": [
+    {
+     "w": "And",
+     "start": 30.204,
+     "end": 30.364
+    },
+    {
+     "w": "when",
+     "start": 30.364,
+     "end": 30.604
+    },
+    {
+     "w": "the",
+     "start": 30.604,
+     "end": 30.784
+    },
+    {
+     "w": "weather",
+     "start": 30.784,
+     "end": 30.944
+    },
+    {
+     "w": "changes,",
+     "start": 30.944,
+     "end": 31.465
+    },
+    {
+     "w": "and",
+     "start": 31.465,
+     "end": 32.084
+    },
+    {
+     "w": "your",
+     "start": 32.084,
+     "end": 32.264
+    },
+    {
+     "w": "data",
+     "start": 32.264,
+     "end": 32.605
+    },
+    {
+     "w": "drifts,",
+     "start": 32.605,
+     "end": 33.164
+    },
+    {
+     "w": "you're",
+     "start": 33.544,
+     "end": 33.605
+    },
+    {
+     "w": "the",
+     "start": 33.605,
+     "end": 33.724
+    },
+    {
+     "w": "first",
+     "start": 33.724,
+     "end": 34.024
+    },
+    {
+     "w": "to",
+     "start": 34.024,
+     "end": 34.264
+    },
+    {
+     "w": "notice.",
+     "start": 34.264,
+     "end": 34.584
+    }
+   ]
+  }
+ ]
+}
