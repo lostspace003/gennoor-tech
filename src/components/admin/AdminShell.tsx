@@ -86,7 +86,7 @@ export const GROUPS: NavGroup[] = [
     { href: '/admin/autopilot', label: 'Autopilot', icon: Bot },
     { href: '/admin/autopilot-analysis', label: 'Autopilot analysis', icon: BarChart3 },
     { href: '/admin/linkedin-comments', label: 'LinkedIn comments', icon: MessagesSquare },
-    { href: '/admin/channels', label: 'YouTube & Instagram', icon: ChartNoAxesColumn },
+    { href: '/admin/channels', label: 'YouTube, Instagram & Threads', icon: ChartNoAxesColumn },
     { href: '/admin/youtube-comments', label: 'YouTube comments', icon: TvMinimalPlay },
     { href: '/admin/campaign', label: 'Film campaign', icon: Megaphone },
     { href: '/admin/emails', label: 'Email log', icon: ScrollText },
