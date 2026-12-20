@@ -1,0 +1,253 @@
+{
+ "film": "ab210ww-s1",
+ "duration": 24.88,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "In a gold rush, everyone's digging. The ones who strike it rich know where to look, and which nuggets are real.",
+   "start": 0.25,
+   "end": 8.788,
+   "words": [
+    {
+     "w": "In",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "a",
+     "start": 0.43,
+     "end": 0.57
+    },
+    {
+     "w": "gold",
+     "start": 0.57,
+     "end": 0.87
+    },
+    {
+     "w": "rush,",
+     "start": 0.87,
+     "end": 1.37
+    },
+    {
+     "w": "everyone's",
+     "start": 1.89,
+     "end": 2.51
+    },
+    {
+     "w": "digging.",
+     "start": 2.51,
+     "end": 2.81
+    },
+    {
+     "w": "The",
+     "start": 3.83,
+     "end": 4.03
+    },
+    {
+     "w": "ones",
+     "start": 4.03,
+     "end": 4.33
+    },
+    {
+     "w": "who",
+     "start": 4.33,
+     "end": 4.61
+    },
+    {
+     "w": "strike",
+     "start": 4.61,
+     "end": 4.97
+    },
+    {
+     "w": "it",
+     "start": 4.97,
+     "end": 5.19
+    },
+    {
+     "w": "rich",
+     "start": 5.19,
+     "end": 5.49
+    },
+    {
+     "w": "know",
+     "start": 5.49,
+     "end": 5.91
+    },
+    {
+     "w": "where",
+     "start": 5.91,
+     "end": 6.13
+    },
+    {
+     "w": "to",
+     "start": 6.13,
+     "end": 6.31
+    },
+    {
+     "w": "look,",
+     "start": 6.31,
+     "end": 6.65
+    },
+    {
+     "w": "and",
+     "start": 6.65,
+     "end": 7.25
+    },
+    {
+     "w": "which",
+     "start": 7.25,
+     "end": 7.49
+    },
+    {
+     "w": "nuggets",
+     "start": 7.49,
+     "end": 7.91
+    },
+    {
+     "w": "are",
+     "start": 7.91,
+     "end": 8.25
+    },
+    {
+     "w": "real.",
+     "start": 8.25,
+     "end": 8.55
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Sales is much the same, and doing it with AI in Dynamics 365 Sales is Microsoft's exam AB-210, for the Dynamics 365 Sales AI Consultant.",
+   "start": 9.138,
+   "end": 24.03,
+   "words": [
+    {
+     "w": "Sales",
+     "start": 9.138,
+     "end": 9.678
+    },
+    {
+     "w": "is",
+     "start": 9.678,
+     "end": 9.998
+    },
+    {
+     "w": "much",
+     "start": 9.998,
+     "end": 10.278
+    },
+    {
+     "w": "the",
+     "start": 10.278,
+     "end": 10.538
+    },
+    {
+     "w": "same,",
+     "start": 10.538,
+     "end": 10.918
+    },
+    {
+     "w": "and",
+     "start": 10.918,
+     "end": 11.398
+    },
+    {
+     "w": "doing",
+     "start": 11.398,
+     "end": 11.678
+    },
+    {
+     "w": "it",
+     "start": 11.678,
+     "end": 11.898
+    },
+    {
+     "w": "with",
+     "start": 11.898,
+     "end": 12.138
+    },
+    {
+     "w": "AI",
+     "start": 12.138,
+     "end": 12.638
+    },
+    {
+     "w": "in",
+     "start": 12.638,
+     "end": 13.018
+    },
+    {
+     "w": "Dynamics",
+     "start": 13.018,
+     "end": 13.558
+    },
+    {
+     "w": "365",
+     "start": 13.558,
+     "end": 14.698
+    },
+    {
+     "w": "Sales",
+     "start": 14.698,
+     "end": 15.678
+    },
+    {
+     "w": "is",
+     "start": 15.678,
+     "end": 16.458
+    },
+    {
+     "w": "Microsoft's",
+     "start": 16.458,
+     "end": 17.338
+    },
+    {
+     "w": "exam",
+     "start": 17.338,
+     "end": 17.798
+    },
+    {
+     "w": "AB-210,",
+     "start": 18.458,
+     "end": 19.538
+    },
+    {
+     "w": "for",
+     "start": 19.538,
+     "end": 20.318
+    },
+    {
+     "w": "the",
+     "start": 20.318,
+     "end": 20.478
+    },
+    {
+     "w": "Dynamics",
+     "start": 20.478,
+     "end": 20.898
+    },
+    {
+     "w": "365",
+     "start": 20.898,
+     "end": 22.098
+    },
+    {
+     "w": "Sales",
+     "start": 22.098,
+     "end": 22.658
+    },
+    {
+     "w": "AI",
+     "start": 22.658,
+     "end": 23.198
+    },
+    {
+     "w": "Consultant.",
+     "start": 23.198,
+     "end": 23.878
+    }
+   ]
+  }
+ ]
+}

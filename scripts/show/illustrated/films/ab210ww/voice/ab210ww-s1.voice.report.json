@@ -1,0 +1,25 @@
+{
+ "film": "ab210ww-s1",
+ "narration": "bfa0b46d56711dcb",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Sales is much the same, and doing it with AI in Dynamics 365 Sales is Microsoft's exam AB-210, for the Dynamics 365 Sales AI Consultant.",
+   "heard": "Sales is much the same and doing it with AI in Dynamics 365 Sales is Microsoft's exam, AB210 for the Dynamics 365 Sales AI Consultant.",
+   "words_off": 2
+  }
+ ]
+}
