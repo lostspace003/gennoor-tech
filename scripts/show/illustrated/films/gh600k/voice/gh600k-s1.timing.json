@@ -1,0 +1,281 @@
+{
+ "film": "gh600k-s1",
+ "duration": 23.193,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Picture a kitchen on a Friday night. The orders never stop, and the cooks are AI agents.",
+   "start": 0.25,
+   "end": 6.751,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "a",
+     "start": 0.63,
+     "end": 0.89
+    },
+    {
+     "w": "kitchen",
+     "start": 0.89,
+     "end": 1.15
+    },
+    {
+     "w": "on",
+     "start": 1.15,
+     "end": 1.47
+    },
+    {
+     "w": "a",
+     "start": 1.47,
+     "end": 1.61
+    },
+    {
+     "w": "Friday",
+     "start": 1.61,
+     "end": 1.85
+    },
+    {
+     "w": "night.",
+     "start": 1.85,
+     "end": 2.43
+    },
+    {
+     "w": "The",
+     "start": 2.89,
+     "end": 2.95
+    },
+    {
+     "w": "orders",
+     "start": 2.95,
+     "end": 3.33
+    },
+    {
+     "w": "never",
+     "start": 3.33,
+     "end": 3.85
+    },
+    {
+     "w": "stop,",
+     "start": 3.85,
+     "end": 4.29
+    },
+    {
+     "w": "and",
+     "start": 4.29,
+     "end": 4.83
+    },
+    {
+     "w": "the",
+     "start": 4.83,
+     "end": 4.95
+    },
+    {
+     "w": "cooks",
+     "start": 4.95,
+     "end": 5.19
+    },
+    {
+     "w": "are",
+     "start": 5.19,
+     "end": 5.57
+    },
+    {
+     "w": "AI",
+     "start": 5.57,
+     "end": 5.95
+    },
+    {
+     "w": "agents.",
+     "start": 5.95,
+     "end": 6.35
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "They're fast, and they never get tired. But somebody has to run this kitchen, so that what comes out is right.",
+   "start": 7.101,
+   "end": 14.274,
+   "words": [
+    {
+     "w": "They're",
+     "start": 7.101,
+     "end": 7.441
+    },
+    {
+     "w": "fast,",
+     "start": 7.441,
+     "end": 7.741
+    },
+    {
+     "w": "and",
+     "start": 7.741,
+     "end": 8.281
+    },
+    {
+     "w": "they",
+     "start": 8.281,
+     "end": 8.421
+    },
+    {
+     "w": "never",
+     "start": 8.421,
+     "end": 8.621
+    },
+    {
+     "w": "get",
+     "start": 8.621,
+     "end": 8.861
+    },
+    {
+     "w": "tired.",
+     "start": 8.861,
+     "end": 9.321
+    },
+    {
+     "w": "But",
+     "start": 9.741,
+     "end": 10.041
+    },
+    {
+     "w": "somebody",
+     "start": 10.041,
+     "end": 10.441
+    },
+    {
+     "w": "has",
+     "start": 10.441,
+     "end": 10.741
+    },
+    {
+     "w": "to",
+     "start": 10.741,
+     "end": 10.941
+    },
+    {
+     "w": "run",
+     "start": 10.941,
+     "end": 11.121
+    },
+    {
+     "w": "this",
+     "start": 11.121,
+     "end": 11.421
+    },
+    {
+     "w": "kitchen,",
+     "start": 11.421,
+     "end": 11.781
+    },
+    {
+     "w": "so",
+     "start": 11.781,
+     "end": 12.341
+    },
+    {
+     "w": "that",
+     "start": 12.341,
+     "end": 12.521
+    },
+    {
+     "w": "what",
+     "start": 12.521,
+     "end": 12.801
+    },
+    {
+     "w": "comes",
+     "start": 12.801,
+     "end": 13.101
+    },
+    {
+     "w": "out",
+     "start": 13.101,
+     "end": 13.421
+    },
+    {
+     "w": "is",
+     "start": 13.421,
+     "end": 13.741
+    },
+    {
+     "w": "right.",
+     "start": 13.741,
+     "end": 14.021
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "That's the job of GitHub's exam GH-600: developing in agentic AI systems.",
+   "start": 14.624,
+   "end": 22.343,
+   "words": [
+    {
+     "w": "That's",
+     "start": 14.624,
+     "end": 15.064
+    },
+    {
+     "w": "the",
+     "start": 15.064,
+     "end": 15.224
+    },
+    {
+     "w": "job",
+     "start": 15.224,
+     "end": 15.544
+    },
+    {
+     "w": "of",
+     "start": 15.544,
+     "end": 15.864
+    },
+    {
+     "w": "GitHub's",
+     "start": 15.864,
+     "end": 16.584
+    },
+    {
+     "w": "exam",
+     "start": 16.584,
+     "end": 17.144
+    },
+    {
+     "w": "GH-600:",
+     "start": 17.864,
+     "end": 18.864
+    },
+    {
+     "w": "developing",
+     "start": 19.544,
+     "end": 19.924
+    },
+    {
+     "w": "in",
+     "start": 19.924,
+     "end": 20.364
+    },
+    {
+     "w": "agentic",
+     "start": 20.364,
+     "end": 21.064
+    },
+    {
+     "w": "AI",
+     "start": 21.064,
+     "end": 21.444
+    },
+    {
+     "w": "systems.",
+     "start": 21.444,
+     "end": 21.984
+    }
+   ]
+  }
+ ]
+}
