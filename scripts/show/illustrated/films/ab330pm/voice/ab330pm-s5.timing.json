@@ -1,0 +1,188 @@
+{
+ "film": "ab330pm-s5",
+ "duration": 15.622,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And behind it all, the craft.",
+   "start": 0.25,
+   "end": 2.922,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "behind",
+     "start": 0.59,
+     "end": 1.05
+    },
+    {
+     "w": "it",
+     "start": 1.05,
+     "end": 1.29
+    },
+    {
+     "w": "all,",
+     "start": 1.29,
+     "end": 1.69
+    },
+    {
+     "w": "the",
+     "start": 1.69,
+     "end": 2.19
+    },
+    {
+     "w": "craft.",
+     "start": 2.19,
+     "end": 2.51
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Products, variants, bills of materials and costs are defined, master planning works out what to make or buy, and the workshop floor runs production orders and subcontracting.",
+   "start": 3.272,
+   "end": 14.772,
+   "words": [
+    {
+     "w": "Products,",
+     "start": 3.272,
+     "end": 3.872
+    },
+    {
+     "w": "variants,",
+     "start": 4.192,
+     "end": 4.632
+    },
+    {
+     "w": "bills",
+     "start": 5.372,
+     "end": 5.492
+    },
+    {
+     "w": "of",
+     "start": 5.492,
+     "end": 5.712
+    },
+    {
+     "w": "materials",
+     "start": 5.712,
+     "end": 6.152
+    },
+    {
+     "w": "and",
+     "start": 6.152,
+     "end": 6.492
+    },
+    {
+     "w": "costs",
+     "start": 6.492,
+     "end": 6.772
+    },
+    {
+     "w": "are",
+     "start": 6.772,
+     "end": 7.092
+    },
+    {
+     "w": "defined,",
+     "start": 7.092,
+     "end": 7.652
+    },
+    {
+     "w": "master",
+     "start": 8.292,
+     "end": 8.432
+    },
+    {
+     "w": "planning",
+     "start": 8.432,
+     "end": 8.832
+    },
+    {
+     "w": "works",
+     "start": 8.832,
+     "end": 9.232
+    },
+    {
+     "w": "out",
+     "start": 9.232,
+     "end": 9.612
+    },
+    {
+     "w": "what",
+     "start": 9.612,
+     "end": 9.892
+    },
+    {
+     "w": "to",
+     "start": 9.892,
+     "end": 10.072
+    },
+    {
+     "w": "make",
+     "start": 10.072,
+     "end": 10.312
+    },
+    {
+     "w": "or",
+     "start": 10.312,
+     "end": 10.512
+    },
+    {
+     "w": "buy,",
+     "start": 10.512,
+     "end": 10.812
+    },
+    {
+     "w": "and",
+     "start": 10.812,
+     "end": 11.352
+    },
+    {
+     "w": "the",
+     "start": 11.352,
+     "end": 11.472
+    },
+    {
+     "w": "workshop",
+     "start": 11.472,
+     "end": 11.852
+    },
+    {
+     "w": "floor",
+     "start": 11.852,
+     "end": 12.212
+    },
+    {
+     "w": "runs",
+     "start": 12.212,
+     "end": 12.592
+    },
+    {
+     "w": "production",
+     "start": 12.592,
+     "end": 12.972
+    },
+    {
+     "w": "orders",
+     "start": 12.972,
+     "end": 13.452
+    },
+    {
+     "w": "and",
+     "start": 13.452,
+     "end": 13.752
+    },
+    {
+     "w": "subcontracting.",
+     "start": 13.752,
+     "end": 14.652
+    }
+   ]
+  }
+ ]
+}
