@@ -1,0 +1,492 @@
+{
+ "film": "sc500tp-s2",
+ "duration": 39.752,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts at the gate.",
+   "start": 0.25,
+   "end": 1.937,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "starts",
+     "start": 0.45,
+     "end": 0.83
+    },
+    {
+     "w": "at",
+     "start": 0.83,
+     "end": 1.21
+    },
+    {
+     "w": "the",
+     "start": 1.21,
+     "end": 1.37
+    },
+    {
+     "w": "gate.",
+     "start": 1.37,
+     "end": 1.63
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Every visitor proves who they are, with more than a password, or with no password at all.",
+   "start": 2.287,
+   "end": 8.899,
+   "words": [
+    {
+     "w": "Every",
+     "start": 2.287,
+     "end": 2.767
+    },
+    {
+     "w": "visitor",
+     "start": 2.767,
+     "end": 3.327
+    },
+    {
+     "w": "proves",
+     "start": 3.327,
+     "end": 3.827
+    },
+    {
+     "w": "who",
+     "start": 3.827,
+     "end": 4.187
+    },
+    {
+     "w": "they",
+     "start": 4.187,
+     "end": 4.367
+    },
+    {
+     "w": "are,",
+     "start": 4.367,
+     "end": 4.847
+    },
+    {
+     "w": "with",
+     "start": 4.847,
+     "end": 5.247
+    },
+    {
+     "w": "more",
+     "start": 5.247,
+     "end": 5.527
+    },
+    {
+     "w": "than",
+     "start": 5.527,
+     "end": 5.727
+    },
+    {
+     "w": "a",
+     "start": 5.727,
+     "end": 5.867
+    },
+    {
+     "w": "password,",
+     "start": 5.867,
+     "end": 6.367
+    },
+    {
+     "w": "or",
+     "start": 6.367,
+     "end": 7.007
+    },
+    {
+     "w": "with",
+     "start": 7.007,
+     "end": 7.147
+    },
+    {
+     "w": "no",
+     "start": 7.147,
+     "end": 7.427
+    },
+    {
+     "w": "password",
+     "start": 7.427,
+     "end": 7.927
+    },
+    {
+     "w": "at",
+     "start": 7.927,
+     "end": 8.247
+    },
+    {
+     "w": "all.",
+     "start": 8.247,
+     "end": 8.687
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Conditional access checks where they come from before the gate opens, and Privileged Identity Management lends out the master key only when it's needed, and only for a while.",
+   "start": 9.249,
+   "end": 21.758,
+   "words": [
+    {
+     "w": "Conditional",
+     "start": 9.249,
+     "end": 9.929
+    },
+    {
+     "w": "access",
+     "start": 9.929,
+     "end": 10.449
+    },
+    {
+     "w": "checks",
+     "start": 10.449,
+     "end": 10.909
+    },
+    {
+     "w": "where",
+     "start": 11.349,
+     "end": 11.609
+    },
+    {
+     "w": "they",
+     "start": 11.609,
+     "end": 11.809
+    },
+    {
+     "w": "come",
+     "start": 11.809,
+     "end": 12.009
+    },
+    {
+     "w": "from",
+     "start": 12.009,
+     "end": 12.389
+    },
+    {
+     "w": "before",
+     "start": 12.389,
+     "end": 12.809
+    },
+    {
+     "w": "the",
+     "start": 12.809,
+     "end": 13.009
+    },
+    {
+     "w": "gate",
+     "start": 13.009,
+     "end": 13.209
+    },
+    {
+     "w": "opens,",
+     "start": 13.209,
+     "end": 13.669
+    },
+    {
+     "w": "and",
+     "start": 13.669,
+     "end": 14.429
+    },
+    {
+     "w": "Privileged",
+     "start": 14.429,
+     "end": 14.809
+    },
+    {
+     "w": "Identity",
+     "start": 14.809,
+     "end": 15.589
+    },
+    {
+     "w": "Management",
+     "start": 15.589,
+     "end": 16.289
+    },
+    {
+     "w": "lends",
+     "start": 16.289,
+     "end": 16.929
+    },
+    {
+     "w": "out",
+     "start": 16.929,
+     "end": 17.229
+    },
+    {
+     "w": "the",
+     "start": 17.229,
+     "end": 17.429
+    },
+    {
+     "w": "master",
+     "start": 17.429,
+     "end": 17.789
+    },
+    {
+     "w": "key",
+     "start": 17.789,
+     "end": 18.149
+    },
+    {
+     "w": "only",
+     "start": 18.149,
+     "end": 18.869
+    },
+    {
+     "w": "when",
+     "start": 18.869,
+     "end": 19.209
+    },
+    {
+     "w": "it's",
+     "start": 19.209,
+     "end": 19.449
+    },
+    {
+     "w": "needed,",
+     "start": 19.449,
+     "end": 19.829
+    },
+    {
+     "w": "and",
+     "start": 19.829,
+     "end": 20.469
+    },
+    {
+     "w": "only",
+     "start": 20.469,
+     "end": 20.769
+    },
+    {
+     "w": "for",
+     "start": 20.769,
+     "end": 21.109
+    },
+    {
+     "w": "a",
+     "start": 21.109,
+     "end": 21.229
+    },
+    {
+     "w": "while.",
+     "start": 21.229,
+     "end": 21.509
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "The keys, secrets and certificates themselves stay locked in Azure Key Vault.",
+   "start": 22.108,
+   "end": 27.996,
+   "words": [
+    {
+     "w": "The",
+     "start": 22.108,
+     "end": 22.328
+    },
+    {
+     "w": "keys,",
+     "start": 22.328,
+     "end": 22.788
+    },
+    {
+     "w": "secrets",
+     "start": 23.188,
+     "end": 23.508
+    },
+    {
+     "w": "and",
+     "start": 23.508,
+     "end": 23.948
+    },
+    {
+     "w": "certificates",
+     "start": 23.948,
+     "end": 24.528
+    },
+    {
+     "w": "themselves",
+     "start": 24.528,
+     "end": 25.268
+    },
+    {
+     "w": "stay",
+     "start": 25.268,
+     "end": 25.968
+    },
+    {
+     "w": "locked",
+     "start": 25.968,
+     "end": 26.328
+    },
+    {
+     "w": "in",
+     "start": 26.328,
+     "end": 26.668
+    },
+    {
+     "w": "Azure",
+     "start": 26.668,
+     "end": 27.088
+    },
+    {
+     "w": "Key",
+     "start": 27.088,
+     "end": 27.388
+    },
+    {
+     "w": "Vault.",
+     "start": 27.388,
+     "end": 27.648
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "Azure Policy sets the castle's rules, Defender for Cloud checks that you keep them, and anyone holding more keys than their job needs gives some back.",
+   "start": 28.346,
+   "end": 38.902,
+   "words": [
+    {
+     "w": "Azure",
+     "start": 28.346,
+     "end": 28.706
+    },
+    {
+     "w": "Policy",
+     "start": 28.706,
+     "end": 29.326
+    },
+    {
+     "w": "sets",
+     "start": 29.326,
+     "end": 29.926
+    },
+    {
+     "w": "the",
+     "start": 29.926,
+     "end": 30.186
+    },
+    {
+     "w": "castle's",
+     "start": 30.186,
+     "end": 30.726
+    },
+    {
+     "w": "rules,",
+     "start": 30.726,
+     "end": 30.986
+    },
+    {
+     "w": "Defender",
+     "start": 31.806,
+     "end": 32.026
+    },
+    {
+     "w": "for",
+     "start": 32.026,
+     "end": 32.346
+    },
+    {
+     "w": "Cloud",
+     "start": 32.346,
+     "end": 32.626
+    },
+    {
+     "w": "checks",
+     "start": 32.626,
+     "end": 32.966
+    },
+    {
+     "w": "that",
+     "start": 32.966,
+     "end": 33.226
+    },
+    {
+     "w": "you",
+     "start": 33.226,
+     "end": 33.426
+    },
+    {
+     "w": "keep",
+     "start": 33.426,
+     "end": 33.646
+    },
+    {
+     "w": "them,",
+     "start": 33.646,
+     "end": 34.006
+    },
+    {
+     "w": "and",
+     "start": 34.466,
+     "end": 34.566
+    },
+    {
+     "w": "anyone",
+     "start": 34.566,
+     "end": 34.986
+    },
+    {
+     "w": "holding",
+     "start": 34.986,
+     "end": 35.486
+    },
+    {
+     "w": "more",
+     "start": 35.486,
+     "end": 35.826
+    },
+    {
+     "w": "keys",
+     "start": 35.826,
+     "end": 36.146
+    },
+    {
+     "w": "than",
+     "start": 36.146,
+     "end": 36.426
+    },
+    {
+     "w": "their",
+     "start": 36.426,
+     "end": 36.646
+    },
+    {
+     "w": "job",
+     "start": 36.646,
+     "end": 36.926
+    },
+    {
+     "w": "needs",
+     "start": 36.926,
+     "end": 37.426
+    },
+    {
+     "w": "gives",
+     "start": 37.426,
+     "end": 37.966
+    },
+    {
+     "w": "some",
+     "start": 37.966,
+     "end": 38.326
+    },
+    {
+     "w": "back.",
+     "start": 38.326,
+     "end": 38.646
+    }
+   ]
+  }
+ ]
+}
