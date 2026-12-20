@@ -28,3 +28,10 @@ loudness to -14 LUFS. `checkvoice.py <film>` checks that each recorded line stil
 The scripts expect a working folder per film at `/home/user/work/<film>` with `art/` (the pictures) and `voice/`
 (the recorded lines), and the fonts in `/home/user/work/fonts`. Change `WORK` and `FONTS` at the top of `kit.py`
 to work elsewhere.
+
+## The voice comes first
+
+Music and sound effects stay well below the voice, above all at the start, where a viewer decides whether to
+stay (owner, 20 December 2026: the rain at the start of the Agent Ops film drowned the voice). A long background
+sound such as rain, wind or a crowd sits at least 12 dB under the voice; check with
+`ffmpeg -i sfx.wav -af volumedetect` against `full.voice.wav` before mixing.

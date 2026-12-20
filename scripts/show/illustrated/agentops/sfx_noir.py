@@ -49,7 +49,7 @@ def wings():
     n = int(2.0 * SR); t = np.arange(n) / SR
     return lp(rng.standard_normal(n), 12) * 2 * (0.5 + 0.5 * np.sin(2 * np.pi * 4 * t)) ** 2 * np.sin(np.pi * t / 2)
 def type_(): return keys()
-G = {'stamp': (stamp, 0.6), 'slap': (slap, 0.5), 'type': (type_, 0.4), 'rain': (rain, 0.25), 'steps': (steps, 0.45), 'iris': (iris, 0.3),
+G = {'stamp': (stamp, 0.6), 'slap': (slap, 0.5), 'type': (type_, 0.4), 'rain': (rain, 0.06), 'steps': (steps, 0.45), 'iris': (iris, 0.3),
      'hit': (hit, 0.4), 'sting': (sting, 0.35), 'lever': (lever, 0.5), 'wings': (wings, 0.3)}
 for t, k, p in E:
     f, g = G[k]; place(f(), t, g, p)
