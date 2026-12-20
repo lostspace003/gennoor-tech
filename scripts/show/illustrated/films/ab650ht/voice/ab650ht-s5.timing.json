@@ -1,0 +1,248 @@
+{
+ "film": "ab650ht-s5",
+ "duration": 25.121,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-650. It leads to Microsoft's Microsoft 365 and AI Services Administrator Associate certification, and Microsoft's official course runs for three days.",
+   "start": 0.25,
+   "end": 15.622,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.69
+    },
+    {
+     "w": "AB-650.",
+     "start": 0.789,
+     "end": 1.68
+    },
+    {
+     "w": "It",
+     "start": 2.67,
+     "end": 2.79
+    },
+    {
+     "w": "leads",
+     "start": 2.79,
+     "end": 3.05
+    },
+    {
+     "w": "to",
+     "start": 3.05,
+     "end": 3.41
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.41,
+     "end": 4.27
+    },
+    {
+     "w": "Microsoft",
+     "start": 4.27,
+     "end": 4.91
+    },
+    {
+     "w": "365",
+     "start": 4.91,
+     "end": 5.83
+    },
+    {
+     "w": "and",
+     "start": 5.83,
+     "end": 6.81
+    },
+    {
+     "w": "AI",
+     "start": 6.81,
+     "end": 7.37
+    },
+    {
+     "w": "Services",
+     "start": 7.37,
+     "end": 7.93
+    },
+    {
+     "w": "Administrator",
+     "start": 7.93,
+     "end": 8.95
+    },
+    {
+     "w": "Associate",
+     "start": 8.95,
+     "end": 9.75
+    },
+    {
+     "w": "certification,",
+     "start": 9.75,
+     "end": 10.47
+    },
+    {
+     "w": "and",
+     "start": 10.47,
+     "end": 11.53
+    },
+    {
+     "w": "Microsoft's",
+     "start": 11.53,
+     "end": 12.39
+    },
+    {
+     "w": "official",
+     "start": 12.39,
+     "end": 12.63
+    },
+    {
+     "w": "course",
+     "start": 12.63,
+     "end": 13.29
+    },
+    {
+     "w": "runs",
+     "start": 13.29,
+     "end": 13.89
+    },
+    {
+     "w": "for",
+     "start": 13.89,
+     "end": 14.29
+    },
+    {
+     "w": "three",
+     "start": 14.29,
+     "end": 14.67
+    },
+    {
+     "w": "days.",
+     "start": 14.67,
+     "end": 15.19
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 15.972,
+   "end": 24.271,
+   "words": [
+    {
+     "w": "Our",
+     "start": 15.972,
+     "end": 16.232
+    },
+    {
+     "w": "full",
+     "start": 16.232,
+     "end": 16.532
+    },
+    {
+     "w": "course",
+     "start": 16.532,
+     "end": 16.912
+    },
+    {
+     "w": "on",
+     "start": 16.912,
+     "end": 17.172
+    },
+    {
+     "w": "it",
+     "start": 17.172,
+     "end": 17.332
+    },
+    {
+     "w": "is",
+     "start": 17.332,
+     "end": 17.572
+    },
+    {
+     "w": "coming",
+     "start": 17.572,
+     "end": 17.812
+    },
+    {
+     "w": "soon",
+     "start": 17.812,
+     "end": 18.212
+    },
+    {
+     "w": "on",
+     "start": 18.212,
+     "end": 18.552
+    },
+    {
+     "w": "our",
+     "start": 18.552,
+     "end": 18.812
+    },
+    {
+     "w": "YouTube",
+     "start": 18.812,
+     "end": 19.132
+    },
+    {
+     "w": "channel.",
+     "start": 19.132,
+     "end": 19.572
+    },
+    {
+     "w": "Subscribe,",
+     "start": 20.112,
+     "end": 20.472
+    },
+    {
+     "w": "stay",
+     "start": 20.892,
+     "end": 21.132
+    },
+    {
+     "w": "tuned,",
+     "start": 21.132,
+     "end": 21.452
+    },
+    {
+     "w": "and",
+     "start": 21.452,
+     "end": 21.892
+    },
+    {
+     "w": "hit",
+     "start": 21.892,
+     "end": 22.072
+    },
+    {
+     "w": "the",
+     "start": 22.072,
+     "end": 22.292
+    },
+    {
+     "w": "bell",
+     "start": 22.292,
+     "end": 22.512
+    },
+    {
+     "w": "icon",
+     "start": 22.512,
+     "end": 22.872
+    },
+    {
+     "w": "for",
+     "start": 22.872,
+     "end": 23.212
+    },
+    {
+     "w": "early",
+     "start": 23.212,
+     "end": 23.552
+    },
+    {
+     "w": "access.",
+     "start": 23.552,
+     "end": 23.972
+    }
+   ]
+  }
+ ]
+}
