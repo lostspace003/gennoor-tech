@@ -1,0 +1,276 @@
+{
+ "film": "ab330pm-s2",
+ "duration": 23.758,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts with buying. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 4.788,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "starts",
+     "start": 0.45,
+     "end": 0.87
+    },
+    {
+     "w": "with",
+     "start": 0.87,
+     "end": 1.35
+    },
+    {
+     "w": "buying.",
+     "start": 1.35,
+     "end": 1.69
+    },
+    {
+     "w": "That's",
+     "start": 2.51,
+     "end": 2.93
+    },
+    {
+     "w": "the",
+     "start": 2.93,
+     "end": 3.07
+    },
+    {
+     "w": "biggest",
+     "start": 3.07,
+     "end": 3.47
+    },
+    {
+     "w": "share",
+     "start": 3.47,
+     "end": 3.85
+    },
+    {
+     "w": "of",
+     "start": 3.85,
+     "end": 4.09
+    },
+    {
+     "w": "the",
+     "start": 4.09,
+     "end": 4.21
+    },
+    {
+     "w": "exam.",
+     "start": 4.21,
+     "end": 4.61
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Purchasing policies and categories set what may be bought, and suppliers work with you through vendor collaboration.",
+   "start": 5.138,
+   "end": 13.092,
+   "words": [
+    {
+     "w": "Purchasing",
+     "start": 5.138,
+     "end": 5.658
+    },
+    {
+     "w": "policies",
+     "start": 5.658,
+     "end": 6.278
+    },
+    {
+     "w": "and",
+     "start": 6.278,
+     "end": 6.838
+    },
+    {
+     "w": "categories",
+     "start": 6.838,
+     "end": 7.418
+    },
+    {
+     "w": "set",
+     "start": 7.978,
+     "end": 8.138
+    },
+    {
+     "w": "what",
+     "start": 8.138,
+     "end": 8.418
+    },
+    {
+     "w": "may",
+     "start": 8.418,
+     "end": 8.758
+    },
+    {
+     "w": "be",
+     "start": 8.758,
+     "end": 8.938
+    },
+    {
+     "w": "bought,",
+     "start": 8.938,
+     "end": 9.278
+    },
+    {
+     "w": "and",
+     "start": 9.718,
+     "end": 9.838
+    },
+    {
+     "w": "suppliers",
+     "start": 9.838,
+     "end": 10.318
+    },
+    {
+     "w": "work",
+     "start": 10.318,
+     "end": 10.738
+    },
+    {
+     "w": "with",
+     "start": 10.738,
+     "end": 11.038
+    },
+    {
+     "w": "you",
+     "start": 11.038,
+     "end": 11.318
+    },
+    {
+     "w": "through",
+     "start": 11.318,
+     "end": 11.658
+    },
+    {
+     "w": "vendor",
+     "start": 11.658,
+     "end": 12.018
+    },
+    {
+     "w": "collaboration.",
+     "start": 12.018,
+     "end": 12.678
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Purchase requests, quotes from several suppliers, purchase agreements and orders follow one another, and faulty goods go back to the vendor.",
+   "start": 13.442,
+   "end": 22.908,
+   "words": [
+    {
+     "w": "Purchase",
+     "start": 13.442,
+     "end": 13.842
+    },
+    {
+     "w": "requests,",
+     "start": 13.842,
+     "end": 14.542
+    },
+    {
+     "w": "quotes",
+     "start": 15.102,
+     "end": 15.162
+    },
+    {
+     "w": "from",
+     "start": 15.162,
+     "end": 15.462
+    },
+    {
+     "w": "several",
+     "start": 15.462,
+     "end": 15.882
+    },
+    {
+     "w": "suppliers,",
+     "start": 15.882,
+     "end": 16.482
+    },
+    {
+     "w": "purchase",
+     "start": 17.222,
+     "end": 17.482
+    },
+    {
+     "w": "agreements",
+     "start": 17.482,
+     "end": 17.962
+    },
+    {
+     "w": "and",
+     "start": 17.962,
+     "end": 18.422
+    },
+    {
+     "w": "orders",
+     "start": 18.422,
+     "end": 18.822
+    },
+    {
+     "w": "follow",
+     "start": 18.822,
+     "end": 19.342
+    },
+    {
+     "w": "one",
+     "start": 19.342,
+     "end": 19.642
+    },
+    {
+     "w": "another,",
+     "start": 19.642,
+     "end": 20.042
+    },
+    {
+     "w": "and",
+     "start": 20.042,
+     "end": 20.682
+    },
+    {
+     "w": "faulty",
+     "start": 20.682,
+     "end": 21.062
+    },
+    {
+     "w": "goods",
+     "start": 21.062,
+     "end": 21.482
+    },
+    {
+     "w": "go",
+     "start": 21.482,
+     "end": 21.722
+    },
+    {
+     "w": "back",
+     "start": 21.722,
+     "end": 22.022
+    },
+    {
+     "w": "to",
+     "start": 22.022,
+     "end": 22.242
+    },
+    {
+     "w": "the",
+     "start": 22.242,
+     "end": 22.342
+    },
+    {
+     "w": "vendor.",
+     "start": 22.342,
+     "end": 22.542
+    }
+   ]
+  }
+ ]
+}
