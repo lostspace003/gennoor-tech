@@ -1,0 +1,399 @@
+{
+ "film": "gh300an-s3",
+ "duration": 33.765,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, its powers. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 4.406,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "its",
+     "start": 0.63,
+     "end": 1.33
+    },
+    {
+     "w": "powers.",
+     "start": 1.33,
+     "end": 1.73
+    },
+    {
+     "w": "That's",
+     "start": 2.47,
+     "end": 2.81
+    },
+    {
+     "w": "the",
+     "start": 2.81,
+     "end": 2.95
+    },
+    {
+     "w": "biggest",
+     "start": 2.95,
+     "end": 3.21
+    },
+    {
+     "w": "share",
+     "start": 3.21,
+     "end": 3.55
+    },
+    {
+     "w": "of",
+     "start": 3.55,
+     "end": 3.77
+    },
+    {
+     "w": "the",
+     "start": 3.77,
+     "end": 3.91
+    },
+    {
+     "w": "exam.",
+     "start": 3.91,
+     "end": 4.23
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Suggestions appear as you type, chat answers your questions, and Copilot CLI works right in the terminal.",
+   "start": 4.756,
+   "end": 12.365,
+   "words": [
+    {
+     "w": "Suggestions",
+     "start": 4.756,
+     "end": 5.576
+    },
+    {
+     "w": "appear",
+     "start": 5.576,
+     "end": 5.936
+    },
+    {
+     "w": "as",
+     "start": 5.936,
+     "end": 6.316
+    },
+    {
+     "w": "you",
+     "start": 6.316,
+     "end": 6.536
+    },
+    {
+     "w": "type,",
+     "start": 6.536,
+     "end": 6.836
+    },
+    {
+     "w": "chat",
+     "start": 7.616,
+     "end": 7.656
+    },
+    {
+     "w": "answers",
+     "start": 7.656,
+     "end": 8.196
+    },
+    {
+     "w": "your",
+     "start": 8.196,
+     "end": 8.436
+    },
+    {
+     "w": "questions,",
+     "start": 8.436,
+     "end": 8.876
+    },
+    {
+     "w": "and",
+     "start": 9.476,
+     "end": 9.596
+    },
+    {
+     "w": "Copilot",
+     "start": 9.596,
+     "end": 10.096
+    },
+    {
+     "w": "CLI",
+     "start": 10.096,
+     "end": 10.516
+    },
+    {
+     "w": "works",
+     "start": 10.516,
+     "end": 11.036
+    },
+    {
+     "w": "right",
+     "start": 11.036,
+     "end": 11.416
+    },
+    {
+     "w": "in",
+     "start": 11.416,
+     "end": 11.616
+    },
+    {
+     "w": "the",
+     "start": 11.616,
+     "end": 11.756
+    },
+    {
+     "w": "terminal.",
+     "start": 11.756,
+     "end": 12.036
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "In agent mode, it plans and edits across many files, uses tools through MCP, and hands parts of the job to sub-agents.",
+   "start": 12.715,
+   "end": 23.708,
+   "words": [
+    {
+     "w": "In",
+     "start": 12.715,
+     "end": 12.995
+    },
+    {
+     "w": "agent",
+     "start": 12.995,
+     "end": 13.375
+    },
+    {
+     "w": "mode,",
+     "start": 13.375,
+     "end": 13.755
+    },
+    {
+     "w": "it",
+     "start": 14.275,
+     "end": 14.415
+    },
+    {
+     "w": "plans",
+     "start": 14.415,
+     "end": 14.855
+    },
+    {
+     "w": "and",
+     "start": 14.855,
+     "end": 15.295
+    },
+    {
+     "w": "edits",
+     "start": 15.295,
+     "end": 15.715
+    },
+    {
+     "w": "across",
+     "start": 15.715,
+     "end": 16.195
+    },
+    {
+     "w": "many",
+     "start": 16.195,
+     "end": 16.615
+    },
+    {
+     "w": "files,",
+     "start": 16.615,
+     "end": 17.075
+    },
+    {
+     "w": "uses",
+     "start": 17.715,
+     "end": 18.055
+    },
+    {
+     "w": "tools",
+     "start": 18.055,
+     "end": 18.475
+    },
+    {
+     "w": "through",
+     "start": 18.475,
+     "end": 18.955
+    },
+    {
+     "w": "MCP,",
+     "start": 18.955,
+     "end": 19.635
+    },
+    {
+     "w": "and",
+     "start": 20.415,
+     "end": 20.475
+    },
+    {
+     "w": "hands",
+     "start": 20.475,
+     "end": 20.915
+    },
+    {
+     "w": "parts",
+     "start": 20.915,
+     "end": 21.295
+    },
+    {
+     "w": "of",
+     "start": 21.295,
+     "end": 21.555
+    },
+    {
+     "w": "the",
+     "start": 21.555,
+     "end": 21.715
+    },
+    {
+     "w": "job",
+     "start": 21.715,
+     "end": 22.015
+    },
+    {
+     "w": "to",
+     "start": 22.015,
+     "end": 22.555
+    },
+    {
+     "w": "sub-agents.",
+     "start": 22.613,
+     "end": 23.131
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "It sums up pull requests and reviews them to your own standards, while your organisation sets its policies and checks its audit log.",
+   "start": 24.058,
+   "end": 32.915,
+   "words": [
+    {
+     "w": "It",
+     "start": 24.058,
+     "end": 24.258
+    },
+    {
+     "w": "sums",
+     "start": 24.258,
+     "end": 24.558
+    },
+    {
+     "w": "up",
+     "start": 24.558,
+     "end": 24.778
+    },
+    {
+     "w": "pull",
+     "start": 24.778,
+     "end": 25.038
+    },
+    {
+     "w": "requests",
+     "start": 25.038,
+     "end": 25.538
+    },
+    {
+     "w": "and",
+     "start": 25.538,
+     "end": 26.038
+    },
+    {
+     "w": "reviews",
+     "start": 26.038,
+     "end": 26.478
+    },
+    {
+     "w": "them",
+     "start": 26.478,
+     "end": 26.778
+    },
+    {
+     "w": "to",
+     "start": 26.778,
+     "end": 26.978
+    },
+    {
+     "w": "your",
+     "start": 26.978,
+     "end": 27.178
+    },
+    {
+     "w": "own",
+     "start": 27.178,
+     "end": 27.458
+    },
+    {
+     "w": "standards,",
+     "start": 27.458,
+     "end": 27.998
+    },
+    {
+     "w": "while",
+     "start": 27.998,
+     "end": 28.578
+    },
+    {
+     "w": "your",
+     "start": 28.578,
+     "end": 28.818
+    },
+    {
+     "w": "organisation",
+     "start": 28.818,
+     "end": 29.478
+    },
+    {
+     "w": "sets",
+     "start": 29.478,
+     "end": 30.278
+    },
+    {
+     "w": "its",
+     "start": 30.278,
+     "end": 30.558
+    },
+    {
+     "w": "policies",
+     "start": 30.558,
+     "end": 30.958
+    },
+    {
+     "w": "and",
+     "start": 30.958,
+     "end": 31.478
+    },
+    {
+     "w": "checks",
+     "start": 31.478,
+     "end": 31.718
+    },
+    {
+     "w": "its",
+     "start": 31.718,
+     "end": 32.018
+    },
+    {
+     "w": "audit",
+     "start": 32.018,
+     "end": 32.338
+    },
+    {
+     "w": "log.",
+     "start": 32.338,
+     "end": 32.638
+    }
+   ]
+  }
+ ]
+}
