@@ -1,0 +1,422 @@
+[
+ {
+  "id": "city",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 91,
+  "usage": {
+   "input_tokens": 204,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 204
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5692
+  }
+ },
+ {
+  "id": "architect",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 67,
+  "usage": {
+   "input_tokens": 172,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 172
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5660
+  }
+ },
+ {
+  "id": "bubbles",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 70,
+  "usage": {
+   "input_tokens": 153,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 153
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5641
+  }
+ },
+ {
+  "id": "icons3",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 69,
+  "usage": {
+   "input_tokens": 182,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 182
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5670
+  }
+ },
+ {
+  "id": "platforms",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 69,
+  "usage": {
+   "input_tokens": 194,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 194
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5682
+  }
+ },
+ {
+  "id": "choices3",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 72,
+  "usage": {
+   "input_tokens": 180,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 180
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5668
+  }
+ },
+ {
+  "id": "balance",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 90,
+  "usage": {
+   "input_tokens": 157,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 157
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7181
+  }
+ },
+ {
+  "id": "robots3",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 80,
+  "usage": {
+   "input_tokens": 178,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 178
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5666
+  }
+ },
+ {
+  "id": "workflow",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 67,
+  "usage": {
+   "input_tokens": 162,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 162
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5650
+  }
+ },
+ {
+  "id": "socket",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 104,
+  "usage": {
+   "input_tokens": 169,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 169
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7193
+  }
+ },
+ {
+  "id": "computer",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 70,
+  "usage": {
+   "input_tokens": 165,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 165
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5653
+  }
+ },
+ {
+  "id": "d365",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 96,
+  "usage": {
+   "input_tokens": 189,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 189
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5677
+  }
+ },
+ {
+  "id": "test",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 89,
+  "usage": {
+   "input_tokens": 159,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 159
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5647
+  }
+ },
+ {
+  "id": "dashboard",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 97,
+  "usage": {
+   "input_tokens": 153,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 153
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5641
+  }
+ },
+ {
+  "id": "road",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 91,
+  "usage": {
+   "input_tokens": 171,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 171
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5659
+  }
+ },
+ {
+  "id": "gates",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 101,
+  "usage": {
+   "input_tokens": 158,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 158
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5646
+  }
+ },
+ {
+  "id": "trick",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 96,
+  "usage": {
+   "input_tokens": 166,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 166
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5654
+  }
+ },
+ {
+  "id": "skyline",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 96,
+  "usage": {
+   "input_tokens": 159,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 159
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5647
+  }
+ },
+ {
+  "id": "bell",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 100,
+  "usage": {
+   "input_tokens": 142,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 142
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7166
+  }
+ },
+ {
+  "id": "architect_walk",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 79,
+  "usage": {
+   "input_tokens": 1704,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 168
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7192
+  }
+ },
+ {
+  "id": "architect_point",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 85,
+  "usage": {
+   "input_tokens": 1709,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 173
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7197
+  }
+ }
+]
