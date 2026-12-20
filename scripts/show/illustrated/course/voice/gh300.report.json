@@ -1,0 +1,51 @@
+{
+ "film": "course-gh300",
+ "narration": "437c5561a3a0fb66",
+ "lines": 16,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 1,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 2,
+  "jkl2": 1,
+  "a1l1": 1,
+  "a2l1": 3,
+  "a3l1": 1,
+  "a4l1": 2,
+  "a5l1": 1,
+  "a6l1": 1,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 1,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl3",
+   "text": "Getting the most from Copilot, safely, is a real skill, and GitHub's exam GH-300 is built for it.",
+   "heard": "Getting the most from Copilot safely is a real skill and GitHub's exam GH300 is built for it.",
+   "words_off": 2
+  },
+  {
+   "line": "a2l1",
+   "text": "Then the features: inline suggestions, chat, the Copilot command line, agent mode and MCP, handing tasks to sub agents, Spaces, Spark, pull request summaries and code review, and policies for a whole organization.",
+   "heard": "Then the features, inline suggestions, chat, the co -pilot command line, agent mode and MCP, handing tasks to sub -agents, spaces, spark, pull request summaries and code review and policies for a whole organization.",
+   "words_off": 2
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is G H three hundred: GitHub Copilot.",
+   "heard": "The exam is GH 300, GitHub Copilot.",
+   "words_off": 4
+  }
+ ]
+}
