@@ -1,0 +1,394 @@
+{
+ "film": "ab900pa-s3",
+ "duration": 37.802,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, protecting the data. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 5.446,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 0.25,
+     "end": 0.71
+    },
+    {
+     "w": "protecting",
+     "start": 0.71,
+     "end": 1.43
+    },
+    {
+     "w": "the",
+     "start": 1.43,
+     "end": 1.81
+    },
+    {
+     "w": "data.",
+     "start": 1.81,
+     "end": 2.23
+    },
+    {
+     "w": "That's",
+     "start": 2.89,
+     "end": 3.31
+    },
+    {
+     "w": "the",
+     "start": 3.31,
+     "end": 3.49
+    },
+    {
+     "w": "biggest",
+     "start": 3.49,
+     "end": 3.81
+    },
+    {
+     "w": "share",
+     "start": 3.81,
+     "end": 4.23
+    },
+    {
+     "w": "of",
+     "start": 4.23,
+     "end": 4.57
+    },
+    {
+     "w": "the",
+     "start": 4.57,
+     "end": 4.77
+    },
+    {
+     "w": "exam.",
+     "start": 4.77,
+     "end": 5.19
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Copilot sees only what each person is allowed to see, through Microsoft Graph, so a file shared too widely becomes everyone's problem.",
+   "start": 5.796,
+   "end": 15.89,
+   "words": [
+    {
+     "w": "Copilot",
+     "start": 5.796,
+     "end": 6.376
+    },
+    {
+     "w": "sees",
+     "start": 6.376,
+     "end": 7.016
+    },
+    {
+     "w": "only",
+     "start": 7.016,
+     "end": 7.656
+    },
+    {
+     "w": "what",
+     "start": 7.656,
+     "end": 8.256
+    },
+    {
+     "w": "each",
+     "start": 8.256,
+     "end": 8.596
+    },
+    {
+     "w": "person",
+     "start": 8.596,
+     "end": 9.016
+    },
+    {
+     "w": "is",
+     "start": 9.016,
+     "end": 9.416
+    },
+    {
+     "w": "allowed",
+     "start": 9.416,
+     "end": 9.696
+    },
+    {
+     "w": "to",
+     "start": 9.696,
+     "end": 9.956
+    },
+    {
+     "w": "see,",
+     "start": 9.956,
+     "end": 10.316
+    },
+    {
+     "w": "through",
+     "start": 10.316,
+     "end": 10.876
+    },
+    {
+     "w": "Microsoft",
+     "start": 10.876,
+     "end": 11.396
+    },
+    {
+     "w": "Graph,",
+     "start": 11.396,
+     "end": 11.816
+    },
+    {
+     "w": "so",
+     "start": 12.316,
+     "end": 12.456
+    },
+    {
+     "w": "a",
+     "start": 12.456,
+     "end": 12.596
+    },
+    {
+     "w": "file",
+     "start": 12.596,
+     "end": 12.956
+    },
+    {
+     "w": "shared",
+     "start": 12.956,
+     "end": 13.336
+    },
+    {
+     "w": "too",
+     "start": 13.336,
+     "end": 13.676
+    },
+    {
+     "w": "widely",
+     "start": 13.676,
+     "end": 14.116
+    },
+    {
+     "w": "becomes",
+     "start": 14.116,
+     "end": 14.576
+    },
+    {
+     "w": "everyone's",
+     "start": 14.576,
+     "end": 15.436
+    },
+    {
+     "w": "problem.",
+     "start": 15.436,
+     "end": 15.636
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Microsoft Purview labels sensitive files, stops leaks, watches for risky behaviour, and shows what AI is doing with your data.",
+   "start": 16.24,
+   "end": 26.405,
+   "words": [
+    {
+     "w": "Microsoft",
+     "start": 16.24,
+     "end": 16.88
+    },
+    {
+     "w": "Purview",
+     "start": 16.88,
+     "end": 17.68
+    },
+    {
+     "w": "labels",
+     "start": 17.68,
+     "end": 18.36
+    },
+    {
+     "w": "sensitive",
+     "start": 18.36,
+     "end": 18.98
+    },
+    {
+     "w": "files,",
+     "start": 18.98,
+     "end": 19.64
+    },
+    {
+     "w": "stops",
+     "start": 20.12,
+     "end": 20.48
+    },
+    {
+     "w": "leaks,",
+     "start": 20.48,
+     "end": 20.92
+    },
+    {
+     "w": "watches",
+     "start": 21.42,
+     "end": 21.66
+    },
+    {
+     "w": "for",
+     "start": 21.66,
+     "end": 22.0
+    },
+    {
+     "w": "risky",
+     "start": 22.0,
+     "end": 22.42
+    },
+    {
+     "w": "behaviour,",
+     "start": 22.42,
+     "end": 22.9
+    },
+    {
+     "w": "and",
+     "start": 23.52,
+     "end": 23.62
+    },
+    {
+     "w": "shows",
+     "start": 23.62,
+     "end": 23.92
+    },
+    {
+     "w": "what",
+     "start": 23.92,
+     "end": 24.34
+    },
+    {
+     "w": "AI",
+     "start": 24.34,
+     "end": 24.8
+    },
+    {
+     "w": "is",
+     "start": 24.8,
+     "end": 25.16
+    },
+    {
+     "w": "doing",
+     "start": 25.16,
+     "end": 25.38
+    },
+    {
+     "w": "with",
+     "start": 25.38,
+     "end": 25.68
+    },
+    {
+     "w": "your",
+     "start": 25.68,
+     "end": 25.86
+    },
+    {
+     "w": "data.",
+     "start": 25.86,
+     "end": 26.1
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "SharePoint reports reveal sites shared too widely, restricted access closes them, and responsible AI principles guide it all.",
+   "start": 26.755,
+   "end": 36.952,
+   "words": [
+    {
+     "w": "SharePoint",
+     "start": 26.755,
+     "end": 27.475
+    },
+    {
+     "w": "reports",
+     "start": 27.475,
+     "end": 28.115
+    },
+    {
+     "w": "reveal",
+     "start": 28.115,
+     "end": 28.795
+    },
+    {
+     "w": "sites",
+     "start": 28.795,
+     "end": 29.335
+    },
+    {
+     "w": "shared",
+     "start": 29.335,
+     "end": 29.875
+    },
+    {
+     "w": "too",
+     "start": 29.875,
+     "end": 30.195
+    },
+    {
+     "w": "widely,",
+     "start": 30.195,
+     "end": 30.875
+    },
+    {
+     "w": "restricted",
+     "start": 31.335,
+     "end": 31.735
+    },
+    {
+     "w": "access",
+     "start": 31.735,
+     "end": 32.495
+    },
+    {
+     "w": "closes",
+     "start": 32.495,
+     "end": 32.995
+    },
+    {
+     "w": "them,",
+     "start": 32.995,
+     "end": 33.455
+    },
+    {
+     "w": "and",
+     "start": 33.855,
+     "end": 34.095
+    },
+    {
+     "w": "responsible",
+     "start": 34.095,
+     "end": 34.675
+    },
+    {
+     "w": "AI",
+     "start": 34.675,
+     "end": 35.295
+    },
+    {
+     "w": "principles",
+     "start": 35.295,
+     "end": 35.755
+    },
+    {
+     "w": "guide",
+     "start": 35.755,
+     "end": 36.275
+    },
+    {
+     "w": "it",
+     "start": 36.275,
+     "end": 36.515
+    },
+    {
+     "w": "all.",
+     "start": 36.515,
+     "end": 36.755
+    }
+   ]
+  }
+ ]
+}
