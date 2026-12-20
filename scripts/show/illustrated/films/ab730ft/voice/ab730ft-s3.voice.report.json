@@ -1,0 +1,27 @@
+{
+ "film": "ab730ft-s3",
+ "narration": "7e8d0a830debc035",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1,
+  "l3": 1,
+  "l4": 2
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "Ten o'clock: the prompts.",
+   "heard": "Ten o 'clock, the prompts.",
+   "words_off": 2
+  }
+ ]
+}
