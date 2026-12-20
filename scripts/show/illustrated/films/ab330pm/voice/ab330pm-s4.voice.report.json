@@ -1,0 +1,26 @@
+{
+ "film": "ab330pm-s4",
+ "narration": "9d81aa6acc34793b",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1,
+  "l3": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "Then the bazaar: selling.",
+   "heard": "than the bazaar selling.",
+   "words_off": 1
+  }
+ ]
+}

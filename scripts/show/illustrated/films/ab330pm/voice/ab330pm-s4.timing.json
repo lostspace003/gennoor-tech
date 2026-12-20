@@ -1,0 +1,206 @@
+{
+ "film": "ab330pm-s4",
+ "duration": 20.37,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the bazaar: selling.",
+   "start": 0.25,
+   "end": 2.352,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.59
+    },
+    {
+     "w": "the",
+     "start": 0.59,
+     "end": 0.83
+    },
+    {
+     "w": "bazaar:",
+     "start": 0.83,
+     "end": 1.55
+    },
+    {
+     "w": "selling.",
+     "start": 1.55,
+     "end": 2.11
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Order promising tells customers when they'll really receive their goods, unified pricing sets the price, and quotes become orders, reservations and, sometimes, returns.",
+   "start": 2.702,
+   "end": 15.511,
+   "words": [
+    {
+     "w": "Order",
+     "start": 2.702,
+     "end": 3.122
+    },
+    {
+     "w": "promising",
+     "start": 3.122,
+     "end": 3.642
+    },
+    {
+     "w": "tells",
+     "start": 3.642,
+     "end": 4.122
+    },
+    {
+     "w": "customers",
+     "start": 4.122,
+     "end": 4.742
+    },
+    {
+     "w": "when",
+     "start": 4.742,
+     "end": 5.402
+    },
+    {
+     "w": "they'll",
+     "start": 5.402,
+     "end": 5.722
+    },
+    {
+     "w": "really",
+     "start": 5.722,
+     "end": 6.182
+    },
+    {
+     "w": "receive",
+     "start": 6.182,
+     "end": 6.662
+    },
+    {
+     "w": "their",
+     "start": 6.662,
+     "end": 6.922
+    },
+    {
+     "w": "goods,",
+     "start": 6.922,
+     "end": 7.322
+    },
+    {
+     "w": "unified",
+     "start": 7.762,
+     "end": 8.262
+    },
+    {
+     "w": "pricing",
+     "start": 8.262,
+     "end": 8.822
+    },
+    {
+     "w": "sets",
+     "start": 8.822,
+     "end": 9.222
+    },
+    {
+     "w": "the",
+     "start": 9.222,
+     "end": 9.522
+    },
+    {
+     "w": "price,",
+     "start": 9.522,
+     "end": 9.862
+    },
+    {
+     "w": "and",
+     "start": 9.862,
+     "end": 10.462
+    },
+    {
+     "w": "quotes",
+     "start": 10.462,
+     "end": 10.862
+    },
+    {
+     "w": "become",
+     "start": 10.862,
+     "end": 11.262
+    },
+    {
+     "w": "orders,",
+     "start": 11.262,
+     "end": 11.762
+    },
+    {
+     "w": "reservations",
+     "start": 12.282,
+     "end": 12.662
+    },
+    {
+     "w": "and,",
+     "start": 12.662,
+     "end": 13.622
+    },
+    {
+     "w": "sometimes,",
+     "start": 13.702,
+     "end": 14.342
+    },
+    {
+     "w": "returns.",
+     "start": 14.862,
+     "end": 15.102
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Even sales between your own companies are handled.",
+   "start": 15.861,
+   "end": 19.52,
+   "words": [
+    {
+     "w": "Even",
+     "start": 15.861,
+     "end": 16.221
+    },
+    {
+     "w": "sales",
+     "start": 16.221,
+     "end": 16.741
+    },
+    {
+     "w": "between",
+     "start": 16.741,
+     "end": 17.261
+    },
+    {
+     "w": "your",
+     "start": 17.261,
+     "end": 17.541
+    },
+    {
+     "w": "own",
+     "start": 17.541,
+     "end": 17.881
+    },
+    {
+     "w": "companies",
+     "start": 17.881,
+     "end": 18.441
+    },
+    {
+     "w": "are",
+     "start": 18.441,
+     "end": 18.781
+    },
+    {
+     "w": "handled.",
+     "start": 18.781,
+     "end": 19.201
+    }
+   ]
+  }
+ ]
+}
