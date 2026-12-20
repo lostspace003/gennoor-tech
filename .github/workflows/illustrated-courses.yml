@@ -74,6 +74,7 @@ jobs:
           python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
           mkdir -p scripts/show/.work
           python scripts/show/house_voice.py $NAME
+          mkdir -p $C/voice
           cp scripts/show/.work/$NAME.voice.wav $C/voice/${{ matrix.slug }}.voice.wav
           cp scripts/show/.work/$NAME.timing.json $C/voice/${{ matrix.slug }}.timing.json
           cp scripts/show/.work/$NAME.voice.report.json $C/voice/${{ matrix.slug }}.report.json
