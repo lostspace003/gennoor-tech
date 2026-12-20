@@ -1,0 +1,326 @@
+{
+ "film": "gh300an-s2",
+ "duration": 23.756,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "But first, you learn your partner's nature.",
+   "start": 0.25,
+   "end": 3.107,
+   "words": [
+    {
+     "w": "But",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "first,",
+     "start": 0.47,
+     "end": 0.83
+    },
+    {
+     "w": "you",
+     "start": 1.21,
+     "end": 1.43
+    },
+    {
+     "w": "learn",
+     "start": 1.43,
+     "end": 1.71
+    },
+    {
+     "w": "your",
+     "start": 1.71,
+     "end": 1.99
+    },
+    {
+     "w": "partner's",
+     "start": 1.99,
+     "end": 2.53
+    },
+    {
+     "w": "nature.",
+     "start": 2.53,
+     "end": 2.87
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "It can be wrong while sounding sure, or repeat a bias, so every suggestion is checked, and a person stays in charge.",
+   "start": 3.457,
+   "end": 11.304,
+   "words": [
+    {
+     "w": "It",
+     "start": 3.457,
+     "end": 3.637
+    },
+    {
+     "w": "can",
+     "start": 3.637,
+     "end": 3.857
+    },
+    {
+     "w": "be",
+     "start": 3.857,
+     "end": 4.037
+    },
+    {
+     "w": "wrong",
+     "start": 4.037,
+     "end": 4.297
+    },
+    {
+     "w": "while",
+     "start": 4.297,
+     "end": 4.617
+    },
+    {
+     "w": "sounding",
+     "start": 4.617,
+     "end": 5.057
+    },
+    {
+     "w": "sure,",
+     "start": 5.057,
+     "end": 5.457
+    },
+    {
+     "w": "or",
+     "start": 5.457,
+     "end": 6.017
+    },
+    {
+     "w": "repeat",
+     "start": 6.017,
+     "end": 6.377
+    },
+    {
+     "w": "a",
+     "start": 6.377,
+     "end": 6.557
+    },
+    {
+     "w": "bias,",
+     "start": 6.557,
+     "end": 6.937
+    },
+    {
+     "w": "so",
+     "start": 6.937,
+     "end": 7.517
+    },
+    {
+     "w": "every",
+     "start": 7.517,
+     "end": 7.917
+    },
+    {
+     "w": "suggestion",
+     "start": 7.917,
+     "end": 8.377
+    },
+    {
+     "w": "is",
+     "start": 8.377,
+     "end": 8.757
+    },
+    {
+     "w": "checked,",
+     "start": 8.757,
+     "end": 9.097
+    },
+    {
+     "w": "and",
+     "start": 9.097,
+     "end": 9.577
+    },
+    {
+     "w": "a",
+     "start": 9.577,
+     "end": 9.717
+    },
+    {
+     "w": "person",
+     "start": 9.717,
+     "end": 9.957
+    },
+    {
+     "w": "stays",
+     "start": 9.957,
+     "end": 10.377
+    },
+    {
+     "w": "in",
+     "start": 10.377,
+     "end": 10.637
+    },
+    {
+     "w": "charge.",
+     "start": 10.637,
+     "end": 10.937
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Behind each suggestion is a journey: your prompt and the code around it are gathered, filtered on the way, answered by the model, and filtered again before you see it.",
+   "start": 11.654,
+   "end": 22.906,
+   "words": [
+    {
+     "w": "Behind",
+     "start": 11.654,
+     "end": 12.094
+    },
+    {
+     "w": "each",
+     "start": 12.094,
+     "end": 12.494
+    },
+    {
+     "w": "suggestion",
+     "start": 12.494,
+     "end": 12.994
+    },
+    {
+     "w": "is",
+     "start": 12.994,
+     "end": 13.694
+    },
+    {
+     "w": "a",
+     "start": 13.694,
+     "end": 13.814
+    },
+    {
+     "w": "journey:",
+     "start": 13.814,
+     "end": 14.134
+    },
+    {
+     "w": "your",
+     "start": 14.634,
+     "end": 14.834
+    },
+    {
+     "w": "prompt",
+     "start": 14.834,
+     "end": 15.234
+    },
+    {
+     "w": "and",
+     "start": 15.234,
+     "end": 15.654
+    },
+    {
+     "w": "the",
+     "start": 15.654,
+     "end": 15.774
+    },
+    {
+     "w": "code",
+     "start": 15.774,
+     "end": 16.054
+    },
+    {
+     "w": "around",
+     "start": 16.054,
+     "end": 16.334
+    },
+    {
+     "w": "it",
+     "start": 16.334,
+     "end": 16.594
+    },
+    {
+     "w": "are",
+     "start": 16.594,
+     "end": 16.854
+    },
+    {
+     "w": "gathered,",
+     "start": 16.854,
+     "end": 17.294
+    },
+    {
+     "w": "filtered",
+     "start": 17.714,
+     "end": 18.074
+    },
+    {
+     "w": "on",
+     "start": 18.074,
+     "end": 18.494
+    },
+    {
+     "w": "the",
+     "start": 18.494,
+     "end": 18.634
+    },
+    {
+     "w": "way,",
+     "start": 18.634,
+     "end": 18.894
+    },
+    {
+     "w": "answered",
+     "start": 19.314,
+     "end": 19.694
+    },
+    {
+     "w": "by",
+     "start": 19.694,
+     "end": 19.994
+    },
+    {
+     "w": "the",
+     "start": 19.994,
+     "end": 20.134
+    },
+    {
+     "w": "model,",
+     "start": 20.134,
+     "end": 20.434
+    },
+    {
+     "w": "and",
+     "start": 20.434,
+     "end": 21.014
+    },
+    {
+     "w": "filtered",
+     "start": 21.014,
+     "end": 21.394
+    },
+    {
+     "w": "again",
+     "start": 21.394,
+     "end": 21.774
+    },
+    {
+     "w": "before",
+     "start": 21.774,
+     "end": 22.154
+    },
+    {
+     "w": "you",
+     "start": 22.154,
+     "end": 22.294
+    },
+    {
+     "w": "see",
+     "start": 22.294,
+     "end": 22.554
+    },
+    {
+     "w": "it.",
+     "start": 22.554,
+     "end": 22.734
+    }
+   ]
+  }
+ ]
+}
