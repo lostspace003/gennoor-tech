@@ -1,0 +1,238 @@
+{
+ "film": "ab100bp-s7",
+ "duration": 17.925,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "So if you're the one who turns every district's wish list into one city that works, this is your exam.",
+   "start": 0.25,
+   "end": 8.426,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "if",
+     "start": 0.91,
+     "end": 1.25
+    },
+    {
+     "w": "you're",
+     "start": 1.25,
+     "end": 1.63
+    },
+    {
+     "w": "the",
+     "start": 1.63,
+     "end": 1.75
+    },
+    {
+     "w": "one",
+     "start": 1.75,
+     "end": 2.01
+    },
+    {
+     "w": "who",
+     "start": 2.01,
+     "end": 2.31
+    },
+    {
+     "w": "turns",
+     "start": 2.31,
+     "end": 2.67
+    },
+    {
+     "w": "every",
+     "start": 2.67,
+     "end": 3.21
+    },
+    {
+     "w": "district's",
+     "start": 3.21,
+     "end": 3.91
+    },
+    {
+     "w": "wish",
+     "start": 3.91,
+     "end": 4.09
+    },
+    {
+     "w": "list",
+     "start": 4.09,
+     "end": 4.47
+    },
+    {
+     "w": "into",
+     "start": 4.47,
+     "end": 4.99
+    },
+    {
+     "w": "one",
+     "start": 4.99,
+     "end": 5.39
+    },
+    {
+     "w": "city",
+     "start": 5.39,
+     "end": 5.67
+    },
+    {
+     "w": "that",
+     "start": 5.67,
+     "end": 5.99
+    },
+    {
+     "w": "works,",
+     "start": 5.99,
+     "end": 6.39
+    },
+    {
+     "w": "this",
+     "start": 6.83,
+     "end": 7.15
+    },
+    {
+     "w": "is",
+     "start": 7.15,
+     "end": 7.43
+    },
+    {
+     "w": "your",
+     "start": 7.43,
+     "end": 7.69
+    },
+    {
+     "w": "exam.",
+     "start": 7.69,
+     "end": 8.15
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 8.776,
+   "end": 17.075,
+   "words": [
+    {
+     "w": "Our",
+     "start": 8.776,
+     "end": 9.036
+    },
+    {
+     "w": "full",
+     "start": 9.036,
+     "end": 9.336
+    },
+    {
+     "w": "course",
+     "start": 9.336,
+     "end": 9.716
+    },
+    {
+     "w": "on",
+     "start": 9.716,
+     "end": 9.976
+    },
+    {
+     "w": "it",
+     "start": 9.976,
+     "end": 10.156
+    },
+    {
+     "w": "is",
+     "start": 10.156,
+     "end": 10.376
+    },
+    {
+     "w": "coming",
+     "start": 10.376,
+     "end": 10.616
+    },
+    {
+     "w": "soon",
+     "start": 10.616,
+     "end": 11.016
+    },
+    {
+     "w": "on",
+     "start": 11.016,
+     "end": 11.356
+    },
+    {
+     "w": "our",
+     "start": 11.356,
+     "end": 11.616
+    },
+    {
+     "w": "YouTube",
+     "start": 11.616,
+     "end": 11.936
+    },
+    {
+     "w": "channel.",
+     "start": 11.936,
+     "end": 12.376
+    },
+    {
+     "w": "Subscribe,",
+     "start": 12.916,
+     "end": 13.276
+    },
+    {
+     "w": "stay",
+     "start": 13.696,
+     "end": 13.936
+    },
+    {
+     "w": "tuned,",
+     "start": 13.936,
+     "end": 14.236
+    },
+    {
+     "w": "and",
+     "start": 14.236,
+     "end": 14.696
+    },
+    {
+     "w": "hit",
+     "start": 14.696,
+     "end": 14.896
+    },
+    {
+     "w": "the",
+     "start": 14.896,
+     "end": 15.096
+    },
+    {
+     "w": "bell",
+     "start": 15.096,
+     "end": 15.316
+    },
+    {
+     "w": "icon",
+     "start": 15.316,
+     "end": 15.676
+    },
+    {
+     "w": "for",
+     "start": 15.676,
+     "end": 16.016
+    },
+    {
+     "w": "early",
+     "start": 16.016,
+     "end": 16.356
+    },
+    {
+     "w": "access.",
+     "start": 16.356,
+     "end": 16.776
+    }
+   ]
+  }
+ ]
+}
