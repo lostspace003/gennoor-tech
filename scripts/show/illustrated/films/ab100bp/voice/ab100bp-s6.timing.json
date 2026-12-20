@@ -1,0 +1,188 @@
+{
+ "film": "ab100bp-s6",
+ "duration": 18.975,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's the exam, AB-100, for the Agentic AI Business Solutions Architect.",
+   "start": 0.25,
+   "end": 6.696,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "the",
+     "start": 0.67,
+     "end": 0.83
+    },
+    {
+     "w": "exam,",
+     "start": 0.83,
+     "end": 1.27
+    },
+    {
+     "w": "AB-100,",
+     "start": 1.341,
+     "end": 1.98
+    },
+    {
+     "w": "for",
+     "start": 2.69,
+     "end": 3.35
+    },
+    {
+     "w": "the",
+     "start": 3.35,
+     "end": 3.51
+    },
+    {
+     "w": "Agentic",
+     "start": 3.51,
+     "end": 4.19
+    },
+    {
+     "w": "AI",
+     "start": 4.19,
+     "end": 4.63
+    },
+    {
+     "w": "Business",
+     "start": 4.63,
+     "end": 4.93
+    },
+    {
+     "w": "Solutions",
+     "start": 4.93,
+     "end": 5.67
+    },
+    {
+     "w": "Architect.",
+     "start": 5.67,
+     "end": 6.29
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "It's an expert certification, so you'll also need one associate certification from Microsoft's list. And Microsoft's official course runs for three days.",
+   "start": 7.046,
+   "end": 18.125,
+   "words": [
+    {
+     "w": "It's",
+     "start": 7.046,
+     "end": 7.366
+    },
+    {
+     "w": "an",
+     "start": 7.366,
+     "end": 7.486
+    },
+    {
+     "w": "expert",
+     "start": 7.486,
+     "end": 8.106
+    },
+    {
+     "w": "certification,",
+     "start": 8.106,
+     "end": 9.026
+    },
+    {
+     "w": "so",
+     "start": 9.566,
+     "end": 9.586
+    },
+    {
+     "w": "you'll",
+     "start": 9.586,
+     "end": 9.846
+    },
+    {
+     "w": "also",
+     "start": 9.846,
+     "end": 10.266
+    },
+    {
+     "w": "need",
+     "start": 10.266,
+     "end": 10.546
+    },
+    {
+     "w": "one",
+     "start": 10.546,
+     "end": 10.926
+    },
+    {
+     "w": "associate",
+     "start": 10.926,
+     "end": 11.506
+    },
+    {
+     "w": "certification",
+     "start": 11.506,
+     "end": 12.306
+    },
+    {
+     "w": "from",
+     "start": 12.306,
+     "end": 12.946
+    },
+    {
+     "w": "Microsoft's",
+     "start": 12.946,
+     "end": 13.746
+    },
+    {
+     "w": "list.",
+     "start": 13.746,
+     "end": 14.006
+    },
+    {
+     "w": "And",
+     "start": 14.006,
+     "end": 14.726
+    },
+    {
+     "w": "Microsoft's",
+     "start": 14.726,
+     "end": 15.526
+    },
+    {
+     "w": "official",
+     "start": 15.526,
+     "end": 15.826
+    },
+    {
+     "w": "course",
+     "start": 15.826,
+     "end": 16.346
+    },
+    {
+     "w": "runs",
+     "start": 16.346,
+     "end": 16.886
+    },
+    {
+     "w": "for",
+     "start": 16.886,
+     "end": 17.186
+    },
+    {
+     "w": "three",
+     "start": 17.186,
+     "end": 17.526
+    },
+    {
+     "w": "days.",
+     "start": 17.526,
+     "end": 17.826
+    }
+   ]
+  }
+ ]
+}
