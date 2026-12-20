@@ -1,0 +1,233 @@
+{
+ "film": "ab330pm-s6",
+ "duration": 22.391,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AB-330, a new exam, now in beta. It leads to Microsoft's Supply Chain Management AI Consultant Associate certification.",
+   "start": 0.25,
+   "end": 12.892,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "AB-330,",
+     "start": 0.73,
+     "end": 1.63
+    },
+    {
+     "w": "a",
+     "start": 2.63,
+     "end": 2.77
+    },
+    {
+     "w": "new",
+     "start": 2.77,
+     "end": 2.95
+    },
+    {
+     "w": "exam,",
+     "start": 2.95,
+     "end": 3.47
+    },
+    {
+     "w": "now",
+     "start": 3.53,
+     "end": 4.13
+    },
+    {
+     "w": "in",
+     "start": 4.13,
+     "end": 4.45
+    },
+    {
+     "w": "beta.",
+     "start": 4.45,
+     "end": 4.75
+    },
+    {
+     "w": "It",
+     "start": 6.63,
+     "end": 6.85
+    },
+    {
+     "w": "leads",
+     "start": 6.85,
+     "end": 7.11
+    },
+    {
+     "w": "to",
+     "start": 7.11,
+     "end": 7.39
+    },
+    {
+     "w": "Microsoft's",
+     "start": 7.39,
+     "end": 8.17
+    },
+    {
+     "w": "Supply",
+     "start": 8.17,
+     "end": 8.61
+    },
+    {
+     "w": "Chain",
+     "start": 8.61,
+     "end": 8.95
+    },
+    {
+     "w": "Management",
+     "start": 8.95,
+     "end": 9.61
+    },
+    {
+     "w": "AI",
+     "start": 9.61,
+     "end": 10.47
+    },
+    {
+     "w": "Consultant",
+     "start": 10.47,
+     "end": 11.29
+    },
+    {
+     "w": "Associate",
+     "start": 11.29,
+     "end": 11.85
+    },
+    {
+     "w": "certification.",
+     "start": 11.85,
+     "end": 12.37
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 13.242,
+   "end": 21.541,
+   "words": [
+    {
+     "w": "Our",
+     "start": 13.242,
+     "end": 13.502
+    },
+    {
+     "w": "full",
+     "start": 13.502,
+     "end": 13.802
+    },
+    {
+     "w": "course",
+     "start": 13.802,
+     "end": 14.182
+    },
+    {
+     "w": "on",
+     "start": 14.182,
+     "end": 14.442
+    },
+    {
+     "w": "it",
+     "start": 14.442,
+     "end": 14.602
+    },
+    {
+     "w": "is",
+     "start": 14.602,
+     "end": 14.842
+    },
+    {
+     "w": "coming",
+     "start": 14.842,
+     "end": 15.082
+    },
+    {
+     "w": "soon",
+     "start": 15.082,
+     "end": 15.482
+    },
+    {
+     "w": "on",
+     "start": 15.482,
+     "end": 15.822
+    },
+    {
+     "w": "our",
+     "start": 15.822,
+     "end": 16.082
+    },
+    {
+     "w": "YouTube",
+     "start": 16.082,
+     "end": 16.402
+    },
+    {
+     "w": "channel.",
+     "start": 16.402,
+     "end": 16.842
+    },
+    {
+     "w": "Subscribe,",
+     "start": 17.382,
+     "end": 17.742
+    },
+    {
+     "w": "stay",
+     "start": 18.162,
+     "end": 18.402
+    },
+    {
+     "w": "tuned,",
+     "start": 18.402,
+     "end": 18.722
+    },
+    {
+     "w": "and",
+     "start": 18.722,
+     "end": 19.162
+    },
+    {
+     "w": "hit",
+     "start": 19.162,
+     "end": 19.342
+    },
+    {
+     "w": "the",
+     "start": 19.342,
+     "end": 19.562
+    },
+    {
+     "w": "bell",
+     "start": 19.562,
+     "end": 19.782
+    },
+    {
+     "w": "icon",
+     "start": 19.782,
+     "end": 20.142
+    },
+    {
+     "w": "for",
+     "start": 20.142,
+     "end": 20.482
+    },
+    {
+     "w": "early",
+     "start": 20.482,
+     "end": 20.822
+    },
+    {
+     "w": "access.",
+     "start": 20.822,
+     "end": 21.242
+    }
+   ]
+  }
+ ]
+}
