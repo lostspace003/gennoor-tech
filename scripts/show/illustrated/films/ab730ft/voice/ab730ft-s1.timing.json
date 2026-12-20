@@ -1,0 +1,203 @@
+{
+ "film": "ab730ft-s1",
+ "duration": 21.158,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Nine in the morning. Forty new emails, three meetings, and a report due by five.",
+   "start": 0.25,
+   "end": 7.153,
+   "words": [
+    {
+     "w": "Nine",
+     "start": 0.25,
+     "end": 0.69
+    },
+    {
+     "w": "in",
+     "start": 0.69,
+     "end": 0.97
+    },
+    {
+     "w": "the",
+     "start": 0.97,
+     "end": 1.11
+    },
+    {
+     "w": "morning.",
+     "start": 1.11,
+     "end": 1.49
+    },
+    {
+     "w": "Forty",
+     "start": 2.63,
+     "end": 2.97
+    },
+    {
+     "w": "new",
+     "start": 2.97,
+     "end": 3.37
+    },
+    {
+     "w": "emails,",
+     "start": 3.37,
+     "end": 3.93
+    },
+    {
+     "w": "three",
+     "start": 4.53,
+     "end": 4.67
+    },
+    {
+     "w": "meetings,",
+     "start": 4.67,
+     "end": 5.11
+    },
+    {
+     "w": "and",
+     "start": 5.11,
+     "end": 5.71
+    },
+    {
+     "w": "a",
+     "start": 5.71,
+     "end": 5.83
+    },
+    {
+     "w": "report",
+     "start": 5.83,
+     "end": 6.19
+    },
+    {
+     "w": "due",
+     "start": 6.19,
+     "end": 6.43
+    },
+    {
+     "w": "by",
+     "start": 6.43,
+     "end": 6.63
+    },
+    {
+     "w": "five.",
+     "start": 6.63,
+     "end": 7.01
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Today you've got help: Microsoft Copilot. And Microsoft's exam AB-730, AI Business Professional, is about using it well, every working day.",
+   "start": 7.503,
+   "end": 20.308,
+   "words": [
+    {
+     "w": "Today",
+     "start": 7.503,
+     "end": 7.823
+    },
+    {
+     "w": "you've",
+     "start": 7.823,
+     "end": 8.223
+    },
+    {
+     "w": "got",
+     "start": 8.223,
+     "end": 8.463
+    },
+    {
+     "w": "help:",
+     "start": 8.463,
+     "end": 8.883
+    },
+    {
+     "w": "Microsoft",
+     "start": 9.503,
+     "end": 9.923
+    },
+    {
+     "w": "Copilot.",
+     "start": 9.923,
+     "end": 10.703
+    },
+    {
+     "w": "And",
+     "start": 10.703,
+     "end": 11.443
+    },
+    {
+     "w": "Microsoft's",
+     "start": 11.443,
+     "end": 12.283
+    },
+    {
+     "w": "exam",
+     "start": 12.283,
+     "end": 12.703
+    },
+    {
+     "w": "AB-730,",
+     "start": 12.785,
+     "end": 13.523
+    },
+    {
+     "w": "AI",
+     "start": 14.343,
+     "end": 15.183
+    },
+    {
+     "w": "Business",
+     "start": 15.183,
+     "end": 15.643
+    },
+    {
+     "w": "Professional,",
+     "start": 15.643,
+     "end": 16.323
+    },
+    {
+     "w": "is",
+     "start": 16.553,
+     "end": 17.003
+    },
+    {
+     "w": "about",
+     "start": 17.003,
+     "end": 17.363
+    },
+    {
+     "w": "using",
+     "start": 17.363,
+     "end": 17.803
+    },
+    {
+     "w": "it",
+     "start": 17.803,
+     "end": 18.063
+    },
+    {
+     "w": "well,",
+     "start": 18.063,
+     "end": 18.483
+    },
+    {
+     "w": "every",
+     "start": 18.483,
+     "end": 19.323
+    },
+    {
+     "w": "working",
+     "start": 19.323,
+     "end": 19.783
+    },
+    {
+     "w": "day.",
+     "start": 19.783,
+     "end": 20.143
+    }
+   ]
+  }
+ ]
+}
