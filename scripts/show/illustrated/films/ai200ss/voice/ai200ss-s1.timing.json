@@ -1,0 +1,223 @@
+{
+ "film": "ai200ss-s1",
+ "duration": 20.961,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every AI app has a front: the chat window people see. But behind it, there's a whole station, humming away in orbit.",
+   "start": 0.25,
+   "end": 9.28,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.65
+    },
+    {
+     "w": "AI",
+     "start": 0.65,
+     "end": 1.05
+    },
+    {
+     "w": "app",
+     "start": 1.05,
+     "end": 1.41
+    },
+    {
+     "w": "has",
+     "start": 1.41,
+     "end": 1.71
+    },
+    {
+     "w": "a",
+     "start": 1.71,
+     "end": 1.89
+    },
+    {
+     "w": "front:",
+     "start": 1.89,
+     "end": 2.15
+    },
+    {
+     "w": "the",
+     "start": 2.89,
+     "end": 2.93
+    },
+    {
+     "w": "chat",
+     "start": 2.93,
+     "end": 3.21
+    },
+    {
+     "w": "window",
+     "start": 3.21,
+     "end": 3.55
+    },
+    {
+     "w": "people",
+     "start": 3.55,
+     "end": 3.93
+    },
+    {
+     "w": "see.",
+     "start": 3.93,
+     "end": 4.43
+    },
+    {
+     "w": "But",
+     "start": 4.95,
+     "end": 5.19
+    },
+    {
+     "w": "behind",
+     "start": 5.19,
+     "end": 5.57
+    },
+    {
+     "w": "it,",
+     "start": 5.57,
+     "end": 5.93
+    },
+    {
+     "w": "there's",
+     "start": 6.21,
+     "end": 6.55
+    },
+    {
+     "w": "a",
+     "start": 6.55,
+     "end": 6.63
+    },
+    {
+     "w": "whole",
+     "start": 6.63,
+     "end": 6.89
+    },
+    {
+     "w": "station,",
+     "start": 6.89,
+     "end": 7.47
+    },
+    {
+     "w": "humming",
+     "start": 7.47,
+     "end": 7.95
+    },
+    {
+     "w": "away",
+     "start": 7.95,
+     "end": 8.33
+    },
+    {
+     "w": "in",
+     "start": 8.33,
+     "end": 8.63
+    },
+    {
+     "w": "orbit.",
+     "start": 8.63,
+     "end": 8.95
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Somebody builds that station, keeps it fed, and keeps it safe. That's the developer behind Microsoft's exam AI-200.",
+   "start": 9.63,
+   "end": 20.111,
+   "words": [
+    {
+     "w": "Somebody",
+     "start": 9.63,
+     "end": 10.15
+    },
+    {
+     "w": "builds",
+     "start": 10.15,
+     "end": 10.57
+    },
+    {
+     "w": "that",
+     "start": 10.57,
+     "end": 10.91
+    },
+    {
+     "w": "station,",
+     "start": 10.91,
+     "end": 11.45
+    },
+    {
+     "w": "keeps",
+     "start": 11.87,
+     "end": 12.17
+    },
+    {
+     "w": "it",
+     "start": 12.17,
+     "end": 12.39
+    },
+    {
+     "w": "fed,",
+     "start": 12.39,
+     "end": 12.69
+    },
+    {
+     "w": "and",
+     "start": 13.23,
+     "end": 13.35
+    },
+    {
+     "w": "keeps",
+     "start": 13.35,
+     "end": 13.55
+    },
+    {
+     "w": "it",
+     "start": 13.55,
+     "end": 13.81
+    },
+    {
+     "w": "safe.",
+     "start": 13.81,
+     "end": 14.13
+    },
+    {
+     "w": "That's",
+     "start": 14.85,
+     "end": 15.25
+    },
+    {
+     "w": "the",
+     "start": 15.25,
+     "end": 15.39
+    },
+    {
+     "w": "developer",
+     "start": 15.39,
+     "end": 15.81
+    },
+    {
+     "w": "behind",
+     "start": 15.81,
+     "end": 16.39
+    },
+    {
+     "w": "Microsoft's",
+     "start": 16.39,
+     "end": 17.27
+    },
+    {
+     "w": "exam",
+     "start": 17.27,
+     "end": 17.71
+    },
+    {
+     "w": "AI-200.",
+     "start": 17.83,
+     "end": 18.911
+    }
+   ]
+  }
+ ]
+}
