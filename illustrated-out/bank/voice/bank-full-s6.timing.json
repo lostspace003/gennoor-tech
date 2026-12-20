@@ -1,0 +1,173 @@
+{
+ "film": "bank-full-s6",
+ "duration": 14.292,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s6l1",
+   "text": "And if something still slips through, the system notices fast.",
+   "start": 0.25,
+   "end": 4.3,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "if",
+     "start": 0.45,
+     "end": 0.59
+    },
+    {
+     "w": "something",
+     "start": 0.59,
+     "end": 0.91
+    },
+    {
+     "w": "still",
+     "start": 0.91,
+     "end": 1.37
+    },
+    {
+     "w": "slips",
+     "start": 1.37,
+     "end": 1.69
+    },
+    {
+     "w": "through,",
+     "start": 1.69,
+     "end": 2.13
+    },
+    {
+     "w": "the",
+     "start": 2.55,
+     "end": 2.71
+    },
+    {
+     "w": "system",
+     "start": 2.71,
+     "end": 3.05
+    },
+    {
+     "w": "notices",
+     "start": 3.05,
+     "end": 3.53
+    },
+    {
+     "w": "fast.",
+     "start": 3.53,
+     "end": 3.93
+    }
+   ]
+  },
+  {
+   "id": "s6l2",
+   "text": "It rates how serious it is, freezes payments out of that account, and wakes the right people. Minutes, not days.",
+   "start": 4.7,
+   "end": 13.392,
+   "words": [
+    {
+     "w": "It",
+     "start": 4.7,
+     "end": 4.92
+    },
+    {
+     "w": "rates",
+     "start": 4.92,
+     "end": 5.26
+    },
+    {
+     "w": "how",
+     "start": 5.26,
+     "end": 5.68
+    },
+    {
+     "w": "serious",
+     "start": 5.68,
+     "end": 6.14
+    },
+    {
+     "w": "it",
+     "start": 6.14,
+     "end": 6.6
+    },
+    {
+     "w": "is,",
+     "start": 6.6,
+     "end": 6.94
+    },
+    {
+     "w": "freezes",
+     "start": 7.3,
+     "end": 7.54
+    },
+    {
+     "w": "payments",
+     "start": 7.54,
+     "end": 8.0
+    },
+    {
+     "w": "out",
+     "start": 8.0,
+     "end": 8.4
+    },
+    {
+     "w": "of",
+     "start": 8.4,
+     "end": 8.56
+    },
+    {
+     "w": "that",
+     "start": 8.56,
+     "end": 8.74
+    },
+    {
+     "w": "account,",
+     "start": 8.74,
+     "end": 9.16
+    },
+    {
+     "w": "and",
+     "start": 9.16,
+     "end": 9.74
+    },
+    {
+     "w": "wakes",
+     "start": 9.74,
+     "end": 10.0
+    },
+    {
+     "w": "the",
+     "start": 10.0,
+     "end": 10.26
+    },
+    {
+     "w": "right",
+     "start": 10.26,
+     "end": 10.52
+    },
+    {
+     "w": "people.",
+     "start": 10.52,
+     "end": 11.0
+    },
+    {
+     "w": "Minutes,",
+     "start": 11.9,
+     "end": 12.08
+    },
+    {
+     "w": "not",
+     "start": 12.72,
+     "end": 12.8
+    },
+    {
+     "w": "days.",
+     "start": 12.8,
+     "end": 13.14
+    }
+   ]
+  }
+ ]
+}

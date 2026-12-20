@@ -1,0 +1,18 @@
+{
+ "film": "bank-full-s6",
+ "narration": "eb71026631b679ca",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.4,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "s6l1": 1,
+  "s6l2": 3
+ },
+ "imperfect": []
+}
