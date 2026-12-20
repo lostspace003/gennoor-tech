@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'skydive-boundaries-checklist-ai-actions',
+    title: 'Skydive for Business: A Manager’s Checklist for Safe AI Use',
+    excerpt: 'A practical checklist for deciding where Skydive-style AI can click, type, and move through business software, where approval is needed, and where it should be blocked.',
+    tldr: 'Skydive is an AI tool that can click, type, and move through software on a user’s behalf. That shifts the management question from answer quality to action control. This guide gives a simple checklist for deciding which tasks are safe for autonomous AI, which need human approval, and which should be blocked until controls, oversight, and audit rules are clear.',
+    author: 'Gennoor Tech',
+    date: '2026-12-20',
+    readTime: '7 min read',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'AI Governance', 'Risk Management', 'AI Security', 'Workflow Automation'],
+    hashtags: ['#SkydiveAI', '#AIAgents', '#AIGovernance', '#WorkflowAutomation', '#EnterpriseAI'],
+    coverColor: '#2F241F',
+    icon: '⚠️',
+  },
+  {
     slug: 'ab-620-exam-update-study-guide',
     title: 'Exam AB-620 Update Study Plan',
     excerpt: 'Learn what changed in Microsoft Exam AB-620, how the skills weighting moved, and why teams should use the current study guide.',
@@ -1431,6 +1445,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'skydive-boundaries-checklist-ai-actions': () => import('./content/skydive-boundaries-checklist-ai-actions'),
   'ab-620-exam-update-study-guide': () => import('./content/ab-620-exam-update-study-guide'),
   'anthropic-analytics-chat-claude-usage': () => import('./content/anthropic-analytics-chat-claude-usage'),
   'local-ai-laptops-vs-cloud-workloads': () => import('./content/local-ai-laptops-vs-cloud-workloads'),
