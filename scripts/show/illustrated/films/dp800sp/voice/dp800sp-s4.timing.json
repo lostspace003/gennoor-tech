@@ -1,0 +1,414 @@
+{
+ "film": "dp800sp-s4",
+ "duration": 38.522,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And then, the engine learns meaning.",
+   "start": 0.25,
+   "end": 3.152,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "then,",
+     "start": 0.47,
+     "end": 0.85
+    },
+    {
+     "w": "the",
+     "start": 0.85,
+     "end": 1.41
+    },
+    {
+     "w": "engine",
+     "start": 1.41,
+     "end": 1.87
+    },
+    {
+     "w": "learns",
+     "start": 1.87,
+     "end": 2.35
+    },
+    {
+     "w": "meaning.",
+     "start": 2.35,
+     "end": 2.83
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Documents are cut into chunks, and an AI model turns each chunk into an embedding: a list of numbers that captures what it means.",
+   "start": 3.502,
+   "end": 13.555,
+   "words": [
+    {
+     "w": "Documents",
+     "start": 3.502,
+     "end": 4.022
+    },
+    {
+     "w": "are",
+     "start": 4.022,
+     "end": 4.462
+    },
+    {
+     "w": "cut",
+     "start": 4.462,
+     "end": 4.722
+    },
+    {
+     "w": "into",
+     "start": 4.722,
+     "end": 5.102
+    },
+    {
+     "w": "chunks,",
+     "start": 5.102,
+     "end": 5.502
+    },
+    {
+     "w": "and",
+     "start": 5.502,
+     "end": 6.382
+    },
+    {
+     "w": "an",
+     "start": 6.382,
+     "end": 6.662
+    },
+    {
+     "w": "AI",
+     "start": 6.662,
+     "end": 7.022
+    },
+    {
+     "w": "model",
+     "start": 7.022,
+     "end": 7.442
+    },
+    {
+     "w": "turns",
+     "start": 7.442,
+     "end": 8.122
+    },
+    {
+     "w": "each",
+     "start": 8.122,
+     "end": 8.482
+    },
+    {
+     "w": "chunk",
+     "start": 8.482,
+     "end": 8.882
+    },
+    {
+     "w": "into",
+     "start": 8.882,
+     "end": 9.342
+    },
+    {
+     "w": "an",
+     "start": 9.342,
+     "end": 9.522
+    },
+    {
+     "w": "embedding:",
+     "start": 9.522,
+     "end": 10.282
+    },
+    {
+     "w": "a",
+     "start": 10.502,
+     "end": 10.702
+    },
+    {
+     "w": "list",
+     "start": 10.702,
+     "end": 10.862
+    },
+    {
+     "w": "of",
+     "start": 10.862,
+     "end": 11.102
+    },
+    {
+     "w": "numbers",
+     "start": 11.102,
+     "end": 11.502
+    },
+    {
+     "w": "that",
+     "start": 11.502,
+     "end": 11.842
+    },
+    {
+     "w": "captures",
+     "start": 11.842,
+     "end": 12.302
+    },
+    {
+     "w": "what",
+     "start": 12.302,
+     "end": 12.702
+    },
+    {
+     "w": "it",
+     "start": 12.702,
+     "end": 12.862
+    },
+    {
+     "w": "means.",
+     "start": 12.862,
+     "end": 13.182
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Vector search finds what's close in meaning, full-text search finds the exact words, and hybrid search blends both into one ranking.",
+   "start": 13.905,
+   "end": 24.283,
+   "words": [
+    {
+     "w": "Vector",
+     "start": 13.905,
+     "end": 14.385
+    },
+    {
+     "w": "search",
+     "start": 14.385,
+     "end": 14.765
+    },
+    {
+     "w": "finds",
+     "start": 14.765,
+     "end": 15.505
+    },
+    {
+     "w": "what's",
+     "start": 15.505,
+     "end": 16.105
+    },
+    {
+     "w": "close",
+     "start": 16.105,
+     "end": 16.385
+    },
+    {
+     "w": "in",
+     "start": 16.385,
+     "end": 16.785
+    },
+    {
+     "w": "meaning,",
+     "start": 16.785,
+     "end": 17.205
+    },
+    {
+     "w": "full-text",
+     "start": 17.253,
+     "end": 17.685
+    },
+    {
+     "w": "search",
+     "start": 18.165,
+     "end": 18.545
+    },
+    {
+     "w": "finds",
+     "start": 18.545,
+     "end": 19.065
+    },
+    {
+     "w": "the",
+     "start": 19.065,
+     "end": 19.325
+    },
+    {
+     "w": "exact",
+     "start": 19.325,
+     "end": 19.685
+    },
+    {
+     "w": "words,",
+     "start": 19.685,
+     "end": 20.205
+    },
+    {
+     "w": "and",
+     "start": 20.205,
+     "end": 20.825
+    },
+    {
+     "w": "hybrid",
+     "start": 20.825,
+     "end": 21.225
+    },
+    {
+     "w": "search",
+     "start": 21.225,
+     "end": 21.765
+    },
+    {
+     "w": "blends",
+     "start": 21.765,
+     "end": 22.385
+    },
+    {
+     "w": "both",
+     "start": 22.385,
+     "end": 22.825
+    },
+    {
+     "w": "into",
+     "start": 22.825,
+     "end": 23.285
+    },
+    {
+     "w": "one",
+     "start": 23.285,
+     "end": 23.565
+    },
+    {
+     "w": "ranking.",
+     "start": 23.565,
+     "end": 23.985
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "At last, the archive answers questions itself: it finds the right passages and hands them to a model, straight from T-SQL. That's retrieval-augmented generation.",
+   "start": 24.633,
+   "end": 37.672,
+   "words": [
+    {
+     "w": "At",
+     "start": 24.633,
+     "end": 24.833
+    },
+    {
+     "w": "last,",
+     "start": 24.833,
+     "end": 25.233
+    },
+    {
+     "w": "the",
+     "start": 25.613,
+     "end": 25.813
+    },
+    {
+     "w": "archive",
+     "start": 25.813,
+     "end": 26.253
+    },
+    {
+     "w": "answers",
+     "start": 26.253,
+     "end": 26.933
+    },
+    {
+     "w": "questions",
+     "start": 26.933,
+     "end": 27.553
+    },
+    {
+     "w": "itself:",
+     "start": 27.553,
+     "end": 28.073
+    },
+    {
+     "w": "it",
+     "start": 28.533,
+     "end": 28.733
+    },
+    {
+     "w": "finds",
+     "start": 28.733,
+     "end": 29.073
+    },
+    {
+     "w": "the",
+     "start": 29.073,
+     "end": 29.353
+    },
+    {
+     "w": "right",
+     "start": 29.353,
+     "end": 29.573
+    },
+    {
+     "w": "passages",
+     "start": 29.573,
+     "end": 30.073
+    },
+    {
+     "w": "and",
+     "start": 30.073,
+     "end": 30.693
+    },
+    {
+     "w": "hands",
+     "start": 30.693,
+     "end": 30.973
+    },
+    {
+     "w": "them",
+     "start": 30.973,
+     "end": 31.253
+    },
+    {
+     "w": "to",
+     "start": 31.253,
+     "end": 31.493
+    },
+    {
+     "w": "a",
+     "start": 31.493,
+     "end": 31.633
+    },
+    {
+     "w": "model,",
+     "start": 31.633,
+     "end": 31.913
+    },
+    {
+     "w": "straight",
+     "start": 32.293,
+     "end": 32.693
+    },
+    {
+     "w": "from",
+     "start": 32.693,
+     "end": 33.113
+    },
+    {
+     "w": "T-SQL.",
+     "start": 33.113,
+     "end": 34.313
+    },
+    {
+     "w": "That's",
+     "start": 34.993,
+     "end": 35.673
+    },
+    {
+     "w": "retrieval-augmented",
+     "start": 35.737,
+     "end": 36.313
+    },
+    {
+     "w": "generation.",
+     "start": 36.953,
+     "end": 37.353
+    }
+   ]
+  }
+ ]
+}

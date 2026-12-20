@@ -1,0 +1,27 @@
+{
+ "film": "dp800sp-s4",
+ "narration": "b98b1371b8313777",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 3
+ },
+ "imperfect": [
+  {
+   "line": "l4",
+   "text": "At last, the archive answers questions itself: it finds the right passages and hands them to a model, straight from T-SQL. That's retrieval-augmented generation.",
+   "heard": "At last, the archive answers questions itself. It finds the right passages and hands them to a model, straight from TSQL. That's Retrieval Augmented Generation.",
+   "words_off": 2
+  }
+ ]
+}
