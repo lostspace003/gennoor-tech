@@ -50,6 +50,29 @@ async function call(method: 'GET' | 'POST' | 'PUT', path: string, params: Record
   return j
 }
 
+/** A read of the Data API as the channel (GET only), for the Channels page (lib/channels/youtube-stats.ts). */
+export const youtubeRead = (path: string, params: Record<string, string>) => call('GET', path, params)
+
+/**
+ * A report of the YouTube Analytics API (v2) for our own channel. It needs the scope yt-analytics.readonly on the
+ * refresh token; without it Google answers 403 and the error says so (isScopeError).
+ */
+export async function youtubeAnalytics(params: Record<string, string>): Promise<any> {
+  const url = new URL('https://youtubeanalytics.googleapis.com/v2/reports')
+  url.searchParams.set('ids', 'channel==MINE')
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${await accessToken()}` }, cache: 'no-store' })
+  const j = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const reason = j?.error?.errors?.[0]?.reason || j?.error?.status || ''
+    throw new Error(`YouTube Analytics answered ${res.status}${reason ? ` (${String(reason).slice(0, 60)})` : ''}`)
+  }
+  return j
+}
+
+/** Google refused because the sign-in was not given that permission (a missing scope). */
+export const isScopeError = (e: unknown) => /\b(401|403)\b|insufficientPermissions|PERMISSION_DENIED|forbidden|ACCESS_TOKEN_SCOPE_INSUFFICIENT/i.test(String((e as any)?.message ?? e ?? ''))
+
 /**
  * YouTube refused because the Google project's daily allowance of API units is used up (10,000 a day unless raised).
  * It starts again at midnight Pacific time (1:30 PM India time in winter, 12:30 PM in summer).
