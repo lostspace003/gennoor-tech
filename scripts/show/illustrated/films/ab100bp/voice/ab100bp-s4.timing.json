@@ -1,0 +1,570 @@
+{
+ "film": "ab100bp-s4",
+ "duration": 44.205,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Now each agent gets its own drawing.",
+   "start": 0.25,
+   "end": 2.847,
+   "words": [
+    {
+     "w": "Now",
+     "start": 0.25,
+     "end": 0.53
+    },
+    {
+     "w": "each",
+     "start": 0.53,
+     "end": 0.81
+    },
+    {
+     "w": "agent",
+     "start": 0.81,
+     "end": 1.25
+    },
+    {
+     "w": "gets",
+     "start": 1.25,
+     "end": 1.67
+    },
+    {
+     "w": "its",
+     "start": 1.67,
+     "end": 2.03
+    },
+    {
+     "w": "own",
+     "start": 2.03,
+     "end": 2.33
+    },
+    {
+     "w": "drawing.",
+     "start": 2.33,
+     "end": 2.65
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Some just answer when they're asked. Some carry out one task. And some watch for something to happen, then act on their own.",
+   "start": 3.197,
+   "end": 11.749,
+   "words": [
+    {
+     "w": "Some",
+     "start": 3.197,
+     "end": 3.557
+    },
+    {
+     "w": "just",
+     "start": 3.557,
+     "end": 3.877
+    },
+    {
+     "w": "answer",
+     "start": 3.877,
+     "end": 4.377
+    },
+    {
+     "w": "when",
+     "start": 4.377,
+     "end": 4.737
+    },
+    {
+     "w": "they're",
+     "start": 4.737,
+     "end": 5.037
+    },
+    {
+     "w": "asked.",
+     "start": 5.037,
+     "end": 5.377
+    },
+    {
+     "w": "Some",
+     "start": 5.717,
+     "end": 6.017
+    },
+    {
+     "w": "carry",
+     "start": 6.017,
+     "end": 6.317
+    },
+    {
+     "w": "out",
+     "start": 6.317,
+     "end": 6.617
+    },
+    {
+     "w": "one",
+     "start": 6.617,
+     "end": 6.877
+    },
+    {
+     "w": "task.",
+     "start": 6.877,
+     "end": 7.277
+    },
+    {
+     "w": "And",
+     "start": 7.837,
+     "end": 8.097
+    },
+    {
+     "w": "some",
+     "start": 8.097,
+     "end": 8.357
+    },
+    {
+     "w": "watch",
+     "start": 8.357,
+     "end": 8.757
+    },
+    {
+     "w": "for",
+     "start": 8.757,
+     "end": 9.017
+    },
+    {
+     "w": "something",
+     "start": 9.017,
+     "end": 9.317
+    },
+    {
+     "w": "to",
+     "start": 9.317,
+     "end": 9.537
+    },
+    {
+     "w": "happen,",
+     "start": 9.537,
+     "end": 10.017
+    },
+    {
+     "w": "then",
+     "start": 10.257,
+     "end": 10.497
+    },
+    {
+     "w": "act",
+     "start": 10.497,
+     "end": 10.817
+    },
+    {
+     "w": "on",
+     "start": 10.817,
+     "end": 11.077
+    },
+    {
+     "w": "their",
+     "start": 11.077,
+     "end": 11.237
+    },
+    {
+     "w": "own.",
+     "start": 11.237,
+     "end": 11.517
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "In Copilot Studio, you lay out their workflows, step by step.",
+   "start": 12.099,
+   "end": 17.052,
+   "words": [
+    {
+     "w": "In",
+     "start": 12.099,
+     "end": 12.299
+    },
+    {
+     "w": "Copilot",
+     "start": 12.299,
+     "end": 12.839
+    },
+    {
+     "w": "Studio,",
+     "start": 12.839,
+     "end": 13.239
+    },
+    {
+     "w": "you",
+     "start": 13.939,
+     "end": 14.139
+    },
+    {
+     "w": "lay",
+     "start": 14.139,
+     "end": 14.379
+    },
+    {
+     "w": "out",
+     "start": 14.379,
+     "end": 14.719
+    },
+    {
+     "w": "their",
+     "start": 14.719,
+     "end": 14.959
+    },
+    {
+     "w": "workflows,",
+     "start": 14.959,
+     "end": 15.659
+    },
+    {
+     "w": "step",
+     "start": 15.659,
+     "end": 16.199
+    },
+    {
+     "w": "by",
+     "start": 16.199,
+     "end": 16.479
+    },
+    {
+     "w": "step.",
+     "start": 16.479,
+     "end": 16.839
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "The Model Context Protocol plugs them into the company's other systems, like one socket that fits them all.",
+   "start": 17.402,
+   "end": 24.279,
+   "words": [
+    {
+     "w": "The",
+     "start": 17.402,
+     "end": 17.602
+    },
+    {
+     "w": "Model",
+     "start": 17.602,
+     "end": 17.842
+    },
+    {
+     "w": "Context",
+     "start": 17.842,
+     "end": 18.302
+    },
+    {
+     "w": "Protocol",
+     "start": 18.302,
+     "end": 18.782
+    },
+    {
+     "w": "plugs",
+     "start": 18.782,
+     "end": 19.222
+    },
+    {
+     "w": "them",
+     "start": 19.222,
+     "end": 19.502
+    },
+    {
+     "w": "into",
+     "start": 19.502,
+     "end": 19.862
+    },
+    {
+     "w": "the",
+     "start": 19.862,
+     "end": 20.062
+    },
+    {
+     "w": "company's",
+     "start": 20.062,
+     "end": 20.602
+    },
+    {
+     "w": "other",
+     "start": 20.602,
+     "end": 20.822
+    },
+    {
+     "w": "systems,",
+     "start": 20.822,
+     "end": 21.322
+    },
+    {
+     "w": "like",
+     "start": 21.742,
+     "end": 22.062
+    },
+    {
+     "w": "one",
+     "start": 22.062,
+     "end": 22.362
+    },
+    {
+     "w": "socket",
+     "start": 22.362,
+     "end": 22.762
+    },
+    {
+     "w": "that",
+     "start": 22.762,
+     "end": 23.182
+    },
+    {
+     "w": "fits",
+     "start": 23.182,
+     "end": 23.442
+    },
+    {
+     "w": "them",
+     "start": 23.442,
+     "end": 23.742
+    },
+    {
+     "w": "all.",
+     "start": 23.742,
+     "end": 24.082
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "With Computer Use, an agent can even work a website the way a person does: click, type, and send.",
+   "start": 24.629,
+   "end": 32.803,
+   "words": [
+    {
+     "w": "With",
+     "start": 24.629,
+     "end": 24.869
+    },
+    {
+     "w": "Computer",
+     "start": 24.869,
+     "end": 25.249
+    },
+    {
+     "w": "Use,",
+     "start": 25.249,
+     "end": 25.869
+    },
+    {
+     "w": "an",
+     "start": 26.009,
+     "end": 26.249
+    },
+    {
+     "w": "agent",
+     "start": 26.249,
+     "end": 26.549
+    },
+    {
+     "w": "can",
+     "start": 26.549,
+     "end": 26.909
+    },
+    {
+     "w": "even",
+     "start": 26.909,
+     "end": 27.229
+    },
+    {
+     "w": "work",
+     "start": 27.229,
+     "end": 27.589
+    },
+    {
+     "w": "a",
+     "start": 27.589,
+     "end": 27.929
+    },
+    {
+     "w": "website",
+     "start": 27.929,
+     "end": 28.389
+    },
+    {
+     "w": "the",
+     "start": 28.389,
+     "end": 28.829
+    },
+    {
+     "w": "way",
+     "start": 28.829,
+     "end": 29.089
+    },
+    {
+     "w": "a",
+     "start": 29.089,
+     "end": 29.349
+    },
+    {
+     "w": "person",
+     "start": 29.349,
+     "end": 29.669
+    },
+    {
+     "w": "does:",
+     "start": 29.669,
+     "end": 30.069
+    },
+    {
+     "w": "click,",
+     "start": 30.689,
+     "end": 30.849
+    },
+    {
+     "w": "type,",
+     "start": 31.289,
+     "end": 31.569
+    },
+    {
+     "w": "and",
+     "start": 31.569,
+     "end": 32.189
+    },
+    {
+     "w": "send.",
+     "start": 32.189,
+     "end": 32.489
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "text": "And the AI already inside Dynamics 365, for finance and supply chain, and for customer service, has to play its part in the same plan.",
+   "start": 33.153,
+   "end": 43.355,
+   "words": [
+    {
+     "w": "And",
+     "start": 33.153,
+     "end": 33.373
+    },
+    {
+     "w": "the",
+     "start": 33.373,
+     "end": 33.513
+    },
+    {
+     "w": "AI",
+     "start": 33.513,
+     "end": 34.053
+    },
+    {
+     "w": "already",
+     "start": 34.053,
+     "end": 34.573
+    },
+    {
+     "w": "inside",
+     "start": 34.573,
+     "end": 35.253
+    },
+    {
+     "w": "Dynamics",
+     "start": 35.253,
+     "end": 35.673
+    },
+    {
+     "w": "365,",
+     "start": 35.673,
+     "end": 36.573
+    },
+    {
+     "w": "for",
+     "start": 36.573,
+     "end": 37.333
+    },
+    {
+     "w": "finance",
+     "start": 37.333,
+     "end": 37.733
+    },
+    {
+     "w": "and",
+     "start": 37.733,
+     "end": 38.093
+    },
+    {
+     "w": "supply",
+     "start": 38.093,
+     "end": 38.453
+    },
+    {
+     "w": "chain,",
+     "start": 38.453,
+     "end": 38.953
+    },
+    {
+     "w": "and",
+     "start": 38.953,
+     "end": 39.473
+    },
+    {
+     "w": "for",
+     "start": 39.473,
+     "end": 39.693
+    },
+    {
+     "w": "customer",
+     "start": 39.693,
+     "end": 40.033
+    },
+    {
+     "w": "service,",
+     "start": 40.033,
+     "end": 40.593
+    },
+    {
+     "w": "has",
+     "start": 40.593,
+     "end": 41.073
+    },
+    {
+     "w": "to",
+     "start": 41.073,
+     "end": 41.253
+    },
+    {
+     "w": "play",
+     "start": 41.253,
+     "end": 41.493
+    },
+    {
+     "w": "its",
+     "start": 41.493,
+     "end": 41.713
+    },
+    {
+     "w": "part",
+     "start": 41.713,
+     "end": 42.093
+    },
+    {
+     "w": "in",
+     "start": 42.093,
+     "end": 42.353
+    },
+    {
+     "w": "the",
+     "start": 42.353,
+     "end": 42.513
+    },
+    {
+     "w": "same",
+     "start": 42.513,
+     "end": 42.733
+    },
+    {
+     "w": "plan.",
+     "start": 42.733,
+     "end": 43.093
+    }
+   ]
+  }
+ ]
+}
