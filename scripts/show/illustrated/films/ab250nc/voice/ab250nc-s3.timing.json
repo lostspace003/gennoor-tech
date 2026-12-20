@@ -1,0 +1,256 @@
+{
+ "film": "ab250nc-s3",
+ "duration": 22.945,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, every request finds its way.",
+   "start": 0.25,
+   "end": 3.238,
+   "words": [
+    {
+     "w": "Then,",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "every",
+     "start": 1.03,
+     "end": 1.49
+    },
+    {
+     "w": "request",
+     "start": 1.49,
+     "end": 1.97
+    },
+    {
+     "w": "finds",
+     "start": 1.97,
+     "end": 2.49
+    },
+    {
+     "w": "its",
+     "start": 2.49,
+     "end": 2.79
+    },
+    {
+     "w": "way.",
+     "start": 2.79,
+     "end": 3.11
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Queues, workstreams and classification rules sort the work, and routing sends it by skill, or by what the customer actually needs.",
+   "start": 3.588,
+   "end": 12.608,
+   "words": [
+    {
+     "w": "Queues,",
+     "start": 3.588,
+     "end": 3.968
+    },
+    {
+     "w": "workstreams",
+     "start": 4.548,
+     "end": 5.368
+    },
+    {
+     "w": "and",
+     "start": 5.368,
+     "end": 5.668
+    },
+    {
+     "w": "classification",
+     "start": 5.668,
+     "end": 6.208
+    },
+    {
+     "w": "rules",
+     "start": 6.208,
+     "end": 6.788
+    },
+    {
+     "w": "sort",
+     "start": 6.788,
+     "end": 7.168
+    },
+    {
+     "w": "the",
+     "start": 7.168,
+     "end": 7.368
+    },
+    {
+     "w": "work,",
+     "start": 7.368,
+     "end": 7.668
+    },
+    {
+     "w": "and",
+     "start": 7.668,
+     "end": 8.208
+    },
+    {
+     "w": "routing",
+     "start": 8.208,
+     "end": 8.568
+    },
+    {
+     "w": "sends",
+     "start": 8.568,
+     "end": 8.968
+    },
+    {
+     "w": "it",
+     "start": 8.968,
+     "end": 9.168
+    },
+    {
+     "w": "by",
+     "start": 9.168,
+     "end": 9.368
+    },
+    {
+     "w": "skill,",
+     "start": 9.368,
+     "end": 9.728
+    },
+    {
+     "w": "or",
+     "start": 9.728,
+     "end": 10.328
+    },
+    {
+     "w": "by",
+     "start": 10.328,
+     "end": 10.528
+    },
+    {
+     "w": "what",
+     "start": 10.528,
+     "end": 10.748
+    },
+    {
+     "w": "the",
+     "start": 10.748,
+     "end": 10.948
+    },
+    {
+     "w": "customer",
+     "start": 10.948,
+     "end": 11.348
+    },
+    {
+     "w": "actually",
+     "start": 11.348,
+     "end": 11.868
+    },
+    {
+     "w": "needs.",
+     "start": 11.868,
+     "end": 12.288
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Copilot sums up conversations and answers questions from your knowledge, and voice agents greet callers in many languages.",
+   "start": 12.959,
+   "end": 22.095,
+   "words": [
+    {
+     "w": "Copilot",
+     "start": 12.959,
+     "end": 13.599
+    },
+    {
+     "w": "sums",
+     "start": 13.599,
+     "end": 14.219
+    },
+    {
+     "w": "up",
+     "start": 14.219,
+     "end": 14.498
+    },
+    {
+     "w": "conversations",
+     "start": 14.498,
+     "end": 15.239
+    },
+    {
+     "w": "and",
+     "start": 15.239,
+     "end": 15.899
+    },
+    {
+     "w": "answers",
+     "start": 15.899,
+     "end": 16.338
+    },
+    {
+     "w": "questions",
+     "start": 16.338,
+     "end": 16.879
+    },
+    {
+     "w": "from",
+     "start": 16.879,
+     "end": 17.299
+    },
+    {
+     "w": "your",
+     "start": 17.299,
+     "end": 17.498
+    },
+    {
+     "w": "knowledge,",
+     "start": 17.498,
+     "end": 17.838
+    },
+    {
+     "w": "and",
+     "start": 17.838,
+     "end": 18.538
+    },
+    {
+     "w": "voice",
+     "start": 18.538,
+     "end": 18.858
+    },
+    {
+     "w": "agents",
+     "start": 18.858,
+     "end": 19.439
+    },
+    {
+     "w": "greet",
+     "start": 19.439,
+     "end": 20.018
+    },
+    {
+     "w": "callers",
+     "start": 20.018,
+     "end": 20.699
+    },
+    {
+     "w": "in",
+     "start": 20.699,
+     "end": 20.919
+    },
+    {
+     "w": "many",
+     "start": 20.919,
+     "end": 21.199
+    },
+    {
+     "w": "languages.",
+     "start": 21.199,
+     "end": 21.599
+    }
+   ]
+  }
+ ]
+}
