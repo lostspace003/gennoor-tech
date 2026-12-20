@@ -1,0 +1,62 @@
+{
+ "film": "course-ab210",
+ "narration": "b312a9505608876a",
+ "lines": 15,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 3,
+  "stl2": 1,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 3,
+  "a2l1": 3,
+  "a3l1": 1,
+  "a4l1": 3,
+  "a5l1": 3,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 1,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl1",
+   "text": "Picture a sales team with a thousand new leads, and only time to call fifty of them. Which ones are worth it?",
+   "heard": "Picture a sales team with a thousand new leads and only time to call 50 of them. Which ones are worth it?",
+   "words_off": 1
+  },
+  {
+   "line": "stl3",
+   "text": "Setting up AI that helps sellers win is the job, and Microsoft's exam AB-210 is built for it.",
+   "heard": "Setting up AI that helps sellers win is the job and Microsoft's exam AB210 is built for it.",
+   "words_off": 2
+  },
+  {
+   "line": "a2l1",
+   "text": "Then AI driven selling: Copilot and agents in the seller's day, capacity, billing and credits for agents, the Sales accelerator and Conversation Intelligence, predictive scoring and record summaries, and forecasts and goals.",
+   "heard": "then AI -driven selling, co -pilot and agents in the seller's day, capacity, billing and credits for agents, the sales accelerator and conversation intelligence, predictive scoring and record summaries, and forecasts and goals.",
+   "words_off": 2
+  },
+  {
+   "line": "a5l1",
+   "text": "And going further: the Sales mobile app, Teams calling and text messages, Power Automate flows, Power Apps components, and Power B I reports.",
+   "heard": "and going further, the Sales Mobile App, Teams Calling and Text Messages, Power Automate Flows, Power Apps Components and Power BI reports.",
+   "words_off": 2
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B two ten: Accelerating Sales Pipelines with AI in Dynamics 365.",
+   "heard": "The exam is AB210, Accelerating Sales Pipelines with AI in Dynamics 365.",
+   "words_off": 4
+  }
+ ]
+}
