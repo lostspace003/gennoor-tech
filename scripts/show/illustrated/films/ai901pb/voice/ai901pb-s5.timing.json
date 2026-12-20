@@ -1,0 +1,356 @@
+{
+ "film": "ai901pb-s5",
+ "duration": 27.565,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "You give an app a voice, with Azure Speech: it listens, and it talks back.",
+   "start": 0.25,
+   "end": 6.037,
+   "words": [
+    {
+     "w": "You",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "give",
+     "start": 0.43,
+     "end": 0.65
+    },
+    {
+     "w": "an",
+     "start": 0.65,
+     "end": 0.81
+    },
+    {
+     "w": "app",
+     "start": 0.81,
+     "end": 1.09
+    },
+    {
+     "w": "a",
+     "start": 1.09,
+     "end": 1.31
+    },
+    {
+     "w": "voice,",
+     "start": 1.31,
+     "end": 1.71
+    },
+    {
+     "w": "with",
+     "start": 2.27,
+     "end": 2.43
+    },
+    {
+     "w": "Azure",
+     "start": 2.43,
+     "end": 2.85
+    },
+    {
+     "w": "Speech:",
+     "start": 2.85,
+     "end": 3.29
+    },
+    {
+     "w": "it",
+     "start": 3.83,
+     "end": 3.93
+    },
+    {
+     "w": "listens,",
+     "start": 3.93,
+     "end": 4.23
+    },
+    {
+     "w": "and",
+     "start": 4.23,
+     "end": 4.97
+    },
+    {
+     "w": "it",
+     "start": 4.97,
+     "end": 5.11
+    },
+    {
+     "w": "talks",
+     "start": 5.11,
+     "end": 5.35
+    },
+    {
+     "w": "back.",
+     "start": 5.35,
+     "end": 5.69
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "And with Azure Content Understanding, you pull the facts out of a document, a photo, a recording, or a video: the total on a receipt, the name on a form, what was agreed in a call.",
+   "start": 6.387,
+   "end": 20.896,
+   "words": [
+    {
+     "w": "And",
+     "start": 6.387,
+     "end": 6.587
+    },
+    {
+     "w": "with",
+     "start": 6.587,
+     "end": 6.807
+    },
+    {
+     "w": "Azure",
+     "start": 6.807,
+     "end": 7.207
+    },
+    {
+     "w": "Content",
+     "start": 7.207,
+     "end": 7.627
+    },
+    {
+     "w": "Understanding,",
+     "start": 7.627,
+     "end": 8.247
+    },
+    {
+     "w": "you",
+     "start": 8.887,
+     "end": 8.927
+    },
+    {
+     "w": "pull",
+     "start": 8.927,
+     "end": 9.187
+    },
+    {
+     "w": "the",
+     "start": 9.187,
+     "end": 9.387
+    },
+    {
+     "w": "facts",
+     "start": 9.387,
+     "end": 9.647
+    },
+    {
+     "w": "out",
+     "start": 9.647,
+     "end": 10.027
+    },
+    {
+     "w": "of",
+     "start": 10.027,
+     "end": 10.227
+    },
+    {
+     "w": "a",
+     "start": 10.227,
+     "end": 10.367
+    },
+    {
+     "w": "document,",
+     "start": 10.367,
+     "end": 10.787
+    },
+    {
+     "w": "a",
+     "start": 11.467,
+     "end": 11.467
+    },
+    {
+     "w": "photo,",
+     "start": 11.467,
+     "end": 11.807
+    },
+    {
+     "w": "a",
+     "start": 12.467,
+     "end": 12.507
+    },
+    {
+     "w": "recording,",
+     "start": 12.507,
+     "end": 12.947
+    },
+    {
+     "w": "or",
+     "start": 12.947,
+     "end": 13.607
+    },
+    {
+     "w": "a",
+     "start": 13.607,
+     "end": 13.767
+    },
+    {
+     "w": "video:",
+     "start": 13.767,
+     "end": 14.107
+    },
+    {
+     "w": "the",
+     "start": 14.887,
+     "end": 15.047
+    },
+    {
+     "w": "total",
+     "start": 15.047,
+     "end": 15.367
+    },
+    {
+     "w": "on",
+     "start": 15.367,
+     "end": 15.607
+    },
+    {
+     "w": "a",
+     "start": 15.607,
+     "end": 15.767
+    },
+    {
+     "w": "receipt,",
+     "start": 15.767,
+     "end": 16.127
+    },
+    {
+     "w": "the",
+     "start": 17.127,
+     "end": 17.147
+    },
+    {
+     "w": "name",
+     "start": 17.147,
+     "end": 17.407
+    },
+    {
+     "w": "on",
+     "start": 17.407,
+     "end": 17.687
+    },
+    {
+     "w": "a",
+     "start": 17.687,
+     "end": 17.827
+    },
+    {
+     "w": "form,",
+     "start": 17.827,
+     "end": 18.187
+    },
+    {
+     "w": "what",
+     "start": 18.967,
+     "end": 19.147
+    },
+    {
+     "w": "was",
+     "start": 19.147,
+     "end": 19.427
+    },
+    {
+     "w": "agreed",
+     "start": 19.427,
+     "end": 19.887
+    },
+    {
+     "w": "in",
+     "start": 19.887,
+     "end": 20.247
+    },
+    {
+     "w": "a",
+     "start": 20.247,
+     "end": 20.387
+    },
+    {
+     "w": "call.",
+     "start": 20.387,
+     "end": 20.647
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "In fact, more than half of this exam is about building with Microsoft Foundry.",
+   "start": 21.246,
+   "end": 26.715,
+   "words": [
+    {
+     "w": "In",
+     "start": 21.246,
+     "end": 21.446
+    },
+    {
+     "w": "fact,",
+     "start": 21.446,
+     "end": 21.786
+    },
+    {
+     "w": "more",
+     "start": 22.166,
+     "end": 22.366
+    },
+    {
+     "w": "than",
+     "start": 22.366,
+     "end": 22.566
+    },
+    {
+     "w": "half",
+     "start": 22.566,
+     "end": 22.906
+    },
+    {
+     "w": "of",
+     "start": 22.906,
+     "end": 23.126
+    },
+    {
+     "w": "this",
+     "start": 23.126,
+     "end": 23.326
+    },
+    {
+     "w": "exam",
+     "start": 23.326,
+     "end": 23.746
+    },
+    {
+     "w": "is",
+     "start": 23.746,
+     "end": 24.086
+    },
+    {
+     "w": "about",
+     "start": 24.086,
+     "end": 24.366
+    },
+    {
+     "w": "building",
+     "start": 24.366,
+     "end": 24.826
+    },
+    {
+     "w": "with",
+     "start": 24.826,
+     "end": 25.426
+    },
+    {
+     "w": "Microsoft",
+     "start": 25.426,
+     "end": 25.986
+    },
+    {
+     "w": "Foundry.",
+     "start": 25.986,
+     "end": 26.566
+    }
+   ]
+  }
+ ]
+}
