@@ -1,0 +1,437 @@
+{
+ "film": "ab650ht-s3",
+ "duration": 38.663,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Next floor: keeping the hotel safe. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 5.534,
+   "words": [
+    {
+     "w": "Next",
+     "start": 0.25,
+     "end": 0.55
+    },
+    {
+     "w": "floor:",
+     "start": 0.55,
+     "end": 0.91
+    },
+    {
+     "w": "keeping",
+     "start": 1.47,
+     "end": 1.63
+    },
+    {
+     "w": "the",
+     "start": 1.63,
+     "end": 1.87
+    },
+    {
+     "w": "hotel",
+     "start": 1.87,
+     "end": 2.19
+    },
+    {
+     "w": "safe.",
+     "start": 2.19,
+     "end": 2.83
+    },
+    {
+     "w": "That's",
+     "start": 3.65,
+     "end": 3.91
+    },
+    {
+     "w": "the",
+     "start": 3.91,
+     "end": 4.03
+    },
+    {
+     "w": "biggest",
+     "start": 4.03,
+     "end": 4.31
+    },
+    {
+     "w": "share",
+     "start": 4.31,
+     "end": 4.65
+    },
+    {
+     "w": "of",
+     "start": 4.65,
+     "end": 4.91
+    },
+    {
+     "w": "the",
+     "start": 4.91,
+     "end": 5.07
+    },
+    {
+     "w": "exam.",
+     "start": 5.07,
+     "end": 5.39
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Users, guests, groups and admin roles are managed, many at once, with Microsoft Graph PowerShell.",
+   "start": 5.884,
+   "end": 14.139,
+   "words": [
+    {
+     "w": "Users,",
+     "start": 5.884,
+     "end": 6.424
+    },
+    {
+     "w": "guests,",
+     "start": 6.904,
+     "end": 7.084
+    },
+    {
+     "w": "groups",
+     "start": 7.744,
+     "end": 7.904
+    },
+    {
+     "w": "and",
+     "start": 8.364,
+     "end": 8.424
+    },
+    {
+     "w": "admin",
+     "start": 8.424,
+     "end": 8.864
+    },
+    {
+     "w": "roles",
+     "start": 8.864,
+     "end": 9.244
+    },
+    {
+     "w": "are",
+     "start": 9.244,
+     "end": 9.604
+    },
+    {
+     "w": "managed,",
+     "start": 9.604,
+     "end": 10.104
+    },
+    {
+     "w": "many",
+     "start": 10.104,
+     "end": 10.744
+    },
+    {
+     "w": "at",
+     "start": 10.744,
+     "end": 11.004
+    },
+    {
+     "w": "once,",
+     "start": 11.004,
+     "end": 11.464
+    },
+    {
+     "w": "with",
+     "start": 11.464,
+     "end": 12.064
+    },
+    {
+     "w": "Microsoft",
+     "start": 12.064,
+     "end": 12.644
+    },
+    {
+     "w": "Graph",
+     "start": 12.644,
+     "end": 13.164
+    },
+    {
+     "w": "PowerShell.",
+     "start": 13.164,
+     "end": 13.744
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Conditional Access and multifactor sign-in check every key card, and people can reset their own passwords.",
+   "start": 14.489,
+   "end": 22.496,
+   "words": [
+    {
+     "w": "Conditional",
+     "start": 14.489,
+     "end": 15.049
+    },
+    {
+     "w": "Access",
+     "start": 15.049,
+     "end": 15.489
+    },
+    {
+     "w": "and",
+     "start": 15.489,
+     "end": 16.149
+    },
+    {
+     "w": "multifactor",
+     "start": 16.208,
+     "end": 16.742
+    },
+    {
+     "w": "sign-in",
+     "start": 16.802,
+     "end": 17.336
+    },
+    {
+     "w": "check",
+     "start": 17.929,
+     "end": 18.189
+    },
+    {
+     "w": "every",
+     "start": 18.189,
+     "end": 18.709
+    },
+    {
+     "w": "key",
+     "start": 18.731,
+     "end": 18.929
+    },
+    {
+     "w": "card,",
+     "start": 18.951,
+     "end": 19.149
+    },
+    {
+     "w": "and",
+     "start": 19.369,
+     "end": 20.089
+    },
+    {
+     "w": "people",
+     "start": 20.089,
+     "end": 20.429
+    },
+    {
+     "w": "can",
+     "start": 20.429,
+     "end": 20.689
+    },
+    {
+     "w": "reset",
+     "start": 20.689,
+     "end": 21.109
+    },
+    {
+     "w": "their",
+     "start": 21.109,
+     "end": 21.389
+    },
+    {
+     "w": "own",
+     "start": 21.389,
+     "end": 21.629
+    },
+    {
+     "w": "passwords.",
+     "start": 21.629,
+     "end": 22.029
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Defender for Office 365 catches the phishing letters, and practice attacks teach the staff to spot them.",
+   "start": 22.846,
+   "end": 29.935,
+   "words": [
+    {
+     "w": "Defender",
+     "start": 22.846,
+     "end": 23.366
+    },
+    {
+     "w": "for",
+     "start": 23.366,
+     "end": 23.686
+    },
+    {
+     "w": "Office",
+     "start": 23.686,
+     "end": 24.066
+    },
+    {
+     "w": "365",
+     "start": 24.066,
+     "end": 24.826
+    },
+    {
+     "w": "catches",
+     "start": 24.826,
+     "end": 25.386
+    },
+    {
+     "w": "the",
+     "start": 25.386,
+     "end": 25.686
+    },
+    {
+     "w": "phishing",
+     "start": 25.686,
+     "end": 26.006
+    },
+    {
+     "w": "letters,",
+     "start": 26.006,
+     "end": 26.386
+    },
+    {
+     "w": "and",
+     "start": 26.386,
+     "end": 27.146
+    },
+    {
+     "w": "practice",
+     "start": 27.146,
+     "end": 27.566
+    },
+    {
+     "w": "attacks",
+     "start": 27.566,
+     "end": 28.006
+    },
+    {
+     "w": "teach",
+     "start": 28.006,
+     "end": 28.426
+    },
+    {
+     "w": "the",
+     "start": 28.426,
+     "end": 28.706
+    },
+    {
+     "w": "staff",
+     "start": 28.706,
+     "end": 28.986
+    },
+    {
+     "w": "to",
+     "start": 28.986,
+     "end": 29.206
+    },
+    {
+     "w": "spot",
+     "start": 29.206,
+     "end": 29.526
+    },
+    {
+     "w": "them.",
+     "start": 29.526,
+     "end": 29.806
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "Microsoft Purview labels what's sensitive, keeps what must be kept, and watches what AI does with it.",
+   "start": 30.285,
+   "end": 37.813,
+   "words": [
+    {
+     "w": "Microsoft",
+     "start": 30.285,
+     "end": 30.905
+    },
+    {
+     "w": "Purview",
+     "start": 30.905,
+     "end": 31.565
+    },
+    {
+     "w": "labels",
+     "start": 31.565,
+     "end": 32.125
+    },
+    {
+     "w": "what's",
+     "start": 32.125,
+     "end": 32.705
+    },
+    {
+     "w": "sensitive,",
+     "start": 32.705,
+     "end": 33.145
+    },
+    {
+     "w": "keeps",
+     "start": 33.645,
+     "end": 33.865
+    },
+    {
+     "w": "what",
+     "start": 33.865,
+     "end": 34.265
+    },
+    {
+     "w": "must",
+     "start": 34.265,
+     "end": 34.545
+    },
+    {
+     "w": "be",
+     "start": 34.545,
+     "end": 34.805
+    },
+    {
+     "w": "kept,",
+     "start": 34.805,
+     "end": 35.125
+    },
+    {
+     "w": "and",
+     "start": 35.125,
+     "end": 35.665
+    },
+    {
+     "w": "watches",
+     "start": 35.665,
+     "end": 36.045
+    },
+    {
+     "w": "what",
+     "start": 36.045,
+     "end": 36.385
+    },
+    {
+     "w": "AI",
+     "start": 36.385,
+     "end": 36.785
+    },
+    {
+     "w": "does",
+     "start": 36.785,
+     "end": 37.185
+    },
+    {
+     "w": "with",
+     "start": 37.185,
+     "end": 37.465
+    },
+    {
+     "w": "it.",
+     "start": 37.465,
+     "end": 37.665
+    }
+   ]
+  }
+ ]
+}

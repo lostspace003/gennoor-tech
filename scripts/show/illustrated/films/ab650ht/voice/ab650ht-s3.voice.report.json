@@ -1,0 +1,28 @@
+{
+ "film": "ab650ht-s3",
+ "narration": "a7d1c551e91378d1",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 3,
+  "l4": 2,
+  "l5": 1
+ },
+ "imperfect": [
+  {
+   "line": "l3",
+   "text": "Conditional Access and multifactor sign-in check every key card, and people can reset their own passwords.",
+   "heard": "conditional access and multi -factor sign in check every keycard and people can reset their own passwords.",
+   "words_off": 4
+  }
+ ]
+}
