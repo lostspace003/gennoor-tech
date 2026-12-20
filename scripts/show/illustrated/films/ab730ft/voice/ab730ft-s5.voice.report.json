@@ -1,6 +1,6 @@
 {
  "film": "ab730ft-s5",
- "narration": "fb6a5a7110b85a1f",
+ "narration": "0595a47398a22959",
  "lines": 4,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
@@ -19,14 +19,20 @@
  "imperfect": [
   {
    "line": "l1",
-   "text": "Three o'clock, and the rest of the week's work is waiting.",
-   "heard": "free of clock, and the rest of the week's work is waiting.",
-   "words_off": 3
+   "text": "By three in the afternoon, the rest of the week's work is waiting.",
+   "heard": "By 3 in the afternoon, the rest of the week's work is waiting.",
+   "words_off": 1
   },
   {
    "line": "l2",
    "text": "A prebuilt agent can take on a whole workflow, and you learn when it's enough, and when you need a custom one.",
    "heard": "A pre -built agent can take on a whole workflow and you learn when it's enough and when you need a custom one.",
+   "words_off": 2
+  },
+  {
+   "line": "l3",
+   "text": "And you hand a multi-step job to Copilot Cowork. It shows its plan, uses its skills one step at a time, and you check the progress, and the results.",
+   "heard": "and you hand a multi -step job to Copilot co -work. It shows its plan, uses its skills one step at a time, and you check the progress and the results.",
    "words_off": 2
   }
  ]
