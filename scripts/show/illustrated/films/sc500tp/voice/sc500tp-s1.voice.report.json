@@ -1,0 +1,25 @@
+{
+ "film": "sc500tp-s1",
+ "narration": "e6fd0412d2097659",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Keeping all of it safe, in the cloud, is Microsoft's exam SC-500, for the Cloud and AI Security Engineer.",
+   "heard": "Keeping all of it safe in the cloud is Microsoft's exam SC500 for the cloud and AI security engineer.",
+   "words_off": 2
+  }
+ ]
+}

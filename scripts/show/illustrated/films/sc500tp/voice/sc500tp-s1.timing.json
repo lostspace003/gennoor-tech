@@ -1,0 +1,228 @@
+{
+ "film": "sc500tp-s1",
+ "duration": 21.901,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A castle holds everything its kingdom treasures: the records, the gold, and now, new helpers that think and act on their own.",
+   "start": 0.25,
+   "end": 10.227,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "castle",
+     "start": 0.45,
+     "end": 0.77
+    },
+    {
+     "w": "holds",
+     "start": 0.77,
+     "end": 1.25
+    },
+    {
+     "w": "everything",
+     "start": 1.25,
+     "end": 1.95
+    },
+    {
+     "w": "its",
+     "start": 1.95,
+     "end": 2.37
+    },
+    {
+     "w": "kingdom",
+     "start": 2.37,
+     "end": 2.71
+    },
+    {
+     "w": "treasures:",
+     "start": 2.71,
+     "end": 3.23
+    },
+    {
+     "w": "the",
+     "start": 4.05,
+     "end": 4.07
+    },
+    {
+     "w": "records,",
+     "start": 4.07,
+     "end": 4.59
+    },
+    {
+     "w": "the",
+     "start": 5.21,
+     "end": 5.25
+    },
+    {
+     "w": "gold,",
+     "start": 5.25,
+     "end": 5.67
+    },
+    {
+     "w": "and",
+     "start": 6.25,
+     "end": 6.41
+    },
+    {
+     "w": "now,",
+     "start": 6.41,
+     "end": 6.75
+    },
+    {
+     "w": "new",
+     "start": 6.75,
+     "end": 7.35
+    },
+    {
+     "w": "helpers",
+     "start": 7.35,
+     "end": 7.81
+    },
+    {
+     "w": "that",
+     "start": 7.81,
+     "end": 8.19
+    },
+    {
+     "w": "think",
+     "start": 8.19,
+     "end": 8.55
+    },
+    {
+     "w": "and",
+     "start": 8.55,
+     "end": 8.87
+    },
+    {
+     "w": "act",
+     "start": 8.87,
+     "end": 9.19
+    },
+    {
+     "w": "on",
+     "start": 9.19,
+     "end": 9.49
+    },
+    {
+     "w": "their",
+     "start": 9.49,
+     "end": 9.67
+    },
+    {
+     "w": "own.",
+     "start": 9.67,
+     "end": 9.99
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Keeping all of it safe, in the cloud, is Microsoft's exam SC-500, for the Cloud and AI Security Engineer.",
+   "start": 10.577,
+   "end": 21.051,
+   "words": [
+    {
+     "w": "Keeping",
+     "start": 10.577,
+     "end": 10.857
+    },
+    {
+     "w": "all",
+     "start": 10.857,
+     "end": 11.337
+    },
+    {
+     "w": "of",
+     "start": 11.337,
+     "end": 11.537
+    },
+    {
+     "w": "it",
+     "start": 11.537,
+     "end": 11.717
+    },
+    {
+     "w": "safe,",
+     "start": 11.717,
+     "end": 12.057
+    },
+    {
+     "w": "in",
+     "start": 12.057,
+     "end": 12.737
+    },
+    {
+     "w": "the",
+     "start": 12.737,
+     "end": 12.917
+    },
+    {
+     "w": "cloud,",
+     "start": 12.917,
+     "end": 13.257
+    },
+    {
+     "w": "is",
+     "start": 13.257,
+     "end": 13.917
+    },
+    {
+     "w": "Microsoft's",
+     "start": 13.917,
+     "end": 14.897
+    },
+    {
+     "w": "exam",
+     "start": 14.897,
+     "end": 15.397
+    },
+    {
+     "w": "SC-500,",
+     "start": 15.397,
+     "end": 17.417
+    },
+    {
+     "w": "for",
+     "start": 17.417,
+     "end": 18.337
+    },
+    {
+     "w": "the",
+     "start": 18.337,
+     "end": 18.497
+    },
+    {
+     "w": "Cloud",
+     "start": 18.497,
+     "end": 18.797
+    },
+    {
+     "w": "and",
+     "start": 18.797,
+     "end": 19.217
+    },
+    {
+     "w": "AI",
+     "start": 19.217,
+     "end": 19.617
+    },
+    {
+     "w": "Security",
+     "start": 19.617,
+     "end": 20.057
+    },
+    {
+     "w": "Engineer.",
+     "start": 20.057,
+     "end": 20.737
+    }
+   ]
+  }
+ ]
+}
