@@ -1,0 +1,419 @@
+{
+ "film": "az401mm-s2",
+ "duration": 32.755,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts at the planning office.",
+   "start": 0.25,
+   "end": 2.502,
+   "words": [
+    {
+     "w": "It",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "starts",
+     "start": 0.43,
+     "end": 0.81
+    },
+    {
+     "w": "at",
+     "start": 0.81,
+     "end": 1.21
+    },
+    {
+     "w": "the",
+     "start": 1.21,
+     "end": 1.39
+    },
+    {
+     "w": "planning",
+     "start": 1.39,
+     "end": 1.69
+    },
+    {
+     "w": "office.",
+     "start": 1.69,
+     "end": 2.15
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Azure Boards tracks the work, business goals become measures of success, and you write down what the agents may and may not do.",
+   "start": 2.852,
+   "end": 11.584,
+   "words": [
+    {
+     "w": "Azure",
+     "start": 2.852,
+     "end": 3.312
+    },
+    {
+     "w": "Boards",
+     "start": 3.312,
+     "end": 3.692
+    },
+    {
+     "w": "tracks",
+     "start": 3.692,
+     "end": 4.152
+    },
+    {
+     "w": "the",
+     "start": 4.152,
+     "end": 4.452
+    },
+    {
+     "w": "work,",
+     "start": 4.452,
+     "end": 4.832
+    },
+    {
+     "w": "business",
+     "start": 5.512,
+     "end": 5.732
+    },
+    {
+     "w": "goals",
+     "start": 5.732,
+     "end": 6.232
+    },
+    {
+     "w": "become",
+     "start": 6.232,
+     "end": 6.632
+    },
+    {
+     "w": "measures",
+     "start": 6.632,
+     "end": 7.032
+    },
+    {
+     "w": "of",
+     "start": 7.032,
+     "end": 7.332
+    },
+    {
+     "w": "success,",
+     "start": 7.332,
+     "end": 7.732
+    },
+    {
+     "w": "and",
+     "start": 7.732,
+     "end": 8.412
+    },
+    {
+     "w": "you",
+     "start": 8.412,
+     "end": 8.572
+    },
+    {
+     "w": "write",
+     "start": 8.572,
+     "end": 8.812
+    },
+    {
+     "w": "down",
+     "start": 8.812,
+     "end": 9.152
+    },
+    {
+     "w": "what",
+     "start": 9.152,
+     "end": 9.452
+    },
+    {
+     "w": "the",
+     "start": 9.452,
+     "end": 9.672
+    },
+    {
+     "w": "agents",
+     "start": 9.672,
+     "end": 10.032
+    },
+    {
+     "w": "may",
+     "start": 10.032,
+     "end": 10.432
+    },
+    {
+     "w": "and",
+     "start": 10.432,
+     "end": 10.692
+    },
+    {
+     "w": "may",
+     "start": 10.692,
+     "end": 10.892
+    },
+    {
+     "w": "not",
+     "start": 10.892,
+     "end": 11.092
+    },
+    {
+     "w": "do.",
+     "start": 11.092,
+     "end": 11.412
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "MCP servers connect GitHub and Azure DevOps, so agents can read the boards and the code.",
+   "start": 11.934,
+   "end": 19.289,
+   "words": [
+    {
+     "w": "MCP",
+     "start": 11.934,
+     "end": 12.554
+    },
+    {
+     "w": "servers",
+     "start": 12.554,
+     "end": 13.134
+    },
+    {
+     "w": "connect",
+     "start": 13.134,
+     "end": 13.674
+    },
+    {
+     "w": "GitHub",
+     "start": 13.674,
+     "end": 14.214
+    },
+    {
+     "w": "and",
+     "start": 14.214,
+     "end": 14.894
+    },
+    {
+     "w": "Azure",
+     "start": 14.894,
+     "end": 15.334
+    },
+    {
+     "w": "DevOps,",
+     "start": 15.334,
+     "end": 15.914
+    },
+    {
+     "w": "so",
+     "start": 15.914,
+     "end": 16.534
+    },
+    {
+     "w": "agents",
+     "start": 16.534,
+     "end": 16.954
+    },
+    {
+     "w": "can",
+     "start": 16.954,
+     "end": 17.334
+    },
+    {
+     "w": "read",
+     "start": 17.334,
+     "end": 17.614
+    },
+    {
+     "w": "the",
+     "start": 17.614,
+     "end": 17.834
+    },
+    {
+     "w": "boards",
+     "start": 17.834,
+     "end": 18.134
+    },
+    {
+     "w": "and",
+     "start": 18.134,
+     "end": 18.674
+    },
+    {
+     "w": "the",
+     "start": 18.674,
+     "end": 18.834
+    },
+    {
+     "w": "code.",
+     "start": 18.834,
+     "end": 19.074
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Then come the tracks: a branching strategy, branch rules that even Copilot must follow, Git hooks that check code on the way in, and moving repositories from Azure DevOps to GitHub.",
+   "start": 19.639,
+   "end": 31.905,
+   "words": [
+    {
+     "w": "Then",
+     "start": 19.639,
+     "end": 19.939
+    },
+    {
+     "w": "come",
+     "start": 19.939,
+     "end": 20.179
+    },
+    {
+     "w": "the",
+     "start": 20.179,
+     "end": 20.379
+    },
+    {
+     "w": "tracks:",
+     "start": 20.379,
+     "end": 20.699
+    },
+    {
+     "w": "a",
+     "start": 21.019,
+     "end": 21.139
+    },
+    {
+     "w": "branching",
+     "start": 21.139,
+     "end": 21.459
+    },
+    {
+     "w": "strategy,",
+     "start": 21.459,
+     "end": 22.179
+    },
+    {
+     "w": "branch",
+     "start": 22.919,
+     "end": 23.159
+    },
+    {
+     "w": "rules",
+     "start": 23.159,
+     "end": 23.499
+    },
+    {
+     "w": "that",
+     "start": 23.499,
+     "end": 23.839
+    },
+    {
+     "w": "even",
+     "start": 23.839,
+     "end": 24.179
+    },
+    {
+     "w": "Copilot",
+     "start": 24.179,
+     "end": 24.779
+    },
+    {
+     "w": "must",
+     "start": 24.779,
+     "end": 25.039
+    },
+    {
+     "w": "follow,",
+     "start": 25.039,
+     "end": 25.499
+    },
+    {
+     "w": "Git",
+     "start": 26.159,
+     "end": 26.219
+    },
+    {
+     "w": "hooks",
+     "start": 26.219,
+     "end": 26.519
+    },
+    {
+     "w": "that",
+     "start": 26.519,
+     "end": 26.799
+    },
+    {
+     "w": "check",
+     "start": 26.799,
+     "end": 27.039
+    },
+    {
+     "w": "code",
+     "start": 27.039,
+     "end": 27.379
+    },
+    {
+     "w": "on",
+     "start": 27.379,
+     "end": 27.619
+    },
+    {
+     "w": "the",
+     "start": 27.619,
+     "end": 27.739
+    },
+    {
+     "w": "way",
+     "start": 27.739,
+     "end": 27.939
+    },
+    {
+     "w": "in,",
+     "start": 27.939,
+     "end": 28.259
+    },
+    {
+     "w": "and",
+     "start": 28.259,
+     "end": 28.839
+    },
+    {
+     "w": "moving",
+     "start": 28.839,
+     "end": 29.159
+    },
+    {
+     "w": "repositories",
+     "start": 29.159,
+     "end": 29.799
+    },
+    {
+     "w": "from",
+     "start": 29.799,
+     "end": 30.259
+    },
+    {
+     "w": "Azure",
+     "start": 30.259,
+     "end": 30.719
+    },
+    {
+     "w": "DevOps",
+     "start": 30.719,
+     "end": 31.139
+    },
+    {
+     "w": "to",
+     "start": 31.139,
+     "end": 31.439
+    },
+    {
+     "w": "GitHub.",
+     "start": 31.439,
+     "end": 31.699
+    }
+   ]
+  }
+ ]
+}
