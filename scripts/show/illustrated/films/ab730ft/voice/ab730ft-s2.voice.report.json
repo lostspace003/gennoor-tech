@@ -1,0 +1,40 @@
+{
+ "film": "ab730ft-s2",
+ "narration": "a2288f263bbf2888",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 3,
+  "l4": 3,
+  "l5": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Copilot keeps your company's information private and secure, inside your organisation.",
+   "heard": "Copilot keeps your company's information private and secure inside your organization.",
+   "words_off": 1
+  },
+  {
+   "line": "l3",
+   "text": "What it knows shapes what it says: your work, through Work IQ, the web, or the app you're in.",
+   "heard": "what it knows shapes what it says. Your work through WorkIQ, the web or the app you're in.",
+   "words_off": 2
+  },
+  {
+   "line": "l4",
+   "text": "You learn when to chat, when to call an agent, and when to hand a whole job to Copilot Cowork.",
+   "heard": "You learn when to chat, when to call an agent and when to hand a whole job to co -pilot co -work.",
+   "words_off": 4
+  }
+ ]
+}
