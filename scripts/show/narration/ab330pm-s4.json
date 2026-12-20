@@ -1,0 +1,26 @@
+{
+ "film": "ab330pm-s4",
+ "about": "ab330pm illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the bazaar: selling."
+  },
+  {
+   "id": "l2",
+   "text": "Order promising tells customers when they'll really receive their goods, unified pricing sets the price, and quotes become orders, reservations and, sometimes, returns."
+  },
+  {
+   "id": "l3",
+   "text": "Even sales between your own companies are handled."
+  }
+ ]
+}

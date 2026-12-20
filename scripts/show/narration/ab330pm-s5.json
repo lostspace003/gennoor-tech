@@ -1,0 +1,22 @@
+{
+ "film": "ab330pm-s5",
+ "about": "ab330pm illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And behind it all, the craft."
+  },
+  {
+   "id": "l2",
+   "text": "Products, variants, bills of materials and costs are defined, master planning works out what to make or buy, and the workshop floor runs production orders and subcontracting."
+  }
+ ]
+}

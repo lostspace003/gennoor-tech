@@ -1,0 +1,101 @@
+{
+ "style": "Persian miniature painting: flat perspective, fine detailed brushwork, rich lapis blue, vermilion, turquoise, saffron and gold leaf, ornate patterns on clothes and buildings, elegant and jewel-like. Absolutely no text, no letters, no calligraphy, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_garden",
+   "size": "1536x1024",
+   "prompt": "A serene landscape in the miniature style: a pale golden sky, rolling pink and turquoise hills, slender cypress trees and flowering shrubs at the edges, a path winding through, the middle open. A wide scene that fills the whole picture edge to edge."
+  },
+  {
+   "id": "caravan",
+   "size": "1536x1024",
+   "prompt": "A small camel caravan walking in a line from left to right, loaded with bundles of silk, led by a traveller. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "merchant",
+   "size": "1024x1536",
+   "prompt": "A wise merchant woman in rich lapis and vermilion robes with gold patterns, full body, standing and facing the viewer, holding a bound ledger. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "market3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a buyer handing coins to a weaver; in the middle a scribe writing on a long scroll; on the right two merchants shaking hands warmly. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "buy3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a messenger holding out a rolled request; in the middle three merchants each holding up a bolt of cloth; on the right a sealed scroll tied with a ribbon. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "returns",
+   "size": "1024x1024",
+   "prompt": "A camel carrying a cracked jar back to a merchant, who opens his arms to receive it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "serai",
+   "size": "1536x1024",
+   "prompt": "A caravanserai courtyard with a fountain and rows of arched storerooms, each neatly stacked. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "porter",
+   "size": "1536x1024",
+   "prompt": "A porter with a small slate tablet checking bundles as camels are loaded in neat groups. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "crossdock",
+   "size": "1536x1024",
+   "prompt": "Goods passed straight from one camel to another through an open gateway, without stopping. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "counting",
+   "size": "1024x1024",
+   "prompt": "A scribe counting sacks with an abacus. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "quarantine",
+   "size": "1024x1024",
+   "prompt": "A small separate tent behind a rope, holding a few cracked jars. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bazaar",
+   "size": "1536x1024",
+   "prompt": "A lively bazaar stall with carpets, spices and lamps, a seller greeting a customer. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hourglass",
+   "size": "1024x1024",
+   "prompt": "A merchant pointing to an hourglass and a crescent moon, promising a day. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scales",
+   "size": "1024x1024",
+   "prompt": "Ornate brass scales with a pile of coins on one side and a bolt of silk on the other. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "twins",
+   "size": "1536x1024",
+   "prompt": "Two palaces facing each other across a little bridge, servants carrying goods from one to the other. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "workshop",
+   "size": "1536x1024",
+   "prompt": "A workshop of artisans: a weaver at a loom, a potter at a wheel, and a master with a plan scroll overseeing them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "pattern",
+   "size": "1024x1024",
+   "prompt": "A carpet design scroll with its parts laid out beside it: balls of coloured wool, tassels and a wooden frame. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "An ornate brass bell with engraved patterns. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "merchant_point",
+   "size": "1024x1536",
+   "editFrom": "merchant",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and robes, now gracefully pointing up and to the right with one hand, the ledger in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

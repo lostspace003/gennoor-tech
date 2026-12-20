@@ -1,0 +1,23 @@
+{
+ "film": "ab330pm-s1",
+ "about": "ab330pm illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Long ago, caravans carried silk and spice across whole continents: buying in one market, storing goods in caravanserais, and selling in another."
+  },
+  {
+   "id": "l2",
+   "text": "Running that journey today, in Dynamics 365 Supply Chain Management, is Microsoft's new exam A B three thirty, for the Supply Chain Management AI Consultant.",
+   "words": "Running that journey today, in Dynamics 365 Supply Chain Management, is Microsoft's new exam AB-330, for the Supply Chain Management AI Consultant."
+  }
+ ]
+}

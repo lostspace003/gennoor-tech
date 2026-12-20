@@ -1,0 +1,30 @@
+{
+ "film": "ab330pm-s3",
+ "about": "ab330pm illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, the caravanserai: the warehouse."
+  },
+  {
+   "id": "l2",
+   "text": "Sites, warehouses, zones and locations are laid out, and location rules say where each thing goes."
+  },
+  {
+   "id": "l3",
+   "text": "Goods are received on a mobile device, waves and loads are planned, cross docking passes goods straight through, and regular counts keep the stock honest."
+  },
+  {
+   "id": "l4",
+   "text": "And quality orders and quarantine keep anything faulty away from customers."
+  }
+ ]
+}
