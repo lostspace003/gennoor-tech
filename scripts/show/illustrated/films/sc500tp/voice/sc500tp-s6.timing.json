@@ -1,0 +1,268 @@
+{
+ "film": "sc500tp-s6",
+ "duration": 24.818,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's SC-500. It takes over from AZ-500, it leads to Microsoft's Cloud and AI Security Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "start": 0.25,
+   "end": 15.319,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 1.07
+    },
+    {
+     "w": "SC-500.",
+     "start": 1.178,
+     "end": 2.15
+    },
+    {
+     "w": "It",
+     "start": 3.23,
+     "end": 3.47
+    },
+    {
+     "w": "takes",
+     "start": 3.47,
+     "end": 3.69
+    },
+    {
+     "w": "over",
+     "start": 3.69,
+     "end": 4.13
+    },
+    {
+     "w": "from",
+     "start": 4.13,
+     "end": 4.39
+    },
+    {
+     "w": "AZ-500,",
+     "start": 4.485,
+     "end": 5.34
+    },
+    {
+     "w": "it",
+     "start": 6.29,
+     "end": 6.39
+    },
+    {
+     "w": "leads",
+     "start": 6.39,
+     "end": 6.71
+    },
+    {
+     "w": "to",
+     "start": 6.71,
+     "end": 7.01
+    },
+    {
+     "w": "Microsoft's",
+     "start": 7.01,
+     "end": 7.73
+    },
+    {
+     "w": "Cloud",
+     "start": 7.73,
+     "end": 8.01
+    },
+    {
+     "w": "and",
+     "start": 8.01,
+     "end": 8.43
+    },
+    {
+     "w": "AI",
+     "start": 8.43,
+     "end": 8.79
+    },
+    {
+     "w": "Security",
+     "start": 8.79,
+     "end": 9.17
+    },
+    {
+     "w": "Engineer",
+     "start": 9.17,
+     "end": 9.93
+    },
+    {
+     "w": "Associate",
+     "start": 9.93,
+     "end": 10.45
+    },
+    {
+     "w": "certification,",
+     "start": 10.45,
+     "end": 11.21
+    },
+    {
+     "w": "and",
+     "start": 12.11,
+     "end": 12.27
+    },
+    {
+     "w": "Microsoft's",
+     "start": 12.27,
+     "end": 12.99
+    },
+    {
+     "w": "official",
+     "start": 12.99,
+     "end": 13.29
+    },
+    {
+     "w": "course",
+     "start": 13.29,
+     "end": 13.79
+    },
+    {
+     "w": "runs",
+     "start": 13.79,
+     "end": 14.13
+    },
+    {
+     "w": "for",
+     "start": 14.13,
+     "end": 14.45
+    },
+    {
+     "w": "four",
+     "start": 14.45,
+     "end": 14.67
+    },
+    {
+     "w": "days.",
+     "start": 14.67,
+     "end": 14.99
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 15.669,
+   "end": 23.968,
+   "words": [
+    {
+     "w": "Our",
+     "start": 15.669,
+     "end": 15.929
+    },
+    {
+     "w": "full",
+     "start": 15.929,
+     "end": 16.229
+    },
+    {
+     "w": "course",
+     "start": 16.229,
+     "end": 16.609
+    },
+    {
+     "w": "on",
+     "start": 16.609,
+     "end": 16.869
+    },
+    {
+     "w": "it",
+     "start": 16.869,
+     "end": 17.049
+    },
+    {
+     "w": "is",
+     "start": 17.049,
+     "end": 17.269
+    },
+    {
+     "w": "coming",
+     "start": 17.269,
+     "end": 17.509
+    },
+    {
+     "w": "soon",
+     "start": 17.509,
+     "end": 17.909
+    },
+    {
+     "w": "on",
+     "start": 17.909,
+     "end": 18.249
+    },
+    {
+     "w": "our",
+     "start": 18.249,
+     "end": 18.509
+    },
+    {
+     "w": "YouTube",
+     "start": 18.509,
+     "end": 18.829
+    },
+    {
+     "w": "channel.",
+     "start": 18.829,
+     "end": 19.269
+    },
+    {
+     "w": "Subscribe,",
+     "start": 19.809,
+     "end": 20.169
+    },
+    {
+     "w": "stay",
+     "start": 20.589,
+     "end": 20.829
+    },
+    {
+     "w": "tuned,",
+     "start": 20.829,
+     "end": 21.129
+    },
+    {
+     "w": "and",
+     "start": 21.129,
+     "end": 21.589
+    },
+    {
+     "w": "hit",
+     "start": 21.589,
+     "end": 21.789
+    },
+    {
+     "w": "the",
+     "start": 21.789,
+     "end": 21.989
+    },
+    {
+     "w": "bell",
+     "start": 21.989,
+     "end": 22.209
+    },
+    {
+     "w": "icon",
+     "start": 22.209,
+     "end": 22.569
+    },
+    {
+     "w": "for",
+     "start": 22.569,
+     "end": 22.909
+    },
+    {
+     "w": "early",
+     "start": 22.909,
+     "end": 23.249
+    },
+    {
+     "w": "access.",
+     "start": 23.249,
+     "end": 23.669
+    }
+   ]
+  }
+ ]
+}

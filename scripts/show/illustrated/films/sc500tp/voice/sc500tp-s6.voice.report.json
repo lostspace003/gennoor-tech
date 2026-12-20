@@ -1,0 +1,25 @@
+{
+ "film": "sc500tp-s6",
+ "narration": "8d930bc98505bacb",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 1
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "That's SC-500. It takes over from AZ-500, it leads to Microsoft's Cloud and AI Security Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "heard": "that's SCC -500. It takes over from AZ -500, it leads to Microsoft's cloud and AI Security Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "words_off": 1
+  }
+ ]
+}
