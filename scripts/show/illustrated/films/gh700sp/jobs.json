@@ -1,0 +1,102 @@
+{
+ "style": "Elegant shadow-puppet silhouette art, like the cut-paper silhouette films of the 1920s: pure solid black silhouettes with intricate lace-like cut-out details and filigree, crisp clean edges, no grey, no colour, on a plain flat pure white background. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "conductor",
+   "size": "1024x1536",
+   "prompt": "A conductor in a tailcoat, full body, standing in profile facing right, baton raised elegantly, hair swept back. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "orchestra",
+   "size": "1536x1024",
+   "prompt": "A row of seated musicians in profile: a violinist, a cellist, a flautist and a trumpeter, playing together. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "robots",
+   "size": "1536x1024",
+   "prompt": "Three small robot musicians in profile, one playing a violin, one a horn and one a drum, made of gears and rivets. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "hall",
+   "size": "1536x1024",
+   "prompt": "The interior of a grand concert hall: arches, chandeliers, balconies and an empty stage, all as one ornate silhouette. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "score3",
+   "size": "1536x1024",
+   "prompt": "Three separate silhouettes in a row, evenly spaced: on the left a music stand holding sheet music; in the middle a bundle of letters tied with string; on the right a thick open book. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "models3",
+   "size": "1536x1024",
+   "prompt": "Three separate silhouettes in a row, evenly spaced: on the left a violin; in the middle a tall harp; on the right a big kettle drum. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "chest",
+   "size": "1024x1024",
+   "prompt": "A treasure chest with a heavy padlock and a small coin purse beside it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "gramophone",
+   "size": "1024x1024",
+   "prompt": "A gramophone with a big horn, with a stack of books feeding into it through a winding tube. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rehearse",
+   "size": "1536x1024",
+   "prompt": "A pianist at a grand piano in profile, with a small helper robot standing beside the piano turning the pages of the music. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tuning3",
+   "size": "1536x1024",
+   "prompt": "Three separate silhouettes in a row, evenly spaced: on the left a tuning fork with little sound waves; in the middle a hand with a small wrench fixing a violin; on the right a metronome. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "watch",
+   "size": "1024x1024",
+   "prompt": "An ornate pocket watch with its hands turning backwards, little curved arrows around it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "workshop",
+   "size": "1536x1024",
+   "prompt": "A craftsman at a workbench building a small robot musician, tools hanging on the wall behind. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "stairs",
+   "size": "1536x1024",
+   "prompt": "A long winding staircase made of steps, with little signposts at two forks along the way. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "scroll",
+   "size": "1536x1024",
+   "prompt": "A long scroll of music unrolling, with a small clock, a key and an envelope pinned along its edge. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "trigger3",
+   "size": "1536x1024",
+   "prompt": "Three separate silhouettes in a row, evenly spaced: on the left a hand pulling a bell rope; in the middle a small robot musician reading from a tall stack of books; on the right a small robot looking at itself in a mirror. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "modes3",
+   "size": "1536x1024",
+   "prompt": "Three separate silhouettes in a row, evenly spaced: on the left a small robot musician holding hands with a person; in the middle a small robot reading a long plan scroll; on the right a small robot playing alone on a pedestal. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "An ornate bell hanging from a curled iron bracket. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "conductor_stop",
+   "size": "1024x1536",
+   "editFrom": "conductor",
+   "prompt": "Show the very same silhouette character from this picture, exactly the same design and cut-out details, now holding up one open hand to stop the music, baton lowered. Full body, alone on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "conductor_point",
+   "size": "1024x1536",
+   "editFrom": "conductor",
+   "prompt": "Show the very same silhouette character from this picture, exactly the same design and cut-out details, now turned to face the viewer, pointing up and to the right with the baton, cheerful. Full body, alone on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

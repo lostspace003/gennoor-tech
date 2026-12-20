@@ -1,0 +1,30 @@
+{
+ "film": "gh700sp-s3",
+ "about": "gh700sp illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then, you rehearse with GitHub Copilot."
+  },
+  {
+   "id": "l2",
+   "text": "You pick a model, and call on it with mentions and slash commands, to explain, to fix, to test or to document."
+  },
+  {
+   "id": "l3",
+   "text": "Clear prompts say which data to use and what shape the answer takes, and checkpoints let you undo a wrong turn."
+  },
+  {
+   "id": "l4",
+   "text": "And you build custom agents of your own, with guardrails, and review what they did."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "film": "gh700sp-s2",
+ "about": "gh700sp illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, the concert hall."
+  },
+  {
+   "id": "l2",
+   "text": "Projects, issues, pull requests and wikis keep the work in order, so everyone plays from the same score."
+  },
+  {
+   "id": "l3",
+   "text": "You choose which model plays which part, connect the M C P servers that bring in more knowledge, and set the budget, the guardrails and the privacy rules.",
+   "words": "You choose which model plays which part, connect the MCP servers that bring in more knowledge, and set the budget, the guardrails and the privacy rules."
+  }
+ ]
+}

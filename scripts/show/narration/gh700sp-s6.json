@@ -1,0 +1,23 @@
+{
+ "film": "gh700sp-s6",
+ "about": "gh700sp illustrated course film, scene s6. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's G H seven hundred, a new exam, now in beta. It leads to GitHub's Agentic AI Business Professional certification, and Microsoft's official course, planned for January, runs for three days.",
+   "words": "That's GH-700, a new exam, now in beta. It leads to GitHub's Agentic AI Business Professional certification, and Microsoft's official course, planned for January, runs for three days."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}
