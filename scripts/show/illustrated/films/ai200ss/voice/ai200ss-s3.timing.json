@@ -1,0 +1,404 @@
+{
+ "film": "ai200ss-s3",
+ "duration": 37.773,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the station needs a memory that understands meaning.",
+   "start": 0.25,
+   "end": 4.748,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.63
+    },
+    {
+     "w": "the",
+     "start": 0.63,
+     "end": 1.01
+    },
+    {
+     "w": "station",
+     "start": 1.01,
+     "end": 1.37
+    },
+    {
+     "w": "needs",
+     "start": 1.37,
+     "end": 1.75
+    },
+    {
+     "w": "a",
+     "start": 1.75,
+     "end": 1.97
+    },
+    {
+     "w": "memory",
+     "start": 1.97,
+     "end": 2.29
+    },
+    {
+     "w": "that",
+     "start": 2.29,
+     "end": 3.03
+    },
+    {
+     "w": "understands",
+     "start": 3.03,
+     "end": 3.73
+    },
+    {
+     "w": "meaning.",
+     "start": 3.73,
+     "end": 4.45
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Embeddings turn words into points in space, and a vector search finds the nearest ones: in Azure Cosmos DB, or in PostgreSQL with pgvector.",
+   "start": 5.098,
+   "end": 17.393,
+   "words": [
+    {
+     "w": "Embeddings",
+     "start": 5.098,
+     "end": 5.818
+    },
+    {
+     "w": "turn",
+     "start": 5.818,
+     "end": 6.158
+    },
+    {
+     "w": "words",
+     "start": 6.158,
+     "end": 6.598
+    },
+    {
+     "w": "into",
+     "start": 6.598,
+     "end": 7.058
+    },
+    {
+     "w": "points",
+     "start": 7.058,
+     "end": 7.378
+    },
+    {
+     "w": "in",
+     "start": 7.378,
+     "end": 7.658
+    },
+    {
+     "w": "space,",
+     "start": 7.658,
+     "end": 8.018
+    },
+    {
+     "w": "and",
+     "start": 8.398,
+     "end": 8.658
+    },
+    {
+     "w": "a",
+     "start": 8.658,
+     "end": 8.838
+    },
+    {
+     "w": "vector",
+     "start": 8.838,
+     "end": 9.118
+    },
+    {
+     "w": "search",
+     "start": 9.118,
+     "end": 9.578
+    },
+    {
+     "w": "finds",
+     "start": 9.578,
+     "end": 10.038
+    },
+    {
+     "w": "the",
+     "start": 10.038,
+     "end": 10.318
+    },
+    {
+     "w": "nearest",
+     "start": 10.318,
+     "end": 10.718
+    },
+    {
+     "w": "ones:",
+     "start": 10.718,
+     "end": 11.198
+    },
+    {
+     "w": "in",
+     "start": 11.198,
+     "end": 11.878
+    },
+    {
+     "w": "Azure",
+     "start": 11.878,
+     "end": 12.358
+    },
+    {
+     "w": "Cosmos",
+     "start": 12.358,
+     "end": 12.978
+    },
+    {
+     "w": "DB,",
+     "start": 12.978,
+     "end": 13.598
+    },
+    {
+     "w": "or",
+     "start": 13.598,
+     "end": 14.258
+    },
+    {
+     "w": "in",
+     "start": 14.258,
+     "end": 14.538
+    },
+    {
+     "w": "PostgreSQL",
+     "start": 14.538,
+     "end": 15.498
+    },
+    {
+     "w": "with",
+     "start": 15.498,
+     "end": 16.278
+    },
+    {
+     "w": "pgvector.",
+     "start": 16.334,
+     "end": 16.835
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "That's how an app looks things up before it answers, the pattern called RAG.",
+   "start": 17.743,
+   "end": 24.129,
+   "words": [
+    {
+     "w": "That's",
+     "start": 17.743,
+     "end": 18.143
+    },
+    {
+     "w": "how",
+     "start": 18.143,
+     "end": 18.483
+    },
+    {
+     "w": "an",
+     "start": 18.483,
+     "end": 18.823
+    },
+    {
+     "w": "app",
+     "start": 18.823,
+     "end": 19.163
+    },
+    {
+     "w": "looks",
+     "start": 19.163,
+     "end": 19.583
+    },
+    {
+     "w": "things",
+     "start": 19.583,
+     "end": 19.903
+    },
+    {
+     "w": "up",
+     "start": 19.903,
+     "end": 20.243
+    },
+    {
+     "w": "before",
+     "start": 20.243,
+     "end": 20.703
+    },
+    {
+     "w": "it",
+     "start": 20.703,
+     "end": 20.923
+    },
+    {
+     "w": "answers,",
+     "start": 20.923,
+     "end": 21.403
+    },
+    {
+     "w": "the",
+     "start": 22.163,
+     "end": 22.403
+    },
+    {
+     "w": "pattern",
+     "start": 22.403,
+     "end": 22.763
+    },
+    {
+     "w": "called",
+     "start": 22.763,
+     "end": 23.303
+    },
+    {
+     "w": "RAG.",
+     "start": 23.303,
+     "end": 23.783
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "A change feed spots every new or updated item as it arrives, and Azure Managed Redis keeps the hottest answers close at hand, until they expire.",
+   "start": 24.479,
+   "end": 36.923,
+   "words": [
+    {
+     "w": "A",
+     "start": 24.479,
+     "end": 24.679
+    },
+    {
+     "w": "change",
+     "start": 24.679,
+     "end": 25.079
+    },
+    {
+     "w": "feed",
+     "start": 25.079,
+     "end": 25.539
+    },
+    {
+     "w": "spots",
+     "start": 25.539,
+     "end": 26.219
+    },
+    {
+     "w": "every",
+     "start": 26.219,
+     "end": 26.819
+    },
+    {
+     "w": "new",
+     "start": 26.819,
+     "end": 27.179
+    },
+    {
+     "w": "or",
+     "start": 27.179,
+     "end": 27.439
+    },
+    {
+     "w": "updated",
+     "start": 27.439,
+     "end": 27.919
+    },
+    {
+     "w": "item",
+     "start": 27.919,
+     "end": 28.499
+    },
+    {
+     "w": "as",
+     "start": 28.499,
+     "end": 29.159
+    },
+    {
+     "w": "it",
+     "start": 29.159,
+     "end": 29.439
+    },
+    {
+     "w": "arrives,",
+     "start": 29.439,
+     "end": 29.879
+    },
+    {
+     "w": "and",
+     "start": 29.879,
+     "end": 30.499
+    },
+    {
+     "w": "Azure",
+     "start": 30.499,
+     "end": 30.959
+    },
+    {
+     "w": "Managed",
+     "start": 30.959,
+     "end": 31.539
+    },
+    {
+     "w": "Redis",
+     "start": 31.539,
+     "end": 32.179
+    },
+    {
+     "w": "keeps",
+     "start": 32.179,
+     "end": 32.719
+    },
+    {
+     "w": "the",
+     "start": 32.719,
+     "end": 33.039
+    },
+    {
+     "w": "hottest",
+     "start": 33.039,
+     "end": 33.359
+    },
+    {
+     "w": "answers",
+     "start": 33.359,
+     "end": 33.979
+    },
+    {
+     "w": "close",
+     "start": 33.979,
+     "end": 34.659
+    },
+    {
+     "w": "at",
+     "start": 34.659,
+     "end": 34.899
+    },
+    {
+     "w": "hand,",
+     "start": 34.899,
+     "end": 35.379
+    },
+    {
+     "w": "until",
+     "start": 35.379,
+     "end": 35.899
+    },
+    {
+     "w": "they",
+     "start": 35.899,
+     "end": 36.139
+    },
+    {
+     "w": "expire.",
+     "start": 36.139,
+     "end": 36.639
+    }
+   ]
+  }
+ ]
+}
