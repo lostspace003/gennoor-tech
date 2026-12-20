@@ -1,0 +1,21 @@
+{
+ "film": "ab731mp-s2",
+ "narration": "a85bc487aff3bc5e",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 1,
+  "l5": 3
+ },
+ "imperfect": []
+}
