@@ -1,0 +1,1624 @@
+{
+ "film": "course-ai200",
+ "duration": 158.873,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture an AI app that looked great in the demo, and then real users arrived: thousands of requests, documents to search, and messages piling up.",
+   "start": 0.7,
+   "end": 11.246,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.1
+    },
+    {
+     "w": "an",
+     "start": 1.1,
+     "end": 1.44
+    },
+    {
+     "w": "AI",
+     "start": 1.44,
+     "end": 1.8
+    },
+    {
+     "w": "app",
+     "start": 1.8,
+     "end": 2.16
+    },
+    {
+     "w": "that",
+     "start": 2.16,
+     "end": 2.36
+    },
+    {
+     "w": "looked",
+     "start": 2.36,
+     "end": 2.66
+    },
+    {
+     "w": "great",
+     "start": 2.66,
+     "end": 3.08
+    },
+    {
+     "w": "in",
+     "start": 3.08,
+     "end": 3.38
+    },
+    {
+     "w": "the",
+     "start": 3.38,
+     "end": 3.48
+    },
+    {
+     "w": "demo,",
+     "start": 3.48,
+     "end": 3.8
+    },
+    {
+     "w": "and",
+     "start": 3.8,
+     "end": 4.4
+    },
+    {
+     "w": "then",
+     "start": 4.4,
+     "end": 4.64
+    },
+    {
+     "w": "real",
+     "start": 4.64,
+     "end": 5.04
+    },
+    {
+     "w": "users",
+     "start": 5.04,
+     "end": 5.54
+    },
+    {
+     "w": "arrived:",
+     "start": 5.54,
+     "end": 6.14
+    },
+    {
+     "w": "thousands",
+     "start": 6.64,
+     "end": 6.86
+    },
+    {
+     "w": "of",
+     "start": 6.86,
+     "end": 7.2
+    },
+    {
+     "w": "requests,",
+     "start": 7.2,
+     "end": 7.7
+    },
+    {
+     "w": "documents",
+     "start": 8.32,
+     "end": 8.64
+    },
+    {
+     "w": "to",
+     "start": 8.64,
+     "end": 9.0
+    },
+    {
+     "w": "search,",
+     "start": 9.0,
+     "end": 9.36
+    },
+    {
+     "w": "and",
+     "start": 9.36,
+     "end": 9.96
+    },
+    {
+     "w": "messages",
+     "start": 9.96,
+     "end": 10.48
+    },
+    {
+     "w": "piling",
+     "start": 10.48,
+     "end": 10.84
+    },
+    {
+     "w": "up.",
+     "start": 10.84,
+     "end": 11.16
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Behind every smart answer sits a cloud back end, with containers, databases full of vectors, queues and events, secrets, and logs.",
+   "start": 11.596,
+   "end": 21.679,
+   "words": [
+    {
+     "w": "Behind",
+     "start": 11.596,
+     "end": 11.996
+    },
+    {
+     "w": "every",
+     "start": 11.996,
+     "end": 12.616
+    },
+    {
+     "w": "smart",
+     "start": 12.616,
+     "end": 12.996
+    },
+    {
+     "w": "answer",
+     "start": 12.996,
+     "end": 13.476
+    },
+    {
+     "w": "sits",
+     "start": 13.476,
+     "end": 13.836
+    },
+    {
+     "w": "a",
+     "start": 13.836,
+     "end": 14.096
+    },
+    {
+     "w": "cloud",
+     "start": 14.096,
+     "end": 14.256
+    },
+    {
+     "w": "back",
+     "start": 14.256,
+     "end": 14.616
+    },
+    {
+     "w": "end,",
+     "start": 14.616,
+     "end": 15.036
+    },
+    {
+     "w": "with",
+     "start": 15.036,
+     "end": 15.676
+    },
+    {
+     "w": "containers,",
+     "start": 15.676,
+     "end": 16.296
+    },
+    {
+     "w": "databases",
+     "start": 16.816,
+     "end": 17.216
+    },
+    {
+     "w": "full",
+     "start": 17.216,
+     "end": 17.716
+    },
+    {
+     "w": "of",
+     "start": 17.716,
+     "end": 17.916
+    },
+    {
+     "w": "vectors,",
+     "start": 17.916,
+     "end": 18.316
+    },
+    {
+     "w": "queues",
+     "start": 18.816,
+     "end": 19.036
+    },
+    {
+     "w": "and",
+     "start": 19.036,
+     "end": 19.456
+    },
+    {
+     "w": "events,",
+     "start": 19.456,
+     "end": 19.836
+    },
+    {
+     "w": "secrets,",
+     "start": 20.316,
+     "end": 20.596
+    },
+    {
+     "w": "and",
+     "start": 20.596,
+     "end": 21.076
+    },
+    {
+     "w": "logs.",
+     "start": 21.076,
+     "end": 21.336
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Building that back end is the developer's job, and Microsoft's exam AI-200 is built for it.",
+   "start": 22.029,
+   "end": 30.658,
+   "words": [
+    {
+     "w": "Building",
+     "start": 22.029,
+     "end": 22.429
+    },
+    {
+     "w": "that",
+     "start": 22.429,
+     "end": 22.749
+    },
+    {
+     "w": "back",
+     "start": 22.749,
+     "end": 23.229
+    },
+    {
+     "w": "end",
+     "start": 23.229,
+     "end": 23.709
+    },
+    {
+     "w": "is",
+     "start": 23.709,
+     "end": 24.229
+    },
+    {
+     "w": "the",
+     "start": 24.229,
+     "end": 24.429
+    },
+    {
+     "w": "developer's",
+     "start": 24.429,
+     "end": 25.149
+    },
+    {
+     "w": "job,",
+     "start": 25.149,
+     "end": 25.469
+    },
+    {
+     "w": "and",
+     "start": 25.469,
+     "end": 26.189
+    },
+    {
+     "w": "Microsoft's",
+     "start": 26.189,
+     "end": 27.009
+    },
+    {
+     "w": "exam",
+     "start": 27.009,
+     "end": 27.509
+    },
+    {
+     "w": "AI-200",
+     "start": 27.588,
+     "end": 28.299
+    },
+    {
+     "w": "is",
+     "start": 29.089,
+     "end": 29.609
+    },
+    {
+     "w": "built",
+     "start": 29.609,
+     "end": 29.909
+    },
+    {
+     "w": "for",
+     "start": 29.909,
+     "end": 30.269
+    },
+    {
+     "w": "it.",
+     "start": 30.269,
+     "end": 30.549
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say an AI app is just a call to a model.",
+   "start": 31.458,
+   "end": 34.918,
+   "words": [
+    {
+     "w": "People",
+     "start": 31.458,
+     "end": 31.738
+    },
+    {
+     "w": "say",
+     "start": 31.738,
+     "end": 32.078
+    },
+    {
+     "w": "an",
+     "start": 32.078,
+     "end": 32.398
+    },
+    {
+     "w": "AI",
+     "start": 32.398,
+     "end": 32.818
+    },
+    {
+     "w": "app",
+     "start": 32.818,
+     "end": 33.118
+    },
+    {
+     "w": "is",
+     "start": 33.118,
+     "end": 33.398
+    },
+    {
+     "w": "just",
+     "start": 33.398,
+     "end": 33.638
+    },
+    {
+     "w": "a",
+     "start": 33.638,
+     "end": 33.858
+    },
+    {
+     "w": "call",
+     "start": 33.858,
+     "end": 34.058
+    },
+    {
+     "w": "to",
+     "start": 34.058,
+     "end": 34.298
+    },
+    {
+     "w": "a",
+     "start": 34.298,
+     "end": 34.418
+    },
+    {
+     "w": "model.",
+     "start": 34.418,
+     "end": 34.698
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries four pieces: containers, data and vectors, connected services, and security and monitoring.",
+   "start": 35.268,
+   "end": 44.631,
+   "words": [
+    {
+     "w": "In",
+     "start": 35.268,
+     "end": 35.488
+    },
+    {
+     "w": "reality,",
+     "start": 35.488,
+     "end": 35.908
+    },
+    {
+     "w": "it",
+     "start": 36.488,
+     "end": 36.648
+    },
+    {
+     "w": "carries",
+     "start": 36.648,
+     "end": 36.968
+    },
+    {
+     "w": "four",
+     "start": 36.968,
+     "end": 37.328
+    },
+    {
+     "w": "pieces:",
+     "start": 37.328,
+     "end": 37.828
+    },
+    {
+     "w": "containers,",
+     "start": 38.568,
+     "end": 38.768
+    },
+    {
+     "w": "data",
+     "start": 39.428,
+     "end": 39.668
+    },
+    {
+     "w": "and",
+     "start": 39.668,
+     "end": 40.188
+    },
+    {
+     "w": "vectors,",
+     "start": 40.188,
+     "end": 40.708
+    },
+    {
+     "w": "connected",
+     "start": 41.348,
+     "end": 41.568
+    },
+    {
+     "w": "services,",
+     "start": 41.568,
+     "end": 42.188
+    },
+    {
+     "w": "and",
+     "start": 42.908,
+     "end": 42.968
+    },
+    {
+     "w": "security",
+     "start": 42.968,
+     "end": 43.428
+    },
+    {
+     "w": "and",
+     "start": 43.428,
+     "end": 44.028
+    },
+    {
+     "w": "monitoring.",
+     "start": 44.028,
+     "end": 44.408
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with containers: building and versioning images in Azure Container Registry, running apps on Azure Container Apps with event driven scaling from KEDA, and on Azure Kubernetes Service.",
+   "start": 45.431,
+   "end": 61.768,
+   "words": [
+    {
+     "w": "It",
+     "start": 45.431,
+     "end": 45.611
+    },
+    {
+     "w": "starts",
+     "start": 45.611,
+     "end": 45.991
+    },
+    {
+     "w": "with",
+     "start": 45.991,
+     "end": 46.411
+    },
+    {
+     "w": "containers:",
+     "start": 46.411,
+     "end": 46.971
+    },
+    {
+     "w": "building",
+     "start": 47.531,
+     "end": 47.851
+    },
+    {
+     "w": "and",
+     "start": 48.471,
+     "end": 48.611
+    },
+    {
+     "w": "versioning",
+     "start": 48.611,
+     "end": 49.311
+    },
+    {
+     "w": "images",
+     "start": 49.311,
+     "end": 49.631
+    },
+    {
+     "w": "in",
+     "start": 49.631,
+     "end": 50.151
+    },
+    {
+     "w": "Azure",
+     "start": 50.151,
+     "end": 50.631
+    },
+    {
+     "w": "Container",
+     "start": 50.631,
+     "end": 51.151
+    },
+    {
+     "w": "Registry,",
+     "start": 51.151,
+     "end": 51.851
+    },
+    {
+     "w": "running",
+     "start": 52.371,
+     "end": 52.731
+    },
+    {
+     "w": "apps",
+     "start": 52.731,
+     "end": 53.151
+    },
+    {
+     "w": "on",
+     "start": 53.151,
+     "end": 53.611
+    },
+    {
+     "w": "Azure",
+     "start": 53.611,
+     "end": 54.091
+    },
+    {
+     "w": "Container",
+     "start": 54.091,
+     "end": 54.591
+    },
+    {
+     "w": "Apps",
+     "start": 55.811,
+     "end": 56.131
+    },
+    {
+     "w": "with",
+     "start": 56.131,
+     "end": 56.511
+    },
+    {
+     "w": "event",
+     "start": 56.511,
+     "end": 56.951
+    },
+    {
+     "w": "driven",
+     "start": 56.951,
+     "end": 57.231
+    },
+    {
+     "w": "scaling",
+     "start": 57.231,
+     "end": 57.831
+    },
+    {
+     "w": "from",
+     "start": 57.831,
+     "end": 58.311
+    },
+    {
+     "w": "KEDA,",
+     "start": 58.311,
+     "end": 58.831
+    },
+    {
+     "w": "and",
+     "start": 58.831,
+     "end": 59.571
+    },
+    {
+     "w": "on",
+     "start": 59.571,
+     "end": 59.871
+    },
+    {
+     "w": "Azure",
+     "start": 59.871,
+     "end": 60.371
+    },
+    {
+     "w": "Kubernetes",
+     "start": 60.371,
+     "end": 61.031
+    },
+    {
+     "w": "Service.",
+     "start": 61.031,
+     "end": 61.311
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the data that AI needs: storing embeddings and running vector search in Azure Cosmos DB, reacting to changes with the change feed, retrieval in PostgreSQL with pg vector, and caching and vectors in Azure Managed Redis.",
+   "start": 62.568,
+   "end": 82.257,
+   "words": [
+    {
+     "w": "Then",
+     "start": 62.568,
+     "end": 62.868
+    },
+    {
+     "w": "the",
+     "start": 62.868,
+     "end": 63.088
+    },
+    {
+     "w": "data",
+     "start": 63.088,
+     "end": 63.408
+    },
+    {
+     "w": "that",
+     "start": 63.408,
+     "end": 63.968
+    },
+    {
+     "w": "AI",
+     "start": 63.968,
+     "end": 64.368
+    },
+    {
+     "w": "needs:",
+     "start": 64.368,
+     "end": 64.868
+    },
+    {
+     "w": "storing",
+     "start": 65.248,
+     "end": 65.668
+    },
+    {
+     "w": "embeddings",
+     "start": 65.668,
+     "end": 66.388
+    },
+    {
+     "w": "and",
+     "start": 66.388,
+     "end": 66.948
+    },
+    {
+     "w": "running",
+     "start": 66.948,
+     "end": 67.268
+    },
+    {
+     "w": "vector",
+     "start": 67.268,
+     "end": 67.668
+    },
+    {
+     "w": "search",
+     "start": 67.668,
+     "end": 68.008
+    },
+    {
+     "w": "in",
+     "start": 68.008,
+     "end": 68.748
+    },
+    {
+     "w": "Azure",
+     "start": 68.748,
+     "end": 69.168
+    },
+    {
+     "w": "Cosmos",
+     "start": 69.168,
+     "end": 69.608
+    },
+    {
+     "w": "DB,",
+     "start": 69.608,
+     "end": 70.148
+    },
+    {
+     "w": "reacting",
+     "start": 70.968,
+     "end": 71.488
+    },
+    {
+     "w": "to",
+     "start": 71.488,
+     "end": 71.848
+    },
+    {
+     "w": "changes",
+     "start": 71.848,
+     "end": 72.168
+    },
+    {
+     "w": "with",
+     "start": 72.168,
+     "end": 72.588
+    },
+    {
+     "w": "the",
+     "start": 72.588,
+     "end": 72.728
+    },
+    {
+     "w": "change",
+     "start": 72.728,
+     "end": 72.988
+    },
+    {
+     "w": "feed,",
+     "start": 72.988,
+     "end": 73.388
+    },
+    {
+     "w": "retrieval",
+     "start": 74.348,
+     "end": 74.648
+    },
+    {
+     "w": "in",
+     "start": 74.648,
+     "end": 75.148
+    },
+    {
+     "w": "PostgreSQL",
+     "start": 75.148,
+     "end": 75.828
+    },
+    {
+     "w": "with",
+     "start": 75.828,
+     "end": 76.988
+    },
+    {
+     "w": "pg",
+     "start": 76.988,
+     "end": 77.348
+    },
+    {
+     "w": "vector,",
+     "start": 77.348,
+     "end": 77.668
+    },
+    {
+     "w": "and",
+     "start": 78.708,
+     "end": 79.008
+    },
+    {
+     "w": "caching",
+     "start": 79.008,
+     "end": 79.388
+    },
+    {
+     "w": "and",
+     "start": 79.388,
+     "end": 79.808
+    },
+    {
+     "w": "vectors",
+     "start": 79.808,
+     "end": 80.248
+    },
+    {
+     "w": "in",
+     "start": 80.248,
+     "end": 80.608
+    },
+    {
+     "w": "Azure",
+     "start": 80.608,
+     "end": 81.028
+    },
+    {
+     "w": "Managed",
+     "start": 81.028,
+     "end": 81.548
+    },
+    {
+     "w": "Redis.",
+     "start": 81.548,
+     "end": 82.068
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Next, the parts that talk to each other: Azure Service Bus queues and topics, event driven workflows with Azure Event Grid, and serverless APIs with Azure Functions, triggers and bindings.",
+   "start": 83.057,
+   "end": 98.504,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 83.057,
+     "end": 83.517
+    },
+    {
+     "w": "the",
+     "start": 83.937,
+     "end": 84.077
+    },
+    {
+     "w": "parts",
+     "start": 84.077,
+     "end": 84.397
+    },
+    {
+     "w": "that",
+     "start": 84.397,
+     "end": 84.697
+    },
+    {
+     "w": "talk",
+     "start": 84.697,
+     "end": 84.957
+    },
+    {
+     "w": "to",
+     "start": 84.957,
+     "end": 85.197
+    },
+    {
+     "w": "each",
+     "start": 85.197,
+     "end": 85.457
+    },
+    {
+     "w": "other:",
+     "start": 85.457,
+     "end": 85.757
+    },
+    {
+     "w": "Azure",
+     "start": 86.457,
+     "end": 86.457
+    },
+    {
+     "w": "Service",
+     "start": 86.457,
+     "end": 86.957
+    },
+    {
+     "w": "Bus",
+     "start": 86.957,
+     "end": 87.257
+    },
+    {
+     "w": "queues",
+     "start": 87.257,
+     "end": 87.637
+    },
+    {
+     "w": "and",
+     "start": 87.637,
+     "end": 88.057
+    },
+    {
+     "w": "topics,",
+     "start": 88.057,
+     "end": 88.477
+    },
+    {
+     "w": "event",
+     "start": 89.077,
+     "end": 89.297
+    },
+    {
+     "w": "driven",
+     "start": 89.297,
+     "end": 89.637
+    },
+    {
+     "w": "workflows",
+     "start": 89.637,
+     "end": 90.477
+    },
+    {
+     "w": "with",
+     "start": 90.477,
+     "end": 91.117
+    },
+    {
+     "w": "Azure",
+     "start": 91.117,
+     "end": 91.577
+    },
+    {
+     "w": "Event",
+     "start": 91.577,
+     "end": 92.037
+    },
+    {
+     "w": "Grid,",
+     "start": 92.037,
+     "end": 92.357
+    },
+    {
+     "w": "and",
+     "start": 92.937,
+     "end": 93.177
+    },
+    {
+     "w": "serverless",
+     "start": 93.177,
+     "end": 93.797
+    },
+    {
+     "w": "APIs",
+     "start": 93.797,
+     "end": 94.397
+    },
+    {
+     "w": "with",
+     "start": 94.397,
+     "end": 95.137
+    },
+    {
+     "w": "Azure",
+     "start": 95.137,
+     "end": 95.517
+    },
+    {
+     "w": "Functions,",
+     "start": 95.517,
+     "end": 96.037
+    },
+    {
+     "w": "triggers",
+     "start": 96.777,
+     "end": 97.237
+    },
+    {
+     "w": "and",
+     "start": 97.577,
+     "end": 97.697
+    },
+    {
+     "w": "bindings.",
+     "start": 97.697,
+     "end": 98.237
+    }
+   ]
+  },
+  {
+   "id": "a4l1",
+   "text": "And keeping it safe and visible: secrets in Azure Key Vault, settings in Azure App Configuration, tracing with OpenTelemetry, and K Q L queries to read the logs.",
+   "start": 99.304,
+   "end": 111.369,
+   "words": [
+    {
+     "w": "And",
+     "start": 99.304,
+     "end": 99.544
+    },
+    {
+     "w": "keeping",
+     "start": 99.544,
+     "end": 99.824
+    },
+    {
+     "w": "it",
+     "start": 99.824,
+     "end": 100.104
+    },
+    {
+     "w": "safe",
+     "start": 100.104,
+     "end": 100.344
+    },
+    {
+     "w": "and",
+     "start": 100.344,
+     "end": 100.604
+    },
+    {
+     "w": "visible:",
+     "start": 100.604,
+     "end": 101.024
+    },
+    {
+     "w": "secrets",
+     "start": 101.724,
+     "end": 101.904
+    },
+    {
+     "w": "in",
+     "start": 101.904,
+     "end": 102.204
+    },
+    {
+     "w": "Azure",
+     "start": 102.204,
+     "end": 102.584
+    },
+    {
+     "w": "Key",
+     "start": 102.584,
+     "end": 102.864
+    },
+    {
+     "w": "Vault,",
+     "start": 102.864,
+     "end": 103.224
+    },
+    {
+     "w": "settings",
+     "start": 103.884,
+     "end": 104.004
+    },
+    {
+     "w": "in",
+     "start": 104.004,
+     "end": 104.344
+    },
+    {
+     "w": "Azure",
+     "start": 104.344,
+     "end": 104.744
+    },
+    {
+     "w": "App",
+     "start": 104.744,
+     "end": 105.004
+    },
+    {
+     "w": "Configuration,",
+     "start": 105.004,
+     "end": 105.704
+    },
+    {
+     "w": "tracing",
+     "start": 106.624,
+     "end": 106.844
+    },
+    {
+     "w": "with",
+     "start": 106.844,
+     "end": 107.084
+    },
+    {
+     "w": "OpenTelemetry,",
+     "start": 107.084,
+     "end": 108.124
+    },
+    {
+     "w": "and",
+     "start": 108.924,
+     "end": 109.004
+    },
+    {
+     "w": "K",
+     "start": 109.02,
+     "end": 109.164
+    },
+    {
+     "w": "Q",
+     "start": 109.18,
+     "end": 109.324
+    },
+    {
+     "w": "L",
+     "start": 109.34,
+     "end": 109.484
+    },
+    {
+     "w": "queries",
+     "start": 109.644,
+     "end": 110.124
+    },
+    {
+     "w": "to",
+     "start": 110.124,
+     "end": 110.444
+    },
+    {
+     "w": "read",
+     "start": 110.444,
+     "end": 110.644
+    },
+    {
+     "w": "the",
+     "start": 110.644,
+     "end": 110.844
+    },
+    {
+     "w": "logs.",
+     "start": 110.844,
+     "end": 111.064
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I two hundred: Developing AI Cloud Solutions on Azure.",
+   "start": 112.169,
+   "end": 118.456,
+   "words": [
+    {
+     "w": "The",
+     "start": 112.169,
+     "end": 112.409
+    },
+    {
+     "w": "exam",
+     "start": 112.409,
+     "end": 112.809
+    },
+    {
+     "w": "is",
+     "start": 112.809,
+     "end": 113.349
+    },
+    {
+     "w": "A",
+     "start": 113.39,
+     "end": 113.757
+    },
+    {
+     "w": "I",
+     "start": 113.798,
+     "end": 114.165
+    },
+    {
+     "w": "two",
+     "start": 114.206,
+     "end": 114.573
+    },
+    {
+     "w": "hundred:",
+     "start": 114.614,
+     "end": 114.981
+    },
+    {
+     "w": "Developing",
+     "start": 115.389,
+     "end": 115.989
+    },
+    {
+     "w": "AI",
+     "start": 115.989,
+     "end": 116.369
+    },
+    {
+     "w": "Cloud",
+     "start": 116.369,
+     "end": 116.689
+    },
+    {
+     "w": "Solutions",
+     "start": 116.689,
+     "end": 117.229
+    },
+    {
+     "w": "on",
+     "start": 117.229,
+     "end": 117.869
+    },
+    {
+     "w": "Azure.",
+     "start": 117.869,
+     "end": 118.249
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Azure AI Cloud Developer Associate certification, the successor to the Azure developer certification.",
+   "start": 118.806,
+   "end": 127.711,
+   "words": [
+    {
+     "w": "It",
+     "start": 118.806,
+     "end": 118.986
+    },
+    {
+     "w": "leads",
+     "start": 118.986,
+     "end": 119.286
+    },
+    {
+     "w": "to",
+     "start": 119.286,
+     "end": 119.586
+    },
+    {
+     "w": "Microsoft's",
+     "start": 119.586,
+     "end": 120.466
+    },
+    {
+     "w": "Azure",
+     "start": 120.466,
+     "end": 120.846
+    },
+    {
+     "w": "AI",
+     "start": 120.846,
+     "end": 121.346
+    },
+    {
+     "w": "Cloud",
+     "start": 121.346,
+     "end": 121.666
+    },
+    {
+     "w": "Developer",
+     "start": 121.666,
+     "end": 122.246
+    },
+    {
+     "w": "Associate",
+     "start": 122.246,
+     "end": 122.866
+    },
+    {
+     "w": "certification,",
+     "start": 122.866,
+     "end": 123.886
+    },
+    {
+     "w": "the",
+     "start": 124.466,
+     "end": 124.546
+    },
+    {
+     "w": "successor",
+     "start": 124.546,
+     "end": 124.986
+    },
+    {
+     "w": "to",
+     "start": 124.986,
+     "end": 125.606
+    },
+    {
+     "w": "the",
+     "start": 125.606,
+     "end": 125.746
+    },
+    {
+     "w": "Azure",
+     "start": 125.746,
+     "end": 126.226
+    },
+    {
+     "w": "developer",
+     "start": 126.226,
+     "end": 126.666
+    },
+    {
+     "w": "certification.",
+     "start": 126.666,
+     "end": 127.246
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for five days.",
+   "start": 128.061,
+   "end": 132.088,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 128.061,
+     "end": 129.221
+    },
+    {
+     "w": "official",
+     "start": 129.221,
+     "end": 129.301
+    },
+    {
+     "w": "course",
+     "start": 129.301,
+     "end": 129.901
+    },
+    {
+     "w": "for",
+     "start": 129.901,
+     "end": 130.141
+    },
+    {
+     "w": "it",
+     "start": 130.141,
+     "end": 130.421
+    },
+    {
+     "w": "runs",
+     "start": 130.421,
+     "end": 130.861
+    },
+    {
+     "w": "for",
+     "start": 130.861,
+     "end": 131.161
+    },
+    {
+     "w": "five",
+     "start": 131.161,
+     "end": 131.401
+    },
+    {
+     "w": "days.",
+     "start": 131.401,
+     "end": 131.761
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you build what happens behind the AI, where it has to be fast, safe and ready for real users, this is your exam.",
+   "start": 132.888,
+   "end": 142.874,
+   "words": [
+    {
+     "w": "So",
+     "start": 132.888,
+     "end": 133.268
+    },
+    {
+     "w": "if",
+     "start": 133.628,
+     "end": 133.848
+    },
+    {
+     "w": "you",
+     "start": 133.848,
+     "end": 134.028
+    },
+    {
+     "w": "build",
+     "start": 134.028,
+     "end": 134.448
+    },
+    {
+     "w": "what",
+     "start": 134.448,
+     "end": 134.868
+    },
+    {
+     "w": "happens",
+     "start": 134.868,
+     "end": 135.308
+    },
+    {
+     "w": "behind",
+     "start": 135.308,
+     "end": 135.908
+    },
+    {
+     "w": "the",
+     "start": 135.908,
+     "end": 136.088
+    },
+    {
+     "w": "AI,",
+     "start": 136.088,
+     "end": 136.548
+    },
+    {
+     "w": "where",
+     "start": 136.548,
+     "end": 137.308
+    },
+    {
+     "w": "it",
+     "start": 137.308,
+     "end": 137.488
+    },
+    {
+     "w": "has",
+     "start": 137.488,
+     "end": 137.768
+    },
+    {
+     "w": "to",
+     "start": 137.768,
+     "end": 137.968
+    },
+    {
+     "w": "be",
+     "start": 137.968,
+     "end": 138.168
+    },
+    {
+     "w": "fast,",
+     "start": 138.168,
+     "end": 138.548
+    },
+    {
+     "w": "safe",
+     "start": 138.808,
+     "end": 139.128
+    },
+    {
+     "w": "and",
+     "start": 139.128,
+     "end": 139.488
+    },
+    {
+     "w": "ready",
+     "start": 139.488,
+     "end": 139.748
+    },
+    {
+     "w": "for",
+     "start": 139.748,
+     "end": 140.008
+    },
+    {
+     "w": "real",
+     "start": 140.008,
+     "end": 140.268
+    },
+    {
+     "w": "users,",
+     "start": 140.268,
+     "end": 140.768
+    },
+    {
+     "w": "this",
+     "start": 141.448,
+     "end": 141.808
+    },
+    {
+     "w": "is",
+     "start": 141.808,
+     "end": 142.008
+    },
+    {
+     "w": "your",
+     "start": 142.008,
+     "end": 142.208
+    },
+    {
+     "w": "exam.",
+     "start": 142.208,
+     "end": 142.628
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 143.224,
+   "end": 151.523,
+   "words": [
+    {
+     "w": "Our",
+     "start": 143.224,
+     "end": 143.484
+    },
+    {
+     "w": "full",
+     "start": 143.484,
+     "end": 143.784
+    },
+    {
+     "w": "course",
+     "start": 143.784,
+     "end": 144.164
+    },
+    {
+     "w": "on",
+     "start": 144.164,
+     "end": 144.424
+    },
+    {
+     "w": "it",
+     "start": 144.424,
+     "end": 144.584
+    },
+    {
+     "w": "is",
+     "start": 144.584,
+     "end": 144.824
+    },
+    {
+     "w": "coming",
+     "start": 144.824,
+     "end": 145.064
+    },
+    {
+     "w": "soon",
+     "start": 145.064,
+     "end": 145.464
+    },
+    {
+     "w": "on",
+     "start": 145.464,
+     "end": 145.804
+    },
+    {
+     "w": "our",
+     "start": 145.804,
+     "end": 146.064
+    },
+    {
+     "w": "YouTube",
+     "start": 146.064,
+     "end": 146.384
+    },
+    {
+     "w": "channel.",
+     "start": 146.384,
+     "end": 146.824
+    },
+    {
+     "w": "Subscribe,",
+     "start": 147.364,
+     "end": 147.744
+    },
+    {
+     "w": "stay",
+     "start": 148.144,
+     "end": 148.384
+    },
+    {
+     "w": "tuned,",
+     "start": 148.384,
+     "end": 148.704
+    },
+    {
+     "w": "and",
+     "start": 148.704,
+     "end": 149.124
+    },
+    {
+     "w": "hit",
+     "start": 149.124,
+     "end": 149.344
+    },
+    {
+     "w": "the",
+     "start": 149.344,
+     "end": 149.544
+    },
+    {
+     "w": "bell",
+     "start": 149.544,
+     "end": 149.744
+    },
+    {
+     "w": "icon",
+     "start": 149.744,
+     "end": 150.124
+    },
+    {
+     "w": "for",
+     "start": 150.124,
+     "end": 150.464
+    },
+    {
+     "w": "early",
+     "start": 150.464,
+     "end": 150.804
+    },
+    {
+     "w": "access.",
+     "start": 150.804,
+     "end": 151.224
+    }
+   ]
+  }
+ ]
+}
