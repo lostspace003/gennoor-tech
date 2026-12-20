@@ -1,0 +1,451 @@
+[
+ {
+  "id": "bg_engine",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 12 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_engine",
+  "ok": false,
+  "transparent": false,
+  "attempt": 2,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 29 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_engine",
+  "ok": false,
+  "transparent": false,
+  "attempt": 3,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 27 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_engine",
+  "ok": false,
+  "transparent": false,
+  "attempt": 4,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 26 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_engine",
+  "ok": false,
+  "transparent": false,
+  "attempt": 5,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 55 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "bg_engine",
+  "ok": true,
+  "transparent": false,
+  "attempt": 6,
+  "secs": 438,
+  "usage": {
+   "input_tokens": 124,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 124
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5612
+  }
+ },
+ {
+  "id": "inventor",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 54 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "inventor",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 144,
+  "usage": {
+   "input_tokens": 143,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 143
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5631
+  }
+ },
+ {
+  "id": "archive",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 67,
+  "usage": {
+   "input_tokens": 132,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 132
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5620
+  }
+ },
+ {
+  "id": "city",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 70,
+  "usage": {
+   "input_tokens": 123,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 123
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5611
+  }
+ },
+ {
+  "id": "tablesA",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 74,
+  "usage": {
+   "input_tokens": 160,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 160
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5648
+  }
+ },
+ {
+  "id": "tablesB",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 78,
+  "usage": {
+   "input_tokens": 143,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 143
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5631
+  }
+ },
+ {
+  "id": "automata",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 72,
+  "usage": {
+   "input_tokens": 130,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 130
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5618
+  }
+ },
+ {
+  "id": "tools3",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 79,
+  "usage": {
+   "input_tokens": 153,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 153
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5641
+  }
+ },
+ {
+  "id": "copilot",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 72,
+  "usage": {
+   "input_tokens": 125,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 125
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5613
+  }
+ },
+ {
+  "id": "guards3",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 69,
+  "usage": {
+   "input_tokens": 156,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 156
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5644
+  }
+ },
+ {
+  "id": "pipes",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 63,
+  "usage": {
+   "input_tokens": 132,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 132
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5620
+  }
+ },
+ {
+  "id": "conveyor",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 70,
+  "usage": {
+   "input_tokens": 124,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 124
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5612
+  }
+ },
+ {
+  "id": "tubes",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 72,
+  "usage": {
+   "input_tokens": 123,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 123
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5611
+  }
+ },
+ {
+  "id": "chunks",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 93,
+  "usage": {
+   "input_tokens": 121,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 121
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7145
+  }
+ },
+ {
+  "id": "embed",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 70,
+  "usage": {
+   "input_tokens": 127,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 127
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5615
+  }
+ },
+ {
+  "id": "orrery",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 68,
+  "usage": {
+   "input_tokens": 126,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 126
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5614
+  }
+ },
+ {
+  "id": "scales",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 89,
+  "usage": {
+   "input_tokens": 113,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 113
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7137
+  }
+ },
+ {
+  "id": "oracle",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 53 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "oracle",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 146,
+  "usage": {
+   "input_tokens": 128,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 128
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5616
+  }
+ },
+ {
+  "id": "bell",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 94,
+  "usage": {
+   "input_tokens": 113,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 113
+   },
+   "output_tokens": 7024,
+   "output_tokens_details": {
+    "image_tokens": 7024,
+    "text_tokens": 0
+   },
+   "total_tokens": 7137
+  }
+ },
+ {
+  "id": "inventor_point",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 72,
+  "usage": {
+   "input_tokens": 1667,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 131
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7155
+  }
+ }
+]
