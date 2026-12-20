@@ -1,0 +1,409 @@
+{
+ "film": "gh600k-s3",
+ "duration": 29.602,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Each cook gets its tools, and permission for only the ones it needs.",
+   "start": 0.25,
+   "end": 5.059,
+   "words": [
+    {
+     "w": "Each",
+     "start": 0.25,
+     "end": 0.53
+    },
+    {
+     "w": "cook",
+     "start": 0.53,
+     "end": 0.81
+    },
+    {
+     "w": "gets",
+     "start": 0.81,
+     "end": 1.19
+    },
+    {
+     "w": "its",
+     "start": 1.19,
+     "end": 1.41
+    },
+    {
+     "w": "tools,",
+     "start": 1.41,
+     "end": 1.79
+    },
+    {
+     "w": "and",
+     "start": 1.79,
+     "end": 2.49
+    },
+    {
+     "w": "permission",
+     "start": 2.49,
+     "end": 2.83
+    },
+    {
+     "w": "for",
+     "start": 2.83,
+     "end": 3.27
+    },
+    {
+     "w": "only",
+     "start": 3.27,
+     "end": 3.65
+    },
+    {
+     "w": "the",
+     "start": 3.65,
+     "end": 3.87
+    },
+    {
+     "w": "ones",
+     "start": 3.87,
+     "end": 4.11
+    },
+    {
+     "w": "it",
+     "start": 4.11,
+     "end": 4.37
+    },
+    {
+     "w": "needs.",
+     "start": 4.37,
+     "end": 4.65
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "An MCP server is the pantry hatch: GitHub's own server, and a list of the only hatches a cook may use.",
+   "start": 5.409,
+   "end": 13.423,
+   "words": [
+    {
+     "w": "An",
+     "start": 5.409,
+     "end": 5.649
+    },
+    {
+     "w": "MCP",
+     "start": 5.649,
+     "end": 6.229
+    },
+    {
+     "w": "server",
+     "start": 6.229,
+     "end": 6.749
+    },
+    {
+     "w": "is",
+     "start": 6.749,
+     "end": 7.309
+    },
+    {
+     "w": "the",
+     "start": 7.309,
+     "end": 7.509
+    },
+    {
+     "w": "pantry",
+     "start": 7.509,
+     "end": 8.009
+    },
+    {
+     "w": "hatch:",
+     "start": 8.009,
+     "end": 8.309
+    },
+    {
+     "w": "GitHub's",
+     "start": 8.989,
+     "end": 9.449
+    },
+    {
+     "w": "own",
+     "start": 9.449,
+     "end": 9.689
+    },
+    {
+     "w": "server,",
+     "start": 9.689,
+     "end": 10.149
+    },
+    {
+     "w": "and",
+     "start": 10.709,
+     "end": 10.749
+    },
+    {
+     "w": "a",
+     "start": 10.749,
+     "end": 10.889
+    },
+    {
+     "w": "list",
+     "start": 10.889,
+     "end": 11.049
+    },
+    {
+     "w": "of",
+     "start": 11.049,
+     "end": 11.349
+    },
+    {
+     "w": "the",
+     "start": 11.349,
+     "end": 11.489
+    },
+    {
+     "w": "only",
+     "start": 11.489,
+     "end": 11.849
+    },
+    {
+     "w": "hatches",
+     "start": 11.849,
+     "end": 12.229
+    },
+    {
+     "w": "a",
+     "start": 12.229,
+     "end": 12.389
+    },
+    {
+     "w": "cook",
+     "start": 12.389,
+     "end": 12.589
+    },
+    {
+     "w": "may",
+     "start": 12.589,
+     "end": 12.869
+    },
+    {
+     "w": "use.",
+     "start": 12.869,
+     "end": 13.209
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Agents can be called from a CI workflow, and work on their own: opening a branch, and sending a pull request for you to taste.",
+   "start": 13.773,
+   "end": 23.274,
+   "words": [
+    {
+     "w": "Agents",
+     "start": 13.773,
+     "end": 14.273
+    },
+    {
+     "w": "can",
+     "start": 14.273,
+     "end": 14.733
+    },
+    {
+     "w": "be",
+     "start": 14.733,
+     "end": 14.893
+    },
+    {
+     "w": "called",
+     "start": 14.893,
+     "end": 15.173
+    },
+    {
+     "w": "from",
+     "start": 15.173,
+     "end": 15.493
+    },
+    {
+     "w": "a",
+     "start": 15.493,
+     "end": 15.653
+    },
+    {
+     "w": "CI",
+     "start": 15.653,
+     "end": 15.993
+    },
+    {
+     "w": "workflow,",
+     "start": 15.993,
+     "end": 16.493
+    },
+    {
+     "w": "and",
+     "start": 16.493,
+     "end": 17.213
+    },
+    {
+     "w": "work",
+     "start": 17.213,
+     "end": 17.493
+    },
+    {
+     "w": "on",
+     "start": 17.493,
+     "end": 17.693
+    },
+    {
+     "w": "their",
+     "start": 17.693,
+     "end": 17.873
+    },
+    {
+     "w": "own:",
+     "start": 17.873,
+     "end": 18.313
+    },
+    {
+     "w": "opening",
+     "start": 18.793,
+     "end": 19.153
+    },
+    {
+     "w": "a",
+     "start": 19.153,
+     "end": 19.373
+    },
+    {
+     "w": "branch,",
+     "start": 19.373,
+     "end": 19.673
+    },
+    {
+     "w": "and",
+     "start": 19.673,
+     "end": 20.473
+    },
+    {
+     "w": "sending",
+     "start": 20.473,
+     "end": 20.853
+    },
+    {
+     "w": "a",
+     "start": 20.853,
+     "end": 21.153
+    },
+    {
+     "w": "pull",
+     "start": 21.153,
+     "end": 21.393
+    },
+    {
+     "w": "request",
+     "start": 21.393,
+     "end": 21.833
+    },
+    {
+     "w": "for",
+     "start": 21.833,
+     "end": 22.313
+    },
+    {
+     "w": "you",
+     "start": 22.313,
+     "end": 22.513
+    },
+    {
+     "w": "to",
+     "start": 22.513,
+     "end": 22.693
+    },
+    {
+     "w": "taste.",
+     "start": 22.693,
+     "end": 22.973
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "When a dish burns, they try again, roll it back, or call the head chef.",
+   "start": 23.624,
+   "end": 28.752,
+   "words": [
+    {
+     "w": "When",
+     "start": 23.624,
+     "end": 23.864
+    },
+    {
+     "w": "a",
+     "start": 23.864,
+     "end": 24.044
+    },
+    {
+     "w": "dish",
+     "start": 24.044,
+     "end": 24.244
+    },
+    {
+     "w": "burns,",
+     "start": 24.244,
+     "end": 24.744
+    },
+    {
+     "w": "they",
+     "start": 25.124,
+     "end": 25.204
+    },
+    {
+     "w": "try",
+     "start": 25.204,
+     "end": 25.504
+    },
+    {
+     "w": "again,",
+     "start": 25.504,
+     "end": 25.944
+    },
+    {
+     "w": "roll",
+     "start": 26.264,
+     "end": 26.464
+    },
+    {
+     "w": "it",
+     "start": 26.464,
+     "end": 26.664
+    },
+    {
+     "w": "back,",
+     "start": 26.664,
+     "end": 26.984
+    },
+    {
+     "w": "or",
+     "start": 26.984,
+     "end": 27.444
+    },
+    {
+     "w": "call",
+     "start": 27.444,
+     "end": 27.724
+    },
+    {
+     "w": "the",
+     "start": 27.724,
+     "end": 27.924
+    },
+    {
+     "w": "head",
+     "start": 27.924,
+     "end": 28.124
+    },
+    {
+     "w": "chef.",
+     "start": 28.124,
+     "end": 28.424
+    }
+   ]
+  }
+ ]
+}
