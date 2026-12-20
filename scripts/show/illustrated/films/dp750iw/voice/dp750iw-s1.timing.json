@@ -1,0 +1,243 @@
+{
+ "film": "dp750iw-s1",
+ "duration": 23.4,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A city gets its water from many rivers. Before anyone can drink it, it's collected, cleaned, stored, and piped to every home.",
+   "start": 0.25,
+   "end": 10.905,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.25,
+     "end": 0.43
+    },
+    {
+     "w": "city",
+     "start": 0.43,
+     "end": 0.73
+    },
+    {
+     "w": "gets",
+     "start": 0.73,
+     "end": 1.15
+    },
+    {
+     "w": "its",
+     "start": 1.15,
+     "end": 1.39
+    },
+    {
+     "w": "water",
+     "start": 1.39,
+     "end": 1.73
+    },
+    {
+     "w": "from",
+     "start": 1.73,
+     "end": 2.15
+    },
+    {
+     "w": "many",
+     "start": 2.15,
+     "end": 2.49
+    },
+    {
+     "w": "rivers.",
+     "start": 2.49,
+     "end": 2.91
+    },
+    {
+     "w": "Before",
+     "start": 3.77,
+     "end": 4.13
+    },
+    {
+     "w": "anyone",
+     "start": 4.13,
+     "end": 4.49
+    },
+    {
+     "w": "can",
+     "start": 4.49,
+     "end": 4.85
+    },
+    {
+     "w": "drink",
+     "start": 4.85,
+     "end": 5.17
+    },
+    {
+     "w": "it,",
+     "start": 5.17,
+     "end": 5.57
+    },
+    {
+     "w": "it's",
+     "start": 5.85,
+     "end": 6.15
+    },
+    {
+     "w": "collected,",
+     "start": 6.15,
+     "end": 6.63
+    },
+    {
+     "w": "cleaned,",
+     "start": 7.07,
+     "end": 7.57
+    },
+    {
+     "w": "stored,",
+     "start": 7.91,
+     "end": 8.31
+    },
+    {
+     "w": "and",
+     "start": 8.31,
+     "end": 8.89
+    },
+    {
+     "w": "piped",
+     "start": 8.89,
+     "end": 9.47
+    },
+    {
+     "w": "to",
+     "start": 9.47,
+     "end": 9.81
+    },
+    {
+     "w": "every",
+     "start": 9.81,
+     "end": 10.27
+    },
+    {
+     "w": "home.",
+     "start": 10.27,
+     "end": 10.65
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Data works the same way, and building that waterworks in Azure Databricks is Microsoft's exam DP-750, for the Azure Databricks Data Engineer.",
+   "start": 11.255,
+   "end": 22.55,
+   "words": [
+    {
+     "w": "Data",
+     "start": 11.255,
+     "end": 11.635
+    },
+    {
+     "w": "works",
+     "start": 11.635,
+     "end": 12.075
+    },
+    {
+     "w": "the",
+     "start": 12.075,
+     "end": 12.375
+    },
+    {
+     "w": "same",
+     "start": 12.375,
+     "end": 12.635
+    },
+    {
+     "w": "way,",
+     "start": 12.635,
+     "end": 13.035
+    },
+    {
+     "w": "and",
+     "start": 13.335,
+     "end": 13.535
+    },
+    {
+     "w": "building",
+     "start": 13.535,
+     "end": 13.875
+    },
+    {
+     "w": "that",
+     "start": 13.875,
+     "end": 14.115
+    },
+    {
+     "w": "waterworks",
+     "start": 14.115,
+     "end": 14.775
+    },
+    {
+     "w": "in",
+     "start": 14.775,
+     "end": 15.015
+    },
+    {
+     "w": "Azure",
+     "start": 15.015,
+     "end": 15.395
+    },
+    {
+     "w": "Databricks",
+     "start": 15.395,
+     "end": 16.075
+    },
+    {
+     "w": "is",
+     "start": 16.075,
+     "end": 16.635
+    },
+    {
+     "w": "Microsoft's",
+     "start": 16.635,
+     "end": 17.595
+    },
+    {
+     "w": "exam",
+     "start": 17.595,
+     "end": 18.055
+    },
+    {
+     "w": "DP-750,",
+     "start": 18.055,
+     "end": 19.295
+    },
+    {
+     "w": "for",
+     "start": 19.295,
+     "end": 20.135
+    },
+    {
+     "w": "the",
+     "start": 20.135,
+     "end": 20.295
+    },
+    {
+     "w": "Azure",
+     "start": 20.295,
+     "end": 20.695
+    },
+    {
+     "w": "Databricks",
+     "start": 20.695,
+     "end": 21.375
+    },
+    {
+     "w": "Data",
+     "start": 21.375,
+     "end": 21.735
+    },
+    {
+     "w": "Engineer.",
+     "start": 21.735,
+     "end": 22.275
+    }
+   ]
+  }
+ ]
+}

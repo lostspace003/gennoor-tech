@@ -1,0 +1,25 @@
+{
+ "film": "dp750iw-s1",
+ "narration": "40ed1b828fc83b05",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Data works the same way, and building that waterworks in Azure Databricks is Microsoft's exam DP-750, for the Azure Databricks Data Engineer.",
+   "heard": "Data works the same way, and building that waterworks in Azure Databricks is Microsoft's exam DP750 for the Azure Databricks data engineer.",
+   "words_off": 2
+  }
+ ]
+}
