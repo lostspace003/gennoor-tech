@@ -1,0 +1,30 @@
+{
+ "film": "ab730ft-s3",
+ "about": "ab730ft illustrated course film, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Ten o'clock: the prompts."
+  },
+  {
+   "id": "l2",
+   "text": "A good prompt says the goal, the context, and what you want back, and you can pick the model."
+  },
+  {
+   "id": "l3",
+   "text": "You save the prompts that work, schedule them, and share them with your team, and you refine them as the answers come in."
+  },
+  {
+   "id": "l4",
+   "text": "Copilot remembers what you tell it to, follows your standing instructions, and keeps your research together in Notebooks."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "film": "ab730ft-s1",
+ "about": "ab730ft illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Nine in the morning. Forty new emails, three meetings, and a report due by five."
+  },
+  {
+   "id": "l2",
+   "text": "Today you've got help: Microsoft Copilot. And Microsoft's exam A B seven thirty, AI Business Professional, is about using it well, every working day.",
+   "words": "Today you've got help: Microsoft Copilot. And Microsoft's exam AB-730, AI Business Professional, is about using it well, every working day."
+  }
+ ]
+}

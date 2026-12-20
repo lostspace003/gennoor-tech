@@ -1,0 +1,128 @@
+{
+ "style": "A cosy handmade felt-craft and needle-felted wool stop-motion look: soft fuzzy wool textures, visible stitches and seams, little buttons, miniature handmade props, warm studio lighting, a cheerful pastel palette of mint, peach, mustard, lilac and sky blue. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_office",
+   "size": "1536x1024",
+   "prompt": "A felt office: a desk with a felt computer and a mug, a window with felt clouds, shelves with folders, a felt plant, the wall above the desk left plain. A wide miniature felt diorama that fills the whole picture edge to edge, with open space in the middle foreground."
+  },
+  {
+   "id": "bg_meeting",
+   "size": "1536x1024",
+   "prompt": "A felt meeting room: a long table with felt chairs, a big blank felt screen on the wall, a window with a sunny view. A wide miniature felt diorama that fills the whole picture edge to edge, with open space in the middle foreground."
+  },
+  {
+   "id": "worker",
+   "size": "1024x1536",
+   "prompt": "A friendly felt doll office worker character, full body, standing and facing the viewer with a warm smile: short curly felt hair, a mustard cardigan, a lanyard, button eyes. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "helper",
+   "size": "1024x1024",
+   "prompt": "A small round friendly felt helper character with a soft glowing face, tiny felt arms, floating, made of rainbow pastel wool. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "inbox",
+   "size": "1024x1024",
+   "prompt": "A tall wobbly pile of felt envelopes and felt calendar cards. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "lockhouse",
+   "size": "1024x1024",
+   "prompt": "A small felt house with a big felt padlock on the door and a little picket fence around it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "sources3",
+   "size": "1536x1024",
+   "prompt": "Three separate felt objects in a row, evenly spaced: a briefcase full of papers, a globe on a stand, and an open laptop. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "modes3",
+   "size": "1536x1024",
+   "prompt": "Three separate felt objects in a row, evenly spaced: a big speech bubble, a small friendly robot waving, and a robot climbing a ladder of to-do cards. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "risks3",
+   "size": "1536x1024",
+   "prompt": "Three separate felt scenes in a row, evenly spaced: a crooked upside-down paper with a big question mark; a sneaky felt mouse sliding a folded note under a door; a person fast asleep at a desk while a robot does all the work. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "check",
+   "size": "1536x1024",
+   "prompt": "A felt magnifying glass over a felt document with little tags hanging off its lines, and a felt person with a pencil ticking it off. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "promptcard",
+   "size": "1536x1024",
+   "prompt": "A big felt card divided into three stitched sections showing a target with an arrow, a puzzle piece, and a small gift box. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "savebox",
+   "size": "1536x1024",
+   "prompt": "A felt card box of saved cards, a felt desk calendar, and three little felt teammates each receiving a card. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "notebook",
+   "size": "1024x1024",
+   "prompt": "A felt notebook with coloured tabs, pinned notes and little ribbon bookmarks. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "team",
+   "size": "1536x1024",
+   "prompt": "Four different felt doll colleagues sitting round a felt table, one gesturing, one with a coffee. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "recap",
+   "size": "1024x1024",
+   "prompt": "A felt clipboard with a stitched checklist and little felt face buttons next to each item. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "apps3",
+   "size": "1536x1024",
+   "prompt": "Three separate felt objects in a row, evenly spaced: a blue document page, a green spreadsheet grid with a little line chart, and an orange presentation slide with a pie chart. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "plugs",
+   "size": "1536x1024",
+   "prompt": "Felt cables and plugs connecting three small felt boxes to one big felt box in the middle. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bigpage",
+   "size": "1536x1024",
+   "prompt": "One big felt page laid on a table with four felt hands from different sides adding stitched notes and doodles to it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agents2",
+   "size": "1536x1024",
+   "prompt": "On the left a ready-made felt robot in an open gift box with a bow; on the right a felt robot being stitched together with a needle and thread. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "cowork",
+   "size": "1536x1024",
+   "prompt": "A felt robot climbing a staircase made of to-do cards, carrying a little flag, with ticks stitched on the steps behind it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A felt bell with a ribbon bow, ringing, little stitched motion lines. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "worker_wow",
+   "size": "1024x1536",
+   "editFrom": "worker",
+   "prompt": "Show the very same felt doll character from this picture, exactly the same face, hair, cardigan and lanyard, now looking surprised and overwhelmed, both hands on cheeks. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  },
+  {
+   "id": "worker_happy",
+   "size": "1024x1536",
+   "editFrom": "worker",
+   "prompt": "Show the very same felt doll character from this picture, exactly the same face, hair, cardigan and lanyard, now cheering with both arms up, delighted. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  },
+  {
+   "id": "worker_point",
+   "size": "1024x1536",
+   "editFrom": "worker",
+   "prompt": "Show the very same felt doll character from this picture, exactly the same face, hair, cardigan and lanyard, now smiling and pointing up and to the right with one hand. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  }
+ ]
+}
