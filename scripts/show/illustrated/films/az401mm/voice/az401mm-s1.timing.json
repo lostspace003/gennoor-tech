@@ -1,0 +1,268 @@
+{
+ "film": "az401mm-s1",
+ "duration": 23.721,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every change to a piece of software travels like a train: from the first idea, through checks and tests, all the way to the people who use it.",
+   "start": 0.25,
+   "end": 10.057,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.73
+    },
+    {
+     "w": "change",
+     "start": 0.73,
+     "end": 1.07
+    },
+    {
+     "w": "to",
+     "start": 1.07,
+     "end": 1.35
+    },
+    {
+     "w": "a",
+     "start": 1.35,
+     "end": 1.47
+    },
+    {
+     "w": "piece",
+     "start": 1.47,
+     "end": 1.69
+    },
+    {
+     "w": "of",
+     "start": 1.69,
+     "end": 1.89
+    },
+    {
+     "w": "software",
+     "start": 1.89,
+     "end": 2.49
+    },
+    {
+     "w": "travels",
+     "start": 2.49,
+     "end": 3.15
+    },
+    {
+     "w": "like",
+     "start": 3.15,
+     "end": 3.55
+    },
+    {
+     "w": "a",
+     "start": 3.55,
+     "end": 3.69
+    },
+    {
+     "w": "train:",
+     "start": 3.69,
+     "end": 3.99
+    },
+    {
+     "w": "from",
+     "start": 3.99,
+     "end": 4.51
+    },
+    {
+     "w": "the",
+     "start": 4.51,
+     "end": 4.71
+    },
+    {
+     "w": "first",
+     "start": 4.71,
+     "end": 4.97
+    },
+    {
+     "w": "idea,",
+     "start": 4.97,
+     "end": 5.53
+    },
+    {
+     "w": "through",
+     "start": 5.91,
+     "end": 6.25
+    },
+    {
+     "w": "checks",
+     "start": 6.25,
+     "end": 6.61
+    },
+    {
+     "w": "and",
+     "start": 6.61,
+     "end": 7.13
+    },
+    {
+     "w": "tests,",
+     "start": 7.13,
+     "end": 7.65
+    },
+    {
+     "w": "all",
+     "start": 7.93,
+     "end": 8.25
+    },
+    {
+     "w": "the",
+     "start": 8.25,
+     "end": 8.43
+    },
+    {
+     "w": "way",
+     "start": 8.43,
+     "end": 8.59
+    },
+    {
+     "w": "to",
+     "start": 8.59,
+     "end": 8.75
+    },
+    {
+     "w": "the",
+     "start": 8.75,
+     "end": 8.89
+    },
+    {
+     "w": "people",
+     "start": 8.89,
+     "end": 9.17
+    },
+    {
+     "w": "who",
+     "start": 9.17,
+     "end": 9.39
+    },
+    {
+     "w": "use",
+     "start": 9.39,
+     "end": 9.65
+    },
+    {
+     "w": "it.",
+     "start": 9.65,
+     "end": 9.91
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Running that line, with AI agents now helping at every station, is Microsoft's exam AZ-401, for the Agentic DevOps Engineer Expert.",
+   "start": 10.407,
+   "end": 22.871,
+   "words": [
+    {
+     "w": "Running",
+     "start": 10.407,
+     "end": 10.767
+    },
+    {
+     "w": "that",
+     "start": 10.767,
+     "end": 11.067
+    },
+    {
+     "w": "line,",
+     "start": 11.067,
+     "end": 11.447
+    },
+    {
+     "w": "with",
+     "start": 11.447,
+     "end": 12.107
+    },
+    {
+     "w": "AI",
+     "start": 12.107,
+     "end": 12.667
+    },
+    {
+     "w": "agents",
+     "start": 12.667,
+     "end": 13.167
+    },
+    {
+     "w": "now",
+     "start": 13.167,
+     "end": 13.547
+    },
+    {
+     "w": "helping",
+     "start": 13.547,
+     "end": 13.987
+    },
+    {
+     "w": "at",
+     "start": 13.987,
+     "end": 14.307
+    },
+    {
+     "w": "every",
+     "start": 14.307,
+     "end": 14.647
+    },
+    {
+     "w": "station,",
+     "start": 14.647,
+     "end": 15.127
+    },
+    {
+     "w": "is",
+     "start": 15.127,
+     "end": 15.807
+    },
+    {
+     "w": "Microsoft's",
+     "start": 15.807,
+     "end": 16.787
+    },
+    {
+     "w": "exam",
+     "start": 16.787,
+     "end": 17.247
+    },
+    {
+     "w": "AZ-401,",
+     "start": 18.007,
+     "end": 19.027
+    },
+    {
+     "w": "for",
+     "start": 19.027,
+     "end": 20.147
+    },
+    {
+     "w": "the",
+     "start": 20.147,
+     "end": 20.307
+    },
+    {
+     "w": "Agentic",
+     "start": 20.307,
+     "end": 20.967
+    },
+    {
+     "w": "DevOps",
+     "start": 20.967,
+     "end": 21.467
+    },
+    {
+     "w": "Engineer",
+     "start": 21.467,
+     "end": 21.907
+    },
+    {
+     "w": "Expert.",
+     "start": 21.907,
+     "end": 22.567
+    }
+   ]
+  }
+ ]
+}
