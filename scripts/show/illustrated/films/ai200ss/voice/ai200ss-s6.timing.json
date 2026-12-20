@@ -1,0 +1,238 @@
+{
+ "film": "ai200ss-s6",
+ "duration": 21.595,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AI-200. It leads to Microsoft's Azure AI Cloud Developer Associate certification, and Microsoft's official course runs for five days.",
+   "start": 0.25,
+   "end": 12.095,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.85
+    },
+    {
+     "w": "AI-200.",
+     "start": 0.935,
+     "end": 1.7
+    },
+    {
+     "w": "It",
+     "start": 2.55,
+     "end": 2.71
+    },
+    {
+     "w": "leads",
+     "start": 2.71,
+     "end": 3.01
+    },
+    {
+     "w": "to",
+     "start": 3.01,
+     "end": 3.33
+    },
+    {
+     "w": "Microsoft's",
+     "start": 3.33,
+     "end": 4.23
+    },
+    {
+     "w": "Azure",
+     "start": 4.23,
+     "end": 4.79
+    },
+    {
+     "w": "AI",
+     "start": 4.79,
+     "end": 5.55
+    },
+    {
+     "w": "Cloud",
+     "start": 5.55,
+     "end": 6.07
+    },
+    {
+     "w": "Developer",
+     "start": 6.07,
+     "end": 6.63
+    },
+    {
+     "w": "Associate",
+     "start": 6.63,
+     "end": 7.25
+    },
+    {
+     "w": "certification,",
+     "start": 7.25,
+     "end": 7.89
+    },
+    {
+     "w": "and",
+     "start": 7.89,
+     "end": 8.59
+    },
+    {
+     "w": "Microsoft's",
+     "start": 8.59,
+     "end": 9.39
+    },
+    {
+     "w": "official",
+     "start": 9.39,
+     "end": 9.63
+    },
+    {
+     "w": "course",
+     "start": 9.63,
+     "end": 10.21
+    },
+    {
+     "w": "runs",
+     "start": 10.21,
+     "end": 10.71
+    },
+    {
+     "w": "for",
+     "start": 10.71,
+     "end": 11.13
+    },
+    {
+     "w": "five",
+     "start": 11.13,
+     "end": 11.37
+    },
+    {
+     "w": "days.",
+     "start": 11.37,
+     "end": 11.75
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 12.445,
+   "end": 20.745,
+   "words": [
+    {
+     "w": "Our",
+     "start": 12.445,
+     "end": 12.705
+    },
+    {
+     "w": "full",
+     "start": 12.705,
+     "end": 13.005
+    },
+    {
+     "w": "course",
+     "start": 13.005,
+     "end": 13.385
+    },
+    {
+     "w": "on",
+     "start": 13.385,
+     "end": 13.645
+    },
+    {
+     "w": "it",
+     "start": 13.645,
+     "end": 13.825
+    },
+    {
+     "w": "is",
+     "start": 13.825,
+     "end": 14.045
+    },
+    {
+     "w": "coming",
+     "start": 14.045,
+     "end": 14.305
+    },
+    {
+     "w": "soon",
+     "start": 14.305,
+     "end": 14.685
+    },
+    {
+     "w": "on",
+     "start": 14.685,
+     "end": 15.025
+    },
+    {
+     "w": "our",
+     "start": 15.025,
+     "end": 15.285
+    },
+    {
+     "w": "YouTube",
+     "start": 15.285,
+     "end": 15.605
+    },
+    {
+     "w": "channel.",
+     "start": 15.605,
+     "end": 16.045
+    },
+    {
+     "w": "Subscribe,",
+     "start": 16.585,
+     "end": 16.945
+    },
+    {
+     "w": "stay",
+     "start": 17.345,
+     "end": 17.605
+    },
+    {
+     "w": "tuned,",
+     "start": 17.605,
+     "end": 17.925
+    },
+    {
+     "w": "and",
+     "start": 17.925,
+     "end": 18.345
+    },
+    {
+     "w": "hit",
+     "start": 18.345,
+     "end": 18.565
+    },
+    {
+     "w": "the",
+     "start": 18.565,
+     "end": 18.765
+    },
+    {
+     "w": "bell",
+     "start": 18.765,
+     "end": 18.985
+    },
+    {
+     "w": "icon",
+     "start": 18.985,
+     "end": 19.345
+    },
+    {
+     "w": "for",
+     "start": 19.345,
+     "end": 19.685
+    },
+    {
+     "w": "early",
+     "start": 19.685,
+     "end": 20.025
+    },
+    {
+     "w": "access.",
+     "start": 20.025,
+     "end": 20.445
+    }
+   ]
+  }
+ ]
+}
