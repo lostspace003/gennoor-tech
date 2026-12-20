@@ -1,0 +1,394 @@
+{
+ "film": "ai901pb-s4",
+ "duration": 28.937,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And then the book stops talking, and you start building.",
+   "start": 0.25,
+   "end": 3.875,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.47
+    },
+    {
+     "w": "then",
+     "start": 0.47,
+     "end": 0.65
+    },
+    {
+     "w": "the",
+     "start": 0.65,
+     "end": 0.85
+    },
+    {
+     "w": "book",
+     "start": 0.85,
+     "end": 1.05
+    },
+    {
+     "w": "stops",
+     "start": 1.05,
+     "end": 1.53
+    },
+    {
+     "w": "talking,",
+     "start": 1.53,
+     "end": 2.07
+    },
+    {
+     "w": "and",
+     "start": 2.07,
+     "end": 2.73
+    },
+    {
+     "w": "you",
+     "start": 2.73,
+     "end": 2.87
+    },
+    {
+     "w": "start",
+     "start": 2.87,
+     "end": 3.15
+    },
+    {
+     "w": "building.",
+     "start": 3.15,
+     "end": 3.53
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You write prompts: a system prompt that tells the model who to be, and a user prompt that asks the question.",
+   "start": 4.225,
+   "end": 11.969,
+   "words": [
+    {
+     "w": "You",
+     "start": 4.225,
+     "end": 4.465
+    },
+    {
+     "w": "write",
+     "start": 4.465,
+     "end": 4.765
+    },
+    {
+     "w": "prompts:",
+     "start": 4.765,
+     "end": 5.385
+    },
+    {
+     "w": "a",
+     "start": 5.885,
+     "end": 6.025
+    },
+    {
+     "w": "system",
+     "start": 6.025,
+     "end": 6.365
+    },
+    {
+     "w": "prompt",
+     "start": 6.365,
+     "end": 6.725
+    },
+    {
+     "w": "that",
+     "start": 6.725,
+     "end": 7.025
+    },
+    {
+     "w": "tells",
+     "start": 7.025,
+     "end": 7.305
+    },
+    {
+     "w": "the",
+     "start": 7.305,
+     "end": 7.525
+    },
+    {
+     "w": "model",
+     "start": 7.525,
+     "end": 7.885
+    },
+    {
+     "w": "who",
+     "start": 7.885,
+     "end": 8.405
+    },
+    {
+     "w": "to",
+     "start": 8.405,
+     "end": 8.565
+    },
+    {
+     "w": "be,",
+     "start": 8.565,
+     "end": 8.905
+    },
+    {
+     "w": "and",
+     "start": 8.905,
+     "end": 9.365
+    },
+    {
+     "w": "a",
+     "start": 9.365,
+     "end": 9.505
+    },
+    {
+     "w": "user",
+     "start": 9.505,
+     "end": 9.825
+    },
+    {
+     "w": "prompt",
+     "start": 9.825,
+     "end": 10.305
+    },
+    {
+     "w": "that",
+     "start": 10.305,
+     "end": 10.665
+    },
+    {
+     "w": "asks",
+     "start": 10.665,
+     "end": 11.045
+    },
+    {
+     "w": "the",
+     "start": 11.045,
+     "end": 11.345
+    },
+    {
+     "w": "question.",
+     "start": 11.345,
+     "end": 11.605
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You build a small chat app with the Microsoft Foundry SDK, and you make and test your first agent in the Foundry portal.",
+   "start": 12.319,
+   "end": 21.405,
+   "words": [
+    {
+     "w": "You",
+     "start": 12.319,
+     "end": 12.499
+    },
+    {
+     "w": "build",
+     "start": 12.499,
+     "end": 12.779
+    },
+    {
+     "w": "a",
+     "start": 12.779,
+     "end": 13.039
+    },
+    {
+     "w": "small",
+     "start": 13.039,
+     "end": 13.379
+    },
+    {
+     "w": "chat",
+     "start": 13.379,
+     "end": 13.739
+    },
+    {
+     "w": "app",
+     "start": 13.739,
+     "end": 14.179
+    },
+    {
+     "w": "with",
+     "start": 14.179,
+     "end": 14.659
+    },
+    {
+     "w": "the",
+     "start": 14.659,
+     "end": 14.859
+    },
+    {
+     "w": "Microsoft",
+     "start": 14.859,
+     "end": 15.359
+    },
+    {
+     "w": "Foundry",
+     "start": 15.359,
+     "end": 15.999
+    },
+    {
+     "w": "SDK,",
+     "start": 15.999,
+     "end": 16.639
+    },
+    {
+     "w": "and",
+     "start": 17.129,
+     "end": 17.479
+    },
+    {
+     "w": "you",
+     "start": 17.479,
+     "end": 17.639
+    },
+    {
+     "w": "make",
+     "start": 17.639,
+     "end": 17.959
+    },
+    {
+     "w": "and",
+     "start": 17.959,
+     "end": 18.299
+    },
+    {
+     "w": "test",
+     "start": 18.299,
+     "end": 18.639
+    },
+    {
+     "w": "your",
+     "start": 18.639,
+     "end": 19.039
+    },
+    {
+     "w": "first",
+     "start": 19.039,
+     "end": 19.399
+    },
+    {
+     "w": "agent",
+     "start": 19.399,
+     "end": 19.859
+    },
+    {
+     "w": "in",
+     "start": 19.859,
+     "end": 20.259
+    },
+    {
+     "w": "the",
+     "start": 20.259,
+     "end": 20.419
+    },
+    {
+     "w": "Foundry",
+     "start": 20.419,
+     "end": 20.819
+    },
+    {
+     "w": "portal.",
+     "start": 20.819,
+     "end": 21.079
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Ask it about a holiday, and it answers. Give it a tool, and it books the table.",
+   "start": 21.755,
+   "end": 28.087,
+   "words": [
+    {
+     "w": "Ask",
+     "start": 21.755,
+     "end": 22.115
+    },
+    {
+     "w": "it",
+     "start": 22.115,
+     "end": 22.295
+    },
+    {
+     "w": "about",
+     "start": 22.295,
+     "end": 22.595
+    },
+    {
+     "w": "a",
+     "start": 22.595,
+     "end": 22.775
+    },
+    {
+     "w": "holiday,",
+     "start": 22.775,
+     "end": 23.215
+    },
+    {
+     "w": "and",
+     "start": 23.215,
+     "end": 23.675
+    },
+    {
+     "w": "it",
+     "start": 23.675,
+     "end": 23.855
+    },
+    {
+     "w": "answers.",
+     "start": 23.855,
+     "end": 24.295
+    },
+    {
+     "w": "Give",
+     "start": 25.275,
+     "end": 25.455
+    },
+    {
+     "w": "it",
+     "start": 25.455,
+     "end": 25.655
+    },
+    {
+     "w": "a",
+     "start": 25.655,
+     "end": 25.755
+    },
+    {
+     "w": "tool,",
+     "start": 25.755,
+     "end": 26.135
+    },
+    {
+     "w": "and",
+     "start": 26.135,
+     "end": 26.735
+    },
+    {
+     "w": "it",
+     "start": 26.735,
+     "end": 26.895
+    },
+    {
+     "w": "books",
+     "start": 26.895,
+     "end": 27.155
+    },
+    {
+     "w": "the",
+     "start": 27.155,
+     "end": 27.455
+    },
+    {
+     "w": "table.",
+     "start": 27.455,
+     "end": 27.795
+    }
+   ]
+  }
+ ]
+}
