@@ -1,0 +1,23 @@
+{
+ "film": "sc500tp-s1",
+ "about": "sc500tp illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "A castle holds everything its kingdom treasures: the records, the gold, and now, new helpers that think and act on their own."
+  },
+  {
+   "id": "l2",
+   "text": "Keeping all of it safe, in the cloud, is Microsoft's exam S C five hundred, for the Cloud and AI Security Engineer.",
+   "words": "Keeping all of it safe, in the cloud, is Microsoft's exam SC-500, for the Cloud and AI Security Engineer."
+  }
+ ]
+}

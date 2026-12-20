@@ -1,0 +1,34 @@
+{
+ "film": "sc500tp-s2",
+ "about": "sc500tp illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "It starts at the gate."
+  },
+  {
+   "id": "l2",
+   "text": "Every visitor proves who they are, with more than a password, or with no password at all."
+  },
+  {
+   "id": "l3",
+   "text": "Conditional access checks where they come from before the gate opens, and Privileged Identity Management lends out the master key only when it's needed, and only for a while."
+  },
+  {
+   "id": "l4",
+   "text": "The keys, secrets and certificates themselves stay locked in Azure Key Vault."
+  },
+  {
+   "id": "l5",
+   "text": "Azure Policy sets the castle's rules, Defender for Cloud checks that you keep them, and anyone holding more keys than their job needs gives some back."
+  }
+ ]
+}

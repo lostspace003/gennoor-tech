@@ -1,0 +1,30 @@
+{
+ "film": "sc500tp-s4",
+ "about": "sc500tp illustrated course film, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Inside, the new helpers need watching too."
+  },
+  {
+   "id": "l2",
+   "text": "Microsoft Purview spots where Copilot and other AI apps could see more than they should, like a SharePoint site shared far too widely."
+  },
+  {
+   "id": "l3",
+   "text": "Every AI agent gets an identity of its own with Microsoft Entra Agent ID, and an AI gateway with guardrails stands between the agents and their models in Microsoft Foundry."
+  },
+  {
+   "id": "l4",
+   "text": "Servers are reached only across Azure Bastion, and only just in time. Containers, functions and web apps are locked down, behind a web application firewall."
+  }
+ ]
+}

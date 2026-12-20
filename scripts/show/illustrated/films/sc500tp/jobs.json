@@ -1,0 +1,121 @@
+{
+ "style": "Medieval embroidered tapestry in the manner of the Bayeux tapestry: wool threads stitched on natural linen, visible stitches and thread texture, flat stylised figures with dark outlines, a muted palette of terracotta red, ochre yellow, sage green, indigo blue and cream. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "bg_hall",
+   "size": "1536x1024",
+   "prompt": "A wide blank stretch of medieval tapestry: plain natural cream linen ground filling the whole picture edge to edge, with a narrow embroidered decorative border band along the top edge and another along the bottom edge (stylised birds, knots and leaves in wool), and the whole middle empty plain linen."
+  },
+  {
+   "id": "castle",
+   "size": "1536x1024",
+   "prompt": "A proud stylised castle on a small hill, embroidered in wool: towers with pennants, a gate, battlements, a little river in front. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "treasure3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a stack of rolled parchment scrolls tied with ribbon; in the middle an open wooden chest full of gold coins; on the right a small friendly clockwork automaton helper made of brass, standing. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "keeper",
+   "size": "1024x1536",
+   "prompt": "A medieval castle keeper character embroidered in wool, full body, standing and facing the viewer: a tunic in indigo and terracotta, a ring of keys on the belt, a lantern in one hand, a calm, kind face. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "gate",
+   "size": "1536x1024",
+   "prompt": "A castle gatehouse with its gate half open; a guard checks a visitor who holds up a wax seal and a ring. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "masterkey",
+   "size": "1536x1024",
+   "prompt": "A steward handing one large ornate master key to a knight, an hourglass standing on a small table between them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "vault",
+   "size": "1024x1024",
+   "prompt": "A heavy iron-bound strongbox, locked with a big padlock, with keys, wax seals and folded letters peeking out from under its lid. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "rules3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a herald reading out a long decree scroll; in the middle an inspector with a lantern checking a tower wall; on the right a man handing back a bunch of keys to the keeper. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "store3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a stone storehouse with its own little gate and guard; in the middle a scribe at a desk writing in a large ledger; on the right a great watchful owl on a perch. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "roads",
+   "size": "1536x1024",
+   "prompt": "A map-like scene of four little villages joined by winding roads, each road with a small wooden gate and a signpost. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tunnel",
+   "size": "1536x1024",
+   "prompt": "A cut-away view of a castle wall with a hidden tunnel running underneath it from a small tower on one side to a storehouse on the other, a messenger walking through it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "wall",
+   "size": "1536x1024",
+   "prompt": "A long outer castle wall with battlements, archers on top, and a small side door at one end where a guard lets in a servant carrying a basket. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "seer",
+   "size": "1536x1024",
+   "prompt": "A wise woman with a crystal ball, and in the ball a window through which too many curious people peek at an open book of secrets. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "agents",
+   "size": "1536x1024",
+   "prompt": "Three small brass clockwork automaton helpers in a row, each wearing a medallion of a different colour on a ribbon around its neck. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "gateway",
+   "size": "1536x1024",
+   "prompt": "Clockwork automaton helpers queueing at a small gatehouse with a guard holding a shield, and beyond it a tall wizard's tower glowing with light. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "compute3",
+   "size": "1536x1024",
+   "prompt": "Three separate small scenes in a row, evenly spaced: on the left a narrow guarded wooden bridge to a tower, with an hourglass on a post; in the middle a row of sealed barrels and crates with padlocks; on the right a big round shield with a cross. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "watchtower",
+   "size": "1024x1536",
+   "prompt": "A tall slender stone watchtower with a lookout at the top holding a horn, a banner flying. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "castles3",
+   "size": "1536x1024",
+   "prompt": "Three castles on distant hills, each flying a flag of a different colour, joined by one long road, a rider on the road. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "beacons",
+   "size": "1536x1024",
+   "prompt": "A chain of signal fires burning on hilltops one after another, with a rider galloping between them. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "drawbridge",
+   "size": "1024x1024",
+   "prompt": "A castle drawbridge being raised by a great wooden winch turning by itself, its chains taut. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "owl",
+   "size": "1024x1024",
+   "prompt": "A wise owl advisor in a little scholar's cap perched on a book, with three small sparrows beside it carrying tiny scrolls. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "A bronze church bell hanging from a wooden beam, swinging. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "keeper_point",
+   "size": "1024x1536",
+   "editFrom": "keeper",
+   "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the lantern in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  }
+ ]
+}

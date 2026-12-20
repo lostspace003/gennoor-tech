@@ -1,0 +1,30 @@
+{
+ "film": "sc500tp-s5",
+ "about": "sc500tp illustrated course film, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And the watchtower never sleeps."
+  },
+  {
+   "id": "l2",
+   "text": "Defender for Cloud scores your defences, even across lands run on Amazon Web Services and Google Cloud."
+  },
+  {
+   "id": "l3",
+   "text": "Microsoft Sentinel gathers every signal from every corner, and its playbooks raise the drawbridge by themselves."
+  },
+  {
+   "id": "l4",
+   "text": "And Security Copilot, with agents of its own, helps the watch make sense of it all."
+  }
+ ]
+}

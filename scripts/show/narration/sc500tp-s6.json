@@ -1,0 +1,23 @@
+{
+ "film": "sc500tp-s6",
+ "about": "sc500tp illustrated course film, scene s6. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's S C five hundred. It takes over from A Z five hundred, it leads to Microsoft's Cloud and AI Security Engineer Associate certification, and Microsoft's official course runs for four days.",
+   "words": "That's SC-500. It takes over from AZ-500, it leads to Microsoft's Cloud and AI Security Engineer Associate certification, and Microsoft's official course runs for four days."
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access."
+  }
+ ]
+}
