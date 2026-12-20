@@ -1,0 +1,23 @@
+{
+ "film": "ab100bp-s6",
+ "about": "AB-100 illustrated course film, blueprint style, scene s6. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's the exam, A B one hundred, for the Agentic AI Business Solutions Architect.",
+   "words": "That's the exam, AB-100, for the Agentic AI Business Solutions Architect."
+  },
+  {
+   "id": "l2",
+   "text": "It's an expert certification, so you'll also need one associate certification from Microsoft's list. And Microsoft's official course runs for three days."
+  }
+ ]
+}

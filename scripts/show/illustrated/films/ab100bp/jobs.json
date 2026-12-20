@@ -1,0 +1,112 @@
+{
+ "style": "Hand-drafted architectural blueprint illustration: crisp white and pale cyan line work, fine hatching and light construction lines, drawn on a plain, flat, even, deep Prussian blue background with no grid, no texture, no border and no paper edges. Clean, bold, friendly shapes with a charming hand-drawn feel, like an architect's lovely presentation sketch. Only white and pale cyan lines on the flat blue, no other colours. Absolutely no text, no letters, no words, no numbers, no labels, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "city",
+   "size": "1536x1024",
+   "prompt": "A charming bird's-eye view of a small city plan with three distinct districts separated by roads and a winding river: on the left a district of banks and offices with a big coin fountain, in the middle a busy market district with shops and awnings, on the right a district with a large building wearing a giant telephone headset sign on its roof. Trees, little cars, bridges. The whole city fills the picture."
+  },
+  {
+   "id": "architect",
+   "size": "1024x1536",
+   "prompt": "One friendly young architect character, full body, standing and facing the viewer, smiling, round glasses, rolled-up shirt sleeves, a pencil behind one ear, holding a rolled-up plan under one arm. Alone in the picture, centred, with nothing else around."
+  },
+  {
+   "id": "bubbles",
+   "size": "1536x1024",
+   "prompt": "Three empty rounded speech balloons of different sizes floating in a row, each with a small tail pointing down, plus a few small sparkles. Nothing inside the balloons."
+  },
+  {
+   "id": "icons3",
+   "size": "1536x1024",
+   "prompt": "Three separate drawings in a row, evenly spaced with clear space between them: on the left a large gear being turned by a hand; in the middle a rising bar chart with a magnifying glass over it; on the right a balance scale with a document on one pan. Each one about the same size."
+  },
+  {
+   "id": "platforms",
+   "size": "1536x1024",
+   "prompt": "Three different buildings standing in a row on the ground, joined by two arched footbridges: on the left a round glass tower with a sparkle on top, in the middle a friendly workshop with a small crane and big doors, on the right a tall laboratory building with a dome and a chimney. A small parcel is being carried across one bridge on a cable."
+  },
+  {
+   "id": "choices3",
+   "size": "1536x1024",
+   "prompt": "Three separate small houses in a row, evenly spaced: on the left a finished house wrapped with a big gift ribbon and bow; in the middle a house with a new wing being added, scaffolding on the new part; on the right an empty foundation with a little crane lifting the first beam."
+  },
+  {
+   "id": "balance",
+   "size": "1024x1024",
+   "prompt": "One big old-fashioned balance scale, centred: on its left pan a tall stack of coins, on its right pan an hourglass. The scale is tipping slightly towards the hourglass."
+  },
+  {
+   "id": "robots3",
+   "size": "1536x1024",
+   "prompt": "Three small cute robots standing in a row, evenly spaced, each different: on the left a robot holding a microphone and smiling, in the middle a robot carrying a big parcel box in both arms, on the right a robot with a radar dish on its head looking out through binoculars."
+  },
+  {
+   "id": "workflow",
+   "size": "1536x1024",
+   "prompt": "A cheerful chain of five machines connected left to right by pipes, each machine a different simple shape with a valve, gauge or small funnel, with small arrows on the pipes showing the flow from left to right."
+  },
+  {
+   "id": "socket",
+   "size": "1024x1024",
+   "prompt": "One big friendly wall socket in the centre with one universal plug plugged into it; from the plug, many different cables fan out to small machines around it: a filing cabinet, a computer, a cash register, a database cylinder, a truck."
+  },
+  {
+   "id": "computer",
+   "size": "1536x1024",
+   "prompt": "A big web browser window with an empty form: three empty input boxes and a large button, and a big mouse arrow cursor clicking the button; a small robot hand at the side holding a computer mouse. No writing anywhere."
+  },
+  {
+   "id": "d365",
+   "size": "1536x1024",
+   "prompt": "Two large buildings side by side: on the left a factory with a warehouse, stacked crates and a delivery truck; on the right a customer service centre with a big headset on the roof and a shop front with an awning. Each building has a glowing round core visible through a window, and a curved line of light connects the two cores."
+  },
+  {
+   "id": "test",
+   "size": "1536x1024",
+   "prompt": "A small robot standing on a test platform, surrounded by testing tools: a big stopwatch, a clipboard with tick boxes, a ruler and a magnifying glass on a stand looking at the robot."
+  },
+  {
+   "id": "dashboard",
+   "size": "1536x1024",
+   "prompt": "A wide control panel full of round gauges and dials with needles, small screens showing wavy line graphs, switches and sliders. The whole panel fills the picture."
+  },
+  {
+   "id": "road",
+   "size": "1536x1024",
+   "prompt": "A road running left to right through three stations: on the left a small workshop with tools, in the middle a checkpoint gate with a barrier, on the right a grand city gate with flags. A small delivery cart carrying a box drives along the road."
+  },
+  {
+   "id": "gates",
+   "size": "1536x1024",
+   "prompt": "A strong city wall with a big arched gate closed by a large padlock, a big key hanging beside it, and a friendly robot guard holding up a small badge to check it."
+  },
+  {
+   "id": "trick",
+   "size": "1536x1024",
+   "prompt": "On the left a sneaky hooded figure crouching and sliding a folded note towards the right; on the right a small robot standing behind a big round shield that blocks the note, which bounces off with little motion lines."
+  },
+  {
+   "id": "skyline",
+   "size": "1536x1024",
+   "prompt": "A finished city skyline at night seen from the river: towers, houses, bridges, lit windows, a few fireworks bursting in the sky above. The whole skyline fills the width of the picture."
+  },
+  {
+   "id": "bell",
+   "size": "1024x1024",
+   "prompt": "One classic bell with a small ribbon bow on top, centred, ringing, with small motion lines around it."
+  },
+  {
+   "id": "architect_walk",
+   "size": "1024x1536",
+   "editFrom": "architect",
+   "prompt": "Show the very same architect character from this picture, with exactly the same face, glasses, clothes and pencil, now walking to the right with a clipboard in one hand, looking curious. Full body, alone, centred, nothing else around."
+  },
+  {
+   "id": "architect_point",
+   "size": "1024x1536",
+   "editFrom": "architect",
+   "prompt": "Show the very same architect character from this picture, with exactly the same face, glasses, clothes and pencil, now smiling and pointing up and to the right with one hand, the rolled plan in the other. Full body, alone, centred, nothing else around."
+  }
+ ]
+}

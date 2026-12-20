@@ -1,0 +1,38 @@
+{
+ "film": "ab100bp-s4",
+ "about": "AB-100 illustrated course film, blueprint style, scene s4. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Now each agent gets its own drawing."
+  },
+  {
+   "id": "l2",
+   "text": "Some just answer when they're asked. Some carry out one task. And some watch for something to happen, then act on their own."
+  },
+  {
+   "id": "l3",
+   "text": "In Copilot Studio, you lay out their workflows, step by step."
+  },
+  {
+   "id": "l4",
+   "text": "The Model Context Protocol plugs them into the company's other systems, like one socket that fits them all."
+  },
+  {
+   "id": "l5",
+   "text": "With Computer Use, an agent can even work a website the way a person does: click, type, and send."
+  },
+  {
+   "id": "l6",
+   "text": "And the AI already inside Dynamics 365, for finance and supply chain, and for customer service, has to play its part in the same plan."
+  }
+ ]
+}

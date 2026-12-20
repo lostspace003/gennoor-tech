@@ -1,0 +1,23 @@
+{
+ "film": "ab100bp-s2",
+ "about": "AB-100 illustrated course film, blueprint style, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "But nobody builds a city without a plan. Someone has to draw it first."
+  },
+  {
+   "id": "l2",
+   "text": "That someone is the agentic AI business solutions architect, and Microsoft's exam A B one hundred is written for exactly that job.",
+   "words": "That someone is the agentic AI business solutions architect, and Microsoft's exam AB-100 is written for exactly that job."
+  }
+ ]
+}

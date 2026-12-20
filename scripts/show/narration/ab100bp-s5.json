@@ -1,0 +1,38 @@
+{
+ "film": "ab100bp-s5",
+ "about": "AB-100 illustrated course film, blueprint style, scene s5. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then comes opening day."
+  },
+  {
+   "id": "l2",
+   "text": "Before the doors open, you decide how the agents are tested, and which numbers prove they're ready."
+  },
+  {
+   "id": "l3",
+   "text": "Once they're live, their telemetry shows how each one is doing, so you can tune it."
+  },
+  {
+   "id": "l4",
+   "text": "Every change travels the same road, from development, to testing, to the real thing."
+  },
+  {
+   "id": "l5",
+   "text": "Security and governance decide what each agent may touch, and who it may act for."
+  },
+  {
+   "id": "l6",
+   "text": "And when someone slips an agent a sneaky instruction, hoping to trick it, your defences are already there."
+  }
+ ]
+}

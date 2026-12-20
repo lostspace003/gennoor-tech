@@ -33,6 +33,7 @@ async function call(job, transparent) {
 }
 
 async function run(job) {
+  if (process.env.SKIP_EXISTING && existsSync(join(out, `${job.id}.png`))) { console.log('have', job.id); return }
   const t0 = Date.now()
   for (const transparent of job.transparent ? [true, false] : [false]) {
     for (let attempt = 1; attempt <= 6; attempt++) {

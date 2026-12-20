@@ -1,0 +1,34 @@
+{
+ "film": "ab100bp-s3",
+ "about": "AB-100 illustrated course film, blueprint style, scene s3. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "The plan starts on foot. You walk each street and ask: where would an agent really help?"
+  },
+  {
+   "id": "l2",
+   "text": "Doing a task, like matching invoices. Reading data, like spotting a sales trend. Or helping a person decide, like which claim to approve first."
+  },
+  {
+   "id": "l3",
+   "text": "Then you plan how the agents work together: one in Microsoft Copilot, one built in Copilot Studio, one in Microsoft Foundry, handing work to each other."
+  },
+  {
+   "id": "l4",
+   "text": "For each one, you choose: buy it ready made, extend what Copilot already does, or build your own."
+  },
+  {
+   "id": "l5",
+   "text": "And before a single brick is laid, you weigh the cost against the hours it gives back."
+  }
+ ]
+}
