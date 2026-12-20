@@ -1,0 +1,27 @@
+{
+ "film": "ab210ww-s3",
+ "narration": "3461969e175db945",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 2,
+  "l2": 3,
+  "l3": 3,
+  "l4": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Copilot and agents help every seller, from a sales accelerator that plans their day, to conversation intelligence that listens to their calls.",
+   "heard": "Copylot and agents help every seller from a sales accelerator that plans their day to conversation intelligence that listens to their calls.",
+   "words_off": 1
+  }
+ ]
+}
