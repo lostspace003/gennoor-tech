@@ -1,0 +1,62 @@
+[
+ {
+  "id": "bg_office2",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 105,
+  "usage": {
+   "input_tokens": 197,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 197
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5685
+  }
+ },
+ {
+  "id": "bg_vault2",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 106,
+  "usage": {
+   "input_tokens": 203,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 203
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5691
+  }
+ },
+ {
+  "id": "bg_city2",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 124,
+  "usage": {
+   "input_tokens": 191,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 191
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5679
+  }
+ }
+]
