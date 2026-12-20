@@ -1,0 +1,1960 @@
+{
+ "film": "course-ai300",
+ "duration": 182.292,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture a team whose AI model worked brilliantly in testing, and then, a month after launch, its answers started to slip, and its bill started to climb.",
+   "start": 0.7,
+   "end": 11.279,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.08
+    },
+    {
+     "w": "a",
+     "start": 1.08,
+     "end": 1.36
+    },
+    {
+     "w": "team",
+     "start": 1.36,
+     "end": 1.64
+    },
+    {
+     "w": "whose",
+     "start": 1.64,
+     "end": 2.08
+    },
+    {
+     "w": "AI",
+     "start": 2.08,
+     "end": 2.58
+    },
+    {
+     "w": "model",
+     "start": 2.58,
+     "end": 2.98
+    },
+    {
+     "w": "worked",
+     "start": 2.98,
+     "end": 3.36
+    },
+    {
+     "w": "brilliantly",
+     "start": 3.36,
+     "end": 3.88
+    },
+    {
+     "w": "in",
+     "start": 3.88,
+     "end": 4.3
+    },
+    {
+     "w": "testing,",
+     "start": 4.3,
+     "end": 4.66
+    },
+    {
+     "w": "and",
+     "start": 4.66,
+     "end": 5.32
+    },
+    {
+     "w": "then,",
+     "start": 5.32,
+     "end": 5.66
+    },
+    {
+     "w": "a",
+     "start": 5.74,
+     "end": 6.08
+    },
+    {
+     "w": "month",
+     "start": 6.08,
+     "end": 6.26
+    },
+    {
+     "w": "after",
+     "start": 6.26,
+     "end": 6.64
+    },
+    {
+     "w": "launch,",
+     "start": 6.64,
+     "end": 7.02
+    },
+    {
+     "w": "its",
+     "start": 7.4,
+     "end": 7.56
+    },
+    {
+     "w": "answers",
+     "start": 7.56,
+     "end": 8.08
+    },
+    {
+     "w": "started",
+     "start": 8.08,
+     "end": 8.5
+    },
+    {
+     "w": "to",
+     "start": 8.5,
+     "end": 8.76
+    },
+    {
+     "w": "slip,",
+     "start": 8.76,
+     "end": 9.04
+    },
+    {
+     "w": "and",
+     "start": 9.04,
+     "end": 9.6
+    },
+    {
+     "w": "its",
+     "start": 9.6,
+     "end": 9.78
+    },
+    {
+     "w": "bill",
+     "start": 9.78,
+     "end": 10.08
+    },
+    {
+     "w": "started",
+     "start": 10.08,
+     "end": 10.5
+    },
+    {
+     "w": "to",
+     "start": 10.5,
+     "end": 10.76
+    },
+    {
+     "w": "climb.",
+     "start": 10.76,
+     "end": 11.0
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Nobody could say which version was running, what changed in the data, or why every chat cost more tokens than last week.",
+   "start": 11.629,
+   "end": 19.576,
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 11.629,
+     "end": 12.009
+    },
+    {
+     "w": "could",
+     "start": 12.009,
+     "end": 12.309
+    },
+    {
+     "w": "say",
+     "start": 12.309,
+     "end": 12.669
+    },
+    {
+     "w": "which",
+     "start": 12.669,
+     "end": 12.929
+    },
+    {
+     "w": "version",
+     "start": 12.929,
+     "end": 13.309
+    },
+    {
+     "w": "was",
+     "start": 13.309,
+     "end": 13.609
+    },
+    {
+     "w": "running,",
+     "start": 13.609,
+     "end": 14.009
+    },
+    {
+     "w": "what",
+     "start": 14.549,
+     "end": 14.589
+    },
+    {
+     "w": "changed",
+     "start": 14.589,
+     "end": 14.969
+    },
+    {
+     "w": "in",
+     "start": 14.969,
+     "end": 15.229
+    },
+    {
+     "w": "the",
+     "start": 15.229,
+     "end": 15.329
+    },
+    {
+     "w": "data,",
+     "start": 15.329,
+     "end": 15.689
+    },
+    {
+     "w": "or",
+     "start": 16.029,
+     "end": 16.269
+    },
+    {
+     "w": "why",
+     "start": 16.269,
+     "end": 16.549
+    },
+    {
+     "w": "every",
+     "start": 16.549,
+     "end": 16.949
+    },
+    {
+     "w": "chat",
+     "start": 16.949,
+     "end": 17.289
+    },
+    {
+     "w": "cost",
+     "start": 17.289,
+     "end": 17.689
+    },
+    {
+     "w": "more",
+     "start": 17.689,
+     "end": 18.049
+    },
+    {
+     "w": "tokens",
+     "start": 18.049,
+     "end": 18.449
+    },
+    {
+     "w": "than",
+     "start": 18.449,
+     "end": 18.769
+    },
+    {
+     "w": "last",
+     "start": 18.769,
+     "end": 19.069
+    },
+    {
+     "w": "week.",
+     "start": 19.069,
+     "end": 19.329
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Keeping AI healthy in production is a job of its own, and Microsoft's exam AI-300 is built for it.",
+   "start": 19.926,
+   "end": 28.623,
+   "words": [
+    {
+     "w": "Keeping",
+     "start": 19.926,
+     "end": 20.286
+    },
+    {
+     "w": "AI",
+     "start": 20.286,
+     "end": 20.766
+    },
+    {
+     "w": "healthy",
+     "start": 20.766,
+     "end": 21.106
+    },
+    {
+     "w": "in",
+     "start": 21.106,
+     "end": 21.466
+    },
+    {
+     "w": "production",
+     "start": 21.466,
+     "end": 21.886
+    },
+    {
+     "w": "is",
+     "start": 21.886,
+     "end": 22.626
+    },
+    {
+     "w": "a",
+     "start": 22.626,
+     "end": 22.786
+    },
+    {
+     "w": "job",
+     "start": 22.786,
+     "end": 23.026
+    },
+    {
+     "w": "of",
+     "start": 23.026,
+     "end": 23.226
+    },
+    {
+     "w": "its",
+     "start": 23.226,
+     "end": 23.406
+    },
+    {
+     "w": "own,",
+     "start": 23.406,
+     "end": 23.706
+    },
+    {
+     "w": "and",
+     "start": 23.706,
+     "end": 24.246
+    },
+    {
+     "w": "Microsoft's",
+     "start": 24.246,
+     "end": 25.006
+    },
+    {
+     "w": "exam",
+     "start": 25.006,
+     "end": 25.526
+    },
+    {
+     "w": "AI-300",
+     "start": 25.614,
+     "end": 26.406
+    },
+    {
+     "w": "is",
+     "start": 27.286,
+     "end": 27.766
+    },
+    {
+     "w": "built",
+     "start": 27.766,
+     "end": 27.986
+    },
+    {
+     "w": "for",
+     "start": 27.986,
+     "end": 28.246
+    },
+    {
+     "w": "it.",
+     "start": 28.246,
+     "end": 28.446
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say machine learning is just training a model.",
+   "start": 29.423,
+   "end": 33.305,
+   "words": [
+    {
+     "w": "People",
+     "start": 29.423,
+     "end": 29.683
+    },
+    {
+     "w": "say",
+     "start": 29.683,
+     "end": 30.103
+    },
+    {
+     "w": "machine",
+     "start": 30.103,
+     "end": 30.803
+    },
+    {
+     "w": "learning",
+     "start": 30.803,
+     "end": 31.263
+    },
+    {
+     "w": "is",
+     "start": 31.263,
+     "end": 31.623
+    },
+    {
+     "w": "just",
+     "start": 31.623,
+     "end": 31.923
+    },
+    {
+     "w": "training",
+     "start": 31.923,
+     "end": 32.383
+    },
+    {
+     "w": "a",
+     "start": 32.383,
+     "end": 32.803
+    },
+    {
+     "w": "model.",
+     "start": 32.803,
+     "end": 33.043
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, the job carries five pieces: the MLOps infrastructure, the model lifecycle, the GenAIOps infrastructure, quality and observability, and optimizing performance.",
+   "start": 33.655,
+   "end": 48.485,
+   "words": [
+    {
+     "w": "In",
+     "start": 33.655,
+     "end": 33.875
+    },
+    {
+     "w": "reality,",
+     "start": 33.875,
+     "end": 34.375
+    },
+    {
+     "w": "the",
+     "start": 35.055,
+     "end": 35.195
+    },
+    {
+     "w": "job",
+     "start": 35.195,
+     "end": 35.495
+    },
+    {
+     "w": "carries",
+     "start": 35.495,
+     "end": 35.955
+    },
+    {
+     "w": "five",
+     "start": 35.955,
+     "end": 36.375
+    },
+    {
+     "w": "pieces:",
+     "start": 36.375,
+     "end": 36.995
+    },
+    {
+     "w": "the",
+     "start": 37.695,
+     "end": 37.735
+    },
+    {
+     "w": "MLOps",
+     "start": 37.735,
+     "end": 38.475
+    },
+    {
+     "w": "infrastructure,",
+     "start": 38.475,
+     "end": 39.155
+    },
+    {
+     "w": "the",
+     "start": 40.015,
+     "end": 40.135
+    },
+    {
+     "w": "model",
+     "start": 40.135,
+     "end": 40.455
+    },
+    {
+     "w": "lifecycle,",
+     "start": 40.455,
+     "end": 41.135
+    },
+    {
+     "w": "the",
+     "start": 41.795,
+     "end": 41.855
+    },
+    {
+     "w": "GenAIOps",
+     "start": 41.855,
+     "end": 42.895
+    },
+    {
+     "w": "infrastructure,",
+     "start": 42.895,
+     "end": 43.515
+    },
+    {
+     "w": "quality",
+     "start": 44.275,
+     "end": 44.635
+    },
+    {
+     "w": "and",
+     "start": 44.635,
+     "end": 45.255
+    },
+    {
+     "w": "observability,",
+     "start": 45.255,
+     "end": 46.195
+    },
+    {
+     "w": "and",
+     "start": 46.795,
+     "end": 46.855
+    },
+    {
+     "w": "optimizing",
+     "start": 46.855,
+     "end": 47.455
+    },
+    {
+     "w": "performance.",
+     "start": 47.455,
+     "end": 47.935
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "It starts with the foundations: Azure Machine Learning workspaces, datastores and compute, with registries to share models and assets across teams, and everything set up as code with Bicep, the Azure command line, and GitHub Actions.",
+   "start": 49.285,
+   "end": 65.952,
+   "words": [
+    {
+     "w": "It",
+     "start": 49.285,
+     "end": 49.485
+    },
+    {
+     "w": "starts",
+     "start": 49.485,
+     "end": 49.785
+    },
+    {
+     "w": "with",
+     "start": 49.785,
+     "end": 50.105
+    },
+    {
+     "w": "the",
+     "start": 50.105,
+     "end": 50.225
+    },
+    {
+     "w": "foundations:",
+     "start": 50.225,
+     "end": 50.785
+    },
+    {
+     "w": "Azure",
+     "start": 51.425,
+     "end": 51.685
+    },
+    {
+     "w": "Machine",
+     "start": 51.685,
+     "end": 52.025
+    },
+    {
+     "w": "Learning",
+     "start": 52.025,
+     "end": 52.425
+    },
+    {
+     "w": "workspaces,",
+     "start": 52.425,
+     "end": 53.205
+    },
+    {
+     "w": "datastores",
+     "start": 53.254,
+     "end": 53.695
+    },
+    {
+     "w": "and",
+     "start": 54.185,
+     "end": 54.585
+    },
+    {
+     "w": "compute,",
+     "start": 54.585,
+     "end": 55.005
+    },
+    {
+     "w": "with",
+     "start": 55.685,
+     "end": 55.745
+    },
+    {
+     "w": "registries",
+     "start": 55.745,
+     "end": 56.365
+    },
+    {
+     "w": "to",
+     "start": 56.365,
+     "end": 56.605
+    },
+    {
+     "w": "share",
+     "start": 56.605,
+     "end": 56.865
+    },
+    {
+     "w": "models",
+     "start": 56.865,
+     "end": 57.205
+    },
+    {
+     "w": "and",
+     "start": 57.205,
+     "end": 57.605
+    },
+    {
+     "w": "assets",
+     "start": 57.605,
+     "end": 58.025
+    },
+    {
+     "w": "across",
+     "start": 58.025,
+     "end": 58.485
+    },
+    {
+     "w": "teams,",
+     "start": 58.485,
+     "end": 58.925
+    },
+    {
+     "w": "and",
+     "start": 58.925,
+     "end": 59.645
+    },
+    {
+     "w": "everything",
+     "start": 59.645,
+     "end": 60.145
+    },
+    {
+     "w": "set",
+     "start": 60.145,
+     "end": 60.425
+    },
+    {
+     "w": "up",
+     "start": 60.425,
+     "end": 60.625
+    },
+    {
+     "w": "as",
+     "start": 60.625,
+     "end": 60.865
+    },
+    {
+     "w": "code",
+     "start": 60.865,
+     "end": 61.205
+    },
+    {
+     "w": "with",
+     "start": 61.205,
+     "end": 61.865
+    },
+    {
+     "w": "Bicep,",
+     "start": 61.865,
+     "end": 62.545
+    },
+    {
+     "w": "the",
+     "start": 62.985,
+     "end": 63.005
+    },
+    {
+     "w": "Azure",
+     "start": 63.005,
+     "end": 63.405
+    },
+    {
+     "w": "command",
+     "start": 63.405,
+     "end": 63.725
+    },
+    {
+     "w": "line,",
+     "start": 63.725,
+     "end": 64.065
+    },
+    {
+     "w": "and",
+     "start": 64.065,
+     "end": 64.705
+    },
+    {
+     "w": "GitHub",
+     "start": 64.705,
+     "end": 64.945
+    },
+    {
+     "w": "Actions.",
+     "start": 64.945,
+     "end": 65.545
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "Then the life of a model: tracking every experiment with MLflow, letting automated machine learning search for the best model, and deploying it to real time or batch endpoints.",
+   "start": 66.752,
+   "end": 77.836,
+   "words": [
+    {
+     "w": "Then",
+     "start": 66.752,
+     "end": 67.012
+    },
+    {
+     "w": "the",
+     "start": 67.012,
+     "end": 67.192
+    },
+    {
+     "w": "life",
+     "start": 67.192,
+     "end": 67.452
+    },
+    {
+     "w": "of",
+     "start": 67.452,
+     "end": 67.652
+    },
+    {
+     "w": "a",
+     "start": 67.652,
+     "end": 67.792
+    },
+    {
+     "w": "model:",
+     "start": 67.792,
+     "end": 68.112
+    },
+    {
+     "w": "tracking",
+     "start": 68.452,
+     "end": 68.732
+    },
+    {
+     "w": "every",
+     "start": 68.732,
+     "end": 69.252
+    },
+    {
+     "w": "experiment",
+     "start": 69.252,
+     "end": 69.792
+    },
+    {
+     "w": "with",
+     "start": 69.792,
+     "end": 70.192
+    },
+    {
+     "w": "MLflow,",
+     "start": 70.192,
+     "end": 70.892
+    },
+    {
+     "w": "letting",
+     "start": 71.152,
+     "end": 71.572
+    },
+    {
+     "w": "automated",
+     "start": 71.572,
+     "end": 72.152
+    },
+    {
+     "w": "machine",
+     "start": 72.152,
+     "end": 72.612
+    },
+    {
+     "w": "learning",
+     "start": 72.612,
+     "end": 72.992
+    },
+    {
+     "w": "search",
+     "start": 72.992,
+     "end": 73.312
+    },
+    {
+     "w": "for",
+     "start": 73.312,
+     "end": 73.612
+    },
+    {
+     "w": "the",
+     "start": 73.612,
+     "end": 73.752
+    },
+    {
+     "w": "best",
+     "start": 73.752,
+     "end": 73.992
+    },
+    {
+     "w": "model,",
+     "start": 73.992,
+     "end": 74.412
+    },
+    {
+     "w": "and",
+     "start": 74.412,
+     "end": 74.952
+    },
+    {
+     "w": "deploying",
+     "start": 74.952,
+     "end": 75.332
+    },
+    {
+     "w": "it",
+     "start": 75.332,
+     "end": 75.572
+    },
+    {
+     "w": "to",
+     "start": 75.572,
+     "end": 75.752
+    },
+    {
+     "w": "real",
+     "start": 75.752,
+     "end": 75.972
+    },
+    {
+     "w": "time",
+     "start": 75.972,
+     "end": 76.352
+    },
+    {
+     "w": "or",
+     "start": 76.352,
+     "end": 76.612
+    },
+    {
+     "w": "batch",
+     "start": 76.612,
+     "end": 76.852
+    },
+    {
+     "w": "endpoints.",
+     "start": 76.852,
+     "end": 77.452
+    }
+   ]
+  },
+  {
+   "id": "a2l2",
+   "text": "And because the world changes, you roll out new versions step by step, roll back safely, and watch for data drift.",
+   "start": 78.186,
+   "end": 86.296,
+   "words": [
+    {
+     "w": "And",
+     "start": 78.186,
+     "end": 78.526
+    },
+    {
+     "w": "because",
+     "start": 78.526,
+     "end": 78.906
+    },
+    {
+     "w": "the",
+     "start": 78.906,
+     "end": 79.146
+    },
+    {
+     "w": "world",
+     "start": 79.146,
+     "end": 79.386
+    },
+    {
+     "w": "changes,",
+     "start": 79.386,
+     "end": 79.926
+    },
+    {
+     "w": "you",
+     "start": 80.446,
+     "end": 80.606
+    },
+    {
+     "w": "roll",
+     "start": 80.606,
+     "end": 80.886
+    },
+    {
+     "w": "out",
+     "start": 80.886,
+     "end": 81.126
+    },
+    {
+     "w": "new",
+     "start": 81.126,
+     "end": 81.386
+    },
+    {
+     "w": "versions",
+     "start": 81.386,
+     "end": 81.826
+    },
+    {
+     "w": "step",
+     "start": 81.826,
+     "end": 82.206
+    },
+    {
+     "w": "by",
+     "start": 82.206,
+     "end": 82.446
+    },
+    {
+     "w": "step,",
+     "start": 82.446,
+     "end": 82.926
+    },
+    {
+     "w": "roll",
+     "start": 83.306,
+     "end": 83.486
+    },
+    {
+     "w": "back",
+     "start": 83.486,
+     "end": 83.746
+    },
+    {
+     "w": "safely,",
+     "start": 83.746,
+     "end": 84.286
+    },
+    {
+     "w": "and",
+     "start": 84.286,
+     "end": 84.866
+    },
+    {
+     "w": "watch",
+     "start": 84.866,
+     "end": 85.126
+    },
+    {
+     "w": "for",
+     "start": 85.126,
+     "end": 85.406
+    },
+    {
+     "w": "data",
+     "start": 85.406,
+     "end": 85.686
+    },
+    {
+     "w": "drift.",
+     "start": 85.686,
+     "end": 86.026
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "Generative AI needs its own foundations in Microsoft Foundry: projects and environments, foundation models on serverless or managed compute, provisioned throughput for heavy traffic, and prompts kept under version control in Git.",
+   "start": 87.096,
+   "end": 104.147,
+   "words": [
+    {
+     "w": "Generative",
+     "start": 87.096,
+     "end": 87.896
+    },
+    {
+     "w": "AI",
+     "start": 87.896,
+     "end": 88.336
+    },
+    {
+     "w": "needs",
+     "start": 88.336,
+     "end": 88.836
+    },
+    {
+     "w": "its",
+     "start": 88.836,
+     "end": 89.176
+    },
+    {
+     "w": "own",
+     "start": 89.176,
+     "end": 89.456
+    },
+    {
+     "w": "foundations",
+     "start": 89.456,
+     "end": 90.096
+    },
+    {
+     "w": "in",
+     "start": 90.096,
+     "end": 90.796
+    },
+    {
+     "w": "Microsoft",
+     "start": 90.796,
+     "end": 91.296
+    },
+    {
+     "w": "Foundry:",
+     "start": 91.296,
+     "end": 91.916
+    },
+    {
+     "w": "projects",
+     "start": 92.276,
+     "end": 92.736
+    },
+    {
+     "w": "and",
+     "start": 92.736,
+     "end": 93.116
+    },
+    {
+     "w": "environments,",
+     "start": 93.116,
+     "end": 93.756
+    },
+    {
+     "w": "foundation",
+     "start": 94.816,
+     "end": 94.816
+    },
+    {
+     "w": "models",
+     "start": 94.816,
+     "end": 95.296
+    },
+    {
+     "w": "on",
+     "start": 95.296,
+     "end": 96.036
+    },
+    {
+     "w": "serverless",
+     "start": 96.036,
+     "end": 96.616
+    },
+    {
+     "w": "or",
+     "start": 96.616,
+     "end": 96.876
+    },
+    {
+     "w": "managed",
+     "start": 96.876,
+     "end": 97.296
+    },
+    {
+     "w": "compute,",
+     "start": 97.296,
+     "end": 97.876
+    },
+    {
+     "w": "provisioned",
+     "start": 97.876,
+     "end": 99.076
+    },
+    {
+     "w": "throughput",
+     "start": 99.076,
+     "end": 99.476
+    },
+    {
+     "w": "for",
+     "start": 99.476,
+     "end": 99.956
+    },
+    {
+     "w": "heavy",
+     "start": 99.956,
+     "end": 100.236
+    },
+    {
+     "w": "traffic,",
+     "start": 100.236,
+     "end": 100.676
+    },
+    {
+     "w": "and",
+     "start": 100.676,
+     "end": 101.336
+    },
+    {
+     "w": "prompts",
+     "start": 101.336,
+     "end": 101.696
+    },
+    {
+     "w": "kept",
+     "start": 101.696,
+     "end": 101.996
+    },
+    {
+     "w": "under",
+     "start": 101.996,
+     "end": 102.376
+    },
+    {
+     "w": "version",
+     "start": 102.376,
+     "end": 102.756
+    },
+    {
+     "w": "control",
+     "start": 102.756,
+     "end": 103.336
+    },
+    {
+     "w": "in",
+     "start": 103.336,
+     "end": 103.696
+    },
+    {
+     "w": "Git.",
+     "start": 103.696,
+     "end": 103.916
+    }
+   ]
+  },
+  {
+   "id": "a4l1",
+   "text": "Next, you measure whether answers are any good: groundedness, relevance, coherence and fluency, plus safety checks for harmful content, token costs, and tracing for when something goes wrong.",
+   "start": 104.947,
+   "end": 119.419,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 104.947,
+     "end": 105.407
+    },
+    {
+     "w": "you",
+     "start": 105.827,
+     "end": 105.927
+    },
+    {
+     "w": "measure",
+     "start": 105.927,
+     "end": 106.307
+    },
+    {
+     "w": "whether",
+     "start": 106.307,
+     "end": 106.667
+    },
+    {
+     "w": "answers",
+     "start": 106.667,
+     "end": 107.207
+    },
+    {
+     "w": "are",
+     "start": 107.207,
+     "end": 107.587
+    },
+    {
+     "w": "any",
+     "start": 107.587,
+     "end": 107.887
+    },
+    {
+     "w": "good:",
+     "start": 107.887,
+     "end": 108.207
+    },
+    {
+     "w": "groundedness,",
+     "start": 108.847,
+     "end": 109.647
+    },
+    {
+     "w": "relevance,",
+     "start": 109.947,
+     "end": 110.507
+    },
+    {
+     "w": "coherence",
+     "start": 111.007,
+     "end": 111.467
+    },
+    {
+     "w": "and",
+     "start": 111.467,
+     "end": 111.887
+    },
+    {
+     "w": "fluency,",
+     "start": 111.887,
+     "end": 112.627
+    },
+    {
+     "w": "plus",
+     "start": 113.027,
+     "end": 113.307
+    },
+    {
+     "w": "safety",
+     "start": 113.307,
+     "end": 113.667
+    },
+    {
+     "w": "checks",
+     "start": 113.667,
+     "end": 114.087
+    },
+    {
+     "w": "for",
+     "start": 114.087,
+     "end": 114.387
+    },
+    {
+     "w": "harmful",
+     "start": 114.387,
+     "end": 114.767
+    },
+    {
+     "w": "content,",
+     "start": 114.767,
+     "end": 115.367
+    },
+    {
+     "w": "token",
+     "start": 115.987,
+     "end": 116.187
+    },
+    {
+     "w": "costs,",
+     "start": 116.187,
+     "end": 116.687
+    },
+    {
+     "w": "and",
+     "start": 116.687,
+     "end": 117.287
+    },
+    {
+     "w": "tracing",
+     "start": 117.287,
+     "end": 117.607
+    },
+    {
+     "w": "for",
+     "start": 117.607,
+     "end": 118.047
+    },
+    {
+     "w": "when",
+     "start": 118.047,
+     "end": 118.307
+    },
+    {
+     "w": "something",
+     "start": 118.307,
+     "end": 118.687
+    },
+    {
+     "w": "goes",
+     "start": 118.687,
+     "end": 119.007
+    },
+    {
+     "w": "wrong.",
+     "start": 119.007,
+     "end": 119.287
+    }
+   ]
+  },
+  {
+   "id": "a5l1",
+   "text": "And finally, you make it better: tuning retrieval with chunk sizes and similarity thresholds, hybrid search, synthetic data for fine tuning, and a fine tuned model carried all the way into production.",
+   "start": 120.219,
+   "end": 134.037,
+   "words": [
+    {
+     "w": "And",
+     "start": 120.219,
+     "end": 120.439
+    },
+    {
+     "w": "finally,",
+     "start": 120.439,
+     "end": 120.899
+    },
+    {
+     "w": "you",
+     "start": 121.259,
+     "end": 121.459
+    },
+    {
+     "w": "make",
+     "start": 121.459,
+     "end": 121.679
+    },
+    {
+     "w": "it",
+     "start": 121.679,
+     "end": 121.899
+    },
+    {
+     "w": "better:",
+     "start": 121.899,
+     "end": 122.259
+    },
+    {
+     "w": "tuning",
+     "start": 122.839,
+     "end": 123.059
+    },
+    {
+     "w": "retrieval",
+     "start": 123.059,
+     "end": 123.479
+    },
+    {
+     "w": "with",
+     "start": 123.479,
+     "end": 123.859
+    },
+    {
+     "w": "chunk",
+     "start": 123.859,
+     "end": 124.179
+    },
+    {
+     "w": "sizes",
+     "start": 124.179,
+     "end": 124.639
+    },
+    {
+     "w": "and",
+     "start": 124.639,
+     "end": 125.299
+    },
+    {
+     "w": "similarity",
+     "start": 125.299,
+     "end": 125.839
+    },
+    {
+     "w": "thresholds,",
+     "start": 125.839,
+     "end": 126.559
+    },
+    {
+     "w": "hybrid",
+     "start": 127.279,
+     "end": 127.539
+    },
+    {
+     "w": "search,",
+     "start": 127.539,
+     "end": 128.059
+    },
+    {
+     "w": "synthetic",
+     "start": 128.479,
+     "end": 128.759
+    },
+    {
+     "w": "data",
+     "start": 128.759,
+     "end": 129.259
+    },
+    {
+     "w": "for",
+     "start": 129.259,
+     "end": 129.559
+    },
+    {
+     "w": "fine",
+     "start": 129.559,
+     "end": 129.799
+    },
+    {
+     "w": "tuning,",
+     "start": 129.799,
+     "end": 130.179
+    },
+    {
+     "w": "and",
+     "start": 130.599,
+     "end": 130.759
+    },
+    {
+     "w": "a",
+     "start": 130.759,
+     "end": 130.899
+    },
+    {
+     "w": "fine",
+     "start": 130.899,
+     "end": 131.179
+    },
+    {
+     "w": "tuned",
+     "start": 131.179,
+     "end": 131.579
+    },
+    {
+     "w": "model",
+     "start": 131.579,
+     "end": 131.879
+    },
+    {
+     "w": "carried",
+     "start": 131.879,
+     "end": 132.259
+    },
+    {
+     "w": "all",
+     "start": 132.259,
+     "end": 132.699
+    },
+    {
+     "w": "the",
+     "start": 132.699,
+     "end": 132.859
+    },
+    {
+     "w": "way",
+     "start": 132.859,
+     "end": 133.039
+    },
+    {
+     "w": "into",
+     "start": 133.039,
+     "end": 133.319
+    },
+    {
+     "w": "production.",
+     "start": 133.319,
+     "end": 133.659
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A I three hundred: Operationalizing Machine Learning and Generative AI Solutions.",
+   "start": 134.837,
+   "end": 142.303,
+   "words": [
+    {
+     "w": "The",
+     "start": 134.837,
+     "end": 135.057
+    },
+    {
+     "w": "exam",
+     "start": 135.057,
+     "end": 135.457
+    },
+    {
+     "w": "is",
+     "start": 135.457,
+     "end": 135.897
+    },
+    {
+     "w": "A",
+     "start": 135.94,
+     "end": 136.325
+    },
+    {
+     "w": "I",
+     "start": 136.368,
+     "end": 136.753
+    },
+    {
+     "w": "three",
+     "start": 136.796,
+     "end": 137.181
+    },
+    {
+     "w": "hundred:",
+     "start": 137.224,
+     "end": 137.609
+    },
+    {
+     "w": "Operationalizing",
+     "start": 138.037,
+     "end": 139.017
+    },
+    {
+     "w": "Machine",
+     "start": 139.017,
+     "end": 139.437
+    },
+    {
+     "w": "Learning",
+     "start": 139.437,
+     "end": 139.917
+    },
+    {
+     "w": "and",
+     "start": 139.917,
+     "end": 140.277
+    },
+    {
+     "w": "Generative",
+     "start": 140.277,
+     "end": 140.857
+    },
+    {
+     "w": "AI",
+     "start": 140.857,
+     "end": 141.297
+    },
+    {
+     "w": "Solutions.",
+     "start": 141.297,
+     "end": 141.737
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to Microsoft's Machine Learning Operations Engineer Associate certification, and it took over from the data scientist exam, D P one hundred.",
+   "start": 142.653,
+   "end": 152.554,
+   "words": [
+    {
+     "w": "It",
+     "start": 142.653,
+     "end": 142.853
+    },
+    {
+     "w": "leads",
+     "start": 142.853,
+     "end": 143.133
+    },
+    {
+     "w": "to",
+     "start": 143.133,
+     "end": 143.413
+    },
+    {
+     "w": "Microsoft's",
+     "start": 143.413,
+     "end": 144.133
+    },
+    {
+     "w": "Machine",
+     "start": 144.133,
+     "end": 144.493
+    },
+    {
+     "w": "Learning",
+     "start": 144.493,
+     "end": 144.893
+    },
+    {
+     "w": "Operations",
+     "start": 144.893,
+     "end": 145.553
+    },
+    {
+     "w": "Engineer",
+     "start": 145.553,
+     "end": 146.193
+    },
+    {
+     "w": "Associate",
+     "start": 146.193,
+     "end": 146.833
+    },
+    {
+     "w": "certification,",
+     "start": 146.833,
+     "end": 147.473
+    },
+    {
+     "w": "and",
+     "start": 147.903,
+     "end": 148.313
+    },
+    {
+     "w": "it",
+     "start": 148.313,
+     "end": 148.453
+    },
+    {
+     "w": "took",
+     "start": 148.453,
+     "end": 148.633
+    },
+    {
+     "w": "over",
+     "start": 148.633,
+     "end": 149.013
+    },
+    {
+     "w": "from",
+     "start": 149.013,
+     "end": 149.313
+    },
+    {
+     "w": "the",
+     "start": 149.313,
+     "end": 149.473
+    },
+    {
+     "w": "data",
+     "start": 149.473,
+     "end": 149.733
+    },
+    {
+     "w": "scientist",
+     "start": 149.733,
+     "end": 150.233
+    },
+    {
+     "w": "exam,",
+     "start": 150.233,
+     "end": 150.753
+    },
+    {
+     "w": "D",
+     "start": 150.789,
+     "end": 151.113
+    },
+    {
+     "w": "P",
+     "start": 151.149,
+     "end": 151.473
+    },
+    {
+     "w": "one",
+     "start": 151.509,
+     "end": 151.833
+    },
+    {
+     "w": "hundred.",
+     "start": 151.869,
+     "end": 152.193
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for four days.",
+   "start": 152.904,
+   "end": 157.138,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 152.904,
+     "end": 154.064
+    },
+    {
+     "w": "official",
+     "start": 154.064,
+     "end": 154.184
+    },
+    {
+     "w": "course",
+     "start": 154.184,
+     "end": 154.784
+    },
+    {
+     "w": "for",
+     "start": 154.784,
+     "end": 155.084
+    },
+    {
+     "w": "it",
+     "start": 155.084,
+     "end": 155.344
+    },
+    {
+     "w": "runs",
+     "start": 155.344,
+     "end": 155.864
+    },
+    {
+     "w": "for",
+     "start": 155.864,
+     "end": 156.244
+    },
+    {
+     "w": "four",
+     "start": 156.244,
+     "end": 156.504
+    },
+    {
+     "w": "days.",
+     "start": 156.504,
+     "end": 156.804
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the one who keeps AI working, and affordable, long after launch day, this is your exam.",
+   "start": 157.938,
+   "end": 166.293,
+   "words": [
+    {
+     "w": "So",
+     "start": 157.938,
+     "end": 158.278
+    },
+    {
+     "w": "if",
+     "start": 158.278,
+     "end": 158.778
+    },
+    {
+     "w": "you're",
+     "start": 158.778,
+     "end": 159.158
+    },
+    {
+     "w": "the",
+     "start": 159.158,
+     "end": 159.258
+    },
+    {
+     "w": "one",
+     "start": 159.258,
+     "end": 159.538
+    },
+    {
+     "w": "who",
+     "start": 159.538,
+     "end": 159.978
+    },
+    {
+     "w": "keeps",
+     "start": 159.978,
+     "end": 160.298
+    },
+    {
+     "w": "AI",
+     "start": 160.298,
+     "end": 160.738
+    },
+    {
+     "w": "working,",
+     "start": 160.738,
+     "end": 161.198
+    },
+    {
+     "w": "and",
+     "start": 161.198,
+     "end": 161.898
+    },
+    {
+     "w": "affordable,",
+     "start": 161.898,
+     "end": 162.398
+    },
+    {
+     "w": "long",
+     "start": 162.398,
+     "end": 163.278
+    },
+    {
+     "w": "after",
+     "start": 163.278,
+     "end": 163.678
+    },
+    {
+     "w": "launch",
+     "start": 163.678,
+     "end": 163.998
+    },
+    {
+     "w": "day,",
+     "start": 163.998,
+     "end": 164.338
+    },
+    {
+     "w": "this",
+     "start": 164.858,
+     "end": 165.178
+    },
+    {
+     "w": "is",
+     "start": 165.178,
+     "end": 165.478
+    },
+    {
+     "w": "your",
+     "start": 165.478,
+     "end": 165.678
+    },
+    {
+     "w": "exam.",
+     "start": 165.678,
+     "end": 166.058
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 166.643,
+   "end": 174.942,
+   "words": [
+    {
+     "w": "Our",
+     "start": 166.643,
+     "end": 166.903
+    },
+    {
+     "w": "full",
+     "start": 166.903,
+     "end": 167.203
+    },
+    {
+     "w": "course",
+     "start": 167.203,
+     "end": 167.583
+    },
+    {
+     "w": "on",
+     "start": 167.583,
+     "end": 167.843
+    },
+    {
+     "w": "it",
+     "start": 167.843,
+     "end": 168.023
+    },
+    {
+     "w": "is",
+     "start": 168.023,
+     "end": 168.243
+    },
+    {
+     "w": "coming",
+     "start": 168.243,
+     "end": 168.503
+    },
+    {
+     "w": "soon",
+     "start": 168.503,
+     "end": 168.883
+    },
+    {
+     "w": "on",
+     "start": 168.883,
+     "end": 169.223
+    },
+    {
+     "w": "our",
+     "start": 169.223,
+     "end": 169.483
+    },
+    {
+     "w": "YouTube",
+     "start": 169.483,
+     "end": 169.803
+    },
+    {
+     "w": "channel.",
+     "start": 169.803,
+     "end": 170.243
+    },
+    {
+     "w": "Subscribe,",
+     "start": 170.783,
+     "end": 171.143
+    },
+    {
+     "w": "stay",
+     "start": 171.543,
+     "end": 171.803
+    },
+    {
+     "w": "tuned,",
+     "start": 171.803,
+     "end": 172.123
+    },
+    {
+     "w": "and",
+     "start": 172.123,
+     "end": 172.543
+    },
+    {
+     "w": "hit",
+     "start": 172.543,
+     "end": 172.763
+    },
+    {
+     "w": "the",
+     "start": 172.763,
+     "end": 172.963
+    },
+    {
+     "w": "bell",
+     "start": 172.963,
+     "end": 173.183
+    },
+    {
+     "w": "icon",
+     "start": 173.183,
+     "end": 173.543
+    },
+    {
+     "w": "for",
+     "start": 173.543,
+     "end": 173.883
+    },
+    {
+     "w": "early",
+     "start": 173.883,
+     "end": 174.223
+    },
+    {
+     "w": "access.",
+     "start": 174.223,
+     "end": 174.643
+    }
+   ]
+  }
+ ]
+}

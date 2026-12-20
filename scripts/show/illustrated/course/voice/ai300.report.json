@@ -1,0 +1,51 @@
+{
+ "film": "course-ai300",
+ "narration": "bc2dc72f7f5ddc13",
+ "lines": 16,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 1,
+  "stl2": 1,
+  "stl3": 1,
+  "jkl1": 1,
+  "jkl2": 3,
+  "a1l1": 3,
+  "a2l1": 1,
+  "a2l2": 1,
+  "a3l1": 1,
+  "a4l1": 1,
+  "a5l1": 1,
+  "exl1": 3,
+  "exl2": 3,
+  "exl3": 1,
+  "enl1": 2,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "a1l1",
+   "text": "It starts with the foundations: Azure Machine Learning workspaces, datastores and compute, with registries to share models and assets across teams, and everything set up as code with Bicep, the Azure command line, and GitHub Actions.",
+   "heard": "It starts with the foundations, Azure machine learning workspaces, data stores and compute, with registries to share models and assets across teams and everything set up as code with bicep, the azure command line and github actions.",
+   "words_off": 2
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A I three hundred: Operationalizing Machine Learning and Generative AI Solutions.",
+   "heard": "The exam is AI 300, operationalizing machine learning and generative AI solutions.",
+   "words_off": 4
+  },
+  {
+   "line": "exl2",
+   "text": "It leads to Microsoft's Machine Learning Operations Engineer Associate certification, and it took over from the data scientist exam, D P one hundred.",
+   "heard": "It leads to Microsoft's Machine Learning Operations Engineer Associate certification and it took over from the Data Scientist Exam, DP100.",
+   "words_off": 4
+  }
+ ]
+}
