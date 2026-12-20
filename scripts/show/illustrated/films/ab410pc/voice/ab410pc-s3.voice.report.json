@@ -1,0 +1,28 @@
+{
+ "film": "ab410pc-s3",
+ "narration": "e980912561a72d2f",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 1,
+  "l5": 3
+ },
+ "imperfect": [
+  {
+   "line": "l5",
+   "text": "And a canvas app can even become a Copilot Studio agent.",
+   "heard": "and a Canvas app can even become a co -pilot studio agent.",
+   "words_off": 2
+  }
+ ]
+}

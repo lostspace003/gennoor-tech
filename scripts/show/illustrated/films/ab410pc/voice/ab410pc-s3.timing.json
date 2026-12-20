@@ -1,0 +1,362 @@
+{
+ "film": "ab410pc-s3",
+ "duration": 30.627,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Then the folding.",
+   "start": 0.25,
+   "end": 1.499,
+   "words": [
+    {
+     "w": "Then",
+     "start": 0.25,
+     "end": 0.61
+    },
+    {
+     "w": "the",
+     "start": 0.61,
+     "end": 0.85
+    },
+    {
+     "w": "folding.",
+     "start": 0.85,
+     "end": 1.17
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You describe a page in plain words, and a generative page appears.",
+   "start": 1.849,
+   "end": 6.166,
+   "words": [
+    {
+     "w": "You",
+     "start": 1.849,
+     "end": 2.009
+    },
+    {
+     "w": "describe",
+     "start": 2.009,
+     "end": 2.489
+    },
+    {
+     "w": "a",
+     "start": 2.489,
+     "end": 2.769
+    },
+    {
+     "w": "page",
+     "start": 2.769,
+     "end": 3.049
+    },
+    {
+     "w": "in",
+     "start": 3.049,
+     "end": 3.309
+    },
+    {
+     "w": "plain",
+     "start": 3.309,
+     "end": 3.549
+    },
+    {
+     "w": "words,",
+     "start": 3.549,
+     "end": 4.009
+    },
+    {
+     "w": "and",
+     "start": 4.009,
+     "end": 4.509
+    },
+    {
+     "w": "a",
+     "start": 4.509,
+     "end": 4.629
+    },
+    {
+     "w": "generative",
+     "start": 4.629,
+     "end": 5.169
+    },
+    {
+     "w": "page",
+     "start": 5.169,
+     "end": 5.469
+    },
+    {
+     "w": "appears.",
+     "start": 5.469,
+     "end": 5.869
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "A model-driven app gets its forms, views, charts and dashboards. A canvas app is designed by hand: easy for everyone to use, and quick.",
+   "start": 6.516,
+   "end": 18.288,
+   "words": [
+    {
+     "w": "A",
+     "start": 6.516,
+     "end": 6.676
+    },
+    {
+     "w": "model-driven",
+     "start": 6.711,
+     "end": 7.026
+    },
+    {
+     "w": "app",
+     "start": 7.376,
+     "end": 7.836
+    },
+    {
+     "w": "gets",
+     "start": 7.836,
+     "end": 8.276
+    },
+    {
+     "w": "its",
+     "start": 8.276,
+     "end": 8.516
+    },
+    {
+     "w": "forms,",
+     "start": 8.516,
+     "end": 8.896
+    },
+    {
+     "w": "views,",
+     "start": 9.416,
+     "end": 9.596
+    },
+    {
+     "w": "charts",
+     "start": 10.296,
+     "end": 10.416
+    },
+    {
+     "w": "and",
+     "start": 10.836,
+     "end": 10.896
+    },
+    {
+     "w": "dashboards.",
+     "start": 10.896,
+     "end": 11.496
+    },
+    {
+     "w": "A",
+     "start": 12.556,
+     "end": 12.616
+    },
+    {
+     "w": "canvas",
+     "start": 12.616,
+     "end": 13.016
+    },
+    {
+     "w": "app",
+     "start": 13.016,
+     "end": 13.396
+    },
+    {
+     "w": "is",
+     "start": 13.396,
+     "end": 13.696
+    },
+    {
+     "w": "designed",
+     "start": 13.696,
+     "end": 14.096
+    },
+    {
+     "w": "by",
+     "start": 14.096,
+     "end": 14.356
+    },
+    {
+     "w": "hand:",
+     "start": 14.356,
+     "end": 14.776
+    },
+    {
+     "w": "easy",
+     "start": 15.396,
+     "end": 15.576
+    },
+    {
+     "w": "for",
+     "start": 15.576,
+     "end": 15.936
+    },
+    {
+     "w": "everyone",
+     "start": 15.936,
+     "end": 16.296
+    },
+    {
+     "w": "to",
+     "start": 16.296,
+     "end": 16.536
+    },
+    {
+     "w": "use,",
+     "start": 16.536,
+     "end": 16.976
+    },
+    {
+     "w": "and",
+     "start": 17.456,
+     "end": 17.736
+    },
+    {
+     "w": "quick.",
+     "start": 17.736,
+     "end": 17.976
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "Pieces you'll use again become components, with named formulas and your own functions.",
+   "start": 18.637,
+   "end": 24.723,
+   "words": [
+    {
+     "w": "Pieces",
+     "start": 18.637,
+     "end": 18.977
+    },
+    {
+     "w": "you'll",
+     "start": 18.977,
+     "end": 19.438
+    },
+    {
+     "w": "use",
+     "start": 19.438,
+     "end": 19.697
+    },
+    {
+     "w": "again",
+     "start": 19.697,
+     "end": 20.057
+    },
+    {
+     "w": "become",
+     "start": 20.057,
+     "end": 20.557
+    },
+    {
+     "w": "components,",
+     "start": 20.557,
+     "end": 21.238
+    },
+    {
+     "w": "with",
+     "start": 21.238,
+     "end": 21.837
+    },
+    {
+     "w": "named",
+     "start": 21.837,
+     "end": 22.177
+    },
+    {
+     "w": "formulas",
+     "start": 22.177,
+     "end": 22.718
+    },
+    {
+     "w": "and",
+     "start": 22.718,
+     "end": 23.357
+    },
+    {
+     "w": "your",
+     "start": 23.357,
+     "end": 23.517
+    },
+    {
+     "w": "own",
+     "start": 23.517,
+     "end": 23.837
+    },
+    {
+     "w": "functions.",
+     "start": 23.837,
+     "end": 24.297
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And a canvas app can even become a Copilot Studio agent.",
+   "start": 25.073,
+   "end": 29.777,
+   "words": [
+    {
+     "w": "And",
+     "start": 25.073,
+     "end": 25.233
+    },
+    {
+     "w": "a",
+     "start": 25.233,
+     "end": 25.353
+    },
+    {
+     "w": "canvas",
+     "start": 25.353,
+     "end": 25.773
+    },
+    {
+     "w": "app",
+     "start": 25.773,
+     "end": 26.193
+    },
+    {
+     "w": "can",
+     "start": 26.193,
+     "end": 26.593
+    },
+    {
+     "w": "even",
+     "start": 26.593,
+     "end": 26.953
+    },
+    {
+     "w": "become",
+     "start": 26.953,
+     "end": 27.433
+    },
+    {
+     "w": "a",
+     "start": 27.433,
+     "end": 27.933
+    },
+    {
+     "w": "Copilot",
+     "start": 27.96,
+     "end": 28.203
+    },
+    {
+     "w": "Studio",
+     "start": 28.473,
+     "end": 28.953
+    },
+    {
+     "w": "agent.",
+     "start": 28.953,
+     "end": 29.433
+    }
+   ]
+  }
+ ]
+}
