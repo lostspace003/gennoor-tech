@@ -1,0 +1,1541 @@
+{
+ "film": "course-ab650",
+ "duration": 161.864,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "stl1",
+   "text": "Picture an IT admin on the day the company switches on Copilot and its first AI agents. Suddenly, the questions pour in.",
+   "start": 0.7,
+   "end": 10.348,
+   "words": [
+    {
+     "w": "Picture",
+     "start": 0.7,
+     "end": 1.1
+    },
+    {
+     "w": "an",
+     "start": 1.1,
+     "end": 1.48
+    },
+    {
+     "w": "IT",
+     "start": 1.48,
+     "end": 2.0
+    },
+    {
+     "w": "admin",
+     "start": 2.0,
+     "end": 2.46
+    },
+    {
+     "w": "on",
+     "start": 2.46,
+     "end": 3.04
+    },
+    {
+     "w": "the",
+     "start": 3.04,
+     "end": 3.2
+    },
+    {
+     "w": "day",
+     "start": 3.2,
+     "end": 3.4
+    },
+    {
+     "w": "the",
+     "start": 3.4,
+     "end": 3.62
+    },
+    {
+     "w": "company",
+     "start": 3.62,
+     "end": 3.94
+    },
+    {
+     "w": "switches",
+     "start": 3.94,
+     "end": 4.44
+    },
+    {
+     "w": "on",
+     "start": 4.44,
+     "end": 4.9
+    },
+    {
+     "w": "Copilot",
+     "start": 4.9,
+     "end": 5.52
+    },
+    {
+     "w": "and",
+     "start": 5.52,
+     "end": 6.02
+    },
+    {
+     "w": "its",
+     "start": 6.02,
+     "end": 6.2
+    },
+    {
+     "w": "first",
+     "start": 6.2,
+     "end": 6.6
+    },
+    {
+     "w": "AI",
+     "start": 6.6,
+     "end": 7.02
+    },
+    {
+     "w": "agents.",
+     "start": 7.02,
+     "end": 7.5
+    },
+    {
+     "w": "Suddenly,",
+     "start": 8.16,
+     "end": 8.44
+    },
+    {
+     "w": "the",
+     "start": 8.96,
+     "end": 9.04
+    },
+    {
+     "w": "questions",
+     "start": 9.04,
+     "end": 9.48
+    },
+    {
+     "w": "pour",
+     "start": 9.48,
+     "end": 9.9
+    },
+    {
+     "w": "in.",
+     "start": 9.9,
+     "end": 10.18
+    }
+   ]
+  },
+  {
+   "id": "stl2",
+   "text": "Who gets a license? Can Copilot see files it shouldn't? And who's keeping an eye on all these new agents?",
+   "start": 10.698,
+   "end": 18.912,
+   "words": [
+    {
+     "w": "Who",
+     "start": 10.698,
+     "end": 10.918
+    },
+    {
+     "w": "gets",
+     "start": 10.918,
+     "end": 11.218
+    },
+    {
+     "w": "a",
+     "start": 11.218,
+     "end": 11.538
+    },
+    {
+     "w": "license?",
+     "start": 11.538,
+     "end": 11.958
+    },
+    {
+     "w": "Can",
+     "start": 12.698,
+     "end": 12.818
+    },
+    {
+     "w": "Copilot",
+     "start": 12.818,
+     "end": 13.418
+    },
+    {
+     "w": "see",
+     "start": 13.418,
+     "end": 13.758
+    },
+    {
+     "w": "files",
+     "start": 13.758,
+     "end": 14.198
+    },
+    {
+     "w": "it",
+     "start": 14.198,
+     "end": 14.478
+    },
+    {
+     "w": "shouldn't?",
+     "start": 14.478,
+     "end": 15.038
+    },
+    {
+     "w": "And",
+     "start": 15.558,
+     "end": 15.618
+    },
+    {
+     "w": "who's",
+     "start": 15.618,
+     "end": 16.038
+    },
+    {
+     "w": "keeping",
+     "start": 16.038,
+     "end": 16.298
+    },
+    {
+     "w": "an",
+     "start": 16.298,
+     "end": 16.538
+    },
+    {
+     "w": "eye",
+     "start": 16.538,
+     "end": 16.878
+    },
+    {
+     "w": "on",
+     "start": 16.878,
+     "end": 17.198
+    },
+    {
+     "w": "all",
+     "start": 17.198,
+     "end": 17.478
+    },
+    {
+     "w": "these",
+     "start": 17.478,
+     "end": 17.758
+    },
+    {
+     "w": "new",
+     "start": 17.758,
+     "end": 18.038
+    },
+    {
+     "w": "agents?",
+     "start": 18.038,
+     "end": 18.458
+    }
+   ]
+  },
+  {
+   "id": "stl3",
+   "text": "Running Microsoft 365 with AI, safely, is the job, and Microsoft's exam AB-650 is built for it.",
+   "start": 19.262,
+   "end": 29.103,
+   "words": [
+    {
+     "w": "Running",
+     "start": 19.262,
+     "end": 19.662
+    },
+    {
+     "w": "Microsoft",
+     "start": 19.662,
+     "end": 20.262
+    },
+    {
+     "w": "365",
+     "start": 20.262,
+     "end": 21.002
+    },
+    {
+     "w": "with",
+     "start": 21.002,
+     "end": 21.502
+    },
+    {
+     "w": "AI,",
+     "start": 21.502,
+     "end": 22.082
+    },
+    {
+     "w": "safely,",
+     "start": 22.082,
+     "end": 23.002
+    },
+    {
+     "w": "is",
+     "start": 23.002,
+     "end": 23.622
+    },
+    {
+     "w": "the",
+     "start": 23.622,
+     "end": 23.802
+    },
+    {
+     "w": "job,",
+     "start": 23.802,
+     "end": 24.162
+    },
+    {
+     "w": "and",
+     "start": 24.162,
+     "end": 24.662
+    },
+    {
+     "w": "Microsoft's",
+     "start": 24.662,
+     "end": 25.482
+    },
+    {
+     "w": "exam",
+     "start": 25.482,
+     "end": 25.962
+    },
+    {
+     "w": "AB-650",
+     "start": 25.962,
+     "end": 27.362
+    },
+    {
+     "w": "is",
+     "start": 27.362,
+     "end": 28.062
+    },
+    {
+     "w": "built",
+     "start": 28.062,
+     "end": 28.342
+    },
+    {
+     "w": "for",
+     "start": 28.342,
+     "end": 28.642
+    },
+    {
+     "w": "it.",
+     "start": 28.642,
+     "end": 28.942
+    }
+   ]
+  },
+  {
+   "id": "jkl1",
+   "text": "People say an admin just resets passwords.",
+   "start": 29.903,
+   "end": 34.073,
+   "words": [
+    {
+     "w": "People",
+     "start": 29.903,
+     "end": 30.203
+    },
+    {
+     "w": "say",
+     "start": 30.203,
+     "end": 30.543
+    },
+    {
+     "w": "an",
+     "start": 30.543,
+     "end": 30.883
+    },
+    {
+     "w": "admin",
+     "start": 30.883,
+     "end": 31.323
+    },
+    {
+     "w": "just",
+     "start": 31.323,
+     "end": 32.163
+    },
+    {
+     "w": "resets",
+     "start": 32.163,
+     "end": 33.043
+    },
+    {
+     "w": "passwords.",
+     "start": 33.043,
+     "end": 33.623
+    }
+   ]
+  },
+  {
+   "id": "jkl2",
+   "text": "In reality, it carries three pieces: the tenant and its workloads, governance and security, and the AI services themselves.",
+   "start": 34.423,
+   "end": 45.469,
+   "words": [
+    {
+     "w": "In",
+     "start": 34.423,
+     "end": 34.663
+    },
+    {
+     "w": "reality,",
+     "start": 34.663,
+     "end": 35.123
+    },
+    {
+     "w": "it",
+     "start": 35.683,
+     "end": 35.903
+    },
+    {
+     "w": "carries",
+     "start": 35.903,
+     "end": 36.223
+    },
+    {
+     "w": "three",
+     "start": 36.223,
+     "end": 36.563
+    },
+    {
+     "w": "pieces:",
+     "start": 36.563,
+     "end": 37.043
+    },
+    {
+     "w": "the",
+     "start": 37.863,
+     "end": 37.963
+    },
+    {
+     "w": "tenant",
+     "start": 37.963,
+     "end": 38.263
+    },
+    {
+     "w": "and",
+     "start": 38.263,
+     "end": 38.923
+    },
+    {
+     "w": "its",
+     "start": 38.923,
+     "end": 39.123
+    },
+    {
+     "w": "workloads,",
+     "start": 39.123,
+     "end": 40.363
+    },
+    {
+     "w": "governance",
+     "start": 40.743,
+     "end": 41.063
+    },
+    {
+     "w": "and",
+     "start": 41.063,
+     "end": 41.643
+    },
+    {
+     "w": "security,",
+     "start": 41.643,
+     "end": 42.123
+    },
+    {
+     "w": "and",
+     "start": 42.823,
+     "end": 43.283
+    },
+    {
+     "w": "the",
+     "start": 43.283,
+     "end": 43.443
+    },
+    {
+     "w": "AI",
+     "start": 43.443,
+     "end": 43.863
+    },
+    {
+     "w": "services",
+     "start": 43.863,
+     "end": 44.343
+    },
+    {
+     "w": "themselves.",
+     "start": 44.343,
+     "end": 44.983
+    }
+   ]
+  },
+  {
+   "id": "a1l1",
+   "text": "First, the tenant: managing licenses, including group based and pay as you go, licenses for Microsoft 365 Copilot, Agent 365 and Copilot Studio, Microsoft 365 Backup, mailboxes, teams and SharePoint sites, and getting SharePoint and OneDrive ready for Copilot.",
+   "start": 46.269,
+   "end": 71.64,
+   "words": [
+    {
+     "w": "First,",
+     "start": 46.269,
+     "end": 46.769
+    },
+    {
+     "w": "the",
+     "start": 47.149,
+     "end": 47.369
+    },
+    {
+     "w": "tenant:",
+     "start": 47.369,
+     "end": 47.769
+    },
+    {
+     "w": "managing",
+     "start": 48.309,
+     "end": 48.709
+    },
+    {
+     "w": "licenses,",
+     "start": 48.709,
+     "end": 49.389
+    },
+    {
+     "w": "including",
+     "start": 50.029,
+     "end": 50.409
+    },
+    {
+     "w": "group",
+     "start": 50.409,
+     "end": 50.829
+    },
+    {
+     "w": "based",
+     "start": 50.829,
+     "end": 51.309
+    },
+    {
+     "w": "and",
+     "start": 51.309,
+     "end": 51.809
+    },
+    {
+     "w": "pay",
+     "start": 51.809,
+     "end": 52.109
+    },
+    {
+     "w": "as",
+     "start": 52.109,
+     "end": 52.349
+    },
+    {
+     "w": "you",
+     "start": 52.349,
+     "end": 52.569
+    },
+    {
+     "w": "go,",
+     "start": 52.569,
+     "end": 53.029
+    },
+    {
+     "w": "licenses",
+     "start": 53.029,
+     "end": 53.829
+    },
+    {
+     "w": "for",
+     "start": 53.829,
+     "end": 54.469
+    },
+    {
+     "w": "Microsoft",
+     "start": 54.469,
+     "end": 55.049
+    },
+    {
+     "w": "365",
+     "start": 55.049,
+     "end": 56.129
+    },
+    {
+     "w": "Copilot,",
+     "start": 56.129,
+     "end": 56.849
+    },
+    {
+     "w": "Agent",
+     "start": 57.489,
+     "end": 57.769
+    },
+    {
+     "w": "365",
+     "start": 57.769,
+     "end": 58.669
+    },
+    {
+     "w": "and",
+     "start": 58.669,
+     "end": 59.509
+    },
+    {
+     "w": "Copilot",
+     "start": 59.509,
+     "end": 60.129
+    },
+    {
+     "w": "Studio,",
+     "start": 60.129,
+     "end": 60.589
+    },
+    {
+     "w": "Microsoft",
+     "start": 61.189,
+     "end": 61.729
+    },
+    {
+     "w": "365",
+     "start": 61.729,
+     "end": 62.909
+    },
+    {
+     "w": "Backup,",
+     "start": 62.909,
+     "end": 63.369
+    },
+    {
+     "w": "mailboxes,",
+     "start": 64.109,
+     "end": 64.669
+    },
+    {
+     "w": "teams",
+     "start": 64.669,
+     "end": 65.569
+    },
+    {
+     "w": "and",
+     "start": 65.569,
+     "end": 66.129
+    },
+    {
+     "w": "SharePoint",
+     "start": 66.129,
+     "end": 66.669
+    },
+    {
+     "w": "sites,",
+     "start": 66.669,
+     "end": 67.109
+    },
+    {
+     "w": "and",
+     "start": 67.109,
+     "end": 67.869
+    },
+    {
+     "w": "getting",
+     "start": 67.869,
+     "end": 68.169
+    },
+    {
+     "w": "SharePoint",
+     "start": 68.169,
+     "end": 68.809
+    },
+    {
+     "w": "and",
+     "start": 68.809,
+     "end": 69.169
+    },
+    {
+     "w": "OneDrive",
+     "start": 69.169,
+     "end": 69.769
+    },
+    {
+     "w": "ready",
+     "start": 69.769,
+     "end": 70.509
+    },
+    {
+     "w": "for",
+     "start": 70.509,
+     "end": 70.829
+    },
+    {
+     "w": "Copilot.",
+     "start": 70.829,
+     "end": 71.309
+    }
+   ]
+  },
+  {
+   "id": "a2l1",
+   "text": "The biggest piece is governance and security: users, guests, groups and roles, conditional access and multifactor sign in, threat policies and attack simulations in Defender for Office 365, Purview data loss prevention and sensitivity labels, and watching AI activity with Purview.",
+   "start": 72.44,
+   "end": 92.59,
+   "words": [
+    {
+     "w": "The",
+     "start": 72.44,
+     "end": 72.6
+    },
+    {
+     "w": "biggest",
+     "start": 72.6,
+     "end": 72.96
+    },
+    {
+     "w": "piece",
+     "start": 72.96,
+     "end": 73.34
+    },
+    {
+     "w": "is",
+     "start": 73.34,
+     "end": 73.68
+    },
+    {
+     "w": "governance",
+     "start": 73.68,
+     "end": 74.06
+    },
+    {
+     "w": "and",
+     "start": 74.06,
+     "end": 74.58
+    },
+    {
+     "w": "security:",
+     "start": 74.58,
+     "end": 75.2
+    },
+    {
+     "w": "users,",
+     "start": 75.76,
+     "end": 76.14
+    },
+    {
+     "w": "guests,",
+     "start": 76.5,
+     "end": 76.82
+    },
+    {
+     "w": "groups",
+     "start": 77.2,
+     "end": 77.42
+    },
+    {
+     "w": "and",
+     "start": 77.42,
+     "end": 77.82
+    },
+    {
+     "w": "roles,",
+     "start": 77.82,
+     "end": 78.16
+    },
+    {
+     "w": "conditional",
+     "start": 78.88,
+     "end": 79.12
+    },
+    {
+     "w": "access",
+     "start": 79.12,
+     "end": 79.66
+    },
+    {
+     "w": "and",
+     "start": 79.66,
+     "end": 80.06
+    },
+    {
+     "w": "multifactor",
+     "start": 80.09,
+     "end": 80.36
+    },
+    {
+     "w": "sign",
+     "start": 80.66,
+     "end": 80.94
+    },
+    {
+     "w": "in,",
+     "start": 80.94,
+     "end": 81.26
+    },
+    {
+     "w": "threat",
+     "start": 81.76,
+     "end": 81.98
+    },
+    {
+     "w": "policies",
+     "start": 81.98,
+     "end": 82.5
+    },
+    {
+     "w": "and",
+     "start": 82.5,
+     "end": 82.98
+    },
+    {
+     "w": "attack",
+     "start": 82.98,
+     "end": 83.28
+    },
+    {
+     "w": "simulations",
+     "start": 83.28,
+     "end": 83.86
+    },
+    {
+     "w": "in",
+     "start": 83.86,
+     "end": 84.28
+    },
+    {
+     "w": "Defender",
+     "start": 84.28,
+     "end": 84.6
+    },
+    {
+     "w": "for",
+     "start": 84.6,
+     "end": 84.94
+    },
+    {
+     "w": "Office",
+     "start": 84.94,
+     "end": 85.28
+    },
+    {
+     "w": "365,",
+     "start": 85.28,
+     "end": 85.94
+    },
+    {
+     "w": "Purview",
+     "start": 86.84,
+     "end": 87.02
+    },
+    {
+     "w": "data",
+     "start": 87.02,
+     "end": 87.3
+    },
+    {
+     "w": "loss",
+     "start": 87.3,
+     "end": 87.64
+    },
+    {
+     "w": "prevention",
+     "start": 87.64,
+     "end": 88.14
+    },
+    {
+     "w": "and",
+     "start": 88.14,
+     "end": 88.56
+    },
+    {
+     "w": "sensitivity",
+     "start": 88.56,
+     "end": 89.04
+    },
+    {
+     "w": "labels,",
+     "start": 89.04,
+     "end": 89.56
+    },
+    {
+     "w": "and",
+     "start": 89.56,
+     "end": 90.22
+    },
+    {
+     "w": "watching",
+     "start": 90.22,
+     "end": 90.66
+    },
+    {
+     "w": "AI",
+     "start": 90.66,
+     "end": 91.12
+    },
+    {
+     "w": "activity",
+     "start": 91.12,
+     "end": 91.58
+    },
+    {
+     "w": "with",
+     "start": 91.58,
+     "end": 92.0
+    },
+    {
+     "w": "Purview.",
+     "start": 92.0,
+     "end": 92.42
+    }
+   ]
+  },
+  {
+   "id": "a3l1",
+   "text": "And the AI itself: checking the tenant is ready for Copilot, configuring Copilot settings, search and connectors, giving every agent an identity with Microsoft Entra Agent ID, approving or blocking agents in the registry, and monitoring them with Agent 365 and the Copilot Control System.",
+   "start": 93.39,
+   "end": 115.18,
+   "words": [
+    {
+     "w": "And",
+     "start": 93.39,
+     "end": 93.63
+    },
+    {
+     "w": "the",
+     "start": 93.63,
+     "end": 93.79
+    },
+    {
+     "w": "AI",
+     "start": 93.79,
+     "end": 94.15
+    },
+    {
+     "w": "itself:",
+     "start": 94.15,
+     "end": 94.67
+    },
+    {
+     "w": "checking",
+     "start": 95.21,
+     "end": 95.37
+    },
+    {
+     "w": "the",
+     "start": 95.37,
+     "end": 95.65
+    },
+    {
+     "w": "tenant",
+     "start": 95.65,
+     "end": 95.89
+    },
+    {
+     "w": "is",
+     "start": 95.89,
+     "end": 96.29
+    },
+    {
+     "w": "ready",
+     "start": 96.29,
+     "end": 96.57
+    },
+    {
+     "w": "for",
+     "start": 96.57,
+     "end": 96.89
+    },
+    {
+     "w": "Copilot,",
+     "start": 96.942,
+     "end": 97.41
+    },
+    {
+     "w": "configuring",
+     "start": 97.93,
+     "end": 98.53
+    },
+    {
+     "w": "Copilot",
+     "start": 98.555,
+     "end": 98.78
+    },
+    {
+     "w": "settings,",
+     "start": 99.03,
+     "end": 99.47
+    },
+    {
+     "w": "search",
+     "start": 99.99,
+     "end": 100.29
+    },
+    {
+     "w": "and",
+     "start": 100.29,
+     "end": 100.69
+    },
+    {
+     "w": "connectors,",
+     "start": 100.69,
+     "end": 101.21
+    },
+    {
+     "w": "giving",
+     "start": 101.61,
+     "end": 101.95
+    },
+    {
+     "w": "every",
+     "start": 101.95,
+     "end": 102.43
+    },
+    {
+     "w": "agent",
+     "start": 102.43,
+     "end": 102.83
+    },
+    {
+     "w": "an",
+     "start": 102.83,
+     "end": 103.15
+    },
+    {
+     "w": "identity",
+     "start": 103.15,
+     "end": 103.71
+    },
+    {
+     "w": "with",
+     "start": 103.71,
+     "end": 104.09
+    },
+    {
+     "w": "Microsoft",
+     "start": 104.09,
+     "end": 104.69
+    },
+    {
+     "w": "Entra",
+     "start": 105.33,
+     "end": 105.65
+    },
+    {
+     "w": "Agent",
+     "start": 105.65,
+     "end": 106.03
+    },
+    {
+     "w": "ID,",
+     "start": 106.03,
+     "end": 106.55
+    },
+    {
+     "w": "approving",
+     "start": 107.59,
+     "end": 107.77
+    },
+    {
+     "w": "or",
+     "start": 107.77,
+     "end": 108.07
+    },
+    {
+     "w": "blocking",
+     "start": 108.07,
+     "end": 108.45
+    },
+    {
+     "w": "agents",
+     "start": 108.45,
+     "end": 108.93
+    },
+    {
+     "w": "in",
+     "start": 108.93,
+     "end": 109.25
+    },
+    {
+     "w": "the",
+     "start": 109.25,
+     "end": 109.39
+    },
+    {
+     "w": "registry,",
+     "start": 109.39,
+     "end": 109.73
+    },
+    {
+     "w": "and",
+     "start": 110.41,
+     "end": 110.51
+    },
+    {
+     "w": "monitoring",
+     "start": 110.51,
+     "end": 110.97
+    },
+    {
+     "w": "them",
+     "start": 110.97,
+     "end": 111.29
+    },
+    {
+     "w": "with",
+     "start": 111.29,
+     "end": 111.63
+    },
+    {
+     "w": "Agent",
+     "start": 111.63,
+     "end": 112.01
+    },
+    {
+     "w": "365",
+     "start": 112.01,
+     "end": 112.69
+    },
+    {
+     "w": "and",
+     "start": 112.69,
+     "end": 113.47
+    },
+    {
+     "w": "the",
+     "start": 113.47,
+     "end": 113.61
+    },
+    {
+     "w": "Copilot",
+     "start": 113.634,
+     "end": 113.85
+    },
+    {
+     "w": "Control",
+     "start": 114.09,
+     "end": 114.53
+    },
+    {
+     "w": "System.",
+     "start": 114.53,
+     "end": 114.89
+    }
+   ]
+  },
+  {
+   "id": "exl1",
+   "text": "The exam is A B six fifty: Administering Microsoft 365 and AI Services.",
+   "start": 115.98,
+   "end": 124.271,
+   "words": [
+    {
+     "w": "The",
+     "start": 115.98,
+     "end": 116.24
+    },
+    {
+     "w": "exam",
+     "start": 116.24,
+     "end": 116.74
+    },
+    {
+     "w": "is",
+     "start": 116.74,
+     "end": 117.26
+    },
+    {
+     "w": "A",
+     "start": 117.26,
+     "end": 117.86
+    },
+    {
+     "w": "B",
+     "start": 117.86,
+     "end": 118.52
+    },
+    {
+     "w": "six",
+     "start": 118.58,
+     "end": 119.12
+    },
+    {
+     "w": "fifty:",
+     "start": 119.18,
+     "end": 119.72
+    },
+    {
+     "w": "Administering",
+     "start": 120.32,
+     "end": 121.04
+    },
+    {
+     "w": "Microsoft",
+     "start": 121.04,
+     "end": 121.48
+    },
+    {
+     "w": "365",
+     "start": 121.48,
+     "end": 122.42
+    },
+    {
+     "w": "and",
+     "start": 122.42,
+     "end": 123.02
+    },
+    {
+     "w": "AI",
+     "start": 123.02,
+     "end": 123.46
+    },
+    {
+     "w": "Services.",
+     "start": 123.46,
+     "end": 123.84
+    }
+   ]
+  },
+  {
+   "id": "exl2",
+   "text": "It leads to the Microsoft 365 and AI Services Administrator Associate certification.",
+   "start": 124.621,
+   "end": 132.215,
+   "words": [
+    {
+     "w": "It",
+     "start": 124.621,
+     "end": 124.801
+    },
+    {
+     "w": "leads",
+     "start": 124.801,
+     "end": 125.101
+    },
+    {
+     "w": "to",
+     "start": 125.101,
+     "end": 125.481
+    },
+    {
+     "w": "the",
+     "start": 125.481,
+     "end": 125.681
+    },
+    {
+     "w": "Microsoft",
+     "start": 125.681,
+     "end": 126.321
+    },
+    {
+     "w": "365",
+     "start": 126.321,
+     "end": 127.481
+    },
+    {
+     "w": "and",
+     "start": 127.481,
+     "end": 128.381
+    },
+    {
+     "w": "AI",
+     "start": 128.381,
+     "end": 128.861
+    },
+    {
+     "w": "Services",
+     "start": 128.861,
+     "end": 129.461
+    },
+    {
+     "w": "Administrator",
+     "start": 129.461,
+     "end": 130.441
+    },
+    {
+     "w": "Associate",
+     "start": 130.441,
+     "end": 131.221
+    },
+    {
+     "w": "certification.",
+     "start": 131.221,
+     "end": 131.761
+    }
+   ]
+  },
+  {
+   "id": "exl3",
+   "text": "Microsoft's official course for it runs for three days.",
+   "start": 132.565,
+   "end": 137.253,
+   "words": [
+    {
+     "w": "Microsoft's",
+     "start": 132.565,
+     "end": 133.705
+    },
+    {
+     "w": "official",
+     "start": 133.705,
+     "end": 133.825
+    },
+    {
+     "w": "course",
+     "start": 133.825,
+     "end": 134.545
+    },
+    {
+     "w": "for",
+     "start": 134.545,
+     "end": 134.945
+    },
+    {
+     "w": "it",
+     "start": 134.945,
+     "end": 135.245
+    },
+    {
+     "w": "runs",
+     "start": 135.245,
+     "end": 135.785
+    },
+    {
+     "w": "for",
+     "start": 135.785,
+     "end": 136.145
+    },
+    {
+     "w": "three",
+     "start": 136.145,
+     "end": 136.465
+    },
+    {
+     "w": "days.",
+     "start": 136.465,
+     "end": 136.865
+    }
+   ]
+  },
+  {
+   "id": "enl1",
+   "text": "So if you're the admin who makes Copilot and agents safe for everyone at work, this is your exam.",
+   "start": 138.053,
+   "end": 145.865,
+   "words": [
+    {
+     "w": "So",
+     "start": 138.053,
+     "end": 138.293
+    },
+    {
+     "w": "if",
+     "start": 138.293,
+     "end": 138.773
+    },
+    {
+     "w": "you're",
+     "start": 138.773,
+     "end": 139.093
+    },
+    {
+     "w": "the",
+     "start": 139.093,
+     "end": 139.233
+    },
+    {
+     "w": "admin",
+     "start": 139.233,
+     "end": 139.713
+    },
+    {
+     "w": "who",
+     "start": 139.713,
+     "end": 140.313
+    },
+    {
+     "w": "makes",
+     "start": 140.313,
+     "end": 140.633
+    },
+    {
+     "w": "Copilot",
+     "start": 140.633,
+     "end": 141.273
+    },
+    {
+     "w": "and",
+     "start": 141.273,
+     "end": 141.893
+    },
+    {
+     "w": "agents",
+     "start": 141.893,
+     "end": 142.293
+    },
+    {
+     "w": "safe",
+     "start": 142.293,
+     "end": 142.693
+    },
+    {
+     "w": "for",
+     "start": 142.693,
+     "end": 142.993
+    },
+    {
+     "w": "everyone",
+     "start": 142.993,
+     "end": 143.453
+    },
+    {
+     "w": "at",
+     "start": 143.453,
+     "end": 143.673
+    },
+    {
+     "w": "work,",
+     "start": 143.673,
+     "end": 144.073
+    },
+    {
+     "w": "this",
+     "start": 144.493,
+     "end": 144.713
+    },
+    {
+     "w": "is",
+     "start": 144.713,
+     "end": 145.033
+    },
+    {
+     "w": "your",
+     "start": 145.033,
+     "end": 145.273
+    },
+    {
+     "w": "exam.",
+     "start": 145.273,
+     "end": 145.673
+    }
+   ]
+  },
+  {
+   "id": "enl2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 146.215,
+   "end": 154.514,
+   "words": [
+    {
+     "w": "Our",
+     "start": 146.215,
+     "end": 146.475
+    },
+    {
+     "w": "full",
+     "start": 146.475,
+     "end": 146.775
+    },
+    {
+     "w": "course",
+     "start": 146.775,
+     "end": 147.155
+    },
+    {
+     "w": "on",
+     "start": 147.155,
+     "end": 147.415
+    },
+    {
+     "w": "it",
+     "start": 147.415,
+     "end": 147.595
+    },
+    {
+     "w": "is",
+     "start": 147.595,
+     "end": 147.815
+    },
+    {
+     "w": "coming",
+     "start": 147.815,
+     "end": 148.075
+    },
+    {
+     "w": "soon",
+     "start": 148.075,
+     "end": 148.455
+    },
+    {
+     "w": "on",
+     "start": 148.455,
+     "end": 148.795
+    },
+    {
+     "w": "our",
+     "start": 148.795,
+     "end": 149.055
+    },
+    {
+     "w": "YouTube",
+     "start": 149.055,
+     "end": 149.375
+    },
+    {
+     "w": "channel.",
+     "start": 149.375,
+     "end": 149.815
+    },
+    {
+     "w": "Subscribe,",
+     "start": 150.355,
+     "end": 150.715
+    },
+    {
+     "w": "stay",
+     "start": 151.115,
+     "end": 151.375
+    },
+    {
+     "w": "tuned,",
+     "start": 151.375,
+     "end": 151.695
+    },
+    {
+     "w": "and",
+     "start": 151.695,
+     "end": 152.115
+    },
+    {
+     "w": "hit",
+     "start": 152.115,
+     "end": 152.335
+    },
+    {
+     "w": "the",
+     "start": 152.335,
+     "end": 152.535
+    },
+    {
+     "w": "bell",
+     "start": 152.535,
+     "end": 152.755
+    },
+    {
+     "w": "icon",
+     "start": 152.755,
+     "end": 153.115
+    },
+    {
+     "w": "for",
+     "start": 153.115,
+     "end": 153.455
+    },
+    {
+     "w": "early",
+     "start": 153.455,
+     "end": 153.795
+    },
+    {
+     "w": "access.",
+     "start": 153.795,
+     "end": 154.215
+    }
+   ]
+  }
+ ]
+}

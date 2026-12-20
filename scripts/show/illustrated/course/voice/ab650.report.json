@@ -1,0 +1,60 @@
+{
+ "film": "course-ab650",
+ "narration": "37c99ae079877524",
+ "lines": 13,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "stl1": 3,
+  "stl2": 3,
+  "stl3": 3,
+  "jkl1": 1,
+  "jkl2": 1,
+  "a1l1": 1,
+  "a2l1": 3,
+  "a3l1": 3,
+  "exl1": 3,
+  "exl2": 1,
+  "exl3": 1,
+  "enl1": 3,
+  "enl2": 1
+ },
+ "imperfect": [
+  {
+   "line": "stl1",
+   "text": "Picture an IT admin on the day the company switches on Copilot and its first AI agents. Suddenly, the questions pour in.",
+   "heard": "Picture an IT admin on the day the company switches on Copalot and its first AI agents. Suddenly, the questions pour in.",
+   "words_off": 1
+  },
+  {
+   "line": "stl3",
+   "text": "Running Microsoft 365 with AI, safely, is the job, and Microsoft's exam AB-650 is built for it.",
+   "heard": "Running Microsoft 365 with AI safely is the job and Microsoft's exam AB650 is built for it.",
+   "words_off": 2
+  },
+  {
+   "line": "a2l1",
+   "text": "The biggest piece is governance and security: users, guests, groups and roles, conditional access and multifactor sign in, threat policies and attack simulations in Defender for Office 365, Purview data loss prevention and sensitivity labels, and watching AI activity with Purview.",
+   "heard": "The biggest piece is governance and security, users, guests, groups and roles, conditional access and multi -factor sign -in, threat policies and attack simulations in Defender for Office 365, Purview data loss prevention and sensitivity labels and watching AI activity with Purview.",
+   "words_off": 2
+  },
+  {
+   "line": "a3l1",
+   "text": "And the AI itself: checking the tenant is ready for Copilot, configuring Copilot settings, search and connectors, giving every agent an identity with Microsoft Entra Agent ID, approving or blocking agents in the registry, and monitoring them with Agent 365 and the Copilot Control System.",
+   "heard": "and the AI itself. Checking the tenant is ready for co -pilot, configuring co -pilot settings, search and connectors, giving every agent an identity with Microsoft, entra -agent ID, approving or blocking agents in the registry, and monitoring them with agent 365 and the co -pilot control system.",
+   "words_off": 6
+  },
+  {
+   "line": "exl1",
+   "text": "The exam is A B six fifty: Administering Microsoft 365 and AI Services.",
+   "heard": "The exam is A -B -650, Administering Microsoft 365 and AI Services.",
+   "words_off": 2
+  }
+ ]
+}
