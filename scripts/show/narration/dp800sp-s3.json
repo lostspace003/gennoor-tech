@@ -16,7 +16,7 @@
   },
   {
    "id": "l2",
-   "text": "Always Encrypted keeps secrets sealed, Dynamic Data Masking hides what most people needn't see, and Row-Level Security shows each person only their own rows."
+   "text": "Always Encrypted keeps secrets sealed, Dynamic Data Masking hides what most people don't need to see, and Row-Level Security shows each person only their own rows."
   },
   {
    "id": "l3",
