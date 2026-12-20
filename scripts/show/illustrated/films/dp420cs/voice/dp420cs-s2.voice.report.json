@@ -1,0 +1,28 @@
+{
+ "film": "dp420cs-s2",
+ "narration": "0a948fc26740df97",
+ "lines": 5,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 1,
+  "l3": 1,
+  "l4": 1,
+  "l5": 3
+ },
+ "imperfect": [
+  {
+   "line": "l5",
+   "text": "And Agent Kit helps you follow good practice as you build.",
+   "heard": "An agent kit helps you follow good practice as you build.",
+   "words_off": 1
+  }
+ ]
+}

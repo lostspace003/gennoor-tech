@@ -1,0 +1,462 @@
+{
+ "film": "dp420cs-s2",
+ "duration": 36.645,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "First, you map the sky. That's the biggest share of the exam.",
+   "start": 0.25,
+   "end": 4.929,
+   "words": [
+    {
+     "w": "First,",
+     "start": 0.25,
+     "end": 0.69
+    },
+    {
+     "w": "you",
+     "start": 1.01,
+     "end": 1.21
+    },
+    {
+     "w": "map",
+     "start": 1.21,
+     "end": 1.47
+    },
+    {
+     "w": "the",
+     "start": 1.47,
+     "end": 1.73
+    },
+    {
+     "w": "sky.",
+     "start": 1.73,
+     "end": 2.07
+    },
+    {
+     "w": "That's",
+     "start": 2.57,
+     "end": 2.95
+    },
+    {
+     "w": "the",
+     "start": 2.95,
+     "end": 3.07
+    },
+    {
+     "w": "biggest",
+     "start": 3.07,
+     "end": 3.45
+    },
+    {
+     "w": "share",
+     "start": 3.45,
+     "end": 3.83
+    },
+    {
+     "w": "of",
+     "start": 3.83,
+     "end": 4.11
+    },
+    {
+     "w": "the",
+     "start": 4.11,
+     "end": 4.25
+    },
+    {
+     "w": "exam.",
+     "start": 4.25,
+     "end": 4.65
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "You model your data and choose a partition key, so the load spreads evenly across the whole database.",
+   "start": 5.279,
+   "end": 12.391,
+   "words": [
+    {
+     "w": "You",
+     "start": 5.279,
+     "end": 5.519
+    },
+    {
+     "w": "model",
+     "start": 5.519,
+     "end": 5.859
+    },
+    {
+     "w": "your",
+     "start": 5.859,
+     "end": 6.159
+    },
+    {
+     "w": "data",
+     "start": 6.159,
+     "end": 6.499
+    },
+    {
+     "w": "and",
+     "start": 6.499,
+     "end": 7.059
+    },
+    {
+     "w": "choose",
+     "start": 7.059,
+     "end": 7.339
+    },
+    {
+     "w": "a",
+     "start": 7.339,
+     "end": 7.539
+    },
+    {
+     "w": "partition",
+     "start": 7.539,
+     "end": 7.939
+    },
+    {
+     "w": "key,",
+     "start": 7.939,
+     "end": 8.379
+    },
+    {
+     "w": "so",
+     "start": 8.379,
+     "end": 8.859
+    },
+    {
+     "w": "the",
+     "start": 8.859,
+     "end": 9.039
+    },
+    {
+     "w": "load",
+     "start": 9.039,
+     "end": 9.379
+    },
+    {
+     "w": "spreads",
+     "start": 9.379,
+     "end": 9.819
+    },
+    {
+     "w": "evenly",
+     "start": 9.819,
+     "end": 10.439
+    },
+    {
+     "w": "across",
+     "start": 10.439,
+     "end": 10.959
+    },
+    {
+     "w": "the",
+     "start": 10.959,
+     "end": 11.219
+    },
+    {
+     "w": "whole",
+     "start": 11.219,
+     "end": 11.479
+    },
+    {
+     "w": "database.",
+     "start": 11.479,
+     "end": 11.959
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "You pick a consistency level, from strong to eventual, and watch the request units each operation costs.",
+   "start": 12.741,
+   "end": 20.87,
+   "words": [
+    {
+     "w": "You",
+     "start": 12.741,
+     "end": 12.981
+    },
+    {
+     "w": "pick",
+     "start": 12.981,
+     "end": 13.281
+    },
+    {
+     "w": "a",
+     "start": 13.281,
+     "end": 13.621
+    },
+    {
+     "w": "consistency",
+     "start": 13.621,
+     "end": 14.221
+    },
+    {
+     "w": "level,",
+     "start": 14.221,
+     "end": 14.841
+    },
+    {
+     "w": "from",
+     "start": 14.841,
+     "end": 15.361
+    },
+    {
+     "w": "strong",
+     "start": 15.361,
+     "end": 15.821
+    },
+    {
+     "w": "to",
+     "start": 15.821,
+     "end": 16.181
+    },
+    {
+     "w": "eventual,",
+     "start": 16.181,
+     "end": 16.721
+    },
+    {
+     "w": "and",
+     "start": 16.721,
+     "end": 17.441
+    },
+    {
+     "w": "watch",
+     "start": 17.441,
+     "end": 17.721
+    },
+    {
+     "w": "the",
+     "start": 17.721,
+     "end": 17.981
+    },
+    {
+     "w": "request",
+     "start": 17.981,
+     "end": 18.361
+    },
+    {
+     "w": "units",
+     "start": 18.361,
+     "end": 18.841
+    },
+    {
+     "w": "each",
+     "start": 18.841,
+     "end": 19.341
+    },
+    {
+     "w": "operation",
+     "start": 19.341,
+     "end": 19.921
+    },
+    {
+     "w": "costs.",
+     "start": 19.921,
+     "end": 20.421
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "You write queries, point reads, patches, and bulk and transactional batches, and the change feed tells the rest of the system the moment anything changes.",
+   "start": 21.22,
+   "end": 31.317,
+   "words": [
+    {
+     "w": "You",
+     "start": 21.22,
+     "end": 21.42
+    },
+    {
+     "w": "write",
+     "start": 21.42,
+     "end": 21.66
+    },
+    {
+     "w": "queries,",
+     "start": 21.66,
+     "end": 22.22
+    },
+    {
+     "w": "point",
+     "start": 22.78,
+     "end": 22.86
+    },
+    {
+     "w": "reads,",
+     "start": 22.86,
+     "end": 23.36
+    },
+    {
+     "w": "patches,",
+     "start": 23.78,
+     "end": 24.02
+    },
+    {
+     "w": "and",
+     "start": 24.02,
+     "end": 24.42
+    },
+    {
+     "w": "bulk",
+     "start": 24.42,
+     "end": 24.76
+    },
+    {
+     "w": "and",
+     "start": 24.76,
+     "end": 25.0
+    },
+    {
+     "w": "transactional",
+     "start": 25.0,
+     "end": 25.74
+    },
+    {
+     "w": "batches,",
+     "start": 25.74,
+     "end": 26.2
+    },
+    {
+     "w": "and",
+     "start": 26.2,
+     "end": 27.0
+    },
+    {
+     "w": "the",
+     "start": 27.0,
+     "end": 27.14
+    },
+    {
+     "w": "change",
+     "start": 27.14,
+     "end": 27.48
+    },
+    {
+     "w": "feed",
+     "start": 27.48,
+     "end": 27.82
+    },
+    {
+     "w": "tells",
+     "start": 27.82,
+     "end": 28.12
+    },
+    {
+     "w": "the",
+     "start": 28.12,
+     "end": 28.38
+    },
+    {
+     "w": "rest",
+     "start": 28.38,
+     "end": 28.54
+    },
+    {
+     "w": "of",
+     "start": 28.54,
+     "end": 28.76
+    },
+    {
+     "w": "the",
+     "start": 28.76,
+     "end": 28.9
+    },
+    {
+     "w": "system",
+     "start": 28.9,
+     "end": 29.28
+    },
+    {
+     "w": "the",
+     "start": 29.28,
+     "end": 29.54
+    },
+    {
+     "w": "moment",
+     "start": 29.54,
+     "end": 29.84
+    },
+    {
+     "w": "anything",
+     "start": 29.84,
+     "end": 30.44
+    },
+    {
+     "w": "changes.",
+     "start": 30.44,
+     "end": 30.94
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "text": "And Agent Kit helps you follow good practice as you build.",
+   "start": 31.667,
+   "end": 35.795,
+   "words": [
+    {
+     "w": "And",
+     "start": 31.667,
+     "end": 31.907
+    },
+    {
+     "w": "Agent",
+     "start": 31.907,
+     "end": 32.287
+    },
+    {
+     "w": "Kit",
+     "start": 32.287,
+     "end": 32.607
+    },
+    {
+     "w": "helps",
+     "start": 32.607,
+     "end": 32.987
+    },
+    {
+     "w": "you",
+     "start": 32.987,
+     "end": 33.247
+    },
+    {
+     "w": "follow",
+     "start": 33.247,
+     "end": 33.547
+    },
+    {
+     "w": "good",
+     "start": 33.547,
+     "end": 33.907
+    },
+    {
+     "w": "practice",
+     "start": 33.907,
+     "end": 34.427
+    },
+    {
+     "w": "as",
+     "start": 34.427,
+     "end": 35.047
+    },
+    {
+     "w": "you",
+     "start": 35.047,
+     "end": 35.267
+    },
+    {
+     "w": "build.",
+     "start": 35.267,
+     "end": 35.547
+    }
+   ]
+  }
+ ]
+}
