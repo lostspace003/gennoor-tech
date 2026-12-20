@@ -1,0 +1,25 @@
+{
+ "film": "gh700sp-s1",
+ "narration": "a6aa2daceaed4126",
+ "lines": 2,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Now some of the players are AI agents. Conducting them is GitHub's new exam GH-700, for the Agentic AI Business Professional.",
+   "heard": "Now, some of the players are AI agents. Conducting them is GitHub's new exam, GH700, for the agentic AI business professional.",
+   "words_off": 2
+  }
+ ]
+}

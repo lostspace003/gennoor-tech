@@ -1,0 +1,233 @@
+{
+ "film": "gh700sp-s1",
+ "duration": 21.352,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Imagine your team's work as an orchestra: many players, many parts, and one piece of music that has to come together.",
+   "start": 0.25,
+   "end": 9.074,
+   "words": [
+    {
+     "w": "Imagine",
+     "start": 0.25,
+     "end": 0.77
+    },
+    {
+     "w": "your",
+     "start": 0.77,
+     "end": 1.09
+    },
+    {
+     "w": "team's",
+     "start": 1.09,
+     "end": 1.57
+    },
+    {
+     "w": "work",
+     "start": 1.57,
+     "end": 1.87
+    },
+    {
+     "w": "as",
+     "start": 1.87,
+     "end": 2.23
+    },
+    {
+     "w": "an",
+     "start": 2.23,
+     "end": 2.41
+    },
+    {
+     "w": "orchestra:",
+     "start": 2.41,
+     "end": 2.89
+    },
+    {
+     "w": "many",
+     "start": 3.57,
+     "end": 3.79
+    },
+    {
+     "w": "players,",
+     "start": 3.79,
+     "end": 4.35
+    },
+    {
+     "w": "many",
+     "start": 4.77,
+     "end": 4.91
+    },
+    {
+     "w": "parts,",
+     "start": 4.91,
+     "end": 5.39
+    },
+    {
+     "w": "and",
+     "start": 5.39,
+     "end": 6.01
+    },
+    {
+     "w": "one",
+     "start": 6.01,
+     "end": 6.27
+    },
+    {
+     "w": "piece",
+     "start": 6.27,
+     "end": 6.55
+    },
+    {
+     "w": "of",
+     "start": 6.55,
+     "end": 6.75
+    },
+    {
+     "w": "music",
+     "start": 6.75,
+     "end": 7.19
+    },
+    {
+     "w": "that",
+     "start": 7.19,
+     "end": 7.73
+    },
+    {
+     "w": "has",
+     "start": 7.73,
+     "end": 7.95
+    },
+    {
+     "w": "to",
+     "start": 7.95,
+     "end": 8.17
+    },
+    {
+     "w": "come",
+     "start": 8.17,
+     "end": 8.41
+    },
+    {
+     "w": "together.",
+     "start": 8.41,
+     "end": 8.75
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Now some of the players are AI agents. Conducting them is GitHub's new exam GH-700, for the Agentic AI Business Professional.",
+   "start": 9.424,
+   "end": 20.502,
+   "words": [
+    {
+     "w": "Now",
+     "start": 9.424,
+     "end": 9.644
+    },
+    {
+     "w": "some",
+     "start": 9.644,
+     "end": 9.924
+    },
+    {
+     "w": "of",
+     "start": 9.924,
+     "end": 10.084
+    },
+    {
+     "w": "the",
+     "start": 10.084,
+     "end": 10.224
+    },
+    {
+     "w": "players",
+     "start": 10.224,
+     "end": 10.624
+    },
+    {
+     "w": "are",
+     "start": 10.624,
+     "end": 11.004
+    },
+    {
+     "w": "AI",
+     "start": 11.004,
+     "end": 11.544
+    },
+    {
+     "w": "agents.",
+     "start": 11.544,
+     "end": 12.084
+    },
+    {
+     "w": "Conducting",
+     "start": 13.004,
+     "end": 13.484
+    },
+    {
+     "w": "them",
+     "start": 13.484,
+     "end": 13.684
+    },
+    {
+     "w": "is",
+     "start": 13.684,
+     "end": 13.964
+    },
+    {
+     "w": "GitHub's",
+     "start": 13.964,
+     "end": 14.604
+    },
+    {
+     "w": "new",
+     "start": 14.604,
+     "end": 14.864
+    },
+    {
+     "w": "exam",
+     "start": 14.864,
+     "end": 15.404
+    },
+    {
+     "w": "GH-700,",
+     "start": 16.144,
+     "end": 17.224
+    },
+    {
+     "w": "for",
+     "start": 17.804,
+     "end": 17.984
+    },
+    {
+     "w": "the",
+     "start": 17.984,
+     "end": 18.164
+    },
+    {
+     "w": "Agentic",
+     "start": 18.164,
+     "end": 18.824
+    },
+    {
+     "w": "AI",
+     "start": 18.824,
+     "end": 19.284
+    },
+    {
+     "w": "Business",
+     "start": 19.284,
+     "end": 19.704
+    },
+    {
+     "w": "Professional.",
+     "start": 19.704,
+     "end": 20.204
+    }
+   ]
+  }
+ ]
+}
