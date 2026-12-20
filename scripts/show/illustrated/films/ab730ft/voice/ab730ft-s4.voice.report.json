@@ -1,0 +1,45 @@
+{
+ "film": "ab730ft-s4",
+ "narration": "e696200ade1f5426",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 3,
+  "l2": 3,
+  "l3": 3,
+  "l4": 3
+ },
+ "imperfect": [
+  {
+   "line": "l1",
+   "text": "Eleven: a meeting you're late for.",
+   "heard": "11. A meeting you are late for.",
+   "words_off": 3
+  },
+  {
+   "line": "l2",
+   "text": "Real-time catchup tells you what you missed. The Facilitator agent keeps the meeting on track, and Intelligent recap writes up who agreed to what.",
+   "heard": "Real -time catch -up tells you what you missed. The facilitator agent keeps the meeting on track and intelligent recap writes up who agreed to what.",
+   "words_off": 2
+  },
+  {
+   "line": "l3",
+   "text": "After lunch, the report: Copilot drafts it in Word, finds the trend in Excel, and builds the slides in PowerPoint, with charts and images.",
+   "heard": "After lunch, the report, co -pilot drafts it in Word, finds the trend in Excel, and builds the slides in PowerPoint with charts and images.",
+   "words_off": 2
+  },
+  {
+   "line": "l4",
+   "text": "Connectors bring in information from other systems, and the whole team works on it together, on a Copilot Page.",
+   "heard": "Connectors bring in information from other systems and the whole team works on it together on a co -pilot page.",
+   "words_off": 2
+  }
+ ]
+}
