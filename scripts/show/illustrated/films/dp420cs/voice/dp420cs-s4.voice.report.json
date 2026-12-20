@@ -1,0 +1,27 @@
+{
+ "film": "dp420cs-s4",
+ "narration": "30b7a751a042a6b0",
+ "lines": 4,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "l1": 1,
+  "l2": 3,
+  "l3": 1,
+  "l4": 1
+ },
+ "imperfect": [
+  {
+   "line": "l2",
+   "text": "Vector search finds meaning, full-text search finds words, and hybrid search does both, with DiskANN indexes built for huge collections.",
+   "heard": "Vector search finds meaning, full text search finds words and hybrid search does both, with disk cannon indexes built for huge collections.",
+   "words_off": 2
+  }
+ ]
+}

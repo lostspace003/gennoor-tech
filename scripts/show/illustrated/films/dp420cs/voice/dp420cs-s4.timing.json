@@ -1,0 +1,314 @@
+{
+ "film": "dp420cs-s4",
+ "duration": 29.542,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "And then, the AI.",
+   "start": 0.25,
+   "end": 2.351,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "then,",
+     "start": 0.45,
+     "end": 0.83
+    },
+    {
+     "w": "the",
+     "start": 0.83,
+     "end": 1.51
+    },
+    {
+     "w": "AI.",
+     "start": 1.51,
+     "end": 1.95
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Vector search finds meaning, full-text search finds words, and hybrid search does both, with DiskANN indexes built for huge collections.",
+   "start": 2.701,
+   "end": 12.992,
+   "words": [
+    {
+     "w": "Vector",
+     "start": 2.701,
+     "end": 3.201
+    },
+    {
+     "w": "search",
+     "start": 3.201,
+     "end": 3.501
+    },
+    {
+     "w": "finds",
+     "start": 3.501,
+     "end": 4.021
+    },
+    {
+     "w": "meaning,",
+     "start": 4.021,
+     "end": 4.581
+    },
+    {
+     "w": "full-text",
+     "start": 4.637,
+     "end": 5.141
+    },
+    {
+     "w": "search",
+     "start": 5.701,
+     "end": 6.041
+    },
+    {
+     "w": "finds",
+     "start": 6.041,
+     "end": 6.541
+    },
+    {
+     "w": "words,",
+     "start": 6.541,
+     "end": 6.961
+    },
+    {
+     "w": "and",
+     "start": 6.961,
+     "end": 7.601
+    },
+    {
+     "w": "hybrid",
+     "start": 7.601,
+     "end": 8.061
+    },
+    {
+     "w": "search",
+     "start": 8.061,
+     "end": 8.461
+    },
+    {
+     "w": "does",
+     "start": 8.461,
+     "end": 8.761
+    },
+    {
+     "w": "both,",
+     "start": 8.761,
+     "end": 9.181
+    },
+    {
+     "w": "with",
+     "start": 9.521,
+     "end": 9.761
+    },
+    {
+     "w": "DiskANN",
+     "start": 9.793,
+     "end": 10.081
+    },
+    {
+     "w": "indexes",
+     "start": 10.401,
+     "end": 11.021
+    },
+    {
+     "w": "built",
+     "start": 11.021,
+     "end": 11.401
+    },
+    {
+     "w": "for",
+     "start": 11.401,
+     "end": 11.681
+    },
+    {
+     "w": "huge",
+     "start": 11.681,
+     "end": 12.001
+    },
+    {
+     "w": "collections.",
+     "start": 12.001,
+     "end": 12.561
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Retrieval-augmented generation grounds every answer in your own data, and agents keep their memory here: the conversation, and what they've learned.",
+   "start": 13.342,
+   "end": 22.696,
+   "words": [
+    {
+     "w": "Retrieval-augmented",
+     "start": 13.396,
+     "end": 13.882
+    },
+    {
+     "w": "generation",
+     "start": 14.422,
+     "end": 15.022
+    },
+    {
+     "w": "grounds",
+     "start": 15.022,
+     "end": 15.522
+    },
+    {
+     "w": "every",
+     "start": 15.802,
+     "end": 16.042
+    },
+    {
+     "w": "answer",
+     "start": 16.042,
+     "end": 16.382
+    },
+    {
+     "w": "in",
+     "start": 16.382,
+     "end": 16.722
+    },
+    {
+     "w": "your",
+     "start": 16.722,
+     "end": 16.882
+    },
+    {
+     "w": "own",
+     "start": 16.882,
+     "end": 17.142
+    },
+    {
+     "w": "data,",
+     "start": 17.142,
+     "end": 17.582
+    },
+    {
+     "w": "and",
+     "start": 17.582,
+     "end": 18.182
+    },
+    {
+     "w": "agents",
+     "start": 18.182,
+     "end": 18.562
+    },
+    {
+     "w": "keep",
+     "start": 18.562,
+     "end": 18.922
+    },
+    {
+     "w": "their",
+     "start": 18.922,
+     "end": 19.142
+    },
+    {
+     "w": "memory",
+     "start": 19.142,
+     "end": 19.402
+    },
+    {
+     "w": "here:",
+     "start": 19.402,
+     "end": 19.902
+    },
+    {
+     "w": "the",
+     "start": 20.362,
+     "end": 20.442
+    },
+    {
+     "w": "conversation,",
+     "start": 20.442,
+     "end": 20.942
+    },
+    {
+     "w": "and",
+     "start": 20.942,
+     "end": 21.642
+    },
+    {
+     "w": "what",
+     "start": 21.642,
+     "end": 21.882
+    },
+    {
+     "w": "they've",
+     "start": 21.882,
+     "end": 22.162
+    },
+    {
+     "w": "learned.",
+     "start": 22.162,
+     "end": 22.382
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "text": "And mirroring copies it all into Microsoft Fabric for analytics.",
+   "start": 23.046,
+   "end": 28.692,
+   "words": [
+    {
+     "w": "And",
+     "start": 23.046,
+     "end": 23.306
+    },
+    {
+     "w": "mirroring",
+     "start": 23.306,
+     "end": 23.905
+    },
+    {
+     "w": "copies",
+     "start": 23.905,
+     "end": 24.366
+    },
+    {
+     "w": "it",
+     "start": 24.366,
+     "end": 25.006
+    },
+    {
+     "w": "all",
+     "start": 25.006,
+     "end": 25.326
+    },
+    {
+     "w": "into",
+     "start": 25.326,
+     "end": 25.686
+    },
+    {
+     "w": "Microsoft",
+     "start": 25.686,
+     "end": 26.346
+    },
+    {
+     "w": "Fabric",
+     "start": 26.346,
+     "end": 26.945
+    },
+    {
+     "w": "for",
+     "start": 26.945,
+     "end": 27.585
+    },
+    {
+     "w": "analytics.",
+     "start": 27.585,
+     "end": 28.126
+    }
+   ]
+  }
+ ]
+}
