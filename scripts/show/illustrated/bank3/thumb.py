@@ -2,10 +2,11 @@ import sys
 from PIL import Image, ImageDraw
 from kit import *
 c = Image.new('RGBA', (W, H)); bg(c, 'bg_street', 0.4, 0.5, 1.08); shade(c, 70, (40, 20, 90))
-d = ImageDraw.Draw(c)
+ray = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(ray)
 for i in range(18):
     a0 = i * math.pi / 9
-    d.polygon([(1450, 560), (1450 + math.cos(a0) * 1600, 560 + math.sin(a0) * 1600), (1450 + math.cos(a0 + 0.17) * 1600, 560 + math.sin(a0 + 0.17) * 1600)], fill=(255, 220, 90, 40))
+    d.polygon([(1450, 560), (1450 + math.cos(a0) * 1600, 560 + math.sin(a0) * 1600), (1450 + math.cos(a0 + 0.17) * 1600, 560 + math.sin(a0 + 0.17) * 1600)], fill=(255, 220, 90, 70))
+c.alpha_composite(ray)
 put(c, art('raccoons_b', 330), 1180, 700)
 put(c, art('moneybag', 170), 1500, 300, anchor=(0.5, 0.5), rot=-12)
 for i, (n, col) in enumerate([('bot_watch_b', SKY), ('bot_count_b', YEL), ('bot_keys_b', MINT)]):
