@@ -35,7 +35,8 @@ jobs:
 
   draw:
     needs: plan
-    if: needs.plan.outputs.draw == 'true'
+    # the owner asked on 21 Dec 2026 that the Azure Foundry resource not be used until they say so
+    if: false && needs.plan.outputs.draw == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
