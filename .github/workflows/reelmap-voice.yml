@@ -1,0 +1,37 @@
+# TEMPORARY, never merged: records the house voice for the Instagram Reels made on this branch and commits it to
+# this branch. Runs only on a push to this one branch that changes scripts/show/reelmap/queue.json; removed when done.
+name: Reel voice (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-7t8wno]
+    paths: ['scripts/show/reelmap/queue.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reelmap-${{ github.sha }}
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          mkdir -p scripts/show/.work reelmap-out
+          for NAME in $(jq -r '.voice | join(" ")' scripts/show/reelmap/queue.json); do
+            python scripts/show/house_voice.py $NAME
+            cp scripts/show/.work/$NAME.voice.wav scripts/show/.work/$NAME.timing.json scripts/show/.work/$NAME.voice.report.json reelmap-out/
+          done
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A reelmap-out && git commit -qm "Reel voice (temporary, not for main)"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
