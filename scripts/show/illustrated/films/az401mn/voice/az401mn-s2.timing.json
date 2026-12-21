@@ -1,0 +1,271 @@
+{
+ "film": "az401mn-s2",
+ "duration": 24.037,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "You plan the work in Azure Boards, and MCP servers connect GitHub and Azure DevOps, so agents can read it.",
+   "start": 0.25,
+   "end": 8.645,
+   "words": [
+    {
+     "w": "You",
+     "start": 0.25,
+     "end": 0.45
+    },
+    {
+     "w": "plan",
+     "start": 0.45,
+     "end": 0.73
+    },
+    {
+     "w": "the",
+     "start": 0.73,
+     "end": 0.95
+    },
+    {
+     "w": "work",
+     "start": 0.95,
+     "end": 1.25
+    },
+    {
+     "w": "in",
+     "start": 1.25,
+     "end": 1.47
+    },
+    {
+     "w": "Azure",
+     "start": 1.47,
+     "end": 1.93
+    },
+    {
+     "w": "Boards,",
+     "start": 1.93,
+     "end": 2.33
+    },
+    {
+     "w": "and",
+     "start": 2.33,
+     "end": 2.97
+    },
+    {
+     "w": "MCP",
+     "start": 2.97,
+     "end": 3.55
+    },
+    {
+     "w": "servers",
+     "start": 3.55,
+     "end": 4.11
+    },
+    {
+     "w": "connect",
+     "start": 4.11,
+     "end": 4.61
+    },
+    {
+     "w": "GitHub",
+     "start": 4.61,
+     "end": 5.17
+    },
+    {
+     "w": "and",
+     "start": 5.17,
+     "end": 5.69
+    },
+    {
+     "w": "Azure",
+     "start": 5.69,
+     "end": 6.17
+    },
+    {
+     "w": "DevOps,",
+     "start": 6.17,
+     "end": 6.75
+    },
+    {
+     "w": "so",
+     "start": 6.75,
+     "end": 7.29
+    },
+    {
+     "w": "agents",
+     "start": 7.29,
+     "end": 7.65
+    },
+    {
+     "w": "can",
+     "start": 7.65,
+     "end": 7.97
+    },
+    {
+     "w": "read",
+     "start": 7.97,
+     "end": 8.21
+    },
+    {
+     "w": "it.",
+     "start": 8.21,
+     "end": 8.47
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Pipelines are written in YAML with GitHub Copilot, and quality gates stop any train whose tests fall short.",
+   "start": 8.995,
+   "end": 16.897,
+   "words": [
+    {
+     "w": "Pipelines",
+     "start": 8.995,
+     "end": 9.575
+    },
+    {
+     "w": "are",
+     "start": 9.575,
+     "end": 9.775
+    },
+    {
+     "w": "written",
+     "start": 9.775,
+     "end": 10.035
+    },
+    {
+     "w": "in",
+     "start": 10.035,
+     "end": 10.395
+    },
+    {
+     "w": "YAML",
+     "start": 10.395,
+     "end": 10.835
+    },
+    {
+     "w": "with",
+     "start": 10.835,
+     "end": 11.295
+    },
+    {
+     "w": "GitHub",
+     "start": 11.295,
+     "end": 11.735
+    },
+    {
+     "w": "Copilot,",
+     "start": 11.735,
+     "end": 12.335
+    },
+    {
+     "w": "and",
+     "start": 12.335,
+     "end": 12.955
+    },
+    {
+     "w": "quality",
+     "start": 12.955,
+     "end": 13.315
+    },
+    {
+     "w": "gates",
+     "start": 13.315,
+     "end": 13.775
+    },
+    {
+     "w": "stop",
+     "start": 13.775,
+     "end": 14.195
+    },
+    {
+     "w": "any",
+     "start": 14.195,
+     "end": 14.595
+    },
+    {
+     "w": "train",
+     "start": 14.595,
+     "end": 14.995
+    },
+    {
+     "w": "whose",
+     "start": 14.995,
+     "end": 15.415
+    },
+    {
+     "w": "tests",
+     "start": 15.415,
+     "end": 15.835
+    },
+    {
+     "w": "fall",
+     "start": 15.835,
+     "end": 16.215
+    },
+    {
+     "w": "short.",
+     "start": 16.215,
+     "end": 16.675
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "text": "Releases roll out carefully: blue-green, canary, or behind feature flags.",
+   "start": 17.247,
+   "end": 23.187,
+   "words": [
+    {
+     "w": "Releases",
+     "start": 17.247,
+     "end": 17.807
+    },
+    {
+     "w": "roll",
+     "start": 17.807,
+     "end": 18.167
+    },
+    {
+     "w": "out",
+     "start": 18.167,
+     "end": 18.487
+    },
+    {
+     "w": "carefully:",
+     "start": 18.487,
+     "end": 19.047
+    },
+    {
+     "w": "blue-green,",
+     "start": 19.124,
+     "end": 19.817
+    },
+    {
+     "w": "canary,",
+     "start": 20.587,
+     "end": 20.967
+    },
+    {
+     "w": "or",
+     "start": 20.967,
+     "end": 21.527
+    },
+    {
+     "w": "behind",
+     "start": 21.527,
+     "end": 22.007
+    },
+    {
+     "w": "feature",
+     "start": 22.007,
+     "end": 22.407
+    },
+    {
+     "w": "flags.",
+     "start": 22.407,
+     "end": 22.847
+    }
+   ]
+  }
+ ]
+}
