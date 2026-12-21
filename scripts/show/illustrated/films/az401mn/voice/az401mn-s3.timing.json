@@ -1,0 +1,125 @@
+{
+ "film": "az401mn-s3",
+ "duration": 12.303,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Managed identities, Azure Key Vault and GitHub Advanced Security keep the line safe, and the Azure SRE Agent spots trouble in production.",
+   "start": 0.25,
+   "end": 11.453,
+   "words": [
+    {
+     "w": "Managed",
+     "start": 0.25,
+     "end": 0.81
+    },
+    {
+     "w": "identities,",
+     "start": 0.81,
+     "end": 1.67
+    },
+    {
+     "w": "Azure",
+     "start": 2.15,
+     "end": 2.43
+    },
+    {
+     "w": "Key",
+     "start": 2.43,
+     "end": 2.73
+    },
+    {
+     "w": "Vault",
+     "start": 2.73,
+     "end": 2.99
+    },
+    {
+     "w": "and",
+     "start": 2.99,
+     "end": 3.33
+    },
+    {
+     "w": "GitHub",
+     "start": 3.33,
+     "end": 3.71
+    },
+    {
+     "w": "Advanced",
+     "start": 3.71,
+     "end": 4.45
+    },
+    {
+     "w": "Security",
+     "start": 4.45,
+     "end": 5.07
+    },
+    {
+     "w": "keep",
+     "start": 5.07,
+     "end": 5.73
+    },
+    {
+     "w": "the",
+     "start": 5.73,
+     "end": 5.95
+    },
+    {
+     "w": "line",
+     "start": 5.95,
+     "end": 6.21
+    },
+    {
+     "w": "safe,",
+     "start": 6.21,
+     "end": 6.61
+    },
+    {
+     "w": "and",
+     "start": 6.61,
+     "end": 7.33
+    },
+    {
+     "w": "the",
+     "start": 7.33,
+     "end": 7.47
+    },
+    {
+     "w": "Azure",
+     "start": 7.47,
+     "end": 7.95
+    },
+    {
+     "w": "SRE",
+     "start": 7.95,
+     "end": 8.71
+    },
+    {
+     "w": "Agent",
+     "start": 8.71,
+     "end": 9.27
+    },
+    {
+     "w": "spots",
+     "start": 9.27,
+     "end": 9.93
+    },
+    {
+     "w": "trouble",
+     "start": 9.93,
+     "end": 10.39
+    },
+    {
+     "w": "in",
+     "start": 10.39,
+     "end": 10.75
+    },
+    {
+     "w": "production.",
+     "start": 10.75,
+     "end": 11.05
+    }
+   ]
+  }
+ ]
+}
