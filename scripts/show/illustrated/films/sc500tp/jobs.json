@@ -116,6 +116,16 @@
    "size": "1024x1536",
    "editFrom": "keeper",
    "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the lantern in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "purview_b",
+   "size": "1536x1024",
+   "prompt": "A watchful steward with a lantern discovering a small brass clockwork helper peeking through a wide-open door into a library room full of secret books; the door was left open to the whole village and curious villagers are crowding in behind the helper. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "advisor_b",
+   "size": "1536x1024",
+   "prompt": "At the castle watch table, a calm brass clockwork advisor sits beside the night watchman, pointing to the one important message among a heap of many small scrolls on a map, while three little clockwork helpers bring more scrolls. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
   }
  ]
 }
