@@ -1,684 +1,684 @@
 {
  "film": "ai103-short-map",
- "duration": 64.061,
+ "duration": 62.441,
  "sr": 44100,
  "lines": [
   {
    "id": "m01",
    "text": "Most people use AI like this: you type a question, and you get an answer.",
    "start": 0.5,
-   "end": 6.477,
+   "end": 5.66,
    "words": [
     {
      "w": "Most",
      "start": 0.5,
-     "end": 0.8
+     "end": 0.82
     },
     {
      "w": "people",
-     "start": 0.8,
-     "end": 1.18
+     "start": 0.82,
+     "end": 1.08
     },
     {
      "w": "use",
-     "start": 1.18,
-     "end": 1.68
+     "start": 1.08,
+     "end": 1.54
     },
     {
      "w": "AI",
-     "start": 1.744,
-     "end": 2.32
+     "start": 1.54,
+     "end": 1.92
     },
     {
      "w": "like",
-     "start": 2.96,
-     "end": 3.18
+     "start": 1.92,
+     "end": 2.22
     },
     {
      "w": "this:",
-     "start": 3.18,
-     "end": 3.5
+     "start": 2.22,
+     "end": 2.62
     },
     {
      "w": "you",
-     "start": 3.94,
-     "end": 4.02
+     "start": 2.98,
+     "end": 3.1
     },
     {
      "w": "type",
-     "start": 4.02,
-     "end": 4.24
+     "start": 3.1,
+     "end": 3.34
     },
     {
      "w": "a",
-     "start": 4.24,
-     "end": 4.42
+     "start": 3.34,
+     "end": 3.52
     },
     {
      "w": "question,",
-     "start": 4.42,
-     "end": 4.86
+     "start": 3.52,
+     "end": 3.96
     },
     {
      "w": "and",
-     "start": 4.86,
-     "end": 5.42
+     "start": 3.96,
+     "end": 4.58
     },
     {
      "w": "you",
-     "start": 5.42,
-     "end": 5.56
+     "start": 4.58,
+     "end": 4.7
     },
     {
      "w": "get",
-     "start": 5.56,
-     "end": 5.72
+     "start": 4.7,
+     "end": 4.88
     },
     {
      "w": "an",
-     "start": 5.72,
-     "end": 5.9
+     "start": 4.88,
+     "end": 5.04
     },
     {
      "w": "answer.",
-     "start": 5.9,
-     "end": 6.16
+     "start": 5.04,
+     "end": 5.34
     }
    ]
   },
   {
    "id": "m02",
    "text": "Builders go further. They build an agent, an AI that doesn't just answer, it does the work.",
-   "start": 6.777,
-   "end": 14.478,
+   "start": 5.96,
+   "end": 13.685,
    "words": [
     {
      "w": "Builders",
-     "start": 6.777,
-     "end": 7.377
+     "start": 5.96,
+     "end": 6.58
     },
     {
      "w": "go",
-     "start": 7.377,
-     "end": 7.617
+     "start": 6.58,
+     "end": 6.8
     },
     {
      "w": "further.",
-     "start": 7.617,
-     "end": 8.037
+     "start": 6.8,
+     "end": 7.24
     },
     {
      "w": "They",
-     "start": 8.777,
-     "end": 8.857
+     "start": 8.02,
+     "end": 8.12
     },
     {
      "w": "build",
-     "start": 8.857,
-     "end": 9.157
+     "start": 8.12,
+     "end": 8.399
     },
     {
      "w": "an",
-     "start": 9.157,
-     "end": 9.417
+     "start": 8.399,
+     "end": 8.7
     },
     {
      "w": "agent,",
-     "start": 9.417,
-     "end": 9.837
+     "start": 8.7,
+     "end": 9.16
     },
     {
      "w": "an",
-     "start": 10.277,
-     "end": 10.397
+     "start": 9.8,
+     "end": 9.88
     },
     {
      "w": "AI",
-     "start": 10.397,
-     "end": 10.857
+     "start": 9.88,
+     "end": 10.36
     },
     {
      "w": "that",
-     "start": 10.857,
-     "end": 11.617
+     "start": 10.36,
+     "end": 10.979
     },
     {
      "w": "doesn't",
-     "start": 11.617,
-     "end": 12.017
+     "start": 10.979,
+     "end": 11.38
     },
     {
      "w": "just",
-     "start": 12.017,
-     "end": 12.217
+     "start": 11.38,
+     "end": 11.559
     },
     {
      "w": "answer,",
-     "start": 12.217,
-     "end": 12.797
+     "start": 11.559,
+     "end": 12.139
     },
     {
      "w": "it",
-     "start": 13.257,
-     "end": 13.497
+     "start": 12.639,
+     "end": 12.759
     },
     {
      "w": "does",
-     "start": 13.497,
-     "end": 13.757
+     "start": 12.759,
+     "end": 12.979
     },
     {
      "w": "the",
-     "start": 13.757,
-     "end": 13.977
+     "start": 12.979,
+     "end": 13.18
     },
     {
      "w": "work.",
-     "start": 13.977,
-     "end": 14.257
+     "start": 13.18,
+     "end": 13.44
     }
    ]
   },
   {
    "id": "m03",
    "text": "AI-103 teaches you exactly that, on Microsoft Azure: one agent, built step by step.",
-   "start": 14.828,
-   "end": 23.574,
+   "start": 14.035,
+   "end": 21.953,
    "words": [
     {
      "w": "AI-103",
-     "start": 14.828,
-     "end": 16.068
+     "start": 14.089,
+     "end": 14.575
     },
     {
      "w": "teaches",
-     "start": 16.068,
-     "end": 16.568
+     "start": 15.115,
+     "end": 15.555
     },
     {
      "w": "you",
-     "start": 16.568,
-     "end": 17.008
+     "start": 15.555,
+     "end": 15.995
     },
     {
      "w": "exactly",
-     "start": 17.008,
-     "end": 17.568
+     "start": 15.995,
+     "end": 16.575
     },
     {
      "w": "that,",
-     "start": 17.568,
-     "end": 18.108
+     "start": 16.575,
+     "end": 17.155
     },
     {
      "w": "on",
-     "start": 18.508,
-     "end": 18.708
+     "start": 17.155,
+     "end": 17.715
     },
     {
      "w": "Microsoft",
-     "start": 18.708,
-     "end": 19.308
+     "start": 17.715,
+     "end": 18.275
     },
     {
      "w": "Azure:",
-     "start": 19.308,
-     "end": 19.908
+     "start": 18.275,
+     "end": 18.895
     },
     {
      "w": "one",
-     "start": 20.348,
-     "end": 20.648
+     "start": 19.175,
+     "end": 19.535
     },
     {
      "w": "agent,",
-     "start": 20.648,
-     "end": 21.148
+     "start": 19.535,
+     "end": 19.955
     },
     {
      "w": "built",
-     "start": 21.148,
-     "end": 21.828
+     "start": 19.955,
+     "end": 20.595
     },
     {
      "w": "step",
-     "start": 21.828,
-     "end": 22.528
+     "start": 20.595,
+     "end": 21.115
     },
     {
      "w": "by",
-     "start": 22.528,
-     "end": 22.968
+     "start": 21.115,
+     "end": 21.375
     },
     {
      "w": "step.",
-     "start": 22.968,
-     "end": 23.348
+     "start": 21.375,
+     "end": 21.695
     }
    ]
   },
   {
    "id": "m04",
    "text": "First, a chat app on Microsoft Foundry, with tools, your own files, and guardrails.",
-   "start": 23.974,
-   "end": 31.03,
+   "start": 22.353,
+   "end": 29.41,
    "words": [
     {
      "w": "First,",
-     "start": 23.974,
-     "end": 24.434
+     "start": 22.353,
+     "end": 22.813
     },
     {
      "w": "a",
-     "start": 24.854,
-     "end": 25.014
+     "start": 23.233,
+     "end": 23.393
     },
     {
      "w": "chat",
-     "start": 25.014,
-     "end": 25.334
+     "start": 23.393,
+     "end": 23.713
     },
     {
      "w": "app",
-     "start": 25.334,
-     "end": 25.774
+     "start": 23.713,
+     "end": 24.153
     },
     {
      "w": "on",
-     "start": 25.774,
-     "end": 26.094
+     "start": 24.153,
+     "end": 24.473
     },
     {
      "w": "Microsoft",
-     "start": 26.094,
-     "end": 26.654
+     "start": 24.473,
+     "end": 25.033
     },
     {
      "w": "Foundry,",
-     "start": 26.654,
-     "end": 27.454
+     "start": 25.033,
+     "end": 25.833
     },
     {
      "w": "with",
-     "start": 27.454,
-     "end": 27.894
+     "start": 25.833,
+     "end": 26.273
     },
     {
      "w": "tools,",
-     "start": 27.894,
-     "end": 28.374
+     "start": 26.273,
+     "end": 26.753
     },
     {
      "w": "your",
-     "start": 28.774,
-     "end": 28.934
+     "start": 27.153,
+     "end": 27.313
     },
     {
      "w": "own",
-     "start": 28.934,
-     "end": 29.154
+     "start": 27.313,
+     "end": 27.533
     },
     {
      "w": "files,",
-     "start": 29.154,
-     "end": 29.614
+     "start": 27.533,
+     "end": 27.993
     },
     {
      "w": "and",
-     "start": 30.094,
-     "end": 30.194
+     "start": 28.473,
+     "end": 28.573
     },
     {
      "w": "guardrails.",
-     "start": 30.194,
-     "end": 30.814
+     "start": 28.573,
+     "end": 29.193
     }
    ]
   },
   {
    "id": "m05",
    "text": "Then it learns to act, with custom tools, an MCP server, and a team of agents.",
-   "start": 31.331,
-   "end": 38.224,
+   "start": 29.71,
+   "end": 36.603,
    "words": [
     {
      "w": "Then",
-     "start": 31.331,
-     "end": 31.691
+     "start": 29.71,
+     "end": 30.07
     },
     {
      "w": "it",
-     "start": 31.691,
-     "end": 31.971
+     "start": 30.07,
+     "end": 30.35
     },
     {
      "w": "learns",
-     "start": 31.971,
-     "end": 32.27
+     "start": 30.35,
+     "end": 30.65
     },
     {
      "w": "to",
-     "start": 32.27,
-     "end": 32.55
+     "start": 30.65,
+     "end": 30.93
     },
     {
      "w": "act,",
-     "start": 32.55,
-     "end": 32.91
+     "start": 30.93,
+     "end": 31.29
     },
     {
      "w": "with",
-     "start": 32.91,
-     "end": 33.511
+     "start": 31.29,
+     "end": 31.89
     },
     {
      "w": "custom",
-     "start": 33.511,
-     "end": 33.931
+     "start": 31.89,
+     "end": 32.31
     },
     {
      "w": "tools,",
-     "start": 33.931,
-     "end": 34.45
+     "start": 32.31,
+     "end": 32.83
     },
     {
      "w": "an",
-     "start": 35.011,
-     "end": 35.031
+     "start": 33.39,
+     "end": 33.41
     },
     {
      "w": "MCP",
-     "start": 35.031,
-     "end": 35.651
+     "start": 33.41,
+     "end": 34.03
     },
     {
      "w": "server,",
-     "start": 35.651,
-     "end": 36.211
+     "start": 34.03,
+     "end": 34.59
     },
     {
      "w": "and",
-     "start": 36.211,
-     "end": 36.831
+     "start": 34.59,
+     "end": 35.21
     },
     {
      "w": "a",
-     "start": 36.831,
-     "end": 36.971
+     "start": 35.21,
+     "end": 35.35
     },
     {
      "w": "team",
-     "start": 36.971,
-     "end": 37.251
+     "start": 35.35,
+     "end": 35.63
     },
     {
      "w": "of",
-     "start": 37.251,
-     "end": 37.41
+     "start": 35.63,
+     "end": 35.79
     },
     {
      "w": "agents.",
-     "start": 37.41,
-     "end": 37.791
+     "start": 35.79,
+     "end": 36.17
     }
    ]
   },
   {
    "id": "m06",
    "text": "Next, it listens and speaks, and it reads photos, invoices, and calls.",
-   "start": 38.524,
-   "end": 45.068,
+   "start": 36.903,
+   "end": 43.447,
    "words": [
     {
      "w": "Next,",
-     "start": 38.524,
-     "end": 39.004
+     "start": 36.903,
+     "end": 37.383
     },
     {
      "w": "it",
-     "start": 39.324,
-     "end": 39.584
+     "start": 37.703,
+     "end": 37.963
     },
     {
      "w": "listens",
-     "start": 39.584,
-     "end": 40.004
+     "start": 37.963,
+     "end": 38.383
     },
     {
      "w": "and",
-     "start": 40.004,
-     "end": 40.544
+     "start": 38.383,
+     "end": 38.923
     },
     {
      "w": "speaks,",
-     "start": 40.544,
-     "end": 40.964
+     "start": 38.923,
+     "end": 39.343
     },
     {
      "w": "and",
-     "start": 40.964,
-     "end": 41.664
+     "start": 39.343,
+     "end": 40.043
     },
     {
      "w": "it",
-     "start": 41.664,
-     "end": 41.824
+     "start": 40.043,
+     "end": 40.203
     },
     {
      "w": "reads",
-     "start": 41.824,
-     "end": 42.264
+     "start": 40.203,
+     "end": 40.643
     },
     {
      "w": "photos,",
-     "start": 42.264,
-     "end": 42.804
+     "start": 40.643,
+     "end": 41.183
     },
     {
      "w": "invoices,",
-     "start": 43.404,
-     "end": 43.924
+     "start": 41.783,
+     "end": 42.303
     },
     {
      "w": "and",
-     "start": 43.924,
-     "end": 44.384
+     "start": 42.303,
+     "end": 42.763
     },
     {
      "w": "calls.",
-     "start": 44.384,
-     "end": 44.664
+     "start": 42.763,
+     "end": 43.043
     }
    ]
   },
   {
    "id": "m07",
    "text": "And finally, you ship it to production, with its own identity, and monitoring.",
-   "start": 45.368,
-   "end": 51.465,
+   "start": 43.748,
+   "end": 49.844,
    "words": [
     {
      "w": "And",
-     "start": 45.368,
-     "end": 45.588
+     "start": 43.748,
+     "end": 43.968
     },
     {
      "w": "finally,",
-     "start": 45.588,
-     "end": 46.068
+     "start": 43.968,
+     "end": 44.448
     },
     {
      "w": "you",
-     "start": 46.568,
-     "end": 46.828
+     "start": 44.948,
+     "end": 45.208
     },
     {
      "w": "ship",
-     "start": 46.828,
-     "end": 47.068
+     "start": 45.208,
+     "end": 45.448
     },
     {
      "w": "it",
-     "start": 47.068,
-     "end": 47.268
+     "start": 45.448,
+     "end": 45.648
     },
     {
      "w": "to",
-     "start": 47.268,
-     "end": 47.508
+     "start": 45.648,
+     "end": 45.888
     },
     {
      "w": "production,",
-     "start": 47.508,
-     "end": 48.028
+     "start": 45.888,
+     "end": 46.407
     },
     {
      "w": "with",
-     "start": 48.028,
-     "end": 48.688
+     "start": 46.407,
+     "end": 47.068
     },
     {
      "w": "its",
-     "start": 48.688,
-     "end": 48.908
+     "start": 47.068,
+     "end": 47.288
     },
     {
      "w": "own",
-     "start": 48.908,
-     "end": 49.248
+     "start": 47.288,
+     "end": 47.628
     },
     {
      "w": "identity,",
-     "start": 49.248,
-     "end": 49.948
+     "start": 47.628,
+     "end": 48.328
     },
     {
      "w": "and",
-     "start": 49.948,
-     "end": 50.648
+     "start": 48.328,
+     "end": 49.028
     },
     {
      "w": "monitoring.",
-     "start": 50.648,
-     "end": 51.128
+     "start": 49.028,
+     "end": 49.508
     }
    ]
   },
   {
    "id": "m08",
    "text": "From a chatbot that talks, to an agent that works. The full course is in our Learning Studio, link in the comments.",
-   "start": 51.865,
-   "end": 61.111,
+   "start": 50.244,
+   "end": 59.491,
    "words": [
     {
      "w": "From",
-     "start": 51.865,
-     "end": 52.085
+     "start": 50.244,
+     "end": 50.464
     },
     {
      "w": "a",
-     "start": 52.085,
-     "end": 52.285
+     "start": 50.464,
+     "end": 50.664
     },
     {
      "w": "chatbot",
-     "start": 52.285,
-     "end": 52.865
+     "start": 50.664,
+     "end": 51.244
     },
     {
      "w": "that",
-     "start": 52.865,
-     "end": 53.165
+     "start": 51.244,
+     "end": 51.544
     },
     {
      "w": "talks,",
-     "start": 53.165,
-     "end": 53.545
+     "start": 51.544,
+     "end": 51.924
     },
     {
      "w": "to",
-     "start": 53.545,
-     "end": 54.205
+     "start": 51.924,
+     "end": 52.584
     },
     {
      "w": "an",
-     "start": 54.205,
-     "end": 54.385
+     "start": 52.584,
+     "end": 52.764
     },
     {
      "w": "agent",
-     "start": 54.385,
-     "end": 54.805
+     "start": 52.764,
+     "end": 53.184
     },
     {
      "w": "that",
-     "start": 54.805,
-     "end": 55.165
+     "start": 53.184,
+     "end": 53.544
     },
     {
      "w": "works.",
-     "start": 55.165,
-     "end": 55.665
+     "start": 53.544,
+     "end": 54.044
     },
     {
      "w": "The",
-     "start": 56.425,
-     "end": 56.645
+     "start": 54.804,
+     "end": 55.024
     },
     {
      "w": "full",
-     "start": 56.645,
-     "end": 56.925
+     "start": 55.024,
+     "end": 55.304
     },
     {
      "w": "course",
-     "start": 56.925,
-     "end": 57.385
+     "start": 55.304,
+     "end": 55.764
     },
     {
      "w": "is",
-     "start": 57.385,
-     "end": 57.905
+     "start": 55.764,
+     "end": 56.284
     },
     {
      "w": "in",
-     "start": 57.905,
-     "end": 58.105
+     "start": 56.284,
+     "end": 56.484
     },
     {
      "w": "our",
-     "start": 58.105,
-     "end": 58.305
+     "start": 56.484,
+     "end": 56.684
     },
     {
      "w": "Learning",
-     "start": 58.305,
-     "end": 58.585
+     "start": 56.684,
+     "end": 56.964
     },
     {
      "w": "Studio,",
-     "start": 58.585,
-     "end": 59.145
+     "start": 56.964,
+     "end": 57.524
     },
     {
      "w": "link",
-     "start": 59.625,
-     "end": 59.765
+     "start": 58.004,
+     "end": 58.144
     },
     {
      "w": "in",
-     "start": 59.765,
-     "end": 60.065
+     "start": 58.144,
+     "end": 58.444
     },
     {
      "w": "the",
-     "start": 60.065,
-     "end": 60.225
+     "start": 58.444,
+     "end": 58.604
     },
     {
      "w": "comments.",
-     "start": 60.225,
-     "end": 60.545
+     "start": 58.604,
+     "end": 58.924
     }
    ]
   }

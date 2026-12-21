@@ -1,0 +1,24 @@
+{
+ "film": "ai103-reel-map",
+ "narration": "21050977088f3baa",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "m01": 1,
+  "m02": 1,
+  "m03": 1,
+  "m04": 1,
+  "m05": 1,
+  "m06": 1,
+  "m07": 1,
+  "m08": 1
+ },
+ "imperfect": []
+}

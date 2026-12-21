@@ -1,6 +1,6 @@
 {
  "film": "ai103-short-map",
- "narration": "22085afd429a0898",
+ "narration": "5f96a0b65d305e00",
  "lines": 8,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
@@ -11,27 +11,14 @@
  },
  "device": "cpu",
  "takes": {
-  "m01": 3,
+  "m01": 1,
   "m02": 1,
-  "m03": 3,
+  "m03": 1,
   "m04": 1,
   "m05": 1,
   "m06": 1,
   "m07": 1,
   "m08": 2
  },
- "imperfect": [
-  {
-   "line": "m01",
-   "text": "Most people use AI like this: you type a question, and you get an answer.",
-   "heard": "Most people use A. I like this. You type a question and you get an answer.",
-   "words_off": 2
-  },
-  {
-   "line": "m03",
-   "text": "AI-103 teaches you exactly that, on Microsoft Azure: one agent, built step by step.",
-   "heard": "AI103 teaches you exactly that. On Microsoft Azure, one agent built step by step.",
-   "words_off": 2
-  }
- ]
+ "imperfect": []
 }
