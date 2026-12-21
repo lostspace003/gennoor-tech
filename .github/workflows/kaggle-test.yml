@@ -24,7 +24,7 @@ jobs:
           printf '{"id":"%s/gennoor-flux-test","title":"gennoor-flux-test","code_file":"draw.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[]}' "$KUSER" > k/kernel-metadata.json
           date -u +%s > pushed_at
           st0=$(kaggle kernels status "$KUSER/gennoor-flux-test" 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "before: $st0"
-          case "$st0" in *complete*|*error*|*running*|*queued*) echo "Notebook already ran or is running; not sending it again";; *) kaggle kernels push -p k;; esac
+          case "$st0" in *running*|*queued*) echo "Notebook already ran or is running; not sending it again";; *) kaggle kernels push -p k;; esac
           for i in $(seq 1 120); do
             st=$(kaggle kernels status "$KUSER/gennoor-flux-test" 2>&1 | tail -1); echo "$(date -u +%T) $st"
             lc=$(echo "$st" | tr 'A-Z' 'a-z')

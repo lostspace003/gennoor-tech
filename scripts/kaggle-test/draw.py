@@ -16,7 +16,7 @@ gpus = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
 dtype = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
 print("GPUs:", gpus, "dtype:", dtype, flush=True)
 gguf = hf_hub_download("city96/FLUX.1-schnell-gguf", "flux1-schnell-Q8_0.gguf")
-base = snapshot_download("black-forest-labs/FLUX.1-schnell",
+base = snapshot_download("unsloth/FLUX.1-schnell",
                          allow_patterns=["model_index.json", "scheduler/*", "text_encoder/*", "text_encoder_2/*",
                                          "tokenizer/*", "tokenizer_2/*", "vae/*", "transformer/config.json"])
 mark("downloaded model")
