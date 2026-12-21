@@ -1,0 +1,58 @@
+{
+  "film": "ai103-short-map",
+  "about": "YouTube Short (9:16), the same as the Instagram Reel ai103-reel-map but ending on \"link in the comments\", that promotes our AI-103 course in the Learning Studio, in the shape of a self-building skill map (asked for on 21 December 2026, after a YouTube Short with a skill-map poster and a talking guide). Facts from src/data/lms/ai-103.json. 'text' is what the voice says; 'words' is how it is written in the timing and the captions.",
+  "lead": 0.5,
+  "tail": 2.6,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "m01",
+      "pad": 0.3,
+      "text": "Most people use A I like this: you type a question, and you get an answer.",
+      "words": "Most people use AI like this: you type a question, and you get an answer."
+    },
+    {
+      "id": "m02",
+      "pad": 0.35,
+      "text": "Builders go further. They build an agent, an A I that doesn't just answer, it does the work.",
+      "words": "Builders go further. They build an agent, an AI that doesn't just answer, it does the work."
+    },
+    {
+      "id": "m03",
+      "pad": 0.4,
+      "text": "A I one oh three teaches you exactly that, on Microsoft Azure: one agent, built step by step.",
+      "words": "AI-103 teaches you exactly that, on Microsoft Azure: one agent, built step by step."
+    },
+    {
+      "id": "m04",
+      "pad": 0.3,
+      "text": "First, a chat app on Microsoft Foundry, with tools, your own files, and guardrails."
+    },
+    {
+      "id": "m05",
+      "pad": 0.3,
+      "text": "Then it learns to act, with custom tools, an M C P server, and a team of agents.",
+      "words": "Then it learns to act, with custom tools, an MCP server, and a team of agents."
+    },
+    {
+      "id": "m06",
+      "pad": 0.3,
+      "text": "Next, it listens and speaks, and it reads photos, invoices, and calls."
+    },
+    {
+      "id": "m07",
+      "pad": 0.4,
+      "text": "And finally, you ship it to production, with its own identity, and monitoring."
+    },
+    {
+      "id": "m08",
+      "pad": 0.35,
+      "text": "From a chatbot that talks, to an agent that works. The full course is in our Learning Studio, link in the comments."
+    }
+  ]
+}
