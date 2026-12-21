@@ -142,6 +142,98 @@
    "size": "1024x1536",
    "editFrom": "gardener",
    "prompt": "Show the very same gardener character from this picture, with exactly the same face, hair, apron and boots, now pointing up and to the right with one hand and smiling, the watering can in the other hand. Full body, alone in the centre of plain white paper with empty white space around."
+  },
+  {
+   "id": "storeroom_b",
+   "size": "1536x1024",
+   "prompt": "Show the very same gardener character from this picture, with exactly the same face, hair, apron and boots, now sitting at a wooden desk working on an open laptop whose screen shows only simple coloured shapes, next to tall shelves of glass jars full of small glowing data cubes and three small humming computer cabinets with blinking lights and little plants on top. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture.",
+   "editFrom": "gardener"
+  },
+  {
+   "id": "seedswap_b",
+   "size": "1536x1024",
+   "prompt": "Two small glass greenhouses on either side of a tall wooden cabinet of many small drawers; each open drawer holds a little glowing cube with a leaf on it, and a gardener from each greenhouse is putting a cube in and taking a cube out. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "builder_b",
+   "size": "1536x1024",
+   "prompt": "Show the very same gardener character from this picture, with exactly the same face, hair, apron and boots, now standing at a table with an unrolled blueprint and an open laptop showing a dark window with lines of coloured dashes, while a little robot arm beside them builds three identical small glass greenhouses in a neat row. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture.",
+   "editFrom": "gardener"
+  },
+  {
+   "id": "bench_b",
+   "size": "1536x1024",
+   "prompt": "A cheerful little robot planting many seedlings at once along a long wooden bench, each pot with a tiny bar chart beside it, and one seedling in the middle clearly the tallest, wearing a red rosette ribbon. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "stall_b",
+   "size": "1024x1024",
+   "prompt": "A little service hatch in a garden wall with a sun and a moon painted above it, open day and night: a single question card goes in on one side and a glowing answer card comes straight out on the other, instantly. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "crates_b",
+   "size": "1024x1024",
+   "prompt": "A handcart piled high with a big stack of paper forms rolling into a garden machine that works through them all together and drops neat finished crates out of the other side. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "storm_b",
+   "size": "1536x1024",
+   "prompt": "A rain cloud rolling in over a potted plant, beside an easel chart showing a line that wanders far away from its usual shaded band, and a small brass alarm bell ringing. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "models_b",
+   "size": "1536x1024",
+   "prompt": "A shelf of big glowing seed pods of different kinds; one pod is being handed out over a counter with an hourglass beside it, to be used for a while and handed back, and another pod is planted in a private glass case of its own with a key in the lock. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tank_b",
+   "size": "1024x1024",
+   "prompt": "A row of small computer server cabinets roped off with a velvet rope, an easel with a calendar where one busy day is circled, and a long queue of happy people waiting at the gate. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "cardbox_b",
+   "size": "1536x1024",
+   "prompt": "An open wooden card box of prompt cards, each card with a small speech-bubble drawing, next to an open laptop whose screen shows a simple branching timeline of coloured dots, and a few older cards tied together with string. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "judges_b",
+   "size": "1536x1024",
+   "prompt": "Four friendly judges in a row behind a long table, each checking the same answer card in a different way: the first compares it with a stack of source books, the second holds up a target with an arrow right in the centre, the third fits jigsaw pieces neatly together, the fourth reads it aloud with a smile. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "inspector_b",
+   "size": "1024x1024",
+   "prompt": "A friendly safety inspector with a butterfly net catching a nasty spiky red speech bubble before it reaches a small group of people. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "meter_b",
+   "size": "1024x1024",
+   "prompt": "A brass counting machine where small square word tiles drop in at the top, a dial turns, and gold coins come out at the bottom into a tray. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "trace_b",
+   "size": "1536x1024",
+   "prompt": "At night, a gardener with a lantern follows a glowing dotted trail that joins five small wooden boxes in a row, step by step, to the one box where a little gear has broken. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "cutting_b",
+   "size": "1536x1024",
+   "prompt": "A long paper document being cut by big garden scissors into neat equal chunks laid out in a row, with a small ruler between two of the pieces measuring how closely they match. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "dogs_b",
+   "size": "1536x1024",
+   "prompt": "Two librarians side by side searching tall shelves: the left one follows a glowing thread that links books about the same idea, the right one checks each book's spine closely with a magnifying glass. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tubes_b",
+   "size": "1024x1024",
+   "prompt": "A little machine printing many new practice cards that flow along into a glowing model engine, while a gardener tunes the engine with a wrench. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
+  },
+  {
+   "id": "tree_b",
+   "size": "1024x1024",
+   "prompt": "A glowing model box carried in a wheelbarrow out of a greenhouse into a busy town square, where people use it happily on their phones. Painted alone in the centre of plain white paper, with generous empty white space all around it and nothing else in the picture."
   }
  ]
 }
