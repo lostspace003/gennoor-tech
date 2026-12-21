@@ -1,0 +1,37 @@
+{
+ "film": "ai103-reel-map",
+ "narration": "3f2d1d7b8edfc466",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "m01": 3,
+  "m02": 1,
+  "m03": 3,
+  "m04": 1,
+  "m05": 1,
+  "m06": 1,
+  "m07": 1,
+  "m08": 1
+ },
+ "imperfect": [
+  {
+   "line": "m01",
+   "text": "Most people use AI like this: you type a question, and you get an answer.",
+   "heard": "Most people use A. I like this. You type a question and you get an answer.",
+   "words_off": 2
+  },
+  {
+   "line": "m03",
+   "text": "AI-103 teaches you exactly that, on Microsoft Azure: one agent, built step by step.",
+   "heard": "AI103 teaches you exactly that. On Microsoft Azure, one agent built step by step.",
+   "words_off": 2
+  }
+ ]
+}
