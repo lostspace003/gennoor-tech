@@ -1,0 +1,686 @@
+{
+ "film": "ai103-short-map",
+ "duration": 64.061,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "m01",
+   "text": "Most people use AI like this: you type a question, and you get an answer.",
+   "start": 0.5,
+   "end": 6.477,
+   "words": [
+    {
+     "w": "Most",
+     "start": 0.5,
+     "end": 0.8
+    },
+    {
+     "w": "people",
+     "start": 0.8,
+     "end": 1.18
+    },
+    {
+     "w": "use",
+     "start": 1.18,
+     "end": 1.68
+    },
+    {
+     "w": "AI",
+     "start": 1.744,
+     "end": 2.32
+    },
+    {
+     "w": "like",
+     "start": 2.96,
+     "end": 3.18
+    },
+    {
+     "w": "this:",
+     "start": 3.18,
+     "end": 3.5
+    },
+    {
+     "w": "you",
+     "start": 3.94,
+     "end": 4.02
+    },
+    {
+     "w": "type",
+     "start": 4.02,
+     "end": 4.24
+    },
+    {
+     "w": "a",
+     "start": 4.24,
+     "end": 4.42
+    },
+    {
+     "w": "question,",
+     "start": 4.42,
+     "end": 4.86
+    },
+    {
+     "w": "and",
+     "start": 4.86,
+     "end": 5.42
+    },
+    {
+     "w": "you",
+     "start": 5.42,
+     "end": 5.56
+    },
+    {
+     "w": "get",
+     "start": 5.56,
+     "end": 5.72
+    },
+    {
+     "w": "an",
+     "start": 5.72,
+     "end": 5.9
+    },
+    {
+     "w": "answer.",
+     "start": 5.9,
+     "end": 6.16
+    }
+   ]
+  },
+  {
+   "id": "m02",
+   "text": "Builders go further. They build an agent, an AI that doesn't just answer, it does the work.",
+   "start": 6.777,
+   "end": 14.478,
+   "words": [
+    {
+     "w": "Builders",
+     "start": 6.777,
+     "end": 7.377
+    },
+    {
+     "w": "go",
+     "start": 7.377,
+     "end": 7.617
+    },
+    {
+     "w": "further.",
+     "start": 7.617,
+     "end": 8.037
+    },
+    {
+     "w": "They",
+     "start": 8.777,
+     "end": 8.857
+    },
+    {
+     "w": "build",
+     "start": 8.857,
+     "end": 9.157
+    },
+    {
+     "w": "an",
+     "start": 9.157,
+     "end": 9.417
+    },
+    {
+     "w": "agent,",
+     "start": 9.417,
+     "end": 9.837
+    },
+    {
+     "w": "an",
+     "start": 10.277,
+     "end": 10.397
+    },
+    {
+     "w": "AI",
+     "start": 10.397,
+     "end": 10.857
+    },
+    {
+     "w": "that",
+     "start": 10.857,
+     "end": 11.617
+    },
+    {
+     "w": "doesn't",
+     "start": 11.617,
+     "end": 12.017
+    },
+    {
+     "w": "just",
+     "start": 12.017,
+     "end": 12.217
+    },
+    {
+     "w": "answer,",
+     "start": 12.217,
+     "end": 12.797
+    },
+    {
+     "w": "it",
+     "start": 13.257,
+     "end": 13.497
+    },
+    {
+     "w": "does",
+     "start": 13.497,
+     "end": 13.757
+    },
+    {
+     "w": "the",
+     "start": 13.757,
+     "end": 13.977
+    },
+    {
+     "w": "work.",
+     "start": 13.977,
+     "end": 14.257
+    }
+   ]
+  },
+  {
+   "id": "m03",
+   "text": "AI-103 teaches you exactly that, on Microsoft Azure: one agent, built step by step.",
+   "start": 14.828,
+   "end": 23.574,
+   "words": [
+    {
+     "w": "AI-103",
+     "start": 14.828,
+     "end": 16.068
+    },
+    {
+     "w": "teaches",
+     "start": 16.068,
+     "end": 16.568
+    },
+    {
+     "w": "you",
+     "start": 16.568,
+     "end": 17.008
+    },
+    {
+     "w": "exactly",
+     "start": 17.008,
+     "end": 17.568
+    },
+    {
+     "w": "that,",
+     "start": 17.568,
+     "end": 18.108
+    },
+    {
+     "w": "on",
+     "start": 18.508,
+     "end": 18.708
+    },
+    {
+     "w": "Microsoft",
+     "start": 18.708,
+     "end": 19.308
+    },
+    {
+     "w": "Azure:",
+     "start": 19.308,
+     "end": 19.908
+    },
+    {
+     "w": "one",
+     "start": 20.348,
+     "end": 20.648
+    },
+    {
+     "w": "agent,",
+     "start": 20.648,
+     "end": 21.148
+    },
+    {
+     "w": "built",
+     "start": 21.148,
+     "end": 21.828
+    },
+    {
+     "w": "step",
+     "start": 21.828,
+     "end": 22.528
+    },
+    {
+     "w": "by",
+     "start": 22.528,
+     "end": 22.968
+    },
+    {
+     "w": "step.",
+     "start": 22.968,
+     "end": 23.348
+    }
+   ]
+  },
+  {
+   "id": "m04",
+   "text": "First, a chat app on Microsoft Foundry, with tools, your own files, and guardrails.",
+   "start": 23.974,
+   "end": 31.03,
+   "words": [
+    {
+     "w": "First,",
+     "start": 23.974,
+     "end": 24.434
+    },
+    {
+     "w": "a",
+     "start": 24.854,
+     "end": 25.014
+    },
+    {
+     "w": "chat",
+     "start": 25.014,
+     "end": 25.334
+    },
+    {
+     "w": "app",
+     "start": 25.334,
+     "end": 25.774
+    },
+    {
+     "w": "on",
+     "start": 25.774,
+     "end": 26.094
+    },
+    {
+     "w": "Microsoft",
+     "start": 26.094,
+     "end": 26.654
+    },
+    {
+     "w": "Foundry,",
+     "start": 26.654,
+     "end": 27.454
+    },
+    {
+     "w": "with",
+     "start": 27.454,
+     "end": 27.894
+    },
+    {
+     "w": "tools,",
+     "start": 27.894,
+     "end": 28.374
+    },
+    {
+     "w": "your",
+     "start": 28.774,
+     "end": 28.934
+    },
+    {
+     "w": "own",
+     "start": 28.934,
+     "end": 29.154
+    },
+    {
+     "w": "files,",
+     "start": 29.154,
+     "end": 29.614
+    },
+    {
+     "w": "and",
+     "start": 30.094,
+     "end": 30.194
+    },
+    {
+     "w": "guardrails.",
+     "start": 30.194,
+     "end": 30.814
+    }
+   ]
+  },
+  {
+   "id": "m05",
+   "text": "Then it learns to act, with custom tools, an MCP server, and a team of agents.",
+   "start": 31.331,
+   "end": 38.224,
+   "words": [
+    {
+     "w": "Then",
+     "start": 31.331,
+     "end": 31.691
+    },
+    {
+     "w": "it",
+     "start": 31.691,
+     "end": 31.971
+    },
+    {
+     "w": "learns",
+     "start": 31.971,
+     "end": 32.27
+    },
+    {
+     "w": "to",
+     "start": 32.27,
+     "end": 32.55
+    },
+    {
+     "w": "act,",
+     "start": 32.55,
+     "end": 32.91
+    },
+    {
+     "w": "with",
+     "start": 32.91,
+     "end": 33.511
+    },
+    {
+     "w": "custom",
+     "start": 33.511,
+     "end": 33.931
+    },
+    {
+     "w": "tools,",
+     "start": 33.931,
+     "end": 34.45
+    },
+    {
+     "w": "an",
+     "start": 35.011,
+     "end": 35.031
+    },
+    {
+     "w": "MCP",
+     "start": 35.031,
+     "end": 35.651
+    },
+    {
+     "w": "server,",
+     "start": 35.651,
+     "end": 36.211
+    },
+    {
+     "w": "and",
+     "start": 36.211,
+     "end": 36.831
+    },
+    {
+     "w": "a",
+     "start": 36.831,
+     "end": 36.971
+    },
+    {
+     "w": "team",
+     "start": 36.971,
+     "end": 37.251
+    },
+    {
+     "w": "of",
+     "start": 37.251,
+     "end": 37.41
+    },
+    {
+     "w": "agents.",
+     "start": 37.41,
+     "end": 37.791
+    }
+   ]
+  },
+  {
+   "id": "m06",
+   "text": "Next, it listens and speaks, and it reads photos, invoices, and calls.",
+   "start": 38.524,
+   "end": 45.068,
+   "words": [
+    {
+     "w": "Next,",
+     "start": 38.524,
+     "end": 39.004
+    },
+    {
+     "w": "it",
+     "start": 39.324,
+     "end": 39.584
+    },
+    {
+     "w": "listens",
+     "start": 39.584,
+     "end": 40.004
+    },
+    {
+     "w": "and",
+     "start": 40.004,
+     "end": 40.544
+    },
+    {
+     "w": "speaks,",
+     "start": 40.544,
+     "end": 40.964
+    },
+    {
+     "w": "and",
+     "start": 40.964,
+     "end": 41.664
+    },
+    {
+     "w": "it",
+     "start": 41.664,
+     "end": 41.824
+    },
+    {
+     "w": "reads",
+     "start": 41.824,
+     "end": 42.264
+    },
+    {
+     "w": "photos,",
+     "start": 42.264,
+     "end": 42.804
+    },
+    {
+     "w": "invoices,",
+     "start": 43.404,
+     "end": 43.924
+    },
+    {
+     "w": "and",
+     "start": 43.924,
+     "end": 44.384
+    },
+    {
+     "w": "calls.",
+     "start": 44.384,
+     "end": 44.664
+    }
+   ]
+  },
+  {
+   "id": "m07",
+   "text": "And finally, you ship it to production, with its own identity, and monitoring.",
+   "start": 45.368,
+   "end": 51.465,
+   "words": [
+    {
+     "w": "And",
+     "start": 45.368,
+     "end": 45.588
+    },
+    {
+     "w": "finally,",
+     "start": 45.588,
+     "end": 46.068
+    },
+    {
+     "w": "you",
+     "start": 46.568,
+     "end": 46.828
+    },
+    {
+     "w": "ship",
+     "start": 46.828,
+     "end": 47.068
+    },
+    {
+     "w": "it",
+     "start": 47.068,
+     "end": 47.268
+    },
+    {
+     "w": "to",
+     "start": 47.268,
+     "end": 47.508
+    },
+    {
+     "w": "production,",
+     "start": 47.508,
+     "end": 48.028
+    },
+    {
+     "w": "with",
+     "start": 48.028,
+     "end": 48.688
+    },
+    {
+     "w": "its",
+     "start": 48.688,
+     "end": 48.908
+    },
+    {
+     "w": "own",
+     "start": 48.908,
+     "end": 49.248
+    },
+    {
+     "w": "identity,",
+     "start": 49.248,
+     "end": 49.948
+    },
+    {
+     "w": "and",
+     "start": 49.948,
+     "end": 50.648
+    },
+    {
+     "w": "monitoring.",
+     "start": 50.648,
+     "end": 51.128
+    }
+   ]
+  },
+  {
+   "id": "m08",
+   "text": "From a chatbot that talks, to an agent that works. The full course is in our Learning Studio, link in the comments.",
+   "start": 51.865,
+   "end": 61.111,
+   "words": [
+    {
+     "w": "From",
+     "start": 51.865,
+     "end": 52.085
+    },
+    {
+     "w": "a",
+     "start": 52.085,
+     "end": 52.285
+    },
+    {
+     "w": "chatbot",
+     "start": 52.285,
+     "end": 52.865
+    },
+    {
+     "w": "that",
+     "start": 52.865,
+     "end": 53.165
+    },
+    {
+     "w": "talks,",
+     "start": 53.165,
+     "end": 53.545
+    },
+    {
+     "w": "to",
+     "start": 53.545,
+     "end": 54.205
+    },
+    {
+     "w": "an",
+     "start": 54.205,
+     "end": 54.385
+    },
+    {
+     "w": "agent",
+     "start": 54.385,
+     "end": 54.805
+    },
+    {
+     "w": "that",
+     "start": 54.805,
+     "end": 55.165
+    },
+    {
+     "w": "works.",
+     "start": 55.165,
+     "end": 55.665
+    },
+    {
+     "w": "The",
+     "start": 56.425,
+     "end": 56.645
+    },
+    {
+     "w": "full",
+     "start": 56.645,
+     "end": 56.925
+    },
+    {
+     "w": "course",
+     "start": 56.925,
+     "end": 57.385
+    },
+    {
+     "w": "is",
+     "start": 57.385,
+     "end": 57.905
+    },
+    {
+     "w": "in",
+     "start": 57.905,
+     "end": 58.105
+    },
+    {
+     "w": "our",
+     "start": 58.105,
+     "end": 58.305
+    },
+    {
+     "w": "Learning",
+     "start": 58.305,
+     "end": 58.585
+    },
+    {
+     "w": "Studio,",
+     "start": 58.585,
+     "end": 59.145
+    },
+    {
+     "w": "link",
+     "start": 59.625,
+     "end": 59.765
+    },
+    {
+     "w": "in",
+     "start": 59.765,
+     "end": 60.065
+    },
+    {
+     "w": "the",
+     "start": 60.065,
+     "end": 60.225
+    },
+    {
+     "w": "comments.",
+     "start": 60.225,
+     "end": 60.545
+    }
+   ]
+  }
+ ]
+}
