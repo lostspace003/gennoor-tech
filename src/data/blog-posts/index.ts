@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'gpt-live-1-2-video-ai-watch-vs-act',
+    title: 'GPT-Live-1.2 for Business: Where Live Video AI Should Watch, Suggest, or Act',
+    excerpt: 'Learn what GPT-Live-1.2 means for business teams and how to set clear rules for read-only use, recommendations, and actions in live voice and video workflows.',
+    tldr: 'OpenAI’s GPT-Live-1.2 adds live two-way video to a voice model that can listen, speak, and see at the same time. For businesses, the key issue is not the demo. It is deciding where the system should only observe work, where it may recommend actions, and where it can trigger tools or workflows under controlled rules.',
+    author: 'Gennoor Tech',
+    date: '2026-12-21',
+    readTime: '10 min read',
+    category: 'AI Strategy',
+    tags: ['OpenAI Daybreak', 'AI Governance', 'AI Strategy', 'Enterprise AI', 'AI Operating Model', 'Risk Management'],
+    hashtags: ['#GPTLive12', '#LiveVideoAI', '#AIGovernance', '#EnterpriseAI', '#AIOperatingModel'],
+    coverColor: '#2F2A1F',
+    icon: '⚖️',
+  },
+  {
     slug: 'skydive-boundaries-checklist-ai-actions',
     title: 'Skydive for Business: A Manager’s Checklist for Safe AI Use',
     excerpt: 'A practical checklist for deciding where Skydive-style AI can click, type, and move through business software, where approval is needed, and where it should be blocked.',
@@ -1445,6 +1459,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'gpt-live-1-2-video-ai-watch-vs-act': () => import('./content/gpt-live-1-2-video-ai-watch-vs-act'),
   'skydive-boundaries-checklist-ai-actions': () => import('./content/skydive-boundaries-checklist-ai-actions'),
   'ab-620-exam-update-study-guide': () => import('./content/ab-620-exam-update-study-guide'),
   'anthropic-analytics-chat-claude-usage': () => import('./content/anthropic-analytics-chat-claude-usage'),
