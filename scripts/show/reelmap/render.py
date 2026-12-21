@@ -324,6 +324,8 @@ def icon(c, name, cx, cy, s, color, sw=None):
 
 # ---------------------------------------------------------------- the map's layout (map space; the camera moves over it)
 ANCHOR = (540.0, 790.0)
+import os
+LINK = os.environ.get("REEL_LINK", "Link in bio")  # "Link in the comments" for the YouTube Short
 PRE = 1.0  # seconds of the finished map before the voice starts
 HUB = (540.0, 900.0)
 HUB_R = 132.0
@@ -604,6 +606,7 @@ class Reel:
                     c.drawPath(g, paint(hexc(CARDS[i]["col"]), "stroke", 12, cap="butt"))
             # name plate under the hub
             pa, ps = pop(t, self.c["azure"], 0.4)
+            pa *= 1 - prog(t, self.c["link"] - 0.1, 0.25)  # the link pill takes its place at the end
             if pa > 0:
                 with Group(c, pa, ps, x, y + HUB_R + 92):
                     w = measure("Microsoft Azure", 22, "Bold") + 36
@@ -820,10 +823,10 @@ class Reel:
         if la > 0:
             pul = 1 + 0.05 * math.sin(t * 6)
             with Group(c, la, ls * pul, 540, y - 34):
-                w2 = measure("Link in bio", 24, "ExtraBold") + 82
+                w2 = measure(LINK, 24, "ExtraBold") + 82
                 rrect(c, 540 - w2 / 2, y - 60, w2, 52, 26, fill=hexc(BLUE), shadow=12)
                 icon(c, "link", 540 - w2 / 2 + 34, y - 34, 26, hexc("#ffffff"), 3.6)
-                text(c, "Link in bio", 540 - w2 / 2 + 58, y - 26, 24, hexc("#ffffff"), "ExtraBold")
+                text(c, LINK, 540 - w2 / 2 + 58, y - 26, 24, hexc("#ffffff"), "ExtraBold")
 
     def confetti(self, c, t):
         at = self.c["works"]
@@ -844,7 +847,7 @@ class Reel:
     # ------------------------------------------------------------ the word being said, big
     KEY = {"ai", "agent", "ai103", "azure", "foundry", "tools", "files", "guardrails", "act", "mcp", "team", "agents", "listens",
            "speaks", "photos", "invoices", "calls", "ship", "production", "identity", "monitoring", "works", "learning", "studio",
-           "bio", "builders", "work", "answer", "chatbot", "microsoft", "custom"}
+           "bio", "comments", "builders", "work", "answer", "chatbot", "microsoft", "custom"}
 
     def caption(self, c, t):
         wd = self.T.word_at(t)
