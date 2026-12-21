@@ -1,0 +1,29 @@
+[
+ {
+  "id": "keeper_point",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Edit under Azure OpenAI API version 2025-04-01-preview. Please retry after 56 seconds. To increase your default rate limit, v"
+ },
+ {
+  "id": "keeper_point",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 129,
+  "usage": {
+   "input_tokens": 1680,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 144
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 7168
+  }
+ }
+]
