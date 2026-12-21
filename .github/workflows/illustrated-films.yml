@@ -84,7 +84,7 @@ jobs:
           D=scripts/show/illustrated/films/$F
           git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
           save() { git add -A $D/art && git commit -qm "$F: free-model pictures (temporary, not for main)" || return 0; for i in 1 2 3 4 5 6 7 8 9 10; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && return 0; sleep $((i*7)); done; }
-          ( while sleep 480; do save; done ) & SAVER=$!
+          ( while sleep 120; do save; done ) & SAVER=$!
           SD=$(ls /tmp/sdcpp/build/bin/sd* | head -1)
           python3 scripts/show/illustrated/free_draw.py $D/jobs.json $D/art /tmp/models $SD
           kill $SAVER || true
