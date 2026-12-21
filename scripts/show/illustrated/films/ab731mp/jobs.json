@@ -96,6 +96,51 @@
    "size": "1024x1536",
    "editFrom": "captain",
    "prompt": "Show the very same ship captain character from this picture, exactly the same face, coat and hat, now pointing forward and to the right with the spyglass, smiling. Full body, alone in the centre on a plain flat pure white background with empty white space around."
+  },
+  {
+   "id": "gen_b",
+   "size": "1536x1024",
+   "prompt": "Two little scenes side by side. On the left, a magical brass writing desk whose quill writes a fresh page of text all by itself while a paintbrush beside it paints a brand-new picture of a ship on a small canvas by itself, with tiny sparkles. On the right, an old brass sorting machine dropping letters into neat pigeonholes, a barometer beside it, and a big magnifying glass spotting a red mark on one letter. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "tokens_b",
+   "size": "1024x1024",
+   "prompt": "A long ribbon of small square tiles, each tile a tiny piece of a word, feeding into an old brass counting machine; for every tile that goes in, one gold coin drops out into a tray. Beside it, a balance scale where a small pile of coins on one pan is outweighed by a bigger pile of goods and treasure on the other pan. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "monsters_b",
+   "size": "1536x1024",
+   "prompt": "Three sea monsters in a row, evenly spaced, friendly-scary: on the left a sea serpent proudly holding up a scroll covered in invented scribbles and a wrong, made-up map; in the middle a wobbly octopus holding a broken compass whose needle spins wildly; on the right a big crab holding a balance scale tipped unfairly to one side. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "secure_b",
+   "size": "1536x1024",
+   "prompt": "A glowing brass thinking machine shown three times in a row, evenly spaced: first being built on a workbench, then being carried aboard a ship, then working at a captain's desk; at each one a watchman with a lantern and a ring of keys stands guard beside a big padlock. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "copilot_b",
+   "size": "1536x1024",
+   "prompt": "Four small scenes in a row, evenly spaced and clearly separate: first, a sailor chatting with a friendly little glowing brass helper that answers with a speech-bubble scroll; second, a captain's desk with a letter, a ledger of numbers and a presentation easel, the same small glowing helper hovering beside them; third, a craftsman building a little clockwork helper robot on a workbench; fourth, a web of golden threads joining a person, a letter, a calendar and a filing cabinet. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "buy_b",
+   "size": "1536x1024",
+   "prompt": "Three small scenes in a row, evenly spaced and clearly separate: on the left, a merchant handing a ready-made brass clockwork helper robot to a captain in exchange for a bag of coins; in the middle, a mechanic fitting a new extra arm onto an existing brass helper robot; on the right, a craftsman building a brand-new brass helper robot from loose parts on a workbench. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "foundry_b",
+   "size": "1536x1024",
+   "prompt": "A busy harbourside workshop seen from the front: in the middle an engineer choosing one engine from a shelf of differently sized glowing brass engines; on the left a big brass mechanical eye on a stand studying a painting; on the right a brass librarian machine flicking quickly through a huge card catalogue. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "champions_b",
+   "size": "1536x1024",
+   "prompt": "Two cheerful guides on a ship's deck showing a group of curious sailors how to use a small glowing brass helper device, while two other sailors happily carry away a pile of crates and tangled ropes that was blocking the gangway. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
+  },
+  {
+   "id": "costs_b",
+   "size": "1536x1024",
+   "prompt": "Three small scenes in a row, evenly spaced and clearly separate: on the left, a brass meter that drops one gold coin each time a little helper machine beside it finishes a job; in the middle, an official certificate scroll with a red wax seal and a ribbon; on the right, three treasure chests of increasing size standing side by side like steps. Drawn alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
   }
  ]
 }
