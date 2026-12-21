@@ -24,7 +24,11 @@ env = open(os.environ["GITHUB_ENV"], "a")
 tok = next((k for k in names if re.search(r"KAGGLE.*(API_)?TOKEN", k, re.I)), None)
 if user:
     p = pathlib.Path.home() / ".kaggle"; p.mkdir(exist_ok=True)
-    (p / "kaggle.json").write_text(json.dumps({"username": user, "key": key})); os.chmod(p / "kaggle.json", 0o600)
+    if key.startswith("KGAT_"):
+        print("The key is a new-style API token; saving it as access_token")
+        (p / "access_token").write_text(key); os.chmod(p / "access_token", 0o600)
+    else:
+        (p / "kaggle.json").write_text(json.dumps({"username": user, "key": key})); os.chmod(p / "kaggle.json", 0o600)
     env.write(f"KUSER={user}\n")
 elif tok:
     print("Using token from", tok)
