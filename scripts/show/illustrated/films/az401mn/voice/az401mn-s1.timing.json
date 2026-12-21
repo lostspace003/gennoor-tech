@@ -1,0 +1,243 @@
+{
+ "film": "az401mn-s1",
+ "duration": 21.769,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every change to a piece of software rides a train: from the first idea, through checks and tests, to the people who use it.",
+   "start": 0.25,
+   "end": 8.214,
+   "words": [
+    {
+     "w": "Every",
+     "start": 0.25,
+     "end": 0.67
+    },
+    {
+     "w": "change",
+     "start": 0.67,
+     "end": 1.07
+    },
+    {
+     "w": "to",
+     "start": 1.07,
+     "end": 1.35
+    },
+    {
+     "w": "a",
+     "start": 1.35,
+     "end": 1.49
+    },
+    {
+     "w": "piece",
+     "start": 1.49,
+     "end": 1.67
+    },
+    {
+     "w": "of",
+     "start": 1.67,
+     "end": 1.85
+    },
+    {
+     "w": "software",
+     "start": 1.85,
+     "end": 2.37
+    },
+    {
+     "w": "rides",
+     "start": 2.37,
+     "end": 2.75
+    },
+    {
+     "w": "a",
+     "start": 2.75,
+     "end": 2.97
+    },
+    {
+     "w": "train:",
+     "start": 2.97,
+     "end": 3.29
+    },
+    {
+     "w": "from",
+     "start": 3.29,
+     "end": 3.81
+    },
+    {
+     "w": "the",
+     "start": 3.81,
+     "end": 3.97
+    },
+    {
+     "w": "first",
+     "start": 3.97,
+     "end": 4.23
+    },
+    {
+     "w": "idea,",
+     "start": 4.23,
+     "end": 4.73
+    },
+    {
+     "w": "through",
+     "start": 4.73,
+     "end": 5.31
+    },
+    {
+     "w": "checks",
+     "start": 5.31,
+     "end": 5.61
+    },
+    {
+     "w": "and",
+     "start": 5.61,
+     "end": 5.97
+    },
+    {
+     "w": "tests,",
+     "start": 5.97,
+     "end": 6.31
+    },
+    {
+     "w": "to",
+     "start": 6.31,
+     "end": 6.85
+    },
+    {
+     "w": "the",
+     "start": 6.85,
+     "end": 6.99
+    },
+    {
+     "w": "people",
+     "start": 6.99,
+     "end": 7.29
+    },
+    {
+     "w": "who",
+     "start": 7.29,
+     "end": 7.53
+    },
+    {
+     "w": "use",
+     "start": 7.53,
+     "end": 7.79
+    },
+    {
+     "w": "it.",
+     "start": 7.79,
+     "end": 8.03
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Running that line, with AI agents helping at every station, is Microsoft's exam AZ-401, for the Agentic DevOps Engineer Expert.",
+   "start": 8.564,
+   "end": 20.919,
+   "words": [
+    {
+     "w": "Running",
+     "start": 8.564,
+     "end": 8.924
+    },
+    {
+     "w": "that",
+     "start": 8.924,
+     "end": 9.184
+    },
+    {
+     "w": "line,",
+     "start": 9.184,
+     "end": 9.524
+    },
+    {
+     "w": "with",
+     "start": 9.524,
+     "end": 10.184
+    },
+    {
+     "w": "AI",
+     "start": 10.184,
+     "end": 10.664
+    },
+    {
+     "w": "agents",
+     "start": 10.664,
+     "end": 11.104
+    },
+    {
+     "w": "helping",
+     "start": 11.104,
+     "end": 11.584
+    },
+    {
+     "w": "at",
+     "start": 11.584,
+     "end": 12.024
+    },
+    {
+     "w": "every",
+     "start": 12.024,
+     "end": 12.364
+    },
+    {
+     "w": "station,",
+     "start": 12.364,
+     "end": 12.844
+    },
+    {
+     "w": "is",
+     "start": 12.844,
+     "end": 13.544
+    },
+    {
+     "w": "Microsoft's",
+     "start": 13.544,
+     "end": 14.304
+    },
+    {
+     "w": "exam",
+     "start": 14.304,
+     "end": 14.744
+    },
+    {
+     "w": "AZ-401,",
+     "start": 14.885,
+     "end": 16.154
+    },
+    {
+     "w": "for",
+     "start": 17.564,
+     "end": 18.424
+    },
+    {
+     "w": "the",
+     "start": 18.424,
+     "end": 18.544
+    },
+    {
+     "w": "Agentic",
+     "start": 18.544,
+     "end": 19.104
+    },
+    {
+     "w": "DevOps",
+     "start": 19.104,
+     "end": 19.504
+    },
+    {
+     "w": "Engineer",
+     "start": 19.504,
+     "end": 19.964
+    },
+    {
+     "w": "Expert.",
+     "start": 19.964,
+     "end": 20.624
+    }
+   ]
+  }
+ ]
+}
