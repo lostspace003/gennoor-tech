@@ -101,6 +101,11 @@
    "size": "1024x1536",
    "editFrom": "inventor",
    "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the wrench in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "scales_b",
+   "size": "1536x1024",
+   "prompt": "Brass balance scales, perfectly balanced: on the left pan a cluster of glowing cards joined by fine wires because their meanings are close; on the right pan a single card under a big magnifying glass that is matching the exact same marks on it. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
   }
  ]
 }
