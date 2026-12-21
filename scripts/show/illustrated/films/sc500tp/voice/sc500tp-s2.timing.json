@@ -1,6 +1,6 @@
 {
  "film": "sc500tp-s2",
- "duration": 39.752,
+ "duration": 40.349,
  "sr": 44100,
  "lines": [
   {
@@ -152,7 +152,7 @@
     },
     {
      "w": "where",
-     "start": 11.349,
+     "start": 11.369,
      "end": 11.609
     },
     {
@@ -188,11 +188,11 @@
     {
      "w": "opens,",
      "start": 13.209,
-     "end": 13.669
+     "end": 13.689
     },
     {
      "w": "and",
-     "start": 13.669,
+     "start": 13.689,
      "end": 14.429
     },
     {
@@ -233,11 +233,11 @@
     {
      "w": "key",
      "start": 17.789,
-     "end": 18.149
+     "end": 18.169
     },
     {
      "w": "only",
-     "start": 18.149,
+     "start": 18.169,
      "end": 18.869
     },
     {
@@ -263,11 +263,11 @@
     {
      "w": "only",
      "start": 20.469,
-     "end": 20.769
+     "end": 20.789
     },
     {
      "w": "for",
-     "start": 20.769,
+     "start": 20.789,
      "end": 21.109
     },
     {
@@ -316,11 +316,11 @@
     {
      "w": "themselves",
      "start": 24.528,
-     "end": 25.268
+     "end": 25.228
     },
     {
      "w": "stay",
-     "start": 25.268,
+     "start": 25.228,
      "end": 25.968
     },
     {
@@ -352,139 +352,149 @@
   },
   {
    "id": "l5",
-   "text": "Azure Policy sets the castle's rules, Defender for Cloud checks that you keep them, and anyone holding more keys than their job needs gives some back.",
+   "text": "Azure Policy sets the rules of the castle, Defender for Cloud checks that you keep them, and anyone holding more keys than their job needs gives some back.",
    "start": 28.346,
-   "end": 38.902,
+   "end": 39.499,
    "words": [
     {
      "w": "Azure",
      "start": 28.346,
-     "end": 28.706
+     "end": 28.786
     },
     {
      "w": "Policy",
-     "start": 28.706,
-     "end": 29.326
+     "start": 28.786,
+     "end": 29.366
     },
     {
      "w": "sets",
-     "start": 29.326,
-     "end": 29.926
+     "start": 29.366,
+     "end": 30.046
     },
     {
      "w": "the",
-     "start": 29.926,
-     "end": 30.186
+     "start": 30.046,
+     "end": 30.366
     },
     {
-     "w": "castle's",
-     "start": 30.186,
-     "end": 30.726
+     "w": "rules",
+     "start": 30.366,
+     "end": 30.626
     },
     {
-     "w": "rules,",
-     "start": 30.726,
-     "end": 30.986
+     "w": "of",
+     "start": 30.626,
+     "end": 30.906
+    },
+    {
+     "w": "the",
+     "start": 30.906,
+     "end": 31.126
+    },
+    {
+     "w": "castle,",
+     "start": 31.126,
+     "end": 31.506
     },
     {
      "w": "Defender",
-     "start": 31.806,
-     "end": 32.026
+     "start": 32.186,
+     "end": 32.446
     },
     {
      "w": "for",
-     "start": 32.026,
-     "end": 32.346
+     "start": 32.446,
+     "end": 32.806
     },
     {
      "w": "Cloud",
-     "start": 32.346,
-     "end": 32.626
+     "start": 32.806,
+     "end": 33.106
     },
     {
      "w": "checks",
-     "start": 32.626,
-     "end": 32.966
+     "start": 33.106,
+     "end": 33.486
     },
     {
      "w": "that",
-     "start": 32.966,
-     "end": 33.226
+     "start": 33.486,
+     "end": 33.786
     },
     {
      "w": "you",
-     "start": 33.226,
-     "end": 33.426
+     "start": 33.786,
+     "end": 33.966
     },
     {
      "w": "keep",
-     "start": 33.426,
-     "end": 33.646
+     "start": 33.966,
+     "end": 34.186
     },
     {
      "w": "them,",
-     "start": 33.646,
-     "end": 34.006
+     "start": 34.186,
+     "end": 34.546
     },
     {
      "w": "and",
-     "start": 34.466,
-     "end": 34.566
+     "start": 34.546,
+     "end": 35.086
     },
     {
      "w": "anyone",
-     "start": 34.566,
-     "end": 34.986
+     "start": 35.086,
+     "end": 35.626
     },
     {
      "w": "holding",
-     "start": 34.986,
-     "end": 35.486
-    },
-    {
-     "w": "more",
-     "start": 35.486,
-     "end": 35.826
-    },
-    {
-     "w": "keys",
-     "start": 35.826,
+     "start": 35.626,
      "end": 36.146
     },
     {
-     "w": "than",
+     "w": "more",
      "start": 36.146,
-     "end": 36.426
+     "end": 36.466
+    },
+    {
+     "w": "keys",
+     "start": 36.466,
+     "end": 36.786
+    },
+    {
+     "w": "than",
+     "start": 36.786,
+     "end": 37.066
     },
     {
      "w": "their",
-     "start": 36.426,
-     "end": 36.646
+     "start": 37.066,
+     "end": 37.286
     },
     {
      "w": "job",
-     "start": 36.646,
-     "end": 36.926
+     "start": 37.286,
+     "end": 37.586
     },
     {
      "w": "needs",
-     "start": 36.926,
-     "end": 37.426
+     "start": 37.586,
+     "end": 38.106
     },
     {
      "w": "gives",
-     "start": 37.426,
-     "end": 37.966
+     "start": 38.106,
+     "end": 38.606
     },
     {
      "w": "some",
-     "start": 37.966,
-     "end": 38.326
+     "start": 38.606,
+     "end": 38.926
     },
     {
      "w": "back.",
-     "start": 38.326,
-     "end": 38.646
+     "start": 38.926,
+     "end": 39.246
     }
    ]
   }

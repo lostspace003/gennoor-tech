@@ -1,6 +1,6 @@
 {
  "film": "sc500tp-s2",
- "narration": "db796a2633fa7883",
+ "narration": "ebc4c434a9190942",
  "lines": 5,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
@@ -15,14 +15,7 @@
   "l2": 1,
   "l3": 1,
   "l4": 1,
-  "l5": 3
+  "l5": 2
  },
- "imperfect": [
-  {
-   "line": "l5",
-   "text": "Azure Policy sets the castle's rules, Defender for Cloud checks that you keep them, and anyone holding more keys than their job needs gives some back.",
-   "heard": "Azure policy sets the Carson's rules, defender for cloud checks that you keep them, and anyone holding more keys than their job needs gives some back.",
-   "words_off": 1
-  }
- ]
+ "imperfect": []
 }
