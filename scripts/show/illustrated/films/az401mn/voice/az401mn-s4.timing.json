@@ -1,0 +1,178 @@
+{
+ "film": "az401mn-s4",
+ "duration": 15.135,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "That's AZ-401, a new exam, now in beta.",
+   "start": 0.25,
+   "end": 5.635,
+   "words": [
+    {
+     "w": "That's",
+     "start": 0.25,
+     "end": 0.83
+    },
+    {
+     "w": "AZ-401,",
+     "start": 0.931,
+     "end": 1.84
+    },
+    {
+     "w": "a",
+     "start": 2.85,
+     "end": 3.11
+    },
+    {
+     "w": "new",
+     "start": 3.11,
+     "end": 3.35
+    },
+    {
+     "w": "exam,",
+     "start": 3.35,
+     "end": 3.95
+    },
+    {
+     "w": "now",
+     "start": 3.95,
+     "end": 4.79
+    },
+    {
+     "w": "in",
+     "start": 4.79,
+     "end": 5.07
+    },
+    {
+     "w": "beta.",
+     "start": 5.07,
+     "end": 5.29
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "text": "Our full course on it is coming soon on our YouTube channel. Subscribe, stay tuned, and hit the bell icon for early access.",
+   "start": 5.985,
+   "end": 14.285,
+   "words": [
+    {
+     "w": "Our",
+     "start": 5.985,
+     "end": 6.245
+    },
+    {
+     "w": "full",
+     "start": 6.245,
+     "end": 6.545
+    },
+    {
+     "w": "course",
+     "start": 6.545,
+     "end": 6.925
+    },
+    {
+     "w": "on",
+     "start": 6.925,
+     "end": 7.185
+    },
+    {
+     "w": "it",
+     "start": 7.185,
+     "end": 7.365
+    },
+    {
+     "w": "is",
+     "start": 7.365,
+     "end": 7.585
+    },
+    {
+     "w": "coming",
+     "start": 7.585,
+     "end": 7.845
+    },
+    {
+     "w": "soon",
+     "start": 7.845,
+     "end": 8.225
+    },
+    {
+     "w": "on",
+     "start": 8.225,
+     "end": 8.565
+    },
+    {
+     "w": "our",
+     "start": 8.565,
+     "end": 8.825
+    },
+    {
+     "w": "YouTube",
+     "start": 8.825,
+     "end": 9.145
+    },
+    {
+     "w": "channel.",
+     "start": 9.145,
+     "end": 9.585
+    },
+    {
+     "w": "Subscribe,",
+     "start": 10.125,
+     "end": 10.485
+    },
+    {
+     "w": "stay",
+     "start": 10.885,
+     "end": 11.145
+    },
+    {
+     "w": "tuned,",
+     "start": 11.145,
+     "end": 11.465
+    },
+    {
+     "w": "and",
+     "start": 11.465,
+     "end": 11.885
+    },
+    {
+     "w": "hit",
+     "start": 11.885,
+     "end": 12.105
+    },
+    {
+     "w": "the",
+     "start": 12.105,
+     "end": 12.305
+    },
+    {
+     "w": "bell",
+     "start": 12.305,
+     "end": 12.525
+    },
+    {
+     "w": "icon",
+     "start": 12.525,
+     "end": 12.885
+    },
+    {
+     "w": "for",
+     "start": 12.885,
+     "end": 13.225
+    },
+    {
+     "w": "early",
+     "start": 13.225,
+     "end": 13.565
+    },
+    {
+     "w": "access.",
+     "start": 13.565,
+     "end": 13.985
+    }
+   ]
+  }
+ ]
+}
