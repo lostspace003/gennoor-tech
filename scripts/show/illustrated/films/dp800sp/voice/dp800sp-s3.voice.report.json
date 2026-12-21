@@ -1,6 +1,6 @@
 {
  "film": "dp800sp-s3",
- "narration": "66082ca3c6c98068",
+ "narration": "da7c7192052f9e5b",
  "lines": 4,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
@@ -12,17 +12,11 @@
  "device": "cpu",
  "takes": {
   "l1": 1,
-  "l2": 3,
+  "l2": 1,
   "l3": 3,
   "l4": 3
  },
  "imperfect": [
-  {
-   "line": "l2",
-   "text": "Always Encrypted keeps secrets sealed, Dynamic Data Masking hides what most people needn't see, and Row-Level Security shows each person only their own rows.",
-   "heard": "always encrypted keeps secrets sealed. Dynamic data masking hides what most people need and see and row -level security shows each person only their own rows.",
-   "words_off": 2
-  },
   {
    "line": "l4",
    "text": "Changes ship safely with SQL database projects, tested and checked for drift, and Data API builder opens the archive as REST and GraphQL endpoints.",
