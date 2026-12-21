@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kaggle credentials (names only are printed)
         env:
-          ALL: ${{ toJSON(secrets) }}
+          ALL: '{"KAGGLE_USERNAME": ${{ toJSON(secrets.KAGGLE_USERNAME) }},"KAGGLE_KEY": ${{ toJSON(secrets.KAGGLE_KEY) }},"KAGGLE_API_TOKEN": ${{ toJSON(secrets.KAGGLE_API_TOKEN) }},"KAGGLE_TOKEN": ${{ toJSON(secrets.KAGGLE_TOKEN) }},"KAGGLE_JSON": ${{ toJSON(secrets.KAGGLE_JSON) }},"KAGGLE_USER": ${{ toJSON(secrets.KAGGLE_USER) }},"KAGGLE_API_KEY": ${{ toJSON(secrets.KAGGLE_API_KEY) }},"KAGGLE_USERNAME_2": ${{ toJSON(secrets.KAGGLE_USERNAME_2) }},"KAGGLE_KEY_2": ${{ toJSON(secrets.KAGGLE_KEY_2) }},"KAGGLE_USERNAME2": ${{ toJSON(secrets.KAGGLE_USERNAME2) }},"KAGGLE_KEY2": ${{ toJSON(secrets.KAGGLE_KEY2) }},"KAGGLE_CONFIG": ${{ toJSON(secrets.KAGGLE_CONFIG) }},"KAGGLE_CREDENTIALS": ${{ toJSON(secrets.KAGGLE_CREDENTIALS) }}}'
         run: python3 scripts/kaggle-test/creds.py
       - name: Send the notebook to Kaggle and wait
         run: |

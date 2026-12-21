@@ -1,6 +1,7 @@
 # Temporary: find the Kaggle credentials among the repo secrets and set up the kaggle CLI. Prints names only.
 import json, os, pathlib, re
-s = json.loads(os.environ["ALL"])
+s = {k: v for k, v in json.loads(os.environ["ALL"]).items() if v}
+print("Kaggle secrets found (names only):", sorted(s))
 names = sorted(k for k in s if re.search(r"KAGGLE|HF|HUGGING", k, re.I))
 print("Matching secret names:", names)
 user = key = None
