@@ -1,6 +1,6 @@
 {
  "film": "sc500tp-s3",
- "narration": "72aac82bcefcb1d0",
+ "narration": "10ac7c8a461c7cf7",
  "lines": 4,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
@@ -11,17 +11,10 @@
  },
  "device": "cpu",
  "takes": {
-  "l1": 3,
+  "l1": 1,
   "l2": 1,
   "l3": 1,
   "l4": 1
  },
- "imperfect": [
-  {
-   "line": "l1",
-   "text": "Then the walls, the biggest share of the exam.",
-   "heard": "than the wars, the biggest share of the exam.",
-   "words_off": 2
-  }
- ]
+ "imperfect": []
 }
