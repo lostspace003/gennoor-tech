@@ -1,0 +1,56 @@
+{
+ "style": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. ",
+ "engine": "flux1-schnell (Apache-2.0, free)",
+ "jobs": [
+  {
+   "id": "city",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A small modern city skyline with a metro train crossing a bridge in front of it, people waving. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "engineer",
+   "size": "768x1024",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A cheerful railway engineer character, full body, standing and facing the viewer: navy uniform, bright orange safety vest, a cap, a tablet in one hand, warm smile. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "boards",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A planning board with three columns of coloured sticky notes, and a small friendly robot reading it. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "bridge",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A bridge joining two small islands, each island with a little building, and a small friendly robot walking across the bridge carrying a folder. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "yaml",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A small friendly robot writing neat lines on a long unrolling scroll beside a metro train ready to leave. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "gate",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A railway barrier with a red stop light stopping a small metro train, a checklist board beside it with one red cross. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "rollout",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. Two identical metro trains side by side on parallel tracks, one blue and one green, with a little yellow canary bird riding on the roof of the green one, and a row of railway switch levers in front. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "secure",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A small robot wearing an ID badge on a lanyard, a heavy round vault door with a key, and a big magnifying glass scanning a box of parts. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "sre",
+   "size": "1024x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A friendly robot in a metro control room pointing at a screen with a red warning light, while a small repair crew fixes a section of track. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  },
+  {
+   "id": "bell",
+   "size": "768x768",
+   "prompt": "Clean flat vector illustration like a modern transit poster: simple bold shapes, bright metro-line colours (red, blue, green, yellow, purple, orange), soft long shadows, friendly and clear. A shiny station bell on a bracket, ringing. Shown alone in the centre on a plain flat pure white background, with empty white space all around. No text, no letters, no numbers, no logos."
+  }
+ ]
+}

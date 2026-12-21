@@ -1,0 +1,23 @@
+{
+ "film": "az401mn-s1",
+ "about": "az401mn illustrated course film, scene s1. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Every change to a piece of software rides a train: from the first idea, through checks and tests, to the people who use it."
+  },
+  {
+   "id": "l2",
+   "text": "Running that line, with AI agents helping at every station, is Microsoft's exam A Z four oh one, for the Agentic DevOps Engineer Expert.",
+   "words": "Running that line, with AI agents helping at every station, is Microsoft's exam AZ-401, for the Agentic DevOps Engineer Expert."
+  }
+ ]
+}

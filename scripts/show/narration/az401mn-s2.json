@@ -1,0 +1,27 @@
+{
+ "film": "az401mn-s2",
+ "about": "az401mn illustrated course film, scene s2. Facts from Microsoft Learn.",
+ "lead": 0.25,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "l1",
+   "text": "You plan the work in Azure Boards, and M C P servers connect GitHub and Azure DevOps, so agents can read it.",
+   "words": "You plan the work in Azure Boards, and MCP servers connect GitHub and Azure DevOps, so agents can read it."
+  },
+  {
+   "id": "l2",
+   "text": "Pipelines are written in YAML with GitHub Copilot, and quality gates stop any train whose tests fall short."
+  },
+  {
+   "id": "l3",
+   "text": "Releases roll out carefully: blue-green, canary, or behind feature flags."
+  }
+ ]
+}
