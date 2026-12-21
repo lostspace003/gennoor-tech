@@ -101,6 +101,11 @@
    "size": "1024x1536",
    "editFrom": "manager",
    "prompt": "Show the very same character from this picture, exactly the same design, colours and outfit, now cheerfully pointing up and to the right with one hand, the clipboard in the other. Full body, alone in the centre on a plain flat pure white background, with empty white space around."
+  },
+  {
+   "id": "licences_b",
+   "size": "1536x1024",
+   "prompt": "Three small scenes in a row, evenly spaced and clearly separate: on the left, the hotel manager handing identical licence cards to a whole group of staff at once; in the middle, a special golden licence card with a small glowing helper emblem on it; on the right, a little robot bellhop being given its own licence card. Shown alone in the centre on a plain flat pure white background, with empty white space all around and nothing else in the picture."
   }
  ]
 }
