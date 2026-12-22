@@ -23,13 +23,24 @@
   {
    "id": "k02b",
    "pad": 0.4,
-   "text": "Then a year at White Hat Junior, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own.",
-   "words": "Then a year at WhiteHat Jr, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own."
+   "text": "Then a year at White Hat Junior, and then corporate AI training. First as a senior trainer, then leading an AI team, then as a project manager and solution architect.",
+   "words": "Then a year at WhiteHat Jr, and then corporate AI training. First as a senior trainer, then leading an AI team, then as a project manager and solution architect."
+  },
+  {
+   "id": "k02d",
+   "pad": 0.4,
+   "text": "I trained teams across the world, at places like E Y, Infosys, H C L, Saudi Aramco, Microsoft in Australia and New Zealand, and universities in Riyadh and Medina.",
+   "words": "I trained teams across the world, at places like EY, Infosys, HCL, Saudi Aramco, Microsoft in Australia and New Zealand, and universities in Riyadh and Medina."
+  },
+  {
+   "id": "k02e",
+   "pad": 0.4,
+   "text": "And this year, I started a company of my own, built on one thing my students taught me early on: people learn by doing."
   },
   {
    "id": "k02c",
    "pad": 0.4,
-   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one exam."
+   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one of them."
   },
   {
    "id": "k03",
