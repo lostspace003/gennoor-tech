@@ -1,0 +1,40 @@
+{
+ "film": "rattle-p4",
+ "narration": "b6eba99907a27905",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "r26": 1,
+  "r27": 3,
+  "r28": 1,
+  "r29": 3,
+  "r30": 1,
+  "r31": 1,
+  "r32": 1,
+  "r33": 1,
+  "r34": 1,
+  "r35": 1,
+  "r36": 1
+ },
+ "imperfect": [
+  {
+   "line": "r27",
+   "text": "The project also aims high on speed, for example debug builds about ten times faster than Rust, so proving things doesn't have to mean waiting around.",
+   "heard": "The project also aims high on speed, for example, debug builds about 10 times faster than Rust. So proving things doesn't have to mean waiting around.",
+   "words_off": 1
+  },
+  {
+   "line": "r29",
+   "text": "Behind it sits serious maths. Anthropic says it has translated almost all of Lean's big maths library into it, more than 230,000 theorems, and checked them.",
+   "heard": "behind it sits serious maths. Anthropic says it has translated almost all of Lean's big maths library into it, more than 230 ,000 theorems, and checked them.",
+   "words_off": 2
+  }
+ ]
+}

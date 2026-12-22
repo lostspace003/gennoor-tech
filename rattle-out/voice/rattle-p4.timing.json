@@ -1,0 +1,1515 @@
+{
+ "film": "rattle-p4",
+ "duration": 127.376,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "r26",
+   "text": "The first part is Rattle itself, the language. It has its compiler, its standard library and examples, and if you know Rust, it will feel familiar.",
+   "start": 0.3,
+   "end": 12.178,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.3,
+     "end": 0.5
+    },
+    {
+     "w": "first",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "w": "part",
+     "start": 0.82,
+     "end": 1.26
+    },
+    {
+     "w": "is",
+     "start": 1.26,
+     "end": 1.68
+    },
+    {
+     "w": "Rattle",
+     "start": 1.68,
+     "end": 2.36
+    },
+    {
+     "w": "itself,",
+     "start": 2.36,
+     "end": 2.86
+    },
+    {
+     "w": "the",
+     "start": 3.52,
+     "end": 3.56
+    },
+    {
+     "w": "language.",
+     "start": 3.56,
+     "end": 3.96
+    },
+    {
+     "w": "It",
+     "start": 4.76,
+     "end": 4.98
+    },
+    {
+     "w": "has",
+     "start": 4.98,
+     "end": 5.28
+    },
+    {
+     "w": "its",
+     "start": 5.28,
+     "end": 5.56
+    },
+    {
+     "w": "compiler,",
+     "start": 5.56,
+     "end": 6.06
+    },
+    {
+     "w": "its",
+     "start": 6.72,
+     "end": 6.82
+    },
+    {
+     "w": "standard",
+     "start": 6.82,
+     "end": 7.3
+    },
+    {
+     "w": "library",
+     "start": 7.3,
+     "end": 7.82
+    },
+    {
+     "w": "and",
+     "start": 7.82,
+     "end": 8.2
+    },
+    {
+     "w": "examples,",
+     "start": 8.2,
+     "end": 8.76
+    },
+    {
+     "w": "and",
+     "start": 9.4,
+     "end": 9.46
+    },
+    {
+     "w": "if",
+     "start": 9.46,
+     "end": 9.64
+    },
+    {
+     "w": "you",
+     "start": 9.64,
+     "end": 9.8
+    },
+    {
+     "w": "know",
+     "start": 9.8,
+     "end": 10.0
+    },
+    {
+     "w": "Rust,",
+     "start": 10.0,
+     "end": 10.32
+    },
+    {
+     "w": "it",
+     "start": 10.78,
+     "end": 10.9
+    },
+    {
+     "w": "will",
+     "start": 10.9,
+     "end": 11.06
+    },
+    {
+     "w": "feel",
+     "start": 11.06,
+     "end": 11.38
+    },
+    {
+     "w": "familiar.",
+     "start": 11.38,
+     "end": 11.78
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "text": "The project also aims high on speed, for example debug builds about ten times faster than Rust, so proving things doesn't have to mean waiting around.",
+   "start": 12.528,
+   "end": 22.799,
+   "words": [
+    {
+     "w": "The",
+     "start": 12.528,
+     "end": 12.728
+    },
+    {
+     "w": "project",
+     "start": 12.728,
+     "end": 13.088
+    },
+    {
+     "w": "also",
+     "start": 13.088,
+     "end": 13.608
+    },
+    {
+     "w": "aims",
+     "start": 13.608,
+     "end": 13.988
+    },
+    {
+     "w": "high",
+     "start": 13.988,
+     "end": 14.308
+    },
+    {
+     "w": "on",
+     "start": 14.308,
+     "end": 14.508
+    },
+    {
+     "w": "speed,",
+     "start": 14.508,
+     "end": 14.908
+    },
+    {
+     "w": "for",
+     "start": 15.448,
+     "end": 15.488
+    },
+    {
+     "w": "example",
+     "start": 15.488,
+     "end": 16.008
+    },
+    {
+     "w": "debug",
+     "start": 16.548,
+     "end": 16.848
+    },
+    {
+     "w": "builds",
+     "start": 16.848,
+     "end": 17.388
+    },
+    {
+     "w": "about",
+     "start": 17.388,
+     "end": 17.788
+    },
+    {
+     "w": "ten",
+     "start": 17.788,
+     "end": 18.108
+    },
+    {
+     "w": "times",
+     "start": 18.108,
+     "end": 18.468
+    },
+    {
+     "w": "faster",
+     "start": 18.468,
+     "end": 18.928
+    },
+    {
+     "w": "than",
+     "start": 18.928,
+     "end": 19.148
+    },
+    {
+     "w": "Rust,",
+     "start": 19.148,
+     "end": 19.428
+    },
+    {
+     "w": "so",
+     "start": 20.008,
+     "end": 20.068
+    },
+    {
+     "w": "proving",
+     "start": 20.068,
+     "end": 20.408
+    },
+    {
+     "w": "things",
+     "start": 20.408,
+     "end": 20.748
+    },
+    {
+     "w": "doesn't",
+     "start": 20.748,
+     "end": 21.228
+    },
+    {
+     "w": "have",
+     "start": 21.228,
+     "end": 21.408
+    },
+    {
+     "w": "to",
+     "start": 21.408,
+     "end": 21.568
+    },
+    {
+     "w": "mean",
+     "start": 21.568,
+     "end": 21.748
+    },
+    {
+     "w": "waiting",
+     "start": 21.748,
+     "end": 22.128
+    },
+    {
+     "w": "around.",
+     "start": 22.128,
+     "end": 22.528
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "text": "The second part is where the checking happens. It's a proof assistant called AnTT, where the rules and the proofs are written and checked.",
+   "start": 23.149,
+   "end": 32.886,
+   "words": [
+    {
+     "w": "The",
+     "start": 23.149,
+     "end": 23.309
+    },
+    {
+     "w": "second",
+     "start": 23.309,
+     "end": 23.609
+    },
+    {
+     "w": "part",
+     "start": 23.609,
+     "end": 24.009
+    },
+    {
+     "w": "is",
+     "start": 24.009,
+     "end": 24.409
+    },
+    {
+     "w": "where",
+     "start": 24.409,
+     "end": 24.649
+    },
+    {
+     "w": "the",
+     "start": 24.649,
+     "end": 24.789
+    },
+    {
+     "w": "checking",
+     "start": 24.789,
+     "end": 25.069
+    },
+    {
+     "w": "happens.",
+     "start": 25.069,
+     "end": 25.689
+    },
+    {
+     "w": "It's",
+     "start": 26.429,
+     "end": 26.689
+    },
+    {
+     "w": "a",
+     "start": 26.689,
+     "end": 26.829
+    },
+    {
+     "w": "proof",
+     "start": 26.829,
+     "end": 27.069
+    },
+    {
+     "w": "assistant",
+     "start": 27.069,
+     "end": 27.689
+    },
+    {
+     "w": "called",
+     "start": 27.689,
+     "end": 28.249
+    },
+    {
+     "w": "AnTT,",
+     "start": 28.249,
+     "end": 29.249
+    },
+    {
+     "w": "where",
+     "start": 29.909,
+     "end": 30.189
+    },
+    {
+     "w": "the",
+     "start": 30.189,
+     "end": 30.369
+    },
+    {
+     "w": "rules",
+     "start": 30.369,
+     "end": 30.649
+    },
+    {
+     "w": "and",
+     "start": 30.649,
+     "end": 30.909
+    },
+    {
+     "w": "the",
+     "start": 30.909,
+     "end": 31.029
+    },
+    {
+     "w": "proofs",
+     "start": 31.029,
+     "end": 31.369
+    },
+    {
+     "w": "are",
+     "start": 31.369,
+     "end": 31.709
+    },
+    {
+     "w": "written",
+     "start": 31.709,
+     "end": 32.009
+    },
+    {
+     "w": "and",
+     "start": 32.009,
+     "end": 32.349
+    },
+    {
+     "w": "checked.",
+     "start": 32.349,
+     "end": 32.629
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "text": "Behind it sits serious maths. Anthropic says it has translated almost all of Lean's big maths library into it, more than 230,000 theorems, and checked them.",
+   "start": 33.236,
+   "end": 46.944,
+   "words": [
+    {
+     "w": "Behind",
+     "start": 33.236,
+     "end": 33.776
+    },
+    {
+     "w": "it",
+     "start": 33.776,
+     "end": 34.156
+    },
+    {
+     "w": "sits",
+     "start": 34.156,
+     "end": 34.716
+    },
+    {
+     "w": "serious",
+     "start": 34.716,
+     "end": 35.416
+    },
+    {
+     "w": "maths.",
+     "start": 35.416,
+     "end": 35.916
+    },
+    {
+     "w": "Anthropic",
+     "start": 36.816,
+     "end": 37.356
+    },
+    {
+     "w": "says",
+     "start": 37.356,
+     "end": 37.616
+    },
+    {
+     "w": "it",
+     "start": 37.616,
+     "end": 38.156
+    },
+    {
+     "w": "has",
+     "start": 38.156,
+     "end": 38.336
+    },
+    {
+     "w": "translated",
+     "start": 38.336,
+     "end": 38.916
+    },
+    {
+     "w": "almost",
+     "start": 38.916,
+     "end": 39.496
+    },
+    {
+     "w": "all",
+     "start": 39.496,
+     "end": 39.956
+    },
+    {
+     "w": "of",
+     "start": 39.956,
+     "end": 40.176
+    },
+    {
+     "w": "Lean's",
+     "start": 40.176,
+     "end": 40.656
+    },
+    {
+     "w": "big",
+     "start": 40.656,
+     "end": 40.876
+    },
+    {
+     "w": "maths",
+     "start": 40.876,
+     "end": 41.256
+    },
+    {
+     "w": "library",
+     "start": 41.256,
+     "end": 41.756
+    },
+    {
+     "w": "into",
+     "start": 41.756,
+     "end": 42.336
+    },
+    {
+     "w": "it,",
+     "start": 42.336,
+     "end": 42.676
+    },
+    {
+     "w": "more",
+     "start": 42.996,
+     "end": 43.296
+    },
+    {
+     "w": "than",
+     "start": 43.296,
+     "end": 43.556
+    },
+    {
+     "w": "230,000",
+     "start": 43.638,
+     "end": 44.376
+    },
+    {
+     "w": "theorems,",
+     "start": 45.196,
+     "end": 45.736
+    },
+    {
+     "w": "and",
+     "start": 46.016,
+     "end": 46.296
+    },
+    {
+     "w": "checked",
+     "start": 46.296,
+     "end": 46.516
+    },
+    {
+     "w": "them.",
+     "start": 46.516,
+     "end": 46.816
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "text": "The third part is the most surprising. It's a precise, mathematical description of how an x86 processor behaves, the kind of chip in most laptops and servers.",
+   "start": 47.294,
+   "end": 59.983,
+   "words": [
+    {
+     "w": "The",
+     "start": 47.294,
+     "end": 47.534
+    },
+    {
+     "w": "third",
+     "start": 47.534,
+     "end": 47.794
+    },
+    {
+     "w": "part",
+     "start": 47.794,
+     "end": 48.194
+    },
+    {
+     "w": "is",
+     "start": 48.194,
+     "end": 48.614
+    },
+    {
+     "w": "the",
+     "start": 48.614,
+     "end": 48.754
+    },
+    {
+     "w": "most",
+     "start": 48.754,
+     "end": 48.994
+    },
+    {
+     "w": "surprising.",
+     "start": 48.994,
+     "end": 49.514
+    },
+    {
+     "w": "It's",
+     "start": 50.254,
+     "end": 50.594
+    },
+    {
+     "w": "a",
+     "start": 50.594,
+     "end": 50.714
+    },
+    {
+     "w": "precise,",
+     "start": 50.714,
+     "end": 51.194
+    },
+    {
+     "w": "mathematical",
+     "start": 51.194,
+     "end": 52.154
+    },
+    {
+     "w": "description",
+     "start": 52.154,
+     "end": 52.894
+    },
+    {
+     "w": "of",
+     "start": 52.894,
+     "end": 53.754
+    },
+    {
+     "w": "how",
+     "start": 53.754,
+     "end": 54.134
+    },
+    {
+     "w": "an",
+     "start": 54.134,
+     "end": 54.434
+    },
+    {
+     "w": "x86",
+     "start": 54.434,
+     "end": 55.114
+    },
+    {
+     "w": "processor",
+     "start": 55.114,
+     "end": 55.674
+    },
+    {
+     "w": "behaves,",
+     "start": 55.674,
+     "end": 56.254
+    },
+    {
+     "w": "the",
+     "start": 56.794,
+     "end": 56.974
+    },
+    {
+     "w": "kind",
+     "start": 56.974,
+     "end": 57.214
+    },
+    {
+     "w": "of",
+     "start": 57.214,
+     "end": 57.434
+    },
+    {
+     "w": "chip",
+     "start": 57.434,
+     "end": 57.674
+    },
+    {
+     "w": "in",
+     "start": 57.674,
+     "end": 58.034
+    },
+    {
+     "w": "most",
+     "start": 58.034,
+     "end": 58.294
+    },
+    {
+     "w": "laptops",
+     "start": 58.294,
+     "end": 58.774
+    },
+    {
+     "w": "and",
+     "start": 58.774,
+     "end": 59.214
+    },
+    {
+     "w": "servers.",
+     "start": 59.214,
+     "end": 59.594
+    }
+   ]
+  },
+  {
+   "id": "r31",
+   "text": "Why model the chip? Because Rattle doesn't want to stop at your source code. It wants to prove that the actual bytes running on the processor do the right thing.",
+   "start": 60.333,
+   "end": 70.309,
+   "words": [
+    {
+     "w": "Why",
+     "start": 60.333,
+     "end": 60.573
+    },
+    {
+     "w": "model",
+     "start": 60.573,
+     "end": 60.893
+    },
+    {
+     "w": "the",
+     "start": 60.893,
+     "end": 61.113
+    },
+    {
+     "w": "chip?",
+     "start": 61.113,
+     "end": 61.353
+    },
+    {
+     "w": "Because",
+     "start": 62.493,
+     "end": 62.573
+    },
+    {
+     "w": "Rattle",
+     "start": 62.573,
+     "end": 62.913
+    },
+    {
+     "w": "doesn't",
+     "start": 62.913,
+     "end": 63.273
+    },
+    {
+     "w": "want",
+     "start": 63.273,
+     "end": 63.433
+    },
+    {
+     "w": "to",
+     "start": 63.433,
+     "end": 63.573
+    },
+    {
+     "w": "stop",
+     "start": 63.573,
+     "end": 63.853
+    },
+    {
+     "w": "at",
+     "start": 63.853,
+     "end": 64.053
+    },
+    {
+     "w": "your",
+     "start": 64.053,
+     "end": 64.233
+    },
+    {
+     "w": "source",
+     "start": 64.233,
+     "end": 64.513
+    },
+    {
+     "w": "code.",
+     "start": 64.513,
+     "end": 64.953
+    },
+    {
+     "w": "It",
+     "start": 65.373,
+     "end": 65.533
+    },
+    {
+     "w": "wants",
+     "start": 65.533,
+     "end": 65.773
+    },
+    {
+     "w": "to",
+     "start": 65.773,
+     "end": 66.033
+    },
+    {
+     "w": "prove",
+     "start": 66.033,
+     "end": 66.273
+    },
+    {
+     "w": "that",
+     "start": 66.273,
+     "end": 66.593
+    },
+    {
+     "w": "the",
+     "start": 66.593,
+     "end": 66.753
+    },
+    {
+     "w": "actual",
+     "start": 66.753,
+     "end": 67.173
+    },
+    {
+     "w": "bytes",
+     "start": 67.173,
+     "end": 67.513
+    },
+    {
+     "w": "running",
+     "start": 67.513,
+     "end": 67.913
+    },
+    {
+     "w": "on",
+     "start": 67.913,
+     "end": 68.133
+    },
+    {
+     "w": "the",
+     "start": 68.133,
+     "end": 68.253
+    },
+    {
+     "w": "processor",
+     "start": 68.253,
+     "end": 68.653
+    },
+    {
+     "w": "do",
+     "start": 68.653,
+     "end": 69.373
+    },
+    {
+     "w": "the",
+     "start": 69.373,
+     "end": 69.553
+    },
+    {
+     "w": "right",
+     "start": 69.553,
+     "end": 69.733
+    },
+    {
+     "w": "thing.",
+     "start": 69.733,
+     "end": 70.073
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "text": "Imagine translating a recipe into another language. It's not enough that the original recipe is right. You want proof that nothing got lost in translation, all the way to the kitchen.",
+   "start": 70.659,
+   "end": 84.955,
+   "words": [
+    {
+     "w": "Imagine",
+     "start": 70.659,
+     "end": 71.279
+    },
+    {
+     "w": "translating",
+     "start": 71.279,
+     "end": 72.239
+    },
+    {
+     "w": "a",
+     "start": 72.239,
+     "end": 72.559
+    },
+    {
+     "w": "recipe",
+     "start": 72.559,
+     "end": 73.059
+    },
+    {
+     "w": "into",
+     "start": 73.059,
+     "end": 73.679
+    },
+    {
+     "w": "another",
+     "start": 73.679,
+     "end": 74.079
+    },
+    {
+     "w": "language.",
+     "start": 74.079,
+     "end": 74.699
+    },
+    {
+     "w": "It's",
+     "start": 75.179,
+     "end": 75.499
+    },
+    {
+     "w": "not",
+     "start": 75.499,
+     "end": 75.759
+    },
+    {
+     "w": "enough",
+     "start": 75.759,
+     "end": 76.139
+    },
+    {
+     "w": "that",
+     "start": 76.139,
+     "end": 76.779
+    },
+    {
+     "w": "the",
+     "start": 76.779,
+     "end": 76.939
+    },
+    {
+     "w": "original",
+     "start": 76.939,
+     "end": 77.459
+    },
+    {
+     "w": "recipe",
+     "start": 77.459,
+     "end": 77.999
+    },
+    {
+     "w": "is",
+     "start": 77.999,
+     "end": 78.359
+    },
+    {
+     "w": "right.",
+     "start": 78.359,
+     "end": 78.699
+    },
+    {
+     "w": "You",
+     "start": 79.499,
+     "end": 79.759
+    },
+    {
+     "w": "want",
+     "start": 79.759,
+     "end": 80.039
+    },
+    {
+     "w": "proof",
+     "start": 80.039,
+     "end": 80.439
+    },
+    {
+     "w": "that",
+     "start": 80.439,
+     "end": 81.019
+    },
+    {
+     "w": "nothing",
+     "start": 81.019,
+     "end": 81.419
+    },
+    {
+     "w": "got",
+     "start": 81.419,
+     "end": 81.699
+    },
+    {
+     "w": "lost",
+     "start": 81.699,
+     "end": 82.039
+    },
+    {
+     "w": "in",
+     "start": 82.039,
+     "end": 82.299
+    },
+    {
+     "w": "translation,",
+     "start": 82.299,
+     "end": 82.819
+    },
+    {
+     "w": "all",
+     "start": 82.819,
+     "end": 83.699
+    },
+    {
+     "w": "the",
+     "start": 83.699,
+     "end": 83.899
+    },
+    {
+     "w": "way",
+     "start": 83.899,
+     "end": 84.059
+    },
+    {
+     "w": "to",
+     "start": 84.059,
+     "end": 84.259
+    },
+    {
+     "w": "the",
+     "start": 84.259,
+     "end": 84.399
+    },
+    {
+     "w": "kitchen.",
+     "start": 84.399,
+     "end": 84.619
+    }
+   ]
+  },
+  {
+   "id": "r33",
+   "text": "And this chip model is detailed. According to the project, Linux boots on it, and everyday programs like compilers, Python and Java run on top of it.",
+   "start": 85.305,
+   "end": 96.792,
+   "words": [
+    {
+     "w": "And",
+     "start": 85.305,
+     "end": 85.525
+    },
+    {
+     "w": "this",
+     "start": 85.525,
+     "end": 85.765
+    },
+    {
+     "w": "chip",
+     "start": 85.765,
+     "end": 86.065
+    },
+    {
+     "w": "model",
+     "start": 86.065,
+     "end": 86.465
+    },
+    {
+     "w": "is",
+     "start": 86.465,
+     "end": 86.785
+    },
+    {
+     "w": "detailed.",
+     "start": 86.785,
+     "end": 87.285
+    },
+    {
+     "w": "According",
+     "start": 88.385,
+     "end": 88.405
+    },
+    {
+     "w": "to",
+     "start": 88.405,
+     "end": 88.705
+    },
+    {
+     "w": "the",
+     "start": 88.705,
+     "end": 88.845
+    },
+    {
+     "w": "project,",
+     "start": 88.845,
+     "end": 89.385
+    },
+    {
+     "w": "Linux",
+     "start": 89.905,
+     "end": 90.065
+    },
+    {
+     "w": "boots",
+     "start": 90.065,
+     "end": 90.545
+    },
+    {
+     "w": "on",
+     "start": 90.545,
+     "end": 90.825
+    },
+    {
+     "w": "it,",
+     "start": 90.825,
+     "end": 91.065
+    },
+    {
+     "w": "and",
+     "start": 91.065,
+     "end": 91.525
+    },
+    {
+     "w": "everyday",
+     "start": 91.525,
+     "end": 91.985
+    },
+    {
+     "w": "programs",
+     "start": 91.985,
+     "end": 92.585
+    },
+    {
+     "w": "like",
+     "start": 92.585,
+     "end": 93.005
+    },
+    {
+     "w": "compilers,",
+     "start": 93.005,
+     "end": 93.705
+    },
+    {
+     "w": "Python",
+     "start": 94.265,
+     "end": 94.385
+    },
+    {
+     "w": "and",
+     "start": 94.385,
+     "end": 94.945
+    },
+    {
+     "w": "Java",
+     "start": 94.945,
+     "end": 95.285
+    },
+    {
+     "w": "run",
+     "start": 95.285,
+     "end": 95.785
+    },
+    {
+     "w": "on",
+     "start": 95.785,
+     "end": 96.045
+    },
+    {
+     "w": "top",
+     "start": 96.045,
+     "end": 96.225
+    },
+    {
+     "w": "of",
+     "start": 96.225,
+     "end": 96.445
+    },
+    {
+     "w": "it.",
+     "start": 96.445,
+     "end": 96.625
+    }
+   ]
+  },
+  {
+   "id": "r34",
+   "text": "So what does Rattle code actually look like? Each function carries two promises, written right next to it.",
+   "start": 97.142,
+   "end": 105.032,
+   "words": [
+    {
+     "w": "So",
+     "start": 97.142,
+     "end": 97.522
+    },
+    {
+     "w": "what",
+     "start": 97.842,
+     "end": 98.082
+    },
+    {
+     "w": "does",
+     "start": 98.082,
+     "end": 98.322
+    },
+    {
+     "w": "Rattle",
+     "start": 98.322,
+     "end": 98.682
+    },
+    {
+     "w": "code",
+     "start": 98.682,
+     "end": 98.982
+    },
+    {
+     "w": "actually",
+     "start": 98.982,
+     "end": 99.482
+    },
+    {
+     "w": "look",
+     "start": 99.482,
+     "end": 99.782
+    },
+    {
+     "w": "like?",
+     "start": 99.782,
+     "end": 100.262
+    },
+    {
+     "w": "Each",
+     "start": 100.942,
+     "end": 101.142
+    },
+    {
+     "w": "function",
+     "start": 101.142,
+     "end": 101.482
+    },
+    {
+     "w": "carries",
+     "start": 101.482,
+     "end": 102.062
+    },
+    {
+     "w": "two",
+     "start": 102.062,
+     "end": 102.422
+    },
+    {
+     "w": "promises,",
+     "start": 102.422,
+     "end": 102.982
+    },
+    {
+     "w": "written",
+     "start": 102.982,
+     "end": 103.722
+    },
+    {
+     "w": "right",
+     "start": 103.722,
+     "end": 104.102
+    },
+    {
+     "w": "next",
+     "start": 104.102,
+     "end": 104.482
+    },
+    {
+     "w": "to",
+     "start": 104.482,
+     "end": 104.682
+    },
+    {
+     "w": "it.",
+     "start": 104.682,
+     "end": 104.882
+    }
+   ]
+  },
+  {
+   "id": "r35",
+   "text": "The first promise is called requires. It's what the caller must guarantee before calling. The second is ensures, what the function guarantees back.",
+   "start": 105.382,
+   "end": 116.034,
+   "words": [
+    {
+     "w": "The",
+     "start": 105.382,
+     "end": 105.582
+    },
+    {
+     "w": "first",
+     "start": 105.582,
+     "end": 105.822
+    },
+    {
+     "w": "promise",
+     "start": 105.822,
+     "end": 106.242
+    },
+    {
+     "w": "is",
+     "start": 106.242,
+     "end": 106.582
+    },
+    {
+     "w": "called",
+     "start": 106.582,
+     "end": 107.122
+    },
+    {
+     "w": "requires.",
+     "start": 107.122,
+     "end": 107.682
+    },
+    {
+     "w": "It's",
+     "start": 108.362,
+     "end": 108.902
+    },
+    {
+     "w": "what",
+     "start": 108.902,
+     "end": 109.082
+    },
+    {
+     "w": "the",
+     "start": 109.082,
+     "end": 109.262
+    },
+    {
+     "w": "caller",
+     "start": 109.262,
+     "end": 109.522
+    },
+    {
+     "w": "must",
+     "start": 109.522,
+     "end": 109.802
+    },
+    {
+     "w": "guarantee",
+     "start": 109.802,
+     "end": 110.282
+    },
+    {
+     "w": "before",
+     "start": 110.282,
+     "end": 110.782
+    },
+    {
+     "w": "calling.",
+     "start": 110.782,
+     "end": 111.162
+    },
+    {
+     "w": "The",
+     "start": 111.982,
+     "end": 112.142
+    },
+    {
+     "w": "second",
+     "start": 112.142,
+     "end": 112.422
+    },
+    {
+     "w": "is",
+     "start": 112.422,
+     "end": 112.902
+    },
+    {
+     "w": "ensures,",
+     "start": 112.902,
+     "end": 113.422
+    },
+    {
+     "w": "what",
+     "start": 113.422,
+     "end": 114.262
+    },
+    {
+     "w": "the",
+     "start": 114.262,
+     "end": 114.442
+    },
+    {
+     "w": "function",
+     "start": 114.442,
+     "end": 114.822
+    },
+    {
+     "w": "guarantees",
+     "start": 114.822,
+     "end": 115.362
+    },
+    {
+     "w": "back.",
+     "start": 115.362,
+     "end": 115.782
+    }
+   ]
+  },
+  {
+   "id": "r36",
+   "text": "Take a shelf of numbered slots. The function hands you the item in a slot. It requires that you only ask for a slot that exists.",
+   "start": 116.384,
+   "end": 126.526,
+   "words": [
+    {
+     "w": "Take",
+     "start": 116.384,
+     "end": 116.644
+    },
+    {
+     "w": "a",
+     "start": 116.644,
+     "end": 116.864
+    },
+    {
+     "w": "shelf",
+     "start": 116.864,
+     "end": 117.204
+    },
+    {
+     "w": "of",
+     "start": 117.204,
+     "end": 117.584
+    },
+    {
+     "w": "numbered",
+     "start": 117.584,
+     "end": 118.104
+    },
+    {
+     "w": "slots.",
+     "start": 118.104,
+     "end": 118.564
+    },
+    {
+     "w": "The",
+     "start": 119.384,
+     "end": 119.664
+    },
+    {
+     "w": "function",
+     "start": 119.664,
+     "end": 120.084
+    },
+    {
+     "w": "hands",
+     "start": 120.084,
+     "end": 120.604
+    },
+    {
+     "w": "you",
+     "start": 120.604,
+     "end": 120.884
+    },
+    {
+     "w": "the",
+     "start": 120.884,
+     "end": 121.064
+    },
+    {
+     "w": "item",
+     "start": 121.064,
+     "end": 121.464
+    },
+    {
+     "w": "in",
+     "start": 121.464,
+     "end": 121.804
+    },
+    {
+     "w": "a",
+     "start": 121.804,
+     "end": 121.964
+    },
+    {
+     "w": "slot.",
+     "start": 121.964,
+     "end": 122.224
+    },
+    {
+     "w": "It",
+     "start": 122.784,
+     "end": 122.904
+    },
+    {
+     "w": "requires",
+     "start": 122.904,
+     "end": 123.324
+    },
+    {
+     "w": "that",
+     "start": 123.324,
+     "end": 123.664
+    },
+    {
+     "w": "you",
+     "start": 123.664,
+     "end": 123.824
+    },
+    {
+     "w": "only",
+     "start": 123.824,
+     "end": 124.264
+    },
+    {
+     "w": "ask",
+     "start": 124.264,
+     "end": 124.644
+    },
+    {
+     "w": "for",
+     "start": 124.644,
+     "end": 124.984
+    },
+    {
+     "w": "a",
+     "start": 124.984,
+     "end": 125.124
+    },
+    {
+     "w": "slot",
+     "start": 125.124,
+     "end": 125.384
+    },
+    {
+     "w": "that",
+     "start": 125.384,
+     "end": 125.764
+    },
+    {
+     "w": "exists.",
+     "start": 125.764,
+     "end": 126.104
+    }
+   ]
+  }
+ ]
+}
