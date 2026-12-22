@@ -23,7 +23,7 @@ put(c, S.big(S.checker(), 13), 1640, 760, anchor=(0.5, 1))
 size = 230
 surf = skia.Surface(size, size); cv = surf.getCanvas(); cv.clear(0)
 dom = skia.SVGDOM.MakeFromStream(skia.Stream.MakeFromFile(str(Path(__file__).parent / "claude-spark-official.svg")))
-dom.setContainerSize(skia.Size(size, size)); dom.render(cv)
+cv.scale(size / 248, size / 248); dom.render(cv)      # the file is 248 x 248
 arr = surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 spark = Image.fromarray(arr, "RGBA")
 rgb = K.film_look(c, 0).convert("RGBA")

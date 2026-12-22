@@ -14,8 +14,7 @@ SPARK = Path(__file__).parent / "assets" / "claude-spark-official.svg"
 
 def spark(c, x, y, size):
     dom = skia.SVGDOM.MakeFromStream(skia.Stream.MakeFromFile(str(SPARK)))
-    dom.setContainerSize(skia.Size(size, size))
-    c.save(); c.translate(x - size / 2, y - size / 2); dom.render(c); c.restore()
+    c.save(); c.translate(x - size / 2, y - size / 2); c.scale(size / 248, size / 248); dom.render(c); c.restore()   # the file is 248 x 248
 
 
 s = skia.Surface(W, H); c = s.getCanvas()
