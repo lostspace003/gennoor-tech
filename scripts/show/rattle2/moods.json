@@ -1,0 +1,14 @@
+{"settings": {
+  "calm": [0.40, 0.50, 0.70], "grave": [0.45, 0.50, 0.70], "tense": [0.55, 0.40, 0.70], "explain": [0.50, 0.45, 0.75],
+  "warm": [0.60, 0.40, 0.80], "bright": [0.70, 0.40, 0.80], "curious": [0.65, 0.40, 0.80], "doubt": [0.60, 0.42, 0.80],
+  "wry": [0.60, 0.45, 0.80], "excited": [0.85, 0.30, 0.80], "shaken": [0.85, 0.32, 0.80], "urgent": [1.00, 0.30, 0.80]},
+ "lines": {
+  "01": "tense", "02": "urgent", "03": "urgent", "04": "shaken", "05": "grave", "06": "grave", "07": "tense", "08": "bright",
+  "09": "explain", "10": "wry", "11": "wry", "12": "doubt", "13": "explain", "14": "calm", "15": "tense", "16": "warm",
+  "17": "curious", "18": "warm", "19": "excited", "20": "grave", "21": "curious", "22": "explain", "23": "explain", "24": "wry",
+  "25": "bright", "26": "bright", "27": "doubt", "28": "warm", "29": "explain", "30": "calm", "31": "warm", "32": "wry",
+  "33": "explain", "34": "calm", "35": "explain", "36": "doubt", "37": "bright", "38": "explain", "39": "curious", "40": "bright",
+  "41": "excited", "42": "curious", "43": "explain", "44": "warm", "45": "bright", "46": "bright", "47": "explain", "48": "explain",
+  "49": "explain", "50": "warm", "51": "warm", "52": "explain", "53": "bright", "54": "warm", "55": "warm", "56": "calm",
+  "57": "calm", "58": "warm", "59": "warm", "60": "excited", "61": "explain", "62": "explain", "63": "calm", "64": "explain",
+  "65": "calm", "66": "warm", "67": "warm", "68": "bright", "69": "warm", "70": "warm"}}
