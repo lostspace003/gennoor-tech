@@ -1,0 +1,134 @@
+{
+ "id": "64",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "and even a proof rests on assumptions, like the chip and the operating system behaving as the model says. Rattle writes those down openly.",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "w": "even",
+   "start": 0.22,
+   "end": 0.52
+  },
+  {
+   "w": "a",
+   "start": 0.52,
+   "end": 0.68
+  },
+  {
+   "w": "proof",
+   "start": 0.68,
+   "end": 0.92
+  },
+  {
+   "w": "rests",
+   "start": 0.92,
+   "end": 1.24
+  },
+  {
+   "w": "on",
+   "start": 1.24,
+   "end": 1.48
+  },
+  {
+   "w": "assumptions,",
+   "start": 1.48,
+   "end": 1.96
+  },
+  {
+   "w": "like",
+   "start": 2.4,
+   "end": 2.66
+  },
+  {
+   "w": "the",
+   "start": 2.66,
+   "end": 2.86
+  },
+  {
+   "w": "chip",
+   "start": 2.86,
+   "end": 3.08
+  },
+  {
+   "w": "and",
+   "start": 3.08,
+   "end": 3.38
+  },
+  {
+   "w": "the",
+   "start": 3.38,
+   "end": 3.5
+  },
+  {
+   "w": "operating",
+   "start": 3.5,
+   "end": 3.86
+  },
+  {
+   "w": "system",
+   "start": 3.86,
+   "end": 4.36
+  },
+  {
+   "w": "behaving",
+   "start": 4.36,
+   "end": 4.74
+  },
+  {
+   "w": "as",
+   "start": 4.74,
+   "end": 5.12
+  },
+  {
+   "w": "the",
+   "start": 5.12,
+   "end": 5.26
+  },
+  {
+   "w": "model",
+   "start": 5.26,
+   "end": 5.48
+  },
+  {
+   "w": "says.",
+   "start": 5.48,
+   "end": 5.94
+  },
+  {
+   "w": "Rattle",
+   "start": 6.78,
+   "end": 6.94
+  },
+  {
+   "w": "writes",
+   "start": 6.94,
+   "end": 7.26
+  },
+  {
+   "w": "those",
+   "start": 7.26,
+   "end": 7.54
+  },
+  {
+   "w": "down",
+   "start": 7.54,
+   "end": 7.86
+  },
+  {
+   "w": "openly.",
+   "start": 7.86,
+   "end": 8.32
+  }
+ ]
+}

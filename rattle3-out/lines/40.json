@@ -1,0 +1,134 @@
+{
+ "id": "40",
+ "who": "meera",
+ "mood": "bright",
+ "settings": [
+  0.7,
+  0.4,
+  0.8
+ ],
+ "words_off": 5,
+ "heard": "Anthropic says it has translated almost all of Lean's Big Maths library into it. More than 230 ,000 theorems, all checked.",
+ "words": [
+  {
+   "w": "Anthropic",
+   "start": 0.0,
+   "end": 0.62
+  },
+  {
+   "w": "says",
+   "start": 0.62,
+   "end": 0.82
+  },
+  {
+   "w": "it",
+   "start": 0.82,
+   "end": 1.36
+  },
+  {
+   "w": "has",
+   "start": 1.36,
+   "end": 1.54
+  },
+  {
+   "w": "translated",
+   "start": 1.54,
+   "end": 2.1
+  },
+  {
+   "w": "almost",
+   "start": 2.1,
+   "end": 2.74
+  },
+  {
+   "w": "all",
+   "start": 2.74,
+   "end": 3.16
+  },
+  {
+   "w": "of",
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "w": "Lean's",
+   "start": 3.36,
+   "end": 3.78
+  },
+  {
+   "w": "big",
+   "start": 3.78,
+   "end": 4.02
+  },
+  {
+   "w": "maths",
+   "start": 4.02,
+   "end": 4.52
+  },
+  {
+   "w": "library",
+   "start": 4.52,
+   "end": 4.64
+  },
+  {
+   "w": "into",
+   "start": 4.64,
+   "end": 5.16
+  },
+  {
+   "w": "it.",
+   "start": 5.16,
+   "end": 5.56
+  },
+  {
+   "w": "More",
+   "start": 5.92,
+   "end": 6.04
+  },
+  {
+   "w": "than",
+   "start": 6.04,
+   "end": 6.26
+  },
+  {
+   "w": "two",
+   "start": 6.281,
+   "end": 6.467
+  },
+  {
+   "w": "hundred",
+   "start": 6.487,
+   "end": 6.673
+  },
+  {
+   "w": "and",
+   "start": 6.694,
+   "end": 6.88
+  },
+  {
+   "w": "thirty",
+   "start": 6.901,
+   "end": 7.087
+  },
+  {
+   "w": "thousand",
+   "start": 7.107,
+   "end": 7.293
+  },
+  {
+   "w": "theorems,",
+   "start": 7.5,
+   "end": 7.96
+  },
+  {
+   "w": "all",
+   "start": 8.22,
+   "end": 8.54
+  },
+  {
+   "w": "checked.",
+   "start": 8.54,
+   "end": 8.9
+  }
+ ]
+}

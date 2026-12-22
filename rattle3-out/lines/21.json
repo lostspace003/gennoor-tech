@@ -1,0 +1,49 @@
+{
+ "id": "21",
+ "who": "kabir",
+ "mood": "curious",
+ "settings": [
+  0.7000000000000001,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "then why doesn't everyone prove their code?",
+ "words": [
+  {
+   "w": "Then",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "w": "why",
+   "start": 0.22,
+   "end": 0.6
+  },
+  {
+   "w": "doesn't",
+   "start": 0.6,
+   "end": 1.0
+  },
+  {
+   "w": "everyone",
+   "start": 1.0,
+   "end": 1.38
+  },
+  {
+   "w": "prove",
+   "start": 1.38,
+   "end": 1.84
+  },
+  {
+   "w": "their",
+   "start": 1.84,
+   "end": 2.36
+  },
+  {
+   "w": "code?",
+   "start": 2.36,
+   "end": 2.68
+  }
+ ]
+}

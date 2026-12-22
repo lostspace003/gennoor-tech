@@ -1,0 +1,124 @@
+{
+ "id": "13",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "Tests are useful, but think of a new bridge. You drive three trucks across. They make it so you open the bridge.",
+ "words": [
+  {
+   "w": "Tests",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "w": "are",
+   "start": 0.34,
+   "end": 0.68
+  },
+  {
+   "w": "useful.",
+   "start": 0.68,
+   "end": 1.1
+  },
+  {
+   "w": "But",
+   "start": 1.64,
+   "end": 1.88
+  },
+  {
+   "w": "think",
+   "start": 1.88,
+   "end": 2.1
+  },
+  {
+   "w": "of",
+   "start": 2.1,
+   "end": 2.26
+  },
+  {
+   "w": "a",
+   "start": 2.26,
+   "end": 2.42
+  },
+  {
+   "w": "new",
+   "start": 2.42,
+   "end": 2.56
+  },
+  {
+   "w": "bridge.",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "w": "You",
+   "start": 3.56,
+   "end": 3.7
+  },
+  {
+   "w": "drive",
+   "start": 3.7,
+   "end": 4.02
+  },
+  {
+   "w": "three",
+   "start": 4.02,
+   "end": 4.36
+  },
+  {
+   "w": "trucks",
+   "start": 4.36,
+   "end": 4.7
+  },
+  {
+   "w": "across.",
+   "start": 4.7,
+   "end": 5.06
+  },
+  {
+   "w": "They",
+   "start": 5.6,
+   "end": 5.74
+  },
+  {
+   "w": "make",
+   "start": 5.74,
+   "end": 5.98
+  },
+  {
+   "w": "it,",
+   "start": 5.98,
+   "end": 6.2
+  },
+  {
+   "w": "so",
+   "start": 6.2,
+   "end": 6.54
+  },
+  {
+   "w": "you",
+   "start": 6.54,
+   "end": 6.7
+  },
+  {
+   "w": "open",
+   "start": 6.7,
+   "end": 6.96
+  },
+  {
+   "w": "the",
+   "start": 6.96,
+   "end": 7.14
+  },
+  {
+   "w": "bridge.",
+   "start": 7.14,
+   "end": 7.4
+  }
+ ]
+}

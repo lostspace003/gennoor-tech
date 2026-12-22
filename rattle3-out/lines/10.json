@@ -1,0 +1,74 @@
+{
+ "id": "10",
+ "who": "kabir",
+ "mood": "wry",
+ "settings": [
+  0.65,
+  0.45,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Honestly, I was proud of it. It even wrote its own tests.",
+ "words": [
+  {
+   "w": "Honestly,",
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "w": "I",
+   "start": 0.82,
+   "end": 0.98
+  },
+  {
+   "w": "was",
+   "start": 0.98,
+   "end": 1.12
+  },
+  {
+   "w": "proud",
+   "start": 1.12,
+   "end": 1.4
+  },
+  {
+   "w": "of",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "w": "it.",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "w": "It",
+   "start": 2.0,
+   "end": 2.1
+  },
+  {
+   "w": "even",
+   "start": 2.1,
+   "end": 2.4
+  },
+  {
+   "w": "wrote",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "w": "its",
+   "start": 2.72,
+   "end": 2.98
+  },
+  {
+   "w": "own",
+   "start": 2.98,
+   "end": 3.26
+  },
+  {
+   "w": "tests.",
+   "start": 3.26,
+   "end": 3.62
+  }
+ ]
+}

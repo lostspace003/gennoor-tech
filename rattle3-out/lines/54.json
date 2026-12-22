@@ -1,0 +1,39 @@
+{
+ "id": "54",
+ "who": "meera",
+ "mood": "warm",
+ "settings": [
+  0.6,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Now, you're thinking like rattle.",
+ "words": [
+  {
+   "w": "Now",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "w": "you're",
+   "start": 0.64,
+   "end": 0.78
+  },
+  {
+   "w": "thinking",
+   "start": 0.78,
+   "end": 0.98
+  },
+  {
+   "w": "like",
+   "start": 0.98,
+   "end": 1.26
+  },
+  {
+   "w": "Rattle.",
+   "start": 1.26,
+   "end": 1.66
+  }
+ ]
+}

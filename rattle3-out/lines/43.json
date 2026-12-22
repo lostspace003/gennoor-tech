@@ -1,0 +1,144 @@
+{
+ "id": "43",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "Because Rattle doesn't want to stop at your source code. It wants to prove that the actual bytes running on the processor do the right thing.",
+ "words": [
+  {
+   "w": "Because",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "w": "Rattle",
+   "start": 0.34,
+   "end": 0.74
+  },
+  {
+   "w": "doesn't",
+   "start": 0.74,
+   "end": 1.36
+  },
+  {
+   "w": "want",
+   "start": 1.36,
+   "end": 1.5
+  },
+  {
+   "w": "to",
+   "start": 1.5,
+   "end": 1.66
+  },
+  {
+   "w": "stop",
+   "start": 1.66,
+   "end": 1.94
+  },
+  {
+   "w": "at",
+   "start": 1.94,
+   "end": 2.36
+  },
+  {
+   "w": "your",
+   "start": 2.36,
+   "end": 2.56
+  },
+  {
+   "w": "source",
+   "start": 2.56,
+   "end": 2.84
+  },
+  {
+   "w": "code.",
+   "start": 2.84,
+   "end": 3.22
+  },
+  {
+   "w": "It",
+   "start": 3.7,
+   "end": 3.84
+  },
+  {
+   "w": "wants",
+   "start": 3.84,
+   "end": 4.04
+  },
+  {
+   "w": "to",
+   "start": 4.04,
+   "end": 4.3
+  },
+  {
+   "w": "prove",
+   "start": 4.3,
+   "end": 4.5
+  },
+  {
+   "w": "that",
+   "start": 4.5,
+   "end": 4.94
+  },
+  {
+   "w": "the",
+   "start": 4.94,
+   "end": 5.1
+  },
+  {
+   "w": "actual",
+   "start": 5.1,
+   "end": 5.5
+  },
+  {
+   "w": "bytes",
+   "start": 5.5,
+   "end": 5.82
+  },
+  {
+   "w": "running",
+   "start": 5.82,
+   "end": 6.24
+  },
+  {
+   "w": "on",
+   "start": 6.24,
+   "end": 6.58
+  },
+  {
+   "w": "the",
+   "start": 6.58,
+   "end": 6.72
+  },
+  {
+   "w": "processor",
+   "start": 6.72,
+   "end": 7.06
+  },
+  {
+   "w": "do",
+   "start": 7.06,
+   "end": 7.6
+  },
+  {
+   "w": "the",
+   "start": 7.6,
+   "end": 7.8
+  },
+  {
+   "w": "right",
+   "start": 7.8,
+   "end": 7.98
+  },
+  {
+   "w": "thing.",
+   "start": 7.98,
+   "end": 8.28
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "47",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "Every function carries two promises written right next to it. The first is called requires. That's what the caller must guarantee.",
+ "words": [
+  {
+   "w": "Every",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "w": "function",
+   "start": 0.32,
+   "end": 0.64
+  },
+  {
+   "w": "carries",
+   "start": 0.64,
+   "end": 1.12
+  },
+  {
+   "w": "two",
+   "start": 1.12,
+   "end": 1.44
+  },
+  {
+   "w": "promises,",
+   "start": 1.44,
+   "end": 1.96
+  },
+  {
+   "w": "written",
+   "start": 1.96,
+   "end": 2.76
+  },
+  {
+   "w": "right",
+   "start": 2.76,
+   "end": 3.06
+  },
+  {
+   "w": "next",
+   "start": 3.06,
+   "end": 3.34
+  },
+  {
+   "w": "to",
+   "start": 3.34,
+   "end": 3.56
+  },
+  {
+   "w": "it.",
+   "start": 3.56,
+   "end": 3.8
+  },
+  {
+   "w": "The",
+   "start": 4.4,
+   "end": 4.54
+  },
+  {
+   "w": "first",
+   "start": 4.54,
+   "end": 4.82
+  },
+  {
+   "w": "is",
+   "start": 4.82,
+   "end": 5.06
+  },
+  {
+   "w": "called",
+   "start": 5.06,
+   "end": 5.5
+  },
+  {
+   "w": "requires.",
+   "start": 5.5,
+   "end": 6.16
+  },
+  {
+   "w": "That's",
+   "start": 6.92,
+   "end": 7.34
+  },
+  {
+   "w": "what",
+   "start": 7.34,
+   "end": 7.46
+  },
+  {
+   "w": "the",
+   "start": 7.46,
+   "end": 7.62
+  },
+  {
+   "w": "caller",
+   "start": 7.62,
+   "end": 7.88
+  },
+  {
+   "w": "must",
+   "start": 7.88,
+   "end": 8.18
+  },
+  {
+   "w": "guarantee.",
+   "start": 8.18,
+   "end": 8.6
+  }
+ ]
+}

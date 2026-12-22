@@ -1,0 +1,104 @@
+{
+ "id": "63",
+ "who": "meera",
+ "mood": "calm",
+ "settings": [
+  0.4,
+  0.5,
+  0.7
+ ],
+ "words_off": 3,
+ "heard": "Third, it's very early. Today, it targets x86 Linux only and you build it yourself from source.",
+ "words": [
+  {
+   "w": "Third,",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "w": "it's",
+   "start": 0.7,
+   "end": 0.88
+  },
+  {
+   "w": "very",
+   "start": 0.88,
+   "end": 1.1
+  },
+  {
+   "w": "early.",
+   "start": 1.1,
+   "end": 1.54
+  },
+  {
+   "w": "Today",
+   "start": 2.3,
+   "end": 2.5
+  },
+  {
+   "w": "it",
+   "start": 2.82,
+   "end": 2.9
+  },
+  {
+   "w": "targets",
+   "start": 2.9,
+   "end": 3.26
+  },
+  {
+   "w": "x",
+   "start": 3.295,
+   "end": 3.613
+  },
+  {
+   "w": "eighty-six",
+   "start": 3.649,
+   "end": 3.967
+  },
+  {
+   "w": "Linux",
+   "start": 4.32,
+   "end": 4.82
+  },
+  {
+   "w": "only,",
+   "start": 4.82,
+   "end": 5.34
+  },
+  {
+   "w": "and",
+   "start": 5.34,
+   "end": 5.96
+  },
+  {
+   "w": "you",
+   "start": 5.96,
+   "end": 6.12
+  },
+  {
+   "w": "build",
+   "start": 6.12,
+   "end": 6.34
+  },
+  {
+   "w": "it",
+   "start": 6.34,
+   "end": 6.52
+  },
+  {
+   "w": "yourself",
+   "start": 6.52,
+   "end": 6.94
+  },
+  {
+   "w": "from",
+   "start": 6.94,
+   "end": 7.36
+  },
+  {
+   "w": "source.",
+   "start": 7.36,
+   "end": 7.68
+  }
+ ]
+}

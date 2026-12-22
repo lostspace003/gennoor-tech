@@ -1,0 +1,129 @@
+{
+ "id": "29",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "If one step is missing, the answer is no. You don't have to trust the big AI. You only trust the small checker.",
+ "words": [
+  {
+   "w": "If",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "w": "one",
+   "start": 0.18,
+   "end": 0.4
+  },
+  {
+   "w": "step",
+   "start": 0.4,
+   "end": 0.66
+  },
+  {
+   "w": "is",
+   "start": 0.66,
+   "end": 0.84
+  },
+  {
+   "w": "missing,",
+   "start": 0.84,
+   "end": 1.2
+  },
+  {
+   "w": "the",
+   "start": 1.7,
+   "end": 1.8
+  },
+  {
+   "w": "answer",
+   "start": 1.8,
+   "end": 2.08
+  },
+  {
+   "w": "is",
+   "start": 2.08,
+   "end": 2.44
+  },
+  {
+   "w": "no.",
+   "start": 2.44,
+   "end": 2.72
+  },
+  {
+   "w": "You",
+   "start": 3.26,
+   "end": 3.36
+  },
+  {
+   "w": "don't",
+   "start": 3.36,
+   "end": 3.56
+  },
+  {
+   "w": "have",
+   "start": 3.56,
+   "end": 3.72
+  },
+  {
+   "w": "to",
+   "start": 3.72,
+   "end": 3.86
+  },
+  {
+   "w": "trust",
+   "start": 3.86,
+   "end": 4.08
+  },
+  {
+   "w": "the",
+   "start": 4.08,
+   "end": 4.26
+  },
+  {
+   "w": "big",
+   "start": 4.26,
+   "end": 4.4
+  },
+  {
+   "w": "AI.",
+   "start": 4.4,
+   "end": 4.74
+  },
+  {
+   "w": "You",
+   "start": 5.12,
+   "end": 5.18
+  },
+  {
+   "w": "only",
+   "start": 5.18,
+   "end": 5.5
+  },
+  {
+   "w": "trust",
+   "start": 5.5,
+   "end": 5.78
+  },
+  {
+   "w": "the",
+   "start": 5.78,
+   "end": 5.98
+  },
+  {
+   "w": "small",
+   "start": 5.98,
+   "end": 6.2
+  },
+  {
+   "w": "checker.",
+   "start": 6.2,
+   "end": 6.64
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "id": "33",
+ "who": "meera",
+ "mood": "explain",
+ "settings": [
+  0.5,
+  0.45,
+  0.75
+ ],
+ "words_off": 0,
+ "heard": "Fair question. It's kept small on purpose so people can study it. Even so, anthropic says it still has known holes. It's early.",
+ "words": [
+  {
+   "w": "Fair",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "question.",
+   "start": 0.28,
+   "end": 0.8
+  },
+  {
+   "w": "It's",
+   "start": 1.42,
+   "end": 1.64
+  },
+  {
+   "w": "kept",
+   "start": 1.64,
+   "end": 1.82
+  },
+  {
+   "w": "small",
+   "start": 1.82,
+   "end": 2.16
+  },
+  {
+   "w": "on",
+   "start": 2.16,
+   "end": 2.36
+  },
+  {
+   "w": "purpose,",
+   "start": 2.36,
+   "end": 2.74
+  },
+  {
+   "w": "so",
+   "start": 2.74,
+   "end": 3.16
+  },
+  {
+   "w": "people",
+   "start": 3.16,
+   "end": 3.42
+  },
+  {
+   "w": "can",
+   "start": 3.42,
+   "end": 3.7
+  },
+  {
+   "w": "study",
+   "start": 3.7,
+   "end": 4.02
+  },
+  {
+   "w": "it.",
+   "start": 4.02,
+   "end": 4.5
+  },
+  {
+   "w": "Even",
+   "start": 4.86,
+   "end": 5.08
+  },
+  {
+   "w": "so,",
+   "start": 5.08,
+   "end": 5.42
+  },
+  {
+   "w": "Anthropic",
+   "start": 5.72,
+   "end": 6.2
+  },
+  {
+   "w": "says",
+   "start": 6.2,
+   "end": 6.44
+  },
+  {
+   "w": "it",
+   "start": 6.44,
+   "end": 6.78
+  },
+  {
+   "w": "still",
+   "start": 6.78,
+   "end": 7.06
+  },
+  {
+   "w": "has",
+   "start": 7.06,
+   "end": 7.32
+  },
+  {
+   "w": "known",
+   "start": 7.32,
+   "end": 7.56
+  },
+  {
+   "w": "holes.",
+   "start": 7.56,
+   "end": 7.94
+  },
+  {
+   "w": "It's",
+   "start": 8.4,
+   "end": 8.64
+  },
+  {
+   "w": "early.",
+   "start": 8.64,
+   "end": 8.9
+  }
+ ]
+}

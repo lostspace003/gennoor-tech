@@ -1,0 +1,104 @@
+{
+ "id": "58",
+ "who": "narrator",
+ "mood": "warm",
+ "settings": [
+  0.48,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "and a ray tracer proved from the physics of light all the way down to the computer's numbers.",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "a",
+   "start": 0.28,
+   "end": 0.56
+  },
+  {
+   "w": "ray",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "w": "tracer,",
+   "start": 0.72,
+   "end": 1.26
+  },
+  {
+   "w": "proved",
+   "start": 1.26,
+   "end": 2.02
+  },
+  {
+   "w": "from",
+   "start": 2.02,
+   "end": 2.44
+  },
+  {
+   "w": "the",
+   "start": 2.44,
+   "end": 2.62
+  },
+  {
+   "w": "physics",
+   "start": 2.62,
+   "end": 2.9
+  },
+  {
+   "w": "of",
+   "start": 2.9,
+   "end": 3.18
+  },
+  {
+   "w": "light",
+   "start": 3.18,
+   "end": 3.5
+  },
+  {
+   "w": "all",
+   "start": 3.5,
+   "end": 4.12
+  },
+  {
+   "w": "the",
+   "start": 4.12,
+   "end": 4.28
+  },
+  {
+   "w": "way",
+   "start": 4.28,
+   "end": 4.44
+  },
+  {
+   "w": "down",
+   "start": 4.44,
+   "end": 4.72
+  },
+  {
+   "w": "to",
+   "start": 4.72,
+   "end": 4.98
+  },
+  {
+   "w": "the",
+   "start": 4.98,
+   "end": 5.1
+  },
+  {
+   "w": "computer's",
+   "start": 5.1,
+   "end": 5.72
+  },
+  {
+   "w": "numbers.",
+   "start": 5.72,
+   "end": 6.04
+  }
+ ]
+}

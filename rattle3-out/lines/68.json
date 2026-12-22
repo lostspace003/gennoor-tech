@@ -1,0 +1,99 @@
+{
+ "id": "68",
+ "who": "kabir",
+ "mood": "bright",
+ "settings": [
+  0.75,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Requires the train has stopped. I'm writing that down first before the AI writes a single line",
+ "words": [
+  {
+   "w": "Requires:",
+   "start": 0.0,
+   "end": 0.62
+  },
+  {
+   "w": "the",
+   "start": 0.62,
+   "end": 1.26
+  },
+  {
+   "w": "train",
+   "start": 1.26,
+   "end": 1.56
+  },
+  {
+   "w": "has",
+   "start": 1.56,
+   "end": 1.76
+  },
+  {
+   "w": "stopped.",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "w": "I'm",
+   "start": 2.64,
+   "end": 2.74
+  },
+  {
+   "w": "writing",
+   "start": 2.74,
+   "end": 3.0
+  },
+  {
+   "w": "that",
+   "start": 3.0,
+   "end": 3.26
+  },
+  {
+   "w": "down",
+   "start": 3.26,
+   "end": 3.5
+  },
+  {
+   "w": "first,",
+   "start": 3.5,
+   "end": 3.94
+  },
+  {
+   "w": "before",
+   "start": 3.94,
+   "end": 4.52
+  },
+  {
+   "w": "the",
+   "start": 4.52,
+   "end": 4.7
+  },
+  {
+   "w": "AI",
+   "start": 4.7,
+   "end": 5.08
+  },
+  {
+   "w": "writes",
+   "start": 5.08,
+   "end": 5.38
+  },
+  {
+   "w": "a",
+   "start": 5.38,
+   "end": 5.56
+  },
+  {
+   "w": "single",
+   "start": 5.56,
+   "end": 5.76
+  },
+  {
+   "w": "line.",
+   "start": 5.76,
+   "end": 6.06
+  }
+ ]
+}

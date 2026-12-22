@@ -1,0 +1,104 @@
+{
+ "id": "37",
+ "who": "meera",
+ "mood": "bright",
+ "settings": [
+  0.7,
+  0.4,
+  0.8
+ ],
+ "words_off": 1,
+ "heard": "They're aiming the other way. One of their goals is debug builds about 10 times faster than Rust.",
+ "words": [
+  {
+   "w": "They're",
+   "start": 0.0,
+   "end": 0.34
+  },
+  {
+   "w": "aiming",
+   "start": 0.34,
+   "end": 0.6
+  },
+  {
+   "w": "the",
+   "start": 0.6,
+   "end": 0.84
+  },
+  {
+   "w": "other",
+   "start": 0.84,
+   "end": 1.06
+  },
+  {
+   "w": "way.",
+   "start": 1.06,
+   "end": 1.48
+  },
+  {
+   "w": "One",
+   "start": 2.04,
+   "end": 2.2
+  },
+  {
+   "w": "of",
+   "start": 2.2,
+   "end": 2.34
+  },
+  {
+   "w": "their",
+   "start": 2.34,
+   "end": 2.52
+  },
+  {
+   "w": "goals",
+   "start": 2.52,
+   "end": 2.82
+  },
+  {
+   "w": "is",
+   "start": 2.82,
+   "end": 3.26
+  },
+  {
+   "w": "debug",
+   "start": 3.26,
+   "end": 3.72
+  },
+  {
+   "w": "builds",
+   "start": 3.72,
+   "end": 4.24
+  },
+  {
+   "w": "about",
+   "start": 4.24,
+   "end": 4.66
+  },
+  {
+   "w": "ten",
+   "start": 4.66,
+   "end": 4.98
+  },
+  {
+   "w": "times",
+   "start": 4.98,
+   "end": 5.3
+  },
+  {
+   "w": "faster",
+   "start": 5.3,
+   "end": 5.68
+  },
+  {
+   "w": "than",
+   "start": 5.68,
+   "end": 5.94
+  },
+  {
+   "w": "Rust.",
+   "start": 5.94,
+   "end": 6.2
+  }
+ ]
+}

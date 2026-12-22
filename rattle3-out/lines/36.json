@@ -1,0 +1,69 @@
+{
+ "id": "36",
+ "who": "kabir",
+ "mood": "doubt",
+ "settings": [
+  0.65,
+  0.42,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Rust I know. But won't all that proving make it slow?",
+ "words": [
+  {
+   "w": "Rust",
+   "start": 0.0,
+   "end": 0.36
+  },
+  {
+   "w": "I",
+   "start": 0.36,
+   "end": 0.62
+  },
+  {
+   "w": "know.",
+   "start": 0.62,
+   "end": 0.86
+  },
+  {
+   "w": "But",
+   "start": 1.72,
+   "end": 1.82
+  },
+  {
+   "w": "won't",
+   "start": 1.82,
+   "end": 2.22
+  },
+  {
+   "w": "all",
+   "start": 2.22,
+   "end": 2.44
+  },
+  {
+   "w": "that",
+   "start": 2.44,
+   "end": 2.66
+  },
+  {
+   "w": "proving",
+   "start": 2.66,
+   "end": 2.92
+  },
+  {
+   "w": "make",
+   "start": 2.92,
+   "end": 3.2
+  },
+  {
+   "w": "it",
+   "start": 3.2,
+   "end": 3.34
+  },
+  {
+   "w": "slow?",
+   "start": 3.34,
+   "end": 3.6
+  }
+ ]
+}

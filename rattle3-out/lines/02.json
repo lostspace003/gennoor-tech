@@ -1,0 +1,74 @@
+{
+ "id": "02",
+ "who": "kabir",
+ "mood": "urgent",
+ "settings": [
+  1.05,
+  0.3,
+  0.8
+ ],
+ "words_off": 2,
+ "heard": "Meera, the doors just opened, were still moving, 40 kilometers an hour.",
+ "words": [
+  {
+   "w": "Meera,",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "w": "the",
+   "start": 0.7,
+   "end": 0.88
+  },
+  {
+   "w": "doors",
+   "start": 0.88,
+   "end": 1.24
+  },
+  {
+   "w": "just",
+   "start": 1.24,
+   "end": 1.58
+  },
+  {
+   "w": "opened.",
+   "start": 1.58,
+   "end": 2.02
+  },
+  {
+   "w": "We're",
+   "start": 2.44,
+   "end": 2.54
+  },
+  {
+   "w": "still",
+   "start": 2.54,
+   "end": 2.94
+  },
+  {
+   "w": "moving.",
+   "start": 2.94,
+   "end": 3.38
+  },
+  {
+   "w": "Forty",
+   "start": 3.98,
+   "end": 4.32
+  },
+  {
+   "w": "kilometres",
+   "start": 4.32,
+   "end": 4.68
+  },
+  {
+   "w": "an",
+   "start": 4.68,
+   "end": 5.12
+  },
+  {
+   "w": "hour.",
+   "start": 5.12,
+   "end": 5.3
+  }
+ ]
+}

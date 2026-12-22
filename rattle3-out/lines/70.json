@@ -1,0 +1,159 @@
+{
+ "id": "70",
+ "who": "narrator",
+ "mood": "warm",
+ "settings": [
+  0.48,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Press the bell icon so you don't miss the launch. The full course will be in our playlist as it goes live. And visit our website for more updates.",
+ "words": [
+  {
+   "w": "Press",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "the",
+   "start": 0.28,
+   "end": 0.5
+  },
+  {
+   "w": "bell",
+   "start": 0.5,
+   "end": 0.74
+  },
+  {
+   "w": "icon",
+   "start": 0.74,
+   "end": 1.28
+  },
+  {
+   "w": "so",
+   "start": 1.28,
+   "end": 1.7
+  },
+  {
+   "w": "you",
+   "start": 1.7,
+   "end": 1.86
+  },
+  {
+   "w": "don't",
+   "start": 1.86,
+   "end": 2.14
+  },
+  {
+   "w": "miss",
+   "start": 2.14,
+   "end": 2.36
+  },
+  {
+   "w": "the",
+   "start": 2.36,
+   "end": 2.6
+  },
+  {
+   "w": "launch.",
+   "start": 2.6,
+   "end": 2.96
+  },
+  {
+   "w": "The",
+   "start": 3.4,
+   "end": 3.56
+  },
+  {
+   "w": "full",
+   "start": 3.56,
+   "end": 3.8
+  },
+  {
+   "w": "course",
+   "start": 3.8,
+   "end": 4.22
+  },
+  {
+   "w": "will",
+   "start": 4.22,
+   "end": 4.6
+  },
+  {
+   "w": "be",
+   "start": 4.6,
+   "end": 4.76
+  },
+  {
+   "w": "in",
+   "start": 4.76,
+   "end": 4.98
+  },
+  {
+   "w": "our",
+   "start": 4.98,
+   "end": 5.2
+  },
+  {
+   "w": "playlist",
+   "start": 5.2,
+   "end": 5.62
+  },
+  {
+   "w": "as",
+   "start": 5.62,
+   "end": 6.04
+  },
+  {
+   "w": "it",
+   "start": 6.04,
+   "end": 6.18
+  },
+  {
+   "w": "goes",
+   "start": 6.18,
+   "end": 6.44
+  },
+  {
+   "w": "live.",
+   "start": 6.44,
+   "end": 6.84
+  },
+  {
+   "w": "And",
+   "start": 7.26,
+   "end": 7.4
+  },
+  {
+   "w": "visit",
+   "start": 7.4,
+   "end": 7.66
+  },
+  {
+   "w": "our",
+   "start": 7.66,
+   "end": 7.94
+  },
+  {
+   "w": "website",
+   "start": 7.94,
+   "end": 8.26
+  },
+  {
+   "w": "for",
+   "start": 8.26,
+   "end": 8.7
+  },
+  {
+   "w": "more",
+   "start": 8.7,
+   "end": 8.9
+  },
+  {
+   "w": "updates.",
+   "start": 8.9,
+   "end": 9.38
+  }
+ ]
+}

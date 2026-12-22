@@ -1,0 +1,104 @@
+{
+ "id": "07",
+ "who": "narrator",
+ "mood": "tense",
+ "settings": [
+  0.43000000000000005,
+  0.4,
+  0.7
+ ],
+ "words_off": 0,
+ "heard": "When AI writes the code, who proves it's right? Anthropic has just released one answer. It's called Rattle.",
+ "words": [
+  {
+   "w": "When",
+   "start": 0.0,
+   "end": 0.28
+  },
+  {
+   "w": "AI",
+   "start": 0.28,
+   "end": 0.68
+  },
+  {
+   "w": "writes",
+   "start": 0.68,
+   "end": 1.04
+  },
+  {
+   "w": "the",
+   "start": 1.04,
+   "end": 1.26
+  },
+  {
+   "w": "code,",
+   "start": 1.26,
+   "end": 1.56
+  },
+  {
+   "w": "who",
+   "start": 1.86,
+   "end": 1.98
+  },
+  {
+   "w": "proves",
+   "start": 1.98,
+   "end": 2.4
+  },
+  {
+   "w": "it's",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "w": "right?",
+   "start": 2.88,
+   "end": 3.14
+  },
+  {
+   "w": "Anthropic",
+   "start": 3.88,
+   "end": 4.4
+  },
+  {
+   "w": "has",
+   "start": 4.4,
+   "end": 4.56
+  },
+  {
+   "w": "just",
+   "start": 4.56,
+   "end": 4.82
+  },
+  {
+   "w": "released",
+   "start": 4.82,
+   "end": 5.16
+  },
+  {
+   "w": "one",
+   "start": 5.16,
+   "end": 5.5
+  },
+  {
+   "w": "answer.",
+   "start": 5.5,
+   "end": 5.94
+  },
+  {
+   "w": "It's",
+   "start": 6.7,
+   "end": 6.98
+  },
+  {
+   "w": "called",
+   "start": 6.98,
+   "end": 7.28
+  },
+  {
+   "w": "Rattle.",
+   "start": 7.28,
+   "end": 7.86
+  }
+ ]
+}

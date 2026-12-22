@@ -1,0 +1,144 @@
+{
+ "id": "57",
+ "who": "narrator",
+ "mood": "calm",
+ "settings": [
+  0.28,
+  0.5,
+  0.7
+ ],
+ "words_off": 0,
+ "heard": "A file decompressor that anthropic reports unpacks whole files about one and a half times as fast as a leading unverified library in an early benchmark.",
+ "words": [
+  {
+   "w": "A",
+   "start": 0.0,
+   "end": 0.2
+  },
+  {
+   "w": "file",
+   "start": 0.2,
+   "end": 0.52
+  },
+  {
+   "w": "decompressor",
+   "start": 0.52,
+   "end": 1.36
+  },
+  {
+   "w": "that",
+   "start": 1.36,
+   "end": 2.08
+  },
+  {
+   "w": "Anthropic",
+   "start": 2.08,
+   "end": 2.86
+  },
+  {
+   "w": "reports",
+   "start": 2.86,
+   "end": 3.38
+  },
+  {
+   "w": "unpacks",
+   "start": 3.38,
+   "end": 4.22
+  },
+  {
+   "w": "whole",
+   "start": 4.22,
+   "end": 4.78
+  },
+  {
+   "w": "files",
+   "start": 4.78,
+   "end": 5.32
+  },
+  {
+   "w": "about",
+   "start": 5.32,
+   "end": 6.02
+  },
+  {
+   "w": "one",
+   "start": 6.02,
+   "end": 6.36
+  },
+  {
+   "w": "and",
+   "start": 6.36,
+   "end": 6.5
+  },
+  {
+   "w": "a",
+   "start": 6.5,
+   "end": 6.62
+  },
+  {
+   "w": "half",
+   "start": 6.62,
+   "end": 6.82
+  },
+  {
+   "w": "times",
+   "start": 6.82,
+   "end": 7.26
+  },
+  {
+   "w": "as",
+   "start": 7.26,
+   "end": 7.64
+  },
+  {
+   "w": "fast",
+   "start": 7.64,
+   "end": 8.02
+  },
+  {
+   "w": "as",
+   "start": 8.02,
+   "end": 8.6
+  },
+  {
+   "w": "a",
+   "start": 8.6,
+   "end": 8.74
+  },
+  {
+   "w": "leading",
+   "start": 8.74,
+   "end": 9.08
+  },
+  {
+   "w": "unverified",
+   "start": 9.08,
+   "end": 9.78
+  },
+  {
+   "w": "library,",
+   "start": 9.78,
+   "end": 10.44
+  },
+  {
+   "w": "in",
+   "start": 10.44,
+   "end": 11.1
+  },
+  {
+   "w": "an",
+   "start": 11.1,
+   "end": 11.24
+  },
+  {
+   "w": "early",
+   "start": 11.24,
+   "end": 11.6
+  },
+  {
+   "w": "benchmark.",
+   "start": 11.6,
+   "end": 12.02
+  }
+ ]
+}

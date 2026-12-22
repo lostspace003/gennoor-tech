@@ -1,0 +1,69 @@
+{
+ "id": "60",
+ "who": "kabir",
+ "mood": "excited",
+ "settings": [
+  0.9,
+  0.3,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "Okay, I'm sold. Can we use it on the train tomorrow?",
+ "words": [
+  {
+   "w": "Okay,",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "w": "I'm",
+   "start": 0.78,
+   "end": 0.92
+  },
+  {
+   "w": "sold.",
+   "start": 0.92,
+   "end": 1.26
+  },
+  {
+   "w": "Can",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "w": "we",
+   "start": 1.76,
+   "end": 1.9
+  },
+  {
+   "w": "use",
+   "start": 1.9,
+   "end": 2.08
+  },
+  {
+   "w": "it",
+   "start": 2.08,
+   "end": 2.22
+  },
+  {
+   "w": "on",
+   "start": 2.22,
+   "end": 2.32
+  },
+  {
+   "w": "the",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "w": "train",
+   "start": 2.44,
+   "end": 2.62
+  },
+  {
+   "w": "tomorrow?",
+   "start": 2.62,
+   "end": 2.98
+  }
+ ]
+}

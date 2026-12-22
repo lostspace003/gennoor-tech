@@ -1,0 +1,84 @@
+{
+ "id": "50",
+ "who": "kabir",
+ "mood": "warm",
+ "settings": [
+  0.65,
+  0.4,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "and it ensures I get exactly the item in that slot, not its neighbour.",
+ "words": [
+  {
+   "w": "And",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "w": "it",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "w": "ensures",
+   "start": 0.32,
+   "end": 0.88
+  },
+  {
+   "w": "I",
+   "start": 0.88,
+   "end": 1.3
+  },
+  {
+   "w": "get",
+   "start": 1.3,
+   "end": 1.54
+  },
+  {
+   "w": "exactly",
+   "start": 1.54,
+   "end": 2.14
+  },
+  {
+   "w": "the",
+   "start": 2.14,
+   "end": 2.58
+  },
+  {
+   "w": "item",
+   "start": 2.58,
+   "end": 2.86
+  },
+  {
+   "w": "in",
+   "start": 2.86,
+   "end": 3.12
+  },
+  {
+   "w": "that",
+   "start": 3.12,
+   "end": 3.3
+  },
+  {
+   "w": "slot.",
+   "start": 3.3,
+   "end": 3.62
+  },
+  {
+   "w": "Not",
+   "start": 3.98,
+   "end": 4.28
+  },
+  {
+   "w": "its",
+   "start": 4.28,
+   "end": 4.74
+  },
+  {
+   "w": "neighbour.",
+   "start": 4.74,
+   "end": 5.0
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "19",
+ "who": "kabir",
+ "mood": "excited",
+ "settings": [
+  0.9,
+  0.3,
+  0.8
+ ],
+ "words_off": 0,
+ "heard": "found it. If a door sensor resets while the train is slowing down, the code thinks we've already stopped.",
+ "words": [
+  {
+   "w": "Found",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "w": "it.",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "w": "If",
+   "start": 0.8,
+   "end": 1.0
+  },
+  {
+   "w": "a",
+   "start": 1.0,
+   "end": 1.16
+  },
+  {
+   "w": "door",
+   "start": 1.16,
+   "end": 1.44
+  },
+  {
+   "w": "sensor",
+   "start": 1.44,
+   "end": 1.86
+  },
+  {
+   "w": "resets",
+   "start": 1.86,
+   "end": 2.38
+  },
+  {
+   "w": "while",
+   "start": 2.38,
+   "end": 2.64
+  },
+  {
+   "w": "the",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "w": "train",
+   "start": 2.8,
+   "end": 3.02
+  },
+  {
+   "w": "is",
+   "start": 3.02,
+   "end": 3.18
+  },
+  {
+   "w": "slowing",
+   "start": 3.18,
+   "end": 3.44
+  },
+  {
+   "w": "down,",
+   "start": 3.44,
+   "end": 3.86
+  },
+  {
+   "w": "the",
+   "start": 4.2,
+   "end": 4.28
+  },
+  {
+   "w": "code",
+   "start": 4.28,
+   "end": 4.58
+  },
+  {
+   "w": "thinks",
+   "start": 4.58,
+   "end": 4.84
+  },
+  {
+   "w": "we've",
+   "start": 4.84,
+   "end": 5.2
+  },
+  {
+   "w": "already",
+   "start": 5.2,
+   "end": 5.5
+  },
+  {
+   "w": "stopped.",
+   "start": 5.5,
+   "end": 5.9
+  }
+ ]
+}
