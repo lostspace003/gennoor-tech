@@ -27,12 +27,16 @@ def wer(ref, hyp):
             p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (r[i - 1] != h[j - 1]))
     return d[len(h)] / max(1, len(r))
 
+ONLY = os.environ.get('VOICE_ONLY')  # e.g. "meera:hf_alpha:b:05,54" re-records just those lines
 report = {}
-for who, voices in VOICES.items():
-    for v, lc in itertools.product(voices, ('a', 'b')):
+plan = [(w, v, lc) for w, vs in VOICES.items() for v, lc in itertools.product(vs, ('a', 'b'))]
+if ONLY:
+    w_, v_, lc_, ids_ = ONLY.split(':'); plan = [(w_, v_, lc_)]; KEEP = set(ids_.split(','))
+for who, v, lc in plan:
+    if True:
         cfg = f'{v}-{lc}'; os.makedirs(os.path.join(out, cfg), exist_ok=True)
         rows = []
-        for ln in [l for l in lines if l['who'] == who]:
+        for ln in [l for l in lines if l['who'] == who and (not ONLY or l['id'] in KEEP)]:
             parts = [a for _, _, a in pipes[lc](ln['text'], voice=v, speed=SPEED[who], split_pattern=None)]
             audio = np.concatenate([np.asarray(p, dtype=np.float32) for p in parts])
             path = os.path.join(out, cfg, ln['id'] + '.wav'); sf.write(path, audio, 24000)

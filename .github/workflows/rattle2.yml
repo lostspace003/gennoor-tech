@@ -39,7 +39,9 @@ jobs:
           if [ "$(jq -r .characters scripts/show/rattle2/queue.json)" != "true" ]; then exit 0; fi
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
           pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers==4.46.3" kokoro soundfile faster-whisper
-          python scripts/show/rattle2/voice.py rattle2-out/voice-k
+          ONLY=$(jq -r '.only // empty' scripts/show/rattle2/queue.json); OUT=rattle2-out/voice-k
+          if [ -n "$ONLY" ]; then OUT=rattle2-out/voice-fix; fi
+          VOICE_ONLY="$ONLY" python scripts/show/rattle2/voice.py $OUT
           git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -f rattle2-out && git commit -qm "Rattle story film: character voices (temporary, not for main)" || exit 0
           for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1
