@@ -1,7 +1,7 @@
 {
  "film": "tour-p5",
- "narration": "b07bdfd7746a3350",
- "lines": 10,
+ "narration": "58cc8e9b806d25bb",
+ "lines": 12,
  "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
  "settings": {
   "exaggeration": 0.48,
@@ -14,6 +14,8 @@
   "k01": 3,
   "k02": 3,
   "k02b": 3,
+  "k02d": 3,
+  "k02e": 1,
   "k02c": 3,
   "k03": 1,
   "k04": 1,
@@ -37,14 +39,20 @@
   },
   {
    "line": "k02b",
-   "text": "Then a year at WhiteHat Jr, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own.",
-   "heard": "then a year at White Hat Junior, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own.",
-   "words_off": 3
+   "text": "Then a year at WhiteHat Jr, and then corporate AI training. First as a senior trainer, then leading an AI team, then as a project manager and solution architect.",
+   "heard": "then a year at Whitehead Junior, and then corporate AI training. First as a senior trainer, then leading an AI team, then as a project manager and solution architect.",
+   "words_off": 2
+  },
+  {
+   "line": "k02d",
+   "text": "I trained teams across the world, from global consulting and technology firms, to an energy giant in the Gulf, to Microsoft partners in Australia, and universities in Saudi Arabia.",
+   "heard": "I train teams across the world from global consulting and technology firms to an energy giant in the Gulf to Microsoft partners in Australia and universities in Saudi Arabia.",
+   "words_off": 1
   },
   {
    "line": "k02c",
-   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one exam.",
-   "heard": "Along the way, I passed more than 30 certification exams, but the real lesson wasn't in any one exam.",
+   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one of them.",
+   "heard": "Along the way, I passed more than 30 certification exams, but the real lesson wasn't in any one of them.",
    "words_off": 1
   }
  ]
