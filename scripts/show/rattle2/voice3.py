@@ -24,7 +24,10 @@ SHIFT = {"kabir": 0.05, "narrator": -0.12, "meera": 0.0}     # a little brighter
 tts = ChatterboxTTS.from_pretrained(device="cpu")
 ear = WhisperModel("small.en", device="cpu", compute_type="int8")
 sr = tts.sr
-mine = [ln for k, ln in enumerate(LINES) if k % shards == shard]
+import os
+WHO = os.environ.get("VOICE_WHO") or ""
+pool = [ln for ln in LINES if not WHO or ln["who"] in WHO.split(",")]
+mine = [ln for k, ln in enumerate(pool) if k % shards == shard]
 for ln in mine:
     mood = MOODS["lines"][ln["id"]]
     ex, cfg, temp = MOODS["settings"][mood]

@@ -19,8 +19,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
           pip install -q git+https://github.com/huggingface/parler-tts.git faster-whisper soundfile
-          pip install -q --force-reinstall --no-deps torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          python -c "import torch; print(torch.__version__, hasattr(torch.jit, 'script'))"
+          pip install -q --force-reinstall --no-deps torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -c "import torch; print(torch.__version__, hasattr(torch.jit, 'script')); import torchaudio, parler_tts; print('parler ok')"
           mkdir -p ref
           if ! python scripts/show/rattle2/meera_ref.py ref; then
             echo "Parler failed; Kokoro hf_alpha as the reference" && pip install -q "transformers==4.46.3" kokoro && pip install -q --force-reinstall --no-deps torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
@@ -50,7 +50,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
-          python scripts/show/rattle2/voice3.py out ${{ matrix.shard }} 10
+          VOICE_WHO=$(jq -r '.who // empty' scripts/show/rattle2/v3/queue.json) python scripts/show/rattle2/voice3.py out ${{ matrix.shard }} 10
       - uses: actions/upload-artifact@v4
         with: { name: 'voices-${{ matrix.shard }}', path: out/ }
   collect:
