@@ -1,0 +1,1177 @@
+{
+ "film": "tour-p8",
+ "duration": 87.442,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "y01",
+   "text": "And that's exactly what our channel is for. We don't just explain a tool. We build things with you, step by step, and show you why each step matters.",
+   "start": 0.3,
+   "end": 10.951,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.3,
+     "end": 0.5
+    },
+    {
+     "w": "that's",
+     "start": 0.5,
+     "end": 0.84
+    },
+    {
+     "w": "exactly",
+     "start": 0.84,
+     "end": 1.24
+    },
+    {
+     "w": "what",
+     "start": 1.24,
+     "end": 1.7
+    },
+    {
+     "w": "our",
+     "start": 1.7,
+     "end": 1.94
+    },
+    {
+     "w": "channel",
+     "start": 1.94,
+     "end": 2.32
+    },
+    {
+     "w": "is",
+     "start": 2.32,
+     "end": 2.72
+    },
+    {
+     "w": "for.",
+     "start": 2.72,
+     "end": 3.1
+    },
+    {
+     "w": "We",
+     "start": 3.48,
+     "end": 3.62
+    },
+    {
+     "w": "don't",
+     "start": 3.62,
+     "end": 4.0
+    },
+    {
+     "w": "just",
+     "start": 4.0,
+     "end": 4.22
+    },
+    {
+     "w": "explain",
+     "start": 4.22,
+     "end": 4.74
+    },
+    {
+     "w": "a",
+     "start": 4.74,
+     "end": 4.98
+    },
+    {
+     "w": "tool.",
+     "start": 4.98,
+     "end": 5.22
+    },
+    {
+     "w": "We",
+     "start": 5.76,
+     "end": 5.84
+    },
+    {
+     "w": "build",
+     "start": 5.84,
+     "end": 6.2
+    },
+    {
+     "w": "things",
+     "start": 6.2,
+     "end": 6.54
+    },
+    {
+     "w": "with",
+     "start": 6.54,
+     "end": 6.82
+    },
+    {
+     "w": "you,",
+     "start": 6.82,
+     "end": 7.16
+    },
+    {
+     "w": "step",
+     "start": 7.16,
+     "end": 7.66
+    },
+    {
+     "w": "by",
+     "start": 7.66,
+     "end": 7.92
+    },
+    {
+     "w": "step,",
+     "start": 7.92,
+     "end": 8.24
+    },
+    {
+     "w": "and",
+     "start": 8.24,
+     "end": 8.68
+    },
+    {
+     "w": "show",
+     "start": 8.68,
+     "end": 8.94
+    },
+    {
+     "w": "you",
+     "start": 8.94,
+     "end": 9.14
+    },
+    {
+     "w": "why",
+     "start": 9.14,
+     "end": 9.48
+    },
+    {
+     "w": "each",
+     "start": 9.48,
+     "end": 9.86
+    },
+    {
+     "w": "step",
+     "start": 9.86,
+     "end": 10.16
+    },
+    {
+     "w": "matters.",
+     "start": 10.16,
+     "end": 10.62
+    }
+   ]
+  },
+  {
+   "id": "y02",
+   "text": "If you want to build and ship agents on Microsoft Azure, there's our AI-103 course.",
+   "start": 11.351,
+   "end": 17.683,
+   "words": [
+    {
+     "w": "If",
+     "start": 11.351,
+     "end": 11.531
+    },
+    {
+     "w": "you",
+     "start": 11.531,
+     "end": 11.671
+    },
+    {
+     "w": "want",
+     "start": 11.671,
+     "end": 11.851
+    },
+    {
+     "w": "to",
+     "start": 11.851,
+     "end": 12.051
+    },
+    {
+     "w": "build",
+     "start": 12.051,
+     "end": 12.351
+    },
+    {
+     "w": "and",
+     "start": 12.351,
+     "end": 12.891
+    },
+    {
+     "w": "ship",
+     "start": 12.891,
+     "end": 13.151
+    },
+    {
+     "w": "agents",
+     "start": 13.151,
+     "end": 13.631
+    },
+    {
+     "w": "on",
+     "start": 13.631,
+     "end": 13.991
+    },
+    {
+     "w": "Microsoft",
+     "start": 13.991,
+     "end": 14.511
+    },
+    {
+     "w": "Azure,",
+     "start": 14.511,
+     "end": 15.051
+    },
+    {
+     "w": "there's",
+     "start": 15.591,
+     "end": 15.831
+    },
+    {
+     "w": "our",
+     "start": 15.831,
+     "end": 16.011
+    },
+    {
+     "w": "AI-103",
+     "start": 16.055,
+     "end": 16.451
+    },
+    {
+     "w": "course.",
+     "start": 16.891,
+     "end": 17.331
+    }
+   ]
+  },
+  {
+   "id": "y03",
+   "text": "If you'd rather build agents with very little code, in Copilot Studio, there's AB-620.",
+   "start": 18.083,
+   "end": 24.522,
+   "words": [
+    {
+     "w": "If",
+     "start": 18.083,
+     "end": 18.303
+    },
+    {
+     "w": "you'd",
+     "start": 18.303,
+     "end": 18.663
+    },
+    {
+     "w": "rather",
+     "start": 18.663,
+     "end": 18.863
+    },
+    {
+     "w": "build",
+     "start": 18.863,
+     "end": 19.263
+    },
+    {
+     "w": "agents",
+     "start": 19.263,
+     "end": 19.703
+    },
+    {
+     "w": "with",
+     "start": 19.703,
+     "end": 20.063
+    },
+    {
+     "w": "very",
+     "start": 20.063,
+     "end": 20.363
+    },
+    {
+     "w": "little",
+     "start": 20.363,
+     "end": 20.563
+    },
+    {
+     "w": "code,",
+     "start": 20.563,
+     "end": 21.043
+    },
+    {
+     "w": "in",
+     "start": 21.423,
+     "end": 21.543
+    },
+    {
+     "w": "Copilot",
+     "start": 21.543,
+     "end": 22.043
+    },
+    {
+     "w": "Studio,",
+     "start": 22.043,
+     "end": 22.423
+    },
+    {
+     "w": "there's",
+     "start": 23.103,
+     "end": 23.303
+    },
+    {
+     "w": "AB-620.",
+     "start": 23.364,
+     "end": 23.912
+    }
+   ]
+  },
+  {
+   "id": "y04",
+   "text": "When one agent isn't enough, AI-500 shows you how teams of agents work together, safely.",
+   "start": 24.922,
+   "end": 31.708,
+   "words": [
+    {
+     "w": "When",
+     "start": 24.922,
+     "end": 25.122
+    },
+    {
+     "w": "one",
+     "start": 25.122,
+     "end": 25.422
+    },
+    {
+     "w": "agent",
+     "start": 25.422,
+     "end": 25.782
+    },
+    {
+     "w": "isn't",
+     "start": 25.782,
+     "end": 26.262
+    },
+    {
+     "w": "enough,",
+     "start": 26.262,
+     "end": 26.602
+    },
+    {
+     "w": "AI-500",
+     "start": 27.002,
+     "end": 27.862
+    },
+    {
+     "w": "shows",
+     "start": 27.862,
+     "end": 28.362
+    },
+    {
+     "w": "you",
+     "start": 28.362,
+     "end": 28.622
+    },
+    {
+     "w": "how",
+     "start": 28.622,
+     "end": 28.842
+    },
+    {
+     "w": "teams",
+     "start": 28.842,
+     "end": 29.222
+    },
+    {
+     "w": "of",
+     "start": 29.222,
+     "end": 29.362
+    },
+    {
+     "w": "agents",
+     "start": 29.362,
+     "end": 29.742
+    },
+    {
+     "w": "work",
+     "start": 29.742,
+     "end": 30.102
+    },
+    {
+     "w": "together,",
+     "start": 30.102,
+     "end": 30.622
+    },
+    {
+     "w": "safely.",
+     "start": 31.022,
+     "end": 31.322
+    }
+   ]
+  },
+  {
+   "id": "y05",
+   "text": "There's a course where agents run a small business from end to end, with Microsoft Foundry and Claude, and another that takes engineers from prompts all the way to agents.",
+   "start": 32.108,
+   "end": 42.445,
+   "words": [
+    {
+     "w": "There's",
+     "start": 32.108,
+     "end": 32.348
+    },
+    {
+     "w": "a",
+     "start": 32.348,
+     "end": 32.448
+    },
+    {
+     "w": "course",
+     "start": 32.448,
+     "end": 32.708
+    },
+    {
+     "w": "where",
+     "start": 32.708,
+     "end": 33.208
+    },
+    {
+     "w": "agents",
+     "start": 33.208,
+     "end": 33.528
+    },
+    {
+     "w": "run",
+     "start": 33.528,
+     "end": 33.788
+    },
+    {
+     "w": "a",
+     "start": 33.788,
+     "end": 33.928
+    },
+    {
+     "w": "small",
+     "start": 33.928,
+     "end": 34.208
+    },
+    {
+     "w": "business",
+     "start": 34.208,
+     "end": 34.628
+    },
+    {
+     "w": "from",
+     "start": 34.628,
+     "end": 35.068
+    },
+    {
+     "w": "end",
+     "start": 35.068,
+     "end": 35.408
+    },
+    {
+     "w": "to",
+     "start": 35.408,
+     "end": 35.688
+    },
+    {
+     "w": "end,",
+     "start": 35.688,
+     "end": 36.008
+    },
+    {
+     "w": "with",
+     "start": 36.008,
+     "end": 36.488
+    },
+    {
+     "w": "Microsoft",
+     "start": 36.488,
+     "end": 36.968
+    },
+    {
+     "w": "Foundry",
+     "start": 36.968,
+     "end": 37.468
+    },
+    {
+     "w": "and",
+     "start": 37.468,
+     "end": 37.648
+    },
+    {
+     "w": "Claude,",
+     "start": 37.648,
+     "end": 37.928
+    },
+    {
+     "w": "and",
+     "start": 37.928,
+     "end": 38.508
+    },
+    {
+     "w": "another",
+     "start": 38.508,
+     "end": 38.828
+    },
+    {
+     "w": "that",
+     "start": 38.828,
+     "end": 39.348
+    },
+    {
+     "w": "takes",
+     "start": 39.348,
+     "end": 39.628
+    },
+    {
+     "w": "engineers",
+     "start": 39.628,
+     "end": 40.088
+    },
+    {
+     "w": "from",
+     "start": 40.088,
+     "end": 40.428
+    },
+    {
+     "w": "prompts",
+     "start": 40.428,
+     "end": 40.808
+    },
+    {
+     "w": "all",
+     "start": 40.808,
+     "end": 41.168
+    },
+    {
+     "w": "the",
+     "start": 41.168,
+     "end": 41.328
+    },
+    {
+     "w": "way",
+     "start": 41.328,
+     "end": 41.468
+    },
+    {
+     "w": "to",
+     "start": 41.468,
+     "end": 41.668
+    },
+    {
+     "w": "agents.",
+     "start": 41.668,
+     "end": 42.028
+    }
+   ]
+  },
+  {
+   "id": "y06",
+   "text": "And for leaders who don't code at all, there are short courses on AI foundations, strategy, and governance.",
+   "start": 42.845,
+   "end": 50.048,
+   "words": [
+    {
+     "w": "And",
+     "start": 42.845,
+     "end": 43.005
+    },
+    {
+     "w": "for",
+     "start": 43.005,
+     "end": 43.185
+    },
+    {
+     "w": "leaders",
+     "start": 43.185,
+     "end": 43.545
+    },
+    {
+     "w": "who",
+     "start": 43.545,
+     "end": 43.905
+    },
+    {
+     "w": "don't",
+     "start": 43.905,
+     "end": 44.325
+    },
+    {
+     "w": "code",
+     "start": 44.325,
+     "end": 44.605
+    },
+    {
+     "w": "at",
+     "start": 44.605,
+     "end": 44.765
+    },
+    {
+     "w": "all,",
+     "start": 44.765,
+     "end": 45.145
+    },
+    {
+     "w": "there",
+     "start": 45.625,
+     "end": 45.705
+    },
+    {
+     "w": "are",
+     "start": 45.705,
+     "end": 45.845
+    },
+    {
+     "w": "short",
+     "start": 45.845,
+     "end": 46.125
+    },
+    {
+     "w": "courses",
+     "start": 46.125,
+     "end": 46.605
+    },
+    {
+     "w": "on",
+     "start": 46.605,
+     "end": 46.925
+    },
+    {
+     "w": "AI",
+     "start": 46.925,
+     "end": 47.265
+    },
+    {
+     "w": "foundations,",
+     "start": 47.265,
+     "end": 47.845
+    },
+    {
+     "w": "strategy,",
+     "start": 48.425,
+     "end": 48.705
+    },
+    {
+     "w": "and",
+     "start": 48.705,
+     "end": 49.285
+    },
+    {
+     "w": "governance.",
+     "start": 49.285,
+     "end": 49.625
+    }
+   ]
+  },
+  {
+   "id": "y07",
+   "text": "We're building towards roles like the forward deployed engineer. The person who sits with a team, understands their work, and builds the agents that carry it.",
+   "start": 50.448,
+   "end": 61.831,
+   "words": [
+    {
+     "w": "We're",
+     "start": 50.448,
+     "end": 50.688
+    },
+    {
+     "w": "building",
+     "start": 50.688,
+     "end": 51.108
+    },
+    {
+     "w": "towards",
+     "start": 51.108,
+     "end": 51.548
+    },
+    {
+     "w": "roles",
+     "start": 51.548,
+     "end": 52.088
+    },
+    {
+     "w": "like",
+     "start": 52.088,
+     "end": 52.788
+    },
+    {
+     "w": "the",
+     "start": 52.788,
+     "end": 52.988
+    },
+    {
+     "w": "forward",
+     "start": 52.988,
+     "end": 53.328
+    },
+    {
+     "w": "deployed",
+     "start": 53.328,
+     "end": 53.788
+    },
+    {
+     "w": "engineer.",
+     "start": 53.788,
+     "end": 54.448
+    },
+    {
+     "w": "The",
+     "start": 55.548,
+     "end": 55.668
+    },
+    {
+     "w": "person",
+     "start": 55.668,
+     "end": 55.968
+    },
+    {
+     "w": "who",
+     "start": 55.968,
+     "end": 56.268
+    },
+    {
+     "w": "sits",
+     "start": 56.268,
+     "end": 56.528
+    },
+    {
+     "w": "with",
+     "start": 56.528,
+     "end": 56.768
+    },
+    {
+     "w": "a",
+     "start": 56.768,
+     "end": 56.908
+    },
+    {
+     "w": "team,",
+     "start": 56.908,
+     "end": 57.268
+    },
+    {
+     "w": "understands",
+     "start": 57.268,
+     "end": 58.348
+    },
+    {
+     "w": "their",
+     "start": 58.348,
+     "end": 58.688
+    },
+    {
+     "w": "work,",
+     "start": 58.688,
+     "end": 59.048
+    },
+    {
+     "w": "and",
+     "start": 59.048,
+     "end": 59.708
+    },
+    {
+     "w": "builds",
+     "start": 59.708,
+     "end": 60.008
+    },
+    {
+     "w": "the",
+     "start": 60.008,
+     "end": 60.288
+    },
+    {
+     "w": "agents",
+     "start": 60.288,
+     "end": 60.728
+    },
+    {
+     "w": "that",
+     "start": 60.728,
+     "end": 61.088
+    },
+    {
+     "w": "carry",
+     "start": 61.088,
+     "end": 61.408
+    },
+    {
+     "w": "it.",
+     "start": 61.408,
+     "end": 61.688
+    }
+   ]
+  },
+  {
+   "id": "y08",
+   "text": "And if there's something you want us to teach, tell us in the comments. If it helps you, we'll build it for you.",
+   "start": 62.231,
+   "end": 69.034,
+   "words": [
+    {
+     "w": "And",
+     "start": 62.231,
+     "end": 62.391
+    },
+    {
+     "w": "if",
+     "start": 62.391,
+     "end": 62.551
+    },
+    {
+     "w": "there's",
+     "start": 62.551,
+     "end": 62.871
+    },
+    {
+     "w": "something",
+     "start": 62.871,
+     "end": 63.131
+    },
+    {
+     "w": "you",
+     "start": 63.131,
+     "end": 63.431
+    },
+    {
+     "w": "want",
+     "start": 63.431,
+     "end": 63.711
+    },
+    {
+     "w": "us",
+     "start": 63.711,
+     "end": 63.911
+    },
+    {
+     "w": "to",
+     "start": 63.911,
+     "end": 64.171
+    },
+    {
+     "w": "teach,",
+     "start": 64.171,
+     "end": 64.511
+    },
+    {
+     "w": "tell",
+     "start": 65.031,
+     "end": 65.051
+    },
+    {
+     "w": "us",
+     "start": 65.051,
+     "end": 65.231
+    },
+    {
+     "w": "in",
+     "start": 65.231,
+     "end": 65.391
+    },
+    {
+     "w": "the",
+     "start": 65.391,
+     "end": 65.531
+    },
+    {
+     "w": "comments.",
+     "start": 65.531,
+     "end": 65.891
+    },
+    {
+     "w": "If",
+     "start": 66.391,
+     "end": 66.571
+    },
+    {
+     "w": "it",
+     "start": 66.571,
+     "end": 66.711
+    },
+    {
+     "w": "helps",
+     "start": 66.711,
+     "end": 67.031
+    },
+    {
+     "w": "you,",
+     "start": 67.031,
+     "end": 67.391
+    },
+    {
+     "w": "we'll",
+     "start": 67.711,
+     "end": 68.031
+    },
+    {
+     "w": "build",
+     "start": 68.031,
+     "end": 68.251
+    },
+    {
+     "w": "it",
+     "start": 68.251,
+     "end": 68.431
+    },
+    {
+     "w": "for",
+     "start": 68.431,
+     "end": 68.651
+    },
+    {
+     "w": "you.",
+     "start": 68.651,
+     "end": 68.891
+    }
+   ]
+  },
+  {
+   "id": "y09",
+   "text": "So here's my one ask. Don't just learn the next tool. Put your head down, understand agents, and let them carry the work, so you can carry your life.",
+   "start": 69.434,
+   "end": 78.763,
+   "words": [
+    {
+     "w": "So",
+     "start": 69.434,
+     "end": 69.614
+    },
+    {
+     "w": "here's",
+     "start": 69.614,
+     "end": 69.994
+    },
+    {
+     "w": "my",
+     "start": 69.994,
+     "end": 70.094
+    },
+    {
+     "w": "one",
+     "start": 70.094,
+     "end": 70.334
+    },
+    {
+     "w": "ask.",
+     "start": 70.334,
+     "end": 70.674
+    },
+    {
+     "w": "Don't",
+     "start": 71.094,
+     "end": 71.414
+    },
+    {
+     "w": "just",
+     "start": 71.414,
+     "end": 71.574
+    },
+    {
+     "w": "learn",
+     "start": 71.574,
+     "end": 71.874
+    },
+    {
+     "w": "the",
+     "start": 71.874,
+     "end": 72.094
+    },
+    {
+     "w": "next",
+     "start": 72.094,
+     "end": 72.334
+    },
+    {
+     "w": "tool.",
+     "start": 72.334,
+     "end": 72.714
+    },
+    {
+     "w": "Put",
+     "start": 73.134,
+     "end": 73.254
+    },
+    {
+     "w": "your",
+     "start": 73.254,
+     "end": 73.454
+    },
+    {
+     "w": "head",
+     "start": 73.454,
+     "end": 73.654
+    },
+    {
+     "w": "down,",
+     "start": 73.654,
+     "end": 74.034
+    },
+    {
+     "w": "understand",
+     "start": 74.494,
+     "end": 74.854
+    },
+    {
+     "w": "agents,",
+     "start": 74.854,
+     "end": 75.334
+    },
+    {
+     "w": "and",
+     "start": 75.334,
+     "end": 75.874
+    },
+    {
+     "w": "let",
+     "start": 75.874,
+     "end": 76.054
+    },
+    {
+     "w": "them",
+     "start": 76.054,
+     "end": 76.294
+    },
+    {
+     "w": "carry",
+     "start": 76.294,
+     "end": 76.554
+    },
+    {
+     "w": "the",
+     "start": 76.554,
+     "end": 76.754
+    },
+    {
+     "w": "work,",
+     "start": 76.754,
+     "end": 77.034
+    },
+    {
+     "w": "so",
+     "start": 77.034,
+     "end": 77.394
+    },
+    {
+     "w": "you",
+     "start": 77.394,
+     "end": 77.614
+    },
+    {
+     "w": "can",
+     "start": 77.614,
+     "end": 77.814
+    },
+    {
+     "w": "carry",
+     "start": 77.814,
+     "end": 78.094
+    },
+    {
+     "w": "your",
+     "start": 78.094,
+     "end": 78.274
+    },
+    {
+     "w": "life.",
+     "start": 78.274,
+     "end": 78.534
+    }
+   ]
+  },
+  {
+   "id": "y10",
+   "text": "The full course is waiting in our playlist. And visit our website for more updates. I'll see you inside.",
+   "start": 79.163,
+   "end": 86.542,
+   "words": [
+    {
+     "w": "The",
+     "start": 79.163,
+     "end": 79.363
+    },
+    {
+     "w": "full",
+     "start": 79.363,
+     "end": 79.623
+    },
+    {
+     "w": "course",
+     "start": 79.623,
+     "end": 80.043
+    },
+    {
+     "w": "is",
+     "start": 80.043,
+     "end": 80.323
+    },
+    {
+     "w": "waiting",
+     "start": 80.323,
+     "end": 80.683
+    },
+    {
+     "w": "in",
+     "start": 80.683,
+     "end": 81.103
+    },
+    {
+     "w": "our",
+     "start": 81.103,
+     "end": 81.283
+    },
+    {
+     "w": "playlist.",
+     "start": 81.283,
+     "end": 81.663
+    },
+    {
+     "w": "And",
+     "start": 82.343,
+     "end": 82.663
+    },
+    {
+     "w": "visit",
+     "start": 82.663,
+     "end": 82.923
+    },
+    {
+     "w": "our",
+     "start": 82.923,
+     "end": 83.143
+    },
+    {
+     "w": "website",
+     "start": 83.143,
+     "end": 83.543
+    },
+    {
+     "w": "for",
+     "start": 83.543,
+     "end": 83.963
+    },
+    {
+     "w": "more",
+     "start": 83.963,
+     "end": 84.203
+    },
+    {
+     "w": "updates.",
+     "start": 84.203,
+     "end": 84.683
+    },
+    {
+     "w": "I'll",
+     "start": 85.323,
+     "end": 85.503
+    },
+    {
+     "w": "see",
+     "start": 85.503,
+     "end": 85.663
+    },
+    {
+     "w": "you",
+     "start": 85.663,
+     "end": 85.843
+    },
+    {
+     "w": "inside.",
+     "start": 85.843,
+     "end": 86.283
+    }
+   ]
+  }
+ ]
+}
