@@ -348,7 +348,7 @@ def insert(c, t, k, i, scene):
         if i == 38:
             label(c, "AnTT  -  a proof assistant", W / 2, 200, 48, WHITE, TEAL, pop(t, wt(38, "assistant") - 0.3), 30, "fredoka", 700)
         if i == 40:
-            n = eo(prog(t, wt(40, "230") - 0.4, 1.8))
+            n = eo(prog(t, wt(40, "two") - 0.4, 1.8))
             if n > 0:
                 card(c, W / 2 - 400, 380, 800, 290, min(1, n * 3), 0xFFFFFFFF, 34)
                 text(c, f"{int(230000 * n):,}+", W / 2, 540, 130, VIOLET, min(1, n * 3), "fredoka", 700)
@@ -358,7 +358,7 @@ def insert(c, t, k, i, scene):
     elif scene == "chip":
         bg(c, "chip", k, 1.0, 1.12, 0.5, 0.5)
         if i == 41:
-            label(c, "x86 processor, as maths", W / 2, 190, 50, WHITE, VIOLET, pop(t, wt(41, "x86") - 0.3), 30, "fredoka", 700)
+            label(c, "x86 processor, as maths", W / 2, 190, 50, WHITE, VIOLET, pop(t, wt(41, "eighty") - 0.3), 30, "fredoka", 700)
         if i == 43:
             u = clamp((t - wt(43, "source") + 0.3) / 3.4)
             sx, sy = lerp(300, 1500, u), lerp(220, 820, u)
@@ -488,7 +488,7 @@ def laptop_overlay(c, t, i):
         steps = ["step 1   follows rule 4", "step 2   follows rule 1", "step 3   follows rule 7", "step 4   follows rule 2", "step 5   follows rule 3"]
 
         def draw(x0, y0, x1, y1):
-            t0 = L(26) + 1.0 if i == 26 else L(i) + 0.4
+            t0 = L(26) + 1.0 if i == 26 else (L(i) + 0.4 if i == 28 else L(i) - 4.0)
             for j, s in enumerate(steps):
                 a = prog(t, t0 + j * 0.6, 0.3)
                 y = y0 + 70 + j * 78
