@@ -61,6 +61,16 @@ tr = FluxTransformer2DModel.from_single_file(gguf, quantization_config=GGUFQuant
 # The VAE runs in full precision on GPU 1: in half precision it overflowed and the first test came out black.
 vae = AutoencoderKL.from_pretrained(base, subfolder="vae", torch_dtype=torch.float32).to(enc_dev)
 vae.enable_tiling()
+# In half precision some values overflow and the picture turns black (first two tries). Cap every block's output,
+# the same guard other FLUX tools use on older graphics cards.
+def _cap(mod, inp, out):
+    f = lambda o: torch.nan_to_num(o, nan=0.0, posinf=65504.0, neginf=-65504.0) if torch.is_tensor(o) and o.dtype == torch.float16 else o
+    return tuple(f(o) for o in out) if isinstance(out, tuple) else f(out)
+def guard(model):
+    for b in list(model.transformer_blocks) + list(model.single_transformer_blocks):
+        b.register_forward_hook(_cap)
+if dtype == torch.float16:
+    guard(tr)
 # The pipeline itself holds only the image model on GPU 0; the VAE is used by hand below.
 pipe = FluxKontextPipeline(scheduler=sched, text_encoder=None, tokenizer=None, text_encoder_2=None, tokenizer_2=None,
                            vae=None, transformer=tr)
@@ -97,4 +107,29 @@ for k, (pe, ppe) in emb.items():
     torch.cuda.empty_cache()
     json.dump({"gpus": gpus, "dtype": str(dtype), "model": "FLUX.1 Kontext dev (Q6_K GGUF), 28 steps, guidance 2.5",
                "marks_seconds_from_start": T, "draws": draws}, open(os.path.join(out, "timings.json"), "w"), indent=1)
+# Comparison: the studio scene once more with the image model in bfloat16 (slower on this card, but no overflow).
+try:
+    del pipe, tr; gc.collect(); torch.cuda.empty_cache()
+    tr = FluxTransformer2DModel.from_single_file(gguf, quantization_config=GGUFQuantizationConfig(compute_dtype=torch.bfloat16),
+                                                 torch_dtype=torch.bfloat16, config=cfg, subfolder="transformer").to("cuda:0")
+    pipe = FluxKontextPipeline(scheduler=sched, text_encoder=None, tokenizer=None, text_encoder_2=None, tokenizer_2=None,
+                               vae=None, transformer=tr)
+    mark("reloaded image model in bfloat16")
+    pe, ppe = emb["podcast-studio"]
+    s = time.time(); H, W = 752, 1392
+    lat = pipe(image=REF_LAT.to(torch.bfloat16), prompt_embeds=pe.to(torch.bfloat16), pooled_prompt_embeds=ppe.to(torch.bfloat16),
+               height=H, width=W, num_inference_steps=28, guidance_scale=2.5, generator=torch.Generator("cpu").manual_seed(7),
+               output_type="latent", _auto_resize=False).images
+    print("bf16 output latents nan:", bool(torch.isnan(lat).any()), flush=True)
+    lat = pipe._unpack_latents(lat, H, W, pipe.vae_scale_factor).to(enc_dev, torch.float32)
+    lat = lat / vae.config.scaling_factor + vae.config.shift_factor
+    with torch.no_grad():
+        img = pipe.image_processor.postprocess(vae.decode(lat).sample, output_type="pil")[0]
+    secs = round(time.time() - s, 1)
+    img.save(os.path.join(out, "pair-podcast-studio-bf16.png"))
+    draws.append({"file": "pair-podcast-studio-bf16.png", "seconds": secs})
+    mark(f"drew pair-podcast-studio-bf16.png in {secs}s")
+    json.dump({"gpus": gpus, "draws": draws, "marks_seconds_from_start": T}, open(os.path.join(out, "timings.json"), "w"), indent=1)
+except Exception as e:
+    print("bf16 comparison failed:", repr(e)[:500], flush=True)
 print(json.dumps(T), flush=True)
