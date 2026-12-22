@@ -1,0 +1,23 @@
+{
+ "film": "ai901-reel-v2",
+ "narration": "336976460df283c7",
+ "lines": 7,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "d01": 1,
+  "d02": 2,
+  "d03": 1,
+  "d04": 1,
+  "d05": 1,
+  "d06": 1,
+  "x99": 1
+ },
+ "imperfect": []
+}
