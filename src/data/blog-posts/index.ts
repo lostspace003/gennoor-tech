@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'ai-productivity-gains-managers-prove-value',
+    title: 'How Managers Can Prove AI Value in the Right Workflows First',
+    excerpt: 'Anthropic’s latest data suggests AI is lifting output first in AI-exposed industries. Learn where managers should test and measure gains first.',
+    tldr: 'Anthropic’s December 2026 Economic Index updates suggest the clearest near-term AI signal is faster labor productivity growth in industries already exposed to AI, not broad job loss or wage change. For managers, that shifts the focus from replacement debates to practical proof: identify AI-heavy workflows, measure output per hour and cycle time, and avoid assuming financial return or causation the report does not establish.',
+    author: 'Gennoor Tech',
+    date: '2026-12-22',
+    readTime: '8 min read',
+    category: 'AI Strategy',
+    tags: ['AI Strategy', 'Enterprise AI', 'Future of Work', 'Workforce Transformation', 'AI Jobs', 'C-Suite'],
+    hashtags: ['#AIProductivity', '#AIStrategy', '#FutureOfWork', '#EnterpriseAI', '#WorkforceTransformation'],
+    coverColor: '#2F3A2E',
+    icon: '📈',
+  },
+  {
     slug: 'gpt-live-1-2-video-ai-watch-vs-act',
     title: 'GPT-Live-1.2 for Business: Where Live Video AI Should Watch, Suggest, or Act',
     excerpt: 'Learn what GPT-Live-1.2 means for business teams and how to set clear rules for read-only use, recommendations, and actions in live voice and video workflows.',
@@ -1459,6 +1473,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'ai-productivity-gains-managers-prove-value': () => import('./content/ai-productivity-gains-managers-prove-value'),
   'gpt-live-1-2-video-ai-watch-vs-act': () => import('./content/gpt-live-1-2-video-ai-watch-vs-act'),
   'skydive-boundaries-checklist-ai-actions': () => import('./content/skydive-boundaries-checklist-ai-actions'),
   'ab-620-exam-update-study-guide': () => import('./content/ab-620-exam-update-study-guide'),
