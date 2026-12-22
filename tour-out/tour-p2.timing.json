@@ -1,0 +1,823 @@
+{
+ "film": "tour-p2",
+ "duration": 60.275,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "t01",
+   "text": "But first, let's be honest about how most of us learn technology today.",
+   "start": 0.3,
+   "end": 5.406,
+   "words": [
+    {
+     "w": "But",
+     "start": 0.3,
+     "end": 0.48
+    },
+    {
+     "w": "first,",
+     "start": 0.48,
+     "end": 0.82
+    },
+    {
+     "w": "let's",
+     "start": 1.32,
+     "end": 1.64
+    },
+    {
+     "w": "be",
+     "start": 1.64,
+     "end": 1.78
+    },
+    {
+     "w": "honest",
+     "start": 1.78,
+     "end": 2.14
+    },
+    {
+     "w": "about",
+     "start": 2.14,
+     "end": 2.6
+    },
+    {
+     "w": "how",
+     "start": 2.6,
+     "end": 3.02
+    },
+    {
+     "w": "most",
+     "start": 3.02,
+     "end": 3.44
+    },
+    {
+     "w": "of",
+     "start": 3.44,
+     "end": 3.68
+    },
+    {
+     "w": "us",
+     "start": 3.68,
+     "end": 3.88
+    },
+    {
+     "w": "learn",
+     "start": 3.88,
+     "end": 4.16
+    },
+    {
+     "w": "technology",
+     "start": 4.16,
+     "end": 4.68
+    },
+    {
+     "w": "today.",
+     "start": 4.68,
+     "end": 5.18
+    }
+   ]
+  },
+  {
+   "id": "t02",
+   "text": "We pick a tool, we learn where its buttons are, and we feel ready. Then a few months later, the tool changes, or something new replaces it.",
+   "start": 5.806,
+   "end": 15.71,
+   "words": [
+    {
+     "w": "We",
+     "start": 5.806,
+     "end": 5.986
+    },
+    {
+     "w": "pick",
+     "start": 5.986,
+     "end": 6.266
+    },
+    {
+     "w": "a",
+     "start": 6.266,
+     "end": 6.526
+    },
+    {
+     "w": "tool,",
+     "start": 6.526,
+     "end": 6.806
+    },
+    {
+     "w": "we",
+     "start": 7.386,
+     "end": 7.446
+    },
+    {
+     "w": "learn",
+     "start": 7.446,
+     "end": 7.706
+    },
+    {
+     "w": "where",
+     "start": 7.706,
+     "end": 8.006
+    },
+    {
+     "w": "its",
+     "start": 8.006,
+     "end": 8.186
+    },
+    {
+     "w": "buttons",
+     "start": 8.186,
+     "end": 8.486
+    },
+    {
+     "w": "are,",
+     "start": 8.486,
+     "end": 8.966
+    },
+    {
+     "w": "and",
+     "start": 8.966,
+     "end": 9.426
+    },
+    {
+     "w": "we",
+     "start": 9.426,
+     "end": 9.586
+    },
+    {
+     "w": "feel",
+     "start": 9.586,
+     "end": 9.866
+    },
+    {
+     "w": "ready.",
+     "start": 9.866,
+     "end": 10.286
+    },
+    {
+     "w": "Then",
+     "start": 11.086,
+     "end": 11.166
+    },
+    {
+     "w": "a",
+     "start": 11.166,
+     "end": 11.446
+    },
+    {
+     "w": "few",
+     "start": 11.446,
+     "end": 11.666
+    },
+    {
+     "w": "months",
+     "start": 11.666,
+     "end": 11.906
+    },
+    {
+     "w": "later,",
+     "start": 11.906,
+     "end": 12.386
+    },
+    {
+     "w": "the",
+     "start": 12.386,
+     "end": 12.666
+    },
+    {
+     "w": "tool",
+     "start": 12.666,
+     "end": 12.966
+    },
+    {
+     "w": "changes,",
+     "start": 12.966,
+     "end": 13.386
+    },
+    {
+     "w": "or",
+     "start": 13.386,
+     "end": 14.006
+    },
+    {
+     "w": "something",
+     "start": 14.006,
+     "end": 14.386
+    },
+    {
+     "w": "new",
+     "start": 14.386,
+     "end": 14.726
+    },
+    {
+     "w": "replaces",
+     "start": 14.726,
+     "end": 15.226
+    },
+    {
+     "w": "it.",
+     "start": 15.226,
+     "end": 15.546
+    }
+   ]
+  },
+  {
+   "id": "t03",
+   "text": "So we start again. New tool, new buttons, new certificate. And the book knowledge we worked so hard for slowly goes out of date.",
+   "start": 16.11,
+   "end": 25.07,
+   "words": [
+    {
+     "w": "So",
+     "start": 16.11,
+     "end": 16.27
+    },
+    {
+     "w": "we",
+     "start": 16.27,
+     "end": 16.41
+    },
+    {
+     "w": "start",
+     "start": 16.41,
+     "end": 16.67
+    },
+    {
+     "w": "again.",
+     "start": 16.67,
+     "end": 17.01
+    },
+    {
+     "w": "New",
+     "start": 17.59,
+     "end": 17.69
+    },
+    {
+     "w": "tool,",
+     "start": 17.69,
+     "end": 17.99
+    },
+    {
+     "w": "new",
+     "start": 18.37,
+     "end": 18.57
+    },
+    {
+     "w": "buttons,",
+     "start": 18.57,
+     "end": 18.95
+    },
+    {
+     "w": "new",
+     "start": 19.45,
+     "end": 19.65
+    },
+    {
+     "w": "certificate.",
+     "start": 19.65,
+     "end": 20.15
+    },
+    {
+     "w": "And",
+     "start": 20.63,
+     "end": 20.85
+    },
+    {
+     "w": "the",
+     "start": 20.85,
+     "end": 20.97
+    },
+    {
+     "w": "book",
+     "start": 20.97,
+     "end": 21.21
+    },
+    {
+     "w": "knowledge",
+     "start": 21.21,
+     "end": 21.57
+    },
+    {
+     "w": "we",
+     "start": 21.57,
+     "end": 21.85
+    },
+    {
+     "w": "worked",
+     "start": 21.85,
+     "end": 22.17
+    },
+    {
+     "w": "so",
+     "start": 22.17,
+     "end": 22.51
+    },
+    {
+     "w": "hard",
+     "start": 22.51,
+     "end": 22.85
+    },
+    {
+     "w": "for",
+     "start": 22.85,
+     "end": 23.27
+    },
+    {
+     "w": "slowly",
+     "start": 23.27,
+     "end": 23.75
+    },
+    {
+     "w": "goes",
+     "start": 23.75,
+     "end": 24.19
+    },
+    {
+     "w": "out",
+     "start": 24.19,
+     "end": 24.51
+    },
+    {
+     "w": "of",
+     "start": 24.51,
+     "end": 24.67
+    },
+    {
+     "w": "date.",
+     "start": 24.67,
+     "end": 24.85
+    }
+   ]
+  },
+  {
+   "id": "t04",
+   "text": "Someone put it very well recently. The next big businesses won't sell a tool. They'll sell the work, done.",
+   "start": 25.47,
+   "end": 33.909,
+   "words": [
+    {
+     "w": "Someone",
+     "start": 25.47,
+     "end": 25.95
+    },
+    {
+     "w": "put",
+     "start": 25.95,
+     "end": 26.19
+    },
+    {
+     "w": "it",
+     "start": 26.19,
+     "end": 26.35
+    },
+    {
+     "w": "very",
+     "start": 26.35,
+     "end": 26.65
+    },
+    {
+     "w": "well",
+     "start": 26.65,
+     "end": 26.95
+    },
+    {
+     "w": "recently.",
+     "start": 26.95,
+     "end": 27.35
+    },
+    {
+     "w": "The",
+     "start": 28.01,
+     "end": 28.23
+    },
+    {
+     "w": "next",
+     "start": 28.23,
+     "end": 28.55
+    },
+    {
+     "w": "big",
+     "start": 28.55,
+     "end": 28.79
+    },
+    {
+     "w": "businesses",
+     "start": 28.79,
+     "end": 29.29
+    },
+    {
+     "w": "won't",
+     "start": 29.29,
+     "end": 30.17
+    },
+    {
+     "w": "sell",
+     "start": 30.17,
+     "end": 30.39
+    },
+    {
+     "w": "a",
+     "start": 30.39,
+     "end": 30.55
+    },
+    {
+     "w": "tool.",
+     "start": 30.55,
+     "end": 30.87
+    },
+    {
+     "w": "They'll",
+     "start": 31.83,
+     "end": 32.07
+    },
+    {
+     "w": "sell",
+     "start": 32.07,
+     "end": 32.23
+    },
+    {
+     "w": "the",
+     "start": 32.23,
+     "end": 32.43
+    },
+    {
+     "w": "work,",
+     "start": 32.43,
+     "end": 32.81
+    },
+    {
+     "w": "done.",
+     "start": 33.33,
+     "end": 33.65
+    }
+   ]
+  },
+  {
+   "id": "t05",
+   "text": "And that's the shift. A tool helps you do a task. An agent does the task, and you decide what's worth doing.",
+   "start": 34.309,
+   "end": 42.761,
+   "words": [
+    {
+     "w": "And",
+     "start": 34.309,
+     "end": 34.529
+    },
+    {
+     "w": "that's",
+     "start": 34.529,
+     "end": 34.909
+    },
+    {
+     "w": "the",
+     "start": 34.909,
+     "end": 35.109
+    },
+    {
+     "w": "shift.",
+     "start": 35.109,
+     "end": 35.429
+    },
+    {
+     "w": "A",
+     "start": 36.069,
+     "end": 36.169
+    },
+    {
+     "w": "tool",
+     "start": 36.169,
+     "end": 36.549
+    },
+    {
+     "w": "helps",
+     "start": 36.549,
+     "end": 37.049
+    },
+    {
+     "w": "you",
+     "start": 37.049,
+     "end": 37.309
+    },
+    {
+     "w": "do",
+     "start": 37.309,
+     "end": 37.509
+    },
+    {
+     "w": "a",
+     "start": 37.509,
+     "end": 37.749
+    },
+    {
+     "w": "task.",
+     "start": 37.749,
+     "end": 38.129
+    },
+    {
+     "w": "An",
+     "start": 38.789,
+     "end": 38.909
+    },
+    {
+     "w": "agent",
+     "start": 38.909,
+     "end": 39.309
+    },
+    {
+     "w": "does",
+     "start": 39.309,
+     "end": 39.769
+    },
+    {
+     "w": "the",
+     "start": 39.769,
+     "end": 40.009
+    },
+    {
+     "w": "task,",
+     "start": 40.009,
+     "end": 40.269
+    },
+    {
+     "w": "and",
+     "start": 40.269,
+     "end": 40.829
+    },
+    {
+     "w": "you",
+     "start": 40.829,
+     "end": 41.029
+    },
+    {
+     "w": "decide",
+     "start": 41.029,
+     "end": 41.429
+    },
+    {
+     "w": "what's",
+     "start": 41.429,
+     "end": 41.929
+    },
+    {
+     "w": "worth",
+     "start": 41.929,
+     "end": 42.169
+    },
+    {
+     "w": "doing.",
+     "start": 42.169,
+     "end": 42.549
+    }
+   ]
+  },
+  {
+   "id": "t06",
+   "text": "So the question is no longer, which tool should I learn? The question is, do I understand how the work gets done, so I can hand it to an agent?",
+   "start": 43.161,
+   "end": 53.083,
+   "words": [
+    {
+     "w": "So",
+     "start": 43.161,
+     "end": 43.341
+    },
+    {
+     "w": "the",
+     "start": 43.341,
+     "end": 43.461
+    },
+    {
+     "w": "question",
+     "start": 43.461,
+     "end": 43.721
+    },
+    {
+     "w": "is",
+     "start": 43.721,
+     "end": 43.981
+    },
+    {
+     "w": "no",
+     "start": 43.981,
+     "end": 44.241
+    },
+    {
+     "w": "longer,",
+     "start": 44.241,
+     "end": 44.701
+    },
+    {
+     "w": "which",
+     "start": 45.181,
+     "end": 45.421
+    },
+    {
+     "w": "tool",
+     "start": 45.421,
+     "end": 45.921
+    },
+    {
+     "w": "should",
+     "start": 45.921,
+     "end": 46.241
+    },
+    {
+     "w": "I",
+     "start": 46.241,
+     "end": 46.421
+    },
+    {
+     "w": "learn?",
+     "start": 46.421,
+     "end": 46.701
+    },
+    {
+     "w": "The",
+     "start": 47.281,
+     "end": 47.361
+    },
+    {
+     "w": "question",
+     "start": 47.361,
+     "end": 47.621
+    },
+    {
+     "w": "is,",
+     "start": 47.621,
+     "end": 48.021
+    },
+    {
+     "w": "do",
+     "start": 48.401,
+     "end": 48.501
+    },
+    {
+     "w": "I",
+     "start": 48.501,
+     "end": 48.681
+    },
+    {
+     "w": "understand",
+     "start": 48.681,
+     "end": 49.321
+    },
+    {
+     "w": "how",
+     "start": 49.321,
+     "end": 49.721
+    },
+    {
+     "w": "the",
+     "start": 49.721,
+     "end": 49.881
+    },
+    {
+     "w": "work",
+     "start": 49.881,
+     "end": 50.161
+    },
+    {
+     "w": "gets",
+     "start": 50.161,
+     "end": 50.421
+    },
+    {
+     "w": "done,",
+     "start": 50.421,
+     "end": 50.821
+    },
+    {
+     "w": "so",
+     "start": 50.821,
+     "end": 51.361
+    },
+    {
+     "w": "I",
+     "start": 51.361,
+     "end": 51.501
+    },
+    {
+     "w": "can",
+     "start": 51.501,
+     "end": 51.621
+    },
+    {
+     "w": "hand",
+     "start": 51.621,
+     "end": 51.921
+    },
+    {
+     "w": "it",
+     "start": 51.921,
+     "end": 52.121
+    },
+    {
+     "w": "to",
+     "start": 52.121,
+     "end": 52.281
+    },
+    {
+     "w": "an",
+     "start": 52.281,
+     "end": 52.401
+    },
+    {
+     "w": "agent?",
+     "start": 52.401,
+     "end": 52.721
+    }
+   ]
+  },
+  {
+   "id": "t07",
+   "text": "Tools come and go. The agentic way of working is what will keep you in the game.",
+   "start": 53.483,
+   "end": 59.375,
+   "words": [
+    {
+     "w": "Tools",
+     "start": 53.483,
+     "end": 53.843
+    },
+    {
+     "w": "come",
+     "start": 53.843,
+     "end": 54.203
+    },
+    {
+     "w": "and",
+     "start": 54.203,
+     "end": 54.443
+    },
+    {
+     "w": "go.",
+     "start": 54.443,
+     "end": 54.763
+    },
+    {
+     "w": "The",
+     "start": 55.183,
+     "end": 55.283
+    },
+    {
+     "w": "agentic",
+     "start": 55.283,
+     "end": 55.923
+    },
+    {
+     "w": "way",
+     "start": 55.923,
+     "end": 56.123
+    },
+    {
+     "w": "of",
+     "start": 56.123,
+     "end": 56.343
+    },
+    {
+     "w": "working",
+     "start": 56.343,
+     "end": 56.803
+    },
+    {
+     "w": "is",
+     "start": 56.803,
+     "end": 57.303
+    },
+    {
+     "w": "what",
+     "start": 57.303,
+     "end": 57.543
+    },
+    {
+     "w": "will",
+     "start": 57.543,
+     "end": 57.723
+    },
+    {
+     "w": "keep",
+     "start": 57.723,
+     "end": 58.003
+    },
+    {
+     "w": "you",
+     "start": 58.003,
+     "end": 58.383
+    },
+    {
+     "w": "in",
+     "start": 58.383,
+     "end": 58.743
+    },
+    {
+     "w": "the",
+     "start": 58.743,
+     "end": 58.883
+    },
+    {
+     "w": "game.",
+     "start": 58.883,
+     "end": 59.143
+    }
+   ]
+  }
+ ]
+}
