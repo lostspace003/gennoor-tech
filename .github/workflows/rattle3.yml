@@ -18,11 +18,12 @@ jobs:
       - name: Meera's reference voice
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
-          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q git+https://github.com/huggingface/parler-tts.git faster-whisper soundfile
+          pip install -q --force-reinstall --no-deps torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -c "import torch; print(torch.__version__, hasattr(torch.jit, 'script'))"
           mkdir -p ref
           if ! python scripts/show/rattle2/meera_ref.py ref; then
-            echo "Parler failed; Kokoro hf_alpha as the reference" && pip install -q "transformers==4.46.3" kokoro
+            echo "Parler failed; Kokoro hf_alpha as the reference" && pip install -q "transformers==4.46.3" kokoro && pip install -q --force-reinstall --no-deps torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
             python -c "
           from kokoro import KPipeline; import numpy as np, soundfile as sf
           p=KPipeline(lang_code='b'); t='Every system we build is a promise to someone. So we check it carefully, step by step, until we are sure it holds. And when it does, we can finally relax.'

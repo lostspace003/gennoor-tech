@@ -4,6 +4,7 @@
     python film2.py render <out.mp4> [part] [parts]
     python film2.py shots                    the shot list with times
 """
+import os
 import json
 import math
 import subprocess
@@ -17,7 +18,7 @@ import skia
 sys.path.insert(0, str(Path(__file__).parent.parent / "rattle"))
 from kit import *  # noqa  (easing, paints, text, labels, ticks, trucks)
 
-WORK = Path("/home/user/work/rattle2")
+WORK = Path(os.environ.get("RATTLE_WORK", "/home/user/work/rattle2"))
 ART = WORK / "art"
 TL = json.loads((WORK / "timeline.json").read_text())
 LINES = {ln["id"]: ln for ln in TL["lines"]}
