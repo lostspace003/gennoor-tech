@@ -1,0 +1,69 @@
+{
+  "film": "rattle-p5",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r37",
+      "pad": 0.35,
+      "text": "And it ensures that what you get back is exactly the item in that slot, not its neighbour."
+    },
+    {
+      "id": "r38",
+      "pad": 0.35,
+      "text": "Here's the clever bit. Because every caller has to prove the slot exists, the function doesn't need to check at run time. The check was already done, once, by the proof."
+    },
+    {
+      "id": "r39",
+      "pad": 0.35,
+      "text": "And Rattle won't build the program until both promises are proved, for every call, everywhere."
+    },
+    {
+      "id": "r40",
+      "pad": 0.35,
+      "text": "So a whole family of mistakes, like reading past the end of a list, is ruled out before the program ever runs."
+    },
+    {
+      "id": "r41",
+      "pad": 0.35,
+      "text": "To show it's not just theory, the project includes some impressive demos, proved with Rattle."
+    },
+    {
+      "id": "r42",
+      "pad": 0.35,
+      "text": "One is a small compiler, proved to produce machine code that prints exactly what its specification says it should."
+    },
+    {
+      "id": "r43",
+      "pad": 0.35,
+      "text": "Another is a file decompressor. Anthropic reports it unpacks whole files about one and a half times as fast as a leading unverified library, in an early benchmark."
+    },
+    {
+      "id": "r44",
+      "pad": 0.35,
+      "text": "And a third is a ray tracer, the kind of program that draws realistic light, proved from the physics all the way down to the computer's number format."
+    },
+    {
+      "id": "r45",
+      "pad": 0.35,
+      "text": "Each of these is something you'd normally trust because it passed its tests. Here, you can trust it because it's proved."
+    },
+    {
+      "id": "r46",
+      "pad": 0.35,
+      "text": "Now, before you get too excited, there are three catches."
+    },
+    {
+      "id": "r47",
+      "pad": 0.35,
+      "text": "First, it's a research preview. Anthropic says it isn't maintained, isn't security audited, and has known holes, so keep it away from production."
+    }
+  ]
+}

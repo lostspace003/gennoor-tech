@@ -1,0 +1,60 @@
+{
+  "film": "rattle-p6",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r48",
+      "pad": 0.35,
+      "text": "Second, a proof is only as good as the rule you wrote. If you describe the wrong goal, Rattle will happily prove the wrong thing."
+    },
+    {
+      "id": "r49",
+      "pad": 0.35,
+      "text": "Third, it's very early. Today it targets x eighty-six Linux only, and you build it yourself from source.",
+      "words": "Third, it's very early. Today it targets x86 Linux only, and you build it yourself from source."
+    },
+    {
+      "id": "r50",
+      "pad": 0.35,
+      "text": "And even a proof rests on assumptions. Rattle states them openly, for example that the processor and the operating system behave exactly as the model says."
+    },
+    {
+      "id": "r51",
+      "pad": 0.35,
+      "text": "So should you care? Yes, but for where things are heading, not for next week's project."
+    },
+    {
+      "id": "r52",
+      "pad": 0.35,
+      "text": "As AI writes more code than we can read, we need a way to trust code without reading every line. Rattle is one early answer."
+    },
+    {
+      "id": "r53",
+      "pad": 0.35,
+      "text": "And it points to a skill worth building now: saying clearly and exactly what your code must do."
+    },
+    {
+      "id": "r54",
+      "pad": 0.35,
+      "text": "We're going to teach Rattle on our channel, end to end, from your first program to your first proof."
+    },
+    {
+      "id": "r55",
+      "pad": 0.35,
+      "text": "Press the bell icon so you don't miss the launch, and you'll find the full course in our playlist as it goes live."
+    },
+    {
+      "id": "r56",
+      "pad": 0.35,
+      "text": "And visit our website for more updates. See you in the course."
+    }
+  ]
+}

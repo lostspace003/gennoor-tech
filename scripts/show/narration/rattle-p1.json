@@ -1,0 +1,59 @@
+{
+  "film": "rattle-p1",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r01",
+      "pad": 0.35,
+      "text": "Anthropic has just released something unusual, a brand new programming language called Rattle."
+    },
+    {
+      "id": "r02",
+      "pad": 0.35,
+      "text": "It looks a lot like Rust, but it comes with one big rule. Your code doesn't get built until it's proved correct."
+    },
+    {
+      "id": "r03",
+      "pad": 0.35,
+      "text": "Not tested. Proved. And there's a good reason this is showing up right now."
+    },
+    {
+      "id": "r04",
+      "pad": 0.35,
+      "text": "In the next few minutes, we'll see why it exists, how it works in plain words, what's inside it, and why you shouldn't use it at work just yet."
+    },
+    {
+      "id": "r05",
+      "pad": 0.35,
+      "text": "Here's the situation. AI now writes a huge share of our code, and it writes it far faster than any person can read it."
+    },
+    {
+      "id": "r06",
+      "pad": 0.35,
+      "text": "So the real question isn't who writes the code anymore. It's who checks it, and how they can be sure."
+    },
+    {
+      "id": "r07",
+      "pad": 0.35,
+      "text": "Today, the answer is tests. You pick some inputs, run the code, and see if the answers look right."
+    },
+    {
+      "id": "r08",
+      "pad": 0.35,
+      "text": "But a test can only check the cases somebody thought of. Every case nobody imagined slips straight through."
+    },
+    {
+      "id": "r09",
+      "pad": 0.35,
+      "text": "And with AI writing thousands of lines a day, the number of cases nobody imagined grows just as fast."
+    }
+  ]
+}

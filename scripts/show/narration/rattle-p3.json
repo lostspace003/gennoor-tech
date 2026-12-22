@@ -1,0 +1,64 @@
+{
+  "film": "rattle-p3",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r16",
+      "pad": 0.35,
+      "text": "For years, that kind of proof was kept for places where a single bug is unthinkable, like aircraft controls or medical devices."
+    },
+    {
+      "id": "r17",
+      "pad": 0.35,
+      "text": "A proof can be much longer than the program it's about, so for most teams it was never worth the time."
+    },
+    {
+      "id": "r18",
+      "pad": 0.35,
+      "text": "And here's what changes everything. The same AI that writes the code can now help write the proof as well."
+    },
+    {
+      "id": "r19",
+      "pad": 0.35,
+      "text": "That's the idea behind Rattle. Let the AI write the program and the proof, and let a small, strict checker decide if the proof really holds."
+    },
+    {
+      "id": "r20",
+      "pad": 0.35,
+      "text": "Think of it like this. The AI is a fast builder who is sometimes wrong. The checker is a tiny inspector who never gets tired and never takes a shortcut."
+    },
+    {
+      "id": "r21",
+      "pad": 0.35,
+      "text": "The inspector doesn't care how clever the builder is. It only asks one question. Does every step of this proof follow the rules?"
+    },
+    {
+      "id": "r22",
+      "pad": 0.35,
+      "text": "If one step is missing, the stamp says no, and nothing gets built. So you don't have to trust the big AI. You only trust the small checker."
+    },
+    {
+      "id": "r23",
+      "pad": 0.35,
+      "text": "And your job moves up a level. Instead of reading every line, you write down clearly what the code must do."
+    },
+    {
+      "id": "r24",
+      "pad": 0.35,
+      "text": "It's a bit like moving from checking every brick to checking the blueprint, and letting the inspector hold the builder to it."
+    },
+    {
+      "id": "r25",
+      "pad": 0.35,
+      "text": "Anthropic released Rattle as an open source project, and it comes in three parts. Let's open the box."
+    }
+  ]
+}

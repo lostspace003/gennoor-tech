@@ -1,0 +1,72 @@
+{
+  "film": "rattle-p4",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r26",
+      "pad": 0.35,
+      "text": "The first part is Rattle itself, the language. It has its compiler, its standard library and examples, and if you know Rust, it will feel familiar."
+    },
+    {
+      "id": "r27",
+      "pad": 0.35,
+      "text": "The project also aims high on speed, for example debug builds about ten times faster than Rust, so proving things doesn't have to mean waiting around."
+    },
+    {
+      "id": "r28",
+      "pad": 0.35,
+      "text": "The second part is where the checking happens. It's a proof assistant called A N T T, where the rules and the proofs are written and checked.",
+      "words": "The second part is where the checking happens. It's a proof assistant called AnTT, where the rules and the proofs are written and checked."
+    },
+    {
+      "id": "r29",
+      "pad": 0.35,
+      "text": "Behind it sits serious maths. Anthropic says it has translated almost all of Lean's big maths library into it, more than two hundred and thirty thousand theorems, and checked them.",
+      "words": "Behind it sits serious maths. Anthropic says it has translated almost all of Lean's big maths library into it, more than 230,000 theorems, and checked them."
+    },
+    {
+      "id": "r30",
+      "pad": 0.35,
+      "text": "The third part is the most surprising. It's a precise, mathematical description of how an x eighty-six processor behaves, the kind of chip in most laptops and servers.",
+      "words": "The third part is the most surprising. It's a precise, mathematical description of how an x86 processor behaves, the kind of chip in most laptops and servers."
+    },
+    {
+      "id": "r31",
+      "pad": 0.35,
+      "text": "Why model the chip? Because Rattle doesn't want to stop at your source code. It wants to prove that the actual bytes running on the processor do the right thing."
+    },
+    {
+      "id": "r32",
+      "pad": 0.35,
+      "text": "Imagine translating a recipe into another language. It's not enough that the original recipe is right. You want proof that nothing got lost in translation, all the way to the kitchen."
+    },
+    {
+      "id": "r33",
+      "pad": 0.35,
+      "text": "And this chip model is detailed. According to the project, Linux boots on it, and everyday programs like compilers, Python and Java run on top of it."
+    },
+    {
+      "id": "r34",
+      "pad": 0.35,
+      "text": "So what does Rattle code actually look like? Each function carries two promises, written right next to it."
+    },
+    {
+      "id": "r35",
+      "pad": 0.35,
+      "text": "The first promise is called requires. It's what the caller must guarantee before calling. The second is ensures, what the function guarantees back."
+    },
+    {
+      "id": "r36",
+      "pad": 0.35,
+      "text": "Take a shelf of numbered slots. The function hands you the item in a slot. It requires that you only ask for a slot that exists."
+    }
+  ]
+}

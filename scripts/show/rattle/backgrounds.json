@@ -1,0 +1,28 @@
+{
+  "style": "Background art for an original 3D animated family film, soft rounded stylised shapes, warm pastel palette of teal, coral, cream and golden light, gentle depth of field, clean uncluttered composition with open empty ground in the lower half, wide shot, no people, no characters, no robots, no animals, no text, no letters, no signs with writing, no logos",
+  "size": [1536, 864],
+  "items": [
+    ["town_dawn", 11, "A cobbled street in a small cheerful hillside town at sunrise, pastel houses with round windows, bunting, warm morning light and long soft shadows"],
+    ["workshop_gate", 12, "The front of a big friendly workshop building with a tall closed wooden double door in the centre, a small paved yard in front, lanterns, morning light"],
+    ["town_map", 13, "A storybook illustrated map of a small hillside town seen from directly above, winding paths, tiny houses, a river, a bridge, a hill, parchment edges, soft colours"],
+    ["code_workshop", 14, "Inside a cosy inventor's workshop, a long wooden desk with a glowing computer screen on the left, shelves, hanging lamps, big window, warm light, wide empty floor"],
+    ["test_lab", 15, "A bright tidy laboratory room with pale tiled floor, a long empty bench across the back wall, round windows, potted plants, soft daylight, lots of empty floor space"],
+    ["canyon_bridge", 16, "Side view of a long simple wooden plank bridge spanning a deep sunny canyon, the bridge deck straight and level across the middle of the picture from left edge to right edge, distant cliffs, blue sky with soft clouds"],
+    ["drafting_room", 17, "An architect's studio with a large tilted drawing board in the centre, rolled plans, a desk lamp, cork board, afternoon sun through tall windows"],
+    ["library_tower", 18, "Inside a tall round stone tower library, endless shelves spiralling up, piles of loose paper on the floor, a single desk with a candle lamp, dusty light beams"],
+    ["inspection_gate", 19, "A small checkpoint booth beside a striped barrier gate on a country road leading to a workshop, flower boxes, clear morning, empty road in the foreground"],
+    ["stepping_stream", 20, "Side view of a calm shallow stream flowing left to right across the lower part of the picture, grassy banks on both sides, reeds, soft afternoon light, no stones in the water"],
+    ["whiteboard_office", 21, "A bright friendly office with a big empty white whiteboard on the back wall, a few chairs, plants, large windows, morning light"],
+    ["workbench", 22, "A sturdy wooden workbench seen from the front, a pegboard wall with neatly hung tools behind it, warm lamp light, the bench top empty and clear"],
+    ["dot_office", 23, "A tiny cosy inspector's office, a small wooden desk with a big leather rulebook and an ink pad, filing drawers, a round window, teal walls, warm lamp"],
+    ["maths_library", 24, "A grand library hall with tall shelves of softly glowing books, floating golden light motes, warm reading lamps, a polished floor"],
+    ["chip_city", 25, "A computer processor chip imagined as a miniature glowing city seen from a high angle, neat blocks of tiny buildings, circuit-like streets of light, violet and teal glow, dark blue surroundings"],
+    ["kitchen", 26, "A cosy bright kitchen with a wooden counter across the front, copper pots, herbs, a window with morning light, a clean empty counter top"],
+    ["shelf_room", 27, "A long low wooden cabinet with ten equal open square cubby holes in a single straight row, seen straight from the front, each cubby holding a different colourful object, warm room behind"],
+    ["town_dusk", 28, "The small hillside town at dusk seen from above, many tiny windows, winding streets, a soft purple and orange sky, a few lights on"],
+    ["town_square", 29, "A town square at evening with three empty round stone podiums in a row under warm spotlights, string lights overhead, cobbles, soft bokeh"],
+    ["construction", 30, "A part of the town still being built, wooden scaffolding, a tall crane, piles of bricks, a dirt road, cloudy bright day"],
+    ["hill_sunrise", 31, "A grassy hilltop in the foreground looking over the whole small town in the valley at sunrise, golden light, mist, birds far away"],
+    ["stage", 32, "A soft colourful backdrop of a small theatre stage with gentle teal and coral curtains, warm spotlights, soft bokeh lights, empty stage floor"]
+  ]
+}

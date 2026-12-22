@@ -1,0 +1,44 @@
+{
+  "film": "rattle-p2",
+  "about": "Rattle explainer (wide 16:9 cartoon), approved Script v1, 22 Dec 2026. Lines are cut out by id and spaced again in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "r10",
+      "pad": 0.35,
+      "text": "Picture a new bridge. Testing is like driving three trucks across it. They all make it, so you smile and open the bridge."
+    },
+    {
+      "id": "r11",
+      "pad": 0.35,
+      "text": "But what about the fourth truck, the heavy one, on a windy day? Your three test drives say nothing about it."
+    },
+    {
+      "id": "r12",
+      "pad": 0.35,
+      "text": "Proving is what the engineer does with a pencil. She works out, step by step, that the bridge holds any truck up to its limit, in any weather it was designed for."
+    },
+    {
+      "id": "r13",
+      "pad": 0.35,
+      "text": "Notice the difference. A test talks about the trucks you tried. A proof talks about every truck, including the ones that haven't been built yet."
+    },
+    {
+      "id": "r14",
+      "pad": 0.35,
+      "text": "Code works the same way. Tests check a handful of inputs. A proof shows the code gives the right answer for every input it allows."
+    },
+    {
+      "id": "r15",
+      "pad": 0.35,
+      "text": "So why doesn't everyone prove their code? Because writing proofs by hand is slow, painful, and needs rare specialists."
+    }
+  ]
+}
