@@ -1,0 +1,873 @@
+{
+ "film": "tour-p3",
+ "duration": 63.576,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "r01",
+   "text": "Let me show you what I mean. Everything you're about to see, I built with the help of agents.",
+   "start": 0.3,
+   "end": 6.003,
+   "words": [
+    {
+     "w": "Let",
+     "start": 0.3,
+     "end": 0.52
+    },
+    {
+     "w": "me",
+     "start": 0.52,
+     "end": 0.72
+    },
+    {
+     "w": "show",
+     "start": 0.72,
+     "end": 0.94
+    },
+    {
+     "w": "you",
+     "start": 0.94,
+     "end": 1.12
+    },
+    {
+     "w": "what",
+     "start": 1.12,
+     "end": 1.36
+    },
+    {
+     "w": "I",
+     "start": 1.36,
+     "end": 1.56
+    },
+    {
+     "w": "mean.",
+     "start": 1.56,
+     "end": 1.84
+    },
+    {
+     "w": "Everything",
+     "start": 2.68,
+     "end": 2.68
+    },
+    {
+     "w": "you're",
+     "start": 2.68,
+     "end": 3.04
+    },
+    {
+     "w": "about",
+     "start": 3.04,
+     "end": 3.24
+    },
+    {
+     "w": "to",
+     "start": 3.24,
+     "end": 3.48
+    },
+    {
+     "w": "see,",
+     "start": 3.48,
+     "end": 3.74
+    },
+    {
+     "w": "I",
+     "start": 4.16,
+     "end": 4.2
+    },
+    {
+     "w": "built",
+     "start": 4.2,
+     "end": 4.44
+    },
+    {
+     "w": "with",
+     "start": 4.44,
+     "end": 4.7
+    },
+    {
+     "w": "the",
+     "start": 4.7,
+     "end": 4.82
+    },
+    {
+     "w": "help",
+     "start": 4.82,
+     "end": 5.02
+    },
+    {
+     "w": "of",
+     "start": 5.02,
+     "end": 5.22
+    },
+    {
+     "w": "agents.",
+     "start": 5.22,
+     "end": 5.6
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "text": "This is our website. The pages, the design, the course catalogue, and a blog that an agent drafts every day, for managers who are curious about AI.",
+   "start": 6.403,
+   "end": 17.365,
+   "words": [
+    {
+     "w": "This",
+     "start": 6.403,
+     "end": 6.743
+    },
+    {
+     "w": "is",
+     "start": 6.743,
+     "end": 7.103
+    },
+    {
+     "w": "our",
+     "start": 7.103,
+     "end": 7.283
+    },
+    {
+     "w": "website.",
+     "start": 7.283,
+     "end": 7.703
+    },
+    {
+     "w": "The",
+     "start": 8.463,
+     "end": 8.503
+    },
+    {
+     "w": "pages,",
+     "start": 8.503,
+     "end": 8.883
+    },
+    {
+     "w": "the",
+     "start": 9.603,
+     "end": 9.623
+    },
+    {
+     "w": "design,",
+     "start": 9.623,
+     "end": 10.063
+    },
+    {
+     "w": "the",
+     "start": 10.643,
+     "end": 10.743
+    },
+    {
+     "w": "course",
+     "start": 10.743,
+     "end": 11.043
+    },
+    {
+     "w": "catalogue,",
+     "start": 11.043,
+     "end": 11.543
+    },
+    {
+     "w": "and",
+     "start": 11.543,
+     "end": 12.103
+    },
+    {
+     "w": "a",
+     "start": 12.103,
+     "end": 12.223
+    },
+    {
+     "w": "blog",
+     "start": 12.223,
+     "end": 12.523
+    },
+    {
+     "w": "that",
+     "start": 12.523,
+     "end": 12.863
+    },
+    {
+     "w": "an",
+     "start": 12.863,
+     "end": 13.003
+    },
+    {
+     "w": "agent",
+     "start": 13.003,
+     "end": 13.343
+    },
+    {
+     "w": "drafts",
+     "start": 13.343,
+     "end": 13.843
+    },
+    {
+     "w": "every",
+     "start": 13.843,
+     "end": 14.263
+    },
+    {
+     "w": "day,",
+     "start": 14.263,
+     "end": 14.583
+    },
+    {
+     "w": "for",
+     "start": 14.583,
+     "end": 15.023
+    },
+    {
+     "w": "managers",
+     "start": 15.023,
+     "end": 15.403
+    },
+    {
+     "w": "who",
+     "start": 15.403,
+     "end": 15.763
+    },
+    {
+     "w": "are",
+     "start": 15.763,
+     "end": 15.883
+    },
+    {
+     "w": "curious",
+     "start": 15.883,
+     "end": 16.323
+    },
+    {
+     "w": "about",
+     "start": 16.323,
+     "end": 16.763
+    },
+    {
+     "w": "AI.",
+     "start": 16.763,
+     "end": 17.063
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "text": "There's an assistant on the site too. It answers visitors from our own pages, and plain code checks every answer before you ever see it.",
+   "start": 17.765,
+   "end": 26.577,
+   "words": [
+    {
+     "w": "There's",
+     "start": 17.765,
+     "end": 18.185
+    },
+    {
+     "w": "an",
+     "start": 18.185,
+     "end": 18.285
+    },
+    {
+     "w": "assistant",
+     "start": 18.285,
+     "end": 18.665
+    },
+    {
+     "w": "on",
+     "start": 18.665,
+     "end": 18.965
+    },
+    {
+     "w": "the",
+     "start": 18.965,
+     "end": 19.105
+    },
+    {
+     "w": "site",
+     "start": 19.105,
+     "end": 19.345
+    },
+    {
+     "w": "too.",
+     "start": 19.345,
+     "end": 19.665
+    },
+    {
+     "w": "It",
+     "start": 20.345,
+     "end": 20.465
+    },
+    {
+     "w": "answers",
+     "start": 20.465,
+     "end": 20.965
+    },
+    {
+     "w": "visitors",
+     "start": 20.965,
+     "end": 21.605
+    },
+    {
+     "w": "from",
+     "start": 21.605,
+     "end": 21.965
+    },
+    {
+     "w": "our",
+     "start": 21.965,
+     "end": 22.165
+    },
+    {
+     "w": "own",
+     "start": 22.165,
+     "end": 22.425
+    },
+    {
+     "w": "pages,",
+     "start": 22.425,
+     "end": 22.865
+    },
+    {
+     "w": "and",
+     "start": 22.865,
+     "end": 23.505
+    },
+    {
+     "w": "plain",
+     "start": 23.505,
+     "end": 23.805
+    },
+    {
+     "w": "code",
+     "start": 23.805,
+     "end": 24.145
+    },
+    {
+     "w": "checks",
+     "start": 24.145,
+     "end": 24.445
+    },
+    {
+     "w": "every",
+     "start": 24.445,
+     "end": 24.865
+    },
+    {
+     "w": "answer",
+     "start": 24.865,
+     "end": 25.225
+    },
+    {
+     "w": "before",
+     "start": 25.225,
+     "end": 25.605
+    },
+    {
+     "w": "you",
+     "start": 25.605,
+     "end": 25.805
+    },
+    {
+     "w": "ever",
+     "start": 25.805,
+     "end": 26.025
+    },
+    {
+     "w": "see",
+     "start": 26.025,
+     "end": 26.285
+    },
+    {
+     "w": "it.",
+     "start": 26.285,
+     "end": 26.445
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "text": "And this is the Learning Studio, our own learning platform. The courses sit on shelves, and the filters stay in view while you browse.",
+   "start": 26.977,
+   "end": 36.132,
+   "words": [
+    {
+     "w": "And",
+     "start": 26.977,
+     "end": 27.217
+    },
+    {
+     "w": "this",
+     "start": 27.217,
+     "end": 27.497
+    },
+    {
+     "w": "is",
+     "start": 27.497,
+     "end": 27.877
+    },
+    {
+     "w": "the",
+     "start": 27.877,
+     "end": 28.077
+    },
+    {
+     "w": "Learning",
+     "start": 28.077,
+     "end": 28.377
+    },
+    {
+     "w": "Studio,",
+     "start": 28.377,
+     "end": 28.857
+    },
+    {
+     "w": "our",
+     "start": 29.357,
+     "end": 29.477
+    },
+    {
+     "w": "own",
+     "start": 29.477,
+     "end": 29.857
+    },
+    {
+     "w": "learning",
+     "start": 29.857,
+     "end": 30.237
+    },
+    {
+     "w": "platform.",
+     "start": 30.237,
+     "end": 30.737
+    },
+    {
+     "w": "The",
+     "start": 31.517,
+     "end": 31.717
+    },
+    {
+     "w": "courses",
+     "start": 31.717,
+     "end": 32.037
+    },
+    {
+     "w": "sit",
+     "start": 32.037,
+     "end": 32.377
+    },
+    {
+     "w": "on",
+     "start": 32.377,
+     "end": 32.557
+    },
+    {
+     "w": "shelves,",
+     "start": 32.557,
+     "end": 32.877
+    },
+    {
+     "w": "and",
+     "start": 32.877,
+     "end": 33.497
+    },
+    {
+     "w": "the",
+     "start": 33.497,
+     "end": 33.637
+    },
+    {
+     "w": "filters",
+     "start": 33.637,
+     "end": 34.017
+    },
+    {
+     "w": "stay",
+     "start": 34.017,
+     "end": 34.377
+    },
+    {
+     "w": "in",
+     "start": 34.377,
+     "end": 34.517
+    },
+    {
+     "w": "view",
+     "start": 34.517,
+     "end": 34.797
+    },
+    {
+     "w": "while",
+     "start": 34.797,
+     "end": 35.257
+    },
+    {
+     "w": "you",
+     "start": 35.257,
+     "end": 35.437
+    },
+    {
+     "w": "browse.",
+     "start": 35.437,
+     "end": 35.717
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "text": "Open a course, and you get video lessons, hands-on labs, a quiz in every module, and a certificate at the end.",
+   "start": 36.532,
+   "end": 44.078,
+   "words": [
+    {
+     "w": "Open",
+     "start": 36.532,
+     "end": 36.852
+    },
+    {
+     "w": "a",
+     "start": 36.852,
+     "end": 36.972
+    },
+    {
+     "w": "course,",
+     "start": 36.972,
+     "end": 37.252
+    },
+    {
+     "w": "and",
+     "start": 37.252,
+     "end": 37.872
+    },
+    {
+     "w": "you",
+     "start": 37.872,
+     "end": 37.992
+    },
+    {
+     "w": "get",
+     "start": 37.992,
+     "end": 38.172
+    },
+    {
+     "w": "video",
+     "start": 38.172,
+     "end": 38.452
+    },
+    {
+     "w": "lessons,",
+     "start": 38.452,
+     "end": 38.932
+    },
+    {
+     "w": "hands-on",
+     "start": 38.975,
+     "end": 39.362
+    },
+    {
+     "w": "labs,",
+     "start": 39.792,
+     "end": 40.132
+    },
+    {
+     "w": "a",
+     "start": 40.632,
+     "end": 40.632
+    },
+    {
+     "w": "quiz",
+     "start": 40.632,
+     "end": 40.872
+    },
+    {
+     "w": "in",
+     "start": 40.872,
+     "end": 41.192
+    },
+    {
+     "w": "every",
+     "start": 41.192,
+     "end": 41.512
+    },
+    {
+     "w": "module,",
+     "start": 41.512,
+     "end": 41.972
+    },
+    {
+     "w": "and",
+     "start": 41.972,
+     "end": 42.612
+    },
+    {
+     "w": "a",
+     "start": 42.612,
+     "end": 42.732
+    },
+    {
+     "w": "certificate",
+     "start": 42.732,
+     "end": 43.132
+    },
+    {
+     "w": "at",
+     "start": 43.132,
+     "end": 43.492
+    },
+    {
+     "w": "the",
+     "start": 43.492,
+     "end": 43.632
+    },
+    {
+     "w": "end.",
+     "start": 43.632,
+     "end": 43.832
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "text": "Inside the lessons, there's a helper that answers questions, a community where learners talk, and a bell that tells you what's new.",
+   "start": 44.478,
+   "end": 52.983,
+   "words": [
+    {
+     "w": "Inside",
+     "start": 44.478,
+     "end": 44.898
+    },
+    {
+     "w": "the",
+     "start": 44.898,
+     "end": 45.098
+    },
+    {
+     "w": "lessons,",
+     "start": 45.098,
+     "end": 45.438
+    },
+    {
+     "w": "there's",
+     "start": 45.438,
+     "end": 46.138
+    },
+    {
+     "w": "a",
+     "start": 46.138,
+     "end": 46.258
+    },
+    {
+     "w": "helper",
+     "start": 46.258,
+     "end": 46.618
+    },
+    {
+     "w": "that",
+     "start": 46.618,
+     "end": 47.098
+    },
+    {
+     "w": "answers",
+     "start": 47.098,
+     "end": 47.538
+    },
+    {
+     "w": "questions,",
+     "start": 47.538,
+     "end": 48.078
+    },
+    {
+     "w": "a",
+     "start": 48.638,
+     "end": 48.638
+    },
+    {
+     "w": "community",
+     "start": 48.638,
+     "end": 49.118
+    },
+    {
+     "w": "where",
+     "start": 49.118,
+     "end": 49.798
+    },
+    {
+     "w": "learners",
+     "start": 49.798,
+     "end": 50.138
+    },
+    {
+     "w": "talk,",
+     "start": 50.138,
+     "end": 50.538
+    },
+    {
+     "w": "and",
+     "start": 50.538,
+     "end": 51.078
+    },
+    {
+     "w": "a",
+     "start": 51.078,
+     "end": 51.218
+    },
+    {
+     "w": "bell",
+     "start": 51.218,
+     "end": 51.458
+    },
+    {
+     "w": "that",
+     "start": 51.458,
+     "end": 51.718
+    },
+    {
+     "w": "tells",
+     "start": 51.718,
+     "end": 51.958
+    },
+    {
+     "w": "you",
+     "start": 51.958,
+     "end": 52.218
+    },
+    {
+     "w": "what's",
+     "start": 52.218,
+     "end": 52.538
+    },
+    {
+     "w": "new.",
+     "start": 52.538,
+     "end": 52.778
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "text": "I didn't buy a ready-made platform for any of this. I described what I needed, and I built it, step by step, with agents.",
+   "start": 53.383,
+   "end": 62.676,
+   "words": [
+    {
+     "w": "I",
+     "start": 53.383,
+     "end": 53.603
+    },
+    {
+     "w": "didn't",
+     "start": 53.603,
+     "end": 54.103
+    },
+    {
+     "w": "buy",
+     "start": 54.103,
+     "end": 54.403
+    },
+    {
+     "w": "a",
+     "start": 54.403,
+     "end": 54.963
+    },
+    {
+     "w": "ready-made",
+     "start": 54.989,
+     "end": 55.223
+    },
+    {
+     "w": "platform",
+     "start": 55.483,
+     "end": 56.043
+    },
+    {
+     "w": "for",
+     "start": 56.043,
+     "end": 56.363
+    },
+    {
+     "w": "any",
+     "start": 56.363,
+     "end": 56.663
+    },
+    {
+     "w": "of",
+     "start": 56.663,
+     "end": 56.863
+    },
+    {
+     "w": "this.",
+     "start": 56.863,
+     "end": 57.123
+    },
+    {
+     "w": "I",
+     "start": 57.563,
+     "end": 57.763
+    },
+    {
+     "w": "described",
+     "start": 57.763,
+     "end": 58.223
+    },
+    {
+     "w": "what",
+     "start": 58.223,
+     "end": 58.543
+    },
+    {
+     "w": "I",
+     "start": 58.543,
+     "end": 58.703
+    },
+    {
+     "w": "needed,",
+     "start": 58.703,
+     "end": 59.063
+    },
+    {
+     "w": "and",
+     "start": 59.063,
+     "end": 59.643
+    },
+    {
+     "w": "I",
+     "start": 59.643,
+     "end": 59.783
+    },
+    {
+     "w": "built",
+     "start": 59.783,
+     "end": 60.063
+    },
+    {
+     "w": "it,",
+     "start": 60.063,
+     "end": 60.343
+    },
+    {
+     "w": "step",
+     "start": 60.343,
+     "end": 60.803
+    },
+    {
+     "w": "by",
+     "start": 60.803,
+     "end": 61.063
+    },
+    {
+     "w": "step,",
+     "start": 61.063,
+     "end": 61.483
+    },
+    {
+     "w": "with",
+     "start": 61.483,
+     "end": 61.983
+    },
+    {
+     "w": "agents.",
+     "start": 61.983,
+     "end": 62.343
+    }
+   ]
+  }
+ ]
+}
