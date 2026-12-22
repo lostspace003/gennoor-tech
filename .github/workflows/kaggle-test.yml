@@ -1,0 +1,44 @@
+name: kaggle-test (temporary, one picture)
+on:
+  push:
+    branches: [claude/kaggle-test-tmp]
+    paths: [scripts/kaggle-test/**, .github/workflows/kaggle-test.yml]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kaggle credentials (names only are printed)
+        env:
+          ALL: '{"KAGGLE_USERNAME": ${{ toJSON(secrets.KAGGLE_USERNAME) }},"KAGGLE_KEY": ${{ toJSON(secrets.KAGGLE_KEY) }},"KAGGLE_API_TOKEN": ${{ toJSON(secrets.KAGGLE_API_TOKEN) }},"KAGGLE_TOKEN": ${{ toJSON(secrets.KAGGLE_TOKEN) }},"KAGGLE_JSON": ${{ toJSON(secrets.KAGGLE_JSON) }},"KAGGLE_USER": ${{ toJSON(secrets.KAGGLE_USER) }},"KAGGLE_API_KEY": ${{ toJSON(secrets.KAGGLE_API_KEY) }},"KAGGLE_USERNAME_2": ${{ toJSON(secrets.KAGGLE_USERNAME_2) }},"KAGGLE_KEY_2": ${{ toJSON(secrets.KAGGLE_KEY_2) }},"KAGGLE_USERNAME2": ${{ toJSON(secrets.KAGGLE_USERNAME2) }},"KAGGLE_KEY2": ${{ toJSON(secrets.KAGGLE_KEY2) }},"KAGGLE_CONFIG": ${{ toJSON(secrets.KAGGLE_CONFIG) }},"KAGGLE_CREDENTIALS": ${{ toJSON(secrets.KAGGLE_CREDENTIALS) }}}'
+        run: python3 scripts/kaggle-test/creds.py
+      - name: Send the notebook to Kaggle and wait
+        run: |
+          pip install -q -U kaggle
+          if [ -z "$KUSER" ]; then KUSER=$(kaggle config view 2>/dev/null | sed -n 's/.*username: //p'); echo "KUSER=$KUSER" >> $GITHUB_ENV; fi
+          echo "Kaggle user: $KUSER"
+          mkdir k && cp scripts/kaggle-test/draw.py k/
+          printf '{"id":"%s/gennoor-flux-test","title":"gennoor-flux-test","code_file":"draw.py","language":"python","kernel_type":"script","is_private":true,"enable_gpu":true,"enable_internet":true,"dataset_sources":[],"competition_sources":[],"kernel_sources":[]}' "$KUSER" > k/kernel-metadata.json
+          date -u +%s > pushed_at
+          st0=$(kaggle kernels status "$KUSER/gennoor-flux-test" 2>&1 | tail -1 | tr 'A-Z' 'a-z'); echo "before: $st0"
+          case "$st0" in *running*|*queued*) echo "Notebook already ran or is running; not sending it again";; *) kaggle kernels push -p k;; esac
+          for i in $(seq 1 120); do
+            st=$(kaggle kernels status "$KUSER/gennoor-flux-test" 2>&1 | tail -1); echo "$(date -u +%T) $st"
+            lc=$(echo "$st" | tr 'A-Z' 'a-z')
+            case "$lc" in *complete*|*error*|*cancel*) break;; *running*|*queued*) ;; *) echo "unexpected status"; break;; esac
+            sleep 30
+          done
+          echo "wall seconds from push: $(( $(date -u +%s) - $(cat pushed_at) ))" | tee wall.txt
+          mkdir -p kaggle-out && kaggle kernels output "$KUSER/gennoor-flux-test" -p kaggle-out || true
+          cp wall.txt kaggle-out/
+          ls -la kaggle-out
+      - name: Save the result on this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f kaggle-out || true
+          git commit -m "Kaggle test output" || exit 0
+          git push
