@@ -1,0 +1,67 @@
+{
+ "film": "tour-p8",
+ "about": "Channel tour film 'A is for Agent' (December 2026), part 8. 'text' is said, 'words' is written. Livelier read than the house default, at the owner's ask for a charismatic, inspiring voice.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "y01",
+   "pad": 0.4,
+   "text": "And that's exactly what our channel is for. We don't just explain a tool. We build things with you, step by step, and show you why each step matters."
+  },
+  {
+   "id": "y02",
+   "pad": 0.4,
+   "text": "If you want to build and ship agents on Microsoft Azure, there's our AI one oh three course.",
+   "words": "If you want to build and ship agents on Microsoft Azure, there's our AI-103 course."
+  },
+  {
+   "id": "y03",
+   "pad": 0.4,
+   "text": "If you'd rather build agents with very little code, in Copilot Studio, there's A B six twenty.",
+   "words": "If you'd rather build agents with very little code, in Copilot Studio, there's AB-620."
+  },
+  {
+   "id": "y04",
+   "pad": 0.4,
+   "text": "When one agent isn't enough, AI five hundred shows you how teams of agents work together, safely.",
+   "words": "When one agent isn't enough, AI-500 shows you how teams of agents work together, safely."
+  },
+  {
+   "id": "y05",
+   "pad": 0.4,
+   "text": "There's a course where agents run a small business from end to end, with Microsoft Foundry and Claude, and another that takes engineers from prompts all the way to agents."
+  },
+  {
+   "id": "y06",
+   "pad": 0.4,
+   "text": "And for leaders who don't code at all, there are short courses on AI foundations, strategy, and governance."
+  },
+  {
+   "id": "y07",
+   "pad": 0.4,
+   "text": "We're building towards roles like the forward deployed engineer. The person who sits with a team, understands their work, and builds the agents that carry it."
+  },
+  {
+   "id": "y08",
+   "pad": 0.4,
+   "text": "And if there's something you want us to teach, tell us in the comments. If it helps you, we'll build it for you."
+  },
+  {
+   "id": "y09",
+   "pad": 0.4,
+   "text": "So here's my one ask. Don't just learn the next tool. Put your head down, understand agents, and let them carry the work, so you can carry your life."
+  },
+  {
+   "id": "y10",
+   "pad": 0.4,
+   "text": "The full course is waiting in our playlist. And visit our website for more updates. I'll see you inside."
+  }
+ ]
+}

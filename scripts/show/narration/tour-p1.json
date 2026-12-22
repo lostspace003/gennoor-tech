@@ -1,0 +1,44 @@
+{
+ "film": "tour-p1",
+ "about": "Channel tour film 'A is for Agent' (December 2026), part 1. 'text' is said, 'words' is written. Livelier read than the house default, at the owner's ask for a charismatic, inspiring voice.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "h01",
+   "pad": 0.4,
+   "text": "When you were small, someone sat beside you and taught you the alphabet. A is for apple, B is for ball."
+  },
+  {
+   "id": "h02",
+   "pad": 0.4,
+   "text": "For a very long time, that's how every one of us started."
+  },
+  {
+   "id": "h03",
+   "pad": 0.4,
+   "text": "But I think the children growing up today will learn it a little differently. Because in their world, A is for agent."
+  },
+  {
+   "id": "h04",
+   "pad": 0.4,
+   "text": "An agent is not a chatbot that only talks. It's software that understands a goal, uses tools, and gets real work done for you."
+  },
+  {
+   "id": "h05",
+   "pad": 0.4,
+   "text": "And over the next few minutes, I want to show you why understanding agents may be the most useful thing you learn this year."
+  },
+  {
+   "id": "h06",
+   "pad": 0.4,
+   "text": "Not with theory, and not with slides. I'm going to open up the things I've built, and take you on a tour."
+  }
+ ]
+}

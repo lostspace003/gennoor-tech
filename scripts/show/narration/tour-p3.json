@@ -1,0 +1,49 @@
+{
+ "film": "tour-p3",
+ "about": "Channel tour film 'A is for Agent' (December 2026), part 3. 'text' is said, 'words' is written. Livelier read than the house default, at the owner's ask for a charismatic, inspiring voice.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "r01",
+   "pad": 0.4,
+   "text": "Let me show you what I mean. Everything you're about to see, I built with the help of agents."
+  },
+  {
+   "id": "r02",
+   "pad": 0.4,
+   "text": "This is our website. The pages, the design, the course catalogue, and a blog that an agent drafts every day, for managers who are curious about AI."
+  },
+  {
+   "id": "r03",
+   "pad": 0.4,
+   "text": "There's an assistant on the site too. It answers visitors from our own pages, and plain code checks every answer before you ever see it."
+  },
+  {
+   "id": "r04",
+   "pad": 0.4,
+   "text": "And this is the Learning Studio, our own learning platform. The courses sit on shelves, and the filters stay in view while you browse."
+  },
+  {
+   "id": "r05",
+   "pad": 0.4,
+   "text": "Open a course, and you get video lessons, hands-on labs, a quiz in every module, and a certificate at the end."
+  },
+  {
+   "id": "r06",
+   "pad": 0.4,
+   "text": "Inside the lessons, there's a helper that answers questions, a community where learners talk, and a bell that tells you what's new."
+  },
+  {
+   "id": "r07",
+   "pad": 0.4,
+   "text": "I didn't buy a ready-made platform for any of this. I described what I needed, and I built it, step by step, with agents."
+  }
+ ]
+}

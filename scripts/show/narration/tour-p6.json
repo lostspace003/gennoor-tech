@@ -1,0 +1,67 @@
+{
+ "film": "tour-p6",
+ "about": "Channel tour film 'A is for Agent' (December 2026), part 6. 'text' is said, 'words' is written. Livelier read than the house default, at the owner's ask for a charismatic, inspiring voice.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "c01",
+   "pad": 0.4,
+   "text": "Which brings me back to the alphabet. If A is for agent, then here's the new A, B, C, D. The four things everyone will need to know.",
+   "words": "Which brings me back to the alphabet. If A is for agent, then here's the new ABCD. The four things everyone will need to know."
+  },
+  {
+   "id": "c02",
+   "pad": 0.4,
+   "text": "The first is creating an agent. Giving it a clear job, the right knowledge, and the tools it needs."
+  },
+  {
+   "id": "c03",
+   "pad": 0.4,
+   "text": "On our website, the assistant was created for one job: to help a visitor find the right training, using only our own pages."
+  },
+  {
+   "id": "c04",
+   "pad": 0.4,
+   "text": "The second is understanding an agent. Knowing why it answered the way it did, so you can trust it, and fix it when it's wrong."
+  },
+  {
+   "id": "c05",
+   "pad": 0.4,
+   "text": "Our assistant doesn't write freely. It fills in a fixed form: who's asking, what they need, and one next step, picked from a list we made."
+  },
+  {
+   "id": "c06",
+   "pad": 0.4,
+   "text": "The third is securing an agent. Deciding what it's allowed to touch, and never trusting what arrives until it's been checked."
+  },
+  {
+   "id": "c07",
+   "pad": 0.4,
+   "text": "That's why replies to learners wait for a person to approve them, and why the links our assistant shares come from our list, never from the model."
+  },
+  {
+   "id": "c08",
+   "pad": 0.4,
+   "text": "And the fourth is testing an agent. Not once, but every single time something changes."
+  },
+  {
+   "id": "c09",
+   "pad": 0.4,
+   "text": "Whenever we change our assistant, the same twenty seven questions are asked again, and every answer is marked, before it goes live.",
+   "words": "Whenever we change our assistant, the same 27 questions are asked again, and every answer is marked, before it goes live."
+  },
+  {
+   "id": "c10",
+   "pad": 0.4,
+   "text": "Create it, understand it, secure it, test it. That's the new A, B, C, D. And none of it starts with writing code.",
+   "words": "Create it, understand it, secure it, test it. That's the new ABCD. And none of it starts with writing code."
+  }
+ ]
+}
