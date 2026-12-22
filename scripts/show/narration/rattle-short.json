@@ -1,0 +1,18 @@
+{
+  "film": "rattle-short",
+  "about": "Rattle in four steps: a 50-second vertical Reel and Short, 22 Dec 2026. Owner's course voice, a little livelier.",
+  "lead": 0.3,
+  "tail": 0.6,
+  "voice": {"exaggeration": 0.55, "cfg_weight": 0.4, "temperature": 0.75, "takes": 3},
+  "lines": [
+    {"id": "s01", "pad": 0.3, "text": "AI writes code faster than anyone can check it. So who proves it's right?"},
+    {"id": "s02", "pad": 0.4, "text": "Anthropic's answer is a new language called Rattle. Here it is, in four steps."},
+    {"id": "s03", "pad": 0.3, "text": "Step one. You write down exactly what the code must do. Two promises: requires, and ensures."},
+    {"id": "s04", "pad": 0.3, "text": "Step two. The AI writes the program, and a proof that it keeps those promises."},
+    {"id": "s05", "pad": 0.3, "text": "Step three. A small, strict checker reads every step of that proof. One step missing, and the answer is no."},
+    {"id": "s06", "pad": 0.4, "text": "Step four. The proof goes all the way down, to the bytes running on the chip."},
+    {"id": "s07", "pad": 0.3, "text": "Tests check the cases you thought of. A proof covers every case."},
+    {"id": "s08", "pad": 0.4, "text": "It's still a research preview, and very early."},
+    {"id": "s09", "pad": 0.3, "text": "Our Rattle course is coming to the channel, and the full course will be in our playlist. Press the bell, and visit our website for more updates."}
+  ]
+}
