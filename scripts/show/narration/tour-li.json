@@ -1,0 +1,11 @@
+{
+ "film": "tour-li",
+ "about": "Closing lines of the LinkedIn cut of the channel tour film (December 2026), pointing to the full film on YouTube.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {"exaggeration": 0.48, "cfg_weight": 0.4, "temperature": 0.7, "takes": 3},
+ "lines": [
+  {"id": "li1", "pad": 0.4, "text": "I've put the whole story on our YouTube channel: a tour of everything I built with agents, and how you can learn to build them too."},
+  {"id": "li2", "pad": 0.4, "text": "Watch the full film there. The link is in the comments."}
+ ]
+}
