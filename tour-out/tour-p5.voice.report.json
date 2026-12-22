@@ -1,0 +1,51 @@
+{
+ "film": "tour-p5",
+ "narration": "b07bdfd7746a3350",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "k01": 3,
+  "k02": 3,
+  "k02b": 3,
+  "k02c": 3,
+  "k03": 1,
+  "k04": 1,
+  "k05": 1,
+  "k06": 1,
+  "k07": 2,
+  "k08": 1
+ },
+ "imperfect": [
+  {
+   "line": "k01",
+   "text": "So how did I learn to do all of this? Not by memorising one tool after another.",
+   "heard": "So how did I learn to do all of this? Not by memorizing one tool after another.",
+   "words_off": 1
+  },
+  {
+   "line": "k02",
+   "text": "My own road wasn't a straight line. I studied automobile engineering, then manufacturing, and spent nearly ten years teaching engineering students as a professor.",
+   "heard": "My own road wasn't a straight line. I studied automobile engineering, then manufacturing, and spent nearly 10 years teaching engineering students as a professor.",
+   "words_off": 1
+  },
+  {
+   "line": "k02b",
+   "text": "Then a year at WhiteHat Jr, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own.",
+   "heard": "then a year at White Hat Junior, then corporate AI training, leading an AI team, a stretch as a solution architect, and finally, building a company of my own.",
+   "words_off": 3
+  },
+  {
+   "line": "k02c",
+   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one exam.",
+   "heard": "Along the way, I passed more than 30 certification exams, but the real lesson wasn't in any one exam.",
+   "words_off": 1
+  }
+ ]
+}
