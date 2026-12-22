@@ -1,0 +1,208 @@
+{
+ "film": "tour-li",
+ "duration": 13.912,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "li1",
+   "text": "I've put the whole story on our YouTube channel: a tour of everything I built with agents, and how you can learn to build them too.",
+   "start": 0.3,
+   "end": 8.925,
+   "words": [
+    {
+     "w": "I've",
+     "start": 0.3,
+     "end": 0.58
+    },
+    {
+     "w": "put",
+     "start": 0.58,
+     "end": 0.76
+    },
+    {
+     "w": "the",
+     "start": 0.76,
+     "end": 0.96
+    },
+    {
+     "w": "whole",
+     "start": 0.96,
+     "end": 1.32
+    },
+    {
+     "w": "story",
+     "start": 1.32,
+     "end": 1.74
+    },
+    {
+     "w": "on",
+     "start": 1.74,
+     "end": 2.1
+    },
+    {
+     "w": "our",
+     "start": 2.1,
+     "end": 2.3
+    },
+    {
+     "w": "YouTube",
+     "start": 2.3,
+     "end": 2.62
+    },
+    {
+     "w": "channel:",
+     "start": 2.62,
+     "end": 3.12
+    },
+    {
+     "w": "a",
+     "start": 3.62,
+     "end": 3.7
+    },
+    {
+     "w": "tour",
+     "start": 3.7,
+     "end": 3.98
+    },
+    {
+     "w": "of",
+     "start": 3.98,
+     "end": 4.28
+    },
+    {
+     "w": "everything",
+     "start": 4.28,
+     "end": 4.84
+    },
+    {
+     "w": "I",
+     "start": 4.84,
+     "end": 5.16
+    },
+    {
+     "w": "built",
+     "start": 5.16,
+     "end": 5.46
+    },
+    {
+     "w": "with",
+     "start": 5.46,
+     "end": 5.78
+    },
+    {
+     "w": "agents,",
+     "start": 5.78,
+     "end": 6.18
+    },
+    {
+     "w": "and",
+     "start": 6.18,
+     "end": 6.82
+    },
+    {
+     "w": "how",
+     "start": 6.82,
+     "end": 7.06
+    },
+    {
+     "w": "you",
+     "start": 7.06,
+     "end": 7.24
+    },
+    {
+     "w": "can",
+     "start": 7.24,
+     "end": 7.42
+    },
+    {
+     "w": "learn",
+     "start": 7.42,
+     "end": 7.68
+    },
+    {
+     "w": "to",
+     "start": 7.68,
+     "end": 7.92
+    },
+    {
+     "w": "build",
+     "start": 7.92,
+     "end": 8.16
+    },
+    {
+     "w": "them",
+     "start": 8.16,
+     "end": 8.42
+    },
+    {
+     "w": "too.",
+     "start": 8.42,
+     "end": 8.74
+    }
+   ]
+  },
+  {
+   "id": "li2",
+   "text": "Watch the full film there. The link is in the comments.",
+   "start": 9.325,
+   "end": 13.012,
+   "words": [
+    {
+     "w": "Watch",
+     "start": 9.325,
+     "end": 9.685
+    },
+    {
+     "w": "the",
+     "start": 9.685,
+     "end": 9.885
+    },
+    {
+     "w": "full",
+     "start": 9.885,
+     "end": 10.145
+    },
+    {
+     "w": "film",
+     "start": 10.145,
+     "end": 10.445
+    },
+    {
+     "w": "there.",
+     "start": 10.445,
+     "end": 10.845
+    },
+    {
+     "w": "The",
+     "start": 11.205,
+     "end": 11.425
+    },
+    {
+     "w": "link",
+     "start": 11.425,
+     "end": 11.645
+    },
+    {
+     "w": "is",
+     "start": 11.645,
+     "end": 12.005
+    },
+    {
+     "w": "in",
+     "start": 12.005,
+     "end": 12.245
+    },
+    {
+     "w": "the",
+     "start": 12.245,
+     "end": 12.385
+    },
+    {
+     "w": "comments.",
+     "start": 12.385,
+     "end": 12.685
+    }
+   ]
+  }
+ ]
+}
