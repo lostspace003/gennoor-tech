@@ -1,0 +1,427 @@
+[
+ {
+  "id": "01",
+  "who": "narrator",
+  "scene": "tunnel",
+  "text": "Two in the morning. A test track under the city. Every single test on this train's software has passed."
+ },
+ {
+  "id": "02",
+  "who": "kabir",
+  "scene": "train",
+  "text": "Meera, the doors just opened. We're still moving. Forty kilometres an hour."
+ },
+ {
+  "id": "03",
+  "who": "meera",
+  "scene": "control",
+  "text": "Stop the train. Now."
+ },
+ {
+  "id": "04",
+  "who": "kabir",
+  "scene": "train",
+  "text": "I don't understand. Twelve hundred tests. Every one of them green."
+ },
+ {
+  "id": "05",
+  "who": "meera",
+  "scene": "control",
+  "text": "Tests only check the cases somebody thought of. Tonight, the track found one we didn't."
+ },
+ {
+  "id": "06",
+  "who": "narrator",
+  "scene": "tunnel",
+  "text": "Nobody was on board. It was only a test. But it raises a question every software team now faces."
+ },
+ {
+  "id": "07",
+  "who": "narrator",
+  "scene": "title",
+  "text": "When AI writes the code, who proves it's right? Anthropic has just released one answer. It's called Rattle.",
+  "words": "When AI writes the code, who proves it's right? Anthropic has just released one answer. It's called Rattle."
+ },
+ {
+  "id": "08",
+  "who": "kabir",
+  "scene": "office",
+  "text": "The door logic was written by our AI assistant last night. Four thousand lines in an hour. I skimmed it."
+ },
+ {
+  "id": "09",
+  "who": "meera",
+  "scene": "office",
+  "text": "Nobody can read four thousand lines an hour. That's the real problem now. The AI writes faster than any of us can check."
+ },
+ {
+  "id": "10",
+  "who": "kabir",
+  "scene": "office",
+  "text": "Honestly, I was proud of it. It even wrote its own tests."
+ },
+ {
+  "id": "11",
+  "who": "meera",
+  "scene": "office",
+  "text": "Of course it did. And the tests agreed with the code, because the same mind wrote both."
+ },
+ {
+  "id": "12",
+  "who": "kabir",
+  "scene": "office",
+  "text": "But that's what tests are for, right?"
+ },
+ {
+  "id": "13",
+  "who": "meera",
+  "scene": "bridge",
+  "text": "Tests are useful. But think of a new bridge. You drive three trucks across. They make it, so you open the bridge."
+ },
+ {
+  "id": "14",
+  "who": "kabir",
+  "scene": "bridge",
+  "text": "Sounds reasonable."
+ },
+ {
+  "id": "15",
+  "who": "meera",
+  "scene": "bridge",
+  "text": "Until the fourth truck comes. The heavy one, on a windy day. Your three test drives say nothing about it."
+ },
+ {
+  "id": "16",
+  "who": "meera",
+  "scene": "board",
+  "text": "An engineer does something different. She works out, step by step, that the bridge holds any truck up to its limit. That's a proof."
+ },
+ {
+  "id": "17",
+  "who": "kabir",
+  "scene": "board",
+  "text": "So a test talks about the cases you tried. A proof talks about every case. Even the ones nobody imagined."
+ },
+ {
+  "id": "18",
+  "who": "meera",
+  "scene": "office",
+  "text": "Exactly. Like doors that open at forty."
+ },
+ {
+  "id": "19",
+  "who": "kabir",
+  "scene": "laptop",
+  "text": "Found it. If a door sensor resets while the train is slowing down, the code thinks we've already stopped."
+ },
+ {
+  "id": "20",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "Twelve hundred tests, and not one of them reset a sensor at that exact moment."
+ },
+ {
+  "id": "21",
+  "who": "kabir",
+  "scene": "office",
+  "text": "Then why doesn't everyone prove their code?"
+ },
+ {
+  "id": "22",
+  "who": "meera",
+  "scene": "archive",
+  "text": "Because doing it by hand is slow and painful. A proof can be much longer than the program, and it takes rare specialists."
+ },
+ {
+  "id": "23",
+  "who": "meera",
+  "scene": "archive",
+  "text": "For years, it was kept for places where a single bug is unthinkable, like aircraft controls or medical devices."
+ },
+ {
+  "id": "24",
+  "who": "kabir",
+  "scene": "office",
+  "text": "And train doors, apparently."
+ },
+ {
+  "id": "25",
+  "who": "meera",
+  "scene": "office",
+  "text": "Here's what changed. The same AI that writes the code can now help write the proof as well."
+ },
+ {
+  "id": "26",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "That's the idea behind Rattle. The AI writes the program and the proof. Then a small, strict checker decides if the proof really holds."
+ },
+ {
+  "id": "27",
+  "who": "kabir",
+  "scene": "office",
+  "text": "A checker. So we're trusting another AI?"
+ },
+ {
+  "id": "28",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "No, and that's the clever part. The checker isn't clever at all. It's small and strict, and it checks every single step against the rules."
+ },
+ {
+  "id": "29",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "If one step is missing, the answer is no. You don't have to trust the big AI. You only trust the small checker."
+ },
+ {
+  "id": "30",
+  "who": "kabir",
+  "scene": "office",
+  "text": "So my job changes. I stop reading every line."
+ },
+ {
+  "id": "31",
+  "who": "meera",
+  "scene": "office",
+  "text": "And you start writing down, very clearly, what the code must do. Like checking the blueprint, instead of every brick."
+ },
+ {
+  "id": "32",
+  "who": "kabir",
+  "scene": "office",
+  "text": "Then who checks the checker?"
+ },
+ {
+  "id": "33",
+  "who": "meera",
+  "scene": "office",
+  "text": "Fair question. It's kept small on purpose, so people can study it. Even so, Anthropic says it still has known holes. It's early."
+ },
+ {
+  "id": "34",
+  "who": "narrator",
+  "scene": "crates",
+  "text": "Anthropic released Rattle as an open source project, in three parts."
+ },
+ {
+  "id": "35",
+  "who": "meera",
+  "scene": "crates",
+  "text": "Part one is the language itself. It looks a lot like Rust, with a compiler, a standard library and examples."
+ },
+ {
+  "id": "36",
+  "who": "kabir",
+  "scene": "crates",
+  "text": "Rust I know. But won't all that proving make it slow?"
+ },
+ {
+  "id": "37",
+  "who": "meera",
+  "scene": "crates",
+  "text": "They're aiming the other way. One of their goals is debug builds about ten times faster than Rust."
+ },
+ {
+  "id": "38",
+  "who": "meera",
+  "scene": "maths",
+  "text": "Part two is where the checking happens. It's a proof assistant called A N T T, where the rules and the proofs are written.",
+  "words": "Part two is where the checking happens. It's a proof assistant called AnTT, where the rules and the proofs are written."
+ },
+ {
+  "id": "39",
+  "who": "kabir",
+  "scene": "maths",
+  "text": "Is that serious maths, or a toy?"
+ },
+ {
+  "id": "40",
+  "who": "meera",
+  "scene": "maths",
+  "text": "Anthropic says it has translated almost all of Lean's big maths library into it. More than two hundred and thirty thousand theorems, all checked.",
+  "words": "Anthropic says it has translated almost all of Lean's big maths library into it. More than 230,000 theorems, all checked."
+ },
+ {
+  "id": "41",
+  "who": "meera",
+  "scene": "chip",
+  "text": "Part three surprised me. A precise, mathematical model of an x eighty-six processor, the kind of chip in most laptops and servers.",
+  "words": "Part three surprised me. A precise, mathematical model of an x86 processor, the kind of chip in most laptops and servers."
+ },
+ {
+  "id": "42",
+  "who": "kabir",
+  "scene": "chip",
+  "text": "Why would a programming language need a model of a chip?"
+ },
+ {
+  "id": "43",
+  "who": "meera",
+  "scene": "chip",
+  "text": "Because Rattle doesn't want to stop at your source code. It wants to prove that the actual bytes running on the processor do the right thing."
+ },
+ {
+  "id": "44",
+  "who": "meera",
+  "scene": "kitchen",
+  "text": "Think of a recipe translated into another language. The original can be perfect, and a pinch of salt still gets lost on the way."
+ },
+ {
+  "id": "45",
+  "who": "meera",
+  "scene": "chip",
+  "text": "Rattle wants proof that nothing got lost, all the way down. And the model is detailed. According to the project, Linux boots on it, and programs like compilers, Python and Java run on top."
+ },
+ {
+  "id": "46",
+  "who": "kabir",
+  "scene": "office",
+  "text": "Show me what the code actually looks like."
+ },
+ {
+  "id": "47",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "Every function carries two promises, written right next to it. The first is called requires. That's what the caller must guarantee."
+ },
+ {
+  "id": "48",
+  "who": "meera",
+  "scene": "laptop",
+  "text": "The second is ensures. That's what the function guarantees back."
+ },
+ {
+  "id": "49",
+  "who": "meera",
+  "scene": "shelf",
+  "text": "Picture a shelf with ten numbered slots, zero to nine. A function hands you the item in a slot. It requires that you only ask for a slot that exists."
+ },
+ {
+  "id": "50",
+  "who": "kabir",
+  "scene": "shelf",
+  "text": "And it ensures I get exactly the item in that slot. Not its neighbour."
+ },
+ {
+  "id": "51",
+  "who": "meera",
+  "scene": "shelf",
+  "text": "Right. And because every caller has to prove the slot exists, the function never needs to check at run time. The check was done once, by the proof."
+ },
+ {
+  "id": "52",
+  "who": "meera",
+  "scene": "shelf",
+  "text": "Rattle turns both promises into things that must be proved, for every call, everywhere. Skip the proofs, and you get no guarantees."
+ },
+ {
+  "id": "53",
+  "who": "kabir",
+  "scene": "office",
+  "text": "So for our doors. Requires: the train has stopped. Ensures: the doors open. Prove it, or no guarantee."
+ },
+ {
+  "id": "54",
+  "who": "meera",
+  "scene": "office",
+  "text": "Now you're thinking in proofs."
+ },
+ {
+  "id": "55",
+  "who": "narrator",
+  "scene": "gallery",
+  "text": "And it's not just theory. The project includes demos proved with Rattle."
+ },
+ {
+  "id": "56",
+  "who": "narrator",
+  "scene": "gallery",
+  "text": "A small compiler, proved to produce machine code that prints exactly what its specification says it should."
+ },
+ {
+  "id": "57",
+  "who": "narrator",
+  "scene": "gallery",
+  "text": "A file decompressor that Anthropic reports unpacks whole files about one and a half times as fast as a leading unverified library, in an early benchmark."
+ },
+ {
+  "id": "58",
+  "who": "narrator",
+  "scene": "gallery",
+  "text": "And a ray tracer, proved from the physics of light all the way down to the computer's numbers."
+ },
+ {
+  "id": "59",
+  "who": "narrator",
+  "scene": "gallery",
+  "text": "Each of these is something you'd normally trust because it passed its tests. Here, you can trust it because it's proved."
+ },
+ {
+  "id": "60",
+  "who": "kabir",
+  "scene": "office",
+  "text": "Okay, I'm sold. Can we use it on the train tomorrow?"
+ },
+ {
+  "id": "61",
+  "who": "meera",
+  "scene": "site",
+  "text": "Not yet. Three catches. First, it's a research preview. Anthropic says it isn't maintained, isn't security audited, and has known holes."
+ },
+ {
+  "id": "62",
+  "who": "meera",
+  "scene": "site",
+  "text": "Second, a proof is only as good as the rule you write. Describe the wrong goal, and it will happily prove the wrong thing."
+ },
+ {
+  "id": "63",
+  "who": "meera",
+  "scene": "site",
+  "text": "Third, it's very early. Today it targets x eighty-six Linux only, and you build it yourself from source.",
+  "words": "Third, it's very early. Today it targets x86 Linux only, and you build it yourself from source."
+ },
+ {
+  "id": "64",
+  "who": "meera",
+  "scene": "site",
+  "text": "And even a proof rests on assumptions, like the chip and the operating system behaving as the model says. Rattle writes those down openly."
+ },
+ {
+  "id": "65",
+  "who": "kabir",
+  "scene": "roof",
+  "text": "So it's not for next week. It's for where things are going."
+ },
+ {
+  "id": "66",
+  "who": "meera",
+  "scene": "roof",
+  "text": "AI will write more code than we can ever read. We'll need ways to trust code without reading every line. Rattle is one early answer."
+ },
+ {
+  "id": "67",
+  "who": "meera",
+  "scene": "roof",
+  "text": "And the skill to start building now is saying, clearly and exactly, what your code must do."
+ },
+ {
+  "id": "68",
+  "who": "kabir",
+  "scene": "night",
+  "text": "Requires: the train has stopped. I'm writing that down first, before the AI writes a single line."
+ },
+ {
+  "id": "69",
+  "who": "narrator",
+  "scene": "night",
+  "text": "We're going to teach Rattle on our channel, end to end, from your first program to your first proof."
+ },
+ {
+  "id": "70",
+  "who": "narrator",
+  "scene": "end",
+  "text": "Press the bell icon so you don't miss the launch. The full course will be in our playlist as it goes live. And visit our website for more updates."
+ }
+]

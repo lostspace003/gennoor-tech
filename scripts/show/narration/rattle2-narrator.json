@@ -1,0 +1,70 @@
+{
+  "film": "rattle2-narrator",
+  "about": "Narrator lines of the Rattle story film (version 2), 22 Dec 2026. Cut out by id in the edit.",
+  "lead": 0.3,
+  "tail": 0.5,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "n01",
+      "pad": 0.35,
+      "text": "Two in the morning. A test track under the city. Every single test on this train's software has passed."
+    },
+    {
+      "id": "n06",
+      "pad": 0.35,
+      "text": "Nobody was on board. It was only a test. But it raises a question every software team now faces."
+    },
+    {
+      "id": "n07",
+      "pad": 0.35,
+      "text": "When AI writes the code, who proves it's right? Anthropic has just released one answer. It's called Rattle.",
+      "words": "When AI writes the code, who proves it's right? Anthropic has just released one answer. It's called Rattle."
+    },
+    {
+      "id": "n34",
+      "pad": 0.35,
+      "text": "Anthropic released Rattle as an open source project, in three parts."
+    },
+    {
+      "id": "n55",
+      "pad": 0.35,
+      "text": "And it's not just theory. The project includes demos proved with Rattle."
+    },
+    {
+      "id": "n56",
+      "pad": 0.35,
+      "text": "A small compiler, proved to produce machine code that prints exactly what its specification says it should."
+    },
+    {
+      "id": "n57",
+      "pad": 0.35,
+      "text": "A file decompressor that Anthropic reports unpacks whole files about one and a half times as fast as a leading unverified library, in an early benchmark."
+    },
+    {
+      "id": "n58",
+      "pad": 0.35,
+      "text": "And a ray tracer, proved from the physics of light all the way down to the computer's numbers."
+    },
+    {
+      "id": "n59",
+      "pad": 0.35,
+      "text": "Each of these is something you'd normally trust because it passed its tests. Here, you can trust it because it's proved."
+    },
+    {
+      "id": "n69",
+      "pad": 0.35,
+      "text": "We're going to teach Rattle on our channel, end to end, from your first program to your first proof."
+    },
+    {
+      "id": "n70",
+      "pad": 0.35,
+      "text": "Press the bell icon so you don't miss the launch. The full course will be in our playlist as it goes live. And visit our website for more updates."
+    }
+  ]
+}

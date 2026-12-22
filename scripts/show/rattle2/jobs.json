@@ -1,0 +1,163 @@
+{
+ "style": "Still from a polished original 3D animated feature film: cinematic lighting, realistic materials and textures, soft depth of field, warm and cool colour contrast, believable proportions, rich but clean detail, grounded and realistic rather than cartoonish. Absolutely no text, no letters, no numbers, no logos and no watermark anywhere in the image.",
+ "jobs": [
+  {
+   "id": "meera",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Meera, an Indian woman in her mid-thirties, a calm, experienced senior software engineer: shoulder-length black hair loosely tied back, small silver earrings, a dark teal blazer over a plain white top, slim charcoal trousers, dark flat shoes, a plain lanyard badge with nothing printed on it, standing relaxed in a three-quarter view turned towards the left of the picture, a kind, confident expression. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "kabir",
+   "size": "1024x1536",
+   "transparent": true,
+   "prompt": "Kabir, an Indian man in his mid-twenties, an eager junior software developer: short wavy black hair, light stubble, a mustard-yellow hoodie over a grey t-shirt, dark blue jeans, white sneakers, standing in a three-quarter view turned towards the right of the picture, a friendly, slightly nervous smile. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "meera_explain",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "meera",
+   "prompt": "Show the very same woman from this picture, with exactly the same face, hair, earrings, teal blazer, white top, trousers and shoes, now explaining something, one open hand raised at chest height, mid-sentence, turned towards the left, warm and clear expression. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "meera_headset",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "meera",
+   "prompt": "Show the very same woman from this picture, with exactly the same face, hair, earrings, teal blazer, white top, trousers and shoes, now wearing a black headset with a small microphone, leaning slightly forward, one hand pressing the headset, urgent and serious expression, turned towards the left. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "meera_point",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "meera",
+   "prompt": "Show the very same woman from this picture, with exactly the same face, hair, earrings, teal blazer, white top, trousers and shoes, now pointing with her right arm extended towards the left of the picture, a small knowing smile. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "meera_arms",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "meera",
+   "prompt": "Show the very same woman from this picture, with exactly the same face, hair, earrings, teal blazer, white top, trousers and shoes, now standing with arms crossed, thoughtful, head tilted slightly, turned towards the left. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "kabir_shock",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "kabir",
+   "prompt": "Show the very same young man from this picture, with exactly the same face, hair, stubble, mustard hoodie, jeans and sneakers, now wearing a bright orange high-visibility safety vest over the hoodie, both hands on his head, shocked and worried, turned towards the right. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "kabir_laptop",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "kabir",
+   "prompt": "Show the very same young man from this picture, with exactly the same face, hair, stubble, mustard hoodie, jeans and sneakers, now holding an open laptop in his left arm and pointing at its screen with his right hand, concentrating, turned towards the right. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "kabir_ask",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "kabir",
+   "prompt": "Show the very same young man from this picture, with exactly the same face, hair, stubble, mustard hoodie, jeans and sneakers, now raising one hand slightly as he asks a question, curious, eyebrows raised, turned towards the right. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "kabir_happy",
+   "size": "1024x1536",
+   "transparent": true,
+   "editFrom": "kabir",
+   "prompt": "Show the very same young man from this picture, with exactly the same face, hair, stubble, mustard hoodie, jeans and sneakers, now smiling broadly and giving a thumbs up, relieved and happy, turned towards the right. Full body, centred, the whole figure visible including the shoes. Transparent background: nothing else in the image, no floor, no ground shadow."
+  },
+  {
+   "id": "tunnel",
+   "size": "1536x1024",
+   "prompt": "A modern driverless metro train stopped in a dark underground test tunnel at night, red warning lights flashing on the curved tunnel walls, wet concrete floor with reflections, tense cinematic mood, wide shot. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "train",
+   "size": "1536x1024",
+   "prompt": "Inside an empty modern metro carriage at night, seen down its length, one pair of sliding doors on the right wide open onto a dark tunnel wall rushing past in motion blur, a red alarm light glowing, grab poles and seats, tense. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "control",
+   "size": "1536x1024",
+   "prompt": "A metro operations control room at night, a curved wall of large monitors showing a glowing track map and train positions, desks with keyboards and a single desk lamp, cool blue screen glow, open space in the foreground. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "office",
+   "size": "1536x1024",
+   "prompt": "A bright modern software office in the morning, two desks with laptops and coffee cups, a glass wall, plants, big windows showing a city skyline with an elevated metro line, open floor in the foreground. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "bridge",
+   "size": "1536x1024",
+   "prompt": "A long steel girder road bridge over a deep river gorge at golden hour, seen exactly from the side, its flat road deck running straight and level across the middle of the picture from the left edge to the right edge, mountains behind. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "board",
+   "size": "1536x1024",
+   "prompt": "A large architect's drafting table seen from slightly above, a big sheet of blank blue blueprint paper pinned to it, pencils, a ruler, a calculator, warm lamp light, soft focus at the edges. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "archive",
+   "size": "1536x1024",
+   "prompt": "An old university archive room with towering shelves of binders and boxes, tall stacks of handwritten papers on a long table, a single green banker's lamp, dust floating in a shaft of light. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "laptop",
+   "size": "1536x1024",
+   "prompt": "A laptop on a wooden desk in a modern office, seen from the front at eye level, its screen completely black and blank and facing the viewer, a coffee cup beside it, soft morning light, shallow depth of field. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "crates",
+   "size": "1536x1024",
+   "prompt": "Three large identical wooden shipping crates standing side by side on a clean warehouse floor, their lids open with a soft glow coming from inside, warm spotlights from above, the crate sides plain. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "maths",
+   "size": "1536x1024",
+   "prompt": "A grand old library hall with tall wooden shelves of softly glowing books, golden light motes floating, warm reading lamps, polished floor. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "chip",
+   "size": "1536x1024",
+   "prompt": "An extreme macro close-up of a computer processor die imagined as a glowing miniature city at night, golden circuit streets, tiny buildings, violet and teal glow. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "kitchen",
+   "size": "1536x1024",
+   "prompt": "A warm home kitchen at evening, a wooden counter across the foreground with a clear empty space, spice jars, a pot on the stove, a window. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "shelf",
+   "size": "1536x1024",
+   "prompt": "A long low wooden cabinet with exactly ten equal open square cubby holes in one straight row, seen straight from the front, each cubby holding a different everyday object, a warm room behind. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "gallery",
+   "size": "1536x1024",
+   "prompt": "A dark modern museum gallery with three empty glass display pedestals in a row under bright spotlights, polished black floor. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "site",
+   "size": "1536x1024",
+   "prompt": "The unfinished platform of a new metro station under construction, a crane outside, safety barriers, striped warning tape, overcast daylight. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "roof",
+   "size": "1536x1024",
+   "prompt": "A city rooftop terrace at sunset overlooking the skyline and an elevated metro line, string lights, plants, open space in the foreground. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "night",
+   "size": "1536x1024",
+   "prompt": "A modern metro train running smoothly through a bright clean tunnel at night with all its doors closed, light streaks along the walls, calm. Empty of people: no people, no characters, no animals."
+  },
+  {
+   "id": "end",
+   "size": "1536x1024",
+   "prompt": "A calm deep blue background with soft out-of-focus city lights, gentle and elegant, plenty of empty space. Empty of people: no people, no characters, no animals."
+  }
+ ]
+}
