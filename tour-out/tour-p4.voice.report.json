@@ -1,0 +1,24 @@
+{
+ "film": "tour-p4",
+ "narration": "9390b8706d3a2661",
+ "lines": 8,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.48,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "b01": 1,
+  "b02": 1,
+  "b03": 1,
+  "b04": 1,
+  "b05": 2,
+  "b06": 1,
+  "b07": 1,
+  "b08": 1
+ },
+ "imperfect": []
+}
