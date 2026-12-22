@@ -1,0 +1,57 @@
+{
+  "film": "ab620-short-v2",
+  "about": "YouTube Short (9:16) promoting AB620, a Copilot Studio drag-and-drop builder. Made 22 December 2026 after the AI-103 skill-map Reel, which the owner keeps as the reference: same look, more inventive, exactly what the course covers, ending on the YouTube playlist and the website. 'AI' is written as one word so the voice says it smoothly.",
+  "lead": 0.5,
+  "tail": 2.6,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "b01",
+      "pad": 0.3,
+      "text": "Your team answers the same questions every day. What if an agent did it for you?"
+    },
+    {
+      "id": "b02",
+      "pad": 0.35,
+      "text": "In Copilot Studio, you build one in your browser, with instructions, your own knowledge, and tools."
+    },
+    {
+      "id": "b03",
+      "pad": 0.4,
+      "text": "A B six twenty is the Microsoft exam for building agents like this properly, and it comes in three parts.",
+      "words": "AB-620 is the Microsoft exam for building agents like this properly, and it comes in three parts."
+    },
+    {
+      "id": "b04",
+      "pad": 0.3,
+      "text": "First, plan and configure, about half the exam: who the agent signs in as, and when a person must approve."
+    },
+    {
+      "id": "b05",
+      "pad": 0.3,
+      "text": "Then, integrate and extend: connectors and M C P servers become its tools, and agents can work as a team.",
+      "words": "Then, integrate and extend: connectors and MCP servers become its tools, and agents can work as a team."
+    },
+    {
+      "id": "b06",
+      "pad": 0.4,
+      "text": "Finally, test and manage: a test set checks its answers, and a pipeline takes it live."
+    },
+    {
+      "id": "b07",
+      "pad": 0.35,
+      "text": "Our A B six twenty course walks you through all three parts.",
+      "words": "Our AB-620 course walks you through all three parts."
+    },
+    {
+      "id": "x99",
+      "pad": 0.35,
+      "text": "The full course is in our YouTube playlist, link in the comments, and visit our website for more updates."
+    }
+  ]
+}

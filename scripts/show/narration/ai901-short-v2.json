@@ -1,0 +1,51 @@
+{
+  "film": "ai901-short-v2",
+  "about": "YouTube Short (9:16) promoting AI901, a swipe-card quiz. Made 22 December 2026 after the AI-103 skill-map Reel, which the owner keeps as the reference: same look, more inventive, exactly what the course covers, ending on the YouTube playlist and the website. 'AI' is written as one word so the voice says it smoothly.",
+  "lead": 0.5,
+  "tail": 2.6,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "d01",
+      "pad": 0.4,
+      "text": "What can AI actually do for you? Microsoft's exam, AI nine oh one, answers that, and then has you build it.",
+      "words": "What can AI actually do for you? Microsoft's exam, AI-901, answers that, and then has you build it."
+    },
+    {
+      "id": "d02",
+      "pad": 0.3,
+      "text": "First, the ideas: how generative AI writes, which model fits the job, and what agents, speech and vision can do."
+    },
+    {
+      "id": "d03",
+      "pad": 0.35,
+      "text": "You also learn Microsoft's six principles of responsible AI, from fairness, to accountability."
+    },
+    {
+      "id": "d04",
+      "pad": 0.3,
+      "text": "Then comes the bigger part, more than half the exam: building, in Microsoft Foundry."
+    },
+    {
+      "id": "d05",
+      "pad": 0.4,
+      "text": "You write prompts, make a small chat app, create your first agent, add speech, and pull facts out of documents."
+    },
+    {
+      "id": "d06",
+      "pad": 0.35,
+      "text": "Pass it, and you're Microsoft Certified in Azure AI Fundamentals."
+    },
+    {
+      "id": "x99",
+      "pad": 0.35,
+      "text": "Our full AI nine oh one course is coming to our YouTube playlist. Link in the comments, and visit our website for more updates.",
+      "words": "Our full AI-901 course is coming to our YouTube playlist. Link in the comments, and visit our website for more updates."
+    }
+  ]
+}

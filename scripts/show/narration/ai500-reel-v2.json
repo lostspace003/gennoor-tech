@@ -1,0 +1,58 @@
+{
+  "film": "ai500-reel-v2",
+  "about": "Instagram Reel (9:16) promoting AI500, a multi-agent control room. Made 22 December 2026 after the AI-103 skill-map Reel, which the owner keeps as the reference: same look, more inventive, exactly what the course covers, ending on the YouTube playlist and the website. 'AI' is written as one word so the voice says it smoothly.",
+  "lead": 0.5,
+  "tail": 2.6,
+  "voice": {
+    "exaggeration": 0.35,
+    "cfg_weight": 0.35,
+    "temperature": 0.7,
+    "takes": 3
+  },
+  "lines": [
+    {
+      "id": "c01",
+      "pad": 0.3,
+      "text": "One AI agent is doing well. Then the business asks it to take on five more jobs."
+    },
+    {
+      "id": "c02",
+      "pad": 0.4,
+      "text": "Instead of one overloaded agent, AI five hundred teaches you to build a team of agents that work together, safely.",
+      "words": "Instead of one overloaded agent, AI-500 teaches you to build a team of agents that work together, safely."
+    },
+    {
+      "id": "c03",
+      "pad": 0.3,
+      "text": "You follow one insurer's claims platform, through seventeen modules."
+    },
+    {
+      "id": "c04",
+      "pad": 0.3,
+      "text": "First, you design the team: agents that keep their state, split the work, and talk to each other."
+    },
+    {
+      "id": "c05",
+      "pad": 0.3,
+      "text": "Then you connect them to tools through M C P, give them search and memory, and secure every step.",
+      "words": "Then you connect them to tools through MCP, give them search and memory, and secure every step."
+    },
+    {
+      "id": "c06",
+      "pad": 0.4,
+      "text": "And finally, you run it: trace it, keep it in budget, and handle the alarm at three forty-seven in the morning.",
+      "words": "And finally, you run it: trace it, keep it in budget, and handle the alarm at 3:47 in the morning."
+    },
+    {
+      "id": "c07",
+      "pad": 0.35,
+      "text": "It's aligned to Microsoft's expert exam, AI five hundred, too.",
+      "words": "It's aligned to Microsoft's expert exam, AI-500, too."
+    },
+    {
+      "id": "x99",
+      "pad": 0.35,
+      "text": "The full course is in our YouTube playlist, link in bio, and visit our website for more updates."
+    }
+  ]
+}
