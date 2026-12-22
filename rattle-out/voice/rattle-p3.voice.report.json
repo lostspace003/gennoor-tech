@@ -1,0 +1,26 @@
+{
+ "film": "rattle-p3",
+ "narration": "4fbbb9034b1c0adb",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "r16": 1,
+  "r17": 1,
+  "r18": 1,
+  "r19": 1,
+  "r20": 1,
+  "r21": 1,
+  "r22": 1,
+  "r23": 1,
+  "r24": 1,
+  "r25": 1
+ },
+ "imperfect": []
+}
