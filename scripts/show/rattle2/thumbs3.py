@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import film2 as F  # noqa: E402
 from film2 import *  # noqa: E402,F401,F403
 
-OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else "/tmp/thumbs"); OUT.mkdir(parents=True, exist_ok=True)
 BADGE = skia.Image.open(str(Path(__file__).resolve().parents[3] / "Gennoor-CPN-Certified-Kit/cpn/badges/cpn-certified-horizontal.png"))
 YEL, RED_, GRN = 0xFFFFD36B, 0xFFFF4D4D, 0xFF3BD67A
 
