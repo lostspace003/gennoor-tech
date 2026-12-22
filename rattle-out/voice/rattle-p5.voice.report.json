@@ -1,0 +1,40 @@
+{
+ "film": "rattle-p5",
+ "narration": "99aeea320bf2a876",
+ "lines": 11,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "r37": 3,
+  "r38": 3,
+  "r39": 1,
+  "r40": 1,
+  "r41": 1,
+  "r42": 1,
+  "r43": 1,
+  "r44": 1,
+  "r45": 1,
+  "r46": 1,
+  "r47": 3
+ },
+ "imperfect": [
+  {
+   "line": "r37",
+   "text": "And it ensures that what you get back is exactly the item in that slot, not its neighbour.",
+   "heard": "and it ensures that what you get back is exactly the item in that slot, not its neighbor.",
+   "words_off": 1
+  },
+  {
+   "line": "r38",
+   "text": "Here's the clever bit. Because every caller has to prove the slot exists, the function doesn't need to check at run time. The check was already done, once, by the proof.",
+   "heard": "Here's the clever bit. Because every caller has to prove the slot exists, the function doesn't need to check at runtime. The check was already done once by the proof.",
+   "words_off": 2
+  }
+ ]
+}
