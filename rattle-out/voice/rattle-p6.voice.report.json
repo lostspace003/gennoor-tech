@@ -1,0 +1,32 @@
+{
+ "film": "rattle-p6",
+ "narration": "b93aa79ef8bce172",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.35,
+  "cfg_weight": 0.35,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "r48": 1,
+  "r49": 1,
+  "r50": 1,
+  "r51": 1,
+  "r52": 1,
+  "r53": 1,
+  "r54": 3,
+  "r55": 1,
+  "r56": 1
+ },
+ "imperfect": [
+  {
+   "line": "r54",
+   "text": "We're going to teach Rattle on our channel, end to end, from your first program to your first proof.",
+   "heard": "We are going to teach rattle on our channel, end to end, from your first program to your first proof.",
+   "words_off": 2
+  }
+ ]
+}

@@ -1,0 +1,984 @@
+{
+ "film": "rattle-p6",
+ "duration": 76.072,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "r48",
+   "text": "Second, a proof is only as good as the rule you wrote. If you describe the wrong goal, Rattle will happily prove the wrong thing.",
+   "start": 0.3,
+   "end": 8.952,
+   "words": [
+    {
+     "w": "Second,",
+     "start": 0.3,
+     "end": 0.8
+    },
+    {
+     "w": "a",
+     "start": 1.36,
+     "end": 1.46
+    },
+    {
+     "w": "proof",
+     "start": 1.46,
+     "end": 1.68
+    },
+    {
+     "w": "is",
+     "start": 1.68,
+     "end": 1.9
+    },
+    {
+     "w": "only",
+     "start": 1.9,
+     "end": 2.28
+    },
+    {
+     "w": "as",
+     "start": 2.28,
+     "end": 2.58
+    },
+    {
+     "w": "good",
+     "start": 2.58,
+     "end": 2.82
+    },
+    {
+     "w": "as",
+     "start": 2.82,
+     "end": 3.12
+    },
+    {
+     "w": "the",
+     "start": 3.12,
+     "end": 3.3
+    },
+    {
+     "w": "rule",
+     "start": 3.3,
+     "end": 3.56
+    },
+    {
+     "w": "you",
+     "start": 3.56,
+     "end": 3.84
+    },
+    {
+     "w": "wrote.",
+     "start": 3.84,
+     "end": 4.18
+    },
+    {
+     "w": "If",
+     "start": 4.7,
+     "end": 4.86
+    },
+    {
+     "w": "you",
+     "start": 4.86,
+     "end": 5.04
+    },
+    {
+     "w": "describe",
+     "start": 5.04,
+     "end": 5.48
+    },
+    {
+     "w": "the",
+     "start": 5.48,
+     "end": 5.72
+    },
+    {
+     "w": "wrong",
+     "start": 5.72,
+     "end": 5.96
+    },
+    {
+     "w": "goal,",
+     "start": 5.96,
+     "end": 6.38
+    },
+    {
+     "w": "Rattle",
+     "start": 6.82,
+     "end": 6.94
+    },
+    {
+     "w": "will",
+     "start": 6.94,
+     "end": 7.24
+    },
+    {
+     "w": "happily",
+     "start": 7.24,
+     "end": 7.62
+    },
+    {
+     "w": "prove",
+     "start": 7.62,
+     "end": 7.98
+    },
+    {
+     "w": "the",
+     "start": 7.98,
+     "end": 8.22
+    },
+    {
+     "w": "wrong",
+     "start": 8.22,
+     "end": 8.42
+    },
+    {
+     "w": "thing.",
+     "start": 8.42,
+     "end": 8.7
+    }
+   ]
+  },
+  {
+   "id": "r49",
+   "text": "Third, it's very early. Today it targets x86 Linux only, and you build it yourself from source.",
+   "start": 9.302,
+   "end": 17.563,
+   "words": [
+    {
+     "w": "Third,",
+     "start": 9.302,
+     "end": 9.622
+    },
+    {
+     "w": "it's",
+     "start": 10.102,
+     "end": 10.282
+    },
+    {
+     "w": "very",
+     "start": 10.282,
+     "end": 10.582
+    },
+    {
+     "w": "early.",
+     "start": 10.582,
+     "end": 11.042
+    },
+    {
+     "w": "Today",
+     "start": 11.582,
+     "end": 11.842
+    },
+    {
+     "w": "it",
+     "start": 11.842,
+     "end": 12.162
+    },
+    {
+     "w": "targets",
+     "start": 12.162,
+     "end": 12.582
+    },
+    {
+     "w": "x86",
+     "start": 12.582,
+     "end": 13.762
+    },
+    {
+     "w": "Linux",
+     "start": 13.762,
+     "end": 14.282
+    },
+    {
+     "w": "only,",
+     "start": 14.282,
+     "end": 14.802
+    },
+    {
+     "w": "and",
+     "start": 14.802,
+     "end": 15.462
+    },
+    {
+     "w": "you",
+     "start": 15.462,
+     "end": 15.682
+    },
+    {
+     "w": "build",
+     "start": 15.682,
+     "end": 15.922
+    },
+    {
+     "w": "it",
+     "start": 15.922,
+     "end": 16.082
+    },
+    {
+     "w": "yourself",
+     "start": 16.082,
+     "end": 16.522
+    },
+    {
+     "w": "from",
+     "start": 16.522,
+     "end": 16.882
+    },
+    {
+     "w": "source.",
+     "start": 16.882,
+     "end": 17.222
+    }
+   ]
+  },
+  {
+   "id": "r50",
+   "text": "And even a proof rests on assumptions. Rattle states them openly, for example that the processor and the operating system behave exactly as the model says.",
+   "start": 17.913,
+   "end": 30.295,
+   "words": [
+    {
+     "w": "And",
+     "start": 17.913,
+     "end": 18.113
+    },
+    {
+     "w": "even",
+     "start": 18.113,
+     "end": 18.373
+    },
+    {
+     "w": "a",
+     "start": 18.373,
+     "end": 18.553
+    },
+    {
+     "w": "proof",
+     "start": 18.553,
+     "end": 18.893
+    },
+    {
+     "w": "rests",
+     "start": 18.893,
+     "end": 19.513
+    },
+    {
+     "w": "on",
+     "start": 19.513,
+     "end": 19.993
+    },
+    {
+     "w": "assumptions.",
+     "start": 19.993,
+     "end": 20.713
+    },
+    {
+     "w": "Rattle",
+     "start": 21.813,
+     "end": 21.953
+    },
+    {
+     "w": "states",
+     "start": 21.953,
+     "end": 22.353
+    },
+    {
+     "w": "them",
+     "start": 22.353,
+     "end": 22.793
+    },
+    {
+     "w": "openly,",
+     "start": 22.793,
+     "end": 23.293
+    },
+    {
+     "w": "for",
+     "start": 23.793,
+     "end": 23.933
+    },
+    {
+     "w": "example",
+     "start": 23.933,
+     "end": 24.373
+    },
+    {
+     "w": "that",
+     "start": 24.873,
+     "end": 25.113
+    },
+    {
+     "w": "the",
+     "start": 25.113,
+     "end": 25.293
+    },
+    {
+     "w": "processor",
+     "start": 25.293,
+     "end": 25.673
+    },
+    {
+     "w": "and",
+     "start": 25.673,
+     "end": 26.173
+    },
+    {
+     "w": "the",
+     "start": 26.173,
+     "end": 26.293
+    },
+    {
+     "w": "operating",
+     "start": 26.293,
+     "end": 26.693
+    },
+    {
+     "w": "system",
+     "start": 26.693,
+     "end": 27.253
+    },
+    {
+     "w": "behave",
+     "start": 27.253,
+     "end": 27.613
+    },
+    {
+     "w": "exactly",
+     "start": 27.613,
+     "end": 28.233
+    },
+    {
+     "w": "as",
+     "start": 28.233,
+     "end": 29.113
+    },
+    {
+     "w": "the",
+     "start": 29.113,
+     "end": 29.273
+    },
+    {
+     "w": "model",
+     "start": 29.273,
+     "end": 29.533
+    },
+    {
+     "w": "says.",
+     "start": 29.533,
+     "end": 29.933
+    }
+   ]
+  },
+  {
+   "id": "r51",
+   "text": "So should you care? Yes, but for where things are heading, not for next week's project.",
+   "start": 30.645,
+   "end": 37.537,
+   "words": [
+    {
+     "w": "So",
+     "start": 30.645,
+     "end": 31.045
+    },
+    {
+     "w": "should",
+     "start": 31.045,
+     "end": 31.525
+    },
+    {
+     "w": "you",
+     "start": 31.525,
+     "end": 31.725
+    },
+    {
+     "w": "care?",
+     "start": 31.725,
+     "end": 32.085
+    },
+    {
+     "w": "Yes,",
+     "start": 33.025,
+     "end": 33.545
+    },
+    {
+     "w": "but",
+     "start": 34.005,
+     "end": 34.265
+    },
+    {
+     "w": "for",
+     "start": 34.265,
+     "end": 34.445
+    },
+    {
+     "w": "where",
+     "start": 34.445,
+     "end": 34.645
+    },
+    {
+     "w": "things",
+     "start": 34.645,
+     "end": 34.865
+    },
+    {
+     "w": "are",
+     "start": 34.865,
+     "end": 35.125
+    },
+    {
+     "w": "heading,",
+     "start": 35.125,
+     "end": 35.485
+    },
+    {
+     "w": "not",
+     "start": 35.845,
+     "end": 36.065
+    },
+    {
+     "w": "for",
+     "start": 36.065,
+     "end": 36.285
+    },
+    {
+     "w": "next",
+     "start": 36.285,
+     "end": 36.525
+    },
+    {
+     "w": "week's",
+     "start": 36.525,
+     "end": 36.865
+    },
+    {
+     "w": "project.",
+     "start": 36.865,
+     "end": 37.205
+    }
+   ]
+  },
+  {
+   "id": "r52",
+   "text": "As AI writes more code than we can read, we need a way to trust code without reading every line. Rattle is one early answer.",
+   "start": 37.887,
+   "end": 48.934,
+   "words": [
+    {
+     "w": "As",
+     "start": 37.887,
+     "end": 38.147
+    },
+    {
+     "w": "AI",
+     "start": 38.147,
+     "end": 38.707
+    },
+    {
+     "w": "writes",
+     "start": 38.707,
+     "end": 39.187
+    },
+    {
+     "w": "more",
+     "start": 39.187,
+     "end": 39.567
+    },
+    {
+     "w": "code",
+     "start": 39.567,
+     "end": 39.947
+    },
+    {
+     "w": "than",
+     "start": 39.947,
+     "end": 40.207
+    },
+    {
+     "w": "we",
+     "start": 40.207,
+     "end": 40.407
+    },
+    {
+     "w": "can",
+     "start": 40.407,
+     "end": 40.587
+    },
+    {
+     "w": "read,",
+     "start": 40.587,
+     "end": 40.967
+    },
+    {
+     "w": "we",
+     "start": 41.487,
+     "end": 41.587
+    },
+    {
+     "w": "need",
+     "start": 41.587,
+     "end": 41.827
+    },
+    {
+     "w": "a",
+     "start": 41.827,
+     "end": 42.067
+    },
+    {
+     "w": "way",
+     "start": 42.067,
+     "end": 42.227
+    },
+    {
+     "w": "to",
+     "start": 42.227,
+     "end": 42.487
+    },
+    {
+     "w": "trust",
+     "start": 42.487,
+     "end": 42.767
+    },
+    {
+     "w": "code",
+     "start": 42.767,
+     "end": 43.267
+    },
+    {
+     "w": "without",
+     "start": 43.267,
+     "end": 43.707
+    },
+    {
+     "w": "reading",
+     "start": 43.707,
+     "end": 44.187
+    },
+    {
+     "w": "every",
+     "start": 44.187,
+     "end": 44.647
+    },
+    {
+     "w": "line.",
+     "start": 44.647,
+     "end": 45.067
+    },
+    {
+     "w": "Rattle",
+     "start": 46.847,
+     "end": 47.007
+    },
+    {
+     "w": "is",
+     "start": 47.007,
+     "end": 47.447
+    },
+    {
+     "w": "one",
+     "start": 47.447,
+     "end": 47.787
+    },
+    {
+     "w": "early",
+     "start": 47.787,
+     "end": 48.227
+    },
+    {
+     "w": "answer.",
+     "start": 48.227,
+     "end": 48.667
+    }
+   ]
+  },
+  {
+   "id": "r53",
+   "text": "And it points to a skill worth building now: saying clearly and exactly what your code must do.",
+   "start": 49.284,
+   "end": 55.57,
+   "words": [
+    {
+     "w": "And",
+     "start": 49.284,
+     "end": 49.484
+    },
+    {
+     "w": "it",
+     "start": 49.484,
+     "end": 49.644
+    },
+    {
+     "w": "points",
+     "start": 49.644,
+     "end": 49.944
+    },
+    {
+     "w": "to",
+     "start": 49.944,
+     "end": 50.344
+    },
+    {
+     "w": "a",
+     "start": 50.344,
+     "end": 50.464
+    },
+    {
+     "w": "skill",
+     "start": 50.464,
+     "end": 50.784
+    },
+    {
+     "w": "worth",
+     "start": 50.784,
+     "end": 51.104
+    },
+    {
+     "w": "building",
+     "start": 51.104,
+     "end": 51.524
+    },
+    {
+     "w": "now:",
+     "start": 51.524,
+     "end": 51.984
+    },
+    {
+     "w": "saying",
+     "start": 52.324,
+     "end": 52.604
+    },
+    {
+     "w": "clearly",
+     "start": 52.604,
+     "end": 53.124
+    },
+    {
+     "w": "and",
+     "start": 53.124,
+     "end": 53.444
+    },
+    {
+     "w": "exactly",
+     "start": 53.444,
+     "end": 53.904
+    },
+    {
+     "w": "what",
+     "start": 53.904,
+     "end": 54.324
+    },
+    {
+     "w": "your",
+     "start": 54.324,
+     "end": 54.524
+    },
+    {
+     "w": "code",
+     "start": 54.524,
+     "end": 54.844
+    },
+    {
+     "w": "must",
+     "start": 54.844,
+     "end": 55.084
+    },
+    {
+     "w": "do.",
+     "start": 55.084,
+     "end": 55.424
+    }
+   ]
+  },
+  {
+   "id": "r54",
+   "text": "We're going to teach Rattle on our channel, end to end, from your first program to your first proof.",
+   "start": 55.92,
+   "end": 62.141,
+   "words": [
+    {
+     "w": "We're",
+     "start": 55.935,
+     "end": 56.07
+    },
+    {
+     "w": "going",
+     "start": 56.22,
+     "end": 56.38
+    },
+    {
+     "w": "to",
+     "start": 56.38,
+     "end": 56.6
+    },
+    {
+     "w": "teach",
+     "start": 56.6,
+     "end": 56.86
+    },
+    {
+     "w": "Rattle",
+     "start": 56.86,
+     "end": 57.28
+    },
+    {
+     "w": "on",
+     "start": 57.28,
+     "end": 57.62
+    },
+    {
+     "w": "our",
+     "start": 57.62,
+     "end": 57.82
+    },
+    {
+     "w": "channel,",
+     "start": 57.82,
+     "end": 58.2
+    },
+    {
+     "w": "end",
+     "start": 58.68,
+     "end": 58.82
+    },
+    {
+     "w": "to",
+     "start": 58.82,
+     "end": 59.0
+    },
+    {
+     "w": "end,",
+     "start": 59.0,
+     "end": 59.36
+    },
+    {
+     "w": "from",
+     "start": 59.72,
+     "end": 59.8
+    },
+    {
+     "w": "your",
+     "start": 59.8,
+     "end": 60.0
+    },
+    {
+     "w": "first",
+     "start": 60.0,
+     "end": 60.26
+    },
+    {
+     "w": "program",
+     "start": 60.26,
+     "end": 60.76
+    },
+    {
+     "w": "to",
+     "start": 60.76,
+     "end": 61.16
+    },
+    {
+     "w": "your",
+     "start": 61.16,
+     "end": 61.36
+    },
+    {
+     "w": "first",
+     "start": 61.36,
+     "end": 61.68
+    },
+    {
+     "w": "proof.",
+     "start": 61.68,
+     "end": 62.0
+    }
+   ]
+  },
+  {
+   "id": "r55",
+   "text": "Press the bell icon so you don't miss the launch, and you'll find the full course in our playlist as it goes live.",
+   "start": 62.491,
+   "end": 69.869,
+   "words": [
+    {
+     "w": "Press",
+     "start": 62.491,
+     "end": 62.751
+    },
+    {
+     "w": "the",
+     "start": 62.751,
+     "end": 62.991
+    },
+    {
+     "w": "bell",
+     "start": 62.991,
+     "end": 63.211
+    },
+    {
+     "w": "icon",
+     "start": 63.211,
+     "end": 63.711
+    },
+    {
+     "w": "so",
+     "start": 63.711,
+     "end": 64.311
+    },
+    {
+     "w": "you",
+     "start": 64.311,
+     "end": 64.491
+    },
+    {
+     "w": "don't",
+     "start": 64.491,
+     "end": 64.791
+    },
+    {
+     "w": "miss",
+     "start": 64.791,
+     "end": 64.991
+    },
+    {
+     "w": "the",
+     "start": 64.991,
+     "end": 65.251
+    },
+    {
+     "w": "launch,",
+     "start": 65.251,
+     "end": 65.631
+    },
+    {
+     "w": "and",
+     "start": 65.631,
+     "end": 66.131
+    },
+    {
+     "w": "you'll",
+     "start": 66.131,
+     "end": 66.371
+    },
+    {
+     "w": "find",
+     "start": 66.371,
+     "end": 66.631
+    },
+    {
+     "w": "the",
+     "start": 66.631,
+     "end": 66.891
+    },
+    {
+     "w": "full",
+     "start": 66.891,
+     "end": 67.131
+    },
+    {
+     "w": "course",
+     "start": 67.131,
+     "end": 67.591
+    },
+    {
+     "w": "in",
+     "start": 67.591,
+     "end": 67.891
+    },
+    {
+     "w": "our",
+     "start": 67.891,
+     "end": 68.051
+    },
+    {
+     "w": "playlist",
+     "start": 68.051,
+     "end": 68.451
+    },
+    {
+     "w": "as",
+     "start": 68.451,
+     "end": 68.891
+    },
+    {
+     "w": "it",
+     "start": 68.891,
+     "end": 69.051
+    },
+    {
+     "w": "goes",
+     "start": 69.051,
+     "end": 69.291
+    },
+    {
+     "w": "live.",
+     "start": 69.291,
+     "end": 69.671
+    }
+   ]
+  },
+  {
+   "id": "r56",
+   "text": "And visit our website for more updates. See you in the course.",
+   "start": 70.219,
+   "end": 75.222,
+   "words": [
+    {
+     "w": "And",
+     "start": 70.219,
+     "end": 70.459
+    },
+    {
+     "w": "visit",
+     "start": 70.459,
+     "end": 70.779
+    },
+    {
+     "w": "our",
+     "start": 70.779,
+     "end": 71.059
+    },
+    {
+     "w": "website",
+     "start": 71.059,
+     "end": 71.579
+    },
+    {
+     "w": "for",
+     "start": 71.579,
+     "end": 72.059
+    },
+    {
+     "w": "more",
+     "start": 72.059,
+     "end": 72.319
+    },
+    {
+     "w": "updates.",
+     "start": 72.319,
+     "end": 72.959
+    },
+    {
+     "w": "See",
+     "start": 73.679,
+     "end": 73.919
+    },
+    {
+     "w": "you",
+     "start": 73.919,
+     "end": 74.199
+    },
+    {
+     "w": "in",
+     "start": 74.199,
+     "end": 74.459
+    },
+    {
+     "w": "the",
+     "start": 74.459,
+     "end": 74.579
+    },
+    {
+     "w": "course.",
+     "start": 74.579,
+     "end": 74.859
+    }
+   ]
+  }
+ ]
+}
