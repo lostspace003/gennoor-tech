@@ -1,0 +1,126 @@
+{
+ "hf_alpha-b": {
+  "who": "meera",
+  "mean_wer": 0.0,
+  "lines": [
+   {
+    "id": "05",
+    "said": "Tests only check the cases somebody thought of. Tonight, the train found one we didn't.",
+    "heard": "Tests only check the cases somebody thought of. Tonight, the train found one we didn't.",
+    "wer": 0.0,
+    "sec": 6.28,
+    "words": [
+     {
+      "w": "Tests",
+      "start": 0.0,
+      "end": 0.84
+     },
+     {
+      "w": "only",
+      "start": 0.84,
+      "end": 1.28
+     },
+     {
+      "w": "check",
+      "start": 1.28,
+      "end": 1.54
+     },
+     {
+      "w": "the",
+      "start": 1.54,
+      "end": 1.74
+     },
+     {
+      "w": "cases",
+      "start": 1.74,
+      "end": 2.06
+     },
+     {
+      "w": "somebody",
+      "start": 2.06,
+      "end": 2.52
+     },
+     {
+      "w": "thought",
+      "start": 2.52,
+      "end": 2.92
+     },
+     {
+      "w": "of.",
+      "start": 2.92,
+      "end": 3.28
+     },
+     {
+      "w": "Tonight,",
+      "start": 3.58,
+      "end": 3.84
+     },
+     {
+      "w": "the",
+      "start": 4.14,
+      "end": 4.26
+     },
+     {
+      "w": "train",
+      "start": 4.26,
+      "end": 4.6
+     },
+     {
+      "w": "found",
+      "start": 4.6,
+      "end": 4.94
+     },
+     {
+      "w": "one",
+      "start": 4.94,
+      "end": 5.18
+     },
+     {
+      "w": "we",
+      "start": 5.18,
+      "end": 5.38
+     },
+     {
+      "w": "didn't.",
+      "start": 5.38,
+      "end": 5.8
+     }
+    ]
+   },
+   {
+    "id": "54",
+    "said": "Now you're thinking like Rattle.",
+    "heard": "Now you're thinking like rattle.",
+    "wer": 0.0,
+    "sec": 2.88,
+    "words": [
+     {
+      "w": "Now",
+      "start": 0.0,
+      "end": 0.78
+     },
+     {
+      "w": "you're",
+      "start": 0.78,
+      "end": 1.18
+     },
+     {
+      "w": "thinking",
+      "start": 1.18,
+      "end": 1.48
+     },
+     {
+      "w": "like",
+      "start": 1.48,
+      "end": 1.86
+     },
+     {
+      "w": "rattle.",
+      "start": 1.86,
+      "end": 2.26
+     }
+    ]
+   }
+  ]
+ }
+}
