@@ -312,7 +312,7 @@ def shot_G(c, t, t0, t1):  # 12: proving is what the engineer does with a pencil
             line(c, gx, by + 20, gx, by + bh - 20, gp)
         for gy in range(by + 40, by + bh, 40):
             line(c, bx + 20, gy, bx + bw - 20, gy, gp)
-        d = prog(t, w(12, "step") - 0.4, 2.5)
+        d = prog(t, L(12) + 0.8, w(12, "step") + 2.0 - L(12) - 0.8)
         wp = P(WHITE, 0.95, 5)
         # bridge drawing: deck, arch, supports, then a load arrow and the numbers
         segs = [((760, 560), (1640, 560)), ((800, 700), (800, 560)), ((1600, 700), (1600, 560))]
@@ -735,7 +735,7 @@ def shot_S(c, t, t0, t1):  # 30, 31: the chip model; proof down to the bytes
         label(c, "x86 processor, as maths", 0, 0, 52, WHITE, VIOLET, 1, 32, "fredoka", 700)
         c.restore()
     # rooms of the chip light up in turn
-    k = prog(t, w(30, "precise") - 0.2, 3.0)
+    k = prog(t, L(30) + 0.2, 3.0)
     for i in range(int(40 * k)):
         x = 260 + (i * 337) % 1400
         y = 140 + (i * 191) % 360 + (x - 260) * 0.12
