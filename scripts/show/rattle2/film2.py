@@ -259,8 +259,11 @@ def insert(c, t, k, i, scene):
             c.restore()
             text(c, "when AI has to prove its code", W / 2, 680, 54, 0xFFFFD36B, prog(t, wt(7, "Rattle") + 0.5, 0.6), "fredoka", 600)
         else:
+            out = 1 - prog(t, wt(7, "Rattle") - 0.45, 0.3)
+            text(c, "When AI writes the code,", W / 2, 470, 60, 0xFFDDE3EE, prog(t, L(7) + 0.1, 0.5) * out, "fredoka", 600)
             q = prog(t, wt(7, "who") - 0.2, 0.5)
-            text(c, "Who proves it's right?", W / 2, 560, 84, WHITE, q * (1 - prog(t, wt(7, "Anthropic") - 0.3, 0.4)), "fredoka", 700)
+            text(c, "who proves it's right?", W / 2, 580, 96, WHITE, q * out, "fredoka", 700)
+            label(c, "Anthropic's new language", W / 2, 720, 40, INK, 0xFFFFD36B, prog(t, wt(7, "Anthropic") - 0.2, 0.4) * out, 26, "fredoka", 700)
     elif scene == "bridge":
         wind = i == 15
         bg(c, "bridge", k, 1.0, 1.0, 0.5, 0.5)
