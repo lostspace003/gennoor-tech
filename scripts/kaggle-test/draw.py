@@ -1,0 +1,81 @@
+# Temporary: the user's two characters redrawn into two film scenes with FLUX.1 Kontext dev on Kaggle, timed.
+# The reference picture is embedded below by the GitHub job. No secrets in this file.
+import base64, gc, io, json, os, subprocess, sys, time
+t0 = time.time()
+T = {}
+def mark(k):
+    T[k] = round(time.time() - t0, 1)
+    print(f"[{T[k]:7.1f}s] {k}", flush=True)
+subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers>=0.35.0", "gguf>=0.10.0",
+                       "accelerate", "transformers", "sentencepiece", "protobuf"])
+mark("installed libraries")
+import torch
+from PIL import Image
+from huggingface_hub import hf_hub_download, snapshot_download
+from transformers import CLIPTextModel, CLIPTokenizer, T5EncoderModel, T5TokenizerFast
+from diffusers import (AutoencoderKL, FlowMatchEulerDiscreteScheduler, FluxKontextPipeline, FluxTransformer2DModel,
+                       GGUFQuantizationConfig)
+REF = Image.open(io.BytesIO(base64.b64decode("__REF_B64__"))).convert("RGB")
+gpus = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+dtype = torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+enc_dev = "cuda:1" if len(gpus) > 1 else "cuda:0"
+print("GPUs:", gpus, "dtype:", dtype, "ref:", REF.size, flush=True)
+gguf = hf_hub_download("QuantStack/FLUX.1-Kontext-dev-GGUF", "flux1-kontext-dev-Q6_K.gguf")
+base = snapshot_download("unsloth/FLUX.1-schnell",
+                         allow_patterns=["text_encoder/*", "text_encoder_2/*", "tokenizer/*", "tokenizer_2/*", "vae/*"])
+mark("downloaded model")
+cfg = "/kaggle/temp/kcfg"
+os.makedirs(cfg + "/transformer", exist_ok=True)
+json.dump({"_class_name": "FluxTransformer2DModel", "attention_head_dim": 128, "guidance_embeds": True, "in_channels": 64,
+           "joint_attention_dim": 4096, "num_attention_heads": 24, "num_layers": 19, "num_single_layers": 38,
+           "patch_size": 1, "pooled_projection_dim": 768}, open(cfg + "/transformer/config.json", "w"))
+sched = FlowMatchEulerDiscreteScheduler(base_image_seq_len=256, base_shift=0.5, max_image_seq_len=4096, max_shift=1.15,
+                                        num_train_timesteps=1000, shift=3.0, use_dynamic_shifting=True)
+KEEP = ("Keep both men exactly as they are: the same faces, skin tone, eyes, hairstyles, the older man's short beard, "
+        "and the same clothes: the bearded man in the mustard-yellow bomber jacket over a navy t-shirt, the younger man "
+        "in the olive-green and cream bomber jacket over a white t-shirt. ")
+STYLE = " Polished 3D animated feature-film style, soft cinematic lighting, rich colour, wide 16:9 shot, no text."
+SCENES = {
+    "podcast-studio": KEEP + "Place them seated opposite each other at a wooden desk in a cozy podcast studio at golden "
+        "hour, both wearing over-ear headphones and talking into studio microphones on desk stands, the bearded man "
+        "gesturing as he explains, the younger man listening and smiling. Warm lamps, a big window behind them with a "
+        "city skyline at dusk, shelves with books and plants, two coffee mugs on the desk." + STYLE,
+    "college-corridor": KEEP + "Place them walking side by side down a bright college corridor in the morning, the "
+        "bearded man carrying a laptop under his arm and talking, the younger man holding notebooks and laughing, "
+        "students and notice boards blurred in the background, sunlight through tall windows." + STYLE,
+}
+te = CLIPTextModel.from_pretrained(base, subfolder="text_encoder", torch_dtype=dtype).to(enc_dev)
+te2 = T5EncoderModel.from_pretrained(base, subfolder="text_encoder_2", torch_dtype=dtype).to(enc_dev)
+enc = FluxKontextPipeline(scheduler=sched, text_encoder=te, tokenizer=CLIPTokenizer.from_pretrained(base, subfolder="tokenizer"),
+                          text_encoder_2=te2, tokenizer_2=T5TokenizerFast.from_pretrained(base, subfolder="tokenizer_2"),
+                          vae=None, transformer=None)
+emb = {}
+with torch.no_grad():
+    for k, p in SCENES.items():
+        pe, ppe, _ = enc.encode_prompt(prompt=p, prompt_2=None, device=torch.device(enc_dev), max_sequence_length=512)
+        emb[k] = (pe.to("cuda:0"), ppe.to("cuda:0"))
+del enc, te, te2; gc.collect(); torch.cuda.empty_cache()
+mark("read the prompts (text encoders freed)")
+tr = FluxTransformer2DModel.from_single_file(gguf, quantization_config=GGUFQuantizationConfig(compute_dtype=dtype),
+                                             torch_dtype=dtype, config=cfg, subfolder="transformer").to("cuda:0")
+vae = AutoencoderKL.from_pretrained(base, subfolder="vae", torch_dtype=dtype).to("cuda:0")
+vae.enable_tiling()
+pipe = FluxKontextPipeline(scheduler=sched, text_encoder=None, tokenizer=None, text_encoder_2=None, tokenizer_2=None,
+                           vae=vae, transformer=tr)
+gc.collect()
+mark("loaded model onto GPU")
+out = "/kaggle/working"
+draws = []
+for k, (pe, ppe) in emb.items():
+    s = time.time()
+    img = pipe(image=REF, prompt_embeds=pe, pooled_prompt_embeds=ppe, height=752, width=1392, num_inference_steps=28,
+               guidance_scale=2.5, generator=torch.Generator("cpu").manual_seed(7)).images[0]
+    secs = round(time.time() - s, 1)
+    name = f"pair-{k}.png"
+    img.save(os.path.join(out, name))
+    draws.append({"file": name, "seconds": secs, "size": img.size})
+    mark(f"drew {name} in {secs}s")
+    torch.cuda.empty_cache()
+    json.dump({"gpus": gpus, "dtype": str(dtype), "model": "FLUX.1 Kontext dev (Q6_K GGUF), 28 steps, guidance 2.5",
+               "marks_seconds_from_start": T, "draws": draws}, open(os.path.join(out, "timings.json"), "w"), indent=1)
+print(json.dumps(T), flush=True)
