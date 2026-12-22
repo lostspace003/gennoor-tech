@@ -58,18 +58,35 @@ del enc, te, te2; gc.collect(); torch.cuda.empty_cache()
 mark("read the prompts (text encoders freed)")
 tr = FluxTransformer2DModel.from_single_file(gguf, quantization_config=GGUFQuantizationConfig(compute_dtype=dtype),
                                              torch_dtype=dtype, config=cfg, subfolder="transformer").to("cuda:0")
-vae = AutoencoderKL.from_pretrained(base, subfolder="vae", torch_dtype=dtype).to("cuda:0")
+# The VAE runs in full precision on GPU 1: in half precision it overflowed and the first test came out black.
+vae = AutoencoderKL.from_pretrained(base, subfolder="vae", torch_dtype=torch.float32).to(enc_dev)
 vae.enable_tiling()
 pipe = FluxKontextPipeline(scheduler=sched, text_encoder=None, tokenizer=None, text_encoder_2=None, tokenizer_2=None,
                            vae=vae, transformer=tr)
+# Reference picture -> latents once, reused for every scene (this is what keeps the pair the same).
+from diffusers.pipelines.flux.pipeline_flux_kontext import PREFERRED_KONTEXT_RESOLUTIONS
+ar = REF.width / REF.height
+rw, rh = min((abs(ar - w / h), w, h) for w, h in PREFERRED_KONTEXT_RESOLUTIONS)[1:]
+ref_t = pipe.image_processor.preprocess(REF.resize((rw, rh), Image.LANCZOS), rh, rw).to(enc_dev, torch.float32)
+with torch.no_grad():
+    lat = vae.encode(ref_t).latent_dist.mode()
+REF_LAT = ((lat - vae.config.shift_factor) * vae.config.scaling_factor).to("cuda:0", dtype)
+print("reference latents", tuple(REF_LAT.shape), "nan:", bool(torch.isnan(REF_LAT).any()), "max:", float(REF_LAT.abs().max()), flush=True)
 gc.collect()
 mark("loaded model onto GPU")
 out = "/kaggle/working"
 draws = []
 for k, (pe, ppe) in emb.items():
     s = time.time()
-    img = pipe(image=REF, prompt_embeds=pe, pooled_prompt_embeds=ppe, height=752, width=1392, num_inference_steps=28,
-               guidance_scale=2.5, generator=torch.Generator("cpu").manual_seed(7)).images[0]
+    H, W = 752, 1392
+    lat = pipe(image=REF_LAT, prompt_embeds=pe, pooled_prompt_embeds=ppe, height=H, width=W, num_inference_steps=28,
+               guidance_scale=2.5, generator=torch.Generator("cpu").manual_seed(7), output_type="latent",
+               _auto_resize=False).images
+    print(k, "output latents nan:", bool(torch.isnan(lat).any()), flush=True)
+    lat = pipe._unpack_latents(lat, H, W, pipe.vae_scale_factor).to(enc_dev, torch.float32)
+    lat = lat / vae.config.scaling_factor + vae.config.shift_factor
+    with torch.no_grad():
+        img = pipe.image_processor.postprocess(vae.decode(lat).sample, output_type="pil")[0]
     secs = round(time.time() - s, 1)
     name = f"pair-{k}.png"
     img.save(os.path.join(out, name))
