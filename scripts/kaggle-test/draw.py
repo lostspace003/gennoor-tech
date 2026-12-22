@@ -61,8 +61,10 @@ tr = FluxTransformer2DModel.from_single_file(gguf, quantization_config=GGUFQuant
 # The VAE runs in full precision on GPU 1: in half precision it overflowed and the first test came out black.
 vae = AutoencoderKL.from_pretrained(base, subfolder="vae", torch_dtype=torch.float32).to(enc_dev)
 vae.enable_tiling()
+# The pipeline itself holds only the image model on GPU 0; the VAE is used by hand below.
 pipe = FluxKontextPipeline(scheduler=sched, text_encoder=None, tokenizer=None, text_encoder_2=None, tokenizer_2=None,
-                           vae=vae, transformer=tr)
+                           vae=None, transformer=tr)
+assert pipe.vae_scale_factor == 8 and pipe.latent_channels == 16
 # Reference picture -> latents once, reused for every scene (this is what keeps the pair the same).
 from diffusers.pipelines.flux.pipeline_flux_kontext import PREFERRED_KONTEXT_RESOLUTIONS
 ar = REF.width / REF.height
