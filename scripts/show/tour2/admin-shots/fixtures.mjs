@@ -213,14 +213,14 @@ export function build(now = Date.now()) {
   const yt = [
     ['Rohan Kulkarni', 'Prompt caching: write once, read at 90% off', 'This is the clearest explanation of cache breakpoints I have seen. Does the cache survive if I change the system prompt slightly?', 'replied', 'Thank you, Rohan. Any change to the cached part starts a new cache, so keep the parts that change after the breakpoint. The full chapter on caching is linked in the description.', true],
     ['Sofia Rossi', 'Agent SDK: one query() becomes a governed platform', 'Which version of the Agent SDK do you use in the demo? Mine shows a different options class.', 'replied', 'Thanks for asking, Sofia. The demo uses the current Python SDK, where the options class is ClaudeAgentOptions. The course page in the description lists the exact setup.', true],
-    ['Kenji Watanabe', 'Hooks: deny rm -rf, audit what ran', 'Brilliant. We added the deny hook to our team repo the same day.', 'no_reply', '', false],
+    ['Kenji Watanabe', 'Hooks: deny rm -rf, audit what ran', 'Brilliant. We added the deny hook to our team repo the same day.', 'replied', 'Thank you, Kenji. Glad it helped your team.', true],
     ['Aisha Rahman', 'MCP: discover over two transports, call by name', 'Can MCP servers be shared across a whole team, or does each developer run their own?', 'new', 'Good question, Aisha. A server can run once for the team over HTTP, and each developer connects to it by name; a local server over stdio runs on each machine. The chapter linked in the description walks through both.', false],
     ['Daniel Okafor', 'Batch API: 10K tickets overnight, half price', 'Is there a limit on how many requests one batch can hold?', 'replied', 'Thanks, Daniel. Yes, a batch has a size limit, and very large jobs are split into several batches. The chapter in the description shows how the demo splits 10,000 tickets.', true],
-    ['Meera Iyer', 'Claude at work: Maya becomes an AI-fluent lead', 'Shared this with my whole team. The 4Ds finally make sense.', 'no_reply', '', false],
+    ['Meera Iyer', 'Claude at work: Maya becomes an AI-fluent lead', 'Shared this with my whole team. The 4Ds finally make sense.', 'replied', 'Thank you, Meera. Glad the 4Ds landed with your team.', true],
     ['Lucas Ferreira', 'RBAC at retrieval: filter by role before the prompt', 'How would this work with SharePoint permissions as the source of truth?', 'new', 'Thanks, Lucas. The same idea holds: read each document\'s permissions when you index it, store them with the chunk, and filter by the user\'s groups before anything reaches the prompt.', false],
     ['Hannah Becker', 'Tool use: Claude requests, you validate and run', 'The validate step is the part most tutorials skip. Thank you.', 'replied', 'Thank you, Hannah. Glad the validation step helped.', true],
     ['Arjun Menon', 'Subagents: the memo returns, not the notebook', 'Will there be a full course on the architect professional exam?', 'replied', 'Thanks, Arjun. Yes, the CCAR-P course is on the course page linked in the description, chapter by chapter.', true],
-    ['Chloe Martin', 'Messages API: your first call, every token counted', 'Super clear for a beginner like me.', 'no_reply', '', false],
+    ['Chloe Martin', 'Messages API: your first call, every token counted', 'First!', 'no_reply', '', false],
     ['Emeka Obi', 'HITL gate: human approval before money moves', 'Can the approval step be done from Teams instead of a web page?', 'new', 'Good question, Emeka. Yes: the approval is just a call that waits for a yes, so it can come from a Teams card as well as a web page.', false],
     ['Vikram Rao', 'Prompt structure: four elements, one consistent answer', 'Used this structure for our support macros. Answers are much more consistent now.', 'replied', 'Thank you, Vikram. Great to hear it works for support macros.', true],
     ['Grace Thompson', 'Sessions: resume remembers, fork branches', 'When should I fork instead of resume?', 'replied', 'Thanks, Grace. Resume when you want to carry on the same line of work; fork when you want to try another approach without losing the first.', true],
@@ -231,10 +231,10 @@ export function build(now = Date.now()) {
       id: `yt-${k}`, videoId: `v${k}`, videoTitle, author, text, at: ago((k * 5 + 2) * H + int(1, 50) * M), status, link: 'https://www.youtube.com/',
       ...(status === 'replied' ? { reply, repliedAt: ago((k * 5 + 1) * H), auto } : {}),
       ...(status === 'new' ? { draft: reply } : {}),
-      ...(status === 'no_reply' ? { skipReason: 'Praise: a thank-you is not needed.' } : {}),
+      ...(status === 'no_reply' ? { skipReason: 'Small talk: nothing to answer.' } : {}),
     })),
-    checkedAt: ago(2 * H), lastRun: { at: ago(2 * H + 14 * M), by: 'schedule', summary: ['14 comments read', '8 replies posted', '3 drafts wait for you', '3 need no reply'] },
-    repliesToday: 8, repliesCap: 190, configured: true, auto: { on: true, since: ago(9 * DAY) },
+    checkedAt: ago(2 * H), lastRun: { at: ago(2 * H + 14 * M), by: 'schedule', summary: ['14 comments read', '10 replies posted', '3 drafts wait for you', '1 needs no reply'] },
+    repliesToday: 10, repliesCap: 190, configured: true, auto: { on: true, since: ago(9 * DAY) },
   }
 
   // ------------------------------------------------------------------ Student inbox
@@ -292,7 +292,7 @@ export function build(now = Date.now()) {
     }
   }
   const autoDays = [{ date: todayKey, researchAttempts: 1, slots: [slot(todayKey, '08:30', 'done'), slot(todayKey, '12:30', 'done', 'poll'), slot(todayKey, '17:30', 'ready'), slot(todayKey, '19:30', 'planned')] }]
-  for (let n = 1; n <= 6; n++) { const k = dayKeyAgo(n); autoDays.push({ date: k, researchAttempts: 1, slots: [slot(k, '08:30', 'done'), slot(k, '12:30', 'done', n % 3 === 0 ? 'poll' : 'post'), slot(k, '17:30', 'done')] }) }
+  for (let n = 1; n <= 6; n++) { const k = dayKeyAgo(n); autoDays.push({ date: k, researchAttempts: 1, slots: [slot(k, '08:30', 'done'), slot(k, '12:30', 'done', n % 3 === 0 ? 'poll' : 'post'), slot(k, '17:30', 'done'), slot(k, '19:30', 'done')] }) }
   const previews = {}
   for (const d of autoDays) for (const s of d.slots) if (s.draftId) previews[s.draftId] = { text: `${s.topic.title}.\n\nA short post in plain words, written and checked by the autopilot.`, hasImage: true, motion: false, trace: [{ label: 'Research', output: 'Read 24 sources', usd: 0 }, { label: 'Write', output: 'First draft', usd: 0 }, { label: 'Critic', output: 'Score 9 of 10', usd: 0 }] }
   out['/api/admin/autopilot'] = {

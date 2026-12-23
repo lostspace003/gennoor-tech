@@ -29,11 +29,13 @@ writeFileSync(join(outDir, 'fixtures.json'), JSON.stringify(fixture, null, 1))
 // Money is never shown in the films: the "Paid" figure and columns of Learner analytics are taken off the picture
 async function noMoney(page) {
   await page.evaluate(() => {
+    // The tiles: "Paid" goes, and "On more than one course" with it, so six figures sit in two rows of three
     for (const el of document.querySelectorAll('main div')) {
-      if (el.children.length === 0 || el.textContent.trim() !== 'Paid') continue
+      const first = (el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : '').trim()
+      if (first !== 'Paid' && first !== 'On more than one course') continue
       let tile = el
       while (tile.parentElement && !/\bgrid\b/.test(tile.parentElement.className || '')) tile = tile.parentElement
-      if (tile.parentElement) tile.style.display = 'none'
+      if (tile.parentElement) { tile.style.display = 'none'; tile.parentElement.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))' }
     }
     for (const table of document.querySelectorAll('main table')) {
       const heads = [...table.querySelectorAll('thead th')]
@@ -54,7 +56,8 @@ const PAGES = [
   { name: 'learners', path: '/admin/learners', wait: 'Lessons finished', after: noMoney },
   { name: 'learners-students', path: '/admin/learners', wait: 'Lessons finished', after: async (p) => { await clickText('By student')(p); await noMoney(p) } },
   { name: 'crm-today', path: '/crm/queue', wait: 'They replied' },
-  { name: 'crm-leads', path: '/crm/leads', wait: 'Priya Nair' },
+  // The Leads page opens on the New step: the step is pressed again so every lead shows
+  { name: 'crm-leads', path: '/crm/leads', wait: 'Emailed', after: async (p) => { await p.evaluate(() => document.querySelector('[aria-label="Leads at each step"] button[aria-pressed="true"]')?.click()); await new Promise((r) => setTimeout(r, 1200)) } },
   { name: 'youtube-comments', path: '/admin/youtube-comments', wait: 'Automatic replies' },
   { name: 'student-inbox', path: '/admin/student-inbox', wait: 'Approve and post' },
   { name: 'autopilot', path: '/admin/autopilot', wait: 'Autopilot is ON' },
@@ -69,6 +72,7 @@ for (const theme of ['light', 'dark']) {
   const context = await browser.createBrowserContext()
   const page = await context.newPage()
   await page.setViewport({ width: W, height: H, deviceScaleFactor: SCALE })
+  await page.emulateTimezone('Asia/Kolkata')
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }])
   await page.evaluateOnNewDocument((value) => {
     try {
@@ -104,7 +108,7 @@ for (const theme of ['light', 'dark']) {
       await page.waitForFunction((t) => document.body.innerText.includes(t), { timeout: 90_000 }, p.wait).catch(() => problems.push(`${theme} ${p.name}: "${p.wait}" never appeared`))
       await page.waitForFunction(() => !document.querySelector('.admin-skeleton'), { timeout: 30_000 }).catch(() => problems.push(`${theme} ${p.name}: still loading`))
       // The Next.js badge of `next dev` and anything else that is not the page
-      await page.addStyleTag({ content: 'nextjs-portal, [data-nextjs-toast], #__next-build-watcher, [data-next-badge-root] { display: none !important } *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; caret-color: transparent !important }' })
+      await page.addStyleTag({ content: 'nextjs-portal, [data-nextjs-toast], #__next-build-watcher, [data-next-badge-root] { display: none !important } *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; caret-color: transparent !important } .recharts-surface, .recharts-wrapper { overflow: visible !important }' })
       await new Promise((r) => setTimeout(r, 2500))
       if (p.after) await p.after(page)
       await page.mouse.move(W - 5, H - 5)
