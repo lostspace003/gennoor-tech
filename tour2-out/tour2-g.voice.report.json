@@ -1,0 +1,26 @@
+{
+ "film": "tour2-g",
+ "narration": "6a5016d78ebb9c69",
+ "lines": 3,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "g01": 1,
+  "g02": 2,
+  "g03": 3
+ },
+ "imperfect": [
+  {
+   "line": "g03",
+   "text": "So coming next: Google Cloud, AWS, open source models, LangGraph, and much more on Claude, including a full course on Rattle.",
+   "heard": "So, coming next, Google Cloud, AWS, open source models, Langgraph and much more on Clod, including a full course on Rattle.",
+   "words_off": 1
+  }
+ ]
+}

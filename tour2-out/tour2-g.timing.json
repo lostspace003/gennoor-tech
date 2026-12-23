@@ -1,0 +1,366 @@
+{
+ "film": "tour2-g",
+ "duration": 36.9,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "g01",
+   "text": "And we're not stopping at Azure. We now have a pool of trainers building new courses with us.",
+   "start": 0.3,
+   "end": 6.452,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.3,
+     "end": 0.46
+    },
+    {
+     "w": "we're",
+     "start": 0.46,
+     "end": 0.72
+    },
+    {
+     "w": "not",
+     "start": 0.72,
+     "end": 0.86
+    },
+    {
+     "w": "stopping",
+     "start": 0.86,
+     "end": 1.32
+    },
+    {
+     "w": "at",
+     "start": 1.32,
+     "end": 1.64
+    },
+    {
+     "w": "Azure.",
+     "start": 1.64,
+     "end": 2.06
+    },
+    {
+     "w": "We",
+     "start": 2.56,
+     "end": 2.7
+    },
+    {
+     "w": "now",
+     "start": 2.7,
+     "end": 2.92
+    },
+    {
+     "w": "have",
+     "start": 2.92,
+     "end": 3.16
+    },
+    {
+     "w": "a",
+     "start": 3.16,
+     "end": 3.3
+    },
+    {
+     "w": "pool",
+     "start": 3.3,
+     "end": 3.52
+    },
+    {
+     "w": "of",
+     "start": 3.52,
+     "end": 3.72
+    },
+    {
+     "w": "trainers",
+     "start": 3.72,
+     "end": 4.2
+    },
+    {
+     "w": "building",
+     "start": 4.2,
+     "end": 4.86
+    },
+    {
+     "w": "new",
+     "start": 4.86,
+     "end": 5.24
+    },
+    {
+     "w": "courses",
+     "start": 5.24,
+     "end": 5.68
+    },
+    {
+     "w": "with",
+     "start": 5.68,
+     "end": 5.98
+    },
+    {
+     "w": "us.",
+     "start": 5.98,
+     "end": 6.22
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "text": "People from infrastructure, security and AI. Cybersecurity experts and instructional designers. Trainers working in leading global companies, Microsoft trainers, a Google Cloud certified trainer, and an AWS instructor.",
+   "start": 6.852,
+   "end": 24.962,
+   "words": [
+    {
+     "w": "People",
+     "start": 6.852,
+     "end": 7.132
+    },
+    {
+     "w": "from",
+     "start": 7.132,
+     "end": 7.472
+    },
+    {
+     "w": "infrastructure,",
+     "start": 7.472,
+     "end": 8.152
+    },
+    {
+     "w": "security",
+     "start": 8.592,
+     "end": 9.152
+    },
+    {
+     "w": "and",
+     "start": 9.712,
+     "end": 9.792
+    },
+    {
+     "w": "AI.",
+     "start": 9.792,
+     "end": 10.192
+    },
+    {
+     "w": "Cybersecurity",
+     "start": 11.272,
+     "end": 11.452
+    },
+    {
+     "w": "experts",
+     "start": 11.452,
+     "end": 12.412
+    },
+    {
+     "w": "and",
+     "start": 12.412,
+     "end": 12.912
+    },
+    {
+     "w": "instructional",
+     "start": 12.912,
+     "end": 13.572
+    },
+    {
+     "w": "designers.",
+     "start": 13.572,
+     "end": 14.392
+    },
+    {
+     "w": "Trainers",
+     "start": 15.872,
+     "end": 15.872
+    },
+    {
+     "w": "working",
+     "start": 15.872,
+     "end": 16.292
+    },
+    {
+     "w": "in",
+     "start": 16.292,
+     "end": 16.572
+    },
+    {
+     "w": "leading",
+     "start": 16.572,
+     "end": 16.892
+    },
+    {
+     "w": "global",
+     "start": 16.892,
+     "end": 17.252
+    },
+    {
+     "w": "companies,",
+     "start": 17.252,
+     "end": 17.812
+    },
+    {
+     "w": "Microsoft",
+     "start": 19.052,
+     "end": 19.052
+    },
+    {
+     "w": "trainers,",
+     "start": 19.052,
+     "end": 19.552
+    },
+    {
+     "w": "a",
+     "start": 20.312,
+     "end": 20.372
+    },
+    {
+     "w": "Google",
+     "start": 20.372,
+     "end": 20.732
+    },
+    {
+     "w": "Cloud",
+     "start": 20.732,
+     "end": 21.132
+    },
+    {
+     "w": "certified",
+     "start": 21.132,
+     "end": 21.672
+    },
+    {
+     "w": "trainer,",
+     "start": 21.672,
+     "end": 22.132
+    },
+    {
+     "w": "and",
+     "start": 22.472,
+     "end": 22.972
+    },
+    {
+     "w": "an",
+     "start": 22.972,
+     "end": 23.212
+    },
+    {
+     "w": "AWS",
+     "start": 23.212,
+     "end": 23.932
+    },
+    {
+     "w": "instructor.",
+     "start": 23.932,
+     "end": 24.512
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "text": "So coming next: Google Cloud, AWS, open source models, LangGraph, and much more on Claude, including a full course on Rattle.",
+   "start": 25.362,
+   "end": 36.0,
+   "words": [
+    {
+     "w": "So",
+     "start": 25.362,
+     "end": 25.582
+    },
+    {
+     "w": "coming",
+     "start": 26.042,
+     "end": 26.202
+    },
+    {
+     "w": "next:",
+     "start": 26.202,
+     "end": 26.662
+    },
+    {
+     "w": "Google",
+     "start": 27.002,
+     "end": 27.362
+    },
+    {
+     "w": "Cloud,",
+     "start": 27.362,
+     "end": 27.822
+    },
+    {
+     "w": "AWS,",
+     "start": 28.442,
+     "end": 29.062
+    },
+    {
+     "w": "open",
+     "start": 29.762,
+     "end": 30.002
+    },
+    {
+     "w": "source",
+     "start": 30.002,
+     "end": 30.322
+    },
+    {
+     "w": "models,",
+     "start": 30.322,
+     "end": 30.802
+    },
+    {
+     "w": "LangGraph,",
+     "start": 31.482,
+     "end": 31.802
+    },
+    {
+     "w": "and",
+     "start": 31.802,
+     "end": 32.382
+    },
+    {
+     "w": "much",
+     "start": 32.382,
+     "end": 32.622
+    },
+    {
+     "w": "more",
+     "start": 32.622,
+     "end": 32.882
+    },
+    {
+     "w": "on",
+     "start": 32.882,
+     "end": 33.142
+    },
+    {
+     "w": "Claude,",
+     "start": 33.142,
+     "end": 33.562
+    },
+    {
+     "w": "including",
+     "start": 33.822,
+     "end": 34.242
+    },
+    {
+     "w": "a",
+     "start": 34.242,
+     "end": 34.482
+    },
+    {
+     "w": "full",
+     "start": 34.482,
+     "end": 34.682
+    },
+    {
+     "w": "course",
+     "start": 34.682,
+     "end": 35.082
+    },
+    {
+     "w": "on",
+     "start": 35.082,
+     "end": 35.342
+    },
+    {
+     "w": "Rattle.",
+     "start": 35.342,
+     "end": 35.722
+    }
+   ]
+  }
+ ]
+}
