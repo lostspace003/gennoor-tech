@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [op, own, journey, why, tools, build, runs, cloud, abcd, path, offer, courses, next, close, ad]
+        part: [claude, ad2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

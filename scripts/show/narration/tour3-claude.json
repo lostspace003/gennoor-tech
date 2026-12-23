@@ -1,0 +1,45 @@
+{
+ "film": "tour3-claude",
+ "about": "Journey film v3: Claude Code, building agents on the models themselves, and the Claude certifications.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "cl01",
+   "pad": 0.4,
+   "text": "So how do you actually start building? For a lot of us, it starts with Claude Code."
+  },
+  {
+   "id": "cl02",
+   "pad": 0.4,
+   "text": "Claude Code is an agent that works inside your project with you. You describe what you need. It reads your files, writes the code, runs it, and fixes what breaks."
+  },
+  {
+   "id": "cl03",
+   "pad": 0.4,
+   "text": "That's how this website, the Learning Studio and the admin centre were built. I described the work, and Claude Code built it with me, step by step."
+  },
+  {
+   "id": "cl04",
+   "pad": 0.4,
+   "text": "Then comes the next step: building agents of your own, on the models themselves. Claude Fable five point two, Claude Opus, or Open A I's G P T six point three Astra. You choose the tools, the rules and the checks.",
+   "words": "Then comes the next step: building agents of your own, on the models themselves. Claude Fable 5.2, Claude Opus, or OpenAI's GPT-6.3 Astra. You choose the tools, the rules and the checks."
+  },
+  {
+   "id": "cl05",
+   "pad": 0.4,
+   "text": "And that's what the Claude certifications prepare you for. Associate, Developer and Architect, each with a guide and practice exams in our Learning Studio."
+  },
+  {
+   "id": "cl06",
+   "pad": 0.4,
+   "text": "Learn the tool first, then the model underneath it. That way, you're never stuck with one product."
+  }
+ ]
+}

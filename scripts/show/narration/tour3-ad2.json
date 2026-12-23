@@ -1,0 +1,25 @@
+{
+ "film": "tour3-ad2",
+ "about": "Reel v3: beats four and five with Claude Code and the models.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "ad06",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad07",
+   "pad": 0.4,
+   "text": "Five. Build your own agents on the models themselves, like Claude Fable five point two, or G P T six point three Astra. The people who design agents will lead what comes next.",
+   "words": "Five. Build your own agents on the models themselves, like Claude Fable 5.2, or GPT-6.3 Astra. The people who design agents will lead what comes next."
+  }
+ ]
+}
