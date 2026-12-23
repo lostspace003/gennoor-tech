@@ -1,0 +1,64 @@
+{
+ "film": "tour3-cloud",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "b06",
+   "pad": 0.4,
+   "text": "Underneath it all is Microsoft Azure. The site runs on App Service, and its files and records sit in Azure Storage."
+  },
+  {
+   "id": "b07",
+   "pad": 0.4,
+   "text": "Search runs on Azure AI Search, emails go out through Azure Communication Services, and our team signs in with Microsoft Entra."
+  },
+  {
+   "id": "b08",
+   "pad": 0.4,
+   "text": "And the thinking, the writing, and the checking come from models in Microsoft Foundry, with Claude as my building partner."
+  },
+  {
+   "id": "k01",
+   "pad": 0.4,
+   "text": "So how did I learn to do all of this? Not by memorising one tool after another."
+  },
+  {
+   "id": "k03",
+   "pad": 0.4,
+   "text": "It was in three layers that sit under every tool. Once you understand them, a new tool is just a new set of buttons."
+  },
+  {
+   "id": "k04",
+   "pad": 0.4,
+   "text": "The first layer is the cloud. Where your agent lives, who's allowed to use it, what it costs to run, and how it keeps running while you sleep."
+  },
+  {
+   "id": "k05",
+   "pad": 0.4,
+   "text": "The second layer is the language model itself. What it's good at, where it makes things up, and how you give it the right facts to work with."
+  },
+  {
+   "id": "k06",
+   "pad": 0.4,
+   "text": "The third layer is the agent framework. How an agent picks a tool, remembers what matters, works with other agents, and stops to ask a person before anything risky."
+  },
+  {
+   "id": "k07",
+   "pad": 0.4,
+   "text": "Put those three together, and you can build for yourself, consult for a company, or walk into any team and be useful from day one."
+  },
+  {
+   "id": "k08",
+   "pad": 0.4,
+   "text": "That's what companies are looking for now. Not someone who knows where the buttons are, but someone who can see the work, and build the agent that does it."
+  }
+ ]
+}

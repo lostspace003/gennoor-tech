@@ -1,0 +1,19 @@
+{
+ "film": "tour3-close",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "e01",
+   "pad": 0.4,
+   "text": "Everything is free on our YouTube channel, and the full course is waiting in our playlist. Visit our website for more updates. I'll see you inside."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "film": "tour3-offer",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "f01",
+   "pad": 0.4,
+   "text": "So what do you get when you learn with us?"
+  },
+  {
+   "id": "f02",
+   "pad": 0.4,
+   "text": "Real corporate experience. Training shaped by years in front of companies, universities and teams around the world."
+  },
+  {
+   "id": "f03",
+   "pad": 0.4,
+   "text": "Certification, done properly. Microsoft certification paths and Claude certification prep, taught by people who have passed these exams themselves."
+  },
+  {
+   "id": "f04",
+   "pad": 0.4,
+   "text": "And Gennoor is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f05",
+   "pad": 0.4,
+   "text": "Then there's the style. Every idea is explained in plain words and shown on screen, step by step, so it's simple to follow and it stays with you."
+  },
+  {
+   "id": "f06",
+   "pad": 0.4,
+   "text": "Training like this usually costs companies a great deal. On our YouTube channel, it's free."
+  },
+  {
+   "id": "f07",
+   "pad": 0.4,
+   "text": "And if you're a student, you get the same training a company gets, with real projects to show in your interviews."
+  }
+ ]
+}

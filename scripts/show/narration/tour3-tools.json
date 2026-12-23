@@ -1,0 +1,44 @@
+{
+ "film": "tour3-tools",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "t02",
+   "pad": 0.4,
+   "text": "We pick a tool, we learn where its buttons are, and we feel ready. Then a few months later, the tool changes, or something new replaces it."
+  },
+  {
+   "id": "t03",
+   "pad": 0.4,
+   "text": "So we start again. New tool, new buttons, new certificate. And the book knowledge we worked so hard for slowly goes out of date."
+  },
+  {
+   "id": "t04",
+   "pad": 0.4,
+   "text": "Someone put it very well recently. The next big businesses won't sell a tool. They'll sell the work, done."
+  },
+  {
+   "id": "t05",
+   "pad": 0.4,
+   "text": "And that's the shift. A tool helps you do a task. An agent does the task, and you decide what's worth doing."
+  },
+  {
+   "id": "t06",
+   "pad": 0.4,
+   "text": "So the question is no longer, which tool should I learn? The question is, do I understand how the work gets done, so I can hand it to an agent?"
+  },
+  {
+   "id": "t07",
+   "pad": 0.4,
+   "text": "Tools come and go. The agentic way of working is what will keep you in the game."
+  }
+ ]
+}

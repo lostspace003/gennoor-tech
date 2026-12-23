@@ -1,0 +1,62 @@
+{
+ "film": "tour3-courses",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "m01",
+   "pad": 0.4,
+   "text": "So how do we design a course? It always starts from something real, that we've built and run ourselves."
+  },
+  {
+   "id": "m02",
+   "pad": 0.4,
+   "text": "Each idea is explained simply, then you build it yourself in a hands-on lab, and a short quiz checks that it stuck."
+  },
+  {
+   "id": "y01",
+   "pad": 0.4,
+   "text": "And that's exactly what our channel is for. We don't just explain a tool. We build things with you, step by step, and show you why each step matters."
+  },
+  {
+   "id": "y02",
+   "pad": 0.4,
+   "text": "If you want to build and ship agents on Microsoft Azure, there's our AI one oh three course.",
+   "words": "If you want to build and ship agents on Microsoft Azure, there's our AI-103 course."
+  },
+  {
+   "id": "y03",
+   "pad": 0.4,
+   "text": "If you'd rather build agents with very little code, in Copilot Studio, there's A B six twenty.",
+   "words": "If you'd rather build agents with very little code, in Copilot Studio, there's AB-620."
+  },
+  {
+   "id": "y04",
+   "pad": 0.4,
+   "text": "When one agent isn't enough, AI five hundred shows you how teams of agents work together, safely.",
+   "words": "When one agent isn't enough, AI-500 shows you how teams of agents work together, safely."
+  },
+  {
+   "id": "y05",
+   "pad": 0.4,
+   "text": "There's a course where agents run a small business from end to end, with Microsoft Foundry and Claude, and another that takes engineers from prompts all the way to agents."
+  },
+  {
+   "id": "y06",
+   "pad": 0.4,
+   "text": "And for leaders who don't code at all, there are short courses on AI foundations, strategy, and governance."
+  },
+  {
+   "id": "y07",
+   "pad": 0.4,
+   "text": "We're building towards roles like the forward deployed engineer. The person who sits with a team, understands their work, and builds the agents that carry it."
+  }
+ ]
+}

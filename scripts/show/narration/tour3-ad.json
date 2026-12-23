@@ -1,0 +1,61 @@
+{
+ "film": "tour3-ad",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "ad01",
+   "pad": 0.4,
+   "text": "A was for apple. Not any more."
+  },
+  {
+   "id": "ad02",
+   "pad": 0.4,
+   "text": "Here's what I built with A I agents, and what you can learn to build.",
+   "words": "Here's what I built with AI agents, and what you can learn to build."
+  },
+  {
+   "id": "ad03",
+   "pad": 0.4,
+   "text": "One. A complete website, built with an agent."
+  },
+  {
+   "id": "ad04",
+   "pad": 0.4,
+   "text": "Two. My own learning platform, with courses, labs and certificates."
+  },
+  {
+   "id": "ad05",
+   "pad": 0.4,
+   "text": "Three. A business that runs by itself. Leads, emails, posts and reports, handled by agents, checked by me."
+  },
+  {
+   "id": "ad06",
+   "pad": 0.4,
+   "text": "Four. Real certifications, on Microsoft and Claude. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad07",
+   "pad": 0.4,
+   "text": "Five. The future. A I now writes so much code that it has to prove its own work. The people who design and check agents will lead what comes next.",
+   "words": "Five. The future. AI now writes so much code that it has to prove its own work. The people who design and check agents will lead what comes next."
+  },
+  {
+   "id": "ad08",
+   "pad": 0.4,
+   "text": "Training that companies pay a lot for, free on our YouTube channel. No coding needed, just the right ideas."
+  },
+  {
+   "id": "ad09",
+   "pad": 0.4,
+   "text": "Watch my whole journey on YouTube. The link is right here."
+  }
+ ]
+}

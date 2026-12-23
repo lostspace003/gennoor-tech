@@ -1,0 +1,41 @@
+{
+ "film": "tour3-next",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "g01",
+   "pad": 0.4,
+   "text": "And we're not stopping at Azure. We now have a pool of trainers building new courses with us."
+  },
+  {
+   "id": "g02",
+   "pad": 0.4,
+   "text": "People from infrastructure, security and AI. Cybersecurity experts and instructional designers. Trainers working in leading global companies, Microsoft trainers, a Google Cloud certified trainer, and an A W S instructor.",
+   "words": "People from infrastructure, security and AI. Cybersecurity experts and instructional designers. Trainers working in leading global companies, Microsoft trainers, a Google Cloud certified trainer, and an AWS instructor."
+  },
+  {
+   "id": "g03",
+   "pad": 0.4,
+   "text": "So coming next: Google Cloud, A W S, open source models, LangGraph, and much more on Claude, including a full course on Rattle.",
+   "words": "So coming next: Google Cloud, AWS, open source models, LangGraph, and much more on Claude, including a full course on Rattle."
+  },
+  {
+   "id": "y08",
+   "pad": 0.4,
+   "text": "And if there's something you want us to teach, tell us in the comments. If it helps you, we'll build it for you."
+  },
+  {
+   "id": "y09",
+   "pad": 0.4,
+   "text": "So here's my one ask. Don't just learn the next tool. Put your head down, understand agents, and let them carry the work, so you can carry your life."
+  }
+ ]
+}

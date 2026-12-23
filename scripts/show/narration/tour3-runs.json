@@ -1,0 +1,50 @@
+{
+ "film": "tour3-runs",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "a01",
+   "pad": 0.4,
+   "text": "Now let me open the part most people never show you. The admin centre, where the business actually runs."
+  },
+  {
+   "id": "a02",
+   "pad": 0.4,
+   "text": "Every new lead lands here, gets a reply drafted, and waits in a queue until a person sends it."
+  },
+  {
+   "id": "a03",
+   "pad": 0.4,
+   "text": "Every learner and every course is here. Questions from students get a drafted answer, posted only when someone presses approve."
+  },
+  {
+   "id": "b02",
+   "pad": 0.4,
+   "text": "Every morning and every evening, the site runs its own jobs. One plans my posts for the week, in my voice, and checks each one against our writing rules."
+  },
+  {
+   "id": "b03",
+   "pad": 0.4,
+   "text": "Another reads the comments on our videos, thanks people, and answers their questions. When a learner asks something, a reply is drafted, and a person approves it before it goes out."
+  },
+  {
+   "id": "b04",
+   "pad": 0.4,
+   "text": "Even my numbers. I don't use a reporting tool like Power B I for the website. A small Python script of my own reads the site's data and hands me the report.",
+   "words": "Even my numbers. I don't use a reporting tool like Power BI for the website. A small Python script of my own reads the site's data and hands me the report."
+  },
+  {
+   "id": "a04",
+   "pad": 0.4,
+   "text": "That's an automated system. Not magic, and not a big team. Agents with clear jobs, and a person who designed them well."
+  }
+ ]
+}

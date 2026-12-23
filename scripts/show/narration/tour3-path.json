@@ -1,0 +1,49 @@
+{
+ "film": "tour3-path",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "w01",
+   "pad": 0.4,
+   "text": "I want to be very clear about that. This isn't about becoming a programmer. It's about understanding the concepts."
+  },
+  {
+   "id": "w02",
+   "pad": 0.4,
+   "text": "Because once you understand them, the agent writes most of the code with you. Your job is to know what good looks like."
+  },
+  {
+   "id": "w03",
+   "pad": 0.4,
+   "text": "If you work in a company, it means the report you rebuild every Monday can be built for you, checked, and waiting in your inbox."
+  },
+  {
+   "id": "w04",
+   "pad": 0.4,
+   "text": "If you're a freelancer, it means you can offer your clients the finished work, not just your hours, and serve more of them without burning out."
+  },
+  {
+   "id": "w05",
+   "pad": 0.4,
+   "text": "And if you're a student, it means you can walk into your first interview having built something real, and explain exactly how it works."
+  },
+  {
+   "id": "w06",
+   "pad": 0.4,
+   "text": "Because in the end, this isn't about doing more work. It's about doing less of the work that drains you, and more of the work that matters."
+  },
+  {
+   "id": "w07",
+   "pad": 0.4,
+   "text": "Finishing on time. Going home with energy left. Having a life outside the screen. That's the real reason to learn this."
+  }
+ ]
+}

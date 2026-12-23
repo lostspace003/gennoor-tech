@@ -1,0 +1,34 @@
+{
+ "film": "tour3-op",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "op01",
+   "pad": 0.4,
+   "text": "A was for apple. Not any more."
+  },
+  {
+   "id": "op02",
+   "pad": 0.4,
+   "text": "Today, A is for agent. And in the next few minutes, I'll show you everything I built with agents."
+  },
+  {
+   "id": "h04",
+   "pad": 0.4,
+   "text": "An agent is not a chatbot that only talks. It's software that understands a goal, uses tools, and gets real work done for you."
+  },
+  {
+   "id": "op03",
+   "pad": 0.4,
+   "text": "A website. A learning platform. A business that runs by itself. And how you can build yours."
+  }
+ ]
+}

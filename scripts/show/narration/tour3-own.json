@@ -1,0 +1,81 @@
+{
+ "film": "tour3-own",
+ "about": "Journey film v3: livelier house voice (more energy, quicker pace).",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "o01",
+   "pad": 0.4,
+   "text": "Hey, hello everyone, this is Jalal."
+  },
+  {
+   "id": "o02",
+   "pad": 0.4,
+   "text": "I have been working as a Microsoft trainer for the last six years."
+  },
+  {
+   "id": "o03",
+   "pad": 0.4,
+   "text": "Before that, I was in college, working as a professor in Mumbai University."
+  },
+  {
+   "id": "o04",
+   "pad": 0.4,
+   "text": "I have delivered more than five hundred corporate batches for many clients, be it E Y, be it Deloitte, be it H C L, Infosys, Wipro, and Microsoft, across the globe.",
+   "words": "I have delivered more than 500 corporate batches for many clients, be it EY, be it Deloitte, be it HCL, Infosys, Wipro, and Microsoft, across the globe."
+  },
+  {
+   "id": "o05",
+   "pad": 0.4,
+   "text": "And to be very honest, I want to tell you that right now, this is the age to build things."
+  },
+  {
+   "id": "o06",
+   "pad": 0.4,
+   "text": "And for that, we don't just need to use the tool. We also need to be smart enough to build tools."
+  },
+  {
+   "id": "o07",
+   "pad": 0.4,
+   "text": "And I think we all have it in ourselves to be able to build our own tools."
+  },
+  {
+   "id": "o08",
+   "pad": 0.4,
+   "text": "We just need to know a few things."
+  },
+  {
+   "id": "o09",
+   "pad": 0.4,
+   "text": "How does an L L M function?",
+   "words": "How does an LLM function?"
+  },
+  {
+   "id": "o10",
+   "pad": 0.4,
+   "text": "How do you go ahead and create an agent?"
+  },
+  {
+   "id": "o11",
+   "pad": 0.4,
+   "text": "And how can you add functionality within the agent?"
+  },
+  {
+   "id": "o12",
+   "pad": 0.4,
+   "text": "So I'm going to share my journey."
+  },
+  {
+   "id": "o13",
+   "pad": 0.4,
+   "text": "Stay tuned, and let me take you through it."
+  }
+ ]
+}
