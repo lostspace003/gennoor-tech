@@ -1,0 +1,34 @@
+{
+ "film": "tour2-a",
+ "about": "The admin centre: the business that runs itself.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "a01",
+   "pad": 0.4,
+   "text": "Now let me open the part most people never show you. The admin centre, where the business actually runs."
+  },
+  {
+   "id": "a02",
+   "pad": 0.4,
+   "text": "Every new lead lands here, gets a reply drafted, and waits in a queue until a person sends it."
+  },
+  {
+   "id": "a03",
+   "pad": 0.4,
+   "text": "Every learner and every course is here. Questions from students get a drafted answer, posted only when someone presses approve."
+  },
+  {
+   "id": "a04",
+   "pad": 0.4,
+   "text": "That's an automated system. Not magic, and not a big team. Agents with clear jobs, and a person who designed them well."
+  }
+ ]
+}

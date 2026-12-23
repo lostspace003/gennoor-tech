@@ -1,0 +1,19 @@
+{
+ "film": "tour2-e",
+ "about": "The close.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "e01",
+   "pad": 0.4,
+   "text": "Everything is free on our YouTube channel, and the full course is waiting in our playlist. Visit our website for more updates. I'll see you inside."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "film": "tour2-s",
+ "about": "Why we are here: AI moves fast, Rattle, why agent design matters.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.5,
+  "cfg_weight": 0.4,
+  "temperature": 0.7,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "s01",
+   "pad": 0.4,
+   "text": "So why are we here? Because AI is moving faster than any of us expected."
+  },
+  {
+   "id": "s02",
+   "pad": 0.4,
+   "text": "Every few months there's a new model, a new tool, and a new name to learn."
+  },
+  {
+   "id": "s03",
+   "pad": 0.4,
+   "text": "AI now writes so much of the code that Anthropic is testing a new language called Rattle, where the AI must also prove that its code is right. It's an early research preview, but it shows where things are going."
+  },
+  {
+   "id": "s04",
+   "pad": 0.4,
+   "text": "The work is moving from typing the code, to designing the agent. Deciding what it must do, what it may touch, and how you'll check it."
+  },
+  {
+   "id": "s05",
+   "pad": 0.4,
+   "text": "That's why agent design matters. Tools keep changing. The skill of designing, guiding and checking an agent stays with you for life."
+  }
+ ]
+}
