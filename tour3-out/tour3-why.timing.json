@@ -1,0 +1,642 @@
+{
+ "film": "tour3-why",
+ "duration": 46.275,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "s01",
+   "text": "So why are we here? Because AI is moving faster than any of us expected.",
+   "start": 0.3,
+   "end": 6.41,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.3,
+     "end": 0.6
+    },
+    {
+     "w": "why",
+     "start": 0.86,
+     "end": 1.14
+    },
+    {
+     "w": "are",
+     "start": 1.14,
+     "end": 1.3
+    },
+    {
+     "w": "we",
+     "start": 1.3,
+     "end": 1.44
+    },
+    {
+     "w": "here?",
+     "start": 1.44,
+     "end": 1.7
+    },
+    {
+     "w": "Because",
+     "start": 2.48,
+     "end": 2.5
+    },
+    {
+     "w": "AI",
+     "start": 2.5,
+     "end": 2.98
+    },
+    {
+     "w": "is",
+     "start": 2.98,
+     "end": 3.34
+    },
+    {
+     "w": "moving",
+     "start": 3.34,
+     "end": 3.72
+    },
+    {
+     "w": "faster",
+     "start": 3.72,
+     "end": 4.3
+    },
+    {
+     "w": "than",
+     "start": 4.3,
+     "end": 4.94
+    },
+    {
+     "w": "any",
+     "start": 4.94,
+     "end": 5.3
+    },
+    {
+     "w": "of",
+     "start": 5.3,
+     "end": 5.48
+    },
+    {
+     "w": "us",
+     "start": 5.48,
+     "end": 5.64
+    },
+    {
+     "w": "expected.",
+     "start": 5.64,
+     "end": 6.14
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "text": "Every few months there's a new model, a new tool, and a new name to learn.",
+   "start": 6.81,
+   "end": 12.13,
+   "words": [
+    {
+     "w": "Every",
+     "start": 6.81,
+     "end": 7.21
+    },
+    {
+     "w": "few",
+     "start": 7.21,
+     "end": 7.49
+    },
+    {
+     "w": "months",
+     "start": 7.49,
+     "end": 7.85
+    },
+    {
+     "w": "there's",
+     "start": 8.07,
+     "end": 8.37
+    },
+    {
+     "w": "a",
+     "start": 8.37,
+     "end": 8.49
+    },
+    {
+     "w": "new",
+     "start": 8.49,
+     "end": 8.71
+    },
+    {
+     "w": "model,",
+     "start": 8.71,
+     "end": 9.09
+    },
+    {
+     "w": "a",
+     "start": 9.47,
+     "end": 9.49
+    },
+    {
+     "w": "new",
+     "start": 9.49,
+     "end": 9.75
+    },
+    {
+     "w": "tool,",
+     "start": 9.75,
+     "end": 10.09
+    },
+    {
+     "w": "and",
+     "start": 10.39,
+     "end": 10.61
+    },
+    {
+     "w": "a",
+     "start": 10.61,
+     "end": 10.73
+    },
+    {
+     "w": "new",
+     "start": 10.73,
+     "end": 11.01
+    },
+    {
+     "w": "name",
+     "start": 11.01,
+     "end": 11.29
+    },
+    {
+     "w": "to",
+     "start": 11.29,
+     "end": 11.59
+    },
+    {
+     "w": "learn.",
+     "start": 11.59,
+     "end": 11.89
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "text": "AI now writes so much of the code that Anthropic is testing a new language called Rattle, where the AI must also prove that its code is right. It's an early research preview, but it shows where things are going.",
+   "start": 12.53,
+   "end": 26.45,
+   "words": [
+    {
+     "w": "AI",
+     "start": 12.53,
+     "end": 12.93
+    },
+    {
+     "w": "now",
+     "start": 12.93,
+     "end": 13.35
+    },
+    {
+     "w": "writes",
+     "start": 13.35,
+     "end": 13.71
+    },
+    {
+     "w": "so",
+     "start": 13.71,
+     "end": 14.13
+    },
+    {
+     "w": "much",
+     "start": 14.13,
+     "end": 14.47
+    },
+    {
+     "w": "of",
+     "start": 14.47,
+     "end": 14.65
+    },
+    {
+     "w": "the",
+     "start": 14.65,
+     "end": 14.79
+    },
+    {
+     "w": "code",
+     "start": 14.79,
+     "end": 15.13
+    },
+    {
+     "w": "that",
+     "start": 15.13,
+     "end": 15.63
+    },
+    {
+     "w": "Anthropic",
+     "start": 15.63,
+     "end": 16.31
+    },
+    {
+     "w": "is",
+     "start": 16.31,
+     "end": 16.51
+    },
+    {
+     "w": "testing",
+     "start": 16.51,
+     "end": 16.93
+    },
+    {
+     "w": "a",
+     "start": 16.93,
+     "end": 17.17
+    },
+    {
+     "w": "new",
+     "start": 17.17,
+     "end": 17.45
+    },
+    {
+     "w": "language",
+     "start": 17.45,
+     "end": 17.97
+    },
+    {
+     "w": "called",
+     "start": 17.97,
+     "end": 18.53
+    },
+    {
+     "w": "Rattle,",
+     "start": 18.53,
+     "end": 19.03
+    },
+    {
+     "w": "where",
+     "start": 19.43,
+     "end": 19.63
+    },
+    {
+     "w": "the",
+     "start": 19.63,
+     "end": 19.77
+    },
+    {
+     "w": "AI",
+     "start": 19.77,
+     "end": 20.19
+    },
+    {
+     "w": "must",
+     "start": 20.19,
+     "end": 20.43
+    },
+    {
+     "w": "also",
+     "start": 20.43,
+     "end": 21.01
+    },
+    {
+     "w": "prove",
+     "start": 21.01,
+     "end": 21.29
+    },
+    {
+     "w": "that",
+     "start": 21.29,
+     "end": 21.49
+    },
+    {
+     "w": "its",
+     "start": 21.49,
+     "end": 21.73
+    },
+    {
+     "w": "code",
+     "start": 21.73,
+     "end": 22.01
+    },
+    {
+     "w": "is",
+     "start": 22.01,
+     "end": 22.27
+    },
+    {
+     "w": "right.",
+     "start": 22.27,
+     "end": 22.59
+    },
+    {
+     "w": "It's",
+     "start": 23.09,
+     "end": 23.17
+    },
+    {
+     "w": "an",
+     "start": 23.17,
+     "end": 23.27
+    },
+    {
+     "w": "early",
+     "start": 23.27,
+     "end": 23.59
+    },
+    {
+     "w": "research",
+     "start": 23.59,
+     "end": 23.97
+    },
+    {
+     "w": "preview,",
+     "start": 23.97,
+     "end": 24.41
+    },
+    {
+     "w": "but",
+     "start": 24.65,
+     "end": 24.83
+    },
+    {
+     "w": "it",
+     "start": 24.83,
+     "end": 24.95
+    },
+    {
+     "w": "shows",
+     "start": 24.95,
+     "end": 25.25
+    },
+    {
+     "w": "where",
+     "start": 25.25,
+     "end": 25.59
+    },
+    {
+     "w": "things",
+     "start": 25.59,
+     "end": 25.79
+    },
+    {
+     "w": "are",
+     "start": 25.79,
+     "end": 25.97
+    },
+    {
+     "w": "going.",
+     "start": 25.97,
+     "end": 26.21
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "text": "The work is moving from typing the code, to designing the agent. Deciding what it must do, what it may touch, and how you'll check it.",
+   "start": 26.85,
+   "end": 35.577,
+   "words": [
+    {
+     "w": "The",
+     "start": 26.85,
+     "end": 27.01
+    },
+    {
+     "w": "work",
+     "start": 27.01,
+     "end": 27.23
+    },
+    {
+     "w": "is",
+     "start": 27.23,
+     "end": 27.39
+    },
+    {
+     "w": "moving",
+     "start": 27.39,
+     "end": 27.73
+    },
+    {
+     "w": "from",
+     "start": 27.73,
+     "end": 28.29
+    },
+    {
+     "w": "typing",
+     "start": 28.29,
+     "end": 28.73
+    },
+    {
+     "w": "the",
+     "start": 28.73,
+     "end": 28.97
+    },
+    {
+     "w": "code,",
+     "start": 28.97,
+     "end": 29.25
+    },
+    {
+     "w": "to",
+     "start": 29.25,
+     "end": 29.63
+    },
+    {
+     "w": "designing",
+     "start": 29.63,
+     "end": 30.05
+    },
+    {
+     "w": "the",
+     "start": 30.05,
+     "end": 30.31
+    },
+    {
+     "w": "agent.",
+     "start": 30.31,
+     "end": 30.71
+    },
+    {
+     "w": "Deciding",
+     "start": 31.15,
+     "end": 31.49
+    },
+    {
+     "w": "what",
+     "start": 31.49,
+     "end": 31.97
+    },
+    {
+     "w": "it",
+     "start": 31.97,
+     "end": 32.17
+    },
+    {
+     "w": "must",
+     "start": 32.17,
+     "end": 32.39
+    },
+    {
+     "w": "do,",
+     "start": 32.39,
+     "end": 32.69
+    },
+    {
+     "w": "what",
+     "start": 32.99,
+     "end": 33.09
+    },
+    {
+     "w": "it",
+     "start": 33.09,
+     "end": 33.25
+    },
+    {
+     "w": "may",
+     "start": 33.25,
+     "end": 33.41
+    },
+    {
+     "w": "touch,",
+     "start": 33.41,
+     "end": 33.71
+    },
+    {
+     "w": "and",
+     "start": 33.71,
+     "end": 34.17
+    },
+    {
+     "w": "how",
+     "start": 34.17,
+     "end": 34.51
+    },
+    {
+     "w": "you'll",
+     "start": 34.51,
+     "end": 34.97
+    },
+    {
+     "w": "check",
+     "start": 34.97,
+     "end": 35.17
+    },
+    {
+     "w": "it.",
+     "start": 35.17,
+     "end": 35.41
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "text": "That's why agent design matters. Tools keep changing. The skill of designing, guiding and checking an agent stays with you for life.",
+   "start": 35.977,
+   "end": 45.375,
+   "words": [
+    {
+     "w": "That's",
+     "start": 35.977,
+     "end": 36.377
+    },
+    {
+     "w": "why",
+     "start": 36.377,
+     "end": 36.737
+    },
+    {
+     "w": "agent",
+     "start": 36.737,
+     "end": 37.257
+    },
+    {
+     "w": "design",
+     "start": 37.257,
+     "end": 37.697
+    },
+    {
+     "w": "matters.",
+     "start": 37.697,
+     "end": 38.277
+    },
+    {
+     "w": "Tools",
+     "start": 39.097,
+     "end": 39.397
+    },
+    {
+     "w": "keep",
+     "start": 39.397,
+     "end": 39.737
+    },
+    {
+     "w": "changing.",
+     "start": 39.737,
+     "end": 40.217
+    },
+    {
+     "w": "The",
+     "start": 40.697,
+     "end": 40.797
+    },
+    {
+     "w": "skill",
+     "start": 40.797,
+     "end": 41.037
+    },
+    {
+     "w": "of",
+     "start": 41.037,
+     "end": 41.237
+    },
+    {
+     "w": "designing,",
+     "start": 41.237,
+     "end": 41.677
+    },
+    {
+     "w": "guiding",
+     "start": 42.057,
+     "end": 42.357
+    },
+    {
+     "w": "and",
+     "start": 42.697,
+     "end": 42.777
+    },
+    {
+     "w": "checking",
+     "start": 42.777,
+     "end": 43.017
+    },
+    {
+     "w": "an",
+     "start": 43.017,
+     "end": 43.237
+    },
+    {
+     "w": "agent",
+     "start": 43.237,
+     "end": 43.597
+    },
+    {
+     "w": "stays",
+     "start": 43.597,
+     "end": 44.097
+    },
+    {
+     "w": "with",
+     "start": 44.097,
+     "end": 44.377
+    },
+    {
+     "w": "you",
+     "start": 44.377,
+     "end": 44.637
+    },
+    {
+     "w": "for",
+     "start": 44.637,
+     "end": 44.897
+    },
+    {
+     "w": "life.",
+     "start": 44.897,
+     "end": 45.157
+    }
+   ]
+  }
+ ]
+}
