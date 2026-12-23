@@ -1,0 +1,17 @@
+{
+ "film": "tour3-ad3",
+ "narration": "c7762e9c55e4fb5a",
+ "lines": 1,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "ad09": 1
+ },
+ "imperfect": []
+}
