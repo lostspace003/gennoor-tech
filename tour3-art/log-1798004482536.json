@@ -1,0 +1,89 @@
+[
+ {
+  "id": "alt_clay_road",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 81,
+  "usage": {
+   "input_tokens": 133,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 133
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5621
+  }
+ },
+ {
+  "id": "alt_clay_desk",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 82,
+  "usage": {
+   "input_tokens": 128,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 128
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5616
+  }
+ },
+ {
+  "id": "alt_cine_road",
+  "ok": false,
+  "transparent": false,
+  "attempt": 1,
+  "error": "429 Your requests to gpt-image-2 for gpt-image-2 in East US 2 have exceeded the call rate limit for your current AIServices S0 pricing tier. This request was for ImageGenerations_Create under Azure OpenAI API version 2025-04-01-preview. Please retry after 60 seconds. To increase your default rate limit,"
+ },
+ {
+  "id": "alt_cine_desk",
+  "ok": true,
+  "transparent": false,
+  "attempt": 1,
+  "secs": 79,
+  "usage": {
+   "input_tokens": 138,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 138
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5626
+  }
+ },
+ {
+  "id": "alt_cine_road",
+  "ok": true,
+  "transparent": false,
+  "attempt": 2,
+  "secs": 149,
+  "usage": {
+   "input_tokens": 133,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 133
+   },
+   "output_tokens": 5488,
+   "output_tokens_details": {
+    "image_tokens": 5488,
+    "text_tokens": 0
+   },
+   "total_tokens": 5621
+  }
+ }
+]
