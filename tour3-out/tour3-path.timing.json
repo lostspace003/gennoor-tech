@@ -1,0 +1,888 @@
+{
+ "film": "tour3-path",
+ "duration": 61.028,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "w01",
+   "text": "I want to be very clear about that. This isn't about becoming a programmer. It's about understanding the concepts.",
+   "start": 0.3,
+   "end": 6.971,
+   "words": [
+    {
+     "w": "I",
+     "start": 0.3,
+     "end": 0.44
+    },
+    {
+     "w": "want",
+     "start": 0.44,
+     "end": 0.66
+    },
+    {
+     "w": "to",
+     "start": 0.66,
+     "end": 0.8
+    },
+    {
+     "w": "be",
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "w": "very",
+     "start": 0.96,
+     "end": 1.32
+    },
+    {
+     "w": "clear",
+     "start": 1.32,
+     "end": 1.6
+    },
+    {
+     "w": "about",
+     "start": 1.6,
+     "end": 1.86
+    },
+    {
+     "w": "that.",
+     "start": 1.86,
+     "end": 2.16
+    },
+    {
+     "w": "This",
+     "start": 2.5,
+     "end": 2.74
+    },
+    {
+     "w": "isn't",
+     "start": 2.74,
+     "end": 3.14
+    },
+    {
+     "w": "about",
+     "start": 3.14,
+     "end": 3.36
+    },
+    {
+     "w": "becoming",
+     "start": 3.36,
+     "end": 3.74
+    },
+    {
+     "w": "a",
+     "start": 3.74,
+     "end": 3.98
+    },
+    {
+     "w": "programmer.",
+     "start": 3.98,
+     "end": 4.3
+    },
+    {
+     "w": "It's",
+     "start": 4.82,
+     "end": 4.98
+    },
+    {
+     "w": "about",
+     "start": 4.98,
+     "end": 5.22
+    },
+    {
+     "w": "understanding",
+     "start": 5.22,
+     "end": 5.86
+    },
+    {
+     "w": "the",
+     "start": 5.86,
+     "end": 6.18
+    },
+    {
+     "w": "concepts.",
+     "start": 6.18,
+     "end": 6.58
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "text": "Because once you understand them, the agent writes most of the code with you. Your job is to know what good looks like.",
+   "start": 7.371,
+   "end": 15.87,
+   "words": [
+    {
+     "w": "Because",
+     "start": 7.371,
+     "end": 7.671
+    },
+    {
+     "w": "once",
+     "start": 7.671,
+     "end": 8.091
+    },
+    {
+     "w": "you",
+     "start": 8.091,
+     "end": 8.351
+    },
+    {
+     "w": "understand",
+     "start": 8.351,
+     "end": 8.831
+    },
+    {
+     "w": "them,",
+     "start": 8.831,
+     "end": 9.231
+    },
+    {
+     "w": "the",
+     "start": 9.611,
+     "end": 9.631
+    },
+    {
+     "w": "agent",
+     "start": 9.631,
+     "end": 9.951
+    },
+    {
+     "w": "writes",
+     "start": 9.951,
+     "end": 10.391
+    },
+    {
+     "w": "most",
+     "start": 10.391,
+     "end": 10.971
+    },
+    {
+     "w": "of",
+     "start": 10.971,
+     "end": 11.211
+    },
+    {
+     "w": "the",
+     "start": 11.211,
+     "end": 11.351
+    },
+    {
+     "w": "code",
+     "start": 11.351,
+     "end": 11.611
+    },
+    {
+     "w": "with",
+     "start": 11.611,
+     "end": 12.071
+    },
+    {
+     "w": "you.",
+     "start": 12.071,
+     "end": 12.351
+    },
+    {
+     "w": "Your",
+     "start": 12.891,
+     "end": 13.051
+    },
+    {
+     "w": "job",
+     "start": 13.051,
+     "end": 13.391
+    },
+    {
+     "w": "is",
+     "start": 13.391,
+     "end": 13.591
+    },
+    {
+     "w": "to",
+     "start": 13.591,
+     "end": 13.791
+    },
+    {
+     "w": "know",
+     "start": 13.791,
+     "end": 13.971
+    },
+    {
+     "w": "what",
+     "start": 13.971,
+     "end": 14.491
+    },
+    {
+     "w": "good",
+     "start": 14.491,
+     "end": 14.831
+    },
+    {
+     "w": "looks",
+     "start": 14.831,
+     "end": 15.231
+    },
+    {
+     "w": "like.",
+     "start": 15.231,
+     "end": 15.611
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "text": "If you work in a company, it means the report you rebuild every Monday can be built for you, checked, and waiting in your inbox.",
+   "start": 16.27,
+   "end": 24.58,
+   "words": [
+    {
+     "w": "If",
+     "start": 16.27,
+     "end": 16.49
+    },
+    {
+     "w": "you",
+     "start": 16.49,
+     "end": 16.75
+    },
+    {
+     "w": "work",
+     "start": 16.75,
+     "end": 17.03
+    },
+    {
+     "w": "in",
+     "start": 17.03,
+     "end": 17.21
+    },
+    {
+     "w": "a",
+     "start": 17.21,
+     "end": 17.35
+    },
+    {
+     "w": "company,",
+     "start": 17.35,
+     "end": 17.73
+    },
+    {
+     "w": "it",
+     "start": 18.19,
+     "end": 18.29
+    },
+    {
+     "w": "means",
+     "start": 18.29,
+     "end": 18.51
+    },
+    {
+     "w": "the",
+     "start": 18.51,
+     "end": 18.75
+    },
+    {
+     "w": "report",
+     "start": 18.75,
+     "end": 19.11
+    },
+    {
+     "w": "you",
+     "start": 19.11,
+     "end": 19.31
+    },
+    {
+     "w": "rebuild",
+     "start": 19.31,
+     "end": 19.67
+    },
+    {
+     "w": "every",
+     "start": 19.67,
+     "end": 20.13
+    },
+    {
+     "w": "Monday",
+     "start": 20.13,
+     "end": 20.45
+    },
+    {
+     "w": "can",
+     "start": 20.45,
+     "end": 20.71
+    },
+    {
+     "w": "be",
+     "start": 20.71,
+     "end": 20.89
+    },
+    {
+     "w": "built",
+     "start": 20.89,
+     "end": 21.17
+    },
+    {
+     "w": "for",
+     "start": 21.17,
+     "end": 21.45
+    },
+    {
+     "w": "you,",
+     "start": 21.45,
+     "end": 21.87
+    },
+    {
+     "w": "checked,",
+     "start": 22.23,
+     "end": 22.59
+    },
+    {
+     "w": "and",
+     "start": 22.59,
+     "end": 23.13
+    },
+    {
+     "w": "waiting",
+     "start": 23.13,
+     "end": 23.45
+    },
+    {
+     "w": "in",
+     "start": 23.45,
+     "end": 23.71
+    },
+    {
+     "w": "your",
+     "start": 23.71,
+     "end": 23.83
+    },
+    {
+     "w": "inbox.",
+     "start": 23.83,
+     "end": 24.23
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "text": "If you're a freelancer, it means you can offer your clients the finished work, not just your hours, and serve more of them without burning out.",
+   "start": 24.98,
+   "end": 33.34,
+   "words": [
+    {
+     "w": "If",
+     "start": 24.98,
+     "end": 25.24
+    },
+    {
+     "w": "you're",
+     "start": 25.24,
+     "end": 25.62
+    },
+    {
+     "w": "a",
+     "start": 25.62,
+     "end": 25.74
+    },
+    {
+     "w": "freelancer,",
+     "start": 25.74,
+     "end": 26.34
+    },
+    {
+     "w": "it",
+     "start": 26.66,
+     "end": 26.84
+    },
+    {
+     "w": "means",
+     "start": 26.84,
+     "end": 27.04
+    },
+    {
+     "w": "you",
+     "start": 27.04,
+     "end": 27.24
+    },
+    {
+     "w": "can",
+     "start": 27.24,
+     "end": 27.4
+    },
+    {
+     "w": "offer",
+     "start": 27.4,
+     "end": 27.7
+    },
+    {
+     "w": "your",
+     "start": 27.7,
+     "end": 27.96
+    },
+    {
+     "w": "clients",
+     "start": 27.96,
+     "end": 28.3
+    },
+    {
+     "w": "the",
+     "start": 28.3,
+     "end": 28.56
+    },
+    {
+     "w": "finished",
+     "start": 28.56,
+     "end": 28.82
+    },
+    {
+     "w": "work,",
+     "start": 28.82,
+     "end": 29.26
+    },
+    {
+     "w": "not",
+     "start": 29.66,
+     "end": 29.74
+    },
+    {
+     "w": "just",
+     "start": 29.74,
+     "end": 29.96
+    },
+    {
+     "w": "your",
+     "start": 29.96,
+     "end": 30.18
+    },
+    {
+     "w": "hours,",
+     "start": 30.18,
+     "end": 30.52
+    },
+    {
+     "w": "and",
+     "start": 30.76,
+     "end": 30.98
+    },
+    {
+     "w": "serve",
+     "start": 30.98,
+     "end": 31.3
+    },
+    {
+     "w": "more",
+     "start": 31.3,
+     "end": 31.74
+    },
+    {
+     "w": "of",
+     "start": 31.74,
+     "end": 31.94
+    },
+    {
+     "w": "them",
+     "start": 31.94,
+     "end": 32.14
+    },
+    {
+     "w": "without",
+     "start": 32.14,
+     "end": 32.44
+    },
+    {
+     "w": "burning",
+     "start": 32.44,
+     "end": 32.78
+    },
+    {
+     "w": "out.",
+     "start": 32.78,
+     "end": 33.16
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "text": "And if you're a student, it means you can walk into your first interview having built something real, and explain exactly how it works.",
+   "start": 33.74,
+   "end": 42.062,
+   "words": [
+    {
+     "w": "And",
+     "start": 33.74,
+     "end": 33.98
+    },
+    {
+     "w": "if",
+     "start": 33.98,
+     "end": 34.24
+    },
+    {
+     "w": "you're",
+     "start": 34.24,
+     "end": 34.52
+    },
+    {
+     "w": "a",
+     "start": 34.52,
+     "end": 34.62
+    },
+    {
+     "w": "student,",
+     "start": 34.62,
+     "end": 34.9
+    },
+    {
+     "w": "it",
+     "start": 35.26,
+     "end": 35.4
+    },
+    {
+     "w": "means",
+     "start": 35.4,
+     "end": 35.66
+    },
+    {
+     "w": "you",
+     "start": 35.66,
+     "end": 35.86
+    },
+    {
+     "w": "can",
+     "start": 35.86,
+     "end": 36.04
+    },
+    {
+     "w": "walk",
+     "start": 36.04,
+     "end": 36.32
+    },
+    {
+     "w": "into",
+     "start": 36.32,
+     "end": 36.54
+    },
+    {
+     "w": "your",
+     "start": 36.54,
+     "end": 36.74
+    },
+    {
+     "w": "first",
+     "start": 36.74,
+     "end": 37.0
+    },
+    {
+     "w": "interview",
+     "start": 37.0,
+     "end": 37.54
+    },
+    {
+     "w": "having",
+     "start": 37.54,
+     "end": 38.08
+    },
+    {
+     "w": "built",
+     "start": 38.08,
+     "end": 38.54
+    },
+    {
+     "w": "something",
+     "start": 38.54,
+     "end": 39.04
+    },
+    {
+     "w": "real,",
+     "start": 39.04,
+     "end": 39.44
+    },
+    {
+     "w": "and",
+     "start": 39.44,
+     "end": 39.9
+    },
+    {
+     "w": "explain",
+     "start": 39.9,
+     "end": 40.38
+    },
+    {
+     "w": "exactly",
+     "start": 40.38,
+     "end": 40.94
+    },
+    {
+     "w": "how",
+     "start": 40.94,
+     "end": 41.32
+    },
+    {
+     "w": "it",
+     "start": 41.32,
+     "end": 41.48
+    },
+    {
+     "w": "works.",
+     "start": 41.48,
+     "end": 41.74
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "text": "Because in the end, this isn't about doing more work. It's about doing less of the work that drains you, and more of the work that matters.",
+   "start": 42.462,
+   "end": 51.262,
+   "words": [
+    {
+     "w": "Because",
+     "start": 42.462,
+     "end": 42.782
+    },
+    {
+     "w": "in",
+     "start": 42.782,
+     "end": 43.182
+    },
+    {
+     "w": "the",
+     "start": 43.182,
+     "end": 43.362
+    },
+    {
+     "w": "end,",
+     "start": 43.362,
+     "end": 43.562
+    },
+    {
+     "w": "this",
+     "start": 43.722,
+     "end": 43.982
+    },
+    {
+     "w": "isn't",
+     "start": 43.982,
+     "end": 44.422
+    },
+    {
+     "w": "about",
+     "start": 44.422,
+     "end": 44.662
+    },
+    {
+     "w": "doing",
+     "start": 44.662,
+     "end": 45.002
+    },
+    {
+     "w": "more",
+     "start": 45.002,
+     "end": 45.322
+    },
+    {
+     "w": "work.",
+     "start": 45.322,
+     "end": 45.682
+    },
+    {
+     "w": "It's",
+     "start": 46.062,
+     "end": 46.222
+    },
+    {
+     "w": "about",
+     "start": 46.222,
+     "end": 46.482
+    },
+    {
+     "w": "doing",
+     "start": 46.482,
+     "end": 46.862
+    },
+    {
+     "w": "less",
+     "start": 46.862,
+     "end": 47.382
+    },
+    {
+     "w": "of",
+     "start": 47.382,
+     "end": 47.622
+    },
+    {
+     "w": "the",
+     "start": 47.622,
+     "end": 47.782
+    },
+    {
+     "w": "work",
+     "start": 47.782,
+     "end": 48.042
+    },
+    {
+     "w": "that",
+     "start": 48.042,
+     "end": 48.282
+    },
+    {
+     "w": "drains",
+     "start": 48.282,
+     "end": 48.602
+    },
+    {
+     "w": "you,",
+     "start": 48.602,
+     "end": 48.962
+    },
+    {
+     "w": "and",
+     "start": 48.962,
+     "end": 49.362
+    },
+    {
+     "w": "more",
+     "start": 49.362,
+     "end": 49.582
+    },
+    {
+     "w": "of",
+     "start": 49.582,
+     "end": 49.742
+    },
+    {
+     "w": "the",
+     "start": 49.742,
+     "end": 49.902
+    },
+    {
+     "w": "work",
+     "start": 49.902,
+     "end": 50.162
+    },
+    {
+     "w": "that",
+     "start": 50.162,
+     "end": 50.382
+    },
+    {
+     "w": "matters.",
+     "start": 50.382,
+     "end": 50.882
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "text": "Finishing on time. Going home with energy left. Having a life outside the screen. That's the real reason to learn this.",
+   "start": 51.662,
+   "end": 60.128,
+   "words": [
+    {
+     "w": "Finishing",
+     "start": 51.662,
+     "end": 52.122
+    },
+    {
+     "w": "on",
+     "start": 52.122,
+     "end": 52.362
+    },
+    {
+     "w": "time.",
+     "start": 52.362,
+     "end": 52.682
+    },
+    {
+     "w": "Going",
+     "start": 53.182,
+     "end": 53.522
+    },
+    {
+     "w": "home",
+     "start": 53.522,
+     "end": 53.822
+    },
+    {
+     "w": "with",
+     "start": 53.822,
+     "end": 54.182
+    },
+    {
+     "w": "energy",
+     "start": 54.182,
+     "end": 54.642
+    },
+    {
+     "w": "left.",
+     "start": 54.642,
+     "end": 55.082
+    },
+    {
+     "w": "Having",
+     "start": 55.462,
+     "end": 55.762
+    },
+    {
+     "w": "a",
+     "start": 55.762,
+     "end": 55.942
+    },
+    {
+     "w": "life",
+     "start": 55.942,
+     "end": 56.302
+    },
+    {
+     "w": "outside",
+     "start": 56.302,
+     "end": 56.802
+    },
+    {
+     "w": "the",
+     "start": 56.802,
+     "end": 57.102
+    },
+    {
+     "w": "screen.",
+     "start": 57.102,
+     "end": 57.462
+    },
+    {
+     "w": "That's",
+     "start": 57.942,
+     "end": 58.262
+    },
+    {
+     "w": "the",
+     "start": 58.262,
+     "end": 58.402
+    },
+    {
+     "w": "real",
+     "start": 58.402,
+     "end": 58.742
+    },
+    {
+     "w": "reason",
+     "start": 58.742,
+     "end": 59.102
+    },
+    {
+     "w": "to",
+     "start": 59.102,
+     "end": 59.362
+    },
+    {
+     "w": "learn",
+     "start": 59.362,
+     "end": 59.602
+    },
+    {
+     "w": "this.",
+     "start": 59.602,
+     "end": 59.902
+    }
+   ]
+  }
+ ]
+}
