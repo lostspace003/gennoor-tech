@@ -1,0 +1,677 @@
+{
+ "film": "tour3-journey",
+ "duration": 50.17,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "k02",
+   "text": "My own road wasn't a straight line. I studied automobile engineering, then manufacturing, and spent nearly ten years teaching engineering students as a professor.",
+   "start": 0.3,
+   "end": 9.676,
+   "words": [
+    {
+     "w": "My",
+     "start": 0.3,
+     "end": 0.46
+    },
+    {
+     "w": "own",
+     "start": 0.46,
+     "end": 0.64
+    },
+    {
+     "w": "road",
+     "start": 0.64,
+     "end": 0.94
+    },
+    {
+     "w": "wasn't",
+     "start": 0.94,
+     "end": 1.24
+    },
+    {
+     "w": "a",
+     "start": 1.24,
+     "end": 1.36
+    },
+    {
+     "w": "straight",
+     "start": 1.36,
+     "end": 1.6
+    },
+    {
+     "w": "line.",
+     "start": 1.6,
+     "end": 1.94
+    },
+    {
+     "w": "I",
+     "start": 2.24,
+     "end": 2.42
+    },
+    {
+     "w": "studied",
+     "start": 2.42,
+     "end": 2.8
+    },
+    {
+     "w": "automobile",
+     "start": 2.8,
+     "end": 3.26
+    },
+    {
+     "w": "engineering,",
+     "start": 3.26,
+     "end": 3.92
+    },
+    {
+     "w": "then",
+     "start": 4.46,
+     "end": 4.6
+    },
+    {
+     "w": "manufacturing,",
+     "start": 4.6,
+     "end": 5.22
+    },
+    {
+     "w": "and",
+     "start": 5.22,
+     "end": 5.82
+    },
+    {
+     "w": "spent",
+     "start": 5.82,
+     "end": 6.12
+    },
+    {
+     "w": "nearly",
+     "start": 6.12,
+     "end": 6.5
+    },
+    {
+     "w": "ten",
+     "start": 6.5,
+     "end": 6.9
+    },
+    {
+     "w": "years",
+     "start": 6.9,
+     "end": 7.26
+    },
+    {
+     "w": "teaching",
+     "start": 7.26,
+     "end": 7.64
+    },
+    {
+     "w": "engineering",
+     "start": 7.64,
+     "end": 8.1
+    },
+    {
+     "w": "students",
+     "start": 8.1,
+     "end": 8.48
+    },
+    {
+     "w": "as",
+     "start": 8.48,
+     "end": 8.88
+    },
+    {
+     "w": "a",
+     "start": 8.88,
+     "end": 9.0
+    },
+    {
+     "w": "professor.",
+     "start": 9.0,
+     "end": 9.3
+    }
+   ]
+  },
+  {
+   "id": "k02b",
+   "text": "Then a year at WhiteHat Jr, and then corporate AI training. First as a senior trainer, then leading an AI team, then as a project manager and solution architect.",
+   "start": 10.076,
+   "end": 21.196,
+   "words": [
+    {
+     "w": "Then",
+     "start": 10.076,
+     "end": 10.356
+    },
+    {
+     "w": "a",
+     "start": 10.356,
+     "end": 10.516
+    },
+    {
+     "w": "year",
+     "start": 10.516,
+     "end": 10.876
+    },
+    {
+     "w": "at",
+     "start": 10.876,
+     "end": 11.396
+    },
+    {
+     "w": "WhiteHat",
+     "start": 11.444,
+     "end": 11.876
+    },
+    {
+     "w": "Jr,",
+     "start": 11.924,
+     "end": 12.356
+    },
+    {
+     "w": "and",
+     "start": 12.836,
+     "end": 12.956
+    },
+    {
+     "w": "then",
+     "start": 12.956,
+     "end": 13.156
+    },
+    {
+     "w": "corporate",
+     "start": 13.156,
+     "end": 13.736
+    },
+    {
+     "w": "AI",
+     "start": 13.736,
+     "end": 14.176
+    },
+    {
+     "w": "training.",
+     "start": 14.176,
+     "end": 14.596
+    },
+    {
+     "w": "First",
+     "start": 14.996,
+     "end": 15.296
+    },
+    {
+     "w": "as",
+     "start": 15.296,
+     "end": 15.576
+    },
+    {
+     "w": "a",
+     "start": 15.576,
+     "end": 15.956
+    },
+    {
+     "w": "senior",
+     "start": 15.956,
+     "end": 15.956
+    },
+    {
+     "w": "trainer,",
+     "start": 15.956,
+     "end": 16.356
+    },
+    {
+     "w": "then",
+     "start": 16.796,
+     "end": 16.856
+    },
+    {
+     "w": "leading",
+     "start": 16.856,
+     "end": 17.156
+    },
+    {
+     "w": "an",
+     "start": 17.156,
+     "end": 17.396
+    },
+    {
+     "w": "AI",
+     "start": 17.396,
+     "end": 17.676
+    },
+    {
+     "w": "team,",
+     "start": 17.676,
+     "end": 17.996
+    },
+    {
+     "w": "then",
+     "start": 18.356,
+     "end": 18.476
+    },
+    {
+     "w": "as",
+     "start": 18.476,
+     "end": 18.636
+    },
+    {
+     "w": "a",
+     "start": 18.636,
+     "end": 18.776
+    },
+    {
+     "w": "project",
+     "start": 18.776,
+     "end": 18.996
+    },
+    {
+     "w": "manager",
+     "start": 18.996,
+     "end": 19.456
+    },
+    {
+     "w": "and",
+     "start": 19.456,
+     "end": 19.916
+    },
+    {
+     "w": "solution",
+     "start": 19.916,
+     "end": 20.336
+    },
+    {
+     "w": "architect.",
+     "start": 20.336,
+     "end": 20.856
+    }
+   ]
+  },
+  {
+   "id": "k02d",
+   "text": "I trained teams across the world, from global consulting and technology firms, to an energy giant in the Gulf, to Microsoft partners in Australia, and universities in Saudi Arabia.",
+   "start": 21.596,
+   "end": 32.763,
+   "words": [
+    {
+     "w": "I",
+     "start": 21.596,
+     "end": 21.736
+    },
+    {
+     "w": "trained",
+     "start": 21.736,
+     "end": 22.096
+    },
+    {
+     "w": "teams",
+     "start": 22.096,
+     "end": 22.516
+    },
+    {
+     "w": "across",
+     "start": 22.516,
+     "end": 22.836
+    },
+    {
+     "w": "the",
+     "start": 22.836,
+     "end": 23.056
+    },
+    {
+     "w": "world,",
+     "start": 23.056,
+     "end": 23.376
+    },
+    {
+     "w": "from",
+     "start": 23.636,
+     "end": 23.836
+    },
+    {
+     "w": "global",
+     "start": 23.836,
+     "end": 24.316
+    },
+    {
+     "w": "consulting",
+     "start": 24.316,
+     "end": 24.836
+    },
+    {
+     "w": "and",
+     "start": 24.836,
+     "end": 25.136
+    },
+    {
+     "w": "technology",
+     "start": 25.136,
+     "end": 25.596
+    },
+    {
+     "w": "firms,",
+     "start": 25.596,
+     "end": 26.036
+    },
+    {
+     "w": "to",
+     "start": 26.036,
+     "end": 26.476
+    },
+    {
+     "w": "an",
+     "start": 26.476,
+     "end": 26.656
+    },
+    {
+     "w": "energy",
+     "start": 26.656,
+     "end": 27.036
+    },
+    {
+     "w": "giant",
+     "start": 27.036,
+     "end": 27.496
+    },
+    {
+     "w": "in",
+     "start": 27.496,
+     "end": 27.716
+    },
+    {
+     "w": "the",
+     "start": 27.716,
+     "end": 27.836
+    },
+    {
+     "w": "Gulf,",
+     "start": 27.836,
+     "end": 28.036
+    },
+    {
+     "w": "to",
+     "start": 28.516,
+     "end": 28.596
+    },
+    {
+     "w": "Microsoft",
+     "start": 28.596,
+     "end": 29.116
+    },
+    {
+     "w": "partners",
+     "start": 29.116,
+     "end": 29.556
+    },
+    {
+     "w": "in",
+     "start": 29.556,
+     "end": 29.836
+    },
+    {
+     "w": "Australia,",
+     "start": 29.836,
+     "end": 30.256
+    },
+    {
+     "w": "and",
+     "start": 30.256,
+     "end": 30.916
+    },
+    {
+     "w": "universities",
+     "start": 30.916,
+     "end": 31.356
+    },
+    {
+     "w": "in",
+     "start": 31.356,
+     "end": 31.796
+    },
+    {
+     "w": "Saudi",
+     "start": 31.796,
+     "end": 32.136
+    },
+    {
+     "w": "Arabia.",
+     "start": 32.136,
+     "end": 32.496
+    }
+   ]
+  },
+  {
+   "id": "k02e",
+   "text": "And this year, I started a company of my own, built on one thing my students taught me early on: people learn by doing.",
+   "start": 33.163,
+   "end": 41.638,
+   "words": [
+    {
+     "w": "And",
+     "start": 33.163,
+     "end": 33.363
+    },
+    {
+     "w": "this",
+     "start": 33.363,
+     "end": 33.663
+    },
+    {
+     "w": "year,",
+     "start": 33.663,
+     "end": 33.983
+    },
+    {
+     "w": "I",
+     "start": 34.183,
+     "end": 34.363
+    },
+    {
+     "w": "started",
+     "start": 34.363,
+     "end": 34.763
+    },
+    {
+     "w": "a",
+     "start": 34.763,
+     "end": 35.043
+    },
+    {
+     "w": "company",
+     "start": 35.043,
+     "end": 35.403
+    },
+    {
+     "w": "of",
+     "start": 35.403,
+     "end": 35.783
+    },
+    {
+     "w": "my",
+     "start": 35.783,
+     "end": 36.043
+    },
+    {
+     "w": "own,",
+     "start": 36.043,
+     "end": 36.463
+    },
+    {
+     "w": "built",
+     "start": 36.763,
+     "end": 36.983
+    },
+    {
+     "w": "on",
+     "start": 36.983,
+     "end": 37.303
+    },
+    {
+     "w": "one",
+     "start": 37.303,
+     "end": 37.583
+    },
+    {
+     "w": "thing",
+     "start": 37.583,
+     "end": 37.843
+    },
+    {
+     "w": "my",
+     "start": 37.843,
+     "end": 38.063
+    },
+    {
+     "w": "students",
+     "start": 38.063,
+     "end": 38.323
+    },
+    {
+     "w": "taught",
+     "start": 38.323,
+     "end": 38.763
+    },
+    {
+     "w": "me",
+     "start": 38.763,
+     "end": 39.063
+    },
+    {
+     "w": "early",
+     "start": 39.063,
+     "end": 39.263
+    },
+    {
+     "w": "on:",
+     "start": 39.263,
+     "end": 39.703
+    },
+    {
+     "w": "people",
+     "start": 40.043,
+     "end": 40.283
+    },
+    {
+     "w": "learn",
+     "start": 40.283,
+     "end": 40.623
+    },
+    {
+     "w": "by",
+     "start": 40.623,
+     "end": 41.003
+    },
+    {
+     "w": "doing.",
+     "start": 41.003,
+     "end": 41.383
+    }
+   ]
+  },
+  {
+   "id": "k02c",
+   "text": "Along the way, I passed more than thirty certification exams. But the real lesson wasn't in any one of them.",
+   "start": 42.038,
+   "end": 49.27,
+   "words": [
+    {
+     "w": "Along",
+     "start": 42.038,
+     "end": 42.358
+    },
+    {
+     "w": "the",
+     "start": 42.358,
+     "end": 42.618
+    },
+    {
+     "w": "way,",
+     "start": 42.618,
+     "end": 42.938
+    },
+    {
+     "w": "I",
+     "start": 43.238,
+     "end": 43.458
+    },
+    {
+     "w": "passed",
+     "start": 43.458,
+     "end": 43.758
+    },
+    {
+     "w": "more",
+     "start": 43.758,
+     "end": 44.038
+    },
+    {
+     "w": "than",
+     "start": 44.038,
+     "end": 44.278
+    },
+    {
+     "w": "thirty",
+     "start": 44.278,
+     "end": 44.678
+    },
+    {
+     "w": "certification",
+     "start": 44.678,
+     "end": 45.198
+    },
+    {
+     "w": "exams.",
+     "start": 45.198,
+     "end": 45.938
+    },
+    {
+     "w": "But",
+     "start": 46.458,
+     "end": 46.538
+    },
+    {
+     "w": "the",
+     "start": 46.538,
+     "end": 46.698
+    },
+    {
+     "w": "real",
+     "start": 46.698,
+     "end": 46.958
+    },
+    {
+     "w": "lesson",
+     "start": 46.958,
+     "end": 47.378
+    },
+    {
+     "w": "wasn't",
+     "start": 47.378,
+     "end": 48.078
+    },
+    {
+     "w": "in",
+     "start": 48.078,
+     "end": 48.278
+    },
+    {
+     "w": "any",
+     "start": 48.278,
+     "end": 48.558
+    },
+    {
+     "w": "one",
+     "start": 48.558,
+     "end": 48.818
+    },
+    {
+     "w": "of",
+     "start": 48.818,
+     "end": 49.018
+    },
+    {
+     "w": "them.",
+     "start": 49.018,
+     "end": 49.158
+    }
+   ]
+  }
+ ]
+}
