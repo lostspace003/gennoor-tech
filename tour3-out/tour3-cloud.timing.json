@@ -1,0 +1,1297 @@
+{
+ "film": "tour3-cloud",
+ "duration": 85.883,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "b06",
+   "text": "Underneath it all is Microsoft Azure. The site runs on App Service, and its files and records sit in Azure Storage.",
+   "start": 0.3,
+   "end": 9.521,
+   "words": [
+    {
+     "w": "Underneath",
+     "start": 0.3,
+     "end": 0.8
+    },
+    {
+     "w": "it",
+     "start": 0.8,
+     "end": 1.02
+    },
+    {
+     "w": "all",
+     "start": 1.44,
+     "end": 1.48
+    },
+    {
+     "w": "is",
+     "start": 1.48,
+     "end": 1.78
+    },
+    {
+     "w": "Microsoft",
+     "start": 1.78,
+     "end": 2.42
+    },
+    {
+     "w": "Azure.",
+     "start": 2.42,
+     "end": 3.0
+    },
+    {
+     "w": "The",
+     "start": 3.4,
+     "end": 3.52
+    },
+    {
+     "w": "site",
+     "start": 3.52,
+     "end": 3.84
+    },
+    {
+     "w": "runs",
+     "start": 3.84,
+     "end": 4.36
+    },
+    {
+     "w": "on",
+     "start": 4.36,
+     "end": 4.7
+    },
+    {
+     "w": "App",
+     "start": 4.7,
+     "end": 4.94
+    },
+    {
+     "w": "Service,",
+     "start": 4.94,
+     "end": 5.36
+    },
+    {
+     "w": "and",
+     "start": 5.36,
+     "end": 5.84
+    },
+    {
+     "w": "its",
+     "start": 5.84,
+     "end": 6.0
+    },
+    {
+     "w": "files",
+     "start": 6.0,
+     "end": 6.4
+    },
+    {
+     "w": "and",
+     "start": 6.4,
+     "end": 6.76
+    },
+    {
+     "w": "records",
+     "start": 6.76,
+     "end": 7.24
+    },
+    {
+     "w": "sit",
+     "start": 7.24,
+     "end": 7.82
+    },
+    {
+     "w": "in",
+     "start": 7.82,
+     "end": 8.2
+    },
+    {
+     "w": "Azure",
+     "start": 8.2,
+     "end": 8.68
+    },
+    {
+     "w": "Storage.",
+     "start": 8.68,
+     "end": 9.1
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "text": "Search runs on Azure AI Search, emails go out through Azure Communication Services, and our team signs in with Microsoft Entra.",
+   "start": 9.921,
+   "end": 18.777,
+   "words": [
+    {
+     "w": "Search",
+     "start": 9.921,
+     "end": 10.221
+    },
+    {
+     "w": "runs",
+     "start": 10.221,
+     "end": 10.601
+    },
+    {
+     "w": "on",
+     "start": 10.601,
+     "end": 11.141
+    },
+    {
+     "w": "Azure",
+     "start": 11.141,
+     "end": 11.561
+    },
+    {
+     "w": "AI",
+     "start": 11.561,
+     "end": 12.041
+    },
+    {
+     "w": "Search,",
+     "start": 12.041,
+     "end": 12.421
+    },
+    {
+     "w": "emails",
+     "start": 12.881,
+     "end": 12.881
+    },
+    {
+     "w": "go",
+     "start": 12.881,
+     "end": 13.241
+    },
+    {
+     "w": "out",
+     "start": 13.241,
+     "end": 13.501
+    },
+    {
+     "w": "through",
+     "start": 13.501,
+     "end": 13.801
+    },
+    {
+     "w": "Azure",
+     "start": 13.801,
+     "end": 14.201
+    },
+    {
+     "w": "Communication",
+     "start": 14.201,
+     "end": 14.701
+    },
+    {
+     "w": "Services,",
+     "start": 14.701,
+     "end": 15.281
+    },
+    {
+     "w": "and",
+     "start": 15.551,
+     "end": 15.941
+    },
+    {
+     "w": "our",
+     "start": 15.941,
+     "end": 16.201
+    },
+    {
+     "w": "team",
+     "start": 16.201,
+     "end": 16.501
+    },
+    {
+     "w": "signs",
+     "start": 16.501,
+     "end": 17.061
+    },
+    {
+     "w": "in",
+     "start": 17.061,
+     "end": 17.341
+    },
+    {
+     "w": "with",
+     "start": 17.341,
+     "end": 17.581
+    },
+    {
+     "w": "Microsoft",
+     "start": 17.581,
+     "end": 18.141
+    },
+    {
+     "w": "Entra.",
+     "start": 18.141,
+     "end": 18.621
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "text": "And the thinking, the writing, and the checking come from models in Microsoft Foundry, with Claude as my building partner.",
+   "start": 19.177,
+   "end": 27.127,
+   "words": [
+    {
+     "w": "And",
+     "start": 19.177,
+     "end": 19.337
+    },
+    {
+     "w": "the",
+     "start": 19.337,
+     "end": 19.477
+    },
+    {
+     "w": "thinking,",
+     "start": 19.477,
+     "end": 19.837
+    },
+    {
+     "w": "the",
+     "start": 20.317,
+     "end": 20.357
+    },
+    {
+     "w": "writing,",
+     "start": 20.357,
+     "end": 20.757
+    },
+    {
+     "w": "and",
+     "start": 20.957,
+     "end": 21.157
+    },
+    {
+     "w": "the",
+     "start": 21.157,
+     "end": 21.277
+    },
+    {
+     "w": "checking",
+     "start": 21.277,
+     "end": 21.617
+    },
+    {
+     "w": "come",
+     "start": 21.617,
+     "end": 22.257
+    },
+    {
+     "w": "from",
+     "start": 22.257,
+     "end": 22.577
+    },
+    {
+     "w": "models",
+     "start": 22.577,
+     "end": 22.957
+    },
+    {
+     "w": "in",
+     "start": 22.957,
+     "end": 23.437
+    },
+    {
+     "w": "Microsoft",
+     "start": 23.437,
+     "end": 23.997
+    },
+    {
+     "w": "Foundry,",
+     "start": 23.997,
+     "end": 24.617
+    },
+    {
+     "w": "with",
+     "start": 24.617,
+     "end": 24.997
+    },
+    {
+     "w": "Claude",
+     "start": 24.997,
+     "end": 25.397
+    },
+    {
+     "w": "as",
+     "start": 25.397,
+     "end": 25.917
+    },
+    {
+     "w": "my",
+     "start": 25.917,
+     "end": 26.117
+    },
+    {
+     "w": "building",
+     "start": 26.117,
+     "end": 26.477
+    },
+    {
+     "w": "partner.",
+     "start": 26.477,
+     "end": 26.817
+    }
+   ]
+  },
+  {
+   "id": "k01",
+   "text": "So how did I learn to do all of this? Not by memorising one tool after another.",
+   "start": 27.527,
+   "end": 32.226,
+   "words": [
+    {
+     "w": "So",
+     "start": 27.527,
+     "end": 27.667
+    },
+    {
+     "w": "how",
+     "start": 27.667,
+     "end": 27.827
+    },
+    {
+     "w": "did",
+     "start": 27.827,
+     "end": 27.987
+    },
+    {
+     "w": "I",
+     "start": 27.987,
+     "end": 28.127
+    },
+    {
+     "w": "learn",
+     "start": 28.127,
+     "end": 28.327
+    },
+    {
+     "w": "to",
+     "start": 28.327,
+     "end": 28.527
+    },
+    {
+     "w": "do",
+     "start": 28.527,
+     "end": 28.707
+    },
+    {
+     "w": "all",
+     "start": 28.707,
+     "end": 28.887
+    },
+    {
+     "w": "of",
+     "start": 28.887,
+     "end": 29.027
+    },
+    {
+     "w": "this?",
+     "start": 29.027,
+     "end": 29.287
+    },
+    {
+     "w": "Not",
+     "start": 29.687,
+     "end": 29.887
+    },
+    {
+     "w": "by",
+     "start": 29.887,
+     "end": 30.067
+    },
+    {
+     "w": "memorising",
+     "start": 30.067,
+     "end": 30.727
+    },
+    {
+     "w": "one",
+     "start": 30.727,
+     "end": 31.087
+    },
+    {
+     "w": "tool",
+     "start": 31.087,
+     "end": 31.387
+    },
+    {
+     "w": "after",
+     "start": 31.387,
+     "end": 31.627
+    },
+    {
+     "w": "another.",
+     "start": 31.627,
+     "end": 31.927
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "text": "It was in three layers that sit under every tool. Once you understand them, a new tool is just a new set of buttons.",
+   "start": 32.626,
+   "end": 40.064,
+   "words": [
+    {
+     "w": "It",
+     "start": 32.626,
+     "end": 32.786
+    },
+    {
+     "w": "was",
+     "start": 32.786,
+     "end": 32.986
+    },
+    {
+     "w": "in",
+     "start": 32.986,
+     "end": 33.226
+    },
+    {
+     "w": "three",
+     "start": 33.226,
+     "end": 33.586
+    },
+    {
+     "w": "layers",
+     "start": 33.586,
+     "end": 34.026
+    },
+    {
+     "w": "that",
+     "start": 34.026,
+     "end": 34.466
+    },
+    {
+     "w": "sit",
+     "start": 34.466,
+     "end": 34.706
+    },
+    {
+     "w": "under",
+     "start": 34.706,
+     "end": 35.106
+    },
+    {
+     "w": "every",
+     "start": 35.106,
+     "end": 35.626
+    },
+    {
+     "w": "tool.",
+     "start": 35.626,
+     "end": 35.946
+    },
+    {
+     "w": "Once",
+     "start": 36.386,
+     "end": 36.446
+    },
+    {
+     "w": "you",
+     "start": 36.446,
+     "end": 36.606
+    },
+    {
+     "w": "understand",
+     "start": 36.606,
+     "end": 36.966
+    },
+    {
+     "w": "them,",
+     "start": 36.966,
+     "end": 37.286
+    },
+    {
+     "w": "a",
+     "start": 37.586,
+     "end": 37.626
+    },
+    {
+     "w": "new",
+     "start": 37.626,
+     "end": 37.846
+    },
+    {
+     "w": "tool",
+     "start": 37.846,
+     "end": 38.106
+    },
+    {
+     "w": "is",
+     "start": 38.106,
+     "end": 38.446
+    },
+    {
+     "w": "just",
+     "start": 38.446,
+     "end": 38.706
+    },
+    {
+     "w": "a",
+     "start": 38.706,
+     "end": 38.886
+    },
+    {
+     "w": "new",
+     "start": 38.886,
+     "end": 39.126
+    },
+    {
+     "w": "set",
+     "start": 39.126,
+     "end": 39.346
+    },
+    {
+     "w": "of",
+     "start": 39.346,
+     "end": 39.526
+    },
+    {
+     "w": "buttons.",
+     "start": 39.526,
+     "end": 39.726
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "text": "The first layer is the cloud. Where your agent lives, who's allowed to use it, what it costs to run, and how it keeps running while you sleep.",
+   "start": 40.464,
+   "end": 48.998,
+   "words": [
+    {
+     "w": "The",
+     "start": 40.464,
+     "end": 40.644
+    },
+    {
+     "w": "first",
+     "start": 40.644,
+     "end": 40.924
+    },
+    {
+     "w": "layer",
+     "start": 40.924,
+     "end": 41.264
+    },
+    {
+     "w": "is",
+     "start": 41.264,
+     "end": 41.604
+    },
+    {
+     "w": "the",
+     "start": 41.604,
+     "end": 41.784
+    },
+    {
+     "w": "cloud.",
+     "start": 41.784,
+     "end": 42.064
+    },
+    {
+     "w": "Where",
+     "start": 42.464,
+     "end": 42.824
+    },
+    {
+     "w": "your",
+     "start": 42.824,
+     "end": 43.124
+    },
+    {
+     "w": "agent",
+     "start": 43.124,
+     "end": 43.464
+    },
+    {
+     "w": "lives,",
+     "start": 43.464,
+     "end": 43.804
+    },
+    {
+     "w": "who's",
+     "start": 44.104,
+     "end": 44.324
+    },
+    {
+     "w": "allowed",
+     "start": 44.324,
+     "end": 44.524
+    },
+    {
+     "w": "to",
+     "start": 44.524,
+     "end": 44.784
+    },
+    {
+     "w": "use",
+     "start": 44.784,
+     "end": 44.984
+    },
+    {
+     "w": "it,",
+     "start": 44.984,
+     "end": 45.244
+    },
+    {
+     "w": "what",
+     "start": 45.484,
+     "end": 45.604
+    },
+    {
+     "w": "it",
+     "start": 45.604,
+     "end": 45.784
+    },
+    {
+     "w": "costs",
+     "start": 45.784,
+     "end": 46.044
+    },
+    {
+     "w": "to",
+     "start": 46.044,
+     "end": 46.284
+    },
+    {
+     "w": "run,",
+     "start": 46.284,
+     "end": 46.504
+    },
+    {
+     "w": "and",
+     "start": 46.504,
+     "end": 46.924
+    },
+    {
+     "w": "how",
+     "start": 46.924,
+     "end": 47.144
+    },
+    {
+     "w": "it",
+     "start": 47.144,
+     "end": 47.364
+    },
+    {
+     "w": "keeps",
+     "start": 47.364,
+     "end": 47.564
+    },
+    {
+     "w": "running",
+     "start": 47.564,
+     "end": 47.944
+    },
+    {
+     "w": "while",
+     "start": 47.944,
+     "end": 48.244
+    },
+    {
+     "w": "you",
+     "start": 48.244,
+     "end": 48.504
+    },
+    {
+     "w": "sleep.",
+     "start": 48.504,
+     "end": 48.744
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "text": "The second layer is the language model itself. What it's good at, where it makes things up, and how you give it the right facts to work with.",
+   "start": 49.398,
+   "end": 57.666,
+   "words": [
+    {
+     "w": "The",
+     "start": 49.398,
+     "end": 49.578
+    },
+    {
+     "w": "second",
+     "start": 49.578,
+     "end": 50.018
+    },
+    {
+     "w": "layer",
+     "start": 50.018,
+     "end": 50.418
+    },
+    {
+     "w": "is",
+     "start": 50.418,
+     "end": 51.018
+    },
+    {
+     "w": "the",
+     "start": 51.018,
+     "end": 51.198
+    },
+    {
+     "w": "language",
+     "start": 51.198,
+     "end": 51.678
+    },
+    {
+     "w": "model",
+     "start": 51.678,
+     "end": 52.138
+    },
+    {
+     "w": "itself.",
+     "start": 52.138,
+     "end": 52.698
+    },
+    {
+     "w": "What",
+     "start": 52.998,
+     "end": 53.118
+    },
+    {
+     "w": "it's",
+     "start": 53.118,
+     "end": 53.338
+    },
+    {
+     "w": "good",
+     "start": 53.338,
+     "end": 53.478
+    },
+    {
+     "w": "at,",
+     "start": 53.478,
+     "end": 53.758
+    },
+    {
+     "w": "where",
+     "start": 54.018,
+     "end": 54.138
+    },
+    {
+     "w": "it",
+     "start": 54.138,
+     "end": 54.278
+    },
+    {
+     "w": "makes",
+     "start": 54.278,
+     "end": 54.498
+    },
+    {
+     "w": "things",
+     "start": 54.498,
+     "end": 54.678
+    },
+    {
+     "w": "up,",
+     "start": 54.678,
+     "end": 54.938
+    },
+    {
+     "w": "and",
+     "start": 54.938,
+     "end": 55.298
+    },
+    {
+     "w": "how",
+     "start": 55.298,
+     "end": 55.598
+    },
+    {
+     "w": "you",
+     "start": 55.598,
+     "end": 55.838
+    },
+    {
+     "w": "give",
+     "start": 55.838,
+     "end": 56.018
+    },
+    {
+     "w": "it",
+     "start": 56.018,
+     "end": 56.158
+    },
+    {
+     "w": "the",
+     "start": 56.158,
+     "end": 56.338
+    },
+    {
+     "w": "right",
+     "start": 56.338,
+     "end": 56.598
+    },
+    {
+     "w": "facts",
+     "start": 56.598,
+     "end": 56.898
+    },
+    {
+     "w": "to",
+     "start": 56.898,
+     "end": 57.118
+    },
+    {
+     "w": "work",
+     "start": 57.118,
+     "end": 57.358
+    },
+    {
+     "w": "with.",
+     "start": 57.358,
+     "end": 57.578
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "text": "The third layer is the agent framework. How an agent picks a tool, remembers what matters, works with other agents, and stops to ask a person before anything risky.",
+   "start": 58.066,
+   "end": 68.118,
+   "words": [
+    {
+     "w": "The",
+     "start": 58.066,
+     "end": 58.266
+    },
+    {
+     "w": "third",
+     "start": 58.266,
+     "end": 58.506
+    },
+    {
+     "w": "layer",
+     "start": 58.506,
+     "end": 58.906
+    },
+    {
+     "w": "is",
+     "start": 58.906,
+     "end": 59.246
+    },
+    {
+     "w": "the",
+     "start": 59.246,
+     "end": 59.446
+    },
+    {
+     "w": "agent",
+     "start": 59.446,
+     "end": 59.806
+    },
+    {
+     "w": "framework.",
+     "start": 59.806,
+     "end": 60.286
+    },
+    {
+     "w": "How",
+     "start": 60.746,
+     "end": 60.906
+    },
+    {
+     "w": "an",
+     "start": 60.906,
+     "end": 61.126
+    },
+    {
+     "w": "agent",
+     "start": 61.126,
+     "end": 61.506
+    },
+    {
+     "w": "picks",
+     "start": 61.506,
+     "end": 61.786
+    },
+    {
+     "w": "a",
+     "start": 61.786,
+     "end": 62.006
+    },
+    {
+     "w": "tool,",
+     "start": 62.006,
+     "end": 62.266
+    },
+    {
+     "w": "remembers",
+     "start": 62.546,
+     "end": 62.866
+    },
+    {
+     "w": "what",
+     "start": 62.866,
+     "end": 63.226
+    },
+    {
+     "w": "matters,",
+     "start": 63.226,
+     "end": 63.626
+    },
+    {
+     "w": "works",
+     "start": 63.926,
+     "end": 64.206
+    },
+    {
+     "w": "with",
+     "start": 64.206,
+     "end": 64.486
+    },
+    {
+     "w": "other",
+     "start": 64.486,
+     "end": 64.746
+    },
+    {
+     "w": "agents,",
+     "start": 64.746,
+     "end": 65.126
+    },
+    {
+     "w": "and",
+     "start": 65.126,
+     "end": 65.526
+    },
+    {
+     "w": "stops",
+     "start": 65.526,
+     "end": 65.766
+    },
+    {
+     "w": "to",
+     "start": 65.766,
+     "end": 66.046
+    },
+    {
+     "w": "ask",
+     "start": 66.046,
+     "end": 66.326
+    },
+    {
+     "w": "a",
+     "start": 66.326,
+     "end": 66.486
+    },
+    {
+     "w": "person",
+     "start": 66.486,
+     "end": 66.726
+    },
+    {
+     "w": "before",
+     "start": 66.726,
+     "end": 67.086
+    },
+    {
+     "w": "anything",
+     "start": 67.086,
+     "end": 67.446
+    },
+    {
+     "w": "risky.",
+     "start": 67.446,
+     "end": 67.846
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "text": "Put those three together, and you can build for yourself, consult for a company, or walk into any team and be useful from day one.",
+   "start": 68.518,
+   "end": 76.538,
+   "words": [
+    {
+     "w": "Put",
+     "start": 68.518,
+     "end": 68.698
+    },
+    {
+     "w": "those",
+     "start": 68.698,
+     "end": 69.038
+    },
+    {
+     "w": "three",
+     "start": 69.038,
+     "end": 69.338
+    },
+    {
+     "w": "together,",
+     "start": 69.338,
+     "end": 69.778
+    },
+    {
+     "w": "and",
+     "start": 69.778,
+     "end": 70.138
+    },
+    {
+     "w": "you",
+     "start": 70.138,
+     "end": 70.398
+    },
+    {
+     "w": "can",
+     "start": 70.398,
+     "end": 70.598
+    },
+    {
+     "w": "build",
+     "start": 70.598,
+     "end": 70.878
+    },
+    {
+     "w": "for",
+     "start": 70.878,
+     "end": 71.078
+    },
+    {
+     "w": "yourself,",
+     "start": 71.078,
+     "end": 71.518
+    },
+    {
+     "w": "consult",
+     "start": 72.038,
+     "end": 72.238
+    },
+    {
+     "w": "for",
+     "start": 72.238,
+     "end": 72.478
+    },
+    {
+     "w": "a",
+     "start": 72.478,
+     "end": 72.598
+    },
+    {
+     "w": "company,",
+     "start": 72.598,
+     "end": 72.898
+    },
+    {
+     "w": "or",
+     "start": 72.898,
+     "end": 73.358
+    },
+    {
+     "w": "walk",
+     "start": 73.358,
+     "end": 73.638
+    },
+    {
+     "w": "into",
+     "start": 73.638,
+     "end": 73.898
+    },
+    {
+     "w": "any",
+     "start": 73.898,
+     "end": 74.158
+    },
+    {
+     "w": "team",
+     "start": 74.158,
+     "end": 74.518
+    },
+    {
+     "w": "and",
+     "start": 74.518,
+     "end": 74.858
+    },
+    {
+     "w": "be",
+     "start": 74.858,
+     "end": 75.038
+    },
+    {
+     "w": "useful",
+     "start": 75.038,
+     "end": 75.398
+    },
+    {
+     "w": "from",
+     "start": 75.398,
+     "end": 75.698
+    },
+    {
+     "w": "day",
+     "start": 75.698,
+     "end": 75.998
+    },
+    {
+     "w": "one.",
+     "start": 75.998,
+     "end": 76.338
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "text": "That's what companies are looking for now. Not someone who knows where the buttons are, but someone who can see the work, and build the agent that does it.",
+   "start": 76.938,
+   "end": 84.983,
+   "words": [
+    {
+     "w": "That's",
+     "start": 76.938,
+     "end": 77.358
+    },
+    {
+     "w": "what",
+     "start": 77.358,
+     "end": 77.498
+    },
+    {
+     "w": "companies",
+     "start": 77.498,
+     "end": 77.998
+    },
+    {
+     "w": "are",
+     "start": 77.998,
+     "end": 78.338
+    },
+    {
+     "w": "looking",
+     "start": 78.338,
+     "end": 78.578
+    },
+    {
+     "w": "for",
+     "start": 78.578,
+     "end": 78.938
+    },
+    {
+     "w": "now.",
+     "start": 78.938,
+     "end": 79.218
+    },
+    {
+     "w": "Not",
+     "start": 79.478,
+     "end": 79.578
+    },
+    {
+     "w": "someone",
+     "start": 79.578,
+     "end": 79.978
+    },
+    {
+     "w": "who",
+     "start": 79.978,
+     "end": 80.198
+    },
+    {
+     "w": "knows",
+     "start": 80.198,
+     "end": 80.418
+    },
+    {
+     "w": "where",
+     "start": 80.418,
+     "end": 80.638
+    },
+    {
+     "w": "the",
+     "start": 80.638,
+     "end": 80.798
+    },
+    {
+     "w": "buttons",
+     "start": 80.798,
+     "end": 81.038
+    },
+    {
+     "w": "are,",
+     "start": 81.038,
+     "end": 81.438
+    },
+    {
+     "w": "but",
+     "start": 81.598,
+     "end": 81.798
+    },
+    {
+     "w": "someone",
+     "start": 81.798,
+     "end": 82.058
+    },
+    {
+     "w": "who",
+     "start": 82.058,
+     "end": 82.278
+    },
+    {
+     "w": "can",
+     "start": 82.278,
+     "end": 82.418
+    },
+    {
+     "w": "see",
+     "start": 82.418,
+     "end": 82.698
+    },
+    {
+     "w": "the",
+     "start": 82.698,
+     "end": 82.858
+    },
+    {
+     "w": "work,",
+     "start": 82.858,
+     "end": 83.098
+    },
+    {
+     "w": "and",
+     "start": 83.098,
+     "end": 83.498
+    },
+    {
+     "w": "build",
+     "start": 83.498,
+     "end": 83.718
+    },
+    {
+     "w": "the",
+     "start": 83.718,
+     "end": 83.898
+    },
+    {
+     "w": "agent",
+     "start": 83.898,
+     "end": 84.238
+    },
+    {
+     "w": "that",
+     "start": 84.238,
+     "end": 84.478
+    },
+    {
+     "w": "does",
+     "start": 84.478,
+     "end": 84.718
+    },
+    {
+     "w": "it.",
+     "start": 84.718,
+     "end": 84.918
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "film": "tour3-cloud",
+ "narration": "01edb0c700838ee7",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "b06": 1,
+  "b07": 1,
+  "b08": 1,
+  "k01": 3,
+  "k03": 1,
+  "k04": 1,
+  "k05": 1,
+  "k06": 1,
+  "k07": 2,
+  "k08": 1
+ },
+ "imperfect": [
+  {
+   "line": "k01",
+   "text": "So how did I learn to do all of this? Not by memorising one tool after another.",
+   "heard": "So how did I learn to do all of this? Not by memorizing one tool after another?",
+   "words_off": 1
+  }
+ ]
+}
