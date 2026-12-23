@@ -1,0 +1,734 @@
+{
+ "film": "tour3-ad",
+ "duration": 61.455,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "ad01",
+   "text": "A was for apple. Not any more.",
+   "start": 0.3,
+   "end": 3.464,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.3,
+     "end": 0.64
+    },
+    {
+     "w": "was",
+     "start": 0.64,
+     "end": 1.22
+    },
+    {
+     "w": "for",
+     "start": 1.22,
+     "end": 1.78
+    },
+    {
+     "w": "apple.",
+     "start": 1.78,
+     "end": 2.18
+    },
+    {
+     "w": "Not",
+     "start": 2.66,
+     "end": 2.8
+    },
+    {
+     "w": "any",
+     "start": 2.822,
+     "end": 3.021
+    },
+    {
+     "w": "more.",
+     "start": 3.044,
+     "end": 3.243
+    }
+   ]
+  },
+  {
+   "id": "ad02",
+   "text": "Here's what I built with AI agents, and what you can learn to build.",
+   "start": 3.864,
+   "end": 8.264,
+   "words": [
+    {
+     "w": "Here's",
+     "start": 3.864,
+     "end": 4.304
+    },
+    {
+     "w": "what",
+     "start": 4.304,
+     "end": 4.404
+    },
+    {
+     "w": "I",
+     "start": 4.404,
+     "end": 4.564
+    },
+    {
+     "w": "built",
+     "start": 4.564,
+     "end": 4.884
+    },
+    {
+     "w": "with",
+     "start": 4.884,
+     "end": 5.144
+    },
+    {
+     "w": "AI",
+     "start": 5.144,
+     "end": 5.604
+    },
+    {
+     "w": "agents,",
+     "start": 5.604,
+     "end": 6.064
+    },
+    {
+     "w": "and",
+     "start": 6.064,
+     "end": 6.564
+    },
+    {
+     "w": "what",
+     "start": 6.564,
+     "end": 6.804
+    },
+    {
+     "w": "you",
+     "start": 6.804,
+     "end": 7.004
+    },
+    {
+     "w": "can",
+     "start": 7.004,
+     "end": 7.164
+    },
+    {
+     "w": "learn",
+     "start": 7.164,
+     "end": 7.444
+    },
+    {
+     "w": "to",
+     "start": 7.444,
+     "end": 7.684
+    },
+    {
+     "w": "build.",
+     "start": 7.684,
+     "end": 8.024
+    }
+   ]
+  },
+  {
+   "id": "ad03",
+   "text": "One. A complete website, built with an agent.",
+   "start": 8.664,
+   "end": 12.341,
+   "words": [
+    {
+     "w": "One.",
+     "start": 8.664,
+     "end": 9.004
+    },
+    {
+     "w": "A",
+     "start": 9.564,
+     "end": 9.684
+    },
+    {
+     "w": "complete",
+     "start": 9.684,
+     "end": 10.084
+    },
+    {
+     "w": "website,",
+     "start": 10.084,
+     "end": 10.604
+    },
+    {
+     "w": "built",
+     "start": 10.604,
+     "end": 11.284
+    },
+    {
+     "w": "with",
+     "start": 11.284,
+     "end": 11.524
+    },
+    {
+     "w": "an",
+     "start": 11.524,
+     "end": 11.644
+    },
+    {
+     "w": "agent.",
+     "start": 11.644,
+     "end": 12.004
+    }
+   ]
+  },
+  {
+   "id": "ad04",
+   "text": "Two. My own learning platform, with courses, labs and certificates.",
+   "start": 12.741,
+   "end": 18.106,
+   "words": [
+    {
+     "w": "Two.",
+     "start": 12.741,
+     "end": 13.161
+    },
+    {
+     "w": "My",
+     "start": 13.661,
+     "end": 13.781
+    },
+    {
+     "w": "own",
+     "start": 13.781,
+     "end": 14.101
+    },
+    {
+     "w": "learning",
+     "start": 14.101,
+     "end": 14.481
+    },
+    {
+     "w": "platform,",
+     "start": 14.481,
+     "end": 14.981
+    },
+    {
+     "w": "with",
+     "start": 14.981,
+     "end": 15.561
+    },
+    {
+     "w": "courses,",
+     "start": 15.561,
+     "end": 16.041
+    },
+    {
+     "w": "labs",
+     "start": 16.641,
+     "end": 16.741
+    },
+    {
+     "w": "and",
+     "start": 16.741,
+     "end": 17.261
+    },
+    {
+     "w": "certificates.",
+     "start": 17.261,
+     "end": 17.681
+    }
+   ]
+  },
+  {
+   "id": "ad05",
+   "text": "Three. A business that runs by itself. Leads, emails, posts and reports, handled by agents, checked by me.",
+   "start": 18.506,
+   "end": 26.952,
+   "words": [
+    {
+     "w": "Three.",
+     "start": 18.506,
+     "end": 18.826
+    },
+    {
+     "w": "A",
+     "start": 19.286,
+     "end": 19.466
+    },
+    {
+     "w": "business",
+     "start": 19.466,
+     "end": 19.806
+    },
+    {
+     "w": "that",
+     "start": 19.806,
+     "end": 20.306
+    },
+    {
+     "w": "runs",
+     "start": 20.306,
+     "end": 20.526
+    },
+    {
+     "w": "by",
+     "start": 20.526,
+     "end": 20.846
+    },
+    {
+     "w": "itself.",
+     "start": 20.846,
+     "end": 21.206
+    },
+    {
+     "w": "Leads,",
+     "start": 21.946,
+     "end": 22.166
+    },
+    {
+     "w": "emails,",
+     "start": 22.546,
+     "end": 22.846
+    },
+    {
+     "w": "posts",
+     "start": 23.406,
+     "end": 23.606
+    },
+    {
+     "w": "and",
+     "start": 23.606,
+     "end": 24.066
+    },
+    {
+     "w": "reports,",
+     "start": 24.066,
+     "end": 24.486
+    },
+    {
+     "w": "handled",
+     "start": 24.486,
+     "end": 25.086
+    },
+    {
+     "w": "by",
+     "start": 25.086,
+     "end": 25.346
+    },
+    {
+     "w": "agents,",
+     "start": 25.346,
+     "end": 25.726
+    },
+    {
+     "w": "checked",
+     "start": 25.726,
+     "end": 26.246
+    },
+    {
+     "w": "by",
+     "start": 26.246,
+     "end": 26.506
+    },
+    {
+     "w": "me.",
+     "start": 26.506,
+     "end": 26.746
+    }
+   ]
+  },
+  {
+   "id": "ad06",
+   "text": "Four. Real certifications, on Microsoft and Claude. Gennoor is Certified in the Claude Partner Network.",
+   "start": 27.352,
+   "end": 35.143,
+   "words": [
+    {
+     "w": "Four.",
+     "start": 27.352,
+     "end": 27.612
+    },
+    {
+     "w": "Real",
+     "start": 27.612,
+     "end": 28.372
+    },
+    {
+     "w": "certifications,",
+     "start": 28.372,
+     "end": 29.292
+    },
+    {
+     "w": "on",
+     "start": 29.292,
+     "end": 29.712
+    },
+    {
+     "w": "Microsoft",
+     "start": 29.712,
+     "end": 30.232
+    },
+    {
+     "w": "and",
+     "start": 30.232,
+     "end": 30.732
+    },
+    {
+     "w": "Claude.",
+     "start": 30.732,
+     "end": 31.052
+    },
+    {
+     "w": "Gennoor",
+     "start": 31.612,
+     "end": 31.972
+    },
+    {
+     "w": "is",
+     "start": 31.972,
+     "end": 32.532
+    },
+    {
+     "w": "Certified",
+     "start": 32.532,
+     "end": 32.932
+    },
+    {
+     "w": "in",
+     "start": 32.932,
+     "end": 33.392
+    },
+    {
+     "w": "the",
+     "start": 33.392,
+     "end": 33.572
+    },
+    {
+     "w": "Claude",
+     "start": 33.572,
+     "end": 33.892
+    },
+    {
+     "w": "Partner",
+     "start": 33.892,
+     "end": 34.312
+    },
+    {
+     "w": "Network.",
+     "start": 34.312,
+     "end": 34.852
+    }
+   ]
+  },
+  {
+   "id": "ad07",
+   "text": "Five. The future. AI now writes so much code that it has to prove its own work. The people who design and check agents will lead what comes next.",
+   "start": 35.543,
+   "end": 47.051,
+   "words": [
+    {
+     "w": "Five.",
+     "start": 35.586,
+     "end": 35.973
+    },
+    {
+     "w": "The",
+     "start": 36.403,
+     "end": 36.443
+    },
+    {
+     "w": "future.",
+     "start": 36.443,
+     "end": 36.903
+    },
+    {
+     "w": "AI",
+     "start": 36.97,
+     "end": 37.573
+    },
+    {
+     "w": "now",
+     "start": 38.243,
+     "end": 38.483
+    },
+    {
+     "w": "writes",
+     "start": 38.498,
+     "end": 38.633
+    },
+    {
+     "w": "so",
+     "start": 38.783,
+     "end": 39.223
+    },
+    {
+     "w": "much",
+     "start": 39.223,
+     "end": 39.483
+    },
+    {
+     "w": "code",
+     "start": 39.483,
+     "end": 39.863
+    },
+    {
+     "w": "that",
+     "start": 39.863,
+     "end": 40.223
+    },
+    {
+     "w": "it",
+     "start": 40.223,
+     "end": 40.363
+    },
+    {
+     "w": "has",
+     "start": 40.363,
+     "end": 40.563
+    },
+    {
+     "w": "to",
+     "start": 40.563,
+     "end": 40.763
+    },
+    {
+     "w": "prove",
+     "start": 40.763,
+     "end": 41.063
+    },
+    {
+     "w": "its",
+     "start": 41.063,
+     "end": 41.303
+    },
+    {
+     "w": "own",
+     "start": 41.303,
+     "end": 41.663
+    },
+    {
+     "w": "work.",
+     "start": 41.663,
+     "end": 42.103
+    },
+    {
+     "w": "The",
+     "start": 42.583,
+     "end": 42.683
+    },
+    {
+     "w": "people",
+     "start": 42.683,
+     "end": 43.023
+    },
+    {
+     "w": "who",
+     "start": 43.023,
+     "end": 43.263
+    },
+    {
+     "w": "design",
+     "start": 43.263,
+     "end": 43.663
+    },
+    {
+     "w": "and",
+     "start": 43.663,
+     "end": 43.883
+    },
+    {
+     "w": "check",
+     "start": 43.883,
+     "end": 44.183
+    },
+    {
+     "w": "agents",
+     "start": 44.183,
+     "end": 44.743
+    },
+    {
+     "w": "will",
+     "start": 44.743,
+     "end": 45.223
+    },
+    {
+     "w": "lead",
+     "start": 45.223,
+     "end": 45.643
+    },
+    {
+     "w": "what",
+     "start": 45.643,
+     "end": 46.063
+    },
+    {
+     "w": "comes",
+     "start": 46.063,
+     "end": 46.363
+    },
+    {
+     "w": "next.",
+     "start": 46.363,
+     "end": 46.823
+    }
+   ]
+  },
+  {
+   "id": "ad08",
+   "text": "Training that companies pay a lot for, free on our YouTube channel. No coding needed, just the right ideas.",
+   "start": 47.451,
+   "end": 56.021,
+   "words": [
+    {
+     "w": "Training",
+     "start": 47.451,
+     "end": 47.871
+    },
+    {
+     "w": "that",
+     "start": 47.871,
+     "end": 48.331
+    },
+    {
+     "w": "companies",
+     "start": 48.331,
+     "end": 48.831
+    },
+    {
+     "w": "pay",
+     "start": 48.831,
+     "end": 49.531
+    },
+    {
+     "w": "a",
+     "start": 49.531,
+     "end": 49.831
+    },
+    {
+     "w": "lot",
+     "start": 49.831,
+     "end": 50.191
+    },
+    {
+     "w": "for,",
+     "start": 50.191,
+     "end": 50.631
+    },
+    {
+     "w": "free",
+     "start": 51.151,
+     "end": 51.251
+    },
+    {
+     "w": "on",
+     "start": 51.251,
+     "end": 51.831
+    },
+    {
+     "w": "our",
+     "start": 51.831,
+     "end": 51.971
+    },
+    {
+     "w": "YouTube",
+     "start": 51.971,
+     "end": 52.251
+    },
+    {
+     "w": "channel.",
+     "start": 52.251,
+     "end": 52.711
+    },
+    {
+     "w": "No",
+     "start": 53.151,
+     "end": 53.311
+    },
+    {
+     "w": "coding",
+     "start": 53.311,
+     "end": 53.671
+    },
+    {
+     "w": "needed,",
+     "start": 53.671,
+     "end": 54.071
+    },
+    {
+     "w": "just",
+     "start": 54.391,
+     "end": 54.611
+    },
+    {
+     "w": "the",
+     "start": 54.611,
+     "end": 54.931
+    },
+    {
+     "w": "right",
+     "start": 54.931,
+     "end": 55.171
+    },
+    {
+     "w": "ideas.",
+     "start": 55.171,
+     "end": 55.731
+    }
+   ]
+  },
+  {
+   "id": "ad09",
+   "text": "Watch my whole journey on YouTube. The link is right here.",
+   "start": 56.421,
+   "end": 60.555,
+   "words": [
+    {
+     "w": "Watch",
+     "start": 56.421,
+     "end": 56.721
+    },
+    {
+     "w": "my",
+     "start": 56.721,
+     "end": 56.961
+    },
+    {
+     "w": "whole",
+     "start": 56.961,
+     "end": 57.301
+    },
+    {
+     "w": "journey",
+     "start": 57.301,
+     "end": 57.641
+    },
+    {
+     "w": "on",
+     "start": 57.641,
+     "end": 58.021
+    },
+    {
+     "w": "YouTube.",
+     "start": 58.021,
+     "end": 58.421
+    },
+    {
+     "w": "The",
+     "start": 58.941,
+     "end": 59.021
+    },
+    {
+     "w": "link",
+     "start": 59.021,
+     "end": 59.261
+    },
+    {
+     "w": "is",
+     "start": 59.261,
+     "end": 59.781
+    },
+    {
+     "w": "right",
+     "start": 59.781,
+     "end": 60.041
+    },
+    {
+     "w": "here.",
+     "start": 60.041,
+     "end": 60.401
+    }
+   ]
+  }
+ ]
+}
