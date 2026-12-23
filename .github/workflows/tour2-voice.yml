@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [op, own, s, a, f, m, g, e, ad]
+        part: [f]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
