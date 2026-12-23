@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'google-gemini-agent-one-work-agent-vs-one-model',
+    title: 'Google Gemini Agent for Business',
+    excerpt: 'Learn what Google’s Gemini agent rollout means for control, security, procurement, and cost when one work agent can use multiple AI models. An AI model is the system that generates answers or completes tasks based on patterns learned from data.',
+    tldr: 'Google is expanding its Gemini agent for business more broadly. The key point for managers is that one work agent can now use multiple AI models. An AI model is the system that generates answers or completes tasks based on patterns learned from data. This changes how teams evaluate control, security, data access, procurement, and cost.',
+    author: 'Gennoor Tech',
+    date: '2026-12-23',
+    readTime: '11 min read',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'Enterprise AI', 'AI Procurement', 'AI Governance', 'Model Selection', 'Multi-Model AI'],
+    hashtags: ['#GoogleGeminiAgent', '#EnterpriseAI', '#AIProcurement', '#AIGovernance', '#MultiModelAI'],
+    coverColor: '#2F2A1F',
+    icon: '🔀',
+  },
+  {
     slug: 'ai-productivity-gains-managers-prove-value',
     title: 'How Managers Can Prove AI Value in the Right Workflows First',
     excerpt: 'Anthropic’s latest data suggests AI is lifting output first in AI-exposed industries. Learn where managers should test and measure gains first.',
@@ -1473,6 +1487,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'google-gemini-agent-one-work-agent-vs-one-model': () => import('./content/google-gemini-agent-one-work-agent-vs-one-model'),
   'ai-productivity-gains-managers-prove-value': () => import('./content/ai-productivity-gains-managers-prove-value'),
   'gpt-live-1-2-video-ai-watch-vs-act': () => import('./content/gpt-live-1-2-video-ai-watch-vs-act'),
   'skydive-boundaries-checklist-ai-actions': () => import('./content/skydive-boundaries-checklist-ai-actions'),
