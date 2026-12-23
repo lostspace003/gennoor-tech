@@ -1,0 +1,30 @@
+{
+ "film": "tour3-runs",
+ "narration": "348425630820d3e7",
+ "lines": 7,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "a01": 3,
+  "a02": 1,
+  "a03": 1,
+  "b02": 2,
+  "b03": 1,
+  "b04": 2,
+  "a04": 1
+ },
+ "imperfect": [
+  {
+   "line": "a01",
+   "text": "Now let me open the part most people never show you. The admin centre, where the business actually runs.",
+   "heard": "Now let me open the part most people never show you, the admin center where the business actually runs.",
+   "words_off": 1
+  }
+ ]
+}
