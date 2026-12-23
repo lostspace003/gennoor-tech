@@ -1,0 +1,19 @@
+{
+ "film": "tour3-end",
+ "about": "Owner 23 Dec: end the reel with \"Stay tuned, link in the bio\".",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "ad09",
+   "pad": 0.4,
+   "text": "Watch my whole journey on YouTube. The full course is in our playlist, and more updates are on our website. Stay tuned, link in the bio."
+  }
+ ]
+}
