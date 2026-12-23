@@ -1,0 +1,44 @@
+{
+ "film": "tour3-courses",
+ "narration": "43341022d06d150e",
+ "lines": 9,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "m01": 2,
+  "m02": 3,
+  "y01": 1,
+  "y02": 1,
+  "y03": 1,
+  "y04": 3,
+  "y05": 2,
+  "y06": 1,
+  "y07": 3
+ },
+ "imperfect": [
+  {
+   "line": "m02",
+   "text": "Each idea is explained simply, then you build it yourself in a hands-on lab, and a short quiz checks that it stuck.",
+   "heard": "Each idea is explained simply, then you build it yourself in a hands -on lab and a short quiz checks that it's stuck.",
+   "words_off": 1
+  },
+  {
+   "line": "y04",
+   "text": "When one agent isn't enough, AI-500 shows you how teams of agents work together, safely.",
+   "heard": "When one agent isn't enough, AI500 shows you how teams of agents work together safely.",
+   "words_off": 2
+  },
+  {
+   "line": "y07",
+   "text": "We're building towards roles like the forward deployed engineer. The person who sits with a team, understands their work, and builds the agents that carry it.",
+   "heard": "were building towards roles like the forward deployed engineer. The person who sits with the team understands their work and builds the agents that carry it.",
+   "words_off": 1
+  }
+ ]
+}
