@@ -1,0 +1,246 @@
+{
+ "film": "tour2-op",
+ "duration": 18.525,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "op01",
+   "text": "A was for apple. Not any more.",
+   "start": 0.3,
+   "end": 3.218,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.3,
+     "end": 0.54
+    },
+    {
+     "w": "was",
+     "start": 0.54,
+     "end": 0.86
+    },
+    {
+     "w": "for",
+     "start": 0.86,
+     "end": 1.16
+    },
+    {
+     "w": "apple.",
+     "start": 1.16,
+     "end": 1.58
+    },
+    {
+     "w": "Not",
+     "start": 2.32,
+     "end": 2.46
+    },
+    {
+     "w": "any",
+     "start": 2.485,
+     "end": 2.713
+    },
+    {
+     "w": "more.",
+     "start": 2.738,
+     "end": 2.965
+    }
+   ]
+  },
+  {
+   "id": "op02",
+   "text": "Today, A is for agent. And in the next few minutes, I'll show you everything I built with agents.",
+   "start": 3.618,
+   "end": 10.185,
+   "words": [
+    {
+     "w": "Today,",
+     "start": 3.618,
+     "end": 3.978
+    },
+    {
+     "w": "A",
+     "start": 3.978,
+     "end": 4.618
+    },
+    {
+     "w": "is",
+     "start": 4.618,
+     "end": 4.858
+    },
+    {
+     "w": "for",
+     "start": 4.858,
+     "end": 5.158
+    },
+    {
+     "w": "agent.",
+     "start": 5.158,
+     "end": 5.458
+    },
+    {
+     "w": "And",
+     "start": 5.458,
+     "end": 6.158
+    },
+    {
+     "w": "in",
+     "start": 6.158,
+     "end": 6.278
+    },
+    {
+     "w": "the",
+     "start": 6.278,
+     "end": 6.418
+    },
+    {
+     "w": "next",
+     "start": 6.418,
+     "end": 6.618
+    },
+    {
+     "w": "few",
+     "start": 6.618,
+     "end": 6.898
+    },
+    {
+     "w": "minutes,",
+     "start": 6.898,
+     "end": 7.218
+    },
+    {
+     "w": "I'll",
+     "start": 7.218,
+     "end": 7.678
+    },
+    {
+     "w": "show",
+     "start": 7.678,
+     "end": 7.918
+    },
+    {
+     "w": "you",
+     "start": 7.918,
+     "end": 8.078
+    },
+    {
+     "w": "everything",
+     "start": 8.078,
+     "end": 8.518
+    },
+    {
+     "w": "I",
+     "start": 8.518,
+     "end": 8.858
+    },
+    {
+     "w": "built",
+     "start": 8.858,
+     "end": 9.158
+    },
+    {
+     "w": "with",
+     "start": 9.158,
+     "end": 9.458
+    },
+    {
+     "w": "agents.",
+     "start": 9.458,
+     "end": 9.818
+    }
+   ]
+  },
+  {
+   "id": "op03",
+   "text": "A website. A learning platform. A business that runs by itself. And how you can build yours.",
+   "start": 10.585,
+   "end": 17.625,
+   "words": [
+    {
+     "w": "A",
+     "start": 10.585,
+     "end": 10.745
+    },
+    {
+     "w": "website.",
+     "start": 10.745,
+     "end": 11.225
+    },
+    {
+     "w": "A",
+     "start": 11.605,
+     "end": 11.745
+    },
+    {
+     "w": "learning",
+     "start": 11.745,
+     "end": 12.065
+    },
+    {
+     "w": "platform.",
+     "start": 12.065,
+     "end": 12.625
+    },
+    {
+     "w": "A",
+     "start": 13.085,
+     "end": 13.305
+    },
+    {
+     "w": "business",
+     "start": 13.305,
+     "end": 13.645
+    },
+    {
+     "w": "that",
+     "start": 13.645,
+     "end": 14.045
+    },
+    {
+     "w": "runs",
+     "start": 14.045,
+     "end": 14.345
+    },
+    {
+     "w": "by",
+     "start": 14.345,
+     "end": 14.725
+    },
+    {
+     "w": "itself.",
+     "start": 14.725,
+     "end": 15.165
+    },
+    {
+     "w": "And",
+     "start": 15.165,
+     "end": 15.845
+    },
+    {
+     "w": "how",
+     "start": 15.845,
+     "end": 16.085
+    },
+    {
+     "w": "you",
+     "start": 16.085,
+     "end": 16.345
+    },
+    {
+     "w": "can",
+     "start": 16.345,
+     "end": 16.565
+    },
+    {
+     "w": "build",
+     "start": 16.565,
+     "end": 16.845
+    },
+    {
+     "w": "yours.",
+     "start": 16.845,
+     "end": 17.225
+    }
+   ]
+  }
+ ]
+}
