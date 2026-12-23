@@ -1,0 +1,27 @@
+# TEMPORARY, never merged: pictures for the journey film v3 (Azure image model, owner's go-ahead on 23 December 2026).
+name: Tour3 pictures (temporary)
+on:
+  push:
+    branches: [claude/project-thread-fhdkwl]
+    paths: ['scripts/show/tour3/draw-queue.json']
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22.x' }
+      - name: Draw
+        env:
+          FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          FOUNDRY_OPENAI_BASE: https://admin-0564-resource.openai.azure.com
+          DRAW_AT_ONCE: '2'
+        run: |
+          IDS=$(jq -r '.draw | join(" ")' scripts/show/tour3/draw-queue.json)
+          node scripts/show/tour3/draw.mjs tour3-art $IDS
+          git config --global user.name "github-actions[bot]" && git config --global user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -f tour3-art && git commit -qm "Tour3 film: pictures (temporary, not for main)" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep $((i*7)); done; exit 1

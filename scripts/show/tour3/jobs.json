@@ -1,0 +1,130 @@
+{
+ "style": "Bright, glossy, premium 3D illustration like a modern tech brand's YouTube art: soft clay-and-plastic rendering, rounded shapes, a light airy sky-blue and white world with fresh teal and warm orange accents, soft studio lighting, gentle shadows, crisp and cheerful, cute friendly white robots with teal glowing eyes where robots appear. Wide composition with generous clean empty space in the middle third for titles to be placed over it. Absolutely no text, no letters, no numbers, no logos, no brand marks and no watermark anywhere; screens and boards are blank or show only soft abstract shapes.",
+ "jobs": [
+  {
+   "id": "hook",
+   "size": "1536x1024",
+   "prompt": "A cute small robot sitting proudly on top of a giant shiny red apple that rests on a floating grassy island in a bright sky, the apple beginning to glow teal as if transforming into technology"
+  },
+  {
+   "id": "world",
+   "size": "1536x1024",
+   "prompt": "A bright futuristic open workspace floating in the sky: several floating glass screens with soft abstract shapes, small friendly robots carrying folders and building blocks, plants, a calm happy atmosphere"
+  },
+  {
+   "id": "journey",
+   "size": "1536x1024",
+   "prompt": "A winding golden road that travels across a chain of floating islands from left to right: first a small car workshop with a red car, then a factory with gears, then a university building with columns, then a modern office tower, and finally a rocket on a launch pad ready to take off, seen from slightly above"
+  },
+  {
+   "id": "why",
+   "size": "1536x1024",
+   "prompt": "A calm person standing on a small floating platform while dozens of colourful gadgets, apps and tool icons rush past at high speed in streaks of light around them, sense of fast motion"
+  },
+  {
+   "id": "rattle",
+   "size": "1536x1024",
+   "prompt": "A busy builder robot with four arms typing very fast on a large glowing code board made of abstract coloured bars, while a tiny inspector robot with a big magnifying glass and a green tick stamp checks each piece carefully"
+  },
+  {
+   "id": "treadmill",
+   "size": "1536x1024",
+   "prompt": "A small person running inside a giant hamster wheel made of tools (spanners, hammers, screwdrivers), going round and round, slightly comic, on a floating island"
+  },
+  {
+   "id": "sellwork",
+   "size": "1536x1024",
+   "prompt": "A friendly robot behind a bright shop counter handing over a neatly wrapped glowing gift box labelled with only a green tick shape to a happy customer, a finished-work delivery"
+  },
+  {
+   "id": "website",
+   "size": "1536x1024",
+   "prompt": "Friendly robots on scaffolding assembling a giant floating web browser window piece by piece, placing blank panels and cards like building blocks, cranes and sparkles"
+  },
+  {
+   "id": "studio",
+   "size": "1536x1024",
+   "prompt": "A bright modern learning library: tall curved bookshelves with glowing course cards, floating video play screens, a cosy reading corner, small robots helping learners with laptops"
+  },
+  {
+   "id": "control",
+   "size": "1536x1024",
+   "prompt": "A cheerful mission control room where small robots each sit at their own station with blank glowing dashboards, a big round window showing the sky, organised and calm, one empty chair for the human in charge"
+  },
+  {
+   "id": "jobs",
+   "size": "1536x1024",
+   "prompt": "A small automated post office on a floating island where robots sort envelopes, chat bubbles and calendars on conveyor belts, a sunrise on the left and a crescent moon on the right of the sky"
+  },
+  {
+   "id": "numbers",
+   "size": "1536x1024",
+   "prompt": "A friendly green-and-yellow cartoon python snake wearing round glasses helping a robot hold up a large blank chart board with rising bars, papers and a magnifying glass"
+  },
+  {
+   "id": "cloud",
+   "size": "1536x1024",
+   "prompt": "A beautiful city built on fluffy clouds: server towers, database cylinders and glowing cables connecting them, small robots flying between clouds, bright and clean"
+  },
+  {
+   "id": "layers",
+   "size": "1536x1024",
+   "prompt": "A three-layer floating platform stacked like a cake: the bottom layer is made of fluffy clouds and servers, the middle layer is a giant glowing brain, the top layer is a small workshop with a friendly robot using tools"
+  },
+  {
+   "id": "abcd",
+   "size": "1536x1024",
+   "prompt": "Four small floating islands in a row: a workshop with tools and a robot being built, an island with a giant magnifying glass looking at a robot, an island with a shield-shaped vault door, and an island with a science lab of test tubes and a checklist board"
+  },
+  {
+   "id": "path",
+   "size": "1536x1024",
+   "prompt": "A road that splits into three paths on floating islands: one leads to a tall glass office building, one to a cosy cafe with a laptop on a table, one to a university campus with a graduation cap above it"
+  },
+  {
+   "id": "balance",
+   "size": "1536x1024",
+   "prompt": "A relaxed person lying in a hammock between two palm trees at golden sunset on a floating island, while small robots in the background finish tasks and wave, a peaceful work-life balance mood"
+  },
+  {
+   "id": "offer",
+   "size": "1536x1024",
+   "prompt": "A bright celebration stage with a golden trophy, certificate scrolls with ribbons, a glowing globe and confetti, spotlights, friendly robots applauding"
+  },
+  {
+   "id": "design",
+   "size": "1536x1024",
+   "prompt": "A tidy learning workshop: a blueprint table on the left, a hands-on lab bench with glowing gadgets in the middle, and a quiz board with tick marks on the right, connected by a glowing path"
+  },
+  {
+   "id": "channel",
+   "size": "1536x1024",
+   "prompt": "A cosy room where friendly robots and people sit on a big sofa watching a huge glowing play button screen, popcorn, warm lamp light mixed with teal light"
+  },
+  {
+   "id": "trainers",
+   "size": "1536x1024",
+   "prompt": "A friendly team of eight diverse 3D cartoon professionals standing together confidently in a bright modern studio: different ages, genders and outfits, some with laptops, a headset, a tablet and a whiteboard marker, warm smiles"
+  },
+  {
+   "id": "next",
+   "size": "1536x1024",
+   "prompt": "A launch pad on a floating island with several rockets of different colours lifting off into a bright sky, trails of light, small robots cheering"
+  },
+  {
+   "id": "close",
+   "size": "1536x1024",
+   "prompt": "A glowing open doorway standing on a floating island at sunrise, warm light pouring out, a golden path leading to it, small robots waving welcome"
+  },
+  {
+   "id": "reel_hook",
+   "size": "1024x1536",
+   "prompt": "A cute small robot sitting proudly on top of a giant shiny red apple that rests on a floating grassy island in a bright sky, the apple glowing teal as if turning into technology. Tall vertical composition with clean empty space in the top third and bottom third"
+  },
+  {
+   "id": "reel_free",
+   "size": "1024x1536",
+   "prompt": "A treasure chest bursting open with glowing books, video play buttons, certificates and light rays, on a floating island, bright and joyful. Tall vertical composition with clean empty space in the top third and bottom third"
+  }
+ ]
+}
