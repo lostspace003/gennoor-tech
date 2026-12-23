@@ -1,0 +1,86 @@
+{
+ "film": "tour3-name",
+ "about": "Six ways of writing Gennoor (said JEN-noor, G as in gentle) for the voice; the best one replaces f04 and ad06.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "f04a",
+   "pad": 0.4,
+   "text": "And Jen-noor is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f04b",
+   "pad": 0.4,
+   "text": "And Jen noor is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f04c",
+   "pad": 0.4,
+   "text": "And Jennoor is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f04d",
+   "pad": 0.4,
+   "text": "And Jen-nur is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f04e",
+   "pad": 0.4,
+   "text": "And Jen. Noor is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "f04f",
+   "pad": 0.4,
+   "text": "And Jen-noorr is Certified in the Claude Partner Network.",
+   "words": "And Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06a",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jen-noor is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06b",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jen noor is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06c",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jennoor is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06d",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jen-nur is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06e",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jen. Noor is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  },
+  {
+   "id": "ad06f",
+   "pad": 0.4,
+   "text": "Four. Claude Code, and real certifications on Claude and Microsoft. Jen-noorr is Certified in the Claude Partner Network.",
+   "words": "Four. Claude Code, and real certifications on Claude and Microsoft. Gennoor is Certified in the Claude Partner Network."
+  }
+ ]
+}
