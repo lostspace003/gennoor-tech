@@ -1,0 +1,29 @@
+{
+ "film": "tour3-apple",
+ "about": "Owner 23 Dec: say \"A is for apple. Not anymore. Right now, A is for agent\", never \"A was for apple\".",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "op01",
+   "pad": 0.4,
+   "text": "A is for apple. Not anymore."
+  },
+  {
+   "id": "op02",
+   "pad": 0.4,
+   "text": "Right now, A is for agent. And in the next few minutes, I'll show you everything I built with agents."
+  },
+  {
+   "id": "ad01",
+   "pad": 0.4,
+   "text": "A is for apple. Not anymore. Right now, A is for agent."
+  }
+ ]
+}
