@@ -125,6 +125,30 @@
    "id": "reel_free",
    "size": "1024x1536",
    "prompt": "A treasure chest bursting open with glowing books, video play buttons, certificates and light rays, on a floating island, bright and joyful. Tall vertical composition with clean empty space in the top third and bottom third"
+  },
+  {
+   "id": "alt_clay_desk",
+   "size": "1536x1024",
+   "style": "Soft clay miniature diorama style, tilt-shift photography of handmade plasticine models, pastel peach, mint and sky-blue palette, matte textures, warm soft window light, playful and tactile. Absolutely no text, no letters, no numbers, no logos, no brand marks and no watermark anywhere; screens, boards and block faces are blank. Wide 3:2 composition with generous clean empty space in the middle third for titles.",
+   "prompt": "A teacher's wooden desk in a sunny classroom with a single big wooden toy alphabet block standing on it next to a small friendly robot, a red apple, stacked books and a laptop"
+  },
+  {
+   "id": "alt_clay_road",
+   "size": "1536x1024",
+   "style": "Soft clay miniature diorama style, tilt-shift photography of handmade plasticine models, pastel peach, mint and sky-blue palette, matte textures, warm soft window light, playful and tactile. Absolutely no text, no letters, no numbers, no logos, no brand marks and no watermark anywhere; screens, boards and block faces are blank. Wide 3:2 composition with generous clean empty space in the middle third for titles.",
+   "prompt": "A winding road made of clay crossing a chain of small islands: a car workshop, a factory, a university, an office tower and a rocket on a launch pad, tiny friendly robots waving along the road"
+  },
+  {
+   "id": "alt_cine_desk",
+   "size": "1536x1024",
+   "style": "Cinematic semi-realistic 3D render, golden-hour sunlight with soft light rays and gentle haze, shallow depth of field, warm amber and deep teal colour grade, premium film look, calm and inspiring. Absolutely no text, no letters, no numbers, no logos, no brand marks and no watermark anywhere; screens, boards and block faces are blank. Wide 3:2 composition with generous clean empty space in the middle third for titles.",
+   "prompt": "A wooden desk beside a huge window overlooking a modern city at sunrise, a single wooden toy alphabet block on the desk catching the light, a laptop and a coffee cup, a small sleek white robot beside the block"
+  },
+  {
+   "id": "alt_cine_road",
+   "size": "1536x1024",
+   "style": "Cinematic semi-realistic 3D render, golden-hour sunlight with soft light rays and gentle haze, shallow depth of field, warm amber and deep teal colour grade, premium film look, calm and inspiring. Absolutely no text, no letters, no numbers, no logos, no brand marks and no watermark anywhere; screens, boards and block faces are blank. Wide 3:2 composition with generous clean empty space in the middle third for titles.",
+   "prompt": "A long road winding toward a glowing modern city skyline at sunrise, passing a car workshop, a factory and a university on the way, seen from slightly above, light rays through morning haze"
   }
  ]
 }

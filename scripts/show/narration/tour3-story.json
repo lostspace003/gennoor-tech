@@ -1,0 +1,39 @@
+{
+ "film": "tour3-story",
+ "about": "Journey film v3, new cold open: the treadmill of tools, then the question.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "pad": 0.4,
+   "text": "You learn a tool. You pass the exam. You get the certificate."
+  },
+  {
+   "id": "n02",
+   "pad": 0.4,
+   "text": "And six months later, the tool has changed, or something new has replaced it."
+  },
+  {
+   "id": "n03",
+   "pad": 0.4,
+   "text": "So you start again. New tool. New buttons. New certificate."
+  },
+  {
+   "id": "n04",
+   "pad": 0.4,
+   "text": "So what should you actually learn, that won't go out of date?"
+  },
+  {
+   "id": "n05",
+   "pad": 0.4,
+   "text": "I'll show you everything I built with agents, and the four things about them that never expire."
+  }
+ ]
+}

@@ -14,7 +14,7 @@ const API = 'api-version=2025-04-01-preview'
 const log = []
 
 async function call(job, transparent) {
-  const prompt = `${job.prompt}${transparent ? '' : job.transparent ? ' Use a plain, flat, pure white background instead of transparency.' : ''} ${spec.style}`
+  const prompt = `${job.prompt}${transparent ? '' : job.transparent ? ' Use a plain, flat, pure white background instead of transparency.' : ''} ${job.style || spec.style}`
   let res
   if (job.editFrom) {
     const form = new FormData()

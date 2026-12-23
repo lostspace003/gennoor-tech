@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [claude, ad2]
+        part: [story]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
