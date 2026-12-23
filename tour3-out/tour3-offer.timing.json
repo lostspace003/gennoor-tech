@@ -1,0 +1,658 @@
+{
+ "film": "tour3-offer",
+ "duration": 51.609,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "f01",
+   "text": "So what do you get when you learn with us?",
+   "start": 0.3,
+   "end": 2.568,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.3,
+     "end": 0.54
+    },
+    {
+     "w": "what",
+     "start": 0.54,
+     "end": 0.82
+    },
+    {
+     "w": "do",
+     "start": 0.82,
+     "end": 0.98
+    },
+    {
+     "w": "you",
+     "start": 0.98,
+     "end": 1.08
+    },
+    {
+     "w": "get",
+     "start": 1.08,
+     "end": 1.28
+    },
+    {
+     "w": "when",
+     "start": 1.28,
+     "end": 1.62
+    },
+    {
+     "w": "you",
+     "start": 1.62,
+     "end": 1.76
+    },
+    {
+     "w": "learn",
+     "start": 1.76,
+     "end": 1.98
+    },
+    {
+     "w": "with",
+     "start": 1.98,
+     "end": 2.18
+    },
+    {
+     "w": "us?",
+     "start": 2.18,
+     "end": 2.36
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "text": "Real corporate experience. Training shaped by years in front of companies, universities and teams around the world.",
+   "start": 2.968,
+   "end": 11.648,
+   "words": [
+    {
+     "w": "Real",
+     "start": 2.968,
+     "end": 3.448
+    },
+    {
+     "w": "corporate",
+     "start": 3.448,
+     "end": 4.128
+    },
+    {
+     "w": "experience.",
+     "start": 4.128,
+     "end": 4.888
+    },
+    {
+     "w": "Training",
+     "start": 5.448,
+     "end": 5.628
+    },
+    {
+     "w": "shaped",
+     "start": 5.628,
+     "end": 6.128
+    },
+    {
+     "w": "by",
+     "start": 6.128,
+     "end": 6.628
+    },
+    {
+     "w": "years",
+     "start": 6.628,
+     "end": 7.148
+    },
+    {
+     "w": "in",
+     "start": 7.148,
+     "end": 7.708
+    },
+    {
+     "w": "front",
+     "start": 7.708,
+     "end": 7.928
+    },
+    {
+     "w": "of",
+     "start": 7.928,
+     "end": 8.208
+    },
+    {
+     "w": "companies,",
+     "start": 8.208,
+     "end": 8.708
+    },
+    {
+     "w": "universities",
+     "start": 9.408,
+     "end": 9.648
+    },
+    {
+     "w": "and",
+     "start": 9.648,
+     "end": 10.368
+    },
+    {
+     "w": "teams",
+     "start": 10.368,
+     "end": 10.688
+    },
+    {
+     "w": "around",
+     "start": 10.688,
+     "end": 10.948
+    },
+    {
+     "w": "the",
+     "start": 10.948,
+     "end": 11.128
+    },
+    {
+     "w": "world.",
+     "start": 11.128,
+     "end": 11.428
+    }
+   ]
+  },
+  {
+   "id": "f03",
+   "text": "Certification, done properly. Microsoft certification paths and Claude certification prep, taught by people who have passed these exams themselves.",
+   "start": 12.048,
+   "end": 22.042,
+   "words": [
+    {
+     "w": "Certification,",
+     "start": 12.048,
+     "end": 12.708
+    },
+    {
+     "w": "done",
+     "start": 12.708,
+     "end": 13.508
+    },
+    {
+     "w": "properly.",
+     "start": 13.508,
+     "end": 14.148
+    },
+    {
+     "w": "Microsoft",
+     "start": 14.648,
+     "end": 15.108
+    },
+    {
+     "w": "certification",
+     "start": 15.108,
+     "end": 15.928
+    },
+    {
+     "w": "paths",
+     "start": 15.928,
+     "end": 16.468
+    },
+    {
+     "w": "and",
+     "start": 16.968,
+     "end": 17.068
+    },
+    {
+     "w": "Claude",
+     "start": 17.068,
+     "end": 17.348
+    },
+    {
+     "w": "certification",
+     "start": 17.348,
+     "end": 18.148
+    },
+    {
+     "w": "prep,",
+     "start": 18.148,
+     "end": 18.528
+    },
+    {
+     "w": "taught",
+     "start": 18.528,
+     "end": 19.048
+    },
+    {
+     "w": "by",
+     "start": 19.048,
+     "end": 19.308
+    },
+    {
+     "w": "people",
+     "start": 19.308,
+     "end": 19.668
+    },
+    {
+     "w": "who",
+     "start": 19.668,
+     "end": 19.988
+    },
+    {
+     "w": "have",
+     "start": 19.988,
+     "end": 20.148
+    },
+    {
+     "w": "passed",
+     "start": 20.148,
+     "end": 20.508
+    },
+    {
+     "w": "these",
+     "start": 20.508,
+     "end": 20.788
+    },
+    {
+     "w": "exams",
+     "start": 20.788,
+     "end": 21.168
+    },
+    {
+     "w": "themselves.",
+     "start": 21.168,
+     "end": 21.708
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "text": "And Gennoor is Certified in the Claude Partner Network.",
+   "start": 22.442,
+   "end": 26.762,
+   "words": [
+    {
+     "w": "And",
+     "start": 22.442,
+     "end": 22.722
+    },
+    {
+     "w": "Gennoor",
+     "start": 22.722,
+     "end": 23.422
+    },
+    {
+     "w": "is",
+     "start": 23.422,
+     "end": 23.862
+    },
+    {
+     "w": "Certified",
+     "start": 23.862,
+     "end": 24.382
+    },
+    {
+     "w": "in",
+     "start": 24.382,
+     "end": 24.942
+    },
+    {
+     "w": "the",
+     "start": 24.942,
+     "end": 25.062
+    },
+    {
+     "w": "Claude",
+     "start": 25.062,
+     "end": 25.462
+    },
+    {
+     "w": "Partner",
+     "start": 25.462,
+     "end": 25.982
+    },
+    {
+     "w": "Network.",
+     "start": 25.982,
+     "end": 26.402
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "text": "Then there's the style. Every idea is explained in plain words and shown on screen, step by step, so it's simple to follow and it stays with you.",
+   "start": 27.162,
+   "end": 35.996,
+   "words": [
+    {
+     "w": "Then",
+     "start": 27.162,
+     "end": 27.462
+    },
+    {
+     "w": "there's",
+     "start": 27.462,
+     "end": 27.782
+    },
+    {
+     "w": "the",
+     "start": 27.782,
+     "end": 27.882
+    },
+    {
+     "w": "style.",
+     "start": 27.882,
+     "end": 28.242
+    },
+    {
+     "w": "Every",
+     "start": 28.722,
+     "end": 28.922
+    },
+    {
+     "w": "idea",
+     "start": 28.922,
+     "end": 29.282
+    },
+    {
+     "w": "is",
+     "start": 29.282,
+     "end": 29.482
+    },
+    {
+     "w": "explained",
+     "start": 29.482,
+     "end": 29.862
+    },
+    {
+     "w": "in",
+     "start": 29.862,
+     "end": 30.162
+    },
+    {
+     "w": "plain",
+     "start": 30.162,
+     "end": 30.482
+    },
+    {
+     "w": "words",
+     "start": 30.482,
+     "end": 30.942
+    },
+    {
+     "w": "and",
+     "start": 30.942,
+     "end": 31.382
+    },
+    {
+     "w": "shown",
+     "start": 31.382,
+     "end": 31.682
+    },
+    {
+     "w": "on",
+     "start": 31.682,
+     "end": 31.922
+    },
+    {
+     "w": "screen,",
+     "start": 31.922,
+     "end": 32.302
+    },
+    {
+     "w": "step",
+     "start": 32.302,
+     "end": 32.882
+    },
+    {
+     "w": "by",
+     "start": 32.882,
+     "end": 33.122
+    },
+    {
+     "w": "step,",
+     "start": 33.122,
+     "end": 33.462
+    },
+    {
+     "w": "so",
+     "start": 33.622,
+     "end": 33.802
+    },
+    {
+     "w": "it's",
+     "start": 33.802,
+     "end": 34.022
+    },
+    {
+     "w": "simple",
+     "start": 34.022,
+     "end": 34.262
+    },
+    {
+     "w": "to",
+     "start": 34.262,
+     "end": 34.502
+    },
+    {
+     "w": "follow",
+     "start": 34.502,
+     "end": 34.762
+    },
+    {
+     "w": "and",
+     "start": 34.762,
+     "end": 35.022
+    },
+    {
+     "w": "it",
+     "start": 35.022,
+     "end": 35.142
+    },
+    {
+     "w": "stays",
+     "start": 35.142,
+     "end": 35.382
+    },
+    {
+     "w": "with",
+     "start": 35.382,
+     "end": 35.662
+    },
+    {
+     "w": "you.",
+     "start": 35.662,
+     "end": 35.882
+    }
+   ]
+  },
+  {
+   "id": "f06",
+   "text": "Training like this usually costs companies a great deal. On our YouTube channel, it's free.",
+   "start": 36.396,
+   "end": 42.793,
+   "words": [
+    {
+     "w": "Training",
+     "start": 36.396,
+     "end": 36.696
+    },
+    {
+     "w": "like",
+     "start": 36.696,
+     "end": 37.076
+    },
+    {
+     "w": "this",
+     "start": 37.076,
+     "end": 37.656
+    },
+    {
+     "w": "usually",
+     "start": 37.656,
+     "end": 38.196
+    },
+    {
+     "w": "costs",
+     "start": 38.196,
+     "end": 38.616
+    },
+    {
+     "w": "companies",
+     "start": 38.616,
+     "end": 39.176
+    },
+    {
+     "w": "a",
+     "start": 39.176,
+     "end": 39.396
+    },
+    {
+     "w": "great",
+     "start": 39.396,
+     "end": 39.696
+    },
+    {
+     "w": "deal.",
+     "start": 39.696,
+     "end": 40.116
+    },
+    {
+     "w": "On",
+     "start": 40.576,
+     "end": 40.676
+    },
+    {
+     "w": "our",
+     "start": 40.676,
+     "end": 40.836
+    },
+    {
+     "w": "YouTube",
+     "start": 40.836,
+     "end": 41.096
+    },
+    {
+     "w": "channel,",
+     "start": 41.096,
+     "end": 41.616
+    },
+    {
+     "w": "it's",
+     "start": 41.976,
+     "end": 42.296
+    },
+    {
+     "w": "free.",
+     "start": 42.296,
+     "end": 42.556
+    }
+   ]
+  },
+  {
+   "id": "f07",
+   "text": "And if you're a student, you get the same training a company gets, with real projects to show in your interviews.",
+   "start": 43.193,
+   "end": 50.709,
+   "words": [
+    {
+     "w": "And",
+     "start": 43.193,
+     "end": 43.413
+    },
+    {
+     "w": "if",
+     "start": 43.413,
+     "end": 43.693
+    },
+    {
+     "w": "you're",
+     "start": 43.693,
+     "end": 43.993
+    },
+    {
+     "w": "a",
+     "start": 43.993,
+     "end": 44.113
+    },
+    {
+     "w": "student,",
+     "start": 44.113,
+     "end": 44.393
+    },
+    {
+     "w": "you",
+     "start": 44.733,
+     "end": 44.933
+    },
+    {
+     "w": "get",
+     "start": 44.933,
+     "end": 45.113
+    },
+    {
+     "w": "the",
+     "start": 45.113,
+     "end": 45.293
+    },
+    {
+     "w": "same",
+     "start": 45.293,
+     "end": 45.653
+    },
+    {
+     "w": "training",
+     "start": 45.653,
+     "end": 46.033
+    },
+    {
+     "w": "a",
+     "start": 46.033,
+     "end": 46.253
+    },
+    {
+     "w": "company",
+     "start": 46.253,
+     "end": 46.593
+    },
+    {
+     "w": "gets,",
+     "start": 46.593,
+     "end": 47.013
+    },
+    {
+     "w": "with",
+     "start": 47.013,
+     "end": 47.493
+    },
+    {
+     "w": "real",
+     "start": 47.493,
+     "end": 47.993
+    },
+    {
+     "w": "projects",
+     "start": 47.993,
+     "end": 48.653
+    },
+    {
+     "w": "to",
+     "start": 48.653,
+     "end": 49.153
+    },
+    {
+     "w": "show",
+     "start": 49.153,
+     "end": 49.493
+    },
+    {
+     "w": "in",
+     "start": 49.493,
+     "end": 49.733
+    },
+    {
+     "w": "your",
+     "start": 49.733,
+     "end": 49.953
+    },
+    {
+     "w": "interviews.",
+     "start": 49.953,
+     "end": 50.393
+    }
+   ]
+  }
+ ]
+}
