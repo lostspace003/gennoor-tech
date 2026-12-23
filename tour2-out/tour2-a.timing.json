@@ -1,0 +1,439 @@
+{
+ "film": "tour2-a",
+ "duration": 35.102,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Now let me open the part most people never show you. The admin centre, where the business actually runs.",
+   "start": 0.3,
+   "end": 7.131,
+   "words": [
+    {
+     "w": "Now",
+     "start": 0.3,
+     "end": 0.56
+    },
+    {
+     "w": "let",
+     "start": 0.56,
+     "end": 1.06
+    },
+    {
+     "w": "me",
+     "start": 1.06,
+     "end": 1.26
+    },
+    {
+     "w": "open",
+     "start": 1.26,
+     "end": 1.58
+    },
+    {
+     "w": "the",
+     "start": 1.58,
+     "end": 1.74
+    },
+    {
+     "w": "part",
+     "start": 1.74,
+     "end": 2.0
+    },
+    {
+     "w": "most",
+     "start": 2.0,
+     "end": 2.36
+    },
+    {
+     "w": "people",
+     "start": 2.36,
+     "end": 2.72
+    },
+    {
+     "w": "never",
+     "start": 2.72,
+     "end": 3.04
+    },
+    {
+     "w": "show",
+     "start": 3.04,
+     "end": 3.38
+    },
+    {
+     "w": "you.",
+     "start": 3.38,
+     "end": 3.74
+    },
+    {
+     "w": "The",
+     "start": 3.96,
+     "end": 4.06
+    },
+    {
+     "w": "admin",
+     "start": 4.06,
+     "end": 4.4
+    },
+    {
+     "w": "centre,",
+     "start": 4.4,
+     "end": 4.88
+    },
+    {
+     "w": "where",
+     "start": 4.88,
+     "end": 5.44
+    },
+    {
+     "w": "the",
+     "start": 5.44,
+     "end": 5.6
+    },
+    {
+     "w": "business",
+     "start": 5.6,
+     "end": 5.9
+    },
+    {
+     "w": "actually",
+     "start": 5.9,
+     "end": 6.42
+    },
+    {
+     "w": "runs.",
+     "start": 6.42,
+     "end": 6.74
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "text": "Every new lead lands here, gets a reply drafted, and waits in a queue until a person sends it.",
+   "start": 7.532,
+   "end": 14.532,
+   "words": [
+    {
+     "w": "Every",
+     "start": 7.532,
+     "end": 7.972
+    },
+    {
+     "w": "new",
+     "start": 7.972,
+     "end": 8.351
+    },
+    {
+     "w": "lead",
+     "start": 8.351,
+     "end": 8.732
+    },
+    {
+     "w": "lands",
+     "start": 8.732,
+     "end": 9.171
+    },
+    {
+     "w": "here,",
+     "start": 9.171,
+     "end": 9.671
+    },
+    {
+     "w": "gets",
+     "start": 9.972,
+     "end": 10.252
+    },
+    {
+     "w": "a",
+     "start": 10.252,
+     "end": 10.431
+    },
+    {
+     "w": "reply",
+     "start": 10.431,
+     "end": 10.771
+    },
+    {
+     "w": "drafted,",
+     "start": 10.771,
+     "end": 11.332
+    },
+    {
+     "w": "and",
+     "start": 11.332,
+     "end": 11.951
+    },
+    {
+     "w": "waits",
+     "start": 11.951,
+     "end": 12.252
+    },
+    {
+     "w": "in",
+     "start": 12.252,
+     "end": 12.472
+    },
+    {
+     "w": "a",
+     "start": 12.472,
+     "end": 12.591
+    },
+    {
+     "w": "queue",
+     "start": 12.591,
+     "end": 12.872
+    },
+    {
+     "w": "until",
+     "start": 12.872,
+     "end": 13.252
+    },
+    {
+     "w": "a",
+     "start": 13.252,
+     "end": 13.412
+    },
+    {
+     "w": "person",
+     "start": 13.412,
+     "end": 13.671
+    },
+    {
+     "w": "sends",
+     "start": 13.671,
+     "end": 14.072
+    },
+    {
+     "w": "it.",
+     "start": 14.072,
+     "end": 14.372
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "text": "Every learner and every course is here. Questions from students get a drafted answer, posted only when someone presses approve.",
+   "start": 14.932,
+   "end": 24.086,
+   "words": [
+    {
+     "w": "Every",
+     "start": 14.932,
+     "end": 15.352
+    },
+    {
+     "w": "learner",
+     "start": 15.352,
+     "end": 15.972
+    },
+    {
+     "w": "and",
+     "start": 15.972,
+     "end": 16.212
+    },
+    {
+     "w": "every",
+     "start": 16.212,
+     "end": 16.592
+    },
+    {
+     "w": "course",
+     "start": 16.592,
+     "end": 17.052
+    },
+    {
+     "w": "is",
+     "start": 17.052,
+     "end": 17.372
+    },
+    {
+     "w": "here.",
+     "start": 17.372,
+     "end": 17.772
+    },
+    {
+     "w": "Questions",
+     "start": 18.632,
+     "end": 18.852
+    },
+    {
+     "w": "from",
+     "start": 18.852,
+     "end": 19.152
+    },
+    {
+     "w": "students",
+     "start": 19.152,
+     "end": 19.592
+    },
+    {
+     "w": "get",
+     "start": 19.592,
+     "end": 19.912
+    },
+    {
+     "w": "a",
+     "start": 19.912,
+     "end": 20.072
+    },
+    {
+     "w": "drafted",
+     "start": 20.072,
+     "end": 20.492
+    },
+    {
+     "w": "answer,",
+     "start": 20.492,
+     "end": 21.072
+    },
+    {
+     "w": "posted",
+     "start": 21.072,
+     "end": 21.752
+    },
+    {
+     "w": "only",
+     "start": 21.752,
+     "end": 22.132
+    },
+    {
+     "w": "when",
+     "start": 22.132,
+     "end": 22.552
+    },
+    {
+     "w": "someone",
+     "start": 22.552,
+     "end": 22.972
+    },
+    {
+     "w": "presses",
+     "start": 22.972,
+     "end": 23.432
+    },
+    {
+     "w": "approve.",
+     "start": 23.432,
+     "end": 23.832
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "text": "That's an automated system. Not magic, and not a big team. Agents with clear jobs, and a person who designed them well.",
+   "start": 24.486,
+   "end": 34.203,
+   "words": [
+    {
+     "w": "That's",
+     "start": 24.486,
+     "end": 24.966
+    },
+    {
+     "w": "an",
+     "start": 24.966,
+     "end": 25.186
+    },
+    {
+     "w": "automated",
+     "start": 25.186,
+     "end": 25.786
+    },
+    {
+     "w": "system.",
+     "start": 25.786,
+     "end": 26.466
+    },
+    {
+     "w": "Not",
+     "start": 26.966,
+     "end": 27.246
+    },
+    {
+     "w": "magic,",
+     "start": 27.246,
+     "end": 27.686
+    },
+    {
+     "w": "and",
+     "start": 27.686,
+     "end": 28.326
+    },
+    {
+     "w": "not",
+     "start": 28.326,
+     "end": 28.626
+    },
+    {
+     "w": "a",
+     "start": 28.626,
+     "end": 28.946
+    },
+    {
+     "w": "big",
+     "start": 28.946,
+     "end": 29.146
+    },
+    {
+     "w": "team.",
+     "start": 29.146,
+     "end": 29.626
+    },
+    {
+     "w": "Agents",
+     "start": 30.846,
+     "end": 30.846
+    },
+    {
+     "w": "with",
+     "start": 30.846,
+     "end": 31.206
+    },
+    {
+     "w": "clear",
+     "start": 31.206,
+     "end": 31.526
+    },
+    {
+     "w": "jobs,",
+     "start": 31.526,
+     "end": 31.886
+    },
+    {
+     "w": "and",
+     "start": 31.886,
+     "end": 32.406
+    },
+    {
+     "w": "a",
+     "start": 32.406,
+     "end": 32.506
+    },
+    {
+     "w": "person",
+     "start": 32.506,
+     "end": 32.726
+    },
+    {
+     "w": "who",
+     "start": 32.726,
+     "end": 33.046
+    },
+    {
+     "w": "designed",
+     "start": 33.046,
+     "end": 33.386
+    },
+    {
+     "w": "them",
+     "start": 33.386,
+     "end": 33.706
+    },
+    {
+     "w": "well.",
+     "start": 33.706,
+     "end": 34.006
+    }
+   ]
+  }
+ ]
+}
