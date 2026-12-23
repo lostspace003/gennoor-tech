@@ -1,0 +1,19 @@
+{
+ "film": "tour3-ad3",
+ "about": "Reel v3 ending: the playlist and the website, as the channel's rule asks.",
+ "lead": 0.3,
+ "tail": 0.5,
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "ad09",
+   "pad": 0.4,
+   "text": "Watch my whole journey on YouTube. The full course is in our playlist, and you'll find more updates on our website. The link is right here."
+  }
+ ]
+}
