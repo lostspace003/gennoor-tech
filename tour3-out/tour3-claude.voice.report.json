@@ -1,0 +1,41 @@
+{
+ "film": "tour3-claude",
+ "narration": "d1995b48ee898d80",
+ "lines": 6,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "cl01": 3,
+  "cl02": 2,
+  "cl03": 3,
+  "cl04": 3,
+  "cl05": 1,
+  "cl06": 2
+ },
+ "imperfect": [
+  {
+   "line": "cl01",
+   "text": "So how do you actually start building? For a lot of us, it starts with Claude Code.",
+   "heard": "So how do you actually start building? For a lot of us, it starts with cloud code.",
+   "words_off": 1
+  },
+  {
+   "line": "cl03",
+   "text": "That's how this website, the Learning Studio and the admin centre were built. I described the work, and Claude Code built it with me, step by step.",
+   "heard": "That's how this website, the learning studio and the admin center were built. I described the work and Claude code built it with me step by step.",
+   "words_off": 1
+  },
+  {
+   "line": "cl04",
+   "text": "Then comes the next step: building agents of your own, on the models themselves. Claude Fable 5.2, Claude Opus 5.6, or OpenAI's GPT-6.3 Astra. You choose the tools, the rules and the checks.",
+   "heard": "Then comes the next step, building agents of your own on the models themselves. Claude Fable 5 .2 Claude Opus 5 .6 or OpenAI's GPT 6 .3 Astra You choose the tools, the rules and the checks.",
+   "words_off": 6
+  }
+ ]
+}

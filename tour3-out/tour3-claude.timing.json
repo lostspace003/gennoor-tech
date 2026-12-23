@@ -1,0 +1,795 @@
+{
+ "film": "tour3-claude",
+ "duration": 60.644,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "cl01",
+   "text": "So how do you actually start building? For a lot of us, it starts with Claude Code.",
+   "start": 0.3,
+   "end": 5.5,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.3,
+     "end": 0.42
+    },
+    {
+     "w": "how",
+     "start": 0.42,
+     "end": 0.6
+    },
+    {
+     "w": "do",
+     "start": 0.6,
+     "end": 0.74
+    },
+    {
+     "w": "you",
+     "start": 0.74,
+     "end": 0.88
+    },
+    {
+     "w": "actually",
+     "start": 0.88,
+     "end": 1.2
+    },
+    {
+     "w": "start",
+     "start": 1.2,
+     "end": 1.66
+    },
+    {
+     "w": "building?",
+     "start": 1.66,
+     "end": 2.2
+    },
+    {
+     "w": "For",
+     "start": 2.48,
+     "end": 2.56
+    },
+    {
+     "w": "a",
+     "start": 2.56,
+     "end": 2.72
+    },
+    {
+     "w": "lot",
+     "start": 2.72,
+     "end": 2.9
+    },
+    {
+     "w": "of",
+     "start": 2.9,
+     "end": 3.1
+    },
+    {
+     "w": "us,",
+     "start": 3.1,
+     "end": 3.36
+    },
+    {
+     "w": "it",
+     "start": 3.58,
+     "end": 3.76
+    },
+    {
+     "w": "starts",
+     "start": 3.76,
+     "end": 4.08
+    },
+    {
+     "w": "with",
+     "start": 4.08,
+     "end": 4.4
+    },
+    {
+     "w": "Claude",
+     "start": 4.4,
+     "end": 4.86
+    },
+    {
+     "w": "Code.",
+     "start": 4.86,
+     "end": 5.28
+    }
+   ]
+  },
+  {
+   "id": "cl02",
+   "text": "Claude Code is an agent that works inside your project with you. You describe what you need. It reads your files, writes the code, runs it, and fixes what breaks.",
+   "start": 5.9,
+   "end": 16.185,
+   "words": [
+    {
+     "w": "Claude",
+     "start": 5.9,
+     "end": 6.24
+    },
+    {
+     "w": "Code",
+     "start": 6.84,
+     "end": 6.84
+    },
+    {
+     "w": "is",
+     "start": 6.84,
+     "end": 7.0
+    },
+    {
+     "w": "an",
+     "start": 7.0,
+     "end": 7.14
+    },
+    {
+     "w": "agent",
+     "start": 7.14,
+     "end": 7.5
+    },
+    {
+     "w": "that",
+     "start": 7.5,
+     "end": 7.74
+    },
+    {
+     "w": "works",
+     "start": 7.74,
+     "end": 8.02
+    },
+    {
+     "w": "inside",
+     "start": 8.02,
+     "end": 8.52
+    },
+    {
+     "w": "your",
+     "start": 8.52,
+     "end": 8.78
+    },
+    {
+     "w": "project",
+     "start": 8.78,
+     "end": 9.08
+    },
+    {
+     "w": "with",
+     "start": 9.08,
+     "end": 9.3
+    },
+    {
+     "w": "you.",
+     "start": 9.3,
+     "end": 9.58
+    },
+    {
+     "w": "You",
+     "start": 9.8,
+     "end": 10.02
+    },
+    {
+     "w": "describe",
+     "start": 10.02,
+     "end": 10.46
+    },
+    {
+     "w": "what",
+     "start": 10.46,
+     "end": 10.94
+    },
+    {
+     "w": "you",
+     "start": 10.94,
+     "end": 11.18
+    },
+    {
+     "w": "need.",
+     "start": 11.18,
+     "end": 11.44
+    },
+    {
+     "w": "It",
+     "start": 11.74,
+     "end": 11.82
+    },
+    {
+     "w": "reads",
+     "start": 11.82,
+     "end": 12.1
+    },
+    {
+     "w": "your",
+     "start": 12.1,
+     "end": 12.3
+    },
+    {
+     "w": "files,",
+     "start": 12.3,
+     "end": 12.6
+    },
+    {
+     "w": "writes",
+     "start": 12.9,
+     "end": 13.18
+    },
+    {
+     "w": "the",
+     "start": 13.18,
+     "end": 13.42
+    },
+    {
+     "w": "code,",
+     "start": 13.42,
+     "end": 13.66
+    },
+    {
+     "w": "runs",
+     "start": 13.86,
+     "end": 14.14
+    },
+    {
+     "w": "it,",
+     "start": 14.14,
+     "end": 14.36
+    },
+    {
+     "w": "and",
+     "start": 14.36,
+     "end": 14.72
+    },
+    {
+     "w": "fixes",
+     "start": 14.72,
+     "end": 15.06
+    },
+    {
+     "w": "what",
+     "start": 15.06,
+     "end": 15.54
+    },
+    {
+     "w": "breaks.",
+     "start": 15.54,
+     "end": 15.84
+    }
+   ]
+  },
+  {
+   "id": "cl03",
+   "text": "That's how this website, the Learning Studio and the admin centre were built. I described the work, and Claude Code built it with me, step by step.",
+   "start": 16.585,
+   "end": 26.054,
+   "words": [
+    {
+     "w": "That's",
+     "start": 16.585,
+     "end": 16.825
+    },
+    {
+     "w": "how",
+     "start": 16.825,
+     "end": 17.045
+    },
+    {
+     "w": "this",
+     "start": 17.045,
+     "end": 17.325
+    },
+    {
+     "w": "website,",
+     "start": 17.325,
+     "end": 17.785
+    },
+    {
+     "w": "the",
+     "start": 18.225,
+     "end": 18.265
+    },
+    {
+     "w": "Learning",
+     "start": 18.265,
+     "end": 18.485
+    },
+    {
+     "w": "Studio",
+     "start": 18.485,
+     "end": 18.925
+    },
+    {
+     "w": "and",
+     "start": 18.925,
+     "end": 19.485
+    },
+    {
+     "w": "the",
+     "start": 19.485,
+     "end": 19.645
+    },
+    {
+     "w": "admin",
+     "start": 19.645,
+     "end": 19.985
+    },
+    {
+     "w": "centre",
+     "start": 19.985,
+     "end": 20.325
+    },
+    {
+     "w": "were",
+     "start": 20.325,
+     "end": 20.605
+    },
+    {
+     "w": "built.",
+     "start": 20.605,
+     "end": 20.925
+    },
+    {
+     "w": "I",
+     "start": 21.405,
+     "end": 21.585
+    },
+    {
+     "w": "described",
+     "start": 21.585,
+     "end": 21.965
+    },
+    {
+     "w": "the",
+     "start": 21.965,
+     "end": 22.225
+    },
+    {
+     "w": "work,",
+     "start": 22.225,
+     "end": 22.505
+    },
+    {
+     "w": "and",
+     "start": 22.505,
+     "end": 22.965
+    },
+    {
+     "w": "Claude",
+     "start": 22.965,
+     "end": 23.285
+    },
+    {
+     "w": "Code",
+     "start": 23.285,
+     "end": 23.605
+    },
+    {
+     "w": "built",
+     "start": 23.605,
+     "end": 24.105
+    },
+    {
+     "w": "it",
+     "start": 24.105,
+     "end": 24.305
+    },
+    {
+     "w": "with",
+     "start": 24.305,
+     "end": 24.505
+    },
+    {
+     "w": "me,",
+     "start": 24.505,
+     "end": 24.805
+    },
+    {
+     "w": "step",
+     "start": 24.805,
+     "end": 25.285
+    },
+    {
+     "w": "by",
+     "start": 25.285,
+     "end": 25.625
+    },
+    {
+     "w": "step.",
+     "start": 25.625,
+     "end": 25.925
+    }
+   ]
+  },
+  {
+   "id": "cl04",
+   "text": "Then comes the next step: building agents of your own, on the models themselves. Claude Fable 5.2, Claude Opus 5.6, or OpenAI's GPT-6.3 Astra. You choose the tools, the rules and the checks.",
+   "start": 26.454,
+   "end": 42.806,
+   "words": [
+    {
+     "w": "Then",
+     "start": 26.454,
+     "end": 26.674
+    },
+    {
+     "w": "comes",
+     "start": 26.674,
+     "end": 26.994
+    },
+    {
+     "w": "the",
+     "start": 26.994,
+     "end": 27.214
+    },
+    {
+     "w": "next",
+     "start": 27.214,
+     "end": 27.494
+    },
+    {
+     "w": "step:",
+     "start": 27.494,
+     "end": 27.814
+    },
+    {
+     "w": "building",
+     "start": 28.114,
+     "end": 28.274
+    },
+    {
+     "w": "agents",
+     "start": 28.274,
+     "end": 28.714
+    },
+    {
+     "w": "of",
+     "start": 28.714,
+     "end": 28.994
+    },
+    {
+     "w": "your",
+     "start": 28.994,
+     "end": 29.254
+    },
+    {
+     "w": "own,",
+     "start": 29.254,
+     "end": 29.594
+    },
+    {
+     "w": "on",
+     "start": 29.594,
+     "end": 30.094
+    },
+    {
+     "w": "the",
+     "start": 30.094,
+     "end": 30.274
+    },
+    {
+     "w": "models",
+     "start": 30.274,
+     "end": 30.594
+    },
+    {
+     "w": "themselves.",
+     "start": 30.594,
+     "end": 31.214
+    },
+    {
+     "w": "Claude",
+     "start": 31.834,
+     "end": 31.914
+    },
+    {
+     "w": "Fable",
+     "start": 31.914,
+     "end": 32.314
+    },
+    {
+     "w": "5.2,",
+     "start": 32.368,
+     "end": 32.854
+    },
+    {
+     "w": "Claude",
+     "start": 33.394,
+     "end": 34.074
+    },
+    {
+     "w": "Opus",
+     "start": 34.074,
+     "end": 34.534
+    },
+    {
+     "w": "5.6,",
+     "start": 34.579,
+     "end": 34.984
+    },
+    {
+     "w": "or",
+     "start": 35.434,
+     "end": 35.814
+    },
+    {
+     "w": "OpenAI's",
+     "start": 35.814,
+     "end": 37.074
+    },
+    {
+     "w": "GPT-6.3",
+     "start": 37.165,
+     "end": 37.984
+    },
+    {
+     "w": "Astra.",
+     "start": 38.894,
+     "end": 39.634
+    },
+    {
+     "w": "You",
+     "start": 39.634,
+     "end": 40.254
+    },
+    {
+     "w": "choose",
+     "start": 40.254,
+     "end": 40.594
+    },
+    {
+     "w": "the",
+     "start": 40.594,
+     "end": 40.794
+    },
+    {
+     "w": "tools,",
+     "start": 40.794,
+     "end": 41.114
+    },
+    {
+     "w": "the",
+     "start": 41.554,
+     "end": 41.574
+    },
+    {
+     "w": "rules",
+     "start": 41.574,
+     "end": 41.854
+    },
+    {
+     "w": "and",
+     "start": 41.854,
+     "end": 42.194
+    },
+    {
+     "w": "the",
+     "start": 42.194,
+     "end": 42.294
+    },
+    {
+     "w": "checks.",
+     "start": 42.294,
+     "end": 42.514
+    }
+   ]
+  },
+  {
+   "id": "cl05",
+   "text": "And that's what the Claude certifications prepare you for. Associate, Developer and Architect, each with a guided course and practice exams on our website.",
+   "start": 43.206,
+   "end": 52.92,
+   "words": [
+    {
+     "w": "And",
+     "start": 43.206,
+     "end": 43.386
+    },
+    {
+     "w": "that's",
+     "start": 43.386,
+     "end": 43.946
+    },
+    {
+     "w": "what",
+     "start": 43.946,
+     "end": 44.186
+    },
+    {
+     "w": "the",
+     "start": 44.186,
+     "end": 44.486
+    },
+    {
+     "w": "Claude",
+     "start": 44.486,
+     "end": 44.666
+    },
+    {
+     "w": "certifications",
+     "start": 44.666,
+     "end": 45.466
+    },
+    {
+     "w": "prepare",
+     "start": 45.466,
+     "end": 46.126
+    },
+    {
+     "w": "you",
+     "start": 46.126,
+     "end": 46.326
+    },
+    {
+     "w": "for.",
+     "start": 46.326,
+     "end": 46.646
+    },
+    {
+     "w": "Associate,",
+     "start": 47.426,
+     "end": 47.426
+    },
+    {
+     "w": "Developer",
+     "start": 47.806,
+     "end": 48.106
+    },
+    {
+     "w": "and",
+     "start": 48.106,
+     "end": 48.566
+    },
+    {
+     "w": "Architect,",
+     "start": 48.566,
+     "end": 49.026
+    },
+    {
+     "w": "each",
+     "start": 49.326,
+     "end": 49.566
+    },
+    {
+     "w": "with",
+     "start": 49.566,
+     "end": 49.806
+    },
+    {
+     "w": "a",
+     "start": 49.806,
+     "end": 49.946
+    },
+    {
+     "w": "guided",
+     "start": 49.946,
+     "end": 50.206
+    },
+    {
+     "w": "course",
+     "start": 50.206,
+     "end": 50.606
+    },
+    {
+     "w": "and",
+     "start": 50.606,
+     "end": 50.926
+    },
+    {
+     "w": "practice",
+     "start": 50.926,
+     "end": 51.246
+    },
+    {
+     "w": "exams",
+     "start": 51.246,
+     "end": 51.646
+    },
+    {
+     "w": "on",
+     "start": 51.646,
+     "end": 52.106
+    },
+    {
+     "w": "our",
+     "start": 52.106,
+     "end": 52.286
+    },
+    {
+     "w": "website.",
+     "start": 52.286,
+     "end": 52.646
+    }
+   ]
+  },
+  {
+   "id": "cl06",
+   "text": "Learn the tool first, then the model underneath it. That way, you're never stuck with one product.",
+   "start": 53.32,
+   "end": 59.744,
+   "words": [
+    {
+     "w": "Learn",
+     "start": 53.32,
+     "end": 53.72
+    },
+    {
+     "w": "the",
+     "start": 53.72,
+     "end": 53.94
+    },
+    {
+     "w": "tool",
+     "start": 53.94,
+     "end": 54.2
+    },
+    {
+     "w": "first,",
+     "start": 54.2,
+     "end": 54.62
+    },
+    {
+     "w": "then",
+     "start": 54.9,
+     "end": 55.12
+    },
+    {
+     "w": "the",
+     "start": 55.12,
+     "end": 55.3
+    },
+    {
+     "w": "model",
+     "start": 55.3,
+     "end": 55.62
+    },
+    {
+     "w": "underneath",
+     "start": 55.62,
+     "end": 56.16
+    },
+    {
+     "w": "it.",
+     "start": 56.16,
+     "end": 56.68
+    },
+    {
+     "w": "That",
+     "start": 56.72,
+     "end": 57.08
+    },
+    {
+     "w": "way,",
+     "start": 57.08,
+     "end": 57.38
+    },
+    {
+     "w": "you're",
+     "start": 57.52,
+     "end": 57.84
+    },
+    {
+     "w": "never",
+     "start": 57.84,
+     "end": 58.18
+    },
+    {
+     "w": "stuck",
+     "start": 58.18,
+     "end": 58.52
+    },
+    {
+     "w": "with",
+     "start": 58.52,
+     "end": 58.8
+    },
+    {
+     "w": "one",
+     "start": 58.8,
+     "end": 59.08
+    },
+    {
+     "w": "product.",
+     "start": 59.08,
+     "end": 59.48
+    }
+   ]
+  }
+ ]
+}
