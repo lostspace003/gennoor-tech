@@ -1,0 +1,228 @@
+{
+ "film": "tour2-m",
+ "duration": 16.443,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "m01",
+   "text": "So how do we design a course? It always starts from something real, that we've built and run ourselves.",
+   "start": 0.3,
+   "end": 7.132,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.3,
+     "end": 0.54
+    },
+    {
+     "w": "how",
+     "start": 0.62,
+     "end": 0.78
+    },
+    {
+     "w": "do",
+     "start": 0.78,
+     "end": 0.94
+    },
+    {
+     "w": "we",
+     "start": 0.94,
+     "end": 1.06
+    },
+    {
+     "w": "design",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "w": "a",
+     "start": 1.38,
+     "end": 1.6
+    },
+    {
+     "w": "course?",
+     "start": 1.6,
+     "end": 1.84
+    },
+    {
+     "w": "It",
+     "start": 2.36,
+     "end": 2.54
+    },
+    {
+     "w": "always",
+     "start": 2.54,
+     "end": 2.94
+    },
+    {
+     "w": "starts",
+     "start": 2.94,
+     "end": 3.32
+    },
+    {
+     "w": "from",
+     "start": 3.32,
+     "end": 3.62
+    },
+    {
+     "w": "something",
+     "start": 3.62,
+     "end": 4.02
+    },
+    {
+     "w": "real,",
+     "start": 4.02,
+     "end": 4.4
+    },
+    {
+     "w": "that",
+     "start": 4.4,
+     "end": 4.96
+    },
+    {
+     "w": "we've",
+     "start": 4.96,
+     "end": 5.3
+    },
+    {
+     "w": "built",
+     "start": 5.3,
+     "end": 5.58
+    },
+    {
+     "w": "and",
+     "start": 5.58,
+     "end": 5.94
+    },
+    {
+     "w": "run",
+     "start": 5.94,
+     "end": 6.22
+    },
+    {
+     "w": "ourselves.",
+     "start": 6.22,
+     "end": 6.74
+    }
+   ]
+  },
+  {
+   "id": "m02",
+   "text": "Each idea is explained simply, then you build it yourself in a hands-on lab, and a short quiz checks that it stuck.",
+   "start": 7.532,
+   "end": 15.543,
+   "words": [
+    {
+     "w": "Each",
+     "start": 7.532,
+     "end": 7.812
+    },
+    {
+     "w": "idea",
+     "start": 7.812,
+     "end": 8.272
+    },
+    {
+     "w": "is",
+     "start": 8.272,
+     "end": 8.612
+    },
+    {
+     "w": "explained",
+     "start": 8.612,
+     "end": 9.092
+    },
+    {
+     "w": "simply,",
+     "start": 9.092,
+     "end": 9.612
+    },
+    {
+     "w": "then",
+     "start": 10.112,
+     "end": 10.452
+    },
+    {
+     "w": "you",
+     "start": 10.452,
+     "end": 10.872
+    },
+    {
+     "w": "build",
+     "start": 10.872,
+     "end": 11.092
+    },
+    {
+     "w": "it",
+     "start": 11.092,
+     "end": 11.252
+    },
+    {
+     "w": "yourself",
+     "start": 11.252,
+     "end": 11.592
+    },
+    {
+     "w": "in",
+     "start": 11.592,
+     "end": 11.972
+    },
+    {
+     "w": "a",
+     "start": 11.972,
+     "end": 12.112
+    },
+    {
+     "w": "hands-on",
+     "start": 12.134,
+     "end": 12.332
+    },
+    {
+     "w": "lab,",
+     "start": 12.552,
+     "end": 12.872
+    },
+    {
+     "w": "and",
+     "start": 13.312,
+     "end": 13.412
+    },
+    {
+     "w": "a",
+     "start": 13.412,
+     "end": 13.552
+    },
+    {
+     "w": "short",
+     "start": 13.552,
+     "end": 13.792
+    },
+    {
+     "w": "quiz",
+     "start": 13.792,
+     "end": 14.092
+    },
+    {
+     "w": "checks",
+     "start": 14.092,
+     "end": 14.432
+    },
+    {
+     "w": "that",
+     "start": 14.432,
+     "end": 14.872
+    },
+    {
+     "w": "it",
+     "start": 14.872,
+     "end": 15.012
+    },
+    {
+     "w": "stuck.",
+     "start": 15.012,
+     "end": 15.272
+    }
+   ]
+  }
+ ]
+}
