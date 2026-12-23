@@ -1,0 +1,145 @@
+{
+ "film": "tour3-close",
+ "duration": 11.003,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "e01",
+   "text": "Everything is free on our YouTube channel, and the full course is waiting in our playlist. Visit our website for more updates. I'll see you inside.",
+   "start": 0.3,
+   "end": 10.103,
+   "words": [
+    {
+     "w": "Everything",
+     "start": 0.3,
+     "end": 0.88
+    },
+    {
+     "w": "is",
+     "start": 0.88,
+     "end": 1.28
+    },
+    {
+     "w": "free",
+     "start": 1.28,
+     "end": 1.68
+    },
+    {
+     "w": "on",
+     "start": 1.68,
+     "end": 2.08
+    },
+    {
+     "w": "our",
+     "start": 2.08,
+     "end": 2.26
+    },
+    {
+     "w": "YouTube",
+     "start": 2.26,
+     "end": 2.66
+    },
+    {
+     "w": "channel,",
+     "start": 2.66,
+     "end": 3.14
+    },
+    {
+     "w": "and",
+     "start": 3.14,
+     "end": 3.68
+    },
+    {
+     "w": "the",
+     "start": 3.68,
+     "end": 3.8
+    },
+    {
+     "w": "full",
+     "start": 3.8,
+     "end": 4.14
+    },
+    {
+     "w": "course",
+     "start": 4.14,
+     "end": 4.52
+    },
+    {
+     "w": "is",
+     "start": 4.52,
+     "end": 4.76
+    },
+    {
+     "w": "waiting",
+     "start": 4.76,
+     "end": 5.14
+    },
+    {
+     "w": "in",
+     "start": 5.14,
+     "end": 5.5
+    },
+    {
+     "w": "our",
+     "start": 5.5,
+     "end": 5.66
+    },
+    {
+     "w": "playlist.",
+     "start": 5.66,
+     "end": 6.0
+    },
+    {
+     "w": "Visit",
+     "start": 6.72,
+     "end": 6.72
+    },
+    {
+     "w": "our",
+     "start": 6.72,
+     "end": 7.04
+    },
+    {
+     "w": "website",
+     "start": 7.04,
+     "end": 7.3
+    },
+    {
+     "w": "for",
+     "start": 7.3,
+     "end": 7.78
+    },
+    {
+     "w": "more",
+     "start": 7.78,
+     "end": 8.06
+    },
+    {
+     "w": "updates.",
+     "start": 8.06,
+     "end": 8.52
+    },
+    {
+     "w": "I'll",
+     "start": 8.9,
+     "end": 9.04
+    },
+    {
+     "w": "see",
+     "start": 9.04,
+     "end": 9.24
+    },
+    {
+     "w": "you",
+     "start": 9.24,
+     "end": 9.44
+    },
+    {
+     "w": "inside.",
+     "start": 9.44,
+     "end": 9.92
+    }
+   ]
+  }
+ ]
+}
