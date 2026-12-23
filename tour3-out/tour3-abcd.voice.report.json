@@ -1,0 +1,33 @@
+{
+ "film": "tour3-abcd",
+ "narration": "8ce058e0078ad098",
+ "lines": 10,
+ "voice": "house voice (Chatterbox, imitating the Course Factory voice)",
+ "settings": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "device": "cpu",
+ "takes": {
+  "c01": 3,
+  "c02": 1,
+  "c03": 1,
+  "c04": 1,
+  "c05": 1,
+  "c06": 1,
+  "c07": 1,
+  "c08": 1,
+  "c09": 1,
+  "c10": 2
+ },
+ "imperfect": [
+  {
+   "line": "c01",
+   "text": "Which brings me back to the alphabet. If A is for agent, then here's the new ABCD. The four things everyone will need to know.",
+   "heard": "which brings me back to the alphabet. If A is for agent, then here's the new A, B, C, D. The four things everyone will need to know.",
+   "words_off": 4
+  }
+ ]
+}

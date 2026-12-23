@@ -1,0 +1,1197 @@
+{
+ "film": "tour3-abcd",
+ "duration": 86.212,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Which brings me back to the alphabet. If A is for agent, then here's the new ABCD. The four things everyone will need to know.",
+   "start": 0.3,
+   "end": 10.22,
+   "words": [
+    {
+     "w": "Which",
+     "start": 0.3,
+     "end": 0.5
+    },
+    {
+     "w": "brings",
+     "start": 0.5,
+     "end": 0.82
+    },
+    {
+     "w": "me",
+     "start": 0.82,
+     "end": 1.08
+    },
+    {
+     "w": "back",
+     "start": 1.08,
+     "end": 1.4
+    },
+    {
+     "w": "to",
+     "start": 1.4,
+     "end": 1.74
+    },
+    {
+     "w": "the",
+     "start": 1.74,
+     "end": 1.92
+    },
+    {
+     "w": "alphabet.",
+     "start": 1.92,
+     "end": 2.48
+    },
+    {
+     "w": "If",
+     "start": 3.1,
+     "end": 3.22
+    },
+    {
+     "w": "A",
+     "start": 3.22,
+     "end": 3.52
+    },
+    {
+     "w": "is",
+     "start": 3.52,
+     "end": 3.76
+    },
+    {
+     "w": "for",
+     "start": 3.76,
+     "end": 3.98
+    },
+    {
+     "w": "agent,",
+     "start": 3.98,
+     "end": 4.3
+    },
+    {
+     "w": "then",
+     "start": 4.76,
+     "end": 4.84
+    },
+    {
+     "w": "here's",
+     "start": 4.84,
+     "end": 5.16
+    },
+    {
+     "w": "the",
+     "start": 5.16,
+     "end": 5.24
+    },
+    {
+     "w": "new",
+     "start": 5.24,
+     "end": 5.44
+    },
+    {
+     "w": "ABCD.",
+     "start": 5.511,
+     "end": 6.15
+    },
+    {
+     "w": "The",
+     "start": 6.86,
+     "end": 7.08
+    },
+    {
+     "w": "four",
+     "start": 7.08,
+     "end": 7.38
+    },
+    {
+     "w": "things",
+     "start": 7.38,
+     "end": 7.78
+    },
+    {
+     "w": "everyone",
+     "start": 7.78,
+     "end": 8.52
+    },
+    {
+     "w": "will",
+     "start": 8.52,
+     "end": 9.28
+    },
+    {
+     "w": "need",
+     "start": 9.28,
+     "end": 9.54
+    },
+    {
+     "w": "to",
+     "start": 9.54,
+     "end": 9.74
+    },
+    {
+     "w": "know.",
+     "start": 9.74,
+     "end": 10.02
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "The first is creating an agent. Giving it a clear job, the right knowledge, and the tools it needs.",
+   "start": 10.62,
+   "end": 17.38,
+   "words": [
+    {
+     "w": "The",
+     "start": 10.62,
+     "end": 10.8
+    },
+    {
+     "w": "first",
+     "start": 10.8,
+     "end": 11.08
+    },
+    {
+     "w": "is",
+     "start": 11.08,
+     "end": 11.62
+    },
+    {
+     "w": "creating",
+     "start": 11.62,
+     "end": 12.02
+    },
+    {
+     "w": "an",
+     "start": 12.02,
+     "end": 12.42
+    },
+    {
+     "w": "agent.",
+     "start": 12.42,
+     "end": 12.86
+    },
+    {
+     "w": "Giving",
+     "start": 13.28,
+     "end": 13.54
+    },
+    {
+     "w": "it",
+     "start": 13.54,
+     "end": 13.76
+    },
+    {
+     "w": "a",
+     "start": 13.76,
+     "end": 13.9
+    },
+    {
+     "w": "clear",
+     "start": 13.9,
+     "end": 14.18
+    },
+    {
+     "w": "job,",
+     "start": 14.18,
+     "end": 14.52
+    },
+    {
+     "w": "the",
+     "start": 14.96,
+     "end": 14.98
+    },
+    {
+     "w": "right",
+     "start": 14.98,
+     "end": 15.24
+    },
+    {
+     "w": "knowledge,",
+     "start": 15.24,
+     "end": 15.64
+    },
+    {
+     "w": "and",
+     "start": 15.64,
+     "end": 16.04
+    },
+    {
+     "w": "the",
+     "start": 16.04,
+     "end": 16.2
+    },
+    {
+     "w": "tools",
+     "start": 16.2,
+     "end": 16.52
+    },
+    {
+     "w": "it",
+     "start": 16.52,
+     "end": 16.8
+    },
+    {
+     "w": "needs.",
+     "start": 16.8,
+     "end": 17.1
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "On our website, the assistant was created for one job: to help a visitor find the right training, using only our own pages.",
+   "start": 17.78,
+   "end": 27.856,
+   "words": [
+    {
+     "w": "On",
+     "start": 17.78,
+     "end": 17.92
+    },
+    {
+     "w": "our",
+     "start": 17.92,
+     "end": 18.12
+    },
+    {
+     "w": "website,",
+     "start": 18.12,
+     "end": 18.6
+    },
+    {
+     "w": "the",
+     "start": 19.08,
+     "end": 19.12
+    },
+    {
+     "w": "assistant",
+     "start": 19.12,
+     "end": 19.5
+    },
+    {
+     "w": "was",
+     "start": 19.5,
+     "end": 19.88
+    },
+    {
+     "w": "created",
+     "start": 19.88,
+     "end": 20.4
+    },
+    {
+     "w": "for",
+     "start": 20.4,
+     "end": 20.92
+    },
+    {
+     "w": "one",
+     "start": 20.92,
+     "end": 21.36
+    },
+    {
+     "w": "job:",
+     "start": 21.36,
+     "end": 21.88
+    },
+    {
+     "w": "to",
+     "start": 22.12,
+     "end": 22.36
+    },
+    {
+     "w": "help",
+     "start": 22.36,
+     "end": 22.6
+    },
+    {
+     "w": "a",
+     "start": 22.6,
+     "end": 22.82
+    },
+    {
+     "w": "visitor",
+     "start": 22.82,
+     "end": 23.14
+    },
+    {
+     "w": "find",
+     "start": 23.14,
+     "end": 23.8
+    },
+    {
+     "w": "the",
+     "start": 23.8,
+     "end": 24.2
+    },
+    {
+     "w": "right",
+     "start": 24.2,
+     "end": 24.54
+    },
+    {
+     "w": "training,",
+     "start": 24.54,
+     "end": 25.18
+    },
+    {
+     "w": "using",
+     "start": 25.4,
+     "end": 25.82
+    },
+    {
+     "w": "only",
+     "start": 25.82,
+     "end": 26.28
+    },
+    {
+     "w": "our",
+     "start": 26.28,
+     "end": 26.62
+    },
+    {
+     "w": "own",
+     "start": 26.62,
+     "end": 27.04
+    },
+    {
+     "w": "pages.",
+     "start": 27.04,
+     "end": 27.5
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "text": "The second is understanding an agent. Knowing why it answered the way it did, so you can trust it, and fix it when it's wrong.",
+   "start": 28.256,
+   "end": 37.242,
+   "words": [
+    {
+     "w": "The",
+     "start": 28.256,
+     "end": 28.416
+    },
+    {
+     "w": "second",
+     "start": 28.416,
+     "end": 28.676
+    },
+    {
+     "w": "is",
+     "start": 28.676,
+     "end": 29.156
+    },
+    {
+     "w": "understanding",
+     "start": 29.156,
+     "end": 29.836
+    },
+    {
+     "w": "an",
+     "start": 29.836,
+     "end": 30.196
+    },
+    {
+     "w": "agent.",
+     "start": 30.196,
+     "end": 30.676
+    },
+    {
+     "w": "Knowing",
+     "start": 31.056,
+     "end": 31.376
+    },
+    {
+     "w": "why",
+     "start": 31.376,
+     "end": 31.996
+    },
+    {
+     "w": "it",
+     "start": 31.996,
+     "end": 32.356
+    },
+    {
+     "w": "answered",
+     "start": 32.356,
+     "end": 32.836
+    },
+    {
+     "w": "the",
+     "start": 32.836,
+     "end": 33.136
+    },
+    {
+     "w": "way",
+     "start": 33.136,
+     "end": 33.376
+    },
+    {
+     "w": "it",
+     "start": 33.376,
+     "end": 33.556
+    },
+    {
+     "w": "did,",
+     "start": 33.556,
+     "end": 33.896
+    },
+    {
+     "w": "so",
+     "start": 33.896,
+     "end": 34.236
+    },
+    {
+     "w": "you",
+     "start": 34.236,
+     "end": 34.476
+    },
+    {
+     "w": "can",
+     "start": 34.476,
+     "end": 34.676
+    },
+    {
+     "w": "trust",
+     "start": 34.676,
+     "end": 34.976
+    },
+    {
+     "w": "it,",
+     "start": 34.976,
+     "end": 35.296
+    },
+    {
+     "w": "and",
+     "start": 35.296,
+     "end": 35.636
+    },
+    {
+     "w": "fix",
+     "start": 35.636,
+     "end": 35.956
+    },
+    {
+     "w": "it",
+     "start": 35.956,
+     "end": 36.316
+    },
+    {
+     "w": "when",
+     "start": 36.316,
+     "end": 36.636
+    },
+    {
+     "w": "it's",
+     "start": 36.636,
+     "end": 36.876
+    },
+    {
+     "w": "wrong.",
+     "start": 36.876,
+     "end": 37.096
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "text": "Our assistant doesn't write freely. It fills in a fixed form: who's asking, what they need, and one next step, picked from a list we made.",
+   "start": 37.642,
+   "end": 47.042,
+   "words": [
+    {
+     "w": "Our",
+     "start": 37.642,
+     "end": 37.842
+    },
+    {
+     "w": "assistant",
+     "start": 37.842,
+     "end": 38.342
+    },
+    {
+     "w": "doesn't",
+     "start": 38.342,
+     "end": 39.102
+    },
+    {
+     "w": "write",
+     "start": 39.102,
+     "end": 39.342
+    },
+    {
+     "w": "freely.",
+     "start": 39.342,
+     "end": 39.842
+    },
+    {
+     "w": "It",
+     "start": 40.262,
+     "end": 40.482
+    },
+    {
+     "w": "fills",
+     "start": 40.482,
+     "end": 40.722
+    },
+    {
+     "w": "in",
+     "start": 40.722,
+     "end": 41.042
+    },
+    {
+     "w": "a",
+     "start": 41.042,
+     "end": 41.422
+    },
+    {
+     "w": "fixed",
+     "start": 41.422,
+     "end": 41.702
+    },
+    {
+     "w": "form:",
+     "start": 41.702,
+     "end": 42.182
+    },
+    {
+     "w": "who's",
+     "start": 42.182,
+     "end": 42.682
+    },
+    {
+     "w": "asking,",
+     "start": 42.682,
+     "end": 43.002
+    },
+    {
+     "w": "what",
+     "start": 43.002,
+     "end": 43.502
+    },
+    {
+     "w": "they",
+     "start": 43.502,
+     "end": 43.742
+    },
+    {
+     "w": "need,",
+     "start": 43.742,
+     "end": 44.022
+    },
+    {
+     "w": "and",
+     "start": 44.022,
+     "end": 44.402
+    },
+    {
+     "w": "one",
+     "start": 44.402,
+     "end": 44.642
+    },
+    {
+     "w": "next",
+     "start": 44.642,
+     "end": 44.922
+    },
+    {
+     "w": "step,",
+     "start": 44.922,
+     "end": 45.242
+    },
+    {
+     "w": "picked",
+     "start": 45.242,
+     "end": 45.722
+    },
+    {
+     "w": "from",
+     "start": 45.722,
+     "end": 46.002
+    },
+    {
+     "w": "a",
+     "start": 46.002,
+     "end": 46.142
+    },
+    {
+     "w": "list",
+     "start": 46.142,
+     "end": 46.322
+    },
+    {
+     "w": "we",
+     "start": 46.322,
+     "end": 46.602
+    },
+    {
+     "w": "made.",
+     "start": 46.602,
+     "end": 46.842
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "text": "The third is securing an agent. Deciding what it's allowed to touch, and never trusting what arrives until it's been checked.",
+   "start": 47.442,
+   "end": 55.871,
+   "words": [
+    {
+     "w": "The",
+     "start": 47.442,
+     "end": 47.622
+    },
+    {
+     "w": "third",
+     "start": 47.622,
+     "end": 47.982
+    },
+    {
+     "w": "is",
+     "start": 47.982,
+     "end": 48.422
+    },
+    {
+     "w": "securing",
+     "start": 48.422,
+     "end": 48.962
+    },
+    {
+     "w": "an",
+     "start": 48.962,
+     "end": 49.242
+    },
+    {
+     "w": "agent.",
+     "start": 49.242,
+     "end": 49.762
+    },
+    {
+     "w": "Deciding",
+     "start": 50.142,
+     "end": 50.582
+    },
+    {
+     "w": "what",
+     "start": 50.582,
+     "end": 51.102
+    },
+    {
+     "w": "it's",
+     "start": 51.102,
+     "end": 51.342
+    },
+    {
+     "w": "allowed",
+     "start": 51.342,
+     "end": 51.622
+    },
+    {
+     "w": "to",
+     "start": 51.622,
+     "end": 51.902
+    },
+    {
+     "w": "touch,",
+     "start": 51.902,
+     "end": 52.202
+    },
+    {
+     "w": "and",
+     "start": 52.202,
+     "end": 52.702
+    },
+    {
+     "w": "never",
+     "start": 52.702,
+     "end": 53.102
+    },
+    {
+     "w": "trusting",
+     "start": 53.102,
+     "end": 53.602
+    },
+    {
+     "w": "what",
+     "start": 53.602,
+     "end": 53.922
+    },
+    {
+     "w": "arrives",
+     "start": 53.922,
+     "end": 54.382
+    },
+    {
+     "w": "until",
+     "start": 54.382,
+     "end": 55.022
+    },
+    {
+     "w": "it's",
+     "start": 55.022,
+     "end": 55.242
+    },
+    {
+     "w": "been",
+     "start": 55.242,
+     "end": 55.402
+    },
+    {
+     "w": "checked.",
+     "start": 55.402,
+     "end": 55.702
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "text": "That's why replies to learners wait for a person to approve them, and why the links our assistant shares come from our list, never from the model.",
+   "start": 56.271,
+   "end": 64.569,
+   "words": [
+    {
+     "w": "That's",
+     "start": 56.271,
+     "end": 56.551
+    },
+    {
+     "w": "why",
+     "start": 56.551,
+     "end": 56.831
+    },
+    {
+     "w": "replies",
+     "start": 56.831,
+     "end": 57.271
+    },
+    {
+     "w": "to",
+     "start": 57.271,
+     "end": 57.531
+    },
+    {
+     "w": "learners",
+     "start": 57.531,
+     "end": 57.831
+    },
+    {
+     "w": "wait",
+     "start": 57.831,
+     "end": 58.251
+    },
+    {
+     "w": "for",
+     "start": 58.251,
+     "end": 58.491
+    },
+    {
+     "w": "a",
+     "start": 58.491,
+     "end": 58.631
+    },
+    {
+     "w": "person",
+     "start": 58.631,
+     "end": 58.871
+    },
+    {
+     "w": "to",
+     "start": 58.871,
+     "end": 59.131
+    },
+    {
+     "w": "approve",
+     "start": 59.131,
+     "end": 59.471
+    },
+    {
+     "w": "them,",
+     "start": 59.471,
+     "end": 59.791
+    },
+    {
+     "w": "and",
+     "start": 59.791,
+     "end": 60.211
+    },
+    {
+     "w": "why",
+     "start": 60.211,
+     "end": 60.491
+    },
+    {
+     "w": "the",
+     "start": 60.491,
+     "end": 60.651
+    },
+    {
+     "w": "links",
+     "start": 60.651,
+     "end": 60.911
+    },
+    {
+     "w": "our",
+     "start": 60.911,
+     "end": 61.251
+    },
+    {
+     "w": "assistant",
+     "start": 61.251,
+     "end": 61.631
+    },
+    {
+     "w": "shares",
+     "start": 61.631,
+     "end": 62.011
+    },
+    {
+     "w": "come",
+     "start": 62.011,
+     "end": 62.311
+    },
+    {
+     "w": "from",
+     "start": 62.311,
+     "end": 62.551
+    },
+    {
+     "w": "our",
+     "start": 62.551,
+     "end": 62.731
+    },
+    {
+     "w": "list,",
+     "start": 62.731,
+     "end": 63.051
+    },
+    {
+     "w": "never",
+     "start": 63.531,
+     "end": 63.711
+    },
+    {
+     "w": "from",
+     "start": 63.711,
+     "end": 64.031
+    },
+    {
+     "w": "the",
+     "start": 64.031,
+     "end": 64.191
+    },
+    {
+     "w": "model.",
+     "start": 64.191,
+     "end": 64.371
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "text": "And the fourth is testing an agent. Not once, but every single time something changes.",
+   "start": 64.969,
+   "end": 70.858,
+   "words": [
+    {
+     "w": "And",
+     "start": 64.969,
+     "end": 65.149
+    },
+    {
+     "w": "the",
+     "start": 65.149,
+     "end": 65.269
+    },
+    {
+     "w": "fourth",
+     "start": 65.269,
+     "end": 65.569
+    },
+    {
+     "w": "is",
+     "start": 65.569,
+     "end": 65.969
+    },
+    {
+     "w": "testing",
+     "start": 65.969,
+     "end": 66.409
+    },
+    {
+     "w": "an",
+     "start": 66.409,
+     "end": 66.629
+    },
+    {
+     "w": "agent.",
+     "start": 66.629,
+     "end": 66.929
+    },
+    {
+     "w": "Not",
+     "start": 67.249,
+     "end": 67.289
+    },
+    {
+     "w": "once,",
+     "start": 67.289,
+     "end": 67.709
+    },
+    {
+     "w": "but",
+     "start": 68.009,
+     "end": 68.129
+    },
+    {
+     "w": "every",
+     "start": 68.129,
+     "end": 68.669
+    },
+    {
+     "w": "single",
+     "start": 68.669,
+     "end": 69.169
+    },
+    {
+     "w": "time",
+     "start": 69.169,
+     "end": 69.589
+    },
+    {
+     "w": "something",
+     "start": 69.589,
+     "end": 70.049
+    },
+    {
+     "w": "changes.",
+     "start": 70.049,
+     "end": 70.529
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "text": "Whenever we change our assistant, the same 27 questions are asked again, and every answer is marked, before it goes live.",
+   "start": 71.258,
+   "end": 77.978,
+   "words": [
+    {
+     "w": "Whenever",
+     "start": 71.258,
+     "end": 71.498
+    },
+    {
+     "w": "we",
+     "start": 71.498,
+     "end": 71.758
+    },
+    {
+     "w": "change",
+     "start": 71.758,
+     "end": 71.958
+    },
+    {
+     "w": "our",
+     "start": 71.958,
+     "end": 72.098
+    },
+    {
+     "w": "assistant,",
+     "start": 72.098,
+     "end": 72.478
+    },
+    {
+     "w": "the",
+     "start": 72.938,
+     "end": 72.958
+    },
+    {
+     "w": "same",
+     "start": 72.958,
+     "end": 73.178
+    },
+    {
+     "w": "27",
+     "start": 73.178,
+     "end": 73.618
+    },
+    {
+     "w": "questions",
+     "start": 73.618,
+     "end": 73.938
+    },
+    {
+     "w": "are",
+     "start": 73.938,
+     "end": 74.158
+    },
+    {
+     "w": "asked",
+     "start": 74.158,
+     "end": 74.398
+    },
+    {
+     "w": "again,",
+     "start": 74.398,
+     "end": 74.678
+    },
+    {
+     "w": "and",
+     "start": 74.678,
+     "end": 75.158
+    },
+    {
+     "w": "every",
+     "start": 75.158,
+     "end": 75.538
+    },
+    {
+     "w": "answer",
+     "start": 75.538,
+     "end": 75.878
+    },
+    {
+     "w": "is",
+     "start": 75.878,
+     "end": 76.098
+    },
+    {
+     "w": "marked,",
+     "start": 76.098,
+     "end": 76.478
+    },
+    {
+     "w": "before",
+     "start": 76.738,
+     "end": 77.098
+    },
+    {
+     "w": "it",
+     "start": 77.098,
+     "end": 77.298
+    },
+    {
+     "w": "goes",
+     "start": 77.298,
+     "end": 77.458
+    },
+    {
+     "w": "live.",
+     "start": 77.458,
+     "end": 77.778
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Create it, understand it, secure it, test it. That's the new ABCD. And none of it starts with writing code.",
+   "start": 78.378,
+   "end": 85.312,
+   "words": [
+    {
+     "w": "Create",
+     "start": 78.378,
+     "end": 78.838
+    },
+    {
+     "w": "it,",
+     "start": 78.838,
+     "end": 79.138
+    },
+    {
+     "w": "understand",
+     "start": 79.338,
+     "end": 79.658
+    },
+    {
+     "w": "it,",
+     "start": 79.658,
+     "end": 79.918
+    },
+    {
+     "w": "secure",
+     "start": 79.998,
+     "end": 80.238
+    },
+    {
+     "w": "it,",
+     "start": 80.238,
+     "end": 80.518
+    },
+    {
+     "w": "test",
+     "start": 80.598,
+     "end": 80.778
+    },
+    {
+     "w": "it.",
+     "start": 80.778,
+     "end": 81.158
+    },
+    {
+     "w": "That's",
+     "start": 81.418,
+     "end": 81.558
+    },
+    {
+     "w": "the",
+     "start": 81.558,
+     "end": 81.678
+    },
+    {
+     "w": "new",
+     "start": 81.678,
+     "end": 81.918
+    },
+    {
+     "w": "ABCD.",
+     "start": 81.918,
+     "end": 83.198
+    },
+    {
+     "w": "And",
+     "start": 83.198,
+     "end": 83.598
+    },
+    {
+     "w": "none",
+     "start": 83.598,
+     "end": 83.858
+    },
+    {
+     "w": "of",
+     "start": 83.858,
+     "end": 83.998
+    },
+    {
+     "w": "it",
+     "start": 83.998,
+     "end": 84.118
+    },
+    {
+     "w": "starts",
+     "start": 84.118,
+     "end": 84.358
+    },
+    {
+     "w": "with",
+     "start": 84.358,
+     "end": 84.578
+    },
+    {
+     "w": "writing",
+     "start": 84.578,
+     "end": 84.818
+    },
+    {
+     "w": "code.",
+     "start": 84.818,
+     "end": 85.118
+    }
+   ]
+  }
+ ]
+}
