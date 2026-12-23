@@ -1,6 +1,6 @@
 {
  "film": "tour2-f",
- "duration": 51.694,
+ "duration": 51.922,
  "sr": 44100,
  "lines": [
   {
@@ -312,9 +312,9 @@
   },
   {
    "id": "f05",
-   "text": "Then there's the style. Every idea is explained in plain words, then drawn and animated, so it's simple to follow and it stays with you.",
+   "text": "Then there's the style. Every idea is explained in plain words and shown on screen, step by step, so it's simple to follow and it stays with you.",
    "start": 26.755,
-   "end": 36.641,
+   "end": 36.869,
    "words": [
     {
      "w": "Then",
@@ -324,318 +324,333 @@
     {
      "w": "there's",
      "start": 27.055,
-     "end": 27.455
+     "end": 27.495
     },
     {
      "w": "the",
-     "start": 27.455,
-     "end": 27.535
+     "start": 27.495,
+     "end": 27.595
     },
     {
      "w": "style.",
-     "start": 27.535,
-     "end": 27.935
+     "start": 27.595,
+     "end": 28.015
     },
     {
      "w": "Every",
-     "start": 28.775,
-     "end": 29.075
+     "start": 28.555,
+     "end": 28.855
     },
     {
      "w": "idea",
-     "start": 29.075,
-     "end": 29.595
+     "start": 28.855,
+     "end": 29.295
     },
     {
      "w": "is",
-     "start": 29.595,
-     "end": 29.935
+     "start": 29.295,
+     "end": 29.615
     },
     {
      "w": "explained",
-     "start": 29.935,
-     "end": 30.435
+     "start": 29.615,
+     "end": 30.095
     },
     {
      "w": "in",
-     "start": 30.435,
-     "end": 30.755
+     "start": 30.095,
+     "end": 30.375
     },
     {
      "w": "plain",
-     "start": 30.755,
-     "end": 30.975
+     "start": 30.375,
+     "end": 30.675
     },
     {
-     "w": "words,",
-     "start": 30.975,
-     "end": 31.515
-    },
-    {
-     "w": "then",
-     "start": 31.915,
-     "end": 32.195
-    },
-    {
-     "w": "drawn",
-     "start": 32.195,
-     "end": 32.575
+     "w": "words",
+     "start": 30.675,
+     "end": 31.155
     },
     {
      "w": "and",
-     "start": 32.575,
-     "end": 32.875
+     "start": 31.155,
+     "end": 31.695
     },
     {
-     "w": "animated,",
-     "start": 32.875,
+     "w": "shown",
+     "start": 31.695,
+     "end": 32.015
+    },
+    {
+     "w": "on",
+     "start": 32.015,
+     "end": 32.315
+    },
+    {
+     "w": "screen,",
+     "start": 32.315,
+     "end": 32.695
+    },
+    {
+     "w": "step",
+     "start": 32.695,
+     "end": 33.175
+    },
+    {
+     "w": "by",
+     "start": 33.175,
      "end": 33.415
     },
     {
+     "w": "step,",
+     "start": 33.415,
+     "end": 33.815
+    },
+    {
      "w": "so",
-     "start": 33.895,
-     "end": 34.015
+     "start": 33.955,
+     "end": 34.235
     },
     {
      "w": "it's",
-     "start": 34.015,
-     "end": 34.275
+     "start": 34.235,
+     "end": 34.495
     },
     {
      "w": "simple",
-     "start": 34.275,
-     "end": 34.515
+     "start": 34.495,
+     "end": 34.735
     },
     {
      "w": "to",
-     "start": 34.515,
-     "end": 34.775
+     "start": 34.735,
+     "end": 34.995
     },
     {
      "w": "follow",
-     "start": 34.775,
-     "end": 35.135
+     "start": 34.995,
+     "end": 35.355
     },
     {
      "w": "and",
-     "start": 35.135,
-     "end": 35.595
+     "start": 35.355,
+     "end": 35.815
     },
     {
      "w": "it",
-     "start": 35.595,
-     "end": 35.735
+     "start": 35.815,
+     "end": 35.955
     },
     {
      "w": "stays",
-     "start": 35.735,
-     "end": 35.995
+     "start": 35.955,
+     "end": 36.235
     },
     {
      "w": "with",
-     "start": 35.995,
-     "end": 36.275
+     "start": 36.235,
+     "end": 36.535
     },
     {
      "w": "you.",
-     "start": 36.275,
-     "end": 36.515
+     "start": 36.535,
+     "end": 36.775
     }
    ]
   },
   {
    "id": "f06",
    "text": "Training like this usually costs companies a great deal. On our YouTube channel, it's free.",
-   "start": 37.041,
-   "end": 43.374,
+   "start": 37.269,
+   "end": 43.602,
    "words": [
     {
      "w": "Training",
-     "start": 37.041,
-     "end": 37.321
+     "start": 37.269,
+     "end": 37.549
     },
     {
      "w": "like",
-     "start": 37.321,
-     "end": 37.561
+     "start": 37.549,
+     "end": 37.789
     },
     {
      "w": "this",
-     "start": 37.561,
-     "end": 38.061
+     "start": 37.789,
+     "end": 38.289
     },
     {
      "w": "usually",
-     "start": 38.061,
-     "end": 38.521
+     "start": 38.289,
+     "end": 38.749
     },
     {
      "w": "costs",
-     "start": 38.521,
-     "end": 39.081
+     "start": 38.749,
+     "end": 39.309
     },
     {
      "w": "companies",
-     "start": 39.081,
-     "end": 39.561
+     "start": 39.309,
+     "end": 39.789
     },
     {
      "w": "a",
-     "start": 39.561,
-     "end": 39.941
+     "start": 39.789,
+     "end": 40.169
     },
     {
      "w": "great",
-     "start": 39.941,
-     "end": 40.201
+     "start": 40.169,
+     "end": 40.429
     },
     {
      "w": "deal.",
-     "start": 40.201,
-     "end": 40.601
+     "start": 40.429,
+     "end": 40.829
     },
     {
      "w": "On",
-     "start": 41.241,
-     "end": 41.421
+     "start": 41.469,
+     "end": 41.649
     },
     {
      "w": "our",
-     "start": 41.421,
-     "end": 41.601
+     "start": 41.649,
+     "end": 41.829
     },
     {
      "w": "YouTube",
-     "start": 41.601,
-     "end": 41.881
+     "start": 41.829,
+     "end": 42.109
     },
     {
      "w": "channel,",
-     "start": 41.881,
-     "end": 42.341
+     "start": 42.109,
+     "end": 42.569
     },
     {
      "w": "it's",
-     "start": 42.601,
-     "end": 42.901
+     "start": 42.829,
+     "end": 43.129
     },
     {
      "w": "free.",
-     "start": 42.901,
-     "end": 43.161
+     "start": 43.129,
+     "end": 43.389
     }
    ]
   },
   {
    "id": "f07",
    "text": "And if you're a student, you get the same training a company gets, with real projects to show in your interviews.",
-   "start": 43.774,
-   "end": 50.794,
+   "start": 44.002,
+   "end": 51.022,
    "words": [
     {
      "w": "And",
-     "start": 43.774,
-     "end": 43.934
+     "start": 44.002,
+     "end": 44.162
     },
     {
      "w": "if",
-     "start": 43.934,
-     "end": 44.094
+     "start": 44.162,
+     "end": 44.322
     },
     {
      "w": "you're",
-     "start": 44.094,
-     "end": 44.334
+     "start": 44.322,
+     "end": 44.562
     },
     {
      "w": "a",
-     "start": 44.334,
-     "end": 44.494
+     "start": 44.562,
+     "end": 44.722
     },
     {
      "w": "student,",
-     "start": 44.494,
-     "end": 44.854
+     "start": 44.722,
+     "end": 45.082
     },
     {
      "w": "you",
-     "start": 45.274,
-     "end": 45.434
+     "start": 45.502,
+     "end": 45.662
     },
     {
      "w": "get",
-     "start": 45.434,
-     "end": 45.594
+     "start": 45.662,
+     "end": 45.822
     },
     {
      "w": "the",
-     "start": 45.594,
-     "end": 45.794
+     "start": 45.822,
+     "end": 46.022
     },
     {
      "w": "same",
-     "start": 45.794,
-     "end": 46.094
+     "start": 46.022,
+     "end": 46.322
     },
     {
      "w": "training",
-     "start": 46.094,
-     "end": 46.494
+     "start": 46.322,
+     "end": 46.722
     },
     {
      "w": "a",
-     "start": 46.494,
-     "end": 46.754
+     "start": 46.722,
+     "end": 46.982
     },
     {
      "w": "company",
-     "start": 46.754,
-     "end": 47.154
+     "start": 46.982,
+     "end": 47.382
     },
     {
      "w": "gets,",
-     "start": 47.154,
-     "end": 47.594
+     "start": 47.382,
+     "end": 47.822
     },
     {
      "w": "with",
-     "start": 47.594,
-     "end": 48.154
+     "start": 47.822,
+     "end": 48.382
     },
     {
      "w": "real",
-     "start": 48.154,
-     "end": 48.514
+     "start": 48.382,
+     "end": 48.742
     },
     {
      "w": "projects",
-     "start": 48.514,
-     "end": 48.994
+     "start": 48.742,
+     "end": 49.222
     },
     {
      "w": "to",
-     "start": 48.994,
-     "end": 49.274
+     "start": 49.222,
+     "end": 49.502
     },
     {
      "w": "show",
-     "start": 49.274,
-     "end": 49.574
+     "start": 49.502,
+     "end": 49.802
     },
     {
      "w": "in",
-     "start": 49.574,
-     "end": 49.774
+     "start": 49.802,
+     "end": 50.002
     },
     {
      "w": "your",
-     "start": 49.774,
-     "end": 49.934
+     "start": 50.002,
+     "end": 50.162
     },
     {
      "w": "interviews.",
-     "start": 49.934,
-     "end": 50.434
+     "start": 50.162,
+     "end": 50.662
     }
    ]
   }
