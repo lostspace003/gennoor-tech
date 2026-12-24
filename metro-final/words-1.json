@@ -1,0 +1,42 @@
+{
+ "c10": {
+  "small.en": "So, Tara stops loading one robot and builds a team. One finds the answers, one uses the tools, one checks the work.",
+  "large-v3-turbo": "So Tara stops loading one robot and builds a team. One finds the answers, one uses the tools, one checks the work."
+ },
+ "c17": {
+  "small.en": "So, remember the order. One agent first, then the team. And for the expert certification, you need both.",
+  "large-v3-turbo": "So, remember the order. One agent first, then the team. And for the expert certification, you need both."
+ },
+ "c7": {
+  "small.en": "And before it goes anywhere, you add guardrails, test its answers and watch every step it takes.",
+  "large-v3-turbo": "And before it goes anywhere, you add guardrails, test its answers, and watch every step it takes."
+ },
+ "m13": {
+  "small.en": "Tuesday morning, 40 marbles in, not one on the floor.",
+  "large-v3-turbo": "Tuesday morning, forty marbles in, not one on the floor."
+ },
+ "m5": {
+  "small.en": "Some columns even fill themselves in. A prompt column can read the message and write the type of problem next to it.",
+  "large-v3-turbo": "Some columns even fill themselves in. A prompt column can read the message and write the type of problem next to it."
+ },
+ "n11": {
+  "small.en": "Left, you get 120 minutes. Right, you get a hundred.",
+  "large-v3-turbo": "Left, you get 120 minutes. Right, you get 100."
+ },
+ "n3": {
+  "small.en": "Not even close. There are two different jobs. So let's send one customer through both doors.",
+  "large-v3-turbo": "Not even close. They're two different jobs. So let's send one customer through both doors."
+ },
+ "o1": {
+  "small.en": "Press 1. Press 2. Please hold. Now tell us your problem again.",
+  "large-v3-turbo": "Press 1. Press 2. Please hold. Now tell us your problem again."
+ },
+ "o15s": {
+  "small.en": "So, who is the AB250 exam for? The people who set all this up. The channels, the agents, the routing and the reports. It's more setting up than coding.",
+  "large-v3-turbo": "So, who is the AB 250 exam for? The people who set all this up. The channels, the agents, the routing, and the reports. It's more setting up than coding."
+ },
+ "o5": {
+  "small.en": "First, the doors. Phone calls, chats and messages all come into one place. Channels are the biggest part of the exam, about a third of it.",
+  "large-v3-turbo": "First, the doors. Phone calls, chats, and messages all come into one place. Channels are the biggest part of the exam, about a third of it."
+ }
+}
