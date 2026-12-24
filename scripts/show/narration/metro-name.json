@@ -1,0 +1,48 @@
+{
+ "film": "metro-name",
+ "about": "The closing line (z3) in two pieces: its first sentence, and the one with the name (said JEN-noor, G as in gentle) spelled eight ways for the voice.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 1
+ },
+ "lines": [
+  {
+   "id": "z3p",
+   "text": "The full course is in our playlist, and you'll find more updates on our website."
+  },
+  {
+   "id": "z3na",
+   "text": "From Jen-noor Tech, see you at the next station."
+  },
+  {
+   "id": "z3nb",
+   "text": "From Jen. Noor Tech, see you at the next station."
+  },
+  {
+   "id": "z3nc",
+   "text": "From Jen Noor Tech, see you at the next station."
+  },
+  {
+   "id": "z3nd",
+   "text": "From Jen-noorr Tech, see you at the next station."
+  },
+  {
+   "id": "z3ne",
+   "text": "From Jennurr Tech, see you at the next station."
+  },
+  {
+   "id": "z3nf",
+   "text": "From Jen-nour Tech, see you at the next station."
+  },
+  {
+   "id": "z3ng",
+   "text": "From JEN-noor Tech, see you at the next station."
+  },
+  {
+   "id": "z3nh",
+   "text": "From Jen, Noor Tech, see you at the next station."
+  }
+ ]
+}

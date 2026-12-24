@@ -1,5 +1,5 @@
-# TEMPORARY, never merged: hears the sounds of the name in the closing line. Runs on a push that changes metro/name-queue.json.
-name: Metro map name check (temporary)
+# TEMPORARY, never merged: the closing line with the name, and what its sounds are. Runs on a push that changes metro/name-queue.json.
+name: Metro map name (temporary)
 on:
   push:
     branches: [claude/project-thread-b21qv7]
@@ -9,14 +9,21 @@ permissions:
 jobs:
   name:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --quiet --no-cache-dir "transformers<5" soundfile huggingface_hub
-          python scripts/show/metro/name_check.py metro-out/name metro-out/name.json
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          python scripts/show/metro/record.py metro-name scripts/show/metro/name-plan.json ${{ matrix.job }} 4 metro-names/${{ matrix.job }}
+          python scripts/show/metro/name_check.py metro-names/${{ matrix.job }} metro-names/sounds-${{ matrix.job }}.json
           git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add -f metro-out && git commit -qm "Metro map voice: name check (temporary, not for main)" && git pull -q --rebase && git push -q
+          git add -f metro-names && git commit -qm "Metro map voice: name takes (temporary, not for main)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && exit 0; sleep $((i*7)); done; exit 1
