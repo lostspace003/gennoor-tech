@@ -1,0 +1,22 @@
+# TEMPORARY, never merged: hears the sounds of the name in the closing line. Runs on a push that changes metro/name-queue.json.
+name: Metro map name check (temporary)
+on:
+  push:
+    branches: [claude/project-thread-b21qv7]
+    paths: ['scripts/show/metro/name-queue.json']
+permissions:
+  contents: write
+jobs:
+  name:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir "transformers<5" soundfile huggingface_hub
+          python scripts/show/metro/name_check.py metro-out/name metro-out/name.json
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -f metro-out && git commit -qm "Metro map voice: name check (temporary, not for main)" && git pull -q --rebase && git push -q
