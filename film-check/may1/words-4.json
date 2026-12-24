@@ -1,0 +1,38 @@
+{
+ "f13": {
+  "small.en": "First, the request needs its own script, then a version number, then a planning memo.",
+  "large-v3-turbo": "First, the request needs its own script, then a version number, then a planning memo."
+ },
+ "f20": {
+  "small.en": "And Rhea, still waiting for one file.",
+  "large-v3-turbo": "and Rhea still waiting for one file."
+ },
+ "f28": {
+  "small.en": "One, give the team a conductor, that's called orchestration. One agent takes the job, splits it up and decides who goes, who waits and who hands over to whom.",
+  "large-v3-turbo": "One, give the team a conductor. That's called orchestration. One agent takes the job, splits it up, and decides who goes, who waits, and who hands over to whom."
+ },
+ "f35": {
+  "small.en": "Then a loop looks like a loop and you set a limit. The same question three times, stop and call a person.",
+  "large-v3-turbo": "Then a loop looks like a loop and you set a limit. The same question three times, stop and call a person."
+ },
+ "f42": {
+  "small.en": "If you want to build a team of agents and run it well, the full AI 500 course is in our playlist and there's more on our website.",
+  "large-v3-turbo": "If you want to build a team of agents and run it well, the full AI500 course is in our playlist and there's more on our website."
+ },
+ "p1": {
+  "small.en": "May I open this drawer?",
+  "large-v3-turbo": "May I open this drawer?"
+ },
+ "q1": {
+  "small.en": "This robot team asked for permission 61,435 times in one day.",
+  "large-v3-turbo": "This robot team asked for permission 61,435 times in one day."
+ },
+ "q7": {
+  "small.en": "a key for each robot for its own job and nothing more.",
+  "large-v3-turbo": "a key for each robot for its own job and nothing more."
+ },
+ "s1": {
+  "small.en": "GRANTED",
+  "large-v3-turbo": "Granted."
+ }
+}
