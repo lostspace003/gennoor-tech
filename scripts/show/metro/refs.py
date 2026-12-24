@@ -11,8 +11,9 @@ CALM = "Every system we build is a promise to someone. So we check it carefully,
 EAGER = "Oh, hello! What a lovely morning. May I help you with that? I would be so happy to help! I can carry it, and I can count it, and then we are all done!"
 TIRED = "I have been at this desk for a very, very long time. Forms in the morning. Forms in the evening. And not one of them, in all these years, was filled in correctly."
 JUMPY = "Did you hear that? Something moved over there! No, no, no, this is not good at all. Quick, tell everybody! We have to do something about it, right now!"
+SALES = "Hi there! It is so good to finally meet you! I love your work, I really do. Trust me, my friend, this is the chance of a lifetime, and it is only for you!"
 SET = {"woman": ("hf_alpha", CALM, 1.0, 0), "small": ("hf_beta", EAGER, 1.0, 3), "grand": ("hm_omega", TIRED, 0.82, -3), "grand2": ("hm_psi", TIRED, 0.82, -3),
-       "jumpy": ("hm_psi", JUMPY, 1.05, 2)}
+       "sales": ("hm_psi", SALES, 1.05, 0), "jumpy": ("hm_psi", JUMPY, 1.05, 2)}
 p = KPipeline(lang_code="b")
 for name, (voice, text, speed, semi) in SET.items():
     y = np.concatenate([a.numpy() for _, _, a in p(text, voice=voice, speed=speed)])

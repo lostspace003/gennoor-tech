@@ -1,0 +1,291 @@
+{
+ "film": "fake-interview",
+ "about": "The fake job interview, film and reel. No who = the narrator (house voice); narrator_dark = the same voice for the suspense half, lowered a little afterwards; dev = Kabir of the Rattle film (house voice, a semitone up afterwards). Gennoor is said JEN-noor.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "cast": {
+  "narrator_dark": {
+   "exaggeration": 0.6,
+   "cfg_weight": 0.35,
+   "temperature": 0.75
+  },
+  "dev": {
+   "exaggeration": 0.65,
+   "cfg_weight": 0.4,
+   "temperature": 0.8
+  },
+  "recruiter": {
+   "ref": "sales",
+   "exaggeration": 0.85,
+   "cfg_weight": 0.35,
+   "temperature": 0.8
+  }
+ },
+ "lines": [
+  {
+   "id": "f1",
+   "text": "Saturday, the fourteenth of November. A message. A dream job. And one small coding test.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f2",
+   "text": "Five days later, a stranger's code is running inside a company that millions of people trust with their passwords.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f3",
+   "text": "Nobody broke down a door. Somebody held a job interview.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f4",
+   "text": "This is a true story. And if you're looking for a job in tech, the next message could be yours.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f5",
+   "text": "Meet Dev. We invented him, because the real developer hasn't been named, and doesn't need to be. This could have been any of us.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f6",
+   "text": "Dev writes software. At work, he helps look after the code behind One Password, the password manager.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f7",
+   "text": "Hi Dev! I love your work. I'm hiring for a big finance company in Europe. Are you open to a chat?",
+   "who": "recruiter"
+  },
+  {
+   "id": "f8",
+   "text": "A recruiter, on LinkedIn. Friendly. Polite. Nice photo. Nothing strange so far.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f9",
+   "text": "A big company, in Europe. And they want me?",
+   "who": "dev"
+  },
+  {
+   "id": "f10",
+   "text": "But this recruiter is wearing a mask.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f11",
+   "text": "You're nearly there, Dev! Just a live coding challenge. Download this project, and run it.",
+   "who": "recruiter"
+  },
+  {
+   "id": "f12",
+   "text": "That's a normal thing to ask. Developers do tests like this all the time. And Dev uses his own computer, not the one from work.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f13",
+   "text": "Download. Run. And, it works! That was easy.",
+   "who": "dev"
+  },
+  {
+   "id": "f14",
+   "text": "A little too easy. Because the test wasn't the only thing in the box.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f15",
+   "text": "Now look at the desk. Dev's own computer has a line open to his work computer. It's an everyday tool, called S S H.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f16",
+   "text": "For Dev, it's a shortcut. For the wolf, it's a bridge.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f17",
+   "text": "On the other side, he finds one small thing. A token. Think of a hotel key card. Whoever holds it, the door says, welcome, Dev.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f18",
+   "text": "That card opened the company's private code, on GitHub. And on the seventeenth of November, the copying began.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f19",
+   "text": "Then came the nineteenth. And this is the part every software team should watch.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f20",
+   "text": "New code should wait at a gate, until another person reads it, and says yes.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f21",
+   "text": "But there was a side door. Put the right label on a package, and the machines would send it straight out. Nobody had to look.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f22",
+   "text": "So the wolf put on a label. And the machines did exactly what they were built to do.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f23",
+   "text": "His code went live. And the clock started.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f24",
+   "text": "It copied names, email addresses and account details, for some of the customers.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f25",
+   "text": "Twenty four minutes. That's how long it took the One Password team to pull the bad code out. Then they stopped the machines, and cancelled the stolen key.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f26",
+   "text": "So, what about the passwords? The company says the vaults were not taken. They're locked with keys that its servers never have.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f27",
+   "text": "But those customer details were copied, and so was private code. The company says it has told every customer affected.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f28",
+   "text": "And who was behind the mask? The company hasn't named anyone. So we won't guess.",
+   "who": "narrator_dark"
+  },
+  {
+   "id": "f29",
+   "text": "Now, let's rewind. Same Dev. Same message. But this time, he knows what to look for."
+  },
+  {
+   "id": "f30",
+   "text": "Step one. Check the person, not the photo. Dev finds the company's real website by himself, and asks them. Is this recruiter yours?"
+  },
+  {
+   "id": "f31",
+   "text": "He doesn't use the phone number in the message. Guess who would pick up."
+  },
+  {
+   "id": "f32",
+   "text": "Hello! Yes! Very real company!",
+   "who": "recruiter"
+  },
+  {
+   "id": "f33",
+   "text": "Step two. Watch for the rush. A brand new account. A short link. Or somebody who says, just switch off your security for a minute."
+  },
+  {
+   "id": "f34",
+   "text": "Quick, quick! Only ten minutes left!",
+   "who": "recruiter"
+  },
+  {
+   "id": "f35",
+   "text": "Then I'll pass. Thank you.",
+   "who": "dev"
+  },
+  {
+   "id": "f36",
+   "text": "Step three. Never run a stranger's code on a work computer. In December, the F B I gave the same advice. And not on one that's connected to work, either."
+  },
+  {
+   "id": "f37",
+   "text": "If the company checks out, use a throwaway computer. A clean virtual machine. No passwords, no keys, and no way through to anything else."
+  },
+  {
+   "id": "f38",
+   "text": "Let the wolf out in there, and all he finds is an empty room."
+  },
+  {
+   "id": "f39",
+   "text": "Hello? Anybody? Oh.",
+   "who": "recruiter"
+  },
+  {
+   "id": "f40",
+   "text": "And if you've already run something like this? Don't hide it. Tell your security team straight away, and change your keys from a different computer. Being quick matters more than being proud."
+  },
+  {
+   "id": "f41",
+   "text": "There's a lesson for teams, too. One stolen key should never open every door."
+  },
+  {
+   "id": "f42",
+   "text": "Give each key one small job, and let it expire. Let nothing go live until a person says yes. And keep a record, so you can see what happened, and undo it."
+  },
+  {
+   "id": "f43",
+   "text": "One Password says it has now shut that side door. A person has to approve every change before it goes out."
+  },
+  {
+   "id": "f44",
+   "text": "We teach the same habits for A I agents. In our A I five hundred course, every agent gets its own identity, risky steps wait for a person, and a bad release gets rolled back."
+  },
+  {
+   "id": "f45",
+   "text": "The full course is in our playlist, and there's more on our website."
+  },
+  {
+   "id": "f46",
+   "text": "From Jen. Noor Tech, good luck with your next interview. The real one."
+  },
+  {
+   "id": "r1",
+   "text": "This job interview was a trap. And it got a stranger inside a password company."
+  },
+  {
+   "id": "r2",
+   "text": "Hi Dev! I've got a great job for you. Just one small test. Download this, and run it!",
+   "who": "recruiter"
+  },
+  {
+   "id": "r3",
+   "text": "We've drawn it as a cartoon, but it's a true story. In November, a fake recruiter sent a coding test to a developer at One Password."
+  },
+  {
+   "id": "r4",
+   "text": "From the developer's own computer, the attacker crossed over to a work one, and took a key."
+  },
+  {
+   "id": "r5",
+   "text": "Five days later, their code was live inside the company. It ran for twenty four minutes."
+  },
+  {
+   "id": "r6",
+   "text": "Customer names, emails and private code were copied. The password vaults were not, the company says."
+  },
+  {
+   "id": "r7",
+   "text": "Looking for a job? Do three things."
+  },
+  {
+   "id": "r8",
+   "text": "One. Find the company's real website yourself, and ask if this recruiter is theirs."
+  },
+  {
+   "id": "r9",
+   "text": "Two. If they rush you, or ask you to switch off your security, walk away."
+  },
+  {
+   "id": "r10",
+   "text": "Three. Never run a stranger's code on a work computer. Use an empty, throwaway one."
+  },
+  {
+   "id": "r11",
+   "text": "Send this to a friend who's job hunting. The full story is on our channel. From Jen. Noor Tech, stay sharp."
+  }
+ ]
+}
