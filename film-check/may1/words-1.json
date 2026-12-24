@@ -1,0 +1,42 @@
+{
+ "f10": {
+  "small.en": "But quick isn't the same as useful. One team proved it and this is where Pip comes in.",
+  "large-v3-turbo": "But quick isn't the same as useful. One team proved it, and this is where Pip comes in."
+ },
+ "f18": {
+  "small.en": "So, the paper piled up and what did the team do? It brought in 11 more agents to handle the paperwork.",
+  "large-v3-turbo": "So the paper piled up, and what did the team do? It brought in 11 more agents to handle the paperwork."
+ },
+ "f25": {
+  "small.en": "Now, to be fair, this is one example from a company measuring itself. And Anthropic says that all those messages and all that code almost certainly make agents look more productive than they are.",
+  "large-v3-turbo": "Now, to be fair, this is one example from a company measuring itself. And Anthropic says that all those messages and all that code almost certainly make agents look more productive than they are."
+ },
+ "f32": {
+  "small.en": "3. Make a short list of risky steps. Deleting. Pain. Sending something outside. Don't stop and wait for a person.",
+  "large-v3-turbo": "3. Make a short list of risky steps, deleting, paying, sending something outside, those stop and wait for a person."
+ },
+ "f4": {
+  "small.en": "The drawer is a cartoon. The number is real.",
+  "large-v3-turbo": "The drawer is a cartoon, the number is real."
+ },
+ "f7": {
+  "small.en": "That's 8 agents for every person.",
+  "large-v3-turbo": "That's eight agents for every person."
+ },
+ "p6": {
+  "small.en": "Here you are.",
+  "large-v3-turbo": "Here you are!"
+ },
+ "q4": {
+  "small.en": "Then it brought in 11 more agents just for the paperwork.",
+  "large-v3-turbo": "Then it brought in 11 more agents just for the paperwork."
+ },
+ "r3": {
+  "small.en": "One file, please.",
+  "large-v3-turbo": "One file, please."
+ },
+ "w2": {
+  "small.en": "Be careful with everything.",
+  "large-v3-turbo": "Be careful with everything."
+ }
+}
