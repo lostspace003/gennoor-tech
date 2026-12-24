@@ -1,0 +1,34 @@
+{
+ "f1": {
+  "small.en": "Saturday the 14th of November, a message, a dream job, and one small coding test.",
+  "large-v3-turbo": "Saturday, the 14th of November. A message, a dream job, and one small coding test."
+ },
+ "f17": {
+  "small.en": "On the other side, he finds one small thing, a token. Think of a hotel keycard, whoever holds it, the door says, welcome Dev.",
+  "large-v3-turbo": "On the other side, he finds one small thing. A token. Think of a hotel keycard. Whoever holds it, the door says, Welcome, Dev."
+ },
+ "f24": {
+  "small.en": "It copied names, email addresses and account details for some of the customers.",
+  "large-v3-turbo": "It copied names, email addresses, and account details for some of the customers."
+ },
+ "f31": {
+  "small.en": "He doesn't use the phone number in the message. Guess who would pick up?",
+  "large-v3-turbo": "He doesn't use the phone number in the message. Guess who would pick up?"
+ },
+ "f39": {
+  "small.en": "Hello? Anybody? Oh!",
+  "large-v3-turbo": "Hello? Anybody? Oh!"
+ },
+ "f46": {
+  "small.en": "From Jen, Noor Tech, good luck with your next interview, the real one.",
+  "large-v3-turbo": "From Jen, Noor Tech, good luck with your next interview, the real one."
+ },
+ "r10": {
+  "small.en": "3. Never run a stranger's code on a work computer. Use an empty throwaway one.",
+  "large-v3-turbo": "3. Never run a stranger's code on a work computer. Use an empty throwaway one."
+ },
+ "r7": {
+  "small.en": "Looking for a job? Do three things.",
+  "large-v3-turbo": "Looking for a job, do three things."
+ }
+}
