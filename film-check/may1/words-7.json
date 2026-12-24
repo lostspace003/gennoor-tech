@@ -1,0 +1,38 @@
+{
+ "f16": {
+  "small.en": "And all day long, somebody rings for permission.",
+  "large-v3-turbo": "And all day long, somebody rings for permission."
+ },
+ "f23": {
+  "small.en": "When many agents work together, they can become over cautious. They take an instruction and apply it more widely than anyone intended.",
+  "large-v3-turbo": "When many agents work together, they can become overcautious. They take an instruction and apply it more widely than anyone intended."
+ },
+ "f30": {
+  "small.en": "2. Give every agent its own identity and only the keys its job needs.",
+  "large-v3-turbo": "2. Give every agent its own identity and only the keys its job needs."
+ },
+ "f38": {
+  "small.en": "4 seconds and nobody stamped a thing.",
+  "large-v3-turbo": "four seconds, and nobody stamped a thing."
+ },
+ "f5": {
+  "small.en": "It comes from Anthropic, the company that makes Claude. On the 15th of December, it published a report on how its own AI agents work.",
+  "large-v3-turbo": "It comes from Anthropic, the company that makes Claude. On the 15th of December, it published a report on how its own AI agents work."
+ },
+ "p4": {
+  "small.en": "May I put down the pencil?",
+  "large-v3-turbo": "May I put down the pencil?"
+ },
+ "q2": {
+  "small.en": "The robots are a cartoon. The number is real. It's from Antropic, which has about 5,300 people and runs about 43,000 AI agents at once.",
+  "large-v3-turbo": "The robots are a cartoon. The number is real. It's from Anthropic, which has about 5,300 people and runs about 43,000 AI agents at once."
+ },
+ "r1": {
+  "small.en": "One file, please.",
+  "large-v3-turbo": "One file please."
+ },
+ "w1": {
+  "small.en": "Be careful with buttons.",
+  "large-v3-turbo": "Be careful with buttons."
+ }
+}
