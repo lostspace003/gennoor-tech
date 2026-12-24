@@ -1,0 +1,212 @@
+{
+ "film": "metro-map",
+ "about": "Narration only: Copilot Studio and Foundry as a metro map (film lines o1-z3, reel lines r1-r10). z3-b and z3-c are other spellings of the name for the voice.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "o1",
+   "text": "Friday, five p.m. This little agent has answered leave questions all week. Perfectly."
+  },
+  {
+   "id": "o2",
+   "text": "Then one more question comes in, and the track ahead just ends."
+  },
+  {
+   "id": "o3",
+   "text": "The agent wasn't bad. Someone picked one line, and never looked at the whole map."
+  },
+  {
+   "id": "t1",
+   "text": "So here's the map. Two lines. Blue is Copilot Studio. Purple is Microsoft Foundry. Which one should build your agent?"
+  },
+  {
+   "id": "a1",
+   "text": "Meet Asha. She looks after H R at a growing company. And every day, she gets the same question, again and again. How much leave do I have left?"
+  },
+  {
+   "id": "a2",
+   "text": "So she has an idea. An H R helper that answers in seconds. She puts the idea on a train. Now, which line should it take?"
+  },
+  {
+   "id": "w1",
+   "text": "First station. Who builds it?"
+  },
+  {
+   "id": "w2",
+   "text": "The blue line is for makers and analysts. People who know the work, even if they've never written code. That's Asha."
+  },
+  {
+   "id": "w3",
+   "text": "The purple line is for developers. That's Ravi, two desks away, who loves a blank code window."
+  },
+  {
+   "id": "h1",
+   "text": "Next station. How do you build it?"
+  },
+  {
+   "id": "h2",
+   "text": "On blue, Asha works in her browser. She describes the helper in plain words, hands it the leave policy, and drags the steps into place."
+  },
+  {
+   "id": "h3",
+   "text": "On purple, Ravi writes it in Python or C sharp, and connects it to his own systems. Foundry has a no-code screen too, but full control is the reason to ride this line."
+  },
+  {
+   "id": "m1",
+   "text": "Station three. The engine. Which A I model pulls the train?"
+  },
+  {
+   "id": "m2",
+   "text": "Blue comes with an engine already fitted. That's the default model. Want a different one? Pick it from the list."
+  },
+  {
+   "id": "m3",
+   "text": "Purple opens the whole engine yard, a big catalog of models. Ravi can swap one for another without rebuilding the train."
+  },
+  {
+   "id": "e1",
+   "text": "Station four. Testing. Never skip this one."
+  },
+  {
+   "id": "e2",
+   "text": "Asha types questions into a test chat, and checks the answers. After launch, analytics show her what got solved, and where people gave up."
+  },
+  {
+   "id": "e3",
+   "text": "Ravi goes deeper. Tracing shows him every step the agent took. Evaluations score the answers, so he sees when quality drops."
+  },
+  {
+   "id": "l1",
+   "text": "Station five. Where will it live?"
+  },
+  {
+   "id": "l2",
+   "text": "Blue stops where people already work, in Teams and Microsoft 365. It's great for H R, I T and policy questions."
+  },
+  {
+   "id": "l3",
+   "text": "Purple runs inside your own app. If the agent is part of the product you sell, take purple."
+  },
+  {
+   "id": "v1",
+   "text": "So Asha takes the blue line, and her helper goes live in Teams. Monday, quick answers. Tuesday, quick answers. Everybody's happy."
+  },
+  {
+   "id": "v2",
+   "text": "Then comes Friday. Someone asks: I moved from Dubai to Pune in the middle of the year. How much of my leave gets paid out?"
+  },
+  {
+   "id": "v3",
+   "text": "Two countries. Two rule books. And a calculation that nobody planned for. So here's our missing track."
+  },
+  {
+   "id": "v4",
+   "text": "Does Asha tear it all down, and start again on purple? No. She changes trains."
+  },
+  {
+   "id": "j1",
+   "text": "Welcome to Agent Junction, where the two lines meet."
+  },
+  {
+   "id": "j2",
+   "text": "Ravi builds one small specialist in Foundry. It does one hard thing: that leave calculation."
+  },
+  {
+   "id": "j3",
+   "text": "In Copilot Studio, Asha connects it to her helper, and describes what it's good at. When a hard question comes in, her helper reads that description, and calls the specialist."
+  },
+  {
+   "id": "j4",
+   "text": "The specialist works it out, and hands the answer back. The employee never leaves the chat."
+  },
+  {
+   "id": "j5",
+   "text": "Two tips before you try it. Switch on the Activity protocol for your Foundry agent, because it's off by default. And Microsoft's guide still marks this link as a preview in places, so test it well."
+  },
+  {
+   "id": "c1",
+   "text": "So now it's your idea on the platform. Ask three questions."
+  },
+  {
+   "id": "c2",
+   "text": "Will business people build it, and will it live in Teams? Take blue."
+  },
+  {
+   "id": "c3",
+   "text": "Is it part of your own app, or do you need full control? Take purple."
+  },
+  {
+   "id": "c4",
+   "text": "Is it mostly simple, with one hard part? Start on blue, and change at the junction."
+  },
+  {
+   "id": "x1",
+   "text": "Want a ticket that proves your skills? On blue, the exam is A B six twenty. It's made for experienced builders, so practise first. On purple, it's A I one oh three, and you'll need Python."
+  },
+  {
+   "id": "z1",
+   "text": "And that Friday question? Answered, before the weekend."
+  },
+  {
+   "id": "z2",
+   "text": "They were never rivals. Start in Copilot Studio, and call a Foundry agent for the hard part."
+  },
+  {
+   "id": "z3",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen-noor Tech, see you at the next station."
+  },
+  {
+   "id": "r1",
+   "text": "Your A I agent is on the platform, and two trains are waiting. Pick the wrong one, and you could be building it twice."
+  },
+  {
+   "id": "r2",
+   "text": "The blue line is Copilot Studio. You build in the browser, with very little code."
+  },
+  {
+   "id": "r3",
+   "text": "Need an H R or I T helper inside Teams? Take blue."
+  },
+  {
+   "id": "r4",
+   "text": "The purple line is Microsoft Foundry. Developers build here in code, with full control."
+  },
+  {
+   "id": "r5",
+   "text": "Is the agent part of your own app? Take purple."
+  },
+  {
+   "id": "r6",
+   "text": "But what if it's mostly easy, with one really hard part?"
+  },
+  {
+   "id": "r7",
+   "text": "Don't start again. Change here, at Agent Junction."
+  },
+  {
+   "id": "r8",
+   "text": "Your Copilot Studio agent handles the everyday questions. When a hard one comes in, it calls a Foundry agent, and brings the answer back."
+  },
+  {
+   "id": "r9",
+   "text": "Not rivals. One journey."
+  },
+  {
+   "id": "r10",
+   "text": "The full course is in our playlist, and more updates are on our website. So, which line is your idea on?"
+  },
+  {
+   "id": "z3-b",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen. Noor Tech, see you at the next station."
+  },
+  {
+   "id": "z3-c",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen noor Tech, see you at the next station."
+  }
+ ]
+}

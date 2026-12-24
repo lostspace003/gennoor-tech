@@ -1,0 +1,40 @@
+# TEMPORARY, never merged: the house voice for the metro map video. Runs on a push that changes metro/queue.json.
+name: Metro map voice (temporary)
+on:
+  push:
+    branches: [claude/project-thread-b21qv7]
+    paths: ['scripts/show/metro/queue.json']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          python scripts/show/metro/record.py metro-map ${{ matrix.job }} 12 metro-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'metro-${{ matrix.job }}', path: metro-out }
+  collect:
+    needs: voice
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'metro-*', path: metro-out, merge-multiple: true }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -f metro-out && git commit -qm "Metro map voice: takes (temporary, not for main)" && git push -q
