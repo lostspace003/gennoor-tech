@@ -1,0 +1,42 @@
+{
+ "c12": {
+  "small.en": "They share a memory, so nobody asks the same question twice.",
+  "large-v3-turbo": "They share a memory, so nobody asks the same question twice."
+ },
+ "c2": {
+  "small.en": "Tara wants that flag, so she looks for a shortcut.",
+  "large-v3-turbo": "Tara wants that flag, so she looks for a shortcut."
+ },
+ "c9": {
+  "small.en": "Then the job gets bigger. More to carry, more to check, and one agent starts to slip.",
+  "large-v3-turbo": "Then the job gets bigger, more to carry, more to check, and one agent starts to slip."
+ },
+ "m15": {
+  "small.en": "It's low-code, so you don't have to be a professional programmer. But you do need practice with your own hands.",
+  "large-v3-turbo": "It's low-code, so you don't have to be a professional programmer. But you do need practice with your own hands."
+ },
+ "m7": {
+  "small.en": "A resident presses send and the marble starts to roll.",
+  "large-v3-turbo": "A resident presses send, and the marble starts to roll."
+ },
+ "n13": {
+  "small.en": "So, which door is yours? If you like fixing how a business looks after its customers, go left.",
+  "large-v3-turbo": "So, which door is yours? If you like fixing how a business looks after its customers, go left."
+ },
+ "n5": {
+  "small.en": "Left door. Here, you set up the contact center in Dynamics 365. You connect the phone and the chat and you decide who gets which call.",
+  "large-v3-turbo": "Left door. Here, you set up the contact center in Dynamics 365. You connect the phone and the chat and you decide who gets which call."
+ },
+ "o11": {
+  "small.en": "While they talk, Copilot can find the right help article, and when the call ends, it writes the summary.",
+  "large-v3-turbo": "While they talk, Copilot can find the right help article. And when the call ends, it writes the summary."
+ },
+ "o17": {
+  "small.en": "You'll find more exam guides on our channel and more on our website from Jen. No tech! Thanks for calling!",
+  "large-v3-turbo": "You'll find more exam guides on our channel and more on our website. From Jen, Nua Tech, thanks for calling."
+ },
+ "o7": {
+  "small.en": "Where is my parcel? Done. When do you open? Done.",
+  "large-v3-turbo": "Where's my parcel? Done. When do you open? Done."
+ }
+}
