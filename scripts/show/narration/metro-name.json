@@ -1,6 +1,6 @@
 {
  "film": "metro-name",
- "about": "The closing line (z3) in two pieces: its first sentence, and the one with the name (said JEN-noor, G as in gentle) spelled eight ways for the voice.",
+ "about": "Extra takes: the closing line (z3) with the name (said JEN-noor, G as in gentle) spelled three ways for the voice, and a2.",
  "voice": {
   "exaggeration": 0.75,
   "cfg_weight": 0.3,
@@ -9,40 +9,20 @@
  },
  "lines": [
   {
-   "id": "z3p",
-   "text": "The full course is in our playlist, and you'll find more updates on our website."
+   "id": "a2",
+   "text": "So she has an idea. An H R helper that answers in seconds. She puts the idea on a train. Now, which line should it take?"
   },
   {
-   "id": "z3na",
-   "text": "From Jen-noor Tech, see you at the next station."
+   "id": "z3b",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen. Noor Tech, see you at the next station."
   },
   {
-   "id": "z3nb",
-   "text": "From Jen. Noor Tech, see you at the next station."
+   "id": "z3i",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen. Noorr Tech, see you at the next station."
   },
   {
-   "id": "z3nc",
-   "text": "From Jen Noor Tech, see you at the next station."
-  },
-  {
-   "id": "z3nd",
-   "text": "From Jen-noorr Tech, see you at the next station."
-  },
-  {
-   "id": "z3ne",
-   "text": "From Jennurr Tech, see you at the next station."
-  },
-  {
-   "id": "z3nf",
-   "text": "From Jen-nour Tech, see you at the next station."
-  },
-  {
-   "id": "z3ng",
-   "text": "From JEN-noor Tech, see you at the next station."
-  },
-  {
-   "id": "z3nh",
-   "text": "From Jen, Noor Tech, see you at the next station."
+   "id": "z3j",
+   "text": "The full course is in our playlist, and you'll find more updates on our website. From Jen. Nour Tech, see you at the next station."
   }
  ]
 }
