@@ -1,0 +1,43 @@
+# TEMPORARY, never merged: the house voice for the four exam films. Runs on a push that changes metro/queue.json.
+name: Exam films voice (temporary)
+on:
+  push:
+    branches: [claude/project-thread-b21qv7]
+    paths: ['scripts/show/metro/queue.json']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Voice
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          python scripts/show/metro/record.py exam-videos scripts/show/metro/plan.json ${{ matrix.job }} 19 exam-out
+          python scripts/show/metro/name_check.py exam-out exam-out/sounds-${{ matrix.job }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'exam-${{ matrix.job }}', path: exam-out }
+  collect:
+    needs: voice
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'exam-*', path: exam-out, merge-multiple: true }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          mkdir -p exam-takes/${{ github.run_number }} && mv exam-out/* exam-takes/${{ github.run_number }}/
+          git add -f exam-takes && git commit -qm "Exam films voice: takes (temporary, not for main)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done; exit 1

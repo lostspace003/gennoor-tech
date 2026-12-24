@@ -1,0 +1,280 @@
+{
+ "film": "exam-videos",
+ "about": "Narration only, four exam films: c = AI-103 and AI-500, o = AB-250, m = AB-410, n = AB-250 vs AI-103. The name is said JEN-noor (G as in gentle); 'Jen. Noor' is the spelling the voice says best, and the pause is cut afterwards.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "lines": [
+  {
+   "id": "c1",
+   "text": "Up there is A I five hundred, Microsoft's expert exam for teams of A I agents."
+  },
+  {
+   "id": "c2",
+   "text": "Tara wants that flag. So she looks for a shortcut."
+  },
+  {
+   "id": "c3",
+   "text": "There isn't one. The path to the top goes through a camp, and the camp is called A I one oh three."
+  },
+  {
+   "id": "c4",
+   "text": "So, base camp. Here you learn to build one good agent, in Microsoft Foundry, with Python."
+  },
+  {
+   "id": "c5",
+   "text": "Give it a job, and a model that fits. Then hand it tools, so it can act, and knowledge, so it answers from your own documents."
+  },
+  {
+   "id": "c6",
+   "text": "It learns to look at pictures, to listen and speak, and to pull the facts out of messy files."
+  },
+  {
+   "id": "c7",
+   "text": "And before it goes anywhere, you add guardrails, test its answers, and watch every step it takes."
+  },
+  {
+   "id": "c8",
+   "text": "That's A I one oh three. One agent, built well, and ready to work."
+  },
+  {
+   "id": "c9",
+   "text": "Then the job gets bigger. More to carry, more to check, and one agent starts to slip."
+  },
+  {
+   "id": "c10",
+   "text": "So Tara stops loading one robot, and builds a team. One finds the answers. One uses the tools. One checks the work."
+  },
+  {
+   "id": "c11",
+   "text": "The rope between them is the orchestration. It decides who moves, who waits, and who hands over to whom."
+  },
+  {
+   "id": "c12",
+   "text": "They share a memory, so nobody asks the same question twice."
+  },
+  {
+   "id": "c13",
+   "text": "But more agents means more ways to fall. So each one gets its own identity, and only the keys it needs."
+  },
+  {
+   "id": "c14",
+   "text": "When a step is risky, the whole team stops, and a person decides."
+  },
+  {
+   "id": "c15",
+   "text": "And if one robot slips, tracing shows where, and why, so you can fix it."
+  },
+  {
+   "id": "c16",
+   "text": "Design the team, build it, measure it, and keep it safe in production. That's A I five hundred."
+  },
+  {
+   "id": "c17",
+   "text": "So remember the order. One agent first, then the team. And for the expert certification, you need both."
+  },
+  {
+   "id": "c18",
+   "text": "Both full courses are in our playlists, and there's more on our website. From Jen. Noor Tech, see you at the top."
+  },
+  {
+   "id": "o1",
+   "text": "Press one. Press two. Please hold. Now tell us your problem again."
+  },
+  {
+   "id": "o2",
+   "text": "Nina's new oven arrived with a broken door, and the birthday cake is due tomorrow. She has now explained it three times."
+  },
+  {
+   "id": "o3",
+   "text": "Somebody has to design a contact center where that doesn't happen. That's the job behind A B two fifty."
+  },
+  {
+   "id": "o4",
+   "text": "The exam is about Dynamics three sixty-five Contact Center. So let's lift the roof, and follow Nina's call."
+  },
+  {
+   "id": "o5",
+   "text": "First, the doors. Phone calls, chats and messages all come into one place. Channels are the biggest part of the exam, about a third of it."
+  },
+  {
+   "id": "o6",
+   "text": "At the front desk sits an A I agent. It answers the easy questions straight away, day and night."
+  },
+  {
+   "id": "o7",
+   "text": "Where's my parcel? Done. When do you open? Done."
+  },
+  {
+   "id": "o8",
+   "text": "But a broken oven, one day before a birthday, needs a person. So the agent doesn't guess. It hands the call over."
+  },
+  {
+   "id": "o9",
+   "text": "Now, which person? Routing looks at the skill that's needed, and at who is free. Then it lights up one path."
+  },
+  {
+   "id": "o10",
+   "text": "Sam knows ovens. And before Sam says hello, the whole story is already on the screen. Nina doesn't repeat a word."
+  },
+  {
+   "id": "o11",
+   "text": "While they talk, Copilot can find the right help article. And when the call ends, it writes the summary."
+  },
+  {
+   "id": "o12",
+   "text": "New door, tomorrow at nine. Cake saved."
+  },
+  {
+   "id": "o13",
+   "text": "On the wall, the supervisor sees the whole room. How long people wait, what they ask, and how good the answers were."
+  },
+  {
+   "id": "o14",
+   "text": "And if Mondays are always busy, the forecast says so, and more people join the shift."
+  },
+  {
+   "id": "o15",
+   "text": "So, who is A B two fifty for? The people who set all this up. The channels, the agents, the routing and the reports. It's more setting up than coding."
+  },
+  {
+   "id": "o16",
+   "text": "One tip. Microsoft updated the exam on the eighteenth of December, so study from the new guide."
+  },
+  {
+   "id": "o17",
+   "text": "You'll find more exam guides on our channel, and more on our website. From Jen. Noor Tech, thanks for calling."
+  },
+  {
+   "id": "m1",
+   "text": "Every marble on this wall is a request. A leaking tap. A broken light. A lift that won't move."
+  },
+  {
+   "id": "m2",
+   "text": "Leela looks after two hundred homes. And until last week, the marbles just landed on the floor."
+  },
+  {
+   "id": "m3",
+   "text": "So she builds a machine to catch them, with Microsoft Power Platform, and a lot of plain words. That's what exam A B four ten is about."
+  },
+  {
+   "id": "m4",
+   "text": "Piece one, the tray. Every request gets a row in a table, in Dataverse. Who, what, and how urgent."
+  },
+  {
+   "id": "m5",
+   "text": "Some columns even fill themselves in. A prompt column can read the message, and write the type of problem next to it."
+  },
+  {
+   "id": "m6",
+   "text": "Piece two, the app. Leela describes the page she wants, and A I drafts it. Then she adjusts it, until it works for everybody."
+  },
+  {
+   "id": "m7",
+   "text": "A resident presses Send, and the marble starts to roll."
+  },
+  {
+   "id": "m8",
+   "text": "Piece three, the flow. This is the big one. Logic and automation make up close to half of the exam."
+  },
+  {
+   "id": "m9",
+   "text": "A trigger starts it. Then comes a question. Is it urgent? Yes, keep rolling. No, wait in the blue cup."
+  },
+  {
+   "id": "m10",
+   "text": "Some repairs cost real money. So the gate stays shut, until a person approves."
+  },
+  {
+   "id": "m11",
+   "text": "Piece four, the A I prompt. It reads the request, and writes a clear reply to the resident."
+  },
+  {
+   "id": "m12",
+   "text": "Leela tests it on old requests first. A prompt can be wrong, and a machine will happily repeat the mistake."
+  },
+  {
+   "id": "m13",
+   "text": "Tuesday morning. Forty marbles in. Not one on the floor."
+  },
+  {
+   "id": "m14",
+   "text": "So what does A B four ten want from you? Tables, apps, flows and prompts. And the sense to know which piece does which job."
+  },
+  {
+   "id": "m15",
+   "text": "It's low code, so you don't have to be a professional programmer. But you do need practice with your own hands."
+  },
+  {
+   "id": "m16",
+   "text": "Our full A B four ten course is coming soon on this channel, so subscribe, and find more on our website. From Jen. Noor Tech, keep it rolling."
+  },
+  {
+   "id": "n1",
+   "text": "Two signs. One street. And one evening to decide what to study next."
+  },
+  {
+   "id": "n2",
+   "text": "On the left, A B two fifty. On the right, A I one oh three. Both are about A I. Both come from Microsoft. So they must be nearly the same, right?"
+  },
+  {
+   "id": "n3",
+   "text": "Not even close. They're two different jobs. So let's send one customer through both doors."
+  },
+  {
+   "id": "n4",
+   "text": "Her question is simple. Where is my order?"
+  },
+  {
+   "id": "n5",
+   "text": "Left door. Here, you set up the contact center, in Dynamics three sixty-five. You connect the phone and the chat, and you decide who gets which call."
+  },
+  {
+   "id": "n6",
+   "text": "You work with settings, rules and A I agents. And your big question is, did she reach the right person, quickly?"
+  },
+  {
+   "id": "n7",
+   "text": "Right door. Here, you build the A I itself, in Microsoft Foundry, with Python. You choose the model, and connect it to the order system."
+  },
+  {
+   "id": "n8",
+   "text": "You can make it work with speech, pictures and documents. And your big question is, did it give the right answer, and can you prove it?"
+  },
+  {
+   "id": "n9",
+   "text": "So, side by side. Left, you mostly set things up. Right, you write code."
+  },
+  {
+   "id": "n10",
+   "text": "Left, the biggest part of the exam is channels, like voice and chat. Right, it's generative A I and agents."
+  },
+  {
+   "id": "n11",
+   "text": "Left, you get a hundred and twenty minutes. Right, you get a hundred."
+  },
+  {
+   "id": "n12",
+   "text": "And they do meet. Both exams cover A I agents that talk. The left puts them on the phone line. The right builds how they listen and speak."
+  },
+  {
+   "id": "n13",
+   "text": "So, which door is yours? If you like fixing how a business looks after its customers, go left."
+  },
+  {
+   "id": "n14",
+   "text": "If you like code, and you want to know what's under the hood, go right."
+  },
+  {
+   "id": "n15",
+   "text": "Neither one outranks the other. They're both associate level. So pick the work you'd enjoy on a Monday morning."
+  },
+  {
+   "id": "n16",
+   "text": "Our full A I one oh three course is in our playlist, and there's more on our website. From Jen. Noor Tech, good luck, on either side of the street."
+  }
+ ]
+}
