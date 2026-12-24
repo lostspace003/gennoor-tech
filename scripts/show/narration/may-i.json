@@ -1,6 +1,6 @@
 {
  "film": "may-i",
- "about": "May I?, the robot office cartoon and its reel. Lines with no who are the narrator (house voice). Gennoor is said JEN-noor.",
+ "about": "May I?, the robot office cartoon and its reel. Lines with no who are the narrator (house voice). Gennoor is said JEN-noor. Lines ending in c are carriers: the short line said inside a longer one, and cut out.",
  "voice": {
   "exaggeration": 0.75,
   "cfg_weight": 0.3,
@@ -370,6 +370,41 @@
   {
    "id": "s3b",
    "text": "You just did.",
+   "who": "stampwell2"
+  },
+  {
+   "id": "r4c",
+   "text": "No, Pip. Please, don't do that.",
+   "who": "riya"
+  },
+  {
+   "id": "r5c",
+   "text": "Yes, Pip. You may say it.",
+   "who": "riya"
+  },
+  {
+   "id": "r2c",
+   "text": "Hello? Is anybody there?",
+   "who": "riya"
+  },
+  {
+   "id": "p6c",
+   "text": "Here you are! One file, just for you.",
+   "who": "pip"
+  },
+  {
+   "id": "p7c",
+   "text": "May I? Oh, please, may I?",
+   "who": "pip"
+  },
+  {
+   "id": "s1c",
+   "text": "Granted! Next one, please.",
+   "who": "stampwell2"
+  },
+  {
+   "id": "s2c",
+   "text": "Granted! Granted, granted. Next.",
    "who": "stampwell2"
   }
  ]
