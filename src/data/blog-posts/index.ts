@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'chatgpt-financial-services-compliance-checklist',
+    title: 'ChatGPT for Financial Services Compliance Checklist',
+    excerpt: 'Learn how to assess ChatGPT for Financial Services with a practical compliance checklist for data control, permissions, records, audit trails, and review.',
+    tldr: 'ChatGPT for Financial Services shows how AI vendors are packaging tools for regulated work. For managers, the main question is whether the business can control data sources, permissions, records, retention, and audit trails. This guide gives a practical compliance checklist for regulated teams.',
+    author: 'Gennoor Tech',
+    date: '2026-12-24',
+    readTime: '8 min read',
+    category: 'BFSI AI',
+    tags: ['Banking', 'Compliance', 'AI Governance', 'ChatGPT', 'Financial Services', 'Administrator Controls'],
+    hashtags: ['#ChatGPTForFinance', '#FinancialServicesAI', '#AIGovernance', '#ComplianceControls', '#BankingAI'],
+    coverColor: '#2E1F1C',
+    icon: '⚖️',
+  },
+  {
     slug: 'google-gemini-agent-one-work-agent-vs-one-model',
     title: 'Google Gemini Agent for Business',
     excerpt: 'Learn what Google’s Gemini agent rollout means for control, security, procurement, and cost when one work agent can use multiple AI models. An AI model is the system that generates answers or completes tasks based on patterns learned from data.',
@@ -1487,6 +1501,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'chatgpt-financial-services-compliance-checklist': () => import('./content/chatgpt-financial-services-compliance-checklist'),
   'google-gemini-agent-one-work-agent-vs-one-model': () => import('./content/google-gemini-agent-one-work-agent-vs-one-model'),
   'ai-productivity-gains-managers-prove-value': () => import('./content/ai-productivity-gains-managers-prove-value'),
   'gpt-live-1-2-video-ai-watch-vs-act': () => import('./content/gpt-live-1-2-video-ai-watch-vs-act'),
