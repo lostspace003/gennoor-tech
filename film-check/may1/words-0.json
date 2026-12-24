@@ -1,0 +1,42 @@
+{
+ "f1": {
+  "small.en": "This is Pip. Pip is an AI agent and Pip would like to open a drawer.",
+  "large-v3-turbo": "This is PIP. PIP is an AI agent and PIP would like to open a drawer."
+ },
+ "f17": {
+  "small.en": "In one day, the real team asked another agent for permission, 61,435 times, that's one request, every 1.4 seconds with no lunch break.",
+  "large-v3-turbo": "In one day, the real team asked another agent for permission 61,435 times. That's one request every 1.4 seconds with no lunch break."
+ },
+ "f24": {
+  "small.en": "You can picture how. Somebody says, be careful with the red button.",
+  "large-v3-turbo": "You can picture how. Somebody says, be careful with the red button."
+ },
+ "f31": {
+  "small.en": "If Pip's key opens the drawer, Pip may open the drawer. No bell, no stamp.",
+  "large-v3-turbo": "If Pip's key opens the drawer, Pip may open the drawer. No bell, no stamp."
+ },
+ "f39": {
+  "small.en": "Then pip finds the red button, it says delete everything and pip does something wonderful.",
+  "large-v3-turbo": "Then Pip finds the red button. It says, delete everything. And Pip does something wonderful."
+ },
+ "f6": {
+  "small.en": "In October, about 43,000 of them were running at any one time. The company has about 5,300 people.",
+  "large-v3-turbo": "In October, about 43,000 of them were running at any one time. The company has about 5,300 people."
+ },
+ "p5": {
+  "small.en": "May I ask a question?",
+  "large-v3-turbo": "May I ask a question?"
+ },
+ "q3": {
+  "small.en": "One of its agent teams wanted a script, a version number, a planning memo, a practice run and a report for every simple command.",
+  "large-v3-turbo": "One of its agent teams wanted a script, a version number, a planning memo, a practice run, and a report for every simple command."
+ },
+ "r2": {
+  "small.en": "Hello?",
+  "large-v3-turbo": "Hello?"
+ },
+ "w1_voiced": {
+  "small.en": "Be careful with buttons.",
+  "large-v3-turbo": "Be careful with buttons."
+ }
+}
