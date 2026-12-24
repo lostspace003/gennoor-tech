@@ -5,8 +5,12 @@ listeners. Every take is kept with headroom (0.6), because the model often goes 
 
 Unlike house_voice.py (one track, the first good take), the best take of each line is picked afterwards; master.py then
 masters the chosen ones together and cuts one WAV per line.
+
+A film with characters has a "cast" in its narration file (who: reference voice and settings) and a "who" on each line; the
+reference voices are made by refs.py and looked for in REFS (a folder, from the environment). No "who" is the house voice.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,14 +24,17 @@ name, job, jobs, out = sys.argv[1], int(sys.argv[3]), int(sys.argv[4]), Path(sys
 out.mkdir(parents=True, exist_ok=True)
 spec = json.loads((hv.HERE / "narration" / f"{name}.json").read_text(encoding="utf-8"))
 text = {ln["id"]: ln["text"] for ln in spec["lines"]}
+who = {ln["id"]: ln.get("who") for ln in spec["lines"]}
 v = hv.Voice(spec["voice"])
 from faster_whisper import WhisperModel  # noqa: E402
 
 ear2 = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-s = v.settings
 for code, take in json.loads(Path(sys.argv[2]).read_text())[job::jobs]:
+    part = spec.get("cast", {}).get(who[code]) or {}
+    s = {**v.settings, **part}
+    ref = str(Path(os.environ["REFS"]) / f"{part['ref']}.wav") if part.get("ref") else v.reference
     v.torch.manual_seed(hv.SEED + take - 1)
-    y = v.tts.generate(text[code], audio_prompt_path=v.reference, exaggeration=s["exaggeration"], cfg_weight=s["cfg_weight"],
+    y = v.tts.generate(text[code], audio_prompt_path=ref, exaggeration=s["exaggeration"], cfg_weight=s["cfg_weight"],
                        temperature=s["temperature"]).squeeze(0).cpu().numpy().astype(np.float32)
     path = out / f"{code}.{take}.flac"
     sf.write(path, y * 0.6, v.sr)

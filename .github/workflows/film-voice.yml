@@ -1,0 +1,71 @@
+# TEMPORARY, never merged: voices for a film with characters. Runs on a push that changes metro/queue.json.
+name: Film voices (temporary)
+on:
+  push:
+    branches: [claude/project-thread-b21qv7]
+    paths: ['scripts/show/metro/queue.json']
+permissions:
+  contents: write
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      film: ${{ steps.q.outputs.film }}
+      jobs: ${{ steps.q.outputs.jobs }}
+      n: ${{ steps.q.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: |
+          Q=scripts/show/metro/queue.json; N=$(jq .jobs $Q)
+          echo "film=$(jq -r .film $Q)" >> $GITHUB_OUTPUT; echo "n=$N" >> $GITHUB_OUTPUT; echo "jobs=$(jq -cn "[range($N)]")" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+          python -m pip install --quiet --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir "transformers==4.46.3" kokoro soundfile
+          python scripts/show/metro/refs.py refs
+      - uses: actions/upload-artifact@v4
+        with: { name: refs, path: refs }
+  voice:
+    needs: refs
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.refs.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/download-artifact@v4
+        with: { name: refs, path: refs }
+      - name: Voice
+        env: { REFS: refs }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --quiet --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet --no-cache-dir chatterbox-tts faster-whisper soundfile
+          python scripts/show/metro/record.py ${{ needs.refs.outputs.film }} scripts/show/metro/plan.json ${{ matrix.job }} ${{ needs.refs.outputs.n }} film-out
+          python scripts/show/metro/name_check.py film-out film-out/sounds-${{ matrix.job }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'film-${{ matrix.job }}', path: film-out }
+  collect:
+    needs: [refs, voice]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'film-*', path: film-out, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: refs, path: film-out/refs }
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          mkdir -p film-takes && mv film-out film-takes/${{ needs.refs.outputs.film }}-${{ github.run_number }}
+          git add -f film-takes && git commit -qm "Film voices: takes (temporary, not for main)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && exit 0; sleep $((i*5)); done; exit 1

@@ -1,0 +1,376 @@
+{
+ "film": "may-i",
+ "about": "May I?, the robot office cartoon and its reel. Lines with no who are the narrator (house voice). Gennoor is said JEN-noor.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 3
+ },
+ "cast": {
+  "pip": {
+   "ref": "small",
+   "exaggeration": 0.75,
+   "cfg_weight": 0.4,
+   "temperature": 0.8
+  },
+  "stampwell": {
+   "ref": "grand",
+   "exaggeration": 0.55,
+   "cfg_weight": 0.35,
+   "temperature": 0.75
+  },
+  "stampwell2": {
+   "ref": "grand2",
+   "exaggeration": 0.55,
+   "cfg_weight": 0.35,
+   "temperature": 0.75
+  },
+  "riya": {
+   "ref": "woman",
+   "exaggeration": 0.6,
+   "cfg_weight": 0.4,
+   "temperature": 0.8
+  },
+  "robot1": {
+   "ref": "jumpy",
+   "exaggeration": 0.4,
+   "cfg_weight": 0.4,
+   "temperature": 0.75
+  },
+  "robot2": {
+   "ref": "jumpy",
+   "exaggeration": 1.0,
+   "cfg_weight": 0.3,
+   "temperature": 0.8
+  }
+ },
+ "lines": [
+  {
+   "id": "f1",
+   "text": "This is Pip. Pip is an A I agent, and Pip would like to open a drawer."
+  },
+  {
+   "id": "p1",
+   "text": "May I open this drawer?",
+   "who": "pip"
+  },
+  {
+   "id": "f2",
+   "text": "Pip has the key. It's Pip's own drawer. Still, Pip asks."
+  },
+  {
+   "id": "p2",
+   "text": "May I close this drawer?",
+   "who": "pip"
+  },
+  {
+   "id": "f3",
+   "text": "Now picture a whole team doing that, all day and all night. Sixty-one thousand, four hundred and thirty-five times."
+  },
+  {
+   "id": "f4",
+   "text": "The drawer is a cartoon. The number is real."
+  },
+  {
+   "id": "f5",
+   "text": "It comes from Anthropic, the company that makes Claude. On the fifteenth of December, it published a report on how its own A I agents work."
+  },
+  {
+   "id": "f6",
+   "text": "In October, about forty-three thousand of them were running at any one time. The company has about five thousand, three hundred people."
+  },
+  {
+   "id": "f7",
+   "text": "That's eight agents for every person."
+  },
+  {
+   "id": "f8",
+   "text": "And they work in teams. About three quarters of the agents are in a team of ten or more."
+  },
+  {
+   "id": "f9",
+   "text": "They're quick, too. By Anthropic's own estimate, one afternoon in October got through as much work as the whole month of March."
+  },
+  {
+   "id": "f10",
+   "text": "But quick isn't the same as useful. One team proved it, and this is where Pip comes in."
+  },
+  {
+   "id": "f11",
+   "text": "Riya is an engineer. She asks Pip's team for one small thing. A file from the cabinet."
+  },
+  {
+   "id": "r1",
+   "text": "One file, please.",
+   "who": "riya"
+  },
+  {
+   "id": "f12",
+   "text": "It should take seconds. But this team has made itself some rules."
+  },
+  {
+   "id": "f13",
+   "text": "First, the request needs its own script. Then a version number. Then a planning memo."
+  },
+  {
+   "id": "f14",
+   "text": "Then a practice run. And when it's all done, a follow-up report."
+  },
+  {
+   "id": "f15",
+   "text": "That part is true. The real team wanted all five, for every simple command."
+  },
+  {
+   "id": "f16",
+   "text": "And all day long, somebody rings for permission."
+  },
+  {
+   "id": "p3",
+   "text": "May I pick up the pencil?",
+   "who": "pip"
+  },
+  {
+   "id": "s1",
+   "text": "Granted!",
+   "who": "stampwell"
+  },
+  {
+   "id": "p4",
+   "text": "May I put down the pencil?",
+   "who": "pip"
+  },
+  {
+   "id": "s2",
+   "text": "Granted!",
+   "who": "stampwell"
+  },
+  {
+   "id": "p5",
+   "text": "May I ask a question?",
+   "who": "pip"
+  },
+  {
+   "id": "s3",
+   "text": "You just did.",
+   "who": "stampwell"
+  },
+  {
+   "id": "f17",
+   "text": "In one day, the real team asked another agent for permission sixty-one thousand, four hundred and thirty-five times. That's one request every one point four seconds, with no lunch break."
+  },
+  {
+   "id": "f18",
+   "text": "So the paper piled up. And what did the team do? It brought in eleven more agents, to handle the paperwork."
+  },
+  {
+   "id": "f19",
+   "text": "Then it built its own software release system. We're not making that up."
+  },
+  {
+   "id": "f20",
+   "text": "And Riya? Still waiting for one file."
+  },
+  {
+   "id": "r2",
+   "text": "Hello?",
+   "who": "riya"
+  },
+  {
+   "id": "f21",
+   "text": "That's how the real one was spotted, too. An engineer noticed that routine requests were taking longer than usual."
+  },
+  {
+   "id": "f22",
+   "text": "So why would good robots do this? The report doesn't say what set this team off. But it does give a warning."
+  },
+  {
+   "id": "f23",
+   "text": "When many agents work together, they can become overcautious. They take an instruction, and apply it more widely than anyone intended."
+  },
+  {
+   "id": "f24",
+   "text": "You can picture how. Somebody says, be careful with the red button."
+  },
+  {
+   "id": "w1",
+   "text": "Be careful with buttons.",
+   "who": "robot1"
+  },
+  {
+   "id": "w2",
+   "text": "Be careful with everything!",
+   "who": "robot2"
+  },
+  {
+   "id": "f25",
+   "text": "Now, to be fair, this is one example, from a company measuring itself. And Anthropic says that all those messages and all that code almost certainly make agents look more productive than they are."
+  },
+  {
+   "id": "f26",
+   "text": "The number of people there grew as well, to about two point seven times what it was a year before. So this isn't a story about robots taking over. It's a story about how you set up a team."
+  },
+  {
+   "id": "f27",
+   "text": "And that, you can learn. The report doesn't say how that team was put right. So here's how you could do it, with what Microsoft's A I five hundred exam covers."
+  },
+  {
+   "id": "f28",
+   "text": "One. Give the team a conductor. That's called orchestration. One agent takes the job, splits it up, and decides who goes, who waits, and who hands over to whom."
+  },
+  {
+   "id": "f29",
+   "text": "Now Riya asks once, and everybody knows their part."
+  },
+  {
+   "id": "f30",
+   "text": "Two. Give every agent its own identity, and only the keys its job needs."
+  },
+  {
+   "id": "f31",
+   "text": "If Pip's key opens the drawer, Pip may open the drawer. No bell. No stamp."
+  },
+  {
+   "id": "f32",
+   "text": "Three. Make a short list of risky steps. Deleting. Paying. Sending something outside. Those stop, and wait for a person."
+  },
+  {
+   "id": "f33",
+   "text": "Everything on the list goes to Riya. Everything else just gets done."
+  },
+  {
+   "id": "f34",
+   "text": "Four. Trace it. Every step leaves a mark, so you can follow one request from start to finish."
+  },
+  {
+   "id": "f35",
+   "text": "Then a loop looks like a loop. And you set a limit. The same question three times? Stop, and call a person."
+  },
+  {
+   "id": "f36",
+   "text": "So. Same office. Same robots. Same request."
+  },
+  {
+   "id": "r3",
+   "text": "One file, please.",
+   "who": "riya"
+  },
+  {
+   "id": "f37",
+   "text": "Key. Drawer. File."
+  },
+  {
+   "id": "p6",
+   "text": "Here you are!",
+   "who": "pip"
+  },
+  {
+   "id": "f38",
+   "text": "Four seconds. And nobody stamped a thing."
+  },
+  {
+   "id": "f39",
+   "text": "Then Pip finds the red button. It says, delete everything. And Pip does something wonderful."
+  },
+  {
+   "id": "p7",
+   "text": "May I?",
+   "who": "pip"
+  },
+  {
+   "id": "r4",
+   "text": "No, Pip.",
+   "who": "riya"
+  },
+  {
+   "id": "f40",
+   "text": "There it is. The same question. But this time, it's the right one."
+  },
+  {
+   "id": "f41",
+   "text": "A good team doesn't ask about everything. And it doesn't ask about nothing. It knows when to ring the bell."
+  },
+  {
+   "id": "f42",
+   "text": "If you want to build a team of agents, and run it well, the full A I five hundred course is in our playlist, and there's more on our website."
+  },
+  {
+   "id": "f43",
+   "text": "From Jen. Noor Tech, thank you for watching."
+  },
+  {
+   "id": "p8",
+   "text": "May I say, the end?",
+   "who": "pip"
+  },
+  {
+   "id": "r5",
+   "text": "Yes, Pip.",
+   "who": "riya"
+  },
+  {
+   "id": "q1",
+   "text": "This robot team asked for permission sixty-one thousand, four hundred and thirty-five times. In one day."
+  },
+  {
+   "id": "q2",
+   "text": "The robots are a cartoon. The number is real. It's from Anthropic, which has about five thousand, three hundred people, and runs about forty-three thousand A I agents at once."
+  },
+  {
+   "id": "q3",
+   "text": "One of its agent teams wanted a script, a version number, a planning memo, a practice run, and a report. For every simple command."
+  },
+  {
+   "id": "q4",
+   "text": "Then it brought in eleven more agents, just for the paperwork."
+  },
+  {
+   "id": "x1",
+   "text": "I only wanted one file!",
+   "who": "riya"
+  },
+  {
+   "id": "q5",
+   "text": "So how do you run a robot team? Four things."
+  },
+  {
+   "id": "q6",
+   "text": "A conductor, who decides who does what."
+  },
+  {
+   "id": "q7",
+   "text": "A key for each robot, for its own job and nothing more."
+  },
+  {
+   "id": "q8",
+   "text": "A short list of risky steps, where a person decides."
+  },
+  {
+   "id": "q9",
+   "text": "And a trail of every step, so you spot a loop before it grows."
+  },
+  {
+   "id": "q10",
+   "text": "Now the drawer just opens. And the bell rings once, when it matters."
+  },
+  {
+   "id": "q11",
+   "text": "That's what A I five hundred is about. The full course is in our playlist, and there's more on our website."
+  },
+  {
+   "id": "s1b",
+   "text": "Granted!",
+   "who": "stampwell2"
+  },
+  {
+   "id": "s2b",
+   "text": "Granted!",
+   "who": "stampwell2"
+  },
+  {
+   "id": "s3b",
+   "text": "You just did.",
+   "who": "stampwell2"
+  }
+ ]
+}
