@@ -1,9 +1,10 @@
-"""Records narration/<name>.json line by line in the house voice: every take kept, each heard by two listeners.
+"""Records the takes in plan.json ([line, take] pairs) from narration/<name>.json in the house voice, each heard by two
+listeners. Every take is kept with headroom (0.6), because the model often goes over full scale and would be clipped.
 
-    python scripts/show/metro/record.py <name> <job> <jobs> <out folder>
+    python scripts/show/metro/record.py <name> <plan.json> <job> <jobs> <out folder>
 
-Unlike house_voice.py (one track, the first good take), this keeps all takes as they came, so the best one of each line can
-be picked afterwards. Mastering happens later, on the chosen takes together, with house_voice.master_to.
+Unlike house_voice.py (one track, the first good take), the best take of each line is picked afterwards; master.py then
+masters the chosen ones together and cuts one WAV per line.
 """
 import json
 import sys
@@ -15,25 +16,24 @@ import soundfile as sf
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import house_voice as hv  # noqa: E402
 
-name, job, jobs, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), Path(sys.argv[4])
+name, job, jobs, out = sys.argv[1], int(sys.argv[3]), int(sys.argv[4]), Path(sys.argv[5])
 out.mkdir(parents=True, exist_ok=True)
 spec = json.loads((hv.HERE / "narration" / f"{name}.json").read_text(encoding="utf-8"))
+text = {ln["id"]: ln["text"] for ln in spec["lines"]}
 v = hv.Voice(spec["voice"])
 from faster_whisper import WhisperModel  # noqa: E402
 
 ear2 = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 s = v.settings
-for ln in spec["lines"][job::jobs]:
-    takes = 5 if ln["id"].startswith("z3") else int(s["takes"])
-    for take in range(takes):
-        v.torch.manual_seed(hv.SEED + take)
-        y = v.tts.generate(ln["text"], audio_prompt_path=v.reference, exaggeration=s["exaggeration"], cfg_weight=s["cfg_weight"],
-                           temperature=s["temperature"]).squeeze(0).cpu().numpy().astype(np.float32)
-        path = out / f"{ln['id']}.{take + 1}.flac"
-        sf.write(path, np.clip(y, -1, 1), v.sr)
-        rep = {"id": ln["id"], "take": take + 1, "text": ln["text"], "peak": float(np.abs(y).max()), "length": len(y) / v.sr}
-        for key, ear in (("small", v.ear), ("turbo", ear2)):
-            segs, _ = ear.transcribe(str(path), language="en", word_timestamps=True, beam_size=5)
-            rep[key] = [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 2)] for g in segs for w in g.words]
-        path.with_suffix(".json").write_text(json.dumps(rep, ensure_ascii=False), encoding="utf-8")
-        print(ln["id"], take + 1, " ".join(w[0] for w in rep["turbo"]), flush=True)
+for code, take in json.loads(Path(sys.argv[2]).read_text())[job::jobs]:
+    v.torch.manual_seed(hv.SEED + take - 1)
+    y = v.tts.generate(text[code], audio_prompt_path=v.reference, exaggeration=s["exaggeration"], cfg_weight=s["cfg_weight"],
+                       temperature=s["temperature"]).squeeze(0).cpu().numpy().astype(np.float32)
+    path = out / f"{code}.{take}.flac"
+    sf.write(path, y * 0.6, v.sr)
+    rep = {"id": code, "take": take, "text": text[code], "peak": float(np.abs(y).max()), "length": len(y) / v.sr}
+    for key, ear in (("small", v.ear), ("turbo", ear2)):
+        segs, _ = ear.transcribe(str(path), language="en", word_timestamps=True, beam_size=5)
+        rep[key] = [[w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 2)] for g in segs for w in g.words]
+    path.with_suffix(".json").write_text(json.dumps(rep, ensure_ascii=False), encoding="utf-8")
+    print(code, take, " ".join(w[0] for w in rep["turbo"]), flush=True)
