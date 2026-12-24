@@ -1,0 +1,42 @@
+{
+ "c1": {
+  "small.en": "Up there is AI 500, Microsoft's expert exam for teams of AI agents.",
+  "large-v3-turbo": "Up there is AI500, Microsoft's expert exam for teams of AI agents."
+ },
+ "c16": {
+  "small.en": "Design the team, build it, measure it, and keep it safe in production. That's AI 500.",
+  "large-v3-turbo": "design the team, build it, measure it, and keep it safe in production. That's AI500."
+ },
+ "c6": {
+  "small.en": "It learns to look at pictures, to listen and speak and to pull the facts out of messy files.",
+  "large-v3-turbo": "It learns to look at pictures, to listen and speak, and to pull the facts out of messy files."
+ },
+ "m12": {
+  "small.en": "Leela tests it on old requests first. A prompt can be wrong and a machine will happily repeat the mistake.",
+  "large-v3-turbo": "Leela tests it on old requests first. A prompt can be wrong, and a machine will happily repeat the mistake."
+ },
+ "m4": {
+  "small.en": "piece one the tray every request gets a row in a table in dataverse who what and how urgent",
+  "large-v3-turbo": "piece one the tray every request gets a row in a table in data verse who what and how urgent"
+ },
+ "n10": {
+  "small.en": "Let the biggest part of the exam is channels like voice and chat Right, it's generative AI and agents",
+  "large-v3-turbo": "Let. The biggest part of the exam is channels, like voice and chat. Right. It's generative, AI and agents."
+ },
+ "n2": {
+  "small.en": "On the left, AB250. On the right, AI103. Both are about AI. Both come from Microsoft, so they must be nearly the same, right?",
+  "large-v3-turbo": "on the left, AB250, on the right, AI103. Both are about AI. Both come from Microsoft, so they must be nearly the same, right?"
+ },
+ "n9": {
+  "small.en": "So, side by side. Left, you mostly set things up. Right, you write code.",
+  "large-v3-turbo": "So, side by side. Left, you mostly set things up. Right, you write code."
+ },
+ "o15": {
+  "small.en": "So, who is AB 254? The people who set all this up, the channels, the agents, the routing, and the reports, it's more setting up than coding.",
+  "large-v3-turbo": "So, who is AB254? The people who set all this up. The channels, the agents, the routing, and the reports. It's more setting up than coding."
+ },
+ "o4": {
+  "small.en": "The exam is about dynamics 365 contact center. So let's lift the roof and follow Nina's call.",
+  "large-v3-turbo": "The exam is about Dynamics 365, contact center, so let's lift the roof and follow Nina's call."
+ }
+}
