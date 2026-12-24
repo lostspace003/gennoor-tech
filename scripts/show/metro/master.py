@@ -20,6 +20,7 @@ LEAD, TAIL, GAP = 0.12, 0.25, 0.7
 parts, marks, t = [], {}, 0
 for code, name in picks.items():
     y, sr = sf.read(takes / f"{name}.flac", dtype="float32")
+    y = y / 0.6                                              # record.py leaves headroom
     loud = np.where(np.abs(y) > hv.LOUD)[0]
     y = y[max(0, loud[0] - int(0.06 * sr)):loud[-1] + int(0.12 * sr)].copy()
     f = int(0.02 * sr)                                       # soft ends, so no line starts or stops with a click
@@ -47,6 +48,8 @@ for code, (a, b) in marks.items():
     p = out / f"{code}.wav"
     sf.write(p, y, sr, subtype="PCM_16")
     got = lufs(p)
-    gain = min(10 ** ((-16 - got) / 20), 0.84 / np.abs(y).max())      # every line at the same loudness
-    sf.write(p, y * gain, sr, subtype="PCM_16")
+    raw = out / f".{code}.wav"                               # every line at the same loudness, peaks held at -1.5 dB
+    p.rename(raw)
+    hv.ff("-i", raw, "-af", f"volume={-16 - got:.2f}dB,alimiter=limit=0.84:level=false", "-ar", sr, "-ac", 1, "-c:a", "pcm_s16le", p)
+    raw.unlink()
     print(code, f"{len(y) / sr:.2f}s", f"{got:.1f} -> {lufs(p):.1f} LUFS")
