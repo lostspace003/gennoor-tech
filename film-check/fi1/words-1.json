@@ -1,0 +1,34 @@
+{
+ "f10": {
+  "small.en": "But this recruiter is wearing a mask.",
+  "large-v3-turbo": "But this recruiter is wearing a mask."
+ },
+ "f18": {
+  "small.en": "That card opened the company's private code on GitHub and on the 17th of November, the copying began.",
+  "large-v3-turbo": "That card opened the company's private code on GitHub, and on the 17th of November, the copying began."
+ },
+ "f25": {
+  "small.en": "24 minutes. That's how long it took the one password team to pull the bad code out. Then they stopped the machines and cancelled the stolen key.",
+  "large-v3-turbo": "24 minutes. That's how long it took the 1Password team to pull the bad code out. Then they stopped the machines and canceled the stolen key."
+ },
+ "f32": {
+  "small.en": "Hello! Yes! Very real company!",
+  "large-v3-turbo": "Hello! Yes, very real company."
+ },
+ "f4": {
+  "small.en": "This is a true story. And if you're looking for a job in tech, the next message could be yours.",
+  "large-v3-turbo": "This is a true story, and if you're looking for a job in tech, the next message could be yours."
+ },
+ "f46_spare": {
+  "small.en": "From Jen, Noor Tech, good luck with your next interview, the real one.",
+  "large-v3-turbo": "from Jen Noor Tech. Good luck with your next interview. The real one."
+ },
+ "r11": {
+  "small.en": "Send this to a friend whose job hunting. The full story is on our channel. From Jen, Noor Tech, stay sharp!",
+  "large-v3-turbo": "Send this to a friend who's job hunting. The full story is on our channel. From Jen Noor Teh, stay sharp!"
+ },
+ "r8": {
+  "small.en": "1. Find the company's real website yourself and ask if this recruiter is theirs.",
+  "large-v3-turbo": "1. Find the company's real website yourself and ask if this recruiter is theirs."
+ }
+}
