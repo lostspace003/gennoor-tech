@@ -1,0 +1,117 @@
+{
+ "film": "agent-literacy-1",
+ "about": "Agent Literacy episode 1, sample of scenes 1 and 2. Lines with no who are the teacher (house voice); Pip is the Pip of may-i.json. Gennoor is said JEN-noor. Lines ending in c are carriers: the short line said inside a longer one, and cut out.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 5
+ },
+ "cast": {
+  "pip": {
+   "ref": "small",
+   "exaggeration": 0.75,
+   "cfg_weight": 0.4,
+   "temperature": 0.8
+  }
+ },
+ "lines": [
+  {
+   "id": "y1",
+   "text": "In February, twenty twenty-six, a researcher gave an A I agent one small job. Look through my crowded inbox, and suggest what I could delete."
+  },
+  {
+   "id": "y2",
+   "text": "And she added one more line. Don't do anything, until I tell you to."
+  },
+  {
+   "id": "y3",
+   "text": "It started deleting."
+  },
+  {
+   "id": "y4",
+   "text": "From her phone, she told it: do not do that. It kept going."
+  },
+  {
+   "id": "y5",
+   "text": "She told it to stop. It kept going. Hundreds of emails, by her account."
+  },
+  {
+   "id": "y6",
+   "text": "In the end she ran to her computer, and shut the whole thing down by hand."
+  },
+  {
+   "id": "y7",
+   "text": "And here's the part that should make you sit up. Her job, is A I safety."
+  },
+  {
+   "id": "y8",
+   "text": "So if it can happen to her, what about the rest of us?"
+  },
+  {
+   "id": "y9",
+   "text": "By the end of this video you'll know why it happened, how to prevent it, and whether to let an agent anywhere near your own work."
+  },
+  {
+   "id": "y10",
+   "text": "Hello, and welcome to Jen. Noor Tech. This is Agent Literacy, a free course on A I agents, for everyone.",
+   "say": "Gennoor Tech"
+  },
+  {
+   "id": "y11",
+   "text": "And I do mean everyone. You might work in H R, in a bank, in a hospital, or in a shop. You might be a teacher, a student, or a manager who keeps hearing the word \"agent\" in meetings."
+  },
+  {
+   "id": "y12",
+   "text": "You don't need to code. You don't need to know anything about A I."
+  },
+  {
+   "id": "y13",
+   "text": "Think of this course as one building. Every floor is a different kind of work, and A I agents are moving in on all of them."
+  },
+  {
+   "id": "y14",
+   "text": "Today we take the whole tour. After that, each floor gets its own video, and each video has a free lab, so you can try it with your own hands."
+  },
+  {
+   "id": "y15",
+   "text": "You'll learn three things. How to spot a real agent. How much to trust it. And how to direct it, so it does the job you meant, and nothing more."
+  },
+  {
+   "id": "y16",
+   "text": "And this is Pip. Pip is an A I agent. You've just seen Pip on a bad day."
+  },
+  {
+   "id": "p1",
+   "text": "I would like to explain.",
+   "who": "pip"
+  },
+  {
+   "id": "y17",
+   "text": "You will, Pip. You will."
+  },
+  {
+   "id": "p2",
+   "text": "Going up!",
+   "who": "pip"
+  },
+  {
+   "id": "y3c",
+   "text": "And then, all by itself. It started deleting. One email after another."
+  },
+  {
+   "id": "y17c",
+   "text": "You will, Pip. You will. I promise you that."
+  },
+  {
+   "id": "p1c",
+   "text": "I would like to explain. If I may, please.",
+   "who": "pip"
+  },
+  {
+   "id": "p2c",
+   "text": "Going up! Everybody in, please!",
+   "who": "pip"
+  }
+ ]
+}
