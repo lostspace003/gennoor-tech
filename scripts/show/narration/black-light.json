@@ -1,0 +1,60 @@
+{
+ "film": "black-light",
+ "about": "The black light, a YouTube Short: made-up numbers in an AI report. The narrator (house voice), a quiet detective. Gennoor is said JEN-noor. b3c and b10n are carriers and spares to cut from.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 6
+ },
+ "lines": [
+  {
+   "id": "b1",
+   "text": "Three numbers in this A I report are made up. The A I judge gave it five out of five."
+  },
+  {
+   "id": "b2",
+   "text": "A payment app went down at night. Four numbers, and only one is real. Can you spot it?"
+  },
+  {
+   "id": "b3",
+   "text": "Lights off."
+  },
+  {
+   "id": "b4",
+   "text": "Two thousand, three hundred and seventeen failed payments. Made up."
+  },
+  {
+   "id": "b5",
+   "text": "Eight percent of customers. Made up."
+  },
+  {
+   "id": "b6",
+   "text": "Three servers restarted. Made up."
+  },
+  {
+   "id": "b7",
+   "text": "Only fourteen minutes is real. It's the one number the engineer gave."
+  },
+  {
+   "id": "b8",
+   "text": "So why five out of five? Nobody gave the judge the facts. The numbers sounded right, so they passed."
+  },
+  {
+   "id": "b9",
+   "text": "So don't ask another A I, does this look right? Check every number against its source."
+  },
+  {
+   "id": "b10",
+   "text": "Learn to build that check in Generative A I for Engineers. The full course is in our playlist, and there's more at Jen. Noor dot com."
+  },
+  {
+   "id": "b3c",
+   "text": "Lights off. Now, look very closely."
+  },
+  {
+   "id": "b10n",
+   "text": "And there's more at Jen. Noor dot com."
+  }
+ ]
+}
