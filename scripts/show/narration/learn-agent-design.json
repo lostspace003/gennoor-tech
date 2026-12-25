@@ -1,0 +1,36 @@
+{
+ "film": "learn-agent-design",
+ "about": "Reel: an invitation to learn agent design. The narrator (house voice). Gennoor is said JEN-noor.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 5
+ },
+ "lines": [
+  {
+   "id": "a1",
+   "text": "Want to design your own A I agent? Come and understand how it's done."
+  },
+  {
+   "id": "a2",
+   "text": "We have the whole thing for you on our YouTube channel. Full courses, step by step."
+  },
+  {
+   "id": "a3",
+   "text": "How an agent thinks. How it uses tools. And how a whole team of agents works together."
+  },
+  {
+   "id": "a4",
+   "text": "And now, we've got a new machine. So our videos are about to get ten times better."
+  },
+  {
+   "id": "a5",
+   "text": "New stories. New lessons. For anyone who wants to learn the technology of the future."
+  },
+  {
+   "id": "a6",
+   "text": "Start with what's already there, and follow us for what's coming next. This is Jen. Noor Tech."
+  }
+ ]
+}
