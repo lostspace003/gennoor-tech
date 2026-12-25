@@ -1,0 +1,52 @@
+{
+ "film": "course-roadmap",
+ "about": "One-minute course roadmap. The narrator (house voice), brisk and warm. Gennoor is said JEN-noor; RAG is written rag and LangGraph as two words, for the voice.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 5
+ },
+ "lines": [
+  {
+   "id": "m1",
+   "text": "Want to build A I agents? Take these four courses, in this order."
+  },
+  {
+   "id": "m2",
+   "text": "One. Python. Generative A I for Engineers."
+  },
+  {
+   "id": "m3",
+   "text": "Call an L L M, shape the prompt, and score the answer. Then add quality gates, tools, and Lang Graph workflows."
+  },
+  {
+   "id": "m4",
+   "text": "Two. A I one-oh-three. Build one agent on Azure."
+  },
+  {
+   "id": "m5",
+   "text": "Give it tools, M C P servers, and your own files. Add voice and photos, then ship it to production."
+  },
+  {
+   "id": "m6",
+   "text": "Three. A B six-twenty. Agents in Copilot Studio."
+  },
+  {
+   "id": "m7",
+   "text": "Topics, approvals, and company knowledge. Connect them, team them up, then test and publish."
+  },
+  {
+   "id": "m8",
+   "text": "Four. A I five hundred. A whole team of agents."
+  },
+  {
+   "id": "m9",
+   "text": "Orchestration, messages, and memory. Then advanced rag, zero-trust security, and cost control."
+  },
+  {
+   "id": "m10",
+   "text": "All four are on our YouTube channel. Search Jen. Noor Tech, and start with step one."
+  }
+ ]
+}
