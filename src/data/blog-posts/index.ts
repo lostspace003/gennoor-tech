@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'netflix-ai-agent-sandbox-enterprise-controls',
+    title: 'Netflix AI Agent Sandbox: Lessons for Enterprise Teams',
+    excerpt: 'See how Netflix contains, observes, and controls AI agents in production, and what managers can apply before agents get live system access.',
+    tldr: 'Netflix shared how it runs AI agents with containment, unique identity, observability, and policy enforcement instead of broad inherited developer trust. The main lesson for other firms is practical: if agents can act in production, they need sandboxing, traffic inspection, and centrally managed controls that work across tools.',
+    author: 'Gennoor Tech',
+    date: '2026-12-25',
+    readTime: '10 min read',
+    category: 'AI Security',
+    tags: ['AI Security', 'AI Agents', 'Enterprise AI', 'AI Governance', 'Production AI'],
+    hashtags: ['#AIAgents', '#AISecurity', '#EnterpriseAI', '#AIGovernance', '#ProductionAI'],
+    coverColor: '#1F2A23',
+    icon: '🔒',
+  },
+  {
     slug: 'chatgpt-financial-services-compliance-checklist',
     title: 'ChatGPT for Financial Services Compliance Checklist',
     excerpt: 'Learn how to assess ChatGPT for Financial Services with a practical compliance checklist for data control, permissions, records, audit trails, and review.',
@@ -1501,6 +1515,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'netflix-ai-agent-sandbox-enterprise-controls': () => import('./content/netflix-ai-agent-sandbox-enterprise-controls'),
   'chatgpt-financial-services-compliance-checklist': () => import('./content/chatgpt-financial-services-compliance-checklist'),
   'google-gemini-agent-one-work-agent-vs-one-model': () => import('./content/google-gemini-agent-one-work-agent-vs-one-model'),
   'ai-productivity-gains-managers-prove-value': () => import('./content/ai-productivity-gains-managers-prove-value'),
