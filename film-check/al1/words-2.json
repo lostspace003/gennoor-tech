@@ -1,0 +1,18 @@
+{
+ "p1c": {
+  "small.en": "I would like to explain.",
+  "large-v3-turbo": "I would like to explain."
+ },
+ "y10c": {
+  "small.en": "Hello and welcome to Gen. Noor Tech. This is Agent Literacy, a free course on AI agents for everyone.",
+  "large-v3-turbo": "Hello and welcome to Gen Noor Tech. This is Agent Literacy, a free course on AI agents for everyone."
+ },
+ "y16": {
+  "small.en": "And this is Pip. Pip is an AI agent. You've just seen Pip on a bad day.",
+  "large-v3-turbo": "and this is pip pip is an ai agent you've just seen pip on a bad day"
+ },
+ "y7": {
+  "small.en": "And here's the part that should make you sit up. Her job is AI safety.",
+  "large-v3-turbo": "And here's the part that should make you sit up. Her job is AI safety."
+ }
+}
