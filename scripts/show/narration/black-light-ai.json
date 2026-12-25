@@ -1,0 +1,68 @@
+{
+ "film": "black-light-ai",
+ "about": "The black light Short, lines 1, 9 and 10 again with AI said as one joined word: the same line in several spellings (a to d); b10e and b10f say Gennoor Tech and the Tech is cut out.",
+ "voice": {
+  "exaggeration": 0.75,
+  "cfg_weight": 0.3,
+  "temperature": 0.8,
+  "takes": 6
+ },
+ "lines": [
+  {
+   "id": "b1a",
+   "text": "Three numbers in this AI report are made up. The AI judge gave it five out of five."
+  },
+  {
+   "id": "b9a",
+   "text": "So don't ask another AI, does this look right? Check every number against its source."
+  },
+  {
+   "id": "b10a",
+   "text": "Learn to build that check in Generative AI for Engineers. The full course is in our playlist, and there's more at Jen. Noor dot com."
+  },
+  {
+   "id": "b1b",
+   "text": "Three numbers in this A.I. report are made up. The A.I. judge gave it five out of five."
+  },
+  {
+   "id": "b9b",
+   "text": "So don't ask another A.I., does this look right? Check every number against its source."
+  },
+  {
+   "id": "b10b",
+   "text": "Learn to build that check in Generative A.I. for Engineers. The full course is in our playlist, and there's more at Jen. Noor dot com."
+  },
+  {
+   "id": "b1c",
+   "text": "Three numbers in this ay-eye report are made up. The ay-eye judge gave it five out of five."
+  },
+  {
+   "id": "b9c",
+   "text": "So don't ask another ay-eye, does this look right? Check every number against its source."
+  },
+  {
+   "id": "b10c",
+   "text": "Learn to build that check in Generative ay-eye for Engineers. The full course is in our playlist, and there's more at Jen. Noor dot com."
+  },
+  {
+   "id": "b1d",
+   "text": "Three numbers in this AyEye report are made up. The AyEye judge gave it five out of five."
+  },
+  {
+   "id": "b9d",
+   "text": "So don't ask another AyEye, does this look right? Check every number against its source."
+  },
+  {
+   "id": "b10d",
+   "text": "Learn to build that check in Generative AyEye for Engineers. The full course is in our playlist, and there's more at Jen. Noor dot com."
+  },
+  {
+   "id": "b10e",
+   "text": "Learn to build that check in Generative AI for Engineers. The full course is in our playlist, and there's more at Jen. Noor Tech dot com."
+  },
+  {
+   "id": "b10f",
+   "text": "Learn to build that check in Generative ay-eye for Engineers. The full course is in our playlist, and there's more at Jen. Noor Tech dot com."
+  }
+ ]
+}
