@@ -1,0 +1,6 @@
+{
+ "m3": {
+  "small.en": "Call an LLM, shape the prompt and score the answer. Then add quality gates, tools and land graph workflows.",
+  "large-v3-turbo": "call an LLM, shape the prompt, and score the answer. Then add quality gates, tools, and LangGraph workflows."
+ }
+}
