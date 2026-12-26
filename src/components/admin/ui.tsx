@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react'
 import InfoTip from '@/components/admin/InfoTip'
 
@@ -154,6 +154,8 @@ export function Sparkline({ values, className = '' }: { values: readonly number[
  * it. Optional: the change against the previous period (arrow and per cent; green or red only for that), a
  * sparkline, and `onOpen` when the tile opens a breakdown. `error` replaces the number with "could not load":
  * a figure that was not read is never shown as 0.
+ * A tile that opens is a card with a button laid over it, not a button around it: the (i) is a button too, and a
+ * button may not hold another one. The (i) sits above the overlay, so both can be pressed.
  */
 export function Tile({ label: name, value, note, info, delta, lowerIsBetter, spark, onOpen, error, loading }: {
   label: ReactNode
@@ -169,14 +171,15 @@ export function Tile({ label: name, value, note, info, delta, lowerIsBetter, spa
   error?: boolean | string
   loading?: boolean
 }) {
+  const nameId = useId()
   const up = delta != null && delta > 0
   const down = delta != null && delta < 0
   const good = lowerIsBetter ? down : up
   const bad = lowerIsBetter ? up : down
   const body = (
     <>
-      <div className="flex items-center gap-1 text-xs text-gray-500">{name}{info && <InfoTip text={info} />}</div>
-      <div className="mt-0.5 flex items-end justify-between gap-2">
+      <div className="flex items-center gap-1 text-xs text-gray-500"><span id={nameId}>{name}</span>{info && <span className="relative z-10 inline-flex"><InfoTip text={info} /></span>}</div>
+      <div id={`${nameId}-value`} className="mt-0.5 flex items-end justify-between gap-2">
         <div className="min-w-0 text-[26px] leading-8 font-semibold tracking-tight text-gray-900 tabular-nums break-words">
           {loading ? <span className="admin-skeleton inline-block h-7 w-16 align-middle" /> : error ? <span className="text-base font-medium text-red-700">Could not load</span> : value}
         </div>
@@ -196,7 +199,10 @@ export function Tile({ label: name, value, note, info, delta, lowerIsBetter, spa
     </>
   )
   return onOpen ? (
-    <button type="button" onClick={onOpen} className={`${card} px-4 py-3 min-w-0 text-left hover:border-gray-400 transition-colors`}>{body}</button>
+    <div className={`${card} relative px-4 py-3 min-w-0 hover:border-gray-400 transition-colors`}>
+      <button type="button" onClick={onOpen} aria-labelledby={`${nameId} ${nameId}-value`} className="absolute inset-0 rounded-xl" />
+      {body}
+    </div>
   ) : (
     <div className={`${card} px-4 py-3 min-w-0`}>{body}</div>
   )
