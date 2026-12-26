@@ -19,7 +19,11 @@ export async function register() {
   timer.unref?.()
 
   // Give the new version a couple of minutes to settle, then bring the indexes up to date.
+  // Both call a model, so they wait for the end of the pause too (PAUSED_UNTIL in lib/heartbeat.ts).
   setTimeout(async () => {
+    const { automationPaused } = await import('@/lib/heartbeat')
+    if (automationPaused()) { console.log('start-up indexing: paused until 13 January 2027 (India time)'); return }
+
     // 1. Every published course is searchable for the Ask bot. Courses already indexed are skipped.
     try {
       const { indexMissingCourses } = await import('@/lib/course-index-sync')
