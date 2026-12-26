@@ -23,12 +23,12 @@ let running = false
 
 /**
  * Everything automatic is paused until this moment (owner, 26 December 2026: the Foundry bill went up; "other things
- * should not be working until 12th of January"). No LinkedIn, CRM, YouTube, blog, newsletter, student inbox or daily
+ * should not be working until 12th of January"; owner then asked for the 13th). No LinkedIn, CRM, YouTube, blog, newsletter, student inbox or daily
  * report work runs, so no model is called. What a visitor does on the site (forms, sign-in, the assistant, buying a
  * course, the emails those send) does not come through here and keeps working. It starts again by itself at midnight
- * India time on 12 January 2027; to start earlier, set a past date here and merge.
+ * India time on 13 January 2027; to start earlier, set a past date here and merge.
  */
-export const PAUSED_UNTIL = Date.parse('2027-01-12T00:00:00+05:30')
+export const PAUSED_UNTIL = Date.parse('2027-01-13T00:00:00+05:30')
 export const automationPaused = (now = Date.now()) => now < PAUSED_UNTIL
 
 /**
@@ -38,7 +38,7 @@ export const automationPaused = (now = Date.now()) => now < PAUSED_UNTIL
  */
 export async function runHeartbeat(): Promise<void> {
   if (running) return
-  if (automationPaused()) { console.log('heartbeat: paused until 12 January 2027 (India time)'); return }
+  if (automationPaused()) { console.log('heartbeat: paused until 13 January 2027 (India time)'); return }
   running = true
   try {
     const run = async (name: string, fn: () => Promise<string[]>) => {

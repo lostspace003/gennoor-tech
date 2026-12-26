@@ -64,8 +64,8 @@ The skills are in `.claude/skills/`. They are plain Markdown: any tool can read 
    stays on the live site until it is deleted on the server too. The rules, each with what happened, are in
    `docs/SECURITY.md`; `npx tsx scripts/attack-check.ts` must end with ALL OK.
 
-9. **Paused until 12 January 2027** (owner, 26 December 2026, to stop the Foundry bill): the heartbeat does nothing until
-   midnight India time on 12 January (`PAUSED_UNTIL` in `src/lib/heartbeat.ts`), then starts again by itself. Visitors'
+9. **Paused until 13 January 2027** (owner, 26 December 2026, to stop the Foundry bill): the heartbeat does nothing until
+   midnight India time on 13 January (`PAUSED_UNTIL` in `src/lib/heartbeat.ts`), then starts again by itself. Visitors'
    own actions (forms, sign-in, the assistant, buying, their emails) keep working. Do not switch anything back on early
    unless the owner asks.
    **Two scheduled runs a day, nothing more** (owner, 27 November 2026). Everything on a schedule is in
