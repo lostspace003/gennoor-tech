@@ -44,6 +44,20 @@ export interface BlogPost extends BlogPostMeta {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    slug: 'gemini-agent-governance-one-work-front-door',
+    title: 'How to Govern One AI Work Agent Across Teams',
+    excerpt: 'Learn how to assess one governed AI work agent versus many separate assistants, what key control terms mean, and what managers should check before rollout.',
+    tldr: 'One managed AI work agent can be easier to support and govern than many separate assistants, but only if permissions, tool access, policy checks, and monitoring are consistent. For managers, the main task is to test one workflow first, keep tool access blocked by default, and verify approvals and logs before wider rollout.',
+    author: 'Gennoor Tech',
+    date: '2026-12-26',
+    readTime: '10 min read',
+    category: 'AI Agents',
+    tags: ['AI Agents', 'AI Governance', 'Enterprise AI', 'AI Strategy', 'Admin Controls'],
+    hashtags: ['#AIGovernance', '#EnterpriseAI', '#AIAgents', '#WorkplaceAI'],
+    coverColor: '#1F3A2E',
+    icon: '🛡️',
+  },
+  {
     slug: 'netflix-ai-agent-sandbox-enterprise-controls',
     title: 'Netflix AI Agent Sandbox: Lessons for Enterprise Teams',
     excerpt: 'See how Netflix contains, observes, and controls AI agents in production, and what managers can apply before agents get live system access.',
@@ -1515,6 +1529,7 @@ export function getRelatedPostsMeta(currentSlug: string, limit: number = 3): Blo
 
 // Load full blog post content on demand (only for individual post pages)
 const contentImports: Record<string, () => Promise<{ post: BlogPost }>> = {
+  'gemini-agent-governance-one-work-front-door': () => import('./content/gemini-agent-governance-one-work-front-door'),
   'netflix-ai-agent-sandbox-enterprise-controls': () => import('./content/netflix-ai-agent-sandbox-enterprise-controls'),
   'chatgpt-financial-services-compliance-checklist': () => import('./content/chatgpt-financial-services-compliance-checklist'),
   'google-gemini-agent-one-work-agent-vs-one-model': () => import('./content/google-gemini-agent-one-work-agent-vs-one-model'),
